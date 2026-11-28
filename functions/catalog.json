@@ -6792,6 +6792,42 @@
    "collectionName": "Christian",
    "price": 5
   },
+  "faith-christian/the-lord-is-my-shepherd-vintage": {
+   "title": "The Lord is my shepherd (Vintage)",
+   "collection": "faith-christian",
+   "collectionName": "Christian",
+   "price": 5
+  },
+  "faith-christian/the-lord-is-my-shepherd-vintage-pt": {
+   "title": "O Senhor é o meu pastor (Vintage) · Português",
+   "collection": "faith-christian",
+   "collectionName": "Christian",
+   "price": 5
+  },
+  "faith-christian/the-lord-is-my-shepherd-vintage-es": {
+   "title": "El Señor es mi pastor (Vintage) · Español",
+   "collection": "faith-christian",
+   "collectionName": "Christian",
+   "price": 5
+  },
+  "faith-christian/be-still-vintage": {
+   "title": "Be still (Vintage)",
+   "collection": "faith-christian",
+   "collectionName": "Christian",
+   "price": 5
+  },
+  "faith-christian/be-still-vintage-pt": {
+   "title": "Aquietai-vos (Vintage) · Português",
+   "collection": "faith-christian",
+   "collectionName": "Christian",
+   "price": 5
+  },
+  "faith-christian/be-still-vintage-es": {
+   "title": "Estad quietos (Vintage) · Español",
+   "collection": "faith-christian",
+   "collectionName": "Christian",
+   "price": 5
+  },
   "faith-christian/the-lord-bless-thee": {
    "title": "The Lord bless thee",
    "collection": "faith-christian",

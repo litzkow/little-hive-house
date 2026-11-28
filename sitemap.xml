@@ -430,6 +430,12 @@
     <image:image><image:loc>https://littlehivehouse.com/assets/art/faith-christian/trust-in-the-lord.webp</image:loc><image:title>Trust in the Lord with all thine heart magnet</image:title></image:image>
     <image:image><image:loc>https://littlehivehouse.com/assets/art/faith-christian/trust-in-the-lord-pt.webp</image:loc><image:title>Confia no Senhor de todo o teu coração · Português magnet</image:title></image:image>
     <image:image><image:loc>https://littlehivehouse.com/assets/art/faith-christian/trust-in-the-lord-es.webp</image:loc><image:title>Fíate del Señor de todo tu corazón · Español magnet</image:title></image:image>
+    <image:image><image:loc>https://littlehivehouse.com/assets/art/faith-christian/the-lord-is-my-shepherd-vintage.webp</image:loc><image:title>The Lord is my shepherd (Vintage) magnet</image:title></image:image>
+    <image:image><image:loc>https://littlehivehouse.com/assets/art/faith-christian/the-lord-is-my-shepherd-vintage-pt.webp</image:loc><image:title>O Senhor é o meu pastor (Vintage) · Português magnet</image:title></image:image>
+    <image:image><image:loc>https://littlehivehouse.com/assets/art/faith-christian/the-lord-is-my-shepherd-vintage-es.webp</image:loc><image:title>El Señor es mi pastor (Vintage) · Español magnet</image:title></image:image>
+    <image:image><image:loc>https://littlehivehouse.com/assets/art/faith-christian/be-still-vintage.webp</image:loc><image:title>Be still (Vintage) magnet</image:title></image:image>
+    <image:image><image:loc>https://littlehivehouse.com/assets/art/faith-christian/be-still-vintage-pt.webp</image:loc><image:title>Aquietai-vos (Vintage) · Português magnet</image:title></image:image>
+    <image:image><image:loc>https://littlehivehouse.com/assets/art/faith-christian/be-still-vintage-es.webp</image:loc><image:title>Estad quietos (Vintage) · Español magnet</image:title></image:image>
     <image:image><image:loc>https://littlehivehouse.com/assets/art/faith-christian/the-lord-bless-thee.webp</image:loc><image:title>The Lord bless thee magnet</image:title></image:image>
     <image:image><image:loc>https://littlehivehouse.com/assets/art/faith-christian/the-lord-bless-thee-pt.webp</image:loc><image:title>O Senhor te abençoe · Português magnet</image:title></image:image>
     <image:image><image:loc>https://littlehivehouse.com/assets/art/faith-christian/the-lord-bless-thee-es.webp</image:loc><image:title>El Señor te bendiga · Español magnet</image:title></image:image>
@@ -2728,6 +2734,36 @@
     <loc>https://littlehivehouse.com/m/faith-christian/trust-in-the-lord-es.html</loc>
     <priority>0.6</priority>
     <image:image><image:loc>https://littlehivehouse.com/assets/art/faith-christian/trust-in-the-lord-es.webp</image:loc><image:title>Fíate del Señor de todo tu corazón · Español magnet</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://littlehivehouse.com/m/faith-christian/the-lord-is-my-shepherd-vintage.html</loc>
+    <priority>0.6</priority>
+    <image:image><image:loc>https://littlehivehouse.com/assets/art/faith-christian/the-lord-is-my-shepherd-vintage.webp</image:loc><image:title>The Lord is my shepherd (Vintage) magnet</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://littlehivehouse.com/m/faith-christian/the-lord-is-my-shepherd-vintage-pt.html</loc>
+    <priority>0.6</priority>
+    <image:image><image:loc>https://littlehivehouse.com/assets/art/faith-christian/the-lord-is-my-shepherd-vintage-pt.webp</image:loc><image:title>O Senhor é o meu pastor (Vintage) · Português magnet</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://littlehivehouse.com/m/faith-christian/the-lord-is-my-shepherd-vintage-es.html</loc>
+    <priority>0.6</priority>
+    <image:image><image:loc>https://littlehivehouse.com/assets/art/faith-christian/the-lord-is-my-shepherd-vintage-es.webp</image:loc><image:title>El Señor es mi pastor (Vintage) · Español magnet</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://littlehivehouse.com/m/faith-christian/be-still-vintage.html</loc>
+    <priority>0.6</priority>
+    <image:image><image:loc>https://littlehivehouse.com/assets/art/faith-christian/be-still-vintage.webp</image:loc><image:title>Be still (Vintage) magnet</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://littlehivehouse.com/m/faith-christian/be-still-vintage-pt.html</loc>
+    <priority>0.6</priority>
+    <image:image><image:loc>https://littlehivehouse.com/assets/art/faith-christian/be-still-vintage-pt.webp</image:loc><image:title>Aquietai-vos (Vintage) · Português magnet</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://littlehivehouse.com/m/faith-christian/be-still-vintage-es.html</loc>
+    <priority>0.6</priority>
+    <image:image><image:loc>https://littlehivehouse.com/assets/art/faith-christian/be-still-vintage-es.webp</image:loc><image:title>Estad quietos (Vintage) · Español magnet</image:title></image:image>
   </url>
   <url>
     <loc>https://littlehivehouse.com/m/faith-christian/the-lord-bless-thee.html</loc>

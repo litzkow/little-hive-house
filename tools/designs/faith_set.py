@@ -94,6 +94,15 @@ VERSES = {
         "en": (["Trust in the Lord", "with all thine heart"], None, "PROVERBS 3:5"),
         "pt": (["Confia no Senhor", "de todo o teu coração"], None, "PROVÉRBIOS 3:5"),
         "es": (["Fíate del Señor", "de todo tu corazón"], None, "PROVERBIOS 3:5")}),
+    # the first, aged-paper plaques (Nov 2026): back by Thiago's request, next to the painted versions
+    "the-lord-is-my-shepherd-vintage": ("plaque-dove", {
+        "en": (["The Lord", "is my shepherd"], "I shall not want", "PSALM 23:1"),
+        "pt": (["O Senhor", "é o meu pastor"], "nada me faltará", "SALMOS 23:1"),
+        "es": (["El Señor", "es mi pastor"], "nada me faltará", "SALMOS 23:1")}),
+    "be-still-vintage": ("plaque-sprigs", {
+        "en": (["Be still"], "and know that I am God", "PSALM 46:10"),
+        "pt": (["Aquietai-vos"], "e sabei que eu sou Deus", "SALMOS 46:10"),
+        "es": (["Estad quietos"], "y conoced que yo soy Dios", "SALMOS 46:10")}),
     "the-lord-bless-thee": ("wreath-lavender", {
         "en": (["The Lord", "bless thee"], "and keep thee", "NUMBERS 6:24"),
         "pt": (["O Senhor", "te abençoe"], "e te guarde", "NÚMEROS 6:24"),
@@ -640,10 +649,11 @@ def make(slug):
     style, langs = VERSES[key]
     v = langs[L]
     uid = "fs-" + "".join(w[0] for w in key.split("-"))[:5] + L
-    if style == "plaque":
+    if style.startswith("plaque"):
         rows, sub, ref = v
         lines = [(rows[0], "playfair", 76, "ink", 700)] + ([(rows[1], "cinzel", 66, "ink", 700)] if len(rows) > 1 else [])
-        FP.plaque(slug, "christ", None, lines, ref, FP.E_cross, sub=sub, emblem_y=96, dest=COL)
+        em = {"plaque": FP.E_cross, "plaque-dove": FP.E_dove, "plaque-sprigs": FP.E_sprigs}[style]
+        FP.plaque(slug, "christ", None, lines, ref, em, sub=sub, emblem_y={"plaque-sprigs": 70}.get(style, 96), dest=COL)
         return None
     if style.startswith("glass"):
         rows, sub, ref = v

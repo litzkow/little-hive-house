@@ -17,7 +17,8 @@ SUF = {"en": "", "pt": "-pt", "es": "-es"}
 def main():
     old = OUT.read_text()
     meta = {c["slug"]: (c["name"], c["tag"], c["blurb"]) for c in eval(old.split("FAITH_COLLECTIONS = ", 1)[1].split("\n\nFAITH_GROUP", 1)[0])}
-    entries = {"christian": [(k, {L: (v[L][0] if isinstance(v[L][0], str) else " ".join(v[L][0])) for L in SUF}) for k, (_, v) in FS.VERSES.items()]}
+    entries = {"christian": [(k, {L: (v[L][0] if isinstance(v[L][0], str) else " ".join(v[L][0])) + (" (Vintage)" if k.endswith("-vintage") else "") for L in SUF})
+                             for k, (_, v) in FS.VERSES.items()]}
     for f, ps in W.P.items():
         entries[f] = [(p["key"], {L: " ".join(p[L][0]) for L in SUF}) for p in ps]
     cols = []
