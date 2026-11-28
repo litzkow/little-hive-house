@@ -142,6 +142,8 @@ var PATTERNS = [
   [/^<span>(\d+\/\d+)<\/span> · Optional, leave empty for none$/, "<span>$1</span> · Facultatif, laissez vide si aucune"],
   [/^(\d+) designs · \$5 each$/, "$1 modèles · $$5 pièce"],
   [/^(\d+) countries · (\d+) designs · \$5 each$/, "$1 pays · $2 modèles · $$5 pièce"],
+  [/^(\d+) faiths · (\d+) designs · \$5 each$/, "$1 religions · $2 modèles · $$5 pièce"],
+  [/^(.+) · (\d+) faiths · (\d+) designs$/, function (_, a, k, d) { return tr(a) + " · " + k + " religions · " + d + " modèles"; }],
   [/^See all (\d+)$/, "Voir les $1"],
   [/^Add all (\d+) to cart$/, "Ajouter les $1 au panier"],
   [/^Ships in 1–2 business days\. Order today and it arrives <strong>about (.+)<\/strong> in the US\.$/, function (_, d) { return "Expédié sous 1 à 2 jours ouvrés. Commandez aujourd'hui, livraison <strong>vers le " + date(d) + "</strong> aux États-Unis."; }],

@@ -32,7 +32,7 @@ def group_kids(g):
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 DESIGNS = ROOT / "designs"
-VERSION = "70"
+VERSION = "71"
 E = html.escape
 
 FONTS = ("https://fonts.googleapis.com/css2?family=Anton&family=Bebas+Neue&family=Cinzel:wght@500;600"
@@ -58,19 +58,26 @@ def count(c):
     return len(c["order"]) + len(more_of(c))
 
 
+def n_langs(c):
+    return len(set(c["langs"].values())) if c.get("langs") else 1
+
+
 def shown_count(c):
-    """What a visitor sees: a Faith collection shows one language at a time (each design is drawn in 3 languages)."""
-    return count(c) // 3 if c.get("langs") else count(c)
+    """What a visitor sees: a Faith collection shows one language at a time (each design is drawn in every language)."""
+    return count(c) // n_langs(c)
 
 
-MLANGS = [("en", "English"), ("pt", "Português"), ("es", "Español"), ("all", "All")]
+# the languages a Faith magnet is drawn in, each in its own name (the same 10 as the site)
+MLANGS = [("en", "English"), ("pt", "Português"), ("es", "Español"), ("fr", "Français"), ("fil", "Tagalog"), ("vi", "Tiếng Việt"),
+          ("zh", "中文"), ("ko", "한국어"), ("ru", "Русский"), ("ar", "العربية")]
 
 
 def mlang_picker(what="magnet"):
-    """Faith pages: which language of the magnets to show. Starts in the site's language; site.js remembers the choice."""
-    btns = "".join(f'<button type="button" class="mlang-btn" data-mlang-pick="{k}" aria-pressed="false" translate="no">{n}</button>' for k, n in MLANGS)
-    return (f'<div class="mlang" role="group" aria-label="Language of the {what}s"><span class="mlang-label">Language of the {what}:</span>'
-            f'<span class="mlang-opts">{btns}</span></div>')
+    """Faith pages: which language of the magnets to show. Starts in the site's language; site.js remembers the choice.
+    Ten languages don't fit as buttons on a phone, so it is a menu (the phone's own picker)."""
+    opts = "".join(f'<option value="{k}" lang="{k}" translate="no">{n}</option>' for k, n in MLANGS)
+    return (f'<label class="mlang"><span class="mlang-label">Language of the {what}:</span>'
+            f'<select class="mlang-sel" data-mlang-select>{opts}<option value="all">All</option></select></label>')
 
 
 TOTAL = None   # set below, once more_of() exists
@@ -1339,7 +1346,7 @@ def page_group(g):
     cards += "\n" + "\n".join(col_card(pg, k).replace("<li", "<li data-more hidden", 1) for k in extra_kids)
     rows = []
     for k in kids:
-        items = "\n".join(product(pg, k, s, show_col=False) for s in k["order"][:24 if k.get("langs") else 8])
+        items = "\n".join(product(pg, k, s, show_col=False) for s in k["order"][:8 * n_langs(k)])
         rows.append(f"""  <section class="tight">
     <div class="wrap">
       <div class="section-head">
@@ -1406,7 +1413,7 @@ def page_collection(col):
     <p class="eyebrow">{E(col["tag"])}</p>
     <h1>{E(col["name"])}</h1>
     <p class="lede">{E(col["blurb"])}</p>
-    <div class="head-row">{deal()} {vol_badge()}<span class="count">{shown_count(col)} designs{" · each in English, Português and Español" if col.get("langs") else ""} · ${PRICE} each</span></div>
+    <div class="head-row">{deal()} {vol_badge()}<span class="count">{shown_count(col)} designs · ${PRICE} each</span></div>
     {mlang_picker() if col.get("langs") else ""}
   </div>
 {tabs_links(pg, col["slug"])}

@@ -753,17 +753,18 @@ document.addEventListener("click", function (e) {
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
 })();
 
-/* Faith (Nov 2026): every Faith design is drawn in English, Portuguese and Spanish. Pages list all three
-   (li.product[data-mlang]) and show one language: the visitor's pick, else the site's language (Portuguese or
-   Spanish), else English. The picker ([data-mlang-pick]) changes it for the whole visit and is remembered. */
+/* Faith (Nov 2026): every Faith design is drawn in the site's 10 languages. Pages list all of them
+   (li.product[data-mlang]) and show one language: the visitor's pick, else the site's language, else English.
+   The menu ([data-mlang-select]) changes it for the whole visit and is remembered. */
 (function () {
   if (!document.querySelector('[data-mlang]')) return;
+  var OK = /^(en|pt|es|fr|fil|vi|zh|ko|ru|ar|all)$/;
   function initial() {
     var q = new URLSearchParams(location.search).get('mlang');   /* a link can open a language: ?mlang=pt */
-    if (/^(en|pt|es|all)$/.test(q || '')) { try { localStorage.setItem('lhh-mlang', q); } catch (e) {} return q; }
-    try { var s = localStorage.getItem('lhh-mlang'); if (/^(en|pt|es|all)$/.test(s)) return s; } catch (e) {}
+    if (OK.test(q || '')) { try { localStorage.setItem('lhh-mlang', q); } catch (e) {} return q; }
+    try { var s = localStorage.getItem('lhh-mlang'); if (OK.test(s || '')) return s; } catch (e) {}
     var l = window.LHH_LANG || 'en';
-    return l === 'pt' || l === 'es' ? l : 'en';
+    return OK.test(l) ? l : 'en';
   }
   var cur = initial();
   function apply() {
@@ -771,13 +772,13 @@ document.addEventListener("click", function (e) {
     for (var i = 0; i < items.length; i++) {
       items[i].classList.toggle('mlang-off', cur !== 'all' && items[i].getAttribute('data-mlang') !== cur);
     }
-    var btns = document.querySelectorAll('[data-mlang-pick]');
-    for (var j = 0; j < btns.length; j++) btns[j].setAttribute('aria-pressed', btns[j].getAttribute('data-mlang-pick') === cur ? 'true' : 'false');
+    var sels = document.querySelectorAll('[data-mlang-select]');
+    for (var j = 0; j < sels.length; j++) sels[j].value = cur;
   }
-  document.addEventListener('click', function (e) {
-    var b = e.target.closest && e.target.closest('[data-mlang-pick]');
-    if (!b) return;
-    cur = b.getAttribute('data-mlang-pick');
+  document.addEventListener('change', function (e) {
+    var t = e.target;
+    if (!t || !t.matches || !t.matches('[data-mlang-select]')) return;
+    cur = t.value;
     try { localStorage.setItem('lhh-mlang', cur); } catch (err) {}
     apply();
   });

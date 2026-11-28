@@ -138,6 +138,8 @@ var PATTERNS = [
   [/^<span>(\d+\/\d+)<\/span> · Optional, leave empty for none$/, "<span>$1</span> · Opsyonal, iwanang blangko kung wala"],
   [/^(\d+) designs · \$5 each$/, "$1 disenyo · $$5 bawat isa"],
   [/^(\d+) countries · (\d+) designs · \$5 each$/, "$1 bansa · $2 disenyo · $$5 bawat isa"],
+  [/^(\d+) faiths · (\d+) designs · \$5 each$/, "$1 relihiyon · $2 disenyo · $$5 bawat isa"],
+  [/^(.+) · (\d+) faiths · (\d+) designs$/, function (_, a, k, d) { return tr(a) + " · " + k + " relihiyon · " + d + " disenyo"; }],
   [/^See all (\d+)$/, "Tingnan lahat ng $1"],
   [/^Add all (\d+) to cart$/, "Idagdag lahat ng $1 sa cart"],
   [/^Ships in 1–2 business days\. Order today and it arrives <strong>about (.+)<\/strong> in the US\.$/, function (_, d) { return "Ipinapadala sa loob ng 1–2 business day. Umorder ngayon at darating ito <strong>bandang " + date(d) + "</strong> sa US."; }],

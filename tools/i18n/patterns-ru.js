@@ -155,6 +155,8 @@ var PATTERNS = [
   [/^<span>(\d+\/\d+)<\/span> · Optional, leave empty for none$/, "<span>$1</span> · Необязательно, оставьте пустым, если не нужна"],
   [/^(\d+) designs · \$5 each$/, function (_, n) { return des(n) + " · $5 за шт."; }],
   [/^(\d+) countries · (\d+) designs · \$5 each$/, function (_, c, n) { return nw(c, "страна", "страны", "стран") + " · " + des(n) + " · $5 за шт."; }],
+  [/^(\d+) faiths · (\d+) designs · \$5 each$/, function (_, k, n) { return nw(k, "религия", "религии", "религий") + " · " + des(n) + " · $5 за шт."; }],
+  [/^(.+) · (\d+) faiths · (\d+) designs$/, function (_, a, k, d) { return tr(a) + " · " + nw(k, "религия", "религии", "религий") + " · " + des(d); }],
   [/^See all (\d+)$/, "Смотреть все ($1)"],
   [/^Add all (\d+) to cart$/, "Все в корзину ($1)"],
   [/^Ships in 1–2 business days\. Order today and it arrives <strong>about (.+)<\/strong> in the US\.$/, function (_, d) { return "Отправка за 1–2 рабочих дня. Закажите сегодня, и по США он придёт <strong>примерно " + date(d) + "</strong>."; }],

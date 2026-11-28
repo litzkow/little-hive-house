@@ -144,6 +144,8 @@ var PATTERNS = [
   [/^<span>(\d+\/\d+)<\/span> · Optional, leave empty for none$/, "<span>$1</span> · 选填，不需要就留空"],
   [/^(\d+) designs · \$5 each$/, "$1 款设计 · 每个 $$5"],
   [/^(\d+) countries · (\d+) designs · \$5 each$/, "$1 个国家 · $2 款设计 · 每个 $$5"],
+  [/^(\d+) faiths · (\d+) designs · \$5 each$/, "$1 种信仰 · $2 款设计 · 每个 $$5"],
+  [/^(.+) · (\d+) faiths · (\d+) designs$/, function (_, a, k, d) { return tr(a) + " · " + k + " 种信仰 · " + d + " 款设计"; }],
   [/^See all (\d+)$/, "查看全部 $1 个"],
   [/^Add all (\d+) to cart$/, "全部 $1 个加入购物车"],
   [/^Ships in 1–2 business days\. Order today and it arrives <strong>about (.+)<\/strong> in the US\.$/, function (_, d) { return "1–2 个工作日内发货。今天下单，美国境内预计 <strong>" + date(d) + " 左右</strong>送达。"; }],

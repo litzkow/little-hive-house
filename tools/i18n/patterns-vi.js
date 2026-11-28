@@ -140,6 +140,8 @@ var PATTERNS = [
   [/^<span>(\d+\/\d+)<\/span> · Optional, leave empty for none$/, "<span>$1</span> · Không bắt buộc, để trống nếu không cần"],
   [/^(\d+) designs · \$5 each$/, "$1 mẫu · $$5 mỗi cái"],
   [/^(\d+) countries · (\d+) designs · \$5 each$/, "$1 quốc gia · $2 mẫu · $$5 mỗi cái"],
+  [/^(\d+) faiths · (\d+) designs · \$5 each$/, "$1 tôn giáo · $2 mẫu · $$5 mỗi cái"],
+  [/^(.+) · (\d+) faiths · (\d+) designs$/, function (_, a, k, d) { return tr(a) + " · " + k + " tôn giáo · " + d + " mẫu"; }],
   [/^See all (\d+)$/, "Xem cả $1"],
   [/^Add all (\d+) to cart$/, "Thêm cả $1 vào giỏ"],
   [/^Ships in 1–2 business days\. Order today and it arrives <strong>about (.+)<\/strong> in the US\.$/, function (_, d) { return "Gửi đi trong 1–2 ngày làm việc. Đặt hôm nay, hàng đến <strong>khoảng " + date(d) + "</strong> ở Mỹ."; }],

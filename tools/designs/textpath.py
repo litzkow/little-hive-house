@@ -227,3 +227,60 @@ def path(s, x, y, name, size, fill, anchor="middle", ls=0, wght=None, extra=""):
 def fit(s, name, size, max_w, ls=0, wght=None):  # noqa: F811
     w = measure(s, name, size, ls, wght)
     return size if w <= max_w else size * max_w / w
+
+
+# ---- right-to-left lines (Arabic) that also hold numbers or Latin, like "المزامير 23:1": HarfBuzz shapes one direction
+# per run and doesn't reorder, so each run is shaped on its own and the runs are laid out right to left. Arabic letters
+# are joined, so letter spacing is dropped for them.
+import re as _re
+
+_LTR_RUN = _re.compile(r"[0-9A-Za-zÀ-ɏ][0-9A-Za-zÀ-ɏ:.,\-–/' ]*[0-9A-Za-zÀ-ɏ]|[0-9A-Za-zÀ-ɏ]")
+_one_measure, _one_path = measure, path
+
+
+def _bidi_runs(s):
+    out, i = [], 0
+    for m in _LTR_RUN.finditer(s):
+        if m.start() > i:
+            out.append(s[i:m.start()])
+        out.append(m.group())
+        i = m.end()
+    if i < len(s):
+        out.append(s[i:])
+    res = []
+    for r in out:   # spaces between runs stay between them once the runs are reversed
+        m = _re.match(r"^(\s*)(.*?)(\s*)$", r, _re.S)
+        res += [t for t in m.groups() if t]
+    return res
+
+
+def _rtl(s, name):
+    return resolve(s, name) in ("arabic", "hebrew")
+
+
+def measure(s, name, size, ls=0, wght=None):  # noqa: F811
+    if not _rtl(s, name):
+        return _one_measure(s, name, size, ls, wght)
+    r = resolve(s, name)
+    return sum(_one_measure(run, r, size, 0, None) for run in _bidi_runs(s))
+
+
+def path(s, x, y, name, size, fill, anchor="middle", ls=0, wght=None, extra=""):  # noqa: F811
+    if not _rtl(s, name):
+        return _one_path(s, x, y, name, size, fill, anchor, ls, wght, extra)
+    r = resolve(s, name)
+    runs = _bidi_runs(s)[::-1]          # visual order, left to right
+    ws = [_one_measure(run, r, size, 0, None) for run in runs]
+    total = sum(ws)
+    cx = x - total / 2 if anchor == "middle" else (x - total if anchor == "end" else x)
+    parts = []
+    for run, w in zip(runs, ws):
+        if run.strip():
+            parts.append(_one_path(run, cx, y, r, size, fill, "start", 0, None, extra))
+        cx += w
+    return "".join(parts)
+
+
+def fit(s, name, size, max_w, ls=0, wght=None):  # noqa: F811
+    w = measure(s, name, size, ls, wght)
+    return size if w <= max_w else size * max_w / w

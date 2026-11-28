@@ -147,6 +147,8 @@ var PATTERNS = [
   [/^<span>(\d+\/\d+)<\/span> · Optional, leave empty for none$/, "<span>$1</span> · 선택 사항, 없으면 비워 두세요"],
   [/^(\d+) designs · \$5 each$/, "디자인 $1개 · 개당 $$5"],
   [/^(\d+) countries · (\d+) designs · \$5 each$/, "$1개 나라 · 디자인 $2개 · 개당 $$5"],
+  [/^(\d+) faiths · (\d+) designs · \$5 each$/, "$1개 종교 · 디자인 $2개 · 개당 $$5"],
+  [/^(.+) · (\d+) faiths · (\d+) designs$/, function (_, a, k, d) { return tr(a) + " · " + k + "개 종교 · 디자인 " + d + "개"; }],
   [/^See all (\d+)$/, "$1개 모두 보기"],
   [/^Add all (\d+) to cart$/, "$1개 모두 장바구니에 담기"],
   [/^Ships in 1–2 business days\. Order today and it arrives <strong>about (.+)<\/strong> in the US\.$/, function (_, d) { return "영업일 1–2일 안에 발송. 오늘 주문하면 미국 내 <strong>" + date(d) + "쯤</strong> 도착해요."; }],

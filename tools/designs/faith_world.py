@@ -15,7 +15,7 @@ from common import save
 from storybook_classics_painted import Doc2
 import faith_styles as S
 
-SUFFIX = {"en": "", "pt": "-pt", "es": "-es"}
+from faith_i18n import SUFFIX, ACTIVE as LANG_LIST, text as _text  # every language the designs are drawn in
 
 THEMES = {
     "jewish": {
@@ -272,10 +272,13 @@ def col_of(faith):
 
 
 def all_slugs(faith):
-    return [p["key"] + SUFFIX[L] for p in P[faith] for L in ("en", "pt", "es")]
+    return [p["key"] + SUFFIX[L] for p in P[faith] for L in LANG_LIST]
 
 
 def make(faith, p, L):
+    v, over = _text(faith, p["key"], L, {k: p[k] for k in ("en", "pt", "es")})
+    p = dict(p, **over)
+    p[L] = v
     th = dict(THEMES[faith])
     th.update(p.get("th", {}))
     if p.get("motif_glass"):
@@ -294,7 +297,7 @@ def make(faith, p, L):
 def build(faiths=None, only=None):
     for f in (faiths or list(P)):
         for p in P[f]:
-            for L in ("en", "pt", "es"):
+            for L in LANG_LIST:
                 slug = p["key"] + SUFFIX[L]
                 if only and slug not in only:
                     continue

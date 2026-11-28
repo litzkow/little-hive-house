@@ -1470,10 +1470,8 @@ html[dir=rtl] .line-pics { margin-left: 0; margin-right: 68px; }
 li.product.mlang-off{display:none !important}
 .mlang{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-top:14px}
 .mlang-label{font-weight:600;font-size:15px}
-.mlang-opts{display:inline-flex;flex-wrap:wrap;gap:4px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:4px}
-.mlang-btn{border:0;background:none;color:inherit;font:600 15px/1 Jost,sans-serif;min-height:40px;padding:0 14px;border-radius:9px;cursor:pointer}
-.mlang-btn[aria-pressed=true]{background:var(--honey);color:var(--on-honey)}
-.mlang-btn:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.mlang-sel{font:600 16px/1.2 Jost,sans-serif;color:inherit;background:var(--surface);border:1px solid var(--line);border-radius:10px;min-height:44px;padding:0 36px 0 14px;cursor:pointer}
+.mlang-sel:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
 .pdp-also{margin:10px 0 0;font-size:15px}
 .pdp-also a{font-weight:600}
 

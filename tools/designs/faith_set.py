@@ -108,18 +108,15 @@ VERSES = {
         "pt": (["O Senhor", "te abençoe"], "e te guarde", "NÚMEROS 6:24"),
         "es": (["El Señor", "te bendiga"], "y te guarde", "NÚMEROS 6:24")}),
 }
-SUFFIX = {"en": "", "pt": "-pt", "es": "-es"}
+from faith_i18n import SUFFIX, ACTIVE as LANG_LIST, text as _text, parse as _parse  # noqa: E402
 
 
 def slugs():
-    return [k + SUFFIX[L] for k in VERSES for L in ("en", "pt", "es")]
+    return [k + SUFFIX[L] for k in VERSES for L in LANG_LIST]
 
 
 def parse(slug):
-    for L in ("pt", "es"):
-        if slug.endswith(SUFFIX[L]) and slug[:-3] in VERSES:
-            return slug[:-3], L
-    return slug, "en"
+    return _parse(slug, lambda k: k in VERSES)
 
 
 # ================================================================ shared lettering block
@@ -130,9 +127,18 @@ def stack(items, cx, top, bottom):
     for t, font, size, fill, kw in items:
         if t is None:
             continue
+        if TP.resolve(t, font) == "arabic" and not kw.get("arabic_ok"):
+            # Arabic sits lower and reaches higher than Latin, and its small sizes read smaller: more room, a bit bigger
+            kw = dict(kw, lead=max(kw.get("lead", 1.12), 1.42), base=min(kw.get("base", 0.8), 0.7), arabic_ok=1)
+            if size < 50:
+                size *= 1.22
         fs = TP.fit(t, font, size, kw.get("max_w", 460), kw.get("ls", 0), kw.get("wght"))
         fitted.append((t, font, fs, fill, kw))
     heights = [fs * kw.get("lead", 1.12) for _, _, fs, _, kw in fitted]
+    if any(kw.get("arabic_ok") for *_, kw in fitted) and sum(heights) > bottom - top:
+        k = (bottom - top) / sum(heights)   # the taller Arabic lines must still fit the space they were given
+        fitted = [(t, f, fs * k, c, kw) for t, f, fs, c, kw in fitted]
+        heights = [h * k for h in heights]
     y = (top + bottom) / 2 - sum(heights) / 2
     out = []
     for (t, font, fs, fill, kw), h in zip(fitted, heights):
@@ -203,10 +209,11 @@ def st_wreath_rose(D, rows, sub, ref, L):
     fl = [(a, 30 if k % 2 == 0 else 22, ROSES[k % 3]) for k, a in enumerate((130, 185, 240, 295, 350, 410))]
     out.append(wreath(D, 300, 296, 232, 53, fl, SAGE, arc=(112, 428)))
     big = TP.fit(rows[0], "playfair", 100, 330, wght=700)
-    out.append(shadowed(300, 280, rows[0], "playfair", big, "#7A3A3A", "#F2D8D0", wght=700, sop=0.9))
-    out.append(words(300, 330, rows[1], "cormorant", 54, "#4E5E36", max_w=350))
-    out.append(flourish(300, 360, 110, "#B08A5A", 1.6, True, 55))
-    out.append(words(300, 396, ref, "cinzel", 23, "#6A5A3A", max_w=260, ls=4, wght=600))
+    ar = TP.resolve(rows[0], "playfair") == "arabic"   # Arabic reaches lower: the second line steps down
+    out.append(shadowed(300, 258 if ar else 280, rows[0], "playfair", big, "#7A3A3A", "#F2D8D0", wght=700, sop=0.9))
+    out.append(words(300, 330 if ar else 330, rows[1], "cormorant", 60 if ar else 54, "#4E5E36", max_w=350))
+    out.append(flourish(300, 372 if ar else 360, 110, "#B08A5A", 1.6, True, 55))
+    out.append(words(300, 408 if ar else 396, ref, "cinzel", 28 if ar else 23, "#6A5A3A", max_w=260, ls=4, wght=600))
     return finish(D, out, 56, INK, 0.7)
 
 
@@ -647,7 +654,8 @@ STYLES = {"wreath-rose": st_wreath_rose, "wreath-lavender": st_wreath_lavender, 
 def make(slug):
     key, L = parse(slug)
     style, langs = VERSES[key]
-    v = langs[L]
+    v, over = _text("christian", key, L, langs)
+    style = over.get("style", style)
     uid = "fs-" + "".join(w[0] for w in key.split("-"))[:5] + L
     if style.startswith("plaque"):
         rows, sub, ref = v

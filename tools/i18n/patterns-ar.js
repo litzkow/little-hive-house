@@ -165,6 +165,8 @@ var PATTERNS = [
   [/^<span>(\d+\/\d+)<\/span> · Optional, leave empty for none$/, "<span>$1</span> · اختياري، اتركه فارغًا إن لم ترده"],
   [/^(\d+) designs · \$5 each$/, function (_, n) { return des(n) + " · $5 للقطعة"; }],
   [/^(\d+) countries · (\d+) designs · \$5 each$/, function (_, c, n) { return cnt(c, CTRY) + " · " + des(n) + " · $5 للقطعة"; }],
+  [/^(\d+) faiths · (\d+) designs · \$5 each$/, function (_, k, n) { return cnt(k, ["دين واحد", "دينان", "أديان", "دينًا", "دين"]) + " · " + des(n) + " · $5 للقطعة"; }],
+  [/^(.+) · (\d+) faiths · (\d+) designs$/, function (_, a, k, d) { return tr(a) + " · " + cnt(k, ["دين واحد", "دينان", "أديان", "دينًا", "دين"]) + " · " + des(d); }],
   [/^See all (\d+)$/, "عرض الكل ($1)"],
   [/^Add all (\d+) to cart$/, "أضف الكل إلى السلة ($1)"],
   [/^Ships in 1–2 business days\. Order today and it arrives <strong>about (.+)<\/strong> in the US\.$/, function (_, d) { return "يُشحن خلال 1–2 يوم عمل. اطلب اليوم ويصلك داخل أمريكا <strong>نحو " + date(d) + "</strong>."; }],
