@@ -319,7 +319,7 @@ def run(cols=None):
         if c["slug"].startswith("faith-") or (cols and c["slug"] not in cols):
             continue
         T = table(c["slug"])
-        if not T:
+        if module(c["slug"]) is None:
             continue
         allT = [T] + list(getattr(module(c["slug"]), "D", {}).values())
         cjk = "".join((e.get("zh") or "") + (e.get("ko") or "") for t in allT for e in t.values())
@@ -332,10 +332,13 @@ def run(cols=None):
             src = ROOT / "designs" / c["slug"] / f"{slug}.svg"
             svg = src.read_text()
             Td = table(c["slug"], slug)
-            for lang in LANGS:
-                out, n = localize(svg, Td, lang)
+            outs = {lang: localize(svg, Td, lang) for lang in LANGS}
+            # a design is in every language or only in English: a visitor who picked a language must never lose a design
+            # (a language whose words are the same, like "Chicago", gets a copy)
+            anyn = any(n for _, n in outs.values())
+            for lang, (out, n) in outs.items():
                 dst = src.with_name(f"{slug}-{lang}.svg")
-                if n:
+                if anyn:
                     if not dst.exists() or dst.read_text() != out:
                         dst.write_text(out)
                     made += 1

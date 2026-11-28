@@ -1,0 +1,35 @@
+"""India: the Hindi and the dish names stay; the English lines are in each language."""
+from design_i18n import make
+
+T = make([
+    ("MAY YOUR HOME BE FULL OF LIGHT", "que seu lar se encha de luz", "que tu hogar se llene de luz", "que ta maison soit pleine de lumière",
+     "nawa'y mapuno ng liwanag ang tahanan mo", "chúc nhà bạn tràn ngập ánh sáng", "愿你家充满光明", "당신의 집에 빛이 가득하기를",
+     "пусть твой дом будет полон света", "ليمتلئ بيتك بالنور"),
+    ("NO RECIPE, JUST ANDAAZ", "sem receita, só andaaz", "sin receta, solo andaaz", "pas de recette, juste l'andaaz", "walang resipe, andaaz lang",
+     "không công thức, chỉ andaaz", "没有食谱，全凭感觉", "레시피 없이, 감으로", "без рецепта, на глазок", "بلا وصفة، بالعين فقط"),
+    ("It'snoticecream", "Não é sorvete", "No es helado", "Ce n'est pas de la glace", "Hindi ito ice cream", "Không phải kem đâu", "这不是冰淇淋",
+     "아이스크림 아니야", "Это не мороженое", "ليس آيس كريم"),
+    ("Vanilla", "Baunilha", "Vainilla", "Vanille", "Banilya", "Vani", "香草", "바닐라", "Ваниль", "فانيليا"),
+    ("IT'S DAL. IT'S ALWAYS DAL.", "é dal. é sempre dal.", "es dal. siempre es dal.", "c'est du dal. c'est toujours du dal.", "dal ito. laging dal.",
+     "là dal. lúc nào cũng là dal.", "是豆糊。永远是豆糊。", "달이야. 언제나 달이야.", "это дал. всегда дал.", "إنه دال. دائمًا دال."),
+    ("THE ANSWER IS ALWAYS YES", "a resposta é sempre sim", "la respuesta siempre es sí", "la réponse est toujours oui", "laging oo ang sagot",
+     "câu trả lời luôn là có", "答案永远是要", "대답은 언제나 예스", "ответ всегда «да»", "الجواب دائمًا نعم"),
+    ("MAA · MOM'S HOME COOKING", "maa · a comida da mamãe", "maa · la comida de mamá", "maa · la cuisine de maman", "maa · luto ni nanay",
+     "maa · cơm mẹ nấu", "maa · 妈妈的家常菜", "maa · 엄마의 집밥", "маа · мамина еда", "ماء · طبخ أمي"),
+    ("3 HOURS · WITH INTERVAL", "3 horas · com intervalo", "3 horas · con intermedio", "3 heures · avec entracte", "3 oras · may intermisyon",
+     "3 giờ · có giải lao", "3小时 · 含中场休息", "3시간 · 인터미션 포함", "3 часа · с антрактом", "3 ساعات · مع استراحة"),
+    ("BALCONY", "balcão", "balcón", "balcon", "balkonahe", "ban công", "楼座", "발코니석", "балкон", "شرفة"),
+    ("ROW F · 14", "fila f · 14", "fila f · 14", "rang f · 14", "hanay f · 14", "hàng f · 14", "F排 · 14", "F열 · 14", "ряд f · 14", "الصف F · 14"),
+    ("NOW SHOWING · HOUSE FULL", "em cartaz · lotado", "en cartelera · lleno", "à l'affiche · complet", "palabas na · puno na", "đang chiếu · hết vé",
+     "正在上映 · 满座", "상영 중 · 매진", "сейчас в кино · аншлаг", "يُعرض الآن · كامل العدد"),
+    ("TAJ MAHAL", "taj mahal", "taj mahal", "taj mahal", "taj mahal", "taj mahal", "泰姬陵", "타지마할", "тадж-махал", "تاج محل"),
+    ("AGRA · AT FIRST LIGHT", "agra · ao amanhecer", "agra · al amanecer", "agra · au petit jour", "agra · sa bukang-liwayway", "agra · lúc bình minh",
+     "阿格拉 · 晨曦初现", "아그라 · 새벽빛", "агра · на рассвете", "أغرا · مع أول ضوء"),
+    ("BACKWATERS · SLOW, GOLDEN DAYS", "remansos · dias lentos e dourados", "remansos · días lentos y dorados", "backwaters · jours lents et dorés",
+     "backwaters · mabagal at gintong mga araw", "vùng nước tĩnh · những ngày chậm và vàng", "回水 · 慢悠悠的金色时光", "백워터 · 느리고 황금빛 날들",
+     "заводи · медленные золотые дни", "المياه الراكدة · أيام بطيئة ذهبية"),
+    ("THREE WHISTLES & THE DAL IS DONE", "três apitos e o dal está pronto", "tres silbidos y el dal está listo", "trois sifflets et le dal est prêt",
+     "tatlong sipol at luto na ang dal", "ba tiếng còi là dal chín", "响三声，豆糊就好了", "휘슬 세 번이면 달 완성", "три свистка, и дал готов",
+     "ثلاث صفارات والدال جاهز"),
+])
+TITLE = {"taj-mahal": ["TAJ MAHAL"], "its-not-ice-cream": ["It'snoticecream"]}
