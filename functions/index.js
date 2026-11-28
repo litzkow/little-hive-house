@@ -31,6 +31,7 @@ const ads = lazy("./ads");
 const content = lazy("./content");
 const social = lazy("./social");
 const photoswap = lazy("./photoswap");
+const addon = lazy("./addon");
 
 const HTTPS_CODES = new Set(["cancelled", "unknown", "invalid-argument", "deadline-exceeded", "not-found", "already-exists",
   "permission-denied", "resource-exhausted", "failed-precondition", "aborted", "out-of-range", "unimplemented", "internal",
@@ -60,6 +61,11 @@ exports.orderPhotos = callable("orderPhotos", photoswap, null, { timeoutSeconds:
 exports.swapOrderPhoto = callable("swapOrderPhoto", photoswap, null, { timeoutSeconds: 300, memory: "1GiB" });
 exports.removeOrderPhoto = callable("removeOrderPhoto", photoswap, null, { timeoutSeconds: 300, memory: "1GiB" });
 // orderBySession may confirm the payment itself (before the webhook) and then builds the print sheet: give it room
+// the customer adds magnets to an order that's still waiting, when the owners allowed it (addon.js)
+exports.addOnStatus = callable("addOnStatus", addon);
+exports.addOnQuote = callable("addOnQuote", addon);
+exports.addOnCheckout = callable("addOnCheckout", addon, null, { timeoutSeconds: 120, memory: "512MiB" });
+exports.adminAllowAddOn = callable("adminAllowAddOn", addon);
 exports.orderBySession = callable("orderBySession", checkout, null, { timeoutSeconds: 120, memory: "1GiB" });
 exports.subscribe = callable("subscribe", pub);
 exports.unsubscribe = callable("unsubscribe", pub);

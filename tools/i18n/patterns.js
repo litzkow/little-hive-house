@@ -46,6 +46,9 @@ function date(s) {
 function n(x) { return x === "1" ? 1 : 2; }
 function tr(s) { return COL[s] || (window.LHH_I18N ? window.LHH_I18N.t(s) : s); }
 var PATTERNS = [
+  [/^(\d+) faiths · (\d+) designs · \$5 each$/, "$1 religiões · $2 modelos · $$5 cada"],
+  [/^(.+) · (\d+) faiths · (\d+) designs$/, function (_, a, k, d) { return tr(a) + " · " + k + " religiões · " + d + " modelos"; }],
+  [/^(\d+) designs · each in English, Português and Español · \$5 each$/, "$1 modelos · cada um em inglês, português e espanhol · $$5 cada"],
   [/^([\d,]+) ready-made designs for (your business|your wedding|your graduation|your party or event|your home)\. Tap one to change the colors and the words, add your (logo|photo) and see it right away\.$/, function (_, n, w, x) { return n.replace(/,/g, ".") + " designs prontos para " + { "your business": "a sua empresa", "your wedding": "o seu casamento", "your graduation": "a sua formatura", "your party or event": "a sua festa ou evento", "your home": "a sua casa" }[w] + ". Toque em um para mudar as cores e os textos, pôr " + (x === "logo" ? "o seu logo" : "a sua foto") + " e ver na hora."; }],
   [/^(\d+) kinds · ([\d,]+) designs$/, function (_, k, n) { return k + " tipos · " + n.replace(/,/g, ".") + " designs"; }],
   [/^(\d+) (magnets?) · \$([\d.]+)(?: \(\$([\d.]+) each\))?$/, function (_, n, m, p, e) { return n + (n === "1" ? " ímã" : " ímãs") + " · $" + p + (e ? " ($" + e + " cada)" : ""); }],

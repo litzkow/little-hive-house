@@ -6503,6 +6503,2742 @@
    "collection": "summer",
    "collectionName": "Summer",
    "price": 5
+  },
+  "faith-christian/the-lord-is-my-shepherd": {
+   "title": "The Lord is my shepherd",
+   "collection": "faith-christian",
+   "collectionName": "Christian",
+   "price": 5
+  },
+  "faith-christian/the-lord-is-my-shepherd-pt": {
+   "title": "O Senhor é o meu pastor · Português",
+   "collection": "faith-christian",
+   "collectionName": "Christian",
+   "price": 5
+  },
+  "faith-christian/the-lord-is-my-shepherd-es": {
+   "title": "El Señor es mi pastor · Español",
+   "collection": "faith-christian",
+   "collectionName": "Christian",
+   "price": 5
+  },
+  "faith-christian/a-lamp-unto-my-feet": {
+   "title": "Thy word is a lamp unto my feet",
+   "collection": "faith-christian",
+   "collectionName": "Christian",
+   "price": 5
+  },
+  "faith-christian/a-lamp-unto-my-feet-pt": {
+   "title": "Lâmpada para os meus pés é a tua palavra · Português",
+   "collection": "faith-christian",
+   "collectionName": "Christian",
+   "price": 5
+  },
+  "faith-christian/a-lamp-unto-my-feet-es": {
+   "title": "Lámpara es a mis pies tu palabra · Español",
+   "collection": "faith-christian",
+   "collectionName": "Christian",
+   "price": 5
+  },
+  "faith-christian/be-strong-and-courageous": {
+   "title": "Be strong & courageous",
+   "collection": "faith-christian",
+   "collectionName": "Christian",
+   "price": 5
+  },
+  "faith-christian/be-strong-and-courageous-pt": {
+   "title": "Seja forte e corajoso · Português",
+   "collection": "faith-christian",
+   "collectionName": "Christian",
+   "price": 5
+  },
+  "faith-christian/be-strong-and-courageous-es": {
+   "title": "Esfuérzate y sé valiente · Español",
+   "collection": "faith-christian",
+   "collectionName": "Christian",
+   "price": 5
+  },
+  "faith-christian/for-god-so-loved-the-world": {
+   "title": "For God so loved the world",
+   "collection": "faith-christian",
+   "collectionName": "Christian",
+   "price": 5
+  },
+  "faith-christian/for-god-so-loved-the-world-pt": {
+   "title": "Porque Deus amou o mundo · Português",
+   "collection": "faith-christian",
+   "collectionName": "Christian",
+   "price": 5
+  },
+  "faith-christian/for-god-so-loved-the-world-es": {
+   "title": "Porque de tal manera amó Dios al mundo · Español",
+   "collection": "faith-christian",
+   "collectionName": "Christian",
+   "price": 5
+  },
+  "faith-christian/rejoice-in-the-lord": {
+   "title": "Rejoice in the Lord always",
+   "collection": "faith-christian",
+   "collectionName": "Christian",
+   "price": 5
+  },
+  "faith-christian/rejoice-in-the-lord-pt": {
+   "title": "Alegrai-vos sempre no Senhor · Português",
+   "collection": "faith-christian",
+   "collectionName": "Christian",
+   "price": 5
+  },
+  "faith-christian/rejoice-in-the-lord-es": {
+   "title": "Regocijaos en el Señor siempre · Español",
+   "collection": "faith-christian",
+   "collectionName": "Christian",
+   "price": 5
+  },
+  "faith-christian/i-can-do-all-things": {
+   "title": "I can do all things",
+   "collection": "faith-christian",
+   "collectionName": "Christian",
+   "price": 5
+  },
+  "faith-christian/i-can-do-all-things-pt": {
+   "title": "Tudo posso · Português",
+   "collection": "faith-christian",
+   "collectionName": "Christian",
+   "price": 5
+  },
+  "faith-christian/i-can-do-all-things-es": {
+   "title": "Todo lo puedo · Español",
+   "collection": "faith-christian",
+   "collectionName": "Christian",
+   "price": 5
+  },
+  "faith-christian/be-still-and-know": {
+   "title": "Be still",
+   "collection": "faith-christian",
+   "collectionName": "Christian",
+   "price": 5
+  },
+  "faith-christian/be-still-and-know-pt": {
+   "title": "Aquietai-vos · Português",
+   "collection": "faith-christian",
+   "collectionName": "Christian",
+   "price": 5
+  },
+  "faith-christian/be-still-and-know-es": {
+   "title": "Estad quietos · Español",
+   "collection": "faith-christian",
+   "collectionName": "Christian",
+   "price": 5
+  },
+  "faith-christian/as-for-me-and-my-house": {
+   "title": "As for me and my house",
+   "collection": "faith-christian",
+   "collectionName": "Christian",
+   "price": 5
+  },
+  "faith-christian/as-for-me-and-my-house-pt": {
+   "title": "Eu e a minha casa · Português",
+   "collection": "faith-christian",
+   "collectionName": "Christian",
+   "price": 5
+  },
+  "faith-christian/as-for-me-and-my-house-es": {
+   "title": "Yo y mi casa · Español",
+   "collection": "faith-christian",
+   "collectionName": "Christian",
+   "price": 5
+  },
+  "faith-christian/this-is-the-day": {
+   "title": "This is the day",
+   "collection": "faith-christian",
+   "collectionName": "Christian",
+   "price": 5
+  },
+  "faith-christian/this-is-the-day-pt": {
+   "title": "Este é o dia · Português",
+   "collection": "faith-christian",
+   "collectionName": "Christian",
+   "price": 5
+  },
+  "faith-christian/this-is-the-day-es": {
+   "title": "Este es el día · Español",
+   "collection": "faith-christian",
+   "collectionName": "Christian",
+   "price": 5
+  },
+  "faith-christian/love-never-fails": {
+   "title": "Love never fails",
+   "collection": "faith-christian",
+   "collectionName": "Christian",
+   "price": 5
+  },
+  "faith-christian/love-never-fails-pt": {
+   "title": "O amor nunca falha · Português",
+   "collection": "faith-christian",
+   "collectionName": "Christian",
+   "price": 5
+  },
+  "faith-christian/love-never-fails-es": {
+   "title": "El amor nunca deja de ser · Español",
+   "collection": "faith-christian",
+   "collectionName": "Christian",
+   "price": 5
+  },
+  "faith-christian/faith-hope-love": {
+   "title": "faith hope love",
+   "collection": "faith-christian",
+   "collectionName": "Christian",
+   "price": 5
+  },
+  "faith-christian/faith-hope-love-pt": {
+   "title": "fé esperança amor · Português",
+   "collection": "faith-christian",
+   "collectionName": "Christian",
+   "price": 5
+  },
+  "faith-christian/faith-hope-love-es": {
+   "title": "fe esperanza amor · Español",
+   "collection": "faith-christian",
+   "collectionName": "Christian",
+   "price": 5
+  },
+  "faith-christian/give-thanks": {
+   "title": "Give thanks to the Lord",
+   "collection": "faith-christian",
+   "collectionName": "Christian",
+   "price": 5
+  },
+  "faith-christian/give-thanks-pt": {
+   "title": "Louvai ao Senhor · Português",
+   "collection": "faith-christian",
+   "collectionName": "Christian",
+   "price": 5
+  },
+  "faith-christian/give-thanks-es": {
+   "title": "Alabad al Señor · Español",
+   "collection": "faith-christian",
+   "collectionName": "Christian",
+   "price": 5
+  },
+  "faith-christian/in-the-beginning-was-the-word": {
+   "title": "In the beginning was the Word",
+   "collection": "faith-christian",
+   "collectionName": "Christian",
+   "price": 5
+  },
+  "faith-christian/in-the-beginning-was-the-word-pt": {
+   "title": "No princípio era o Verbo · Português",
+   "collection": "faith-christian",
+   "collectionName": "Christian",
+   "price": 5
+  },
+  "faith-christian/in-the-beginning-was-the-word-es": {
+   "title": "En el principio era el Verbo · Español",
+   "collection": "faith-christian",
+   "collectionName": "Christian",
+   "price": 5
+  },
+  "faith-christian/the-joy-of-the-lord": {
+   "title": "The joy of the Lord",
+   "collection": "faith-christian",
+   "collectionName": "Christian",
+   "price": 5
+  },
+  "faith-christian/the-joy-of-the-lord-pt": {
+   "title": "A alegria do Senhor · Português",
+   "collection": "faith-christian",
+   "collectionName": "Christian",
+   "price": 5
+  },
+  "faith-christian/the-joy-of-the-lord-es": {
+   "title": "El gozo del Señor · Español",
+   "collection": "faith-christian",
+   "collectionName": "Christian",
+   "price": 5
+  },
+  "faith-christian/god-is-love": {
+   "title": "God is love",
+   "collection": "faith-christian",
+   "collectionName": "Christian",
+   "price": 5
+  },
+  "faith-christian/god-is-love-pt": {
+   "title": "Deus é amor · Português",
+   "collection": "faith-christian",
+   "collectionName": "Christian",
+   "price": 5
+  },
+  "faith-christian/god-is-love-es": {
+   "title": "Dios es amor · Español",
+   "collection": "faith-christian",
+   "collectionName": "Christian",
+   "price": 5
+  },
+  "faith-christian/trust-in-the-lord": {
+   "title": "Trust in the Lord with all thine heart",
+   "collection": "faith-christian",
+   "collectionName": "Christian",
+   "price": 5
+  },
+  "faith-christian/trust-in-the-lord-pt": {
+   "title": "Confia no Senhor de todo o teu coração · Português",
+   "collection": "faith-christian",
+   "collectionName": "Christian",
+   "price": 5
+  },
+  "faith-christian/trust-in-the-lord-es": {
+   "title": "Fíate del Señor de todo tu corazón · Español",
+   "collection": "faith-christian",
+   "collectionName": "Christian",
+   "price": 5
+  },
+  "faith-christian/the-lord-bless-thee": {
+   "title": "The Lord bless thee",
+   "collection": "faith-christian",
+   "collectionName": "Christian",
+   "price": 5
+  },
+  "faith-christian/the-lord-bless-thee-pt": {
+   "title": "O Senhor te abençoe · Português",
+   "collection": "faith-christian",
+   "collectionName": "Christian",
+   "price": 5
+  },
+  "faith-christian/the-lord-bless-thee-es": {
+   "title": "El Señor te bendiga · Español",
+   "collection": "faith-christian",
+   "collectionName": "Christian",
+   "price": 5
+  },
+  "faith-jewish/shalom": {
+   "title": "Shalom",
+   "collection": "faith-jewish",
+   "collectionName": "Jewish",
+   "price": 5
+  },
+  "faith-jewish/shalom-pt": {
+   "title": "Shalom · Português",
+   "collection": "faith-jewish",
+   "collectionName": "Jewish",
+   "price": 5
+  },
+  "faith-jewish/shalom-es": {
+   "title": "Shalom · Español",
+   "collection": "faith-jewish",
+   "collectionName": "Jewish",
+   "price": 5
+  },
+  "faith-jewish/shabbat-shalom": {
+   "title": "Shabbat Shalom",
+   "collection": "faith-jewish",
+   "collectionName": "Jewish",
+   "price": 5
+  },
+  "faith-jewish/shabbat-shalom-pt": {
+   "title": "Shabat Shalom · Português",
+   "collection": "faith-jewish",
+   "collectionName": "Jewish",
+   "price": 5
+  },
+  "faith-jewish/shabbat-shalom-es": {
+   "title": "Shabat Shalom · Español",
+   "collection": "faith-jewish",
+   "collectionName": "Jewish",
+   "price": 5
+  },
+  "faith-jewish/lchaim": {
+   "title": "L'chaim!",
+   "collection": "faith-jewish",
+   "collectionName": "Jewish",
+   "price": 5
+  },
+  "faith-jewish/lchaim-pt": {
+   "title": "L'chaim! · Português",
+   "collection": "faith-jewish",
+   "collectionName": "Jewish",
+   "price": 5
+  },
+  "faith-jewish/lchaim-es": {
+   "title": "¡L'jaim! · Español",
+   "collection": "faith-jewish",
+   "collectionName": "Jewish",
+   "price": 5
+  },
+  "faith-jewish/shema-yisrael": {
+   "title": "Hear, O Israel",
+   "collection": "faith-jewish",
+   "collectionName": "Jewish",
+   "price": 5
+  },
+  "faith-jewish/shema-yisrael-pt": {
+   "title": "Ouve, Israel · Português",
+   "collection": "faith-jewish",
+   "collectionName": "Jewish",
+   "price": 5
+  },
+  "faith-jewish/shema-yisrael-es": {
+   "title": "Oye, Israel · Español",
+   "collection": "faith-jewish",
+   "collectionName": "Jewish",
+   "price": 5
+  },
+  "faith-jewish/mazel-tov": {
+   "title": "Mazel Tov!",
+   "collection": "faith-jewish",
+   "collectionName": "Jewish",
+   "price": 5
+  },
+  "faith-jewish/mazel-tov-pt": {
+   "title": "Mazel Tov! · Português",
+   "collection": "faith-jewish",
+   "collectionName": "Jewish",
+   "price": 5
+  },
+  "faith-jewish/mazel-tov-es": {
+   "title": "Mazel Tov! · Español",
+   "collection": "faith-jewish",
+   "collectionName": "Jewish",
+   "price": 5
+  },
+  "faith-jewish/baruch-haba": {
+   "title": "Baruch Haba",
+   "collection": "faith-jewish",
+   "collectionName": "Jewish",
+   "price": 5
+  },
+  "faith-jewish/baruch-haba-pt": {
+   "title": "Baruch Haba · Português",
+   "collection": "faith-jewish",
+   "collectionName": "Jewish",
+   "price": 5
+  },
+  "faith-jewish/baruch-haba-es": {
+   "title": "Baruj Habá · Español",
+   "collection": "faith-jewish",
+   "collectionName": "Jewish",
+   "price": 5
+  },
+  "faith-jewish/happy-hanukkah": {
+   "title": "Happy Hanukkah",
+   "collection": "faith-jewish",
+   "collectionName": "Jewish",
+   "price": 5
+  },
+  "faith-jewish/happy-hanukkah-pt": {
+   "title": "Feliz Chanuká · Português",
+   "collection": "faith-jewish",
+   "collectionName": "Jewish",
+   "price": 5
+  },
+  "faith-jewish/happy-hanukkah-es": {
+   "title": "Feliz Janucá · Español",
+   "collection": "faith-jewish",
+   "collectionName": "Jewish",
+   "price": 5
+  },
+  "faith-jewish/shanah-tovah": {
+   "title": "Shanah Tovah",
+   "collection": "faith-jewish",
+   "collectionName": "Jewish",
+   "price": 5
+  },
+  "faith-jewish/shanah-tovah-pt": {
+   "title": "Shaná Tová · Português",
+   "collection": "faith-jewish",
+   "collectionName": "Jewish",
+   "price": 5
+  },
+  "faith-jewish/shanah-tovah-es": {
+   "title": "Shaná Tová · Español",
+   "collection": "faith-jewish",
+   "collectionName": "Jewish",
+   "price": 5
+  },
+  "faith-jewish/tikkun-olam": {
+   "title": "Tikkun Olam",
+   "collection": "faith-jewish",
+   "collectionName": "Jewish",
+   "price": 5
+  },
+  "faith-jewish/tikkun-olam-pt": {
+   "title": "Tikun Olam · Português",
+   "collection": "faith-jewish",
+   "collectionName": "Jewish",
+   "price": 5
+  },
+  "faith-jewish/tikkun-olam-es": {
+   "title": "Tikún Olam · Español",
+   "collection": "faith-jewish",
+   "collectionName": "Jewish",
+   "price": 5
+  },
+  "faith-jewish/hinei-ma-tov": {
+   "title": "How good and pleasant",
+   "collection": "faith-jewish",
+   "collectionName": "Jewish",
+   "price": 5
+  },
+  "faith-jewish/hinei-ma-tov-pt": {
+   "title": "Como é bom e agradável · Português",
+   "collection": "faith-jewish",
+   "collectionName": "Jewish",
+   "price": 5
+  },
+  "faith-jewish/hinei-ma-tov-es": {
+   "title": "Qué bueno y delicioso · Español",
+   "collection": "faith-jewish",
+   "collectionName": "Jewish",
+   "price": 5
+  },
+  "faith-jewish/love-your-neighbor": {
+   "title": "Love your neighbor as yourself",
+   "collection": "faith-jewish",
+   "collectionName": "Jewish",
+   "price": 5
+  },
+  "faith-jewish/love-your-neighbor-pt": {
+   "title": "Ama o teu próximo como a ti mesmo · Português",
+   "collection": "faith-jewish",
+   "collectionName": "Jewish",
+   "price": 5
+  },
+  "faith-jewish/love-your-neighbor-es": {
+   "title": "Ama a tu prójimo como a ti mismo · Español",
+   "collection": "faith-jewish",
+   "collectionName": "Jewish",
+   "price": 5
+  },
+  "faith-jewish/yevarechecha": {
+   "title": "May the Lord bless you",
+   "collection": "faith-jewish",
+   "collectionName": "Jewish",
+   "price": 5
+  },
+  "faith-jewish/yevarechecha-pt": {
+   "title": "O Senhor te abençoe · Português",
+   "collection": "faith-jewish",
+   "collectionName": "Jewish",
+   "price": 5
+  },
+  "faith-jewish/yevarechecha-es": {
+   "title": "El Señor te bendiga · Español",
+   "collection": "faith-jewish",
+   "collectionName": "Jewish",
+   "price": 5
+  },
+  "faith-jewish/chai": {
+   "title": "Chai",
+   "collection": "faith-jewish",
+   "collectionName": "Jewish",
+   "price": 5
+  },
+  "faith-jewish/chai-pt": {
+   "title": "Chai · Português",
+   "collection": "faith-jewish",
+   "collectionName": "Jewish",
+   "price": 5
+  },
+  "faith-jewish/chai-es": {
+   "title": "Jai · Español",
+   "collection": "faith-jewish",
+   "collectionName": "Jewish",
+   "price": 5
+  },
+  "faith-jewish/let-there-be-light": {
+   "title": "Let there be light",
+   "collection": "faith-jewish",
+   "collectionName": "Jewish",
+   "price": 5
+  },
+  "faith-jewish/let-there-be-light-pt": {
+   "title": "Haja luz · Português",
+   "collection": "faith-jewish",
+   "collectionName": "Jewish",
+   "price": 5
+  },
+  "faith-jewish/let-there-be-light-es": {
+   "title": "Sea la luz · Español",
+   "collection": "faith-jewish",
+   "collectionName": "Jewish",
+   "price": 5
+  },
+  "faith-jewish/bless-this-home": {
+   "title": "Bless this home",
+   "collection": "faith-jewish",
+   "collectionName": "Jewish",
+   "price": 5
+  },
+  "faith-jewish/bless-this-home-pt": {
+   "title": "Abençoe este lar · Português",
+   "collection": "faith-jewish",
+   "collectionName": "Jewish",
+   "price": 5
+  },
+  "faith-jewish/bless-this-home-es": {
+   "title": "Bendice este hogar · Español",
+   "collection": "faith-jewish",
+   "collectionName": "Jewish",
+   "price": 5
+  },
+  "faith-islamic/bismillah": {
+   "title": "Bismillah",
+   "collection": "faith-islamic",
+   "collectionName": "Muslim",
+   "price": 5
+  },
+  "faith-islamic/bismillah-pt": {
+   "title": "Bismillah · Português",
+   "collection": "faith-islamic",
+   "collectionName": "Muslim",
+   "price": 5
+  },
+  "faith-islamic/bismillah-es": {
+   "title": "Bismillah · Español",
+   "collection": "faith-islamic",
+   "collectionName": "Muslim",
+   "price": 5
+  },
+  "faith-islamic/assalamu-alaikum": {
+   "title": "Assalamu Alaikum",
+   "collection": "faith-islamic",
+   "collectionName": "Muslim",
+   "price": 5
+  },
+  "faith-islamic/assalamu-alaikum-pt": {
+   "title": "Assalamu Alaikum · Português",
+   "collection": "faith-islamic",
+   "collectionName": "Muslim",
+   "price": 5
+  },
+  "faith-islamic/assalamu-alaikum-es": {
+   "title": "Assalamu Alaikum · Español",
+   "collection": "faith-islamic",
+   "collectionName": "Muslim",
+   "price": 5
+  },
+  "faith-islamic/alhamdulillah": {
+   "title": "Alhamdulillah",
+   "collection": "faith-islamic",
+   "collectionName": "Muslim",
+   "price": 5
+  },
+  "faith-islamic/alhamdulillah-pt": {
+   "title": "Alhamdulillah · Português",
+   "collection": "faith-islamic",
+   "collectionName": "Muslim",
+   "price": 5
+  },
+  "faith-islamic/alhamdulillah-es": {
+   "title": "Alhamdulillah · Español",
+   "collection": "faith-islamic",
+   "collectionName": "Muslim",
+   "price": 5
+  },
+  "faith-islamic/subhanallah": {
+   "title": "SubhanAllah",
+   "collection": "faith-islamic",
+   "collectionName": "Muslim",
+   "price": 5
+  },
+  "faith-islamic/subhanallah-pt": {
+   "title": "SubhanAllah · Português",
+   "collection": "faith-islamic",
+   "collectionName": "Muslim",
+   "price": 5
+  },
+  "faith-islamic/subhanallah-es": {
+   "title": "SubhanAllah · Español",
+   "collection": "faith-islamic",
+   "collectionName": "Muslim",
+   "price": 5
+  },
+  "faith-islamic/inshallah": {
+   "title": "InshaAllah",
+   "collection": "faith-islamic",
+   "collectionName": "Muslim",
+   "price": 5
+  },
+  "faith-islamic/inshallah-pt": {
+   "title": "InshaAllah · Português",
+   "collection": "faith-islamic",
+   "collectionName": "Muslim",
+   "price": 5
+  },
+  "faith-islamic/inshallah-es": {
+   "title": "InshaAllah · Español",
+   "collection": "faith-islamic",
+   "collectionName": "Muslim",
+   "price": 5
+  },
+  "faith-islamic/mashallah": {
+   "title": "MashaAllah",
+   "collection": "faith-islamic",
+   "collectionName": "Muslim",
+   "price": 5
+  },
+  "faith-islamic/mashallah-pt": {
+   "title": "MashaAllah · Português",
+   "collection": "faith-islamic",
+   "collectionName": "Muslim",
+   "price": 5
+  },
+  "faith-islamic/mashallah-es": {
+   "title": "MashaAllah · Español",
+   "collection": "faith-islamic",
+   "collectionName": "Muslim",
+   "price": 5
+  },
+  "faith-islamic/ramadan-kareem": {
+   "title": "Ramadan Kareem",
+   "collection": "faith-islamic",
+   "collectionName": "Muslim",
+   "price": 5
+  },
+  "faith-islamic/ramadan-kareem-pt": {
+   "title": "Ramadã Kareem · Português",
+   "collection": "faith-islamic",
+   "collectionName": "Muslim",
+   "price": 5
+  },
+  "faith-islamic/ramadan-kareem-es": {
+   "title": "Ramadán Karim · Español",
+   "collection": "faith-islamic",
+   "collectionName": "Muslim",
+   "price": 5
+  },
+  "faith-islamic/eid-mubarak": {
+   "title": "Eid Mubarak",
+   "collection": "faith-islamic",
+   "collectionName": "Muslim",
+   "price": 5
+  },
+  "faith-islamic/eid-mubarak-pt": {
+   "title": "Eid Mubarak · Português",
+   "collection": "faith-islamic",
+   "collectionName": "Muslim",
+   "price": 5
+  },
+  "faith-islamic/eid-mubarak-es": {
+   "title": "Eid Mubarak · Español",
+   "collection": "faith-islamic",
+   "collectionName": "Muslim",
+   "price": 5
+  },
+  "faith-islamic/with-hardship-comes-ease": {
+   "title": "With hardship comes ease",
+   "collection": "faith-islamic",
+   "collectionName": "Muslim",
+   "price": 5
+  },
+  "faith-islamic/with-hardship-comes-ease-pt": {
+   "title": "Com a dificuldade vem a facilidade · Português",
+   "collection": "faith-islamic",
+   "collectionName": "Muslim",
+   "price": 5
+  },
+  "faith-islamic/with-hardship-comes-ease-es": {
+   "title": "Con la dificultad viene la facilidad · Español",
+   "collection": "faith-islamic",
+   "collectionName": "Muslim",
+   "price": 5
+  },
+  "faith-islamic/he-is-with-you": {
+   "title": "He is with you wherever you are",
+   "collection": "faith-islamic",
+   "collectionName": "Muslim",
+   "price": 5
+  },
+  "faith-islamic/he-is-with-you-pt": {
+   "title": "Ele está contigo onde quer que estejas · Português",
+   "collection": "faith-islamic",
+   "collectionName": "Muslim",
+   "price": 5
+  },
+  "faith-islamic/he-is-with-you-es": {
+   "title": "Él está contigo dondequiera que estés · Español",
+   "collection": "faith-islamic",
+   "collectionName": "Muslim",
+   "price": 5
+  },
+  "faith-islamic/god-is-with-the-patient": {
+   "title": "God is with the patient",
+   "collection": "faith-islamic",
+   "collectionName": "Muslim",
+   "price": 5
+  },
+  "faith-islamic/god-is-with-the-patient-pt": {
+   "title": "Deus está com os pacientes · Português",
+   "collection": "faith-islamic",
+   "collectionName": "Muslim",
+   "price": 5
+  },
+  "faith-islamic/god-is-with-the-patient-es": {
+   "title": "Dios está con los pacientes · Español",
+   "collection": "faith-islamic",
+   "collectionName": "Muslim",
+   "price": 5
+  },
+  "faith-islamic/remember-me": {
+   "title": "Remember Me I will remember you",
+   "collection": "faith-islamic",
+   "collectionName": "Muslim",
+   "price": 5
+  },
+  "faith-islamic/remember-me-pt": {
+   "title": "Lembrai-vos de Mim e Eu Me lembrarei de vós · Português",
+   "collection": "faith-islamic",
+   "collectionName": "Muslim",
+   "price": 5
+  },
+  "faith-islamic/remember-me-es": {
+   "title": "Acordaos de Mí y Yo me acordaré de vosotros · Español",
+   "collection": "faith-islamic",
+   "collectionName": "Muslim",
+   "price": 5
+  },
+  "faith-islamic/god-is-the-light": {
+   "title": "God is the Light",
+   "collection": "faith-islamic",
+   "collectionName": "Muslim",
+   "price": 5
+  },
+  "faith-islamic/god-is-the-light-pt": {
+   "title": "Deus é a Luz · Português",
+   "collection": "faith-islamic",
+   "collectionName": "Muslim",
+   "price": 5
+  },
+  "faith-islamic/god-is-the-light-es": {
+   "title": "Dios es la Luz · Español",
+   "collection": "faith-islamic",
+   "collectionName": "Muslim",
+   "price": 5
+  },
+  "faith-islamic/bless-this-home": {
+   "title": "Bless this home",
+   "collection": "faith-islamic",
+   "collectionName": "Muslim",
+   "price": 5
+  },
+  "faith-islamic/bless-this-home-pt": {
+   "title": "Abençoa este lar · Português",
+   "collection": "faith-islamic",
+   "collectionName": "Muslim",
+   "price": 5
+  },
+  "faith-islamic/bless-this-home-es": {
+   "title": "Bendice este hogar · Español",
+   "collection": "faith-islamic",
+   "collectionName": "Muslim",
+   "price": 5
+  },
+  "faith-islamic/my-mercy": {
+   "title": "My mercy embraces all things",
+   "collection": "faith-islamic",
+   "collectionName": "Muslim",
+   "price": 5
+  },
+  "faith-islamic/my-mercy-pt": {
+   "title": "Minha misericórdia abrange todas as coisas · Português",
+   "collection": "faith-islamic",
+   "collectionName": "Muslim",
+   "price": 5
+  },
+  "faith-islamic/my-mercy-es": {
+   "title": "Mi misericordia abarca todas las cosas · Español",
+   "collection": "faith-islamic",
+   "collectionName": "Muslim",
+   "price": 5
+  },
+  "faith-hindu/om-shanti": {
+   "title": "Om Shanti",
+   "collection": "faith-hindu",
+   "collectionName": "Hindu",
+   "price": 5
+  },
+  "faith-hindu/om-shanti-pt": {
+   "title": "Om Shanti · Português",
+   "collection": "faith-hindu",
+   "collectionName": "Hindu",
+   "price": 5
+  },
+  "faith-hindu/om-shanti-es": {
+   "title": "Om Shanti · Español",
+   "collection": "faith-hindu",
+   "collectionName": "Hindu",
+   "price": 5
+  },
+  "faith-hindu/om": {
+   "title": "Om",
+   "collection": "faith-hindu",
+   "collectionName": "Hindu",
+   "price": 5
+  },
+  "faith-hindu/om-pt": {
+   "title": "Om · Português",
+   "collection": "faith-hindu",
+   "collectionName": "Hindu",
+   "price": 5
+  },
+  "faith-hindu/om-es": {
+   "title": "Om · Español",
+   "collection": "faith-hindu",
+   "collectionName": "Hindu",
+   "price": 5
+  },
+  "faith-hindu/lead-me-to-light": {
+   "title": "Lead me from darkness to light",
+   "collection": "faith-hindu",
+   "collectionName": "Hindu",
+   "price": 5
+  },
+  "faith-hindu/lead-me-to-light-pt": {
+   "title": "Conduz-me das trevas à luz · Português",
+   "collection": "faith-hindu",
+   "collectionName": "Hindu",
+   "price": 5
+  },
+  "faith-hindu/lead-me-to-light-es": {
+   "title": "Guíame de la oscuridad a la luz · Español",
+   "collection": "faith-hindu",
+   "collectionName": "Hindu",
+   "price": 5
+  },
+  "faith-hindu/namaste": {
+   "title": "Namaste",
+   "collection": "faith-hindu",
+   "collectionName": "Hindu",
+   "price": 5
+  },
+  "faith-hindu/namaste-pt": {
+   "title": "Namastê · Português",
+   "collection": "faith-hindu",
+   "collectionName": "Hindu",
+   "price": 5
+  },
+  "faith-hindu/namaste-es": {
+   "title": "Namasté · Español",
+   "collection": "faith-hindu",
+   "collectionName": "Hindu",
+   "price": 5
+  },
+  "faith-hindu/happy-diwali": {
+   "title": "Happy Diwali",
+   "collection": "faith-hindu",
+   "collectionName": "Hindu",
+   "price": 5
+  },
+  "faith-hindu/happy-diwali-pt": {
+   "title": "Feliz Diwali · Português",
+   "collection": "faith-hindu",
+   "collectionName": "Hindu",
+   "price": 5
+  },
+  "faith-hindu/happy-diwali-es": {
+   "title": "Feliz Diwali · Español",
+   "collection": "faith-hindu",
+   "collectionName": "Hindu",
+   "price": 5
+  },
+  "faith-hindu/the-world-is-one-family": {
+   "title": "The world is one family",
+   "collection": "faith-hindu",
+   "collectionName": "Hindu",
+   "price": 5
+  },
+  "faith-hindu/the-world-is-one-family-pt": {
+   "title": "O mundo é uma só família · Português",
+   "collection": "faith-hindu",
+   "collectionName": "Hindu",
+   "price": 5
+  },
+  "faith-hindu/the-world-is-one-family-es": {
+   "title": "El mundo es una sola familia · Español",
+   "collection": "faith-hindu",
+   "collectionName": "Hindu",
+   "price": 5
+  },
+  "faith-hindu/do-your-duty": {
+   "title": "Do your duty",
+   "collection": "faith-hindu",
+   "collectionName": "Hindu",
+   "price": 5
+  },
+  "faith-hindu/do-your-duty-pt": {
+   "title": "Cumpra o seu dever · Português",
+   "collection": "faith-hindu",
+   "collectionName": "Hindu",
+   "price": 5
+  },
+  "faith-hindu/do-your-duty-es": {
+   "title": "Cumple tu deber · Español",
+   "collection": "faith-hindu",
+   "collectionName": "Hindu",
+   "price": 5
+  },
+  "faith-hindu/the-soul-is-never-born": {
+   "title": "The soul is never born",
+   "collection": "faith-hindu",
+   "collectionName": "Hindu",
+   "price": 5
+  },
+  "faith-hindu/the-soul-is-never-born-pt": {
+   "title": "A alma nunca nasce · Português",
+   "collection": "faith-hindu",
+   "collectionName": "Hindu",
+   "price": 5
+  },
+  "faith-hindu/the-soul-is-never-born-es": {
+   "title": "El alma nunca nace · Español",
+   "collection": "faith-hindu",
+   "collectionName": "Hindu",
+   "price": 5
+  },
+  "faith-hindu/truth-alone-triumphs": {
+   "title": "Truth alone triumphs",
+   "collection": "faith-hindu",
+   "collectionName": "Hindu",
+   "price": 5
+  },
+  "faith-hindu/truth-alone-triumphs-pt": {
+   "title": "Só a verdade triunfa · Português",
+   "collection": "faith-hindu",
+   "collectionName": "Hindu",
+   "price": 5
+  },
+  "faith-hindu/truth-alone-triumphs-es": {
+   "title": "Solo la verdad triunfa · Español",
+   "collection": "faith-hindu",
+   "collectionName": "Hindu",
+   "price": 5
+  },
+  "faith-hindu/shubh-labh": {
+   "title": "Shubh Labh",
+   "collection": "faith-hindu",
+   "collectionName": "Hindu",
+   "price": 5
+  },
+  "faith-hindu/shubh-labh-pt": {
+   "title": "Shubh Labh · Português",
+   "collection": "faith-hindu",
+   "collectionName": "Hindu",
+   "price": 5
+  },
+  "faith-hindu/shubh-labh-es": {
+   "title": "Shubh Labh · Español",
+   "collection": "faith-hindu",
+   "collectionName": "Hindu",
+   "price": 5
+  },
+  "faith-hindu/the-guest-is-god": {
+   "title": "The guest is God",
+   "collection": "faith-hindu",
+   "collectionName": "Hindu",
+   "price": 5
+  },
+  "faith-hindu/the-guest-is-god-pt": {
+   "title": "O hóspede é Deus · Português",
+   "collection": "faith-hindu",
+   "collectionName": "Hindu",
+   "price": 5
+  },
+  "faith-hindu/the-guest-is-god-es": {
+   "title": "El huésped es Dios · Español",
+   "collection": "faith-hindu",
+   "collectionName": "Hindu",
+   "price": 5
+  },
+  "faith-hindu/happy-holi": {
+   "title": "Happy Holi",
+   "collection": "faith-hindu",
+   "collectionName": "Hindu",
+   "price": 5
+  },
+  "faith-hindu/happy-holi-pt": {
+   "title": "Feliz Holi · Português",
+   "collection": "faith-hindu",
+   "collectionName": "Hindu",
+   "price": 5
+  },
+  "faith-hindu/happy-holi-es": {
+   "title": "Feliz Holi · Español",
+   "collection": "faith-hindu",
+   "collectionName": "Hindu",
+   "price": 5
+  },
+  "faith-hindu/may-all-be-happy": {
+   "title": "May all beings be happy",
+   "collection": "faith-hindu",
+   "collectionName": "Hindu",
+   "price": 5
+  },
+  "faith-hindu/may-all-be-happy-pt": {
+   "title": "Que todos os seres sejam felizes · Português",
+   "collection": "faith-hindu",
+   "collectionName": "Hindu",
+   "price": 5
+  },
+  "faith-hindu/may-all-be-happy-es": {
+   "title": "Que todos los seres sean felices · Español",
+   "collection": "faith-hindu",
+   "collectionName": "Hindu",
+   "price": 5
+  },
+  "faith-hindu/lift-yourself-up": {
+   "title": "Lift yourself up",
+   "collection": "faith-hindu",
+   "collectionName": "Hindu",
+   "price": 5
+  },
+  "faith-hindu/lift-yourself-up-pt": {
+   "title": "Eleve-se · Português",
+   "collection": "faith-hindu",
+   "collectionName": "Hindu",
+   "price": 5
+  },
+  "faith-hindu/lift-yourself-up-es": {
+   "title": "Elévate · Español",
+   "collection": "faith-hindu",
+   "collectionName": "Hindu",
+   "price": 5
+  },
+  "faith-hindu/jai-shri-krishna": {
+   "title": "Jai Shri Krishna",
+   "collection": "faith-hindu",
+   "collectionName": "Hindu",
+   "price": 5
+  },
+  "faith-hindu/jai-shri-krishna-pt": {
+   "title": "Jai Shri Krishna · Português",
+   "collection": "faith-hindu",
+   "collectionName": "Hindu",
+   "price": 5
+  },
+  "faith-hindu/jai-shri-krishna-es": {
+   "title": "Jai Shri Krishna · Español",
+   "collection": "faith-hindu",
+   "collectionName": "Hindu",
+   "price": 5
+  },
+  "faith-buddhist/may-all-beings-be-happy": {
+   "title": "May all beings be happy",
+   "collection": "faith-buddhist",
+   "collectionName": "Buddhist",
+   "price": 5
+  },
+  "faith-buddhist/may-all-beings-be-happy-pt": {
+   "title": "Que todos os seres sejam felizes · Português",
+   "collection": "faith-buddhist",
+   "collectionName": "Buddhist",
+   "price": 5
+  },
+  "faith-buddhist/may-all-beings-be-happy-es": {
+   "title": "Que todos los seres sean felices · Español",
+   "collection": "faith-buddhist",
+   "collectionName": "Buddhist",
+   "price": 5
+  },
+  "faith-buddhist/hatred-ceases-by-love": {
+   "title": "Hatred ceases by love",
+   "collection": "faith-buddhist",
+   "collectionName": "Buddhist",
+   "price": 5
+  },
+  "faith-buddhist/hatred-ceases-by-love-pt": {
+   "title": "O ódio cessa pelo amor · Português",
+   "collection": "faith-buddhist",
+   "collectionName": "Buddhist",
+   "price": 5
+  },
+  "faith-buddhist/hatred-ceases-by-love-es": {
+   "title": "El odio cesa con el amor · Español",
+   "collection": "faith-buddhist",
+   "collectionName": "Buddhist",
+   "price": 5
+  },
+  "faith-buddhist/all-that-we-are": {
+   "title": "All that we are",
+   "collection": "faith-buddhist",
+   "collectionName": "Buddhist",
+   "price": 5
+  },
+  "faith-buddhist/all-that-we-are-pt": {
+   "title": "Tudo o que somos · Português",
+   "collection": "faith-buddhist",
+   "collectionName": "Buddhist",
+   "price": 5
+  },
+  "faith-buddhist/all-that-we-are-es": {
+   "title": "Todo lo que somos · Español",
+   "collection": "faith-buddhist",
+   "collectionName": "Buddhist",
+   "price": 5
+  },
+  "faith-buddhist/overcome-anger-with-love": {
+   "title": "Overcome anger with love",
+   "collection": "faith-buddhist",
+   "collectionName": "Buddhist",
+   "price": 5
+  },
+  "faith-buddhist/overcome-anger-with-love-pt": {
+   "title": "Vença a raiva com amor · Português",
+   "collection": "faith-buddhist",
+   "collectionName": "Buddhist",
+   "price": 5
+  },
+  "faith-buddhist/overcome-anger-with-love-es": {
+   "title": "Vence la ira con amor · Español",
+   "collection": "faith-buddhist",
+   "collectionName": "Buddhist",
+   "price": 5
+  },
+  "faith-buddhist/om-mani-padme-hum": {
+   "title": "Om Mani Padme Hum",
+   "collection": "faith-buddhist",
+   "collectionName": "Buddhist",
+   "price": 5
+  },
+  "faith-buddhist/om-mani-padme-hum-pt": {
+   "title": "Om Mani Padme Hum · Português",
+   "collection": "faith-buddhist",
+   "collectionName": "Buddhist",
+   "price": 5
+  },
+  "faith-buddhist/om-mani-padme-hum-es": {
+   "title": "Om Mani Padme Hum · Español",
+   "collection": "faith-buddhist",
+   "collectionName": "Buddhist",
+   "price": 5
+  },
+  "faith-buddhist/be-a-lamp-unto-yourself": {
+   "title": "Be a lamp unto yourself",
+   "collection": "faith-buddhist",
+   "collectionName": "Buddhist",
+   "price": 5
+  },
+  "faith-buddhist/be-a-lamp-unto-yourself-pt": {
+   "title": "Seja uma luz para si mesmo · Português",
+   "collection": "faith-buddhist",
+   "collectionName": "Buddhist",
+   "price": 5
+  },
+  "faith-buddhist/be-a-lamp-unto-yourself-es": {
+   "title": "Sé una luz para ti mismo · Español",
+   "collection": "faith-buddhist",
+   "collectionName": "Buddhist",
+   "price": 5
+  },
+  "faith-buddhist/avoid-evil-do-good": {
+   "title": "Avoid evil, do good",
+   "collection": "faith-buddhist",
+   "collectionName": "Buddhist",
+   "price": 5
+  },
+  "faith-buddhist/avoid-evil-do-good-pt": {
+   "title": "Evite o mal, faça o bem · Português",
+   "collection": "faith-buddhist",
+   "collectionName": "Buddhist",
+   "price": 5
+  },
+  "faith-buddhist/avoid-evil-do-good-es": {
+   "title": "Evita el mal, haz el bien · Español",
+   "collection": "faith-buddhist",
+   "collectionName": "Buddhist",
+   "price": 5
+  },
+  "faith-buddhist/namo-buddhaya": {
+   "title": "Namo Buddhaya",
+   "collection": "faith-buddhist",
+   "collectionName": "Buddhist",
+   "price": 5
+  },
+  "faith-buddhist/namo-buddhaya-pt": {
+   "title": "Namo Buddhaya · Português",
+   "collection": "faith-buddhist",
+   "collectionName": "Buddhist",
+   "price": 5
+  },
+  "faith-buddhist/namo-buddhaya-es": {
+   "title": "Namo Buddhaya · Español",
+   "collection": "faith-buddhist",
+   "collectionName": "Buddhist",
+   "price": 5
+  },
+  "faith-buddhist/may-you-be-well": {
+   "title": "May you be well",
+   "collection": "faith-buddhist",
+   "collectionName": "Buddhist",
+   "price": 5
+  },
+  "faith-buddhist/may-you-be-well-pt": {
+   "title": "Que você esteja bem · Português",
+   "collection": "faith-buddhist",
+   "collectionName": "Buddhist",
+   "price": 5
+  },
+  "faith-buddhist/may-you-be-well-es": {
+   "title": "Que estés bien · Español",
+   "collection": "faith-buddhist",
+   "collectionName": "Buddhist",
+   "price": 5
+  },
+  "faith-buddhist/contentment": {
+   "title": "Contentment",
+   "collection": "faith-buddhist",
+   "collectionName": "Buddhist",
+   "price": 5
+  },
+  "faith-buddhist/contentment-pt": {
+   "title": "O contentamento · Português",
+   "collection": "faith-buddhist",
+   "collectionName": "Buddhist",
+   "price": 5
+  },
+  "faith-buddhist/contentment-es": {
+   "title": "El contento · Español",
+   "collection": "faith-buddhist",
+   "collectionName": "Buddhist",
+   "price": 5
+  },
+  "faith-buddhist/one-word-of-peace": {
+   "title": "One word of peace",
+   "collection": "faith-buddhist",
+   "collectionName": "Buddhist",
+   "price": 5
+  },
+  "faith-buddhist/one-word-of-peace-pt": {
+   "title": "Uma palavra de paz · Português",
+   "collection": "faith-buddhist",
+   "collectionName": "Buddhist",
+   "price": 5
+  },
+  "faith-buddhist/one-word-of-peace-es": {
+   "title": "Una palabra de paz · Español",
+   "collection": "faith-buddhist",
+   "collectionName": "Buddhist",
+   "price": 5
+  },
+  "faith-buddhist/treasure-this-moment": {
+   "title": "Treasure this moment",
+   "collection": "faith-buddhist",
+   "collectionName": "Buddhist",
+   "price": 5
+  },
+  "faith-buddhist/treasure-this-moment-pt": {
+   "title": "Valorize este momento · Português",
+   "collection": "faith-buddhist",
+   "collectionName": "Buddhist",
+   "price": 5
+  },
+  "faith-buddhist/treasure-this-moment-es": {
+   "title": "Valora este momento · Español",
+   "collection": "faith-buddhist",
+   "collectionName": "Buddhist",
+   "price": 5
+  },
+  "faith-buddhist/like-the-lotus": {
+   "title": "Like the lotus",
+   "collection": "faith-buddhist",
+   "collectionName": "Buddhist",
+   "price": 5
+  },
+  "faith-buddhist/like-the-lotus-pt": {
+   "title": "Como a flor de lótus · Português",
+   "collection": "faith-buddhist",
+   "collectionName": "Buddhist",
+   "price": 5
+  },
+  "faith-buddhist/like-the-lotus-es": {
+   "title": "Como la flor de loto · Español",
+   "collection": "faith-buddhist",
+   "collectionName": "Buddhist",
+   "price": 5
+  },
+  "faith-buddhist/happy-vesak": {
+   "title": "Happy Vesak",
+   "collection": "faith-buddhist",
+   "collectionName": "Buddhist",
+   "price": 5
+  },
+  "faith-buddhist/happy-vesak-pt": {
+   "title": "Feliz Vesak · Português",
+   "collection": "faith-buddhist",
+   "collectionName": "Buddhist",
+   "price": 5
+  },
+  "faith-buddhist/happy-vesak-es": {
+   "title": "Feliz Vesak · Español",
+   "collection": "faith-buddhist",
+   "collectionName": "Buddhist",
+   "price": 5
+  },
+  "faith-buddhist/awaken": {
+   "title": "Awaken",
+   "collection": "faith-buddhist",
+   "collectionName": "Buddhist",
+   "price": 5
+  },
+  "faith-buddhist/awaken-pt": {
+   "title": "Desperte · Português",
+   "collection": "faith-buddhist",
+   "collectionName": "Buddhist",
+   "price": 5
+  },
+  "faith-buddhist/awaken-es": {
+   "title": "Despierta · Español",
+   "collection": "faith-buddhist",
+   "collectionName": "Buddhist",
+   "price": 5
+  },
+  "faith-spiritist/without-charity": {
+   "title": "Without charity",
+   "collection": "faith-spiritist",
+   "collectionName": "Spiritist",
+   "price": 5
+  },
+  "faith-spiritist/without-charity-pt": {
+   "title": "Fora da caridade · Português",
+   "collection": "faith-spiritist",
+   "collectionName": "Spiritist",
+   "price": 5
+  },
+  "faith-spiritist/without-charity-es": {
+   "title": "Fuera de la caridad · Español",
+   "collection": "faith-spiritist",
+   "collectionName": "Spiritist",
+   "price": 5
+  },
+  "faith-spiritist/be-born-die-be-reborn": {
+   "title": "Be born, die, be reborn",
+   "collection": "faith-spiritist",
+   "collectionName": "Spiritist",
+   "price": 5
+  },
+  "faith-spiritist/be-born-die-be-reborn-pt": {
+   "title": "Nascer, morrer, renascer ainda · Português",
+   "collection": "faith-spiritist",
+   "collectionName": "Spiritist",
+   "price": 5
+  },
+  "faith-spiritist/be-born-die-be-reborn-es": {
+   "title": "Nacer, morir, renacer aún · Español",
+   "collection": "faith-spiritist",
+   "collectionName": "Spiritist",
+   "price": 5
+  },
+  "faith-spiritist/love-one-another-and-learn": {
+   "title": "Love one another",
+   "collection": "faith-spiritist",
+   "collectionName": "Spiritist",
+   "price": 5
+  },
+  "faith-spiritist/love-one-another-and-learn-pt": {
+   "title": "Amai-vos · Português",
+   "collection": "faith-spiritist",
+   "collectionName": "Spiritist",
+   "price": 5
+  },
+  "faith-spiritist/love-one-another-and-learn-es": {
+   "title": "Amaos · Español",
+   "collection": "faith-spiritist",
+   "collectionName": "Spiritist",
+   "price": 5
+  },
+  "faith-spiritist/unshakable-faith": {
+   "title": "Unshakable faith",
+   "collection": "faith-spiritist",
+   "collectionName": "Spiritist",
+   "price": 5
+  },
+  "faith-spiritist/unshakable-faith-pt": {
+   "title": "Fé inabalável · Português",
+   "collection": "faith-spiritist",
+   "collectionName": "Spiritist",
+   "price": 5
+  },
+  "faith-spiritist/unshakable-faith-es": {
+   "title": "Fe inquebrantable · Español",
+   "collection": "faith-spiritist",
+   "collectionName": "Spiritist",
+   "price": 5
+  },
+  "faith-spiritist/moral-transformation": {
+   "title": "A true spiritist",
+   "collection": "faith-spiritist",
+   "collectionName": "Spiritist",
+   "price": 5
+  },
+  "faith-spiritist/moral-transformation-pt": {
+   "title": "O verdadeiro espírita · Português",
+   "collection": "faith-spiritist",
+   "collectionName": "Spiritist",
+   "price": 5
+  },
+  "faith-spiritist/moral-transformation-es": {
+   "title": "El verdadero espírita · Español",
+   "collection": "faith-spiritist",
+   "collectionName": "Spiritist",
+   "price": 5
+  },
+  "faith-spiritist/god-is-supreme-intelligence": {
+   "title": "God is the supreme intelligence",
+   "collection": "faith-spiritist",
+   "collectionName": "Spiritist",
+   "price": 5
+  },
+  "faith-spiritist/god-is-supreme-intelligence-pt": {
+   "title": "Deus é a inteligência suprema · Português",
+   "collection": "faith-spiritist",
+   "collectionName": "Spiritist",
+   "price": 5
+  },
+  "faith-spiritist/god-is-supreme-intelligence-es": {
+   "title": "Dios es la inteligencia suprema · Español",
+   "collection": "faith-spiritist",
+   "collectionName": "Spiritist",
+   "price": 5
+  },
+  "faith-spiritist/work-solidarity-tolerance": {
+   "title": "work solidarity tolerance",
+   "collection": "faith-spiritist",
+   "collectionName": "Spiritist",
+   "price": 5
+  },
+  "faith-spiritist/work-solidarity-tolerance-pt": {
+   "title": "trabalho solidariedade tolerância · Português",
+   "collection": "faith-spiritist",
+   "collectionName": "Spiritist",
+   "price": 5
+  },
+  "faith-spiritist/work-solidarity-tolerance-es": {
+   "title": "trabajo solidaridad tolerancia · Español",
+   "collection": "faith-spiritist",
+   "collectionName": "Spiritist",
+   "price": 5
+  },
+  "faith-spiritist/peace-and-light": {
+   "title": "Peace and light",
+   "collection": "faith-spiritist",
+   "collectionName": "Spiritist",
+   "price": 5
+  },
+  "faith-spiritist/peace-and-light-pt": {
+   "title": "Paz e luz · Português",
+   "collection": "faith-spiritist",
+   "collectionName": "Spiritist",
+   "price": 5
+  },
+  "faith-spiritist/peace-and-light-es": {
+   "title": "Paz y luz · Español",
+   "collection": "faith-spiritist",
+   "collectionName": "Spiritist",
+   "price": 5
+  },
+  "faith-spiritist/do-good": {
+   "title": "Do good",
+   "collection": "faith-spiritist",
+   "collectionName": "Spiritist",
+   "price": 5
+  },
+  "faith-spiritist/do-good-pt": {
+   "title": "Faça o bem · Português",
+   "collection": "faith-spiritist",
+   "collectionName": "Spiritist",
+   "price": 5
+  },
+  "faith-spiritist/do-good-es": {
+   "title": "Haz el bien · Español",
+   "collection": "faith-spiritist",
+   "collectionName": "Spiritist",
+   "price": 5
+  },
+  "faith-spiritist/no-effect-without-cause": {
+   "title": "There is no effect without a cause",
+   "collection": "faith-spiritist",
+   "collectionName": "Spiritist",
+   "price": 5
+  },
+  "faith-spiritist/no-effect-without-cause-pt": {
+   "title": "Não há efeito sem causa · Português",
+   "collection": "faith-spiritist",
+   "collectionName": "Spiritist",
+   "price": 5
+  },
+  "faith-spiritist/no-effect-without-cause-es": {
+   "title": "No hay efecto sin causa · Español",
+   "collection": "faith-spiritist",
+   "collectionName": "Spiritist",
+   "price": 5
+  },
+  "faith-spiritist/gratitude": {
+   "title": "Gratitude",
+   "collection": "faith-spiritist",
+   "collectionName": "Spiritist",
+   "price": 5
+  },
+  "faith-spiritist/gratitude-pt": {
+   "title": "Gratidão · Português",
+   "collection": "faith-spiritist",
+   "collectionName": "Spiritist",
+   "price": 5
+  },
+  "faith-spiritist/gratitude-es": {
+   "title": "Gratitud · Español",
+   "collection": "faith-spiritist",
+   "collectionName": "Spiritist",
+   "price": 5
+  },
+  "faith-spiritist/life-goes-on": {
+   "title": "Life goes on",
+   "collection": "faith-spiritist",
+   "collectionName": "Spiritist",
+   "price": 5
+  },
+  "faith-spiritist/life-goes-on-pt": {
+   "title": "A vida continua · Português",
+   "collection": "faith-spiritist",
+   "collectionName": "Spiritist",
+   "price": 5
+  },
+  "faith-spiritist/life-goes-on-es": {
+   "title": "La vida continúa · Español",
+   "collection": "faith-spiritist",
+   "collectionName": "Spiritist",
+   "price": 5
+  },
+  "faith-spiritist/home-of-peace-and-light": {
+   "title": "May this home",
+   "collection": "faith-spiritist",
+   "collectionName": "Spiritist",
+   "price": 5
+  },
+  "faith-spiritist/home-of-peace-and-light-pt": {
+   "title": "Que este lar · Português",
+   "collection": "faith-spiritist",
+   "collectionName": "Spiritist",
+   "price": 5
+  },
+  "faith-spiritist/home-of-peace-and-light-es": {
+   "title": "Que este hogar · Español",
+   "collection": "faith-spiritist",
+   "collectionName": "Spiritist",
+   "price": 5
+  },
+  "faith-spiritist/forgive": {
+   "title": "Forgive",
+   "collection": "faith-spiritist",
+   "collectionName": "Spiritist",
+   "price": 5
+  },
+  "faith-spiritist/forgive-pt": {
+   "title": "Perdoai · Português",
+   "collection": "faith-spiritist",
+   "collectionName": "Spiritist",
+   "price": 5
+  },
+  "faith-spiritist/forgive-es": {
+   "title": "Perdonad · Español",
+   "collection": "faith-spiritist",
+   "collectionName": "Spiritist",
+   "price": 5
+  },
+  "faith-spiritist/god-our-father": {
+   "title": "God, our Father",
+   "collection": "faith-spiritist",
+   "collectionName": "Spiritist",
+   "price": 5
+  },
+  "faith-spiritist/god-our-father-pt": {
+   "title": "Deus, nosso Pai · Português",
+   "collection": "faith-spiritist",
+   "collectionName": "Spiritist",
+   "price": 5
+  },
+  "faith-spiritist/god-our-father-es": {
+   "title": "Dios, Padre nuestro · Español",
+   "collection": "faith-spiritist",
+   "collectionName": "Spiritist",
+   "price": 5
+  },
+  "faith-sikh/ik-onkar": {
+   "title": "Ik Onkar",
+   "collection": "faith-sikh",
+   "collectionName": "Sikh",
+   "price": 5
+  },
+  "faith-sikh/ik-onkar-pt": {
+   "title": "Ik Onkar · Português",
+   "collection": "faith-sikh",
+   "collectionName": "Sikh",
+   "price": 5
+  },
+  "faith-sikh/ik-onkar-es": {
+   "title": "Ik Onkar · Español",
+   "collection": "faith-sikh",
+   "collectionName": "Sikh",
+   "price": 5
+  },
+  "faith-sikh/waheguru": {
+   "title": "Waheguru",
+   "collection": "faith-sikh",
+   "collectionName": "Sikh",
+   "price": 5
+  },
+  "faith-sikh/waheguru-pt": {
+   "title": "Waheguru · Português",
+   "collection": "faith-sikh",
+   "collectionName": "Sikh",
+   "price": 5
+  },
+  "faith-sikh/waheguru-es": {
+   "title": "Waheguru · Español",
+   "collection": "faith-sikh",
+   "collectionName": "Sikh",
+   "price": 5
+  },
+  "faith-sikh/sat-sri-akal": {
+   "title": "Sat Sri Akal",
+   "collection": "faith-sikh",
+   "collectionName": "Sikh",
+   "price": 5
+  },
+  "faith-sikh/sat-sri-akal-pt": {
+   "title": "Sat Sri Akal · Português",
+   "collection": "faith-sikh",
+   "collectionName": "Sikh",
+   "price": 5
+  },
+  "faith-sikh/sat-sri-akal-es": {
+   "title": "Sat Sri Akal · Español",
+   "collection": "faith-sikh",
+   "collectionName": "Sikh",
+   "price": 5
+  },
+  "faith-sikh/chardi-kala": {
+   "title": "Chardi Kala",
+   "collection": "faith-sikh",
+   "collectionName": "Sikh",
+   "price": 5
+  },
+  "faith-sikh/chardi-kala-pt": {
+   "title": "Chardi Kala · Português",
+   "collection": "faith-sikh",
+   "collectionName": "Sikh",
+   "price": 5
+  },
+  "faith-sikh/chardi-kala-es": {
+   "title": "Chardi Kala · Español",
+   "collection": "faith-sikh",
+   "collectionName": "Sikh",
+   "price": 5
+  },
+  "faith-sikh/sarbat-da-bhala": {
+   "title": "Sarbat da Bhala",
+   "collection": "faith-sikh",
+   "collectionName": "Sikh",
+   "price": 5
+  },
+  "faith-sikh/sarbat-da-bhala-pt": {
+   "title": "Sarbat da Bhala · Português",
+   "collection": "faith-sikh",
+   "collectionName": "Sikh",
+   "price": 5
+  },
+  "faith-sikh/sarbat-da-bhala-es": {
+   "title": "Sarbat da Bhala · Español",
+   "collection": "faith-sikh",
+   "collectionName": "Sikh",
+   "price": 5
+  },
+  "faith-sikh/three-pillars": {
+   "title": "remember God work honestly share with all",
+   "collection": "faith-sikh",
+   "collectionName": "Sikh",
+   "price": 5
+  },
+  "faith-sikh/three-pillars-pt": {
+   "title": "lembre de Deus trabalhe honesto partilhe com todos · Português",
+   "collection": "faith-sikh",
+   "collectionName": "Sikh",
+   "price": 5
+  },
+  "faith-sikh/three-pillars-es": {
+   "title": "recuerda a Dios trabaja honesto comparte con todos · Español",
+   "collection": "faith-sikh",
+   "collectionName": "Sikh",
+   "price": 5
+  },
+  "faith-sikh/khalsa-fateh": {
+   "title": "Waheguru Ji Ki Fateh",
+   "collection": "faith-sikh",
+   "collectionName": "Sikh",
+   "price": 5
+  },
+  "faith-sikh/khalsa-fateh-pt": {
+   "title": "Waheguru Ji Ki Fateh · Português",
+   "collection": "faith-sikh",
+   "collectionName": "Sikh",
+   "price": 5
+  },
+  "faith-sikh/khalsa-fateh-es": {
+   "title": "Waheguru Ji Ki Fateh · Español",
+   "collection": "faith-sikh",
+   "collectionName": "Sikh",
+   "price": 5
+  },
+  "faith-sikh/all-humanity-as-one": {
+   "title": "Recognize all humanity as one",
+   "collection": "faith-sikh",
+   "collectionName": "Sikh",
+   "price": 5
+  },
+  "faith-sikh/all-humanity-as-one-pt": {
+   "title": "Reconheça toda a humanidade como uma · Português",
+   "collection": "faith-sikh",
+   "collectionName": "Sikh",
+   "price": 5
+  },
+  "faith-sikh/all-humanity-as-one-es": {
+   "title": "Reconoce a toda la humanidad como una · Español",
+   "collection": "faith-sikh",
+   "collectionName": "Sikh",
+   "price": 5
+  },
+  "faith-sikh/welcome-to-our-table": {
+   "title": "Welcome",
+   "collection": "faith-sikh",
+   "collectionName": "Sikh",
+   "price": 5
+  },
+  "faith-sikh/welcome-to-our-table-pt": {
+   "title": "Bem-vindo · Português",
+   "collection": "faith-sikh",
+   "collectionName": "Sikh",
+   "price": 5
+  },
+  "faith-sikh/welcome-to-our-table-es": {
+   "title": "Bienvenido · Español",
+   "collection": "faith-sikh",
+   "collectionName": "Sikh",
+   "price": 5
+  },
+  "faith-sikh/truthful-living": {
+   "title": "Truth is high",
+   "collection": "faith-sikh",
+   "collectionName": "Sikh",
+   "price": 5
+  },
+  "faith-sikh/truthful-living-pt": {
+   "title": "A verdade é elevada · Português",
+   "collection": "faith-sikh",
+   "collectionName": "Sikh",
+   "price": 5
+  },
+  "faith-sikh/truthful-living-es": {
+   "title": "La verdad es elevada · Español",
+   "collection": "faith-sikh",
+   "collectionName": "Sikh",
+   "price": 5
+  },
+  "faith-sikh/happy-vaisakhi": {
+   "title": "Happy Vaisakhi",
+   "collection": "faith-sikh",
+   "collectionName": "Sikh",
+   "price": 5
+  },
+  "faith-sikh/happy-vaisakhi-pt": {
+   "title": "Feliz Vaisakhi · Português",
+   "collection": "faith-sikh",
+   "collectionName": "Sikh",
+   "price": 5
+  },
+  "faith-sikh/happy-vaisakhi-es": {
+   "title": "Feliz Vaisakhi · Español",
+   "collection": "faith-sikh",
+   "collectionName": "Sikh",
+   "price": 5
+  },
+  "faith-sikh/happy-gurpurab": {
+   "title": "Happy Gurpurab",
+   "collection": "faith-sikh",
+   "collectionName": "Sikh",
+   "price": 5
+  },
+  "faith-sikh/happy-gurpurab-pt": {
+   "title": "Feliz Gurpurab · Português",
+   "collection": "faith-sikh",
+   "collectionName": "Sikh",
+   "price": 5
+  },
+  "faith-sikh/happy-gurpurab-es": {
+   "title": "Feliz Gurpurab · Español",
+   "collection": "faith-sikh",
+   "collectionName": "Sikh",
+   "price": 5
+  },
+  "faith-sikh/seva": {
+   "title": "Seva",
+   "collection": "faith-sikh",
+   "collectionName": "Sikh",
+   "price": 5
+  },
+  "faith-sikh/seva-pt": {
+   "title": "Seva · Português",
+   "collection": "faith-sikh",
+   "collectionName": "Sikh",
+   "price": 5
+  },
+  "faith-sikh/seva-es": {
+   "title": "Seva · Español",
+   "collection": "faith-sikh",
+   "collectionName": "Sikh",
+   "price": 5
+  },
+  "faith-sikh/fear-no-one": {
+   "title": "Fear no one frighten no one",
+   "collection": "faith-sikh",
+   "collectionName": "Sikh",
+   "price": 5
+  },
+  "faith-sikh/fear-no-one-pt": {
+   "title": "Não tema ninguém nem assuste ninguém · Português",
+   "collection": "faith-sikh",
+   "collectionName": "Sikh",
+   "price": 5
+  },
+  "faith-sikh/fear-no-one-es": {
+   "title": "No temas a nadie ni asustes a nadie · Español",
+   "collection": "faith-sikh",
+   "collectionName": "Sikh",
+   "price": 5
+  },
+  "faith-sikh/nanak-naam-chardi-kala": {
+   "title": "In God's name spirits rise",
+   "collection": "faith-sikh",
+   "collectionName": "Sikh",
+   "price": 5
+  },
+  "faith-sikh/nanak-naam-chardi-kala-pt": {
+   "title": "No nome de Deus o ânimo se eleva · Português",
+   "collection": "faith-sikh",
+   "collectionName": "Sikh",
+   "price": 5
+  },
+  "faith-sikh/nanak-naam-chardi-kala-es": {
+   "title": "En el nombre de Dios el ánimo se eleva · Español",
+   "collection": "faith-sikh",
+   "collectionName": "Sikh",
+   "price": 5
+  },
+  "faith-umbanda-candomble/axe": {
+   "title": "Axé",
+   "collection": "faith-umbanda-candomble",
+   "collectionName": "Umbanda & Candomblé",
+   "price": 5
+  },
+  "faith-umbanda-candomble/axe-pt": {
+   "title": "Axé · Português",
+   "collection": "faith-umbanda-candomble",
+   "collectionName": "Umbanda & Candomblé",
+   "price": 5
+  },
+  "faith-umbanda-candomble/axe-es": {
+   "title": "Axé · Español",
+   "collection": "faith-umbanda-candomble",
+   "collectionName": "Umbanda & Candomblé",
+   "price": 5
+  },
+  "faith-umbanda-candomble/sarava": {
+   "title": "Saravá",
+   "collection": "faith-umbanda-candomble",
+   "collectionName": "Umbanda & Candomblé",
+   "price": 5
+  },
+  "faith-umbanda-candomble/sarava-pt": {
+   "title": "Saravá · Português",
+   "collection": "faith-umbanda-candomble",
+   "collectionName": "Umbanda & Candomblé",
+   "price": 5
+  },
+  "faith-umbanda-candomble/sarava-es": {
+   "title": "Saravá · Español",
+   "collection": "faith-umbanda-candomble",
+   "collectionName": "Umbanda & Candomblé",
+   "price": 5
+  },
+  "faith-umbanda-candomble/odoya-iemanja": {
+   "title": "Odoyá!",
+   "collection": "faith-umbanda-candomble",
+   "collectionName": "Umbanda & Candomblé",
+   "price": 5
+  },
+  "faith-umbanda-candomble/odoya-iemanja-pt": {
+   "title": "Odoyá! · Português",
+   "collection": "faith-umbanda-candomble",
+   "collectionName": "Umbanda & Candomblé",
+   "price": 5
+  },
+  "faith-umbanda-candomble/odoya-iemanja-es": {
+   "title": "¡Odoyá! · Español",
+   "collection": "faith-umbanda-candomble",
+   "collectionName": "Umbanda & Candomblé",
+   "price": 5
+  },
+  "faith-umbanda-candomble/ora-ye-ye-o-oxum": {
+   "title": "Ora yê yê ô!",
+   "collection": "faith-umbanda-candomble",
+   "collectionName": "Umbanda & Candomblé",
+   "price": 5
+  },
+  "faith-umbanda-candomble/ora-ye-ye-o-oxum-pt": {
+   "title": "Ora yê yê ô! · Português",
+   "collection": "faith-umbanda-candomble",
+   "collectionName": "Umbanda & Candomblé",
+   "price": 5
+  },
+  "faith-umbanda-candomble/ora-ye-ye-o-oxum-es": {
+   "title": "¡Ora yeyé o! · Español",
+   "collection": "faith-umbanda-candomble",
+   "collectionName": "Umbanda & Candomblé",
+   "price": 5
+  },
+  "faith-umbanda-candomble/ogunhe-ogum": {
+   "title": "Ogunhê!",
+   "collection": "faith-umbanda-candomble",
+   "collectionName": "Umbanda & Candomblé",
+   "price": 5
+  },
+  "faith-umbanda-candomble/ogunhe-ogum-pt": {
+   "title": "Ogunhê! · Português",
+   "collection": "faith-umbanda-candomble",
+   "collectionName": "Umbanda & Candomblé",
+   "price": 5
+  },
+  "faith-umbanda-candomble/ogunhe-ogum-es": {
+   "title": "¡Ogunhé! · Español",
+   "collection": "faith-umbanda-candomble",
+   "collectionName": "Umbanda & Candomblé",
+   "price": 5
+  },
+  "faith-umbanda-candomble/kao-kabecile-xango": {
+   "title": "Kaô Kabecilê!",
+   "collection": "faith-umbanda-candomble",
+   "collectionName": "Umbanda & Candomblé",
+   "price": 5
+  },
+  "faith-umbanda-candomble/kao-kabecile-xango-pt": {
+   "title": "Kaô Kabecilê! · Português",
+   "collection": "faith-umbanda-candomble",
+   "collectionName": "Umbanda & Candomblé",
+   "price": 5
+  },
+  "faith-umbanda-candomble/kao-kabecile-xango-es": {
+   "title": "Kaó Kabiesile! · Español",
+   "collection": "faith-umbanda-candomble",
+   "collectionName": "Umbanda & Candomblé",
+   "price": 5
+  },
+  "faith-umbanda-candomble/oke-aro-oxossi": {
+   "title": "Okê Arô!",
+   "collection": "faith-umbanda-candomble",
+   "collectionName": "Umbanda & Candomblé",
+   "price": 5
+  },
+  "faith-umbanda-candomble/oke-aro-oxossi-pt": {
+   "title": "Okê Arô! · Português",
+   "collection": "faith-umbanda-candomble",
+   "collectionName": "Umbanda & Candomblé",
+   "price": 5
+  },
+  "faith-umbanda-candomble/oke-aro-oxossi-es": {
+   "title": "¡Oke Aro! · Español",
+   "collection": "faith-umbanda-candomble",
+   "collectionName": "Umbanda & Candomblé",
+   "price": 5
+  },
+  "faith-umbanda-candomble/eparrei-iansa": {
+   "title": "Eparrei Oyá!",
+   "collection": "faith-umbanda-candomble",
+   "collectionName": "Umbanda & Candomblé",
+   "price": 5
+  },
+  "faith-umbanda-candomble/eparrei-iansa-pt": {
+   "title": "Eparrei Oyá! · Português",
+   "collection": "faith-umbanda-candomble",
+   "collectionName": "Umbanda & Candomblé",
+   "price": 5
+  },
+  "faith-umbanda-candomble/eparrei-iansa-es": {
+   "title": "¡Eparrei Oyá! · Español",
+   "collection": "faith-umbanda-candomble",
+   "collectionName": "Umbanda & Candomblé",
+   "price": 5
+  },
+  "faith-umbanda-candomble/epa-baba-oxala": {
+   "title": "Epa Babá!",
+   "collection": "faith-umbanda-candomble",
+   "collectionName": "Umbanda & Candomblé",
+   "price": 5
+  },
+  "faith-umbanda-candomble/epa-baba-oxala-pt": {
+   "title": "Epa Babá! · Português",
+   "collection": "faith-umbanda-candomble",
+   "collectionName": "Umbanda & Candomblé",
+   "price": 5
+  },
+  "faith-umbanda-candomble/epa-baba-oxala-es": {
+   "title": "¡Epa Babá! · Español",
+   "collection": "faith-umbanda-candomble",
+   "collectionName": "Umbanda & Candomblé",
+   "price": 5
+  },
+  "faith-umbanda-candomble/saluba-nana": {
+   "title": "Saluba Nanã!",
+   "collection": "faith-umbanda-candomble",
+   "collectionName": "Umbanda & Candomblé",
+   "price": 5
+  },
+  "faith-umbanda-candomble/saluba-nana-pt": {
+   "title": "Saluba Nanã! · Português",
+   "collection": "faith-umbanda-candomble",
+   "collectionName": "Umbanda & Candomblé",
+   "price": 5
+  },
+  "faith-umbanda-candomble/saluba-nana-es": {
+   "title": "¡Saluba Naná! · Español",
+   "collection": "faith-umbanda-candomble",
+   "collectionName": "Umbanda & Candomblé",
+   "price": 5
+  },
+  "faith-umbanda-candomble/atoto-obaluae": {
+   "title": "Atotô!",
+   "collection": "faith-umbanda-candomble",
+   "collectionName": "Umbanda & Candomblé",
+   "price": 5
+  },
+  "faith-umbanda-candomble/atoto-obaluae-pt": {
+   "title": "Atotô! · Português",
+   "collection": "faith-umbanda-candomble",
+   "collectionName": "Umbanda & Candomblé",
+   "price": 5
+  },
+  "faith-umbanda-candomble/atoto-obaluae-es": {
+   "title": "¡Atotó! · Español",
+   "collection": "faith-umbanda-candomble",
+   "collectionName": "Umbanda & Candomblé",
+   "price": 5
+  },
+  "faith-umbanda-candomble/ibeji": {
+   "title": "Ibeji",
+   "collection": "faith-umbanda-candomble",
+   "collectionName": "Umbanda & Candomblé",
+   "price": 5
+  },
+  "faith-umbanda-candomble/ibeji-pt": {
+   "title": "Ibeji · Português",
+   "collection": "faith-umbanda-candomble",
+   "collectionName": "Umbanda & Candomblé",
+   "price": 5
+  },
+  "faith-umbanda-candomble/ibeji-es": {
+   "title": "Ibeyi · Español",
+   "collection": "faith-umbanda-candomble",
+   "collectionName": "Umbanda & Candomblé",
+   "price": 5
+  },
+  "faith-umbanda-candomble/arroboboi-oxumare": {
+   "title": "Arroboboi! Oxumarê",
+   "collection": "faith-umbanda-candomble",
+   "collectionName": "Umbanda & Candomblé",
+   "price": 5
+  },
+  "faith-umbanda-candomble/arroboboi-oxumare-pt": {
+   "title": "Arroboboi! Oxumarê · Português",
+   "collection": "faith-umbanda-candomble",
+   "collectionName": "Umbanda & Candomblé",
+   "price": 5
+  },
+  "faith-umbanda-candomble/arroboboi-oxumare-es": {
+   "title": "¡Arroboboi! Oshumaré · Español",
+   "collection": "faith-umbanda-candomble",
+   "collectionName": "Umbanda & Candomblé",
+   "price": 5
+  },
+  "faith-umbanda-candomble/laroye-exu": {
+   "title": "Laroyê!",
+   "collection": "faith-umbanda-candomble",
+   "collectionName": "Umbanda & Candomblé",
+   "price": 5
+  },
+  "faith-umbanda-candomble/laroye-exu-pt": {
+   "title": "Laroyê! · Português",
+   "collection": "faith-umbanda-candomble",
+   "collectionName": "Umbanda & Candomblé",
+   "price": 5
+  },
+  "faith-umbanda-candomble/laroye-exu-es": {
+   "title": "¡Laroyé! · Español",
+   "collection": "faith-umbanda-candomble",
+   "collectionName": "Umbanda & Candomblé",
+   "price": 5
+  },
+  "faith-umbanda-candomble/ewe-o-ossain": {
+   "title": "Ewê ô!",
+   "collection": "faith-umbanda-candomble",
+   "collectionName": "Umbanda & Candomblé",
+   "price": 5
+  },
+  "faith-umbanda-candomble/ewe-o-ossain-pt": {
+   "title": "Ewê ô! · Português",
+   "collection": "faith-umbanda-candomble",
+   "collectionName": "Umbanda & Candomblé",
+   "price": 5
+  },
+  "faith-umbanda-candomble/ewe-o-ossain-es": {
+   "title": "¡Ewe o! · Español",
+   "collection": "faith-umbanda-candomble",
+   "collectionName": "Umbanda & Candomblé",
+   "price": 5
+  },
+  "faith-bahai/one-country": {
+   "title": "The earth is but one country",
+   "collection": "faith-bahai",
+   "collectionName": "Bahá'í",
+   "price": 5
+  },
+  "faith-bahai/one-country-pt": {
+   "title": "A Terra é um só país · Português",
+   "collection": "faith-bahai",
+   "collectionName": "Bahá'í",
+   "price": 5
+  },
+  "faith-bahai/one-country-es": {
+   "title": "La Tierra es un solo país · Español",
+   "collection": "faith-bahai",
+   "collectionName": "Bahá'í",
+   "price": 5
+  },
+  "faith-bahai/light-of-unity": {
+   "title": "So powerful is the light of unity",
+   "collection": "faith-bahai",
+   "collectionName": "Bahá'í",
+   "price": 5
+  },
+  "faith-bahai/light-of-unity-pt": {
+   "title": "Tão poderosa é a luz da unidade · Português",
+   "collection": "faith-bahai",
+   "collectionName": "Bahá'í",
+   "price": 5
+  },
+  "faith-bahai/light-of-unity-es": {
+   "title": "Tan poderosa es la luz de la unidad · Español",
+   "collection": "faith-bahai",
+   "collectionName": "Bahá'í",
+   "price": 5
+  },
+  "faith-bahai/fruits-of-one-tree": {
+   "title": "Ye are the fruits of one tree",
+   "collection": "faith-bahai",
+   "collectionName": "Bahá'í",
+   "price": 5
+  },
+  "faith-bahai/fruits-of-one-tree-pt": {
+   "title": "Sois os frutos de uma só árvore · Português",
+   "collection": "faith-bahai",
+   "collectionName": "Bahá'í",
+   "price": 5
+  },
+  "faith-bahai/fruits-of-one-tree-es": {
+   "title": "Sois los frutos de un solo árbol · Español",
+   "collection": "faith-bahai",
+   "collectionName": "Bahá'í",
+   "price": 5
+  },
+  "faith-bahai/world-embracing": {
+   "title": "Let your vision be world-embracing",
+   "collection": "faith-bahai",
+   "collectionName": "Bahá'í",
+   "price": 5
+  },
+  "faith-bahai/world-embracing-pt": {
+   "title": "Que a vossa visão abrace o mundo · Português",
+   "collection": "faith-bahai",
+   "collectionName": "Bahá'í",
+   "price": 5
+  },
+  "faith-bahai/world-embracing-es": {
+   "title": "Que vuestra visión abarque el mundo · Español",
+   "collection": "faith-bahai",
+   "collectionName": "Bahá'í",
+   "price": 5
+  },
+  "faith-bahai/generous-and-thankful": {
+   "title": "Be generous in prosperity",
+   "collection": "faith-bahai",
+   "collectionName": "Bahá'í",
+   "price": 5
+  },
+  "faith-bahai/generous-and-thankful-pt": {
+   "title": "Sê generoso na prosperidade · Português",
+   "collection": "faith-bahai",
+   "collectionName": "Bahá'í",
+   "price": 5
+  },
+  "faith-bahai/generous-and-thankful-es": {
+   "title": "Sé generoso en la prosperidad · Español",
+   "collection": "faith-bahai",
+   "collectionName": "Bahá'í",
+   "price": 5
+  },
+  "faith-bahai/justice": {
+   "title": "Justice",
+   "collection": "faith-bahai",
+   "collectionName": "Bahá'í",
+   "price": 5
+  },
+  "faith-bahai/justice-pt": {
+   "title": "A justiça · Português",
+   "collection": "faith-bahai",
+   "collectionName": "Bahá'í",
+   "price": 5
+  },
+  "faith-bahai/justice-es": {
+   "title": "La justicia · Español",
+   "collection": "faith-bahai",
+   "collectionName": "Bahá'í",
+   "price": 5
+  },
+  "faith-bahai/ya-baha-ul-abha": {
+   "title": "Yá Bahá'u'l-Abhá",
+   "collection": "faith-bahai",
+   "collectionName": "Bahá'í",
+   "price": 5
+  },
+  "faith-bahai/ya-baha-ul-abha-pt": {
+   "title": "Yá Bahá'u'l-Abhá · Português",
+   "collection": "faith-bahai",
+   "collectionName": "Bahá'í",
+   "price": 5
+  },
+  "faith-bahai/ya-baha-ul-abha-es": {
+   "title": "Yá Bahá'u'l-Abhá · Español",
+   "collection": "faith-bahai",
+   "collectionName": "Bahá'í",
+   "price": 5
+  },
+  "faith-bahai/friendliness-and-fellowship": {
+   "title": "Consort with all religions",
+   "collection": "faith-bahai",
+   "collectionName": "Bahá'í",
+   "price": 5
+  },
+  "faith-bahai/friendliness-and-fellowship-pt": {
+   "title": "Convivei com todas as religiões · Português",
+   "collection": "faith-bahai",
+   "collectionName": "Bahá'í",
+   "price": 5
+  },
+  "faith-bahai/friendliness-and-fellowship-es": {
+   "title": "Convivid con todas las religiones · Español",
+   "collection": "faith-bahai",
+   "collectionName": "Bahá'í",
+   "price": 5
+  },
+  "faith-bahai/mine-of-gems": {
+   "title": "Regard man as a mine rich in gems",
+   "collection": "faith-bahai",
+   "collectionName": "Bahá'í",
+   "price": 5
+  },
+  "faith-bahai/mine-of-gems-pt": {
+   "title": "Vede o homem como uma mina de joias · Português",
+   "collection": "faith-bahai",
+   "collectionName": "Bahá'í",
+   "price": 5
+  },
+  "faith-bahai/mine-of-gems-es": {
+   "title": "Mirad al hombre como una mina de joyas · Español",
+   "collection": "faith-bahai",
+   "collectionName": "Bahá'í",
+   "price": 5
+  },
+  "faith-bahai/unity-in-diversity": {
+   "title": "Unity in diversity",
+   "collection": "faith-bahai",
+   "collectionName": "Bahá'í",
+   "price": 5
+  },
+  "faith-bahai/unity-in-diversity-pt": {
+   "title": "Unidade na diversidade · Português",
+   "collection": "faith-bahai",
+   "collectionName": "Bahá'í",
+   "price": 5
+  },
+  "faith-bahai/unity-in-diversity-es": {
+   "title": "Unidad en la diversidad · Español",
+   "collection": "faith-bahai",
+   "collectionName": "Bahá'í",
+   "price": 5
+  },
+  "faith-bahai/allah-u-abha": {
+   "title": "Alláh-u-Abhá",
+   "collection": "faith-bahai",
+   "collectionName": "Bahá'í",
+   "price": 5
+  },
+  "faith-bahai/allah-u-abha-pt": {
+   "title": "Alláh-u-Abhá · Português",
+   "collection": "faith-bahai",
+   "collectionName": "Bahá'í",
+   "price": 5
+  },
+  "faith-bahai/allah-u-abha-es": {
+   "title": "Alláh-u-Abhá · Español",
+   "collection": "faith-bahai",
+   "collectionName": "Bahá'í",
+   "price": 5
+  },
+  "faith-bahai/happy-ridvan": {
+   "title": "Happy Riḍván",
+   "collection": "faith-bahai",
+   "collectionName": "Bahá'í",
+   "price": 5
+  },
+  "faith-bahai/happy-ridvan-pt": {
+   "title": "Feliz Riḍván · Português",
+   "collection": "faith-bahai",
+   "collectionName": "Bahá'í",
+   "price": 5
+  },
+  "faith-bahai/happy-ridvan-es": {
+   "title": "Feliz Riḍván · Español",
+   "collection": "faith-bahai",
+   "collectionName": "Bahá'í",
+   "price": 5
+  },
+  "faith-bahai/happy-naw-ruz": {
+   "title": "Happy Naw-Rúz",
+   "collection": "faith-bahai",
+   "collectionName": "Bahá'í",
+   "price": 5
+  },
+  "faith-bahai/happy-naw-ruz-pt": {
+   "title": "Feliz Naw-Rúz · Português",
+   "collection": "faith-bahai",
+   "collectionName": "Bahá'í",
+   "price": 5
+  },
+  "faith-bahai/happy-naw-ruz-es": {
+   "title": "Feliz Naw-Rúz · Español",
+   "collection": "faith-bahai",
+   "collectionName": "Bahá'í",
+   "price": 5
+  },
+  "faith-bahai/blessed-is-the-house": {
+   "title": "Blessed is this house",
+   "collection": "faith-bahai",
+   "collectionName": "Bahá'í",
+   "price": 5
+  },
+  "faith-bahai/blessed-is-the-house-pt": {
+   "title": "Bendita é esta casa · Português",
+   "collection": "faith-bahai",
+   "collectionName": "Bahá'í",
+   "price": 5
+  },
+  "faith-bahai/blessed-is-the-house-es": {
+   "title": "Bendita es esta casa · Español",
+   "collection": "faith-bahai",
+   "collectionName": "Bahá'í",
+   "price": 5
+  },
+  "faith-bahai/a-pure-heart": {
+   "title": "Possess a pure, kindly and radiant heart",
+   "collection": "faith-bahai",
+   "collectionName": "Bahá'í",
+   "price": 5
+  },
+  "faith-bahai/a-pure-heart-pt": {
+   "title": "Tem um coração puro, bondoso e radiante · Português",
+   "collection": "faith-bahai",
+   "collectionName": "Bahá'í",
+   "price": 5
+  },
+  "faith-bahai/a-pure-heart-es": {
+   "title": "Ten un corazón puro, bondadoso y radiante · Español",
+   "collection": "faith-bahai",
+   "collectionName": "Bahá'í",
+   "price": 5
+  },
+  "faith-taoist/the-way": {
+   "title": "The Tao",
+   "collection": "faith-taoist",
+   "collectionName": "Taoist",
+   "price": 5
+  },
+  "faith-taoist/the-way-pt": {
+   "title": "O Tao · Português",
+   "collection": "faith-taoist",
+   "collectionName": "Taoist",
+   "price": 5
+  },
+  "faith-taoist/the-way-es": {
+   "title": "El Tao · Español",
+   "collection": "faith-taoist",
+   "collectionName": "Taoist",
+   "price": 5
+  },
+  "faith-taoist/a-journey-of-a-thousand-miles": {
+   "title": "A journey of a thousand miles",
+   "collection": "faith-taoist",
+   "collectionName": "Taoist",
+   "price": 5
+  },
+  "faith-taoist/a-journey-of-a-thousand-miles-pt": {
+   "title": "Uma jornada de mil léguas · Português",
+   "collection": "faith-taoist",
+   "collectionName": "Taoist",
+   "price": 5
+  },
+  "faith-taoist/a-journey-of-a-thousand-miles-es": {
+   "title": "Un viaje de mil millas · Español",
+   "collection": "faith-taoist",
+   "collectionName": "Taoist",
+   "price": 5
+  },
+  "faith-taoist/softest-water": {
+   "title": "Nothing is softer than water",
+   "collection": "faith-taoist",
+   "collectionName": "Taoist",
+   "price": 5
+  },
+  "faith-taoist/softest-water-pt": {
+   "title": "Nada é mais suave que a água · Português",
+   "collection": "faith-taoist",
+   "collectionName": "Taoist",
+   "price": 5
+  },
+  "faith-taoist/softest-water-es": {
+   "title": "Nada es más suave que el agua · Español",
+   "collection": "faith-taoist",
+   "collectionName": "Taoist",
+   "price": 5
+  },
+  "faith-taoist/know-yourself": {
+   "title": "Knowing yourself",
+   "collection": "faith-taoist",
+   "collectionName": "Taoist",
+   "price": 5
+  },
+  "faith-taoist/know-yourself-pt": {
+   "title": "Conhecer a si mesmo · Português",
+   "collection": "faith-taoist",
+   "collectionName": "Taoist",
+   "price": 5
+  },
+  "faith-taoist/know-yourself-es": {
+   "title": "Conocerse a sí mismo · Español",
+   "collection": "faith-taoist",
+   "collectionName": "Taoist",
+   "price": 5
+  },
+  "faith-taoist/like-water": {
+   "title": "The highest good is like water",
+   "collection": "faith-taoist",
+   "collectionName": "Taoist",
+   "price": 5
+  },
+  "faith-taoist/like-water-pt": {
+   "title": "O bem supremo é como a água · Português",
+   "collection": "faith-taoist",
+   "collectionName": "Taoist",
+   "price": 5
+  },
+  "faith-taoist/like-water-es": {
+   "title": "El bien supremo es como el agua · Español",
+   "collection": "faith-taoist",
+   "collectionName": "Taoist",
+   "price": 5
+  },
+  "faith-taoist/balance": {
+   "title": "Yin and Yang",
+   "collection": "faith-taoist",
+   "collectionName": "Taoist",
+   "price": 5
+  },
+  "faith-taoist/balance-pt": {
+   "title": "Yin e Yang · Português",
+   "collection": "faith-taoist",
+   "collectionName": "Taoist",
+   "price": 5
+  },
+  "faith-taoist/balance-es": {
+   "title": "Yin y Yang · Español",
+   "collection": "faith-taoist",
+   "collectionName": "Taoist",
+   "price": 5
+  },
+  "faith-taoist/content-is-rich": {
+   "title": "Who knows he has enough",
+   "collection": "faith-taoist",
+   "collectionName": "Taoist",
+   "price": 5
+  },
+  "faith-taoist/content-is-rich-pt": {
+   "title": "Quem sabe que tem o bastante · Português",
+   "collection": "faith-taoist",
+   "collectionName": "Taoist",
+   "price": 5
+  },
+  "faith-taoist/content-is-rich-es": {
+   "title": "Quien sabe que tiene suficiente · Español",
+   "collection": "faith-taoist",
+   "collectionName": "Taoist",
+   "price": 5
+  },
+  "faith-taoist/wu-wei": {
+   "title": "Wu wei",
+   "collection": "faith-taoist",
+   "collectionName": "Taoist",
+   "price": 5
+  },
+  "faith-taoist/wu-wei-pt": {
+   "title": "Wu wei · Português",
+   "collection": "faith-taoist",
+   "collectionName": "Taoist",
+   "price": 5
+  },
+  "faith-taoist/wu-wei-es": {
+   "title": "Wu wei · Español",
+   "collection": "faith-taoist",
+   "collectionName": "Taoist",
+   "price": 5
+  },
+  "faith-taoist/return-to-stillness": {
+   "title": "Return to stillness",
+   "collection": "faith-taoist",
+   "collectionName": "Taoist",
+   "price": 5
+  },
+  "faith-taoist/return-to-stillness-pt": {
+   "title": "Volte à quietude · Português",
+   "collection": "faith-taoist",
+   "collectionName": "Taoist",
+   "price": 5
+  },
+  "faith-taoist/return-to-stillness-es": {
+   "title": "Vuelve a la quietud · Español",
+   "collection": "faith-taoist",
+   "collectionName": "Taoist",
+   "price": 5
+  },
+  "faith-taoist/know-when-to-stop": {
+   "title": "Know when to stop",
+   "collection": "faith-taoist",
+   "collectionName": "Taoist",
+   "price": 5
+  },
+  "faith-taoist/know-when-to-stop-pt": {
+   "title": "Saiba quando parar · Português",
+   "collection": "faith-taoist",
+   "collectionName": "Taoist",
+   "price": 5
+  },
+  "faith-taoist/know-when-to-stop-es": {
+   "title": "Sabe cuándo detenerte · Español",
+   "collection": "faith-taoist",
+   "collectionName": "Taoist",
+   "price": 5
+  },
+  "faith-taoist/three-treasures": {
+   "title": "compassion simplicity humility",
+   "collection": "faith-taoist",
+   "collectionName": "Taoist",
+   "price": 5
+  },
+  "faith-taoist/three-treasures-pt": {
+   "title": "compaixão simplicidade humildade · Português",
+   "collection": "faith-taoist",
+   "collectionName": "Taoist",
+   "price": 5
+  },
+  "faith-taoist/three-treasures-es": {
+   "title": "compasión sencillez humildad · Español",
+   "collection": "faith-taoist",
+   "collectionName": "Taoist",
+   "price": 5
+  },
+  "faith-taoist/harmony": {
+   "title": "Harmony",
+   "collection": "faith-taoist",
+   "collectionName": "Taoist",
+   "price": 5
+  },
+  "faith-taoist/harmony-pt": {
+   "title": "Harmonia · Português",
+   "collection": "faith-taoist",
+   "collectionName": "Taoist",
+   "price": 5
+  },
+  "faith-taoist/harmony-es": {
+   "title": "Armonía · Español",
+   "collection": "faith-taoist",
+   "collectionName": "Taoist",
+   "price": 5
+  },
+  "faith-taoist/small-deeds": {
+   "title": "Great things are done",
+   "collection": "faith-taoist",
+   "collectionName": "Taoist",
+   "price": 5
+  },
+  "faith-taoist/small-deeds-pt": {
+   "title": "Grandes coisas se fazem · Português",
+   "collection": "faith-taoist",
+   "collectionName": "Taoist",
+   "price": 5
+  },
+  "faith-taoist/small-deeds-es": {
+   "title": "Las grandes cosas se hacen · Español",
+   "collection": "faith-taoist",
+   "collectionName": "Taoist",
+   "price": 5
+  },
+  "faith-taoist/the-tao-that-can-be-told": {
+   "title": "The Tao that can be told",
+   "collection": "faith-taoist",
+   "collectionName": "Taoist",
+   "price": 5
+  },
+  "faith-taoist/the-tao-that-can-be-told-pt": {
+   "title": "O Tao que pode ser dito · Português",
+   "collection": "faith-taoist",
+   "collectionName": "Taoist",
+   "price": 5
+  },
+  "faith-taoist/the-tao-that-can-be-told-es": {
+   "title": "El Tao que puede decirse · Español",
+   "collection": "faith-taoist",
+   "collectionName": "Taoist",
+   "price": 5
+  },
+  "faith-taoist/blessings": {
+   "title": "Fu",
+   "collection": "faith-taoist",
+   "collectionName": "Taoist",
+   "price": 5
+  },
+  "faith-taoist/blessings-pt": {
+   "title": "Fu · Português",
+   "collection": "faith-taoist",
+   "collectionName": "Taoist",
+   "price": 5
+  },
+  "faith-taoist/blessings-es": {
+   "title": "Fu · Español",
+   "collection": "faith-taoist",
+   "collectionName": "Taoist",
+   "price": 5
   }
  },
  "packs": {

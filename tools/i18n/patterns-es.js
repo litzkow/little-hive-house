@@ -48,6 +48,8 @@ function n(x) { return x === "1" ? 1 : 2; }
 function tr(s) { return COL[s] || (window.LHH_I18N ? window.LHH_I18N.t(s) : s); }
 function pl(k, one, many) { return k + " " + (k === "1" ? one : many); }
 var PATTERNS = [
+  [/^(\d+) faiths · (\d+) designs · \$5 each$/, "$1 religiones · $2 diseños · $$5 c/u"],
+  [/^(\d+) designs · each in English, Português and Español · \$5 each$/, "$1 diseños · cada uno en inglés, portugués y español · $$5 c/u"],
   [/^([\d,]+) ready-made designs for (your business|your wedding|your graduation|your party or event|your home)\. Tap one to change the colors and the words, add your (logo|photo) and see it right away\.$/, function (_, n, w, x) { return n + " diseños listos para " + { "your business": "tu negocio", "your wedding": "tu boda", "your graduation": "tu graduación", "your party or event": "tu fiesta o evento", "your home": "tu casa" }[w] + ". Toca uno para cambiar los colores y los textos, poner " + (x === "logo" ? "tu logo" : "tu foto") + " y verlo al instante."; }],
   [/^(\d+) kinds · ([\d,]+) designs$/, "$1 tipos · $2 diseños"],
   [/^(\d+) (magnets?) · \$([\d.]+)(?: \(\$([\d.]+) each\))?$/, function (_, n, m, p, e) { return pl(n, "imán", "imanes") + " · $" + p + (e ? " ($" + e + " c/u)" : ""); }],

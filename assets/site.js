@@ -234,6 +234,7 @@ window.LHH_LOCALE = { en: 'en-US', es: 'es-US', pt: 'pt-BR', zh: 'zh-CN', fil: '
   }
 
   function render() {
+    try { document.dispatchEvent(new Event('lhh:cart')); } catch (e) {}   /* checkout.js: adding to an order refreshes its quote */
     var t = totals();
     document.querySelectorAll('[data-cart-count]').forEach(function (el) { el.textContent = t.count; });
     var ul = $('lines'); if (!ul) return;
@@ -750,4 +751,33 @@ document.addEventListener("click", function (e) {
   }
   whenReady();
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+})();
+
+/* Faith (Nov 2026): every Faith design is drawn in English, Portuguese and Spanish. Pages list all three
+   (li.product[data-mlang]) and show one language: the visitor's pick, else the site's language (Portuguese or
+   Spanish), else English. The picker ([data-mlang-pick]) changes it for the whole visit and is remembered. */
+(function () {
+  if (!document.querySelector('[data-mlang]')) return;
+  function initial() {
+    try { var s = localStorage.getItem('lhh-mlang'); if (/^(en|pt|es|all)$/.test(s)) return s; } catch (e) {}
+    var l = window.LHH_LANG || 'en';
+    return l === 'pt' || l === 'es' ? l : 'en';
+  }
+  var cur = initial();
+  function apply() {
+    var items = document.querySelectorAll('li.product[data-mlang]');
+    for (var i = 0; i < items.length; i++) {
+      items[i].classList.toggle('mlang-off', cur !== 'all' && items[i].getAttribute('data-mlang') !== cur);
+    }
+    var btns = document.querySelectorAll('[data-mlang-pick]');
+    for (var j = 0; j < btns.length; j++) btns[j].setAttribute('aria-pressed', btns[j].getAttribute('data-mlang-pick') === cur ? 'true' : 'false');
+  }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('[data-mlang-pick]');
+    if (!b) return;
+    cur = b.getAttribute('data-mlang-pick');
+    try { localStorage.setItem('lhh-mlang', cur); } catch (err) {}
+    apply();
+  });
+  apply();
 })();

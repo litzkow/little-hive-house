@@ -32,7 +32,7 @@ def group_kids(g):
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 DESIGNS = ROOT / "designs"
-VERSION = "67"
+VERSION = "68"
 E = html.escape
 
 FONTS = ("https://fonts.googleapis.com/css2?family=Anton&family=Bebas+Neue&family=Cinzel:wght@500;600"
@@ -56,6 +56,21 @@ CUR = ' aria-current="page"'
 def count(c):
     """Every design of a collection: the first ones and the ones behind "See more"."""
     return len(c["order"]) + len(more_of(c))
+
+
+def shown_count(c):
+    """What a visitor sees: a Faith collection shows one language at a time (each design is drawn in 3 languages)."""
+    return count(c) // 3 if c.get("langs") else count(c)
+
+
+MLANGS = [("en", "English"), ("pt", "Português"), ("es", "Español"), ("all", "All")]
+
+
+def mlang_picker(what="magnet"):
+    """Faith pages: which language of the magnets to show. Starts in the site's language; site.js remembers the choice."""
+    btns = "".join(f'<button type="button" class="mlang-btn" data-mlang-pick="{k}" aria-pressed="false" translate="no">{n}</button>' for k, n in MLANGS)
+    return (f'<div class="mlang" role="group" aria-label="Language of the {what}s"><span class="mlang-label">Language of the {what}:</span>'
+            f'<span class="mlang-opts">{btns}</span></div>')
 
 
 TOTAL = None   # set below, once more_of() exists
@@ -312,7 +327,7 @@ def tabs_links(pg, active):
     items = [f'<a class="tab" href="{pg.p}shop.html"{CUR if active == "all" else ""}>All <small>{TOTAL_TEXT}</small></a>']
     for c in COLLECTIONS:
         cur = ' aria-current="page"' if c["slug"] == active else ""
-        items.append(f'<a class="tab"{season_attr(c)} href="{pg.p}collections/{c["slug"]}.html"{cur}>{E(c["name"])} <small>{count(c)}</small></a>')
+        items.append(f'<a class="tab"{season_attr(c)} href="{pg.p}collections/{c["slug"]}.html"{cur}>{E(c["name"])} <small>{shown_count(c)}</small></a>')
     return f"""<div class="tabs-bar">
   <nav class="wrap tabs" aria-label="Collections">
     {chr(10).join("    " + i for i in items).strip()}
@@ -340,6 +355,8 @@ def product(pg, col, slug, show_col=True, more=False):
             else '<p class="spec">2 × 2 in magnet</p>')
     search = E(f'{t} {col["name"]} {col["tag"]}'.lower())
     extra = " data-more hidden" if more else ""
+    if col.get("langs"):
+        extra += f' data-mlang="{col["langs"][slug]}"'
     return f"""<li class="product" data-collection="{col["slug"]}" data-search="{search}"{extra}>
   <button type="button" class="product-art" data-view aria-label="See {E(t)} larger">{pg.svg(col["slug"], slug)}</button>
   <div class="product-info">
@@ -369,21 +386,22 @@ def col_card(pg, col):
             picks += [(k["slug"], k["order"][depth]) for k in kids if depth < len(k["order"])]
             depth += 1
         fan = "".join(f'<span class="m">{pg.svg(c, sl, cls="fan-svg")}</span>' for c, sl in picks[:3])
-        n = sum(count(k) for k in kids)
+        n = sum(shown_count(k) for k in kids)
         return f"""<li><a class="col-card" href="{pg.p}collections/{col["slug"]}.html">
   <div class="fan" aria-hidden="true">{fan}</div>
   <div class="col-body">
     <h3>{E(col["name"])}</h3>
-    <p>{E(col["tag"])} · {len(kids)} countries · {n} designs</p>
+    <p>{E(col["tag"])} · {len(kids)} {col.get("unit", "countries")} · {n} designs</p>
     <span class="more">{E(", ".join(k["name"] for k in kids))} →</span>
   </div>
 </a></li>"""
-    fan = "".join(f'<span class="m">{pg.svg(col["slug"], s, cls="fan-svg")}</span>' for s in col["order"][:3])
+    firsts = [s for s in col["order"] if col.get("langs", {}).get(s, "en") == "en"][:3]
+    fan = "".join(f'<span class="m">{pg.svg(col["slug"], s, cls="fan-svg")}</span>' for s in firsts)
     return f"""<li{season_attr(col)}><a class="col-card" href="{pg.p}collections/{col["slug"]}.html">
   <div class="fan" aria-hidden="true">{fan}</div>
   <div class="col-body">
     <h3>{E(col["name"])}</h3>
-    <p>{E(col["tag"])} · {count(col)} designs</p>
+    <p>{E(col["tag"])} · {shown_count(col)} designs</p>
     <span class="more">Shop the collection →</span>
   </div>
 </a></li>"""
@@ -1023,6 +1041,16 @@ def design_text(col, t):
 TITLE_COUNT = {}   # design name -> how many design pages carry it (filled before the pages are written)
 
 
+def also_in(pg, col, slug):
+    """Faith designs: links to the same design in the other two languages."""
+    alt = col.get("alt", {}).get(slug)
+    if not alt:
+        return ""
+    names = dict(MLANGS)
+    links = " · ".join(f'<a href="{pg.p}m/{col["slug"]}/{s}.html" translate="no">{names[L]}</a>' for L, s in alt.items() if s != slug)
+    return f'<p class="pdp-also">Also in: {links}</p>'
+
+
 def page_product(col, slug, siblings):
     """m/<collection>/<slug>.html: one design on its own page (Google Shopping and search land here)."""
     pg = Page("../../")
@@ -1066,6 +1094,7 @@ def page_product(col, slug, siblings):
         <p class="pdp-price">${PRICE} <span>2 × 2 in magnet</span></p>
         <div class="head-row">{deal()} {vol_badge()}</div>
         <button type="button" class="btn btn-honey" data-add="{col["slug"]}/{slug}" data-name="{E(t)}" data-collection="{E(col["name"])}" data-href="{href}">Add to cart</button>
+        {also_in(pg, col, slug)}
         <p class="pdp-eta">Ships in 1–2 business days. Order today and it arrives <strong data-eta>in about a week</strong> in the US.</p>
         <p>{E(col["blurb"])}</p>
         <ul class="pdp-facts">
@@ -1112,7 +1141,7 @@ def page_products():
         k = title_for(c, x).lower()
         TITLE_COUNT[k] = TITLE_COUNT.get(k, 0) + 1
     for c, x in live:
-        sib = [y for y in by_col[c["slug"]][1] if y != x]
+        sib = [y for y in by_col[c["slug"]][1] if y != x and (not c.get("langs") or c["langs"][y] == c["langs"][x])]
         page_product(c, x, sib[:8])
     keep = {f'{c["slug"]}/{x}.html' for c, x in live}
     base = ROOT / "m"
@@ -1274,14 +1303,15 @@ def page_collections_index():
 def page_group(g):
     pg = Page("../")
     kids = group_kids(g)
-    n = sum(count(k) for k in kids)
-    chips = "".join(f'<a class="tab" href="{k["slug"]}.html">{E(k["name"])} <small>{count(k)}</small></a>' for k in kids)
+    n = sum(shown_count(k) for k in kids)
+    chips = "".join(f'<a class="tab" href="{k["slug"]}.html">{E(k["name"])} <small>{shown_count(k)}</small></a>' for k in kids)
+    multi = any(k.get("langs") for k in kids)
     cards = "\n".join(col_card(pg, k) for k in kids)
     extra_kids = [c for c in MORE_COLLECTIONS if c["slug"] in g.get("all", [])]
     cards += "\n" + "\n".join(col_card(pg, k).replace("<li", "<li data-more hidden", 1) for k in extra_kids)
     rows = []
     for k in kids:
-        items = "\n".join(product(pg, k, s, show_col=False) for s in k["order"][:8])
+        items = "\n".join(product(pg, k, s, show_col=False) for s in k["order"][:24 if k.get("langs") else 8])
         rows.append(f"""  <section class="tight">
     <div class="wrap">
       <div class="section-head">
@@ -1289,7 +1319,7 @@ def page_group(g):
           <p class="eyebrow">{E(k["tag"])}</p>
           <h2>{E(k["name"])}</h2>
         </div>
-        <a class="btn btn-ghost btn-small" href="{k["slug"]}.html">See all {count(k)}</a>
+        <a class="btn btn-ghost btn-small" href="{k["slug"]}.html">See all {shown_count(k)}</a>
       </div>
       <div class="fridge">
         <ul class="products">
@@ -1306,7 +1336,8 @@ def page_group(g):
     <p class="eyebrow">{E(g["tag"])}</p>
     <h1>{E(g["name"])}</h1>
     <p class="lede">{E(g["blurb"])}</p>
-    <div class="head-row">{deal()} {vol_badge()}<span class="count">{len(kids)} countries · {n} designs · ${PRICE} each</span></div>
+    <div class="head-row">{deal()} {vol_badge()}<span class="count">{len(kids)} {g.get("unit", "countries")} · {n} designs · ${PRICE} each</span></div>
+    {mlang_picker() if multi else ""}
   </div>
 <div class="tabs-bar">
   <nav class="wrap tabs" aria-label="{E(g["name"])} collections">
@@ -1318,7 +1349,7 @@ def page_group(g):
       <ul class="col-grid">
 {cards}
       </ul>
-      {more_button(len(extra_kids), "countries")}
+      {more_button(len(extra_kids), g.get("unit", "countries"))}
     </div>
   </section>
 {chr(10).join(rows)}
@@ -1347,7 +1378,8 @@ def page_collection(col):
     <p class="eyebrow">{E(col["tag"])}</p>
     <h1>{E(col["name"])}</h1>
     <p class="lede">{E(col["blurb"])}</p>
-    <div class="head-row">{deal()} {vol_badge()}<span class="count">{count(col)} designs · ${PRICE} each</span></div>
+    <div class="head-row">{deal()} {vol_badge()}<span class="count">{shown_count(col)} designs{" · each in English, Português and Español" if col.get("langs") else ""} · ${PRICE} each</span></div>
+    {mlang_picker() if col.get("langs") else ""}
   </div>
 {tabs_links(pg, col["slug"])}
   <section class="tight">

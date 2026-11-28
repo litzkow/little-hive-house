@@ -417,11 +417,33 @@
     return panel;
   }
 
+  /* the owners let this order take more magnets (functions/addon.js): a button that starts "adding" in the cart */
+  function addOnPanel(o, who) {
+    if (o.status !== 'paid') return null;
+    var panel = h('section', { class: 'panel oaddon', hidden: true, 'aria-labelledby': 'oaddon-h' });
+    S.call('addOnStatus', who).then(function (r) {
+      if (!r || !r.allowed) return;
+      var until = day(r.until, { month: 'long', day: 'numeric' });
+      var sale = r.sale && r.sale.name ? r.sale.name : '';
+      panel.append(h('h2', { id: 'oaddon-h', text: 'Add more magnets to this order' }),
+        h('p', { class: 'muted', text: (sale ? 'Good news: you can still add magnets at the ' + sale + ' prices from when you ordered' : 'You can still add magnets to this order') +
+          (until ? ', until ' + until : '') + '. They ship together, with no extra shipping, and your card is only charged when the order ships.' }),
+        h('div', { class: 'oactions' },
+          h('button', { type: 'button', class: 'btn btn-honey btn-small', onclick: function () {
+            try { localStorage.setItem('lhh-addon', JSON.stringify({ who: who, number: r.number || o.number, until: r.until, sale: sale })); } catch (e) {}
+            location.href = BASE + 'collections/index.html';
+          } }, 'Choose magnets')));
+      panel.hidden = false;
+    }).catch(function () {});
+    return panel;
+  }
+
   function detail(o, mode, who, opts) {
     var wrap = h('div', { class: 'odetail' });
     var mainCol = h('div', { class: 'ocol' }, progressPanel(o),
       h('section', { class: 'panel', 'aria-labelledby': 'oitems-h' }, h('h2', { id: 'oitems-h', text: 'Items' }), itemsList(o)));
     var sw = photoSwap(o, who, opts); if (sw) mainCol.append(sw);
+    var ad = addOnPanel(o, who); if (ad) mainCol.insertBefore(ad, mainCol.children[1] || null);
     if (mode === 'account') mainCol.append(reviews(o));
     var side = h('div', { class: 'ocol side' }, summary(o), shipTo(o), actions(o, mode));
     wrap.append(mainCol, side);

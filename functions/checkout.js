@@ -286,6 +286,8 @@ async function findOrderIdForSession(session) {
  * only the first call assigns the order number and sends emails. Returns {orderId, status, newlyPaid}.
  */
 async function completeCheckout(session) {
+  // magnets added to an order that was already placed (addon.js): merged into that order, not a new one
+  if (session && session.metadata && session.metadata.addOn === "1") return require("./addon").completeAddOn(session);
   const orderId = await findOrderIdForSession(session);
   if (!orderId) { console.warn("[checkout] no order for session", session.id); return { orderId: null, newlyPaid: false }; }
   const piObj = session.payment_intent && typeof session.payment_intent === "object" ? session.payment_intent : null;
@@ -441,4 +443,4 @@ async function trackOrder(data, auth, rawRequest) {
   return O.publicOrderView(doc.id, doc.data());
 }
 
-module.exports = { chargeOnShip, HOLD_TEXT, captureBefore, TAX_GOODS, TAX_SHIPPING, taxWanted, isTaxSetupError, createCheckout, completeCheckout, orderBySession, trackOrder, retrieveSession, sessionParams, stripeLineItems, PHOTO_PATH, addressFromSession, feeFromSession };
+module.exports = { _checkPhotos: checkPhotos, chargeOnShip, HOLD_TEXT, captureBefore, TAX_GOODS, TAX_SHIPPING, taxWanted, isTaxSetupError, createCheckout, completeCheckout, orderBySession, trackOrder, retrieveSession, sessionParams, stripeLineItems, PHOTO_PATH, addressFromSession, feeFromSession };

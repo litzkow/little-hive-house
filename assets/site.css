@@ -1465,3 +1465,22 @@ html.sale-today .hero-sale .sale-deals-day { order: -1; }
 html[dir=rtl] .line-pics { margin-left: 0; margin-right: 68px; }
 .edit-banner { display: grid; gap: 2px; padding: 12px 16px; margin-bottom: 16px; border-radius: 14px; background: #F9D88A; color: #2B2118; }
 .edit-banner span { font-size: 14px; }
+
+/* Faith: language of the magnets (Nov 2026) */
+li.product.mlang-off{display:none !important}
+.mlang{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-top:14px}
+.mlang-label{font-weight:600;font-size:15px}
+.mlang-opts{display:inline-flex;flex-wrap:wrap;gap:4px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:4px}
+.mlang-btn{border:0;background:none;color:inherit;font:600 15px/1 Jost,sans-serif;min-height:40px;padding:0 14px;border-radius:9px;cursor:pointer}
+.mlang-btn[aria-pressed=true]{background:var(--honey);color:var(--on-honey)}
+.mlang-btn:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.pdp-also{margin:10px 0 0;font-size:15px}
+.pdp-also a{font-weight:600}
+
+/* adding to an order that's already placed (checkout.js) */
+.addon-box{border:1px solid var(--honey);background:var(--honey-soft,#FCEBC0);border-radius:14px;padding:12px 14px;margin:0 0 12px}
+.addon-title{font-weight:700;margin:0 0 4px}
+.addon-text{margin:0 0 6px;font-size:14px}
+.addon-quote{margin:0 0 6px;font-weight:600}
+.addon-cancel{font-size:13px}
+.addon-cancel{background:none;border:0;padding:0;color:inherit;text-decoration:underline;cursor:pointer;font:inherit;font-size:13px}

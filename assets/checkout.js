@@ -163,8 +163,74 @@
     }).filter(Boolean);
   }
 
+  /* ---------- adding to an order that's already placed (functions/addon.js) ----------
+     orders.js stores lhh-addon = {who: {number, email} | {id}, number, until, sale} when the customer taps "Add more
+     magnets". While it's set, the cart pays through addOnCheckout: the new magnets join that order at its prices. */
+  var ADDON_KEY = 'lhh-addon';
+  function addOn() {
+    try {
+      var a = JSON.parse(localStorage.getItem(ADDON_KEY) || 'null');
+      if (a && a.who && (!a.until || Date.parse(a.until) > Date.now())) return a;
+      if (a) localStorage.removeItem(ADDON_KEY);
+    } catch (e) {}
+    return null;
+  }
+  var addBox = document.createElement('div');
+  addBox.className = 'addon-box'; addBox.hidden = true;
+  btn.parentNode.insertBefore(addBox, btn);
+  var quoteSeq = 0;
+  function addOnView() {
+    var a = addOn();
+    if (!a) { addBox.hidden = true; btn.textContent = LABEL; return; }
+    addBox.hidden = false;
+    btn.textContent = 'Add to order ' + a.number;
+    addBox.replaceChildren();
+    var t = document.createElement('p'); t.className = 'addon-title';
+    t.textContent = 'Adding to your order ' + a.number;
+    var d = document.createElement('p'); d.className = 'addon-text';
+    d.textContent = (a.sale ? 'Your ' + a.sale + ' prices are kept for these magnets. ' : '') + 'They ship together with your order, with no extra shipping. Your card is only charged when it ships.';
+    var q = document.createElement('p'); q.className = 'addon-quote'; q.setAttribute('aria-live', 'polite');
+    var x = document.createElement('button'); x.type = 'button'; x.className = 'linklike addon-cancel'; x.textContent = 'Make a separate order instead';
+    x.addEventListener('click', function () { try { localStorage.removeItem(ADDON_KEY); } catch (e) {} addOnView(); });
+    addBox.append(t, d, q, x);
+    var cart = payloadCart();
+    if (!cart.length) return;
+    var seq = ++quoteSeq;
+    q.textContent = 'Checking your price…';
+    S.ready().then(function () { return S.call('addOnQuote', Object.assign({ cart: cart }, a.who)); }).then(function (r) {
+      if (seq !== quoteSeq) return;
+      q.textContent = 'These magnets: $' + Number(r.goods).toFixed(2) + (r.saved > 0 ? ' (you save $' + Number(r.saved).toFixed(2) + ')' : '') + ' + sales tax where it applies.';
+    }).catch(function (e) { if (seq === quoteSeq) q.textContent = S.message(e); });
+  }
+  document.addEventListener('lhh:cart', function () { setTimeout(addOnView, 0); });
+  addOnView();
+
+  function startAddOn(a, cart) {
+    var packs = cart.filter(function (l) { return l.kind === 'custom' && Array.isArray(l.photos) && l.photos.length; });
+    busy = true; setError(''); btn.disabled = true; btn.setAttribute('aria-busy', 'true'); btn.textContent = 'One moment…';
+    S.ready()
+      .then(function () { return packs.length ? Promise.resolve(L.photosReady).then(function () { return S.ensureUser(); }) : S.user(); })
+      .then(function (u) { return packs.length ? uploadAll(packs, u) : null; })
+      .then(function () {
+        btn.textContent = 'Opening secure checkout…';
+        return S.call('addOnCheckout', Object.assign({ cart: payloadCart(), lang: window.LHH_LANG || 'en' }, a.who));
+      })
+      .then(function (r) {
+        if (!r || !r.url) { var e = new Error('no url'); e.code = 'internal'; throw e; }
+        location.assign(r.url);
+        setTimeout(reset, 8000);
+      })
+      .catch(function (e) {
+        reset(); prog.hidden = true;
+        setError(S.message(e, 'checkout'));
+        errEl.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+      });
+  }
+
   function start() {
     if (busy) return;
+    var a0 = addOn();
+    if (a0 && L.cart().length) return startAddOn(a0, L.cart());
     var cart = L.cart();
     if (!cart.length) return;
     busy = true; setError(''); btn.disabled = true; btn.setAttribute('aria-busy', 'true'); btn.textContent = 'One moment…';
@@ -209,7 +275,7 @@
         errEl.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
       });
   }
-  function reset() { busy = false; btn.disabled = false; btn.removeAttribute('aria-busy'); btn.textContent = LABEL; }
+  function reset() { busy = false; btn.disabled = false; btn.removeAttribute('aria-busy'); btn.textContent = LABEL; addOnView(); }
   btn.addEventListener('click', start);
   window.addEventListener('pageshow', function (e) { if (e.persisted) { reset(); prog.hidden = true; } });
 

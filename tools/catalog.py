@@ -388,6 +388,11 @@ DISPLAY = [  # most popular first; seasonal ones also move up/down by date on th
     "christmas", "summer"]
 COLLECTIONS.sort(key=lambda c: DISPLAY.index(c["slug"]))
 
+# Faith (Nov 2026): one collection per faith, each design in English, Portuguese and Spanish (tools/faith_catalog.py).
+import copy as _cp  # noqa: E402
+from faith_catalog import FAITH_COLLECTIONS, FAITH_GROUP  # noqa: E402
+COLLECTIONS.extend(_cp.deepcopy(FAITH_COLLECTIONS))
+
 # When a seasonal collection is in season (MMDD, inclusive) the site moves it up, right after the place collections;
 # out of season it moves to the end.
 SEASONAL = {"fall": (820, 1130), "halloween": (901, 1031), "horror": (901, 1031), "christmas": (1101, 1231), "summer": (501, 831)}
@@ -465,6 +470,14 @@ for (_c, _s), (_oc, _os, _t) in CLASSICS.items():
     if _s not in _col["order"]:
         _col["order"].append(_s)
 
+# the Faith collections are shown whole (every design, all three languages; the site filters by language), right after Holidays
+_SHOWN = {}
+for _k, _v in SHOWN.items():
+    _SHOWN[_k] = _v
+    if _k == "holidays":
+        for _fc in FAITH_COLLECTIONS:
+            _SHOWN[_fc["slug"]] = list(_fc["order"])
+SHOWN = _SHOWN
 COLLECTIONS = []
 for _slug, _order in SHOWN.items():
     _col = _copy.deepcopy(next(c for c in ALL_COLLECTIONS if c["slug"] == _slug))
@@ -475,6 +488,7 @@ for _slug, _order in SHOWN.items():
 DISPLAY = list(SHOWN)
 HERITAGE_ALL = list(GROUPS[0]["children"])   # every heritage country in the archive
 GROUPS[0]["all"] = HERITAGE_ALL
+GROUPS.append(_copy.deepcopy(FAITH_GROUP))
 GROUPS[0]["children"] = list(HERITAGE)
 FEATURED = list(VITRINE)
 SEASONAL = {k: v for k, v in SEASONAL.items() if k in SHOWN}
