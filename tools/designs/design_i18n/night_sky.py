@@ -1,6 +1,6 @@
 """Night Sky. Star names stay; the sign, its element (fire, earth, air, water) instead of "the Ram" (most languages'
 sign names already mean the animal) and the dates in each language's way of writing them."""
-from design_i18n import make
+from design_i18n import make, more, rows as _rows
 
 L = ["pt", "es", "fr", "fil", "vi", "zh", "ko", "ru", "ar"]
 SIGNS = {
@@ -60,3 +60,35 @@ rows += [(k,) + EL[e] for k, e in ELEM.items()]
 rows += [(d,) + tuple(date(d, l) for l in L) for d in DATES]
 T = make(rows)
 TITLE = {"to-the-moon-and-back": ["love you", "TO THE MOON", "AND BACK"], **{k.lower(): [k] for k in SIGNS}}
+
+# ---- the designs behind "See more"
+more(T, """
+make a | faça um | pide un | fais un | mag-wish | hãy ước | 许个 | 소원을 | загадай | تمنَّ
+WISH | pedido | deseo | vœu | ka na | một điều | 愿 | 빌어 봐 | желание | أمنية
+SUN | sol | sol | soleil | araw | trời | 日 | 해 | солнце | شمس
+MOON | lua | luna | lune | buwan | trăng | 月 | 달 | луна | قمر
+over the moon | nas nuvens | en las nubes | aux anges | sobrang saya | vui như lên mây | 欣喜若狂 | 날아갈 듯 기뻐 | на седьмом небе | في قمة السعادة
+RADIANT · GENEROUS · CONFIDENT | radiante · generoso · confiante | radiante · generoso · seguro | rayonnant · généreux · confiant | maningning · mapagbigay · kumpiyansa | rạng rỡ · hào phóng · tự tin | 耀眼 · 慷慨 · 自信 | 빛나는 · 너그러운 · 당당한 | сияющий · щедрый · уверенный | مشرق · كريم · واثق
+BOLD · BRAVE · DRIVEN | ousado · corajoso · determinado | audaz · valiente · decidido | audacieux · brave · ambitieux | matapang · magiting · masigasig | táo bạo · dũng cảm · quyết tâm | 大胆 · 勇敢 · 进取 | 대담한 · 용감한 · 열정적인 | смелый · отважный · целеустремлённый | جريء · شجاع · طموح
+STEADY · LOYAL · GROUNDED | firme · leal · centrado | firme · leal · centrado | stable · loyal · ancré | matatag · tapat · mapagpakumbaba | vững vàng · trung thành · điềm tĩnh | 沉稳 · 忠诚 · 踏实 | 꾸준한 · 충실한 · 듬직한 | стойкий · верный · надёжный | ثابت · وفيّ · متّزن
+CURIOUS · WITTY · BRIGHT | curioso · espirituoso · brilhante | curioso · ingenioso · brillante | curieux · spirituel · brillant | mausisa · palabiro · matalino | tò mò · dí dỏm · thông minh | 好奇 · 机智 · 聪慧 | 호기심 많은 · 재치 있는 · 영리한 | любопытный · остроумный · яркий | فضولي · ظريف · ذكي
+CARING · INTUITIVE · TENDER | carinhoso · intuitivo · terno | cariñoso · intuitivo · tierno | attentionné · intuitif · tendre | maalaga · intuitibo · malambing | chu đáo · nhạy bén · dịu dàng | 体贴 · 直觉敏锐 · 温柔 | 다정한 · 직관적인 · 따뜻한 | заботливый · чуткий · нежный | حنون · حدسي · رقيق
+KIND · THOUGHTFUL · PRECISE | gentil · atencioso · preciso | amable · atento · preciso | bienveillant · attentionné · précis | mabait · maalalahanin · tumpak | tử tế · chu đáo · tỉ mỉ | 善良 · 周到 · 严谨 | 친절한 · 사려 깊은 · 꼼꼼한 | добрый · вдумчивый · точный | لطيف · متفهّم · دقيق
+FAIR · GRACEFUL · CHARMING | justo · gracioso · charmoso | justo · elegante · encantador | juste · gracieux · charmant | patas · kaaya-aya · kaakit-akit | công bằng · duyên dáng · quyến rũ | 公正 · 优雅 · 迷人 | 공정한 · 우아한 · 매력적인 | справедливый · изящный · обаятельный | عادل · رشيق · ساحر
+PASSIONATE · FEARLESS · TRUE | apaixonado · destemido · verdadeiro | apasionado · intrépido · leal | passionné · intrépide · vrai | madamdamin · walang takot · tapat | đam mê · gan dạ · chân thành | 热情 · 无畏 · 真诚 | 열정적인 · 겁 없는 · 진실한 | страстный · бесстрашный · искренний | شغوف · جسور · صادق
+FREE · JOYFUL · ADVENTUROUS | livre · alegre · aventureiro | libre · alegre · aventurero | libre · joyeux · aventureux | malaya · masayahin · mapangahas | tự do · vui tươi · ưa phiêu lưu | 自由 · 快乐 · 爱冒险 | 자유로운 · 즐거운 · 모험적인 | свободный · радостный · смелый | حرّ · مرح · مغامر
+WISE · PATIENT · DETERMINED | sábio · paciente · determinado | sabio · paciente · decidido | sage · patient · déterminé | marunong · matiyaga · determinado | khôn ngoan · kiên nhẫn · quyết tâm | 睿智 · 耐心 · 坚定 | 지혜로운 · 참을성 있는 · 단호한 | мудрый · терпеливый · упорный | حكيم · صبور · عازم
+ORIGINAL · CLEVER · VISIONARY | original · inteligente · visionário | original · listo · visionario | original · malin · visionnaire | orihinal · matalino · mapanaw | độc đáo · lanh lợi · có tầm nhìn | 独特 · 聪明 · 有远见 | 독창적인 · 영리한 · 선견지명 있는 | оригинальный · умный · дальновидный | أصيل · ذكي · صاحب رؤية
+DREAMY · GENTLE · CREATIVE | sonhador · gentil · criativo | soñador · dulce · creativo | rêveur · doux · créatif | mapangarapin · mahinahon · malikhain | mơ mộng · hiền hòa · sáng tạo | 爱幻想 · 温和 · 有创意 | 몽상적인 · 온화한 · 창의적인 | мечтательный · мягкий · творческий | حالم · لطيف · مبدع
+""")
+D = dict(globals().get("D", {}))
+D["phases-of-the-moon"] = make(_rows("""
+phases | fases | fases | phases | mga yugto | các pha | 月之 | 달의 | фазы | أطوار
+OF THE | da | de la | de la | ng | của |  |  |  | 
+MOON | lua | luna | lune | buwan | mặt trăng | 盈亏 | 위상 | луны | القمر
+"""))
+D["shoot-for-the-moon"] = make(_rows("""
+shoot | mire | apunta | vise | abutin | hãy vươn | 志在 |  달을 | целься | اطمح
+FOR THE | na | a la | la | ang | tới |  | 향해 | в | إلى
+MOON | lua | luna | lune | buwan | mặt trăng | 月球 | 쏘아라 | луну | القمر
+"""))

@@ -32,7 +32,7 @@ def group_kids(g):
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 DESIGNS = ROOT / "designs"
-VERSION = "71"
+VERSION = "72"
 E = html.escape
 
 FONTS = ("https://fonts.googleapis.com/css2?family=Anton&family=Bebas+Neue&family=Cinzel:wght@500;600"
@@ -70,7 +70,8 @@ def with_versions(c, bases):
 
 def count(c):
     """Every design of a collection: the first ones and the ones behind "See more" (each design once, not per language)."""
-    return len(base_order(c)) + len(more_of(c))
+    langs = c.get("langs") or {}
+    return len(base_order(c)) + len([s for s in more_of(c) if langs.get(s, "en") == "en"])
 
 
 def shown_count(c):
@@ -1047,6 +1048,7 @@ def page_shop():
       {deal()} {vol_badge()}
       <span class="count" id="result-count" aria-live="polite" data-all="{TOTAL_TEXT} designs">{TOTAL_TEXT} designs</span>
     </div>
+    {mlang_picker()}
   </div>
 {tabs_filters()}
   <section class="tight">
@@ -1055,7 +1057,7 @@ def page_shop():
         <ul class="products four" id="all-products">
 {items}
         </ul>
-        {more_button(len(extras))}
+        {more_button(len([1 for c, s in extras if (c.get("langs") or {}).get(s, "en") == "en"]))}
         <p class="empty-results" id="no-results" hidden>No designs match that search. Try a city, a zodiac sign or a word like “coffee”, or <a id="no-results-idea" href="suggestions.html?kind=place">ask us to draw it</a>.</p>
       </div>
 {idea_strip(pg, "Looking for something we don’t have yet?")}
@@ -1436,7 +1438,7 @@ def page_collection(col):
 {items}
         </ul>
       </div>
-      {more_button(len(extra))}
+      {more_button(len([s for s in extra if (col.get("langs") or {}).get(s, "en") == "en"]))}
 {idea_strip(pg)}
     </div>
   </section>

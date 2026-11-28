@@ -18,8 +18,26 @@ STATE = {  # pt, es, fr, fil, vi, zh, ko, ru, ar
     "COLORADO": ("Colorado", "Colorado", "Colorado", "Colorado", "Colorado", "科罗拉多州", "콜로라도", "Колорадо", "كولورادو"),
     "TEXAS": ("Texas", "Texas", "Texas", "Texas", "Texas", "得克萨斯州", "텍사스", "Техас", "تكساس"),
     "UTAH": ("Utah", "Utah", "Utah", "Utah", "Utah", "犹他州", "유타", "Юта", "يوتا"),
+    "TENNESSEE": ("Tennessee", "Tennessee", "Tennessee", "Tennessee", "Tennessee", "田纳西州", "테네시", "Теннесси", "تينيسي"),
+    "LOUISIANA": ("Luisiana", "Luisiana", "Louisiane", "Louisiana", "Louisiana", "路易斯安那州", "루이지애나", "Луизиана", "لويزيانا"),
+    "WASHINGTON": ("Washington", "Washington", "Washington", "Washington", "Washington", "华盛顿州", "워싱턴주", "Вашингтон", "واشنطن"),
+    "SOUTH CAROLINA": ("Carolina do Sul", "Carolina del Sur", "Caroline du Sud", "South Carolina", "Nam Carolina", "南卡罗来纳州", "사우스캐롤라이나", "Южная Каролина", "كارولاينا الجنوبية"),
+    "NORTH CAROLINA": ("Carolina do Norte", "Carolina del Norte", "Caroline du Nord", "North Carolina", "Bắc Carolina", "北卡罗来纳州", "노스캐롤라이나", "Северная Каролина", "كارولاينا الشمالية"),
+    "MAINE": ("Maine", "Maine", "Maine", "Maine", "Maine", "缅因州", "메인", "Мэн", "مين"),
+    "NEW MEXICO": ("Novo México", "Nuevo México", "Nouveau-Mexique", "New Mexico", "New Mexico", "新墨西哥州", "뉴멕시코", "Нью-Мексико", "نيو مكسيكو"),
+    "MONTANA": ("Montana", "Montana", "Montana", "Montana", "Montana", "蒙大拿州", "몬태나", "Монтана", "مونتانا"),
+    "ALASKA": ("Alasca", "Alaska", "Alaska", "Alaska", "Alaska", "阿拉斯加州", "알래스카", "Аляска", "ألاسكا"),
+    "VIRGINIA": ("Virgínia", "Virginia", "Virginie", "Virginia", "Virginia", "弗吉尼亚州", "버지니아", "Виргиния", "فيرجينيا"),
+    "OREGON": ("Oregon", "Oregón", "Oregon", "Oregon", "Oregon", "俄勒冈州", "오리건", "Орегон", "أوريغون"),
+    "MISSOURI": ("Missouri", "Misuri", "Missouri", "Missouri", "Missouri", "密苏里州", "미주리", "Миссури", "ميزوري"),
+    "MARYLAND": ("Maryland", "Maryland", "Maryland", "Maryland", "Maryland", "马里兰州", "메릴랜드", "Мэриленд", "ماريلاند"),
+    "SOUTH DAKOTA": ("Dakota do Sul", "Dakota del Sur", "Dakota du Sud", "South Dakota", "Nam Dakota", "南达科他州", "사우스다코타", "Южная Дакота", "داكوتا الجنوبية"),
 }
 WORD = {
+    "MUSIC CITY": ("Cidade da Música", "Ciudad de la Música", "Ville de la musique", "Lungsod ng Musika", "Thành phố âm nhạc", "音乐之城", "음악의 도시", "Город музыки", "مدينة الموسيقى"),
+    "EMERALD CITY": ("Cidade Esmeralda", "Ciudad Esmeralda", "Cité d'émeraude", "Lungsod ng Esmeralda", "Thành phố ngọc lục bảo", "翡翠之城", "에메랄드 시티", "Изумрудный город", "مدينة الزمرد"),
+    "OVERSEAS HIGHWAY": ("Rodovia sobre o mar", "Carretera sobre el mar", "Route sur la mer", "Overseas Highway", "Xa lộ trên biển", "跨海公路", "해상 고속도로", "Шоссе над морем", "الطريق فوق البحر"),
+    "SOUTHERNMOST CITY": ("Cidade mais ao sul", "La ciudad más al sur", "Ville la plus au sud", "Pinakatimog na lungsod", "Thành phố cực nam", "最南端的城市", "최남단 도시", "Самый южный город", "المدينة الأقصى جنوبًا"),
     "USA": ("EUA", "EE. UU.", "États-Unis", "USA", "Hoa Kỳ", "美国", "미국", "США", "الولايات المتحدة"),
     "NATIONAL PARK": ("Parque Nacional", "Parque Nacional", "Parc national", "Pambansang Parke", "Vườn quốc gia", "国家公园", "국립공원", "Национальный парк", "حديقة وطنية"),
     "RIVER WALK": ("Calçadão do Rio", "Paseo del Río", "Promenade du fleuve", "River Walk", "Đường ven sông", "河滨步道", "리버 워크", "Набережная", "ممشى النهر"),
@@ -69,3 +87,17 @@ TITLE = {s: [n.upper()] for s, n in [("grand-canyon-classic", "Grand Canyon"), (
          ("boston", "Boston"), ("st-augustine", "St. Augustine"), ("philadelphia", "Philadelphia"), ("yosemite", "Yosemite"), ("napa-valley", "Napa Valley"),
          ("big-sur", "Big Sur"), ("rocky-mountains", "Rocky Mountains"), ("cape-cod", "Cape Cod"), ("san-antonio", "San Antonio"), ("sedona", "Sedona"),
          ("monument-valley", "Monument Valley"), ("cape-canaveral", "Cape Canaveral"), ("san-diego", "San Diego")]}
+
+# ---- the designs behind "See more"
+MORE = ["Nashville", "New Orleans", "Seattle", "Charleston", "Florida Keys", "Key West", "Outer Banks", "Maine Coast", "Tybee Island", "Niagara Falls",
+        "Austin", "Santa Fe", "Arches", "Memphis", "Lake Tahoe", "Glacier", "Grand Teton", "Denali", "Great Smoky Mountains", "Blue Ridge Parkway",
+        "Portland", "Maui", "St. Louis", "Brooklyn", "Annapolis", "Badlands"]
+MORE_SUBS = ["TENNESSEE · MUSIC CITY", "LOUISIANA · EST. 1718", "WASHINGTON · EMERALD CITY", "SOUTH CAROLINA · EST. 1670", "FLORIDA · OVERSEAS HIGHWAY",
+             "FLORIDA · SOUTHERNMOST CITY", "NORTH CAROLINA · USA", "MAINE · USA", "GEORGIA · USA", "TEXAS · USA", "NEW MEXICO · EST. 1610",
+             "UTAH · NATIONAL PARK", "TENNESSEE · USA", "CALIFORNIA · NEVADA", "MONTANA · NATIONAL PARK", "ALASKA · NATIONAL PARK",
+             "TENNESSEE · NORTH CAROLINA", "NORTH CAROLINA · VIRGINIA", "OREGON · USA", "MISSOURI · USA", "MARYLAND · USA", "SOUTH DAKOTA · NATIONAL PARK"]
+_new = [(n.upper(),) + N[n] for n in MORE if n.upper() not in T]
+_new += [(x,) + sub(x) for x in MORE_SUBS if x.casefold() not in T]
+T.update(make(_new))
+TITLE.update({n.lower().replace(". ", "-").replace(" ", "-").replace(".", ""): [n.upper()] for n in MORE})
+TITLE["blue-ridge"] = ["BLUE RIDGE PARKWAY"]

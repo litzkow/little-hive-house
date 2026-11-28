@@ -1,5 +1,5 @@
 """Kitchen Words."""
-from design_i18n import make
+from design_i18n import make, more
 
 T = make([
     ("but first,", "mas antes,", "pero primero,", "mais d'abord,", "pero una,", "nhưng trước hết,", "但首先，", "일단", "но сначала", "لكن أولًا"),
@@ -30,3 +30,65 @@ TITLE = {"but-first-coffee-classic": ["but first,", "COFFEE"], "bless-this-mess-
          "home-sweet-home-classic": ["HOME", "sweet", "HOME@2"], "stay-cozy-classic": ["STAY", "cozy"], "kiss-the-cook": ["KISS", "the cook"],
          "lettuce-eat": ["LETTUCE", "eat"], "life-happens-coffee-helps": ["life happens,", "COFFEE", "helps"], "wine-oclock": ["wine", "O'CLOCK"],
          "eat-well-laugh-often-love-much": ["EAT WELL", "laugh often", "LOVE MUCH"]}
+
+# ---- the designs behind "See more"
+more(T, """
+KITCHEN | cozinha | cocina | cuisine | kusina | bếp | 厨房 | 주방 | кухня | المطبخ
+CLOSED | fechada | cerrada | fermée | sarado | đóng cửa | 打烊 | 마감 | закрыта | مغلق
+this chick | esta mulher | esta chica | cette nana | ang babaeng ito | bà đây | 本姑娘 | 나 오늘 | эта дама | هذه السيدة
+HAS HAD IT | já deu | ya se cansó | en a marre | suko na | mệt rồi | 受够了 | 끝났어 | устала | اكتفت
+but | mas | pero | mais | pero | nhưng | 但 | 일단 | но | لكن
+first, | antes, | primero, | d'abord, | una, | trước hết, | 首先， | 먼저, | сначала | أولًا
+rise & | levanta & | arriba & | debout & | gising & | dậy đi & | 起床 | 일어나 | вставай | انهض
+SHINE | brilha | a brillar | brille | ngiti | tỏa sáng | 闪耀 | 빛나자 | и сияй | وتألّق
+BRUNCH | turma do | equipo de | la team | barkada | hội | 早午餐 | 브런치 | бранч- | فريق
+squad | brunch | brunch | brunch | sa brunch | brunch | 小分队 | 멤버 | команда | البرانش
+the kitchen is the | a cozinha é o | la cocina es el | la cuisine est le | ang kusina ang | bếp là | 厨房是 | 부엌은 | кухня — | المطبخ هو
+HEART | coração | corazón | cœur | puso | trái tim | 家的 | 집의 | сердце | قلب
+of the home | da casa | del hogar | de la maison | ng tahanan | của ngôi nhà | 心脏 | 심장 | дома | البيت
+a true | um verdadeiro | un auténtico | un vrai | isang tunay na | một | 真正的 | 진정한 | настоящий | مغامر
+WHISK | mestre | maestro | as | eksperto | cao thủ | 烘焙 | 베이킹 | мастер | حقيقي
+TAKER | do batedor | del batidor | du fouet | sa batidor | đánh trứng | 冒险家 | 모험가 | венчика | بالمخفقة
+BAKE BOLDLY | asse com coragem | hornea sin miedo | ose la pâtisserie | magbake nang matapang | cứ nướng mạnh dạn | 大胆烘焙 | 과감하게 굽자 | пеки смело | اخبز بجرأة
+OLIVE | eu te | te | je t' | mahal | yêu | 我爱 | 사랑해 | люблю | أحبك
+you | amo | quiero | aime | kita | bạn | 你 | 너를 | тебя | كثيرًا
+HOME COOKING | comida caseira | comida casera | cuisine maison | lutong-bahay | cơm nhà | 家常菜 | 집밥 | домашняя еда | طبخ البيت
+MADE FROM SCRATCH | feita do zero | hecha desde cero | fait maison | ginawa mula sa simula | tự tay làm từ đầu | 从头做起 | 처음부터 직접 | с нуля | من الصفر
+DINNER | o jantar | la cena | le dîner | ang hapunan | bữa tối | 晚餐 | 저녁 | ужин | العشاء
+is served | está servido | está servida | est servi | ay handa na | đã sẵn sàng | 上桌啦 | 준비됐어요 | подан | جاهز
+sorry for what I said | desculpa o que eu disse | perdón por lo que dije | pardon pour ce que j'ai dit | sorry sa nasabi ko | xin lỗi vì những gì tôi nói | 对不起我说的话 | 미안해, 그 말은 | прости за то, что сказал | آسف على ما قلت
+WHEN I WAS | quando estava | cuando tenía | quand j'avais | noong ako'y | lúc tôi | 我那时 | 내가 | когда был | عندما كنت
+HUNGRY | com fome | hambre | faim | gutom | đói | 太饿了 | 배고파서 | голоден | جائعًا
+coffee & | café & | café & | café & | kape & | cà phê & | 咖啡 & | 커피 & | кофе & | قهوة و
+KINDNESS | gentileza | amabilidad | gentillesse | kabaitan | lòng tốt | 善意 | 친절 | доброта | لطف
+POUR GENEROUSLY | sirva à vontade | sirve con generosidad | à verser sans compter | magbuhos nang sagana | rót thật đầy | 尽情倒满 | 넉넉히 따르세요 | наливай щедро | اسكب بسخاء
+GOOD | comida | buena | bonne | masarap na | đồ ăn | 好 | 좋은 | хорошая | طعام
+FOOD | boa | comida | bouffe | pagkain | ngon | 食物 | 음식 | еда | جيد
+good mood | bom humor | buen humor | bonne humeur | magandang mood | tâm trạng vui | 好心情 | 좋은 기분 | хорошее настроение | مزاج جيد
+FRESH EGGS · WARM BREAD | ovos frescos · pão quentinho | huevos frescos · pan calentito | œufs frais · pain chaud | sariwang itlog · mainit na tinapay | trứng tươi · bánh mì nóng | 新鲜鸡蛋 · 热面包 | 신선한 달걀 · 따뜻한 빵 | свежие яйца · тёплый хлеб | بيض طازج · خبز دافئ
+FARMHOUSE | cozinha da | cocina de | cuisine de | kusina sa | căn bếp | 农舍 | 농가 | деревенская | مطبخ
+MILK | leite | leche | lait | gatas | sữa | 牛奶 | 우유 | молоко | حليب
+MADE WITH | feito com | hecho con | fait avec | ginawa nang may | làm bằng | 用爱 | 사랑으로 | сделано с | صُنع
+love | amor | amor | amour | pagmamahal | tình yêu | 制作 | 만들었어요 | любовью | بحب
+TACO | terça | martes | mardi | taco | thứ ba | 塔可 | 타코 | тако- | ثلاثاء
+TUESDAY | de taco | de tacos | tacos | tuesday | taco | 星期二 | 화요일 | вторник | التاكو
+best thing since | a melhor coisa desde | lo mejor desde | le meilleur depuis | pinakamagandang bagay mula nang | điều tuyệt nhất từ khi có | 自切片面包以来 | 식빵 이후 | лучшее со времён | أفضل شيء منذ
+SLICED | o pão | el pan | le pain | hiwang | bánh mì | 最棒的 | 최고의 | нарезанного | الخبز
+BREAD | fatiado | de molde | tranché | tinapay | cắt lát | 发明 | 발명 | хлеба | المقطّع
+you're my | você é minha | eres mi | tu es ma | ikaw ang aking | anh là | 你是我的 | 넌 나의 | ты моя | أنت
+BUTTER | cara | media | moitié | kabiyak | nửa | 另一 | 반쪽 | вторая | نصفي
+half | metade | naranja | beurrée | ng puso | kia | 半 | 이야 | половинка | الآخر
+PIZZA | pizza | la pizza | la pizza | pizza | pizza | 披萨 | 피자는 | пицца — | البيتزا
+is my love language | é minha linguagem do amor | es mi lenguaje del amor | est mon langage d'amour | ang aking love language | là ngôn ngữ yêu thương của tôi | 是我的爱之语 | 나의 사랑의 언어 | мой язык любви | لغة حبي
+DONUT | não se | no te | ne t' | huwag kang | đừng | 别 | 걱정 | не | لا
+worry | preocupe | preocupes | inquiète pas | mag-alala | lo lắng | 担心 | 마 | волнуйся | تقلق
+CAKE | bolo | pastel | gâteau | cake | bánh | 蛋糕 | 케이크 | торт | كعكة
+eat, drink | coma, beba | come, bebe | mange, bois | kain, inom | ăn, uống | 吃喝 | 먹고 마시고 | ешь, пей | كُل واشرب
+& BE COZY | & fique à vontade | & ponte cómodo | & sois bien | & maginhawa | & thật ấm cúng | & 舒舒服服 | & 포근하게 | & грейся | واستمتع بالدفء
+GATHER | reúnam-se | reúnanse | rassemblez-vous | magtipon | quây quần | 围坐 | 모두 모여 | соберёмся | تجمّعوا
+AROUND | em volta | alrededor | autour | sa paligid | quanh | 在 | 둘러앉아요 | вокруг | حول
+the table | da mesa | de la mesa | de la table | ng mesa | bàn ăn | 餐桌旁 | 식탁에 | стола | المائدة
+""")
+TITLE.update({"kitchen-closed": ["KITCHEN", "CLOSED"], "rise-and-shine": ["rise &", "SHINE"], "home-cooking": ["HOME COOKING"],
+              "dinner-is-served": ["DINNER", "is served"], "made-with-love": ["MADE WITH", "love"], "gather": ["GATHER", "AROUND", "the table"],
+              "pizza-love-language": ["PIZZA", "is my love language"], "taco-tuesday": ["TACO", "TUESDAY"]})

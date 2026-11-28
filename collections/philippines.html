@@ -26,7 +26,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Bebas+Neue&family=Cinzel:wght@500;600&family=DM+Mono:wght@500&family=DM+Serif+Display&family=Josefin+Sans:wght@600;700;800&family=Jost:wght@400;500;600;700&family=Playfair+Display:ital,wght@1,700&family=Caveat:wght@600&family=Dancing+Script:wght@600&family=Cormorant+Garamond:ital,wght@1,600&display=swap">
-<link rel="stylesheet" href="../assets/site.css?v=71">
+<link rel="stylesheet" href="../assets/site.css?v=72">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-VHW80371B0"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-VHW80371B0");(function(){if(navigator.globalPrivacyControl)return;!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version="2.0";n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,"script","https://connect.facebook.net/en_US/fbevents.js");fbq("init","1824876368823217");fbq("track","PageView");})();window.lhhTrack=function(n,p){try{gtag("event",n,p||{});}catch(e){}try{var M={view_item:"ViewContent",add_to_cart:"AddToCart",begin_checkout:"InitiateCheckout",purchase:"Purchase",add_to_wishlist:"AddToWishlist"}[n];if(M&&window.fbq){p=p||{};var it=p.items||[],d={currency:p.currency||"USD",content_type:"product",content_ids:it.map(function(i){return String(i.item_id)}),num_items:it.reduce(function(t,i){return t+(Number(i.quantity)||1)},0)};if(p.value!=null)d.value=Number(p.value)||0;if(M==="Purchase"&&p.transaction_id)fbq("track",M,d,{eventID:String(p.transaction_id)});else fbq("track",M,d);}}catch(e){}};</script>
 </head>
@@ -153,7 +153,7 @@
     <h1>Pilipinas</h1>
     <p class="lede">Hand-painted love letters to the Philippines, from adobo in the palayok and the parol in the window to Lola&#x27;s tumba-tumba, the tsinelas at the door and the balikbayan box on its way home.</p>
     <div class="head-row"><span class="deal">Any 3 designs for $12</span> <span class="deal alt">10% off 20+ magnets</span><span class="count">30 designs · $5 each</span></div>
-    
+    <label class="mlang"><span class="mlang-label">Language of the magnet:</span><select class="mlang-sel" data-mlang-select><option value="en" lang="en" translate="no">English</option><option value="pt" lang="pt" translate="no">Português</option><option value="es" lang="es" translate="no">Español</option><option value="fr" lang="fr" translate="no">Français</option><option value="fil" lang="fil" translate="no">Tagalog</option><option value="vi" lang="vi" translate="no">Tiếng Việt</option><option value="zh" lang="zh" translate="no">中文</option><option value="ko" lang="ko" translate="no">한국어</option><option value="ru" lang="ru" translate="no">Русский</option><option value="ar" lang="ar" translate="no">العربية</option><option value="all">All</option></select></label>
   </div>
 <div class="tabs-bar">
   <nav class="wrap tabs" aria-label="Collections">
@@ -299,7 +299,7 @@
   </div>
   <button type="button" class="btn btn-small" data-add="philippines/lechon" data-name="Lechon" data-collection="Pilipinas" data-href="../collections/philippines.html">Add to cart</button>
 </li>
-<li class="product" data-collection="philippines" data-search="mahal kita pilipinas kain na, on the fridge" data-more hidden>
+<li class="product" data-collection="philippines" data-search="mahal kita pilipinas kain na, on the fridge" data-more hidden data-mlang="en">
   <button type="button" class="product-art" data-view aria-label="See Mahal Kita larger"><img class="mag" src="../assets/art/philippines/mahal-kita.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
   <div class="product-info">
     <h3 translate="no"><a href="../m/philippines/mahal-kita.html">Mahal Kita</a></h3>
@@ -308,7 +308,88 @@
   </div>
   <button type="button" class="btn btn-small" data-add="philippines/mahal-kita" data-name="Mahal Kita" data-collection="Pilipinas" data-href="../collections/philippines.html">Add to cart</button>
 </li>
-<li class="product" data-collection="philippines" data-search="salamat po pilipinas kain na, on the fridge" data-more hidden>
+<li class="product" data-collection="philippines" data-search="mahal kita · português pilipinas kain na, on the fridge" data-more hidden data-mlang="pt">
+  <button type="button" class="product-art" data-view aria-label="See Mahal Kita · Português larger"><img class="mag" src="../assets/art/philippines/mahal-kita-pt.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
+  <div class="product-info">
+    <h3 translate="no"><a href="../m/philippines/mahal-kita-pt.html">Mahal Kita · Português</a></h3>
+    <p class="spec">2 × 2 in magnet</p>
+    <p class="price">$5</p>
+  </div>
+  <button type="button" class="btn btn-small" data-add="philippines/mahal-kita-pt" data-name="Mahal Kita · Português" data-collection="Pilipinas" data-href="../collections/philippines.html">Add to cart</button>
+</li>
+<li class="product" data-collection="philippines" data-search="mahal kita · español pilipinas kain na, on the fridge" data-more hidden data-mlang="es">
+  <button type="button" class="product-art" data-view aria-label="See Mahal Kita · Español larger"><img class="mag" src="../assets/art/philippines/mahal-kita-es.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
+  <div class="product-info">
+    <h3 translate="no"><a href="../m/philippines/mahal-kita-es.html">Mahal Kita · Español</a></h3>
+    <p class="spec">2 × 2 in magnet</p>
+    <p class="price">$5</p>
+  </div>
+  <button type="button" class="btn btn-small" data-add="philippines/mahal-kita-es" data-name="Mahal Kita · Español" data-collection="Pilipinas" data-href="../collections/philippines.html">Add to cart</button>
+</li>
+<li class="product" data-collection="philippines" data-search="mahal kita · français pilipinas kain na, on the fridge" data-more hidden data-mlang="fr">
+  <button type="button" class="product-art" data-view aria-label="See Mahal Kita · Français larger"><img class="mag" src="../assets/art/philippines/mahal-kita-fr.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
+  <div class="product-info">
+    <h3 translate="no"><a href="../m/philippines/mahal-kita-fr.html">Mahal Kita · Français</a></h3>
+    <p class="spec">2 × 2 in magnet</p>
+    <p class="price">$5</p>
+  </div>
+  <button type="button" class="btn btn-small" data-add="philippines/mahal-kita-fr" data-name="Mahal Kita · Français" data-collection="Pilipinas" data-href="../collections/philippines.html">Add to cart</button>
+</li>
+<li class="product" data-collection="philippines" data-search="mahal kita · tagalog pilipinas kain na, on the fridge" data-more hidden data-mlang="fil">
+  <button type="button" class="product-art" data-view aria-label="See Mahal Kita · Tagalog larger"><img class="mag" src="../assets/art/philippines/mahal-kita-fil.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
+  <div class="product-info">
+    <h3 translate="no"><a href="../m/philippines/mahal-kita-fil.html">Mahal Kita · Tagalog</a></h3>
+    <p class="spec">2 × 2 in magnet</p>
+    <p class="price">$5</p>
+  </div>
+  <button type="button" class="btn btn-small" data-add="philippines/mahal-kita-fil" data-name="Mahal Kita · Tagalog" data-collection="Pilipinas" data-href="../collections/philippines.html">Add to cart</button>
+</li>
+<li class="product" data-collection="philippines" data-search="mahal kita · tiếng việt pilipinas kain na, on the fridge" data-more hidden data-mlang="vi">
+  <button type="button" class="product-art" data-view aria-label="See Mahal Kita · Tiếng Việt larger"><img class="mag" src="../assets/art/philippines/mahal-kita-vi.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
+  <div class="product-info">
+    <h3 translate="no"><a href="../m/philippines/mahal-kita-vi.html">Mahal Kita · Tiếng Việt</a></h3>
+    <p class="spec">2 × 2 in magnet</p>
+    <p class="price">$5</p>
+  </div>
+  <button type="button" class="btn btn-small" data-add="philippines/mahal-kita-vi" data-name="Mahal Kita · Tiếng Việt" data-collection="Pilipinas" data-href="../collections/philippines.html">Add to cart</button>
+</li>
+<li class="product" data-collection="philippines" data-search="mahal kita · 中文 pilipinas kain na, on the fridge" data-more hidden data-mlang="zh">
+  <button type="button" class="product-art" data-view aria-label="See Mahal Kita · 中文 larger"><img class="mag" src="../assets/art/philippines/mahal-kita-zh.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
+  <div class="product-info">
+    <h3 translate="no"><a href="../m/philippines/mahal-kita-zh.html">Mahal Kita · 中文</a></h3>
+    <p class="spec">2 × 2 in magnet</p>
+    <p class="price">$5</p>
+  </div>
+  <button type="button" class="btn btn-small" data-add="philippines/mahal-kita-zh" data-name="Mahal Kita · 中文" data-collection="Pilipinas" data-href="../collections/philippines.html">Add to cart</button>
+</li>
+<li class="product" data-collection="philippines" data-search="mahal kita · 한국어 pilipinas kain na, on the fridge" data-more hidden data-mlang="ko">
+  <button type="button" class="product-art" data-view aria-label="See Mahal Kita · 한국어 larger"><img class="mag" src="../assets/art/philippines/mahal-kita-ko.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
+  <div class="product-info">
+    <h3 translate="no"><a href="../m/philippines/mahal-kita-ko.html">Mahal Kita · 한국어</a></h3>
+    <p class="spec">2 × 2 in magnet</p>
+    <p class="price">$5</p>
+  </div>
+  <button type="button" class="btn btn-small" data-add="philippines/mahal-kita-ko" data-name="Mahal Kita · 한국어" data-collection="Pilipinas" data-href="../collections/philippines.html">Add to cart</button>
+</li>
+<li class="product" data-collection="philippines" data-search="mahal kita · русский pilipinas kain na, on the fridge" data-more hidden data-mlang="ru">
+  <button type="button" class="product-art" data-view aria-label="See Mahal Kita · Русский larger"><img class="mag" src="../assets/art/philippines/mahal-kita-ru.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
+  <div class="product-info">
+    <h3 translate="no"><a href="../m/philippines/mahal-kita-ru.html">Mahal Kita · Русский</a></h3>
+    <p class="spec">2 × 2 in magnet</p>
+    <p class="price">$5</p>
+  </div>
+  <button type="button" class="btn btn-small" data-add="philippines/mahal-kita-ru" data-name="Mahal Kita · Русский" data-collection="Pilipinas" data-href="../collections/philippines.html">Add to cart</button>
+</li>
+<li class="product" data-collection="philippines" data-search="mahal kita · العربية pilipinas kain na, on the fridge" data-more hidden data-mlang="ar">
+  <button type="button" class="product-art" data-view aria-label="See Mahal Kita · العربية larger"><img class="mag" src="../assets/art/philippines/mahal-kita-ar.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
+  <div class="product-info">
+    <h3 translate="no"><a href="../m/philippines/mahal-kita-ar.html">Mahal Kita · العربية</a></h3>
+    <p class="spec">2 × 2 in magnet</p>
+    <p class="price">$5</p>
+  </div>
+  <button type="button" class="btn btn-small" data-add="philippines/mahal-kita-ar" data-name="Mahal Kita · العربية" data-collection="Pilipinas" data-href="../collections/philippines.html">Add to cart</button>
+</li>
+<li class="product" data-collection="philippines" data-search="salamat po pilipinas kain na, on the fridge" data-more hidden data-mlang="en">
   <button type="button" class="product-art" data-view aria-label="See Salamat Po larger"><img class="mag" src="../assets/art/philippines/salamat-po.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
   <div class="product-info">
     <h3 translate="no"><a href="../m/philippines/salamat-po.html">Salamat Po</a></h3>
@@ -317,7 +398,88 @@
   </div>
   <button type="button" class="btn btn-small" data-add="philippines/salamat-po" data-name="Salamat Po" data-collection="Pilipinas" data-href="../collections/philippines.html">Add to cart</button>
 </li>
-<li class="product" data-collection="philippines" data-search="kilig pilipinas kain na, on the fridge" data-more hidden>
+<li class="product" data-collection="philippines" data-search="salamat po · português pilipinas kain na, on the fridge" data-more hidden data-mlang="pt">
+  <button type="button" class="product-art" data-view aria-label="See Salamat Po · Português larger"><img class="mag" src="../assets/art/philippines/salamat-po-pt.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
+  <div class="product-info">
+    <h3 translate="no"><a href="../m/philippines/salamat-po-pt.html">Salamat Po · Português</a></h3>
+    <p class="spec">2 × 2 in magnet</p>
+    <p class="price">$5</p>
+  </div>
+  <button type="button" class="btn btn-small" data-add="philippines/salamat-po-pt" data-name="Salamat Po · Português" data-collection="Pilipinas" data-href="../collections/philippines.html">Add to cart</button>
+</li>
+<li class="product" data-collection="philippines" data-search="salamat po · español pilipinas kain na, on the fridge" data-more hidden data-mlang="es">
+  <button type="button" class="product-art" data-view aria-label="See Salamat Po · Español larger"><img class="mag" src="../assets/art/philippines/salamat-po-es.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
+  <div class="product-info">
+    <h3 translate="no"><a href="../m/philippines/salamat-po-es.html">Salamat Po · Español</a></h3>
+    <p class="spec">2 × 2 in magnet</p>
+    <p class="price">$5</p>
+  </div>
+  <button type="button" class="btn btn-small" data-add="philippines/salamat-po-es" data-name="Salamat Po · Español" data-collection="Pilipinas" data-href="../collections/philippines.html">Add to cart</button>
+</li>
+<li class="product" data-collection="philippines" data-search="salamat po · français pilipinas kain na, on the fridge" data-more hidden data-mlang="fr">
+  <button type="button" class="product-art" data-view aria-label="See Salamat Po · Français larger"><img class="mag" src="../assets/art/philippines/salamat-po-fr.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
+  <div class="product-info">
+    <h3 translate="no"><a href="../m/philippines/salamat-po-fr.html">Salamat Po · Français</a></h3>
+    <p class="spec">2 × 2 in magnet</p>
+    <p class="price">$5</p>
+  </div>
+  <button type="button" class="btn btn-small" data-add="philippines/salamat-po-fr" data-name="Salamat Po · Français" data-collection="Pilipinas" data-href="../collections/philippines.html">Add to cart</button>
+</li>
+<li class="product" data-collection="philippines" data-search="salamat po · tagalog pilipinas kain na, on the fridge" data-more hidden data-mlang="fil">
+  <button type="button" class="product-art" data-view aria-label="See Salamat Po · Tagalog larger"><img class="mag" src="../assets/art/philippines/salamat-po-fil.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
+  <div class="product-info">
+    <h3 translate="no"><a href="../m/philippines/salamat-po-fil.html">Salamat Po · Tagalog</a></h3>
+    <p class="spec">2 × 2 in magnet</p>
+    <p class="price">$5</p>
+  </div>
+  <button type="button" class="btn btn-small" data-add="philippines/salamat-po-fil" data-name="Salamat Po · Tagalog" data-collection="Pilipinas" data-href="../collections/philippines.html">Add to cart</button>
+</li>
+<li class="product" data-collection="philippines" data-search="salamat po · tiếng việt pilipinas kain na, on the fridge" data-more hidden data-mlang="vi">
+  <button type="button" class="product-art" data-view aria-label="See Salamat Po · Tiếng Việt larger"><img class="mag" src="../assets/art/philippines/salamat-po-vi.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
+  <div class="product-info">
+    <h3 translate="no"><a href="../m/philippines/salamat-po-vi.html">Salamat Po · Tiếng Việt</a></h3>
+    <p class="spec">2 × 2 in magnet</p>
+    <p class="price">$5</p>
+  </div>
+  <button type="button" class="btn btn-small" data-add="philippines/salamat-po-vi" data-name="Salamat Po · Tiếng Việt" data-collection="Pilipinas" data-href="../collections/philippines.html">Add to cart</button>
+</li>
+<li class="product" data-collection="philippines" data-search="salamat po · 中文 pilipinas kain na, on the fridge" data-more hidden data-mlang="zh">
+  <button type="button" class="product-art" data-view aria-label="See Salamat Po · 中文 larger"><img class="mag" src="../assets/art/philippines/salamat-po-zh.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
+  <div class="product-info">
+    <h3 translate="no"><a href="../m/philippines/salamat-po-zh.html">Salamat Po · 中文</a></h3>
+    <p class="spec">2 × 2 in magnet</p>
+    <p class="price">$5</p>
+  </div>
+  <button type="button" class="btn btn-small" data-add="philippines/salamat-po-zh" data-name="Salamat Po · 中文" data-collection="Pilipinas" data-href="../collections/philippines.html">Add to cart</button>
+</li>
+<li class="product" data-collection="philippines" data-search="salamat po · 한국어 pilipinas kain na, on the fridge" data-more hidden data-mlang="ko">
+  <button type="button" class="product-art" data-view aria-label="See Salamat Po · 한국어 larger"><img class="mag" src="../assets/art/philippines/salamat-po-ko.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
+  <div class="product-info">
+    <h3 translate="no"><a href="../m/philippines/salamat-po-ko.html">Salamat Po · 한국어</a></h3>
+    <p class="spec">2 × 2 in magnet</p>
+    <p class="price">$5</p>
+  </div>
+  <button type="button" class="btn btn-small" data-add="philippines/salamat-po-ko" data-name="Salamat Po · 한국어" data-collection="Pilipinas" data-href="../collections/philippines.html">Add to cart</button>
+</li>
+<li class="product" data-collection="philippines" data-search="salamat po · русский pilipinas kain na, on the fridge" data-more hidden data-mlang="ru">
+  <button type="button" class="product-art" data-view aria-label="See Salamat Po · Русский larger"><img class="mag" src="../assets/art/philippines/salamat-po-ru.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
+  <div class="product-info">
+    <h3 translate="no"><a href="../m/philippines/salamat-po-ru.html">Salamat Po · Русский</a></h3>
+    <p class="spec">2 × 2 in magnet</p>
+    <p class="price">$5</p>
+  </div>
+  <button type="button" class="btn btn-small" data-add="philippines/salamat-po-ru" data-name="Salamat Po · Русский" data-collection="Pilipinas" data-href="../collections/philippines.html">Add to cart</button>
+</li>
+<li class="product" data-collection="philippines" data-search="salamat po · العربية pilipinas kain na, on the fridge" data-more hidden data-mlang="ar">
+  <button type="button" class="product-art" data-view aria-label="See Salamat Po · العربية larger"><img class="mag" src="../assets/art/philippines/salamat-po-ar.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
+  <div class="product-info">
+    <h3 translate="no"><a href="../m/philippines/salamat-po-ar.html">Salamat Po · العربية</a></h3>
+    <p class="spec">2 × 2 in magnet</p>
+    <p class="price">$5</p>
+  </div>
+  <button type="button" class="btn btn-small" data-add="philippines/salamat-po-ar" data-name="Salamat Po · العربية" data-collection="Pilipinas" data-href="../collections/philippines.html">Add to cart</button>
+</li>
+<li class="product" data-collection="philippines" data-search="kilig pilipinas kain na, on the fridge" data-more hidden data-mlang="en">
   <button type="button" class="product-art" data-view aria-label="See Kilig larger"><img class="mag" src="../assets/art/philippines/kilig.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
   <div class="product-info">
     <h3 translate="no"><a href="../m/philippines/kilig.html">Kilig</a></h3>
@@ -325,6 +487,87 @@
     <p class="price">$5</p>
   </div>
   <button type="button" class="btn btn-small" data-add="philippines/kilig" data-name="Kilig" data-collection="Pilipinas" data-href="../collections/philippines.html">Add to cart</button>
+</li>
+<li class="product" data-collection="philippines" data-search="kilig · português pilipinas kain na, on the fridge" data-more hidden data-mlang="pt">
+  <button type="button" class="product-art" data-view aria-label="See Kilig · Português larger"><img class="mag" src="../assets/art/philippines/kilig-pt.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
+  <div class="product-info">
+    <h3 translate="no"><a href="../m/philippines/kilig-pt.html">Kilig · Português</a></h3>
+    <p class="spec">2 × 2 in magnet</p>
+    <p class="price">$5</p>
+  </div>
+  <button type="button" class="btn btn-small" data-add="philippines/kilig-pt" data-name="Kilig · Português" data-collection="Pilipinas" data-href="../collections/philippines.html">Add to cart</button>
+</li>
+<li class="product" data-collection="philippines" data-search="kilig · español pilipinas kain na, on the fridge" data-more hidden data-mlang="es">
+  <button type="button" class="product-art" data-view aria-label="See Kilig · Español larger"><img class="mag" src="../assets/art/philippines/kilig-es.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
+  <div class="product-info">
+    <h3 translate="no"><a href="../m/philippines/kilig-es.html">Kilig · Español</a></h3>
+    <p class="spec">2 × 2 in magnet</p>
+    <p class="price">$5</p>
+  </div>
+  <button type="button" class="btn btn-small" data-add="philippines/kilig-es" data-name="Kilig · Español" data-collection="Pilipinas" data-href="../collections/philippines.html">Add to cart</button>
+</li>
+<li class="product" data-collection="philippines" data-search="kilig · français pilipinas kain na, on the fridge" data-more hidden data-mlang="fr">
+  <button type="button" class="product-art" data-view aria-label="See Kilig · Français larger"><img class="mag" src="../assets/art/philippines/kilig-fr.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
+  <div class="product-info">
+    <h3 translate="no"><a href="../m/philippines/kilig-fr.html">Kilig · Français</a></h3>
+    <p class="spec">2 × 2 in magnet</p>
+    <p class="price">$5</p>
+  </div>
+  <button type="button" class="btn btn-small" data-add="philippines/kilig-fr" data-name="Kilig · Français" data-collection="Pilipinas" data-href="../collections/philippines.html">Add to cart</button>
+</li>
+<li class="product" data-collection="philippines" data-search="kilig · tagalog pilipinas kain na, on the fridge" data-more hidden data-mlang="fil">
+  <button type="button" class="product-art" data-view aria-label="See Kilig · Tagalog larger"><img class="mag" src="../assets/art/philippines/kilig-fil.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
+  <div class="product-info">
+    <h3 translate="no"><a href="../m/philippines/kilig-fil.html">Kilig · Tagalog</a></h3>
+    <p class="spec">2 × 2 in magnet</p>
+    <p class="price">$5</p>
+  </div>
+  <button type="button" class="btn btn-small" data-add="philippines/kilig-fil" data-name="Kilig · Tagalog" data-collection="Pilipinas" data-href="../collections/philippines.html">Add to cart</button>
+</li>
+<li class="product" data-collection="philippines" data-search="kilig · tiếng việt pilipinas kain na, on the fridge" data-more hidden data-mlang="vi">
+  <button type="button" class="product-art" data-view aria-label="See Kilig · Tiếng Việt larger"><img class="mag" src="../assets/art/philippines/kilig-vi.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
+  <div class="product-info">
+    <h3 translate="no"><a href="../m/philippines/kilig-vi.html">Kilig · Tiếng Việt</a></h3>
+    <p class="spec">2 × 2 in magnet</p>
+    <p class="price">$5</p>
+  </div>
+  <button type="button" class="btn btn-small" data-add="philippines/kilig-vi" data-name="Kilig · Tiếng Việt" data-collection="Pilipinas" data-href="../collections/philippines.html">Add to cart</button>
+</li>
+<li class="product" data-collection="philippines" data-search="kilig · 中文 pilipinas kain na, on the fridge" data-more hidden data-mlang="zh">
+  <button type="button" class="product-art" data-view aria-label="See Kilig · 中文 larger"><img class="mag" src="../assets/art/philippines/kilig-zh.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
+  <div class="product-info">
+    <h3 translate="no"><a href="../m/philippines/kilig-zh.html">Kilig · 中文</a></h3>
+    <p class="spec">2 × 2 in magnet</p>
+    <p class="price">$5</p>
+  </div>
+  <button type="button" class="btn btn-small" data-add="philippines/kilig-zh" data-name="Kilig · 中文" data-collection="Pilipinas" data-href="../collections/philippines.html">Add to cart</button>
+</li>
+<li class="product" data-collection="philippines" data-search="kilig · 한국어 pilipinas kain na, on the fridge" data-more hidden data-mlang="ko">
+  <button type="button" class="product-art" data-view aria-label="See Kilig · 한국어 larger"><img class="mag" src="../assets/art/philippines/kilig-ko.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
+  <div class="product-info">
+    <h3 translate="no"><a href="../m/philippines/kilig-ko.html">Kilig · 한국어</a></h3>
+    <p class="spec">2 × 2 in magnet</p>
+    <p class="price">$5</p>
+  </div>
+  <button type="button" class="btn btn-small" data-add="philippines/kilig-ko" data-name="Kilig · 한국어" data-collection="Pilipinas" data-href="../collections/philippines.html">Add to cart</button>
+</li>
+<li class="product" data-collection="philippines" data-search="kilig · русский pilipinas kain na, on the fridge" data-more hidden data-mlang="ru">
+  <button type="button" class="product-art" data-view aria-label="See Kilig · Русский larger"><img class="mag" src="../assets/art/philippines/kilig-ru.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
+  <div class="product-info">
+    <h3 translate="no"><a href="../m/philippines/kilig-ru.html">Kilig · Русский</a></h3>
+    <p class="spec">2 × 2 in magnet</p>
+    <p class="price">$5</p>
+  </div>
+  <button type="button" class="btn btn-small" data-add="philippines/kilig-ru" data-name="Kilig · Русский" data-collection="Pilipinas" data-href="../collections/philippines.html">Add to cart</button>
+</li>
+<li class="product" data-collection="philippines" data-search="kilig · العربية pilipinas kain na, on the fridge" data-more hidden data-mlang="ar">
+  <button type="button" class="product-art" data-view aria-label="See Kilig · العربية larger"><img class="mag" src="../assets/art/philippines/kilig-ar.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
+  <div class="product-info">
+    <h3 translate="no"><a href="../m/philippines/kilig-ar.html">Kilig · العربية</a></h3>
+    <p class="spec">2 × 2 in magnet</p>
+    <p class="price">$5</p>
+  </div>
+  <button type="button" class="btn btn-small" data-add="philippines/kilig-ar" data-name="Kilig · العربية" data-collection="Pilipinas" data-href="../collections/philippines.html">Add to cart</button>
 </li>
 <li class="product" data-collection="philippines" data-search="hay naku! pilipinas kain na, on the fridge" data-more hidden>
   <button type="button" class="product-art" data-view aria-label="See Hay Naku! larger"><img class="mag" src="../assets/art/philippines/hay-naku.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
@@ -335,7 +578,7 @@
   </div>
   <button type="button" class="btn btn-small" data-add="philippines/hay-naku" data-name="Hay Naku!" data-collection="Pilipinas" data-href="../collections/philippines.html">Add to cart</button>
 </li>
-<li class="product" data-collection="philippines" data-search="bahala na pilipinas kain na, on the fridge" data-more hidden>
+<li class="product" data-collection="philippines" data-search="bahala na pilipinas kain na, on the fridge" data-more hidden data-mlang="en">
   <button type="button" class="product-art" data-view aria-label="See Bahala Na larger"><img class="mag" src="../assets/art/philippines/bahala-na.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
   <div class="product-info">
     <h3 translate="no"><a href="../m/philippines/bahala-na.html">Bahala Na</a></h3>
@@ -343,6 +586,87 @@
     <p class="price">$5</p>
   </div>
   <button type="button" class="btn btn-small" data-add="philippines/bahala-na" data-name="Bahala Na" data-collection="Pilipinas" data-href="../collections/philippines.html">Add to cart</button>
+</li>
+<li class="product" data-collection="philippines" data-search="bahala na · português pilipinas kain na, on the fridge" data-more hidden data-mlang="pt">
+  <button type="button" class="product-art" data-view aria-label="See Bahala Na · Português larger"><img class="mag" src="../assets/art/philippines/bahala-na-pt.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
+  <div class="product-info">
+    <h3 translate="no"><a href="../m/philippines/bahala-na-pt.html">Bahala Na · Português</a></h3>
+    <p class="spec">2 × 2 in magnet</p>
+    <p class="price">$5</p>
+  </div>
+  <button type="button" class="btn btn-small" data-add="philippines/bahala-na-pt" data-name="Bahala Na · Português" data-collection="Pilipinas" data-href="../collections/philippines.html">Add to cart</button>
+</li>
+<li class="product" data-collection="philippines" data-search="bahala na · español pilipinas kain na, on the fridge" data-more hidden data-mlang="es">
+  <button type="button" class="product-art" data-view aria-label="See Bahala Na · Español larger"><img class="mag" src="../assets/art/philippines/bahala-na-es.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
+  <div class="product-info">
+    <h3 translate="no"><a href="../m/philippines/bahala-na-es.html">Bahala Na · Español</a></h3>
+    <p class="spec">2 × 2 in magnet</p>
+    <p class="price">$5</p>
+  </div>
+  <button type="button" class="btn btn-small" data-add="philippines/bahala-na-es" data-name="Bahala Na · Español" data-collection="Pilipinas" data-href="../collections/philippines.html">Add to cart</button>
+</li>
+<li class="product" data-collection="philippines" data-search="bahala na · français pilipinas kain na, on the fridge" data-more hidden data-mlang="fr">
+  <button type="button" class="product-art" data-view aria-label="See Bahala Na · Français larger"><img class="mag" src="../assets/art/philippines/bahala-na-fr.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
+  <div class="product-info">
+    <h3 translate="no"><a href="../m/philippines/bahala-na-fr.html">Bahala Na · Français</a></h3>
+    <p class="spec">2 × 2 in magnet</p>
+    <p class="price">$5</p>
+  </div>
+  <button type="button" class="btn btn-small" data-add="philippines/bahala-na-fr" data-name="Bahala Na · Français" data-collection="Pilipinas" data-href="../collections/philippines.html">Add to cart</button>
+</li>
+<li class="product" data-collection="philippines" data-search="bahala na · tagalog pilipinas kain na, on the fridge" data-more hidden data-mlang="fil">
+  <button type="button" class="product-art" data-view aria-label="See Bahala Na · Tagalog larger"><img class="mag" src="../assets/art/philippines/bahala-na-fil.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
+  <div class="product-info">
+    <h3 translate="no"><a href="../m/philippines/bahala-na-fil.html">Bahala Na · Tagalog</a></h3>
+    <p class="spec">2 × 2 in magnet</p>
+    <p class="price">$5</p>
+  </div>
+  <button type="button" class="btn btn-small" data-add="philippines/bahala-na-fil" data-name="Bahala Na · Tagalog" data-collection="Pilipinas" data-href="../collections/philippines.html">Add to cart</button>
+</li>
+<li class="product" data-collection="philippines" data-search="bahala na · tiếng việt pilipinas kain na, on the fridge" data-more hidden data-mlang="vi">
+  <button type="button" class="product-art" data-view aria-label="See Bahala Na · Tiếng Việt larger"><img class="mag" src="../assets/art/philippines/bahala-na-vi.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
+  <div class="product-info">
+    <h3 translate="no"><a href="../m/philippines/bahala-na-vi.html">Bahala Na · Tiếng Việt</a></h3>
+    <p class="spec">2 × 2 in magnet</p>
+    <p class="price">$5</p>
+  </div>
+  <button type="button" class="btn btn-small" data-add="philippines/bahala-na-vi" data-name="Bahala Na · Tiếng Việt" data-collection="Pilipinas" data-href="../collections/philippines.html">Add to cart</button>
+</li>
+<li class="product" data-collection="philippines" data-search="bahala na · 中文 pilipinas kain na, on the fridge" data-more hidden data-mlang="zh">
+  <button type="button" class="product-art" data-view aria-label="See Bahala Na · 中文 larger"><img class="mag" src="../assets/art/philippines/bahala-na-zh.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
+  <div class="product-info">
+    <h3 translate="no"><a href="../m/philippines/bahala-na-zh.html">Bahala Na · 中文</a></h3>
+    <p class="spec">2 × 2 in magnet</p>
+    <p class="price">$5</p>
+  </div>
+  <button type="button" class="btn btn-small" data-add="philippines/bahala-na-zh" data-name="Bahala Na · 中文" data-collection="Pilipinas" data-href="../collections/philippines.html">Add to cart</button>
+</li>
+<li class="product" data-collection="philippines" data-search="bahala na · 한국어 pilipinas kain na, on the fridge" data-more hidden data-mlang="ko">
+  <button type="button" class="product-art" data-view aria-label="See Bahala Na · 한국어 larger"><img class="mag" src="../assets/art/philippines/bahala-na-ko.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
+  <div class="product-info">
+    <h3 translate="no"><a href="../m/philippines/bahala-na-ko.html">Bahala Na · 한국어</a></h3>
+    <p class="spec">2 × 2 in magnet</p>
+    <p class="price">$5</p>
+  </div>
+  <button type="button" class="btn btn-small" data-add="philippines/bahala-na-ko" data-name="Bahala Na · 한국어" data-collection="Pilipinas" data-href="../collections/philippines.html">Add to cart</button>
+</li>
+<li class="product" data-collection="philippines" data-search="bahala na · русский pilipinas kain na, on the fridge" data-more hidden data-mlang="ru">
+  <button type="button" class="product-art" data-view aria-label="See Bahala Na · Русский larger"><img class="mag" src="../assets/art/philippines/bahala-na-ru.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
+  <div class="product-info">
+    <h3 translate="no"><a href="../m/philippines/bahala-na-ru.html">Bahala Na · Русский</a></h3>
+    <p class="spec">2 × 2 in magnet</p>
+    <p class="price">$5</p>
+  </div>
+  <button type="button" class="btn btn-small" data-add="philippines/bahala-na-ru" data-name="Bahala Na · Русский" data-collection="Pilipinas" data-href="../collections/philippines.html">Add to cart</button>
+</li>
+<li class="product" data-collection="philippines" data-search="bahala na · العربية pilipinas kain na, on the fridge" data-more hidden data-mlang="ar">
+  <button type="button" class="product-art" data-view aria-label="See Bahala Na · العربية larger"><img class="mag" src="../assets/art/philippines/bahala-na-ar.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
+  <div class="product-info">
+    <h3 translate="no"><a href="../m/philippines/bahala-na-ar.html">Bahala Na · العربية</a></h3>
+    <p class="spec">2 × 2 in magnet</p>
+    <p class="price">$5</p>
+  </div>
+  <button type="button" class="btn btn-small" data-add="philippines/bahala-na-ar" data-name="Bahala Na · العربية" data-collection="Pilipinas" data-href="../collections/philippines.html">Add to cart</button>
 </li>
 <li class="product" data-collection="philippines" data-search="nanay pilipinas kain na, on the fridge" data-more hidden>
   <button type="button" class="product-art" data-view aria-label="See Nanay larger"><img class="mag" src="../assets/art/philippines/nanay.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
@@ -362,7 +686,7 @@
   </div>
   <button type="button" class="btn btn-small" data-add="philippines/tatay" data-name="Tatay" data-collection="Pilipinas" data-href="../collections/philippines.html">Add to cart</button>
 </li>
-<li class="product" data-collection="philippines" data-search="tuloy po kayo pilipinas kain na, on the fridge" data-more hidden>
+<li class="product" data-collection="philippines" data-search="tuloy po kayo pilipinas kain na, on the fridge" data-more hidden data-mlang="en">
   <button type="button" class="product-art" data-view aria-label="See Tuloy Po Kayo larger"><img class="mag" src="../assets/art/philippines/tuloy-po-kayo.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
   <div class="product-info">
     <h3 translate="no"><a href="../m/philippines/tuloy-po-kayo.html">Tuloy Po Kayo</a></h3>
@@ -370,6 +694,87 @@
     <p class="price">$5</p>
   </div>
   <button type="button" class="btn btn-small" data-add="philippines/tuloy-po-kayo" data-name="Tuloy Po Kayo" data-collection="Pilipinas" data-href="../collections/philippines.html">Add to cart</button>
+</li>
+<li class="product" data-collection="philippines" data-search="tuloy po kayo · português pilipinas kain na, on the fridge" data-more hidden data-mlang="pt">
+  <button type="button" class="product-art" data-view aria-label="See Tuloy Po Kayo · Português larger"><img class="mag" src="../assets/art/philippines/tuloy-po-kayo-pt.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
+  <div class="product-info">
+    <h3 translate="no"><a href="../m/philippines/tuloy-po-kayo-pt.html">Tuloy Po Kayo · Português</a></h3>
+    <p class="spec">2 × 2 in magnet</p>
+    <p class="price">$5</p>
+  </div>
+  <button type="button" class="btn btn-small" data-add="philippines/tuloy-po-kayo-pt" data-name="Tuloy Po Kayo · Português" data-collection="Pilipinas" data-href="../collections/philippines.html">Add to cart</button>
+</li>
+<li class="product" data-collection="philippines" data-search="tuloy po kayo · español pilipinas kain na, on the fridge" data-more hidden data-mlang="es">
+  <button type="button" class="product-art" data-view aria-label="See Tuloy Po Kayo · Español larger"><img class="mag" src="../assets/art/philippines/tuloy-po-kayo-es.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
+  <div class="product-info">
+    <h3 translate="no"><a href="../m/philippines/tuloy-po-kayo-es.html">Tuloy Po Kayo · Español</a></h3>
+    <p class="spec">2 × 2 in magnet</p>
+    <p class="price">$5</p>
+  </div>
+  <button type="button" class="btn btn-small" data-add="philippines/tuloy-po-kayo-es" data-name="Tuloy Po Kayo · Español" data-collection="Pilipinas" data-href="../collections/philippines.html">Add to cart</button>
+</li>
+<li class="product" data-collection="philippines" data-search="tuloy po kayo · français pilipinas kain na, on the fridge" data-more hidden data-mlang="fr">
+  <button type="button" class="product-art" data-view aria-label="See Tuloy Po Kayo · Français larger"><img class="mag" src="../assets/art/philippines/tuloy-po-kayo-fr.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
+  <div class="product-info">
+    <h3 translate="no"><a href="../m/philippines/tuloy-po-kayo-fr.html">Tuloy Po Kayo · Français</a></h3>
+    <p class="spec">2 × 2 in magnet</p>
+    <p class="price">$5</p>
+  </div>
+  <button type="button" class="btn btn-small" data-add="philippines/tuloy-po-kayo-fr" data-name="Tuloy Po Kayo · Français" data-collection="Pilipinas" data-href="../collections/philippines.html">Add to cart</button>
+</li>
+<li class="product" data-collection="philippines" data-search="tuloy po kayo · tagalog pilipinas kain na, on the fridge" data-more hidden data-mlang="fil">
+  <button type="button" class="product-art" data-view aria-label="See Tuloy Po Kayo · Tagalog larger"><img class="mag" src="../assets/art/philippines/tuloy-po-kayo-fil.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
+  <div class="product-info">
+    <h3 translate="no"><a href="../m/philippines/tuloy-po-kayo-fil.html">Tuloy Po Kayo · Tagalog</a></h3>
+    <p class="spec">2 × 2 in magnet</p>
+    <p class="price">$5</p>
+  </div>
+  <button type="button" class="btn btn-small" data-add="philippines/tuloy-po-kayo-fil" data-name="Tuloy Po Kayo · Tagalog" data-collection="Pilipinas" data-href="../collections/philippines.html">Add to cart</button>
+</li>
+<li class="product" data-collection="philippines" data-search="tuloy po kayo · tiếng việt pilipinas kain na, on the fridge" data-more hidden data-mlang="vi">
+  <button type="button" class="product-art" data-view aria-label="See Tuloy Po Kayo · Tiếng Việt larger"><img class="mag" src="../assets/art/philippines/tuloy-po-kayo-vi.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
+  <div class="product-info">
+    <h3 translate="no"><a href="../m/philippines/tuloy-po-kayo-vi.html">Tuloy Po Kayo · Tiếng Việt</a></h3>
+    <p class="spec">2 × 2 in magnet</p>
+    <p class="price">$5</p>
+  </div>
+  <button type="button" class="btn btn-small" data-add="philippines/tuloy-po-kayo-vi" data-name="Tuloy Po Kayo · Tiếng Việt" data-collection="Pilipinas" data-href="../collections/philippines.html">Add to cart</button>
+</li>
+<li class="product" data-collection="philippines" data-search="tuloy po kayo · 中文 pilipinas kain na, on the fridge" data-more hidden data-mlang="zh">
+  <button type="button" class="product-art" data-view aria-label="See Tuloy Po Kayo · 中文 larger"><img class="mag" src="../assets/art/philippines/tuloy-po-kayo-zh.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
+  <div class="product-info">
+    <h3 translate="no"><a href="../m/philippines/tuloy-po-kayo-zh.html">Tuloy Po Kayo · 中文</a></h3>
+    <p class="spec">2 × 2 in magnet</p>
+    <p class="price">$5</p>
+  </div>
+  <button type="button" class="btn btn-small" data-add="philippines/tuloy-po-kayo-zh" data-name="Tuloy Po Kayo · 中文" data-collection="Pilipinas" data-href="../collections/philippines.html">Add to cart</button>
+</li>
+<li class="product" data-collection="philippines" data-search="tuloy po kayo · 한국어 pilipinas kain na, on the fridge" data-more hidden data-mlang="ko">
+  <button type="button" class="product-art" data-view aria-label="See Tuloy Po Kayo · 한국어 larger"><img class="mag" src="../assets/art/philippines/tuloy-po-kayo-ko.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
+  <div class="product-info">
+    <h3 translate="no"><a href="../m/philippines/tuloy-po-kayo-ko.html">Tuloy Po Kayo · 한국어</a></h3>
+    <p class="spec">2 × 2 in magnet</p>
+    <p class="price">$5</p>
+  </div>
+  <button type="button" class="btn btn-small" data-add="philippines/tuloy-po-kayo-ko" data-name="Tuloy Po Kayo · 한국어" data-collection="Pilipinas" data-href="../collections/philippines.html">Add to cart</button>
+</li>
+<li class="product" data-collection="philippines" data-search="tuloy po kayo · русский pilipinas kain na, on the fridge" data-more hidden data-mlang="ru">
+  <button type="button" class="product-art" data-view aria-label="See Tuloy Po Kayo · Русский larger"><img class="mag" src="../assets/art/philippines/tuloy-po-kayo-ru.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
+  <div class="product-info">
+    <h3 translate="no"><a href="../m/philippines/tuloy-po-kayo-ru.html">Tuloy Po Kayo · Русский</a></h3>
+    <p class="spec">2 × 2 in magnet</p>
+    <p class="price">$5</p>
+  </div>
+  <button type="button" class="btn btn-small" data-add="philippines/tuloy-po-kayo-ru" data-name="Tuloy Po Kayo · Русский" data-collection="Pilipinas" data-href="../collections/philippines.html">Add to cart</button>
+</li>
+<li class="product" data-collection="philippines" data-search="tuloy po kayo · العربية pilipinas kain na, on the fridge" data-more hidden data-mlang="ar">
+  <button type="button" class="product-art" data-view aria-label="See Tuloy Po Kayo · العربية larger"><img class="mag" src="../assets/art/philippines/tuloy-po-kayo-ar.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
+  <div class="product-info">
+    <h3 translate="no"><a href="../m/philippines/tuloy-po-kayo-ar.html">Tuloy Po Kayo · العربية</a></h3>
+    <p class="spec">2 × 2 in magnet</p>
+    <p class="price">$5</p>
+  </div>
+  <button type="button" class="btn btn-small" data-add="philippines/tuloy-po-kayo-ar" data-name="Tuloy Po Kayo · العربية" data-collection="Pilipinas" data-href="../collections/philippines.html">Add to cart</button>
 </li>
 <li class="product" data-collection="philippines" data-search="magandang umaga pilipinas kain na, on the fridge" data-more hidden>
   <button type="button" class="product-art" data-view aria-label="See Magandang Umaga larger"><img class="mag" src="../assets/art/philippines/magandang-umaga.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
@@ -416,7 +821,7 @@
   </div>
   <button type="button" class="btn btn-small" data-add="philippines/sari-sari-store" data-name="Sari-Sari Store" data-collection="Pilipinas" data-href="../collections/philippines.html">Add to cart</button>
 </li>
-<li class="product" data-collection="philippines" data-search="isa pang kanta! pilipinas kain na, on the fridge" data-more hidden>
+<li class="product" data-collection="philippines" data-search="isa pang kanta! pilipinas kain na, on the fridge" data-more hidden data-mlang="en">
   <button type="button" class="product-art" data-view aria-label="See Isa Pang Kanta! larger"><img class="mag" src="../assets/art/philippines/isa-pang-kanta.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
   <div class="product-info">
     <h3 translate="no"><a href="../m/philippines/isa-pang-kanta.html">Isa Pang Kanta!</a></h3>
@@ -425,7 +830,88 @@
   </div>
   <button type="button" class="btn btn-small" data-add="philippines/isa-pang-kanta" data-name="Isa Pang Kanta!" data-collection="Pilipinas" data-href="../collections/philippines.html">Add to cart</button>
 </li>
-<li class="product" data-collection="philippines" data-search="gigil! pilipinas kain na, on the fridge" data-more hidden>
+<li class="product" data-collection="philippines" data-search="isa pang kanta! · português pilipinas kain na, on the fridge" data-more hidden data-mlang="pt">
+  <button type="button" class="product-art" data-view aria-label="See Isa Pang Kanta! · Português larger"><img class="mag" src="../assets/art/philippines/isa-pang-kanta-pt.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
+  <div class="product-info">
+    <h3 translate="no"><a href="../m/philippines/isa-pang-kanta-pt.html">Isa Pang Kanta! · Português</a></h3>
+    <p class="spec">2 × 2 in magnet</p>
+    <p class="price">$5</p>
+  </div>
+  <button type="button" class="btn btn-small" data-add="philippines/isa-pang-kanta-pt" data-name="Isa Pang Kanta! · Português" data-collection="Pilipinas" data-href="../collections/philippines.html">Add to cart</button>
+</li>
+<li class="product" data-collection="philippines" data-search="isa pang kanta! · español pilipinas kain na, on the fridge" data-more hidden data-mlang="es">
+  <button type="button" class="product-art" data-view aria-label="See Isa Pang Kanta! · Español larger"><img class="mag" src="../assets/art/philippines/isa-pang-kanta-es.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
+  <div class="product-info">
+    <h3 translate="no"><a href="../m/philippines/isa-pang-kanta-es.html">Isa Pang Kanta! · Español</a></h3>
+    <p class="spec">2 × 2 in magnet</p>
+    <p class="price">$5</p>
+  </div>
+  <button type="button" class="btn btn-small" data-add="philippines/isa-pang-kanta-es" data-name="Isa Pang Kanta! · Español" data-collection="Pilipinas" data-href="../collections/philippines.html">Add to cart</button>
+</li>
+<li class="product" data-collection="philippines" data-search="isa pang kanta! · français pilipinas kain na, on the fridge" data-more hidden data-mlang="fr">
+  <button type="button" class="product-art" data-view aria-label="See Isa Pang Kanta! · Français larger"><img class="mag" src="../assets/art/philippines/isa-pang-kanta-fr.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
+  <div class="product-info">
+    <h3 translate="no"><a href="../m/philippines/isa-pang-kanta-fr.html">Isa Pang Kanta! · Français</a></h3>
+    <p class="spec">2 × 2 in magnet</p>
+    <p class="price">$5</p>
+  </div>
+  <button type="button" class="btn btn-small" data-add="philippines/isa-pang-kanta-fr" data-name="Isa Pang Kanta! · Français" data-collection="Pilipinas" data-href="../collections/philippines.html">Add to cart</button>
+</li>
+<li class="product" data-collection="philippines" data-search="isa pang kanta! · tagalog pilipinas kain na, on the fridge" data-more hidden data-mlang="fil">
+  <button type="button" class="product-art" data-view aria-label="See Isa Pang Kanta! · Tagalog larger"><img class="mag" src="../assets/art/philippines/isa-pang-kanta-fil.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
+  <div class="product-info">
+    <h3 translate="no"><a href="../m/philippines/isa-pang-kanta-fil.html">Isa Pang Kanta! · Tagalog</a></h3>
+    <p class="spec">2 × 2 in magnet</p>
+    <p class="price">$5</p>
+  </div>
+  <button type="button" class="btn btn-small" data-add="philippines/isa-pang-kanta-fil" data-name="Isa Pang Kanta! · Tagalog" data-collection="Pilipinas" data-href="../collections/philippines.html">Add to cart</button>
+</li>
+<li class="product" data-collection="philippines" data-search="isa pang kanta! · tiếng việt pilipinas kain na, on the fridge" data-more hidden data-mlang="vi">
+  <button type="button" class="product-art" data-view aria-label="See Isa Pang Kanta! · Tiếng Việt larger"><img class="mag" src="../assets/art/philippines/isa-pang-kanta-vi.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
+  <div class="product-info">
+    <h3 translate="no"><a href="../m/philippines/isa-pang-kanta-vi.html">Isa Pang Kanta! · Tiếng Việt</a></h3>
+    <p class="spec">2 × 2 in magnet</p>
+    <p class="price">$5</p>
+  </div>
+  <button type="button" class="btn btn-small" data-add="philippines/isa-pang-kanta-vi" data-name="Isa Pang Kanta! · Tiếng Việt" data-collection="Pilipinas" data-href="../collections/philippines.html">Add to cart</button>
+</li>
+<li class="product" data-collection="philippines" data-search="isa pang kanta! · 中文 pilipinas kain na, on the fridge" data-more hidden data-mlang="zh">
+  <button type="button" class="product-art" data-view aria-label="See Isa Pang Kanta! · 中文 larger"><img class="mag" src="../assets/art/philippines/isa-pang-kanta-zh.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
+  <div class="product-info">
+    <h3 translate="no"><a href="../m/philippines/isa-pang-kanta-zh.html">Isa Pang Kanta! · 中文</a></h3>
+    <p class="spec">2 × 2 in magnet</p>
+    <p class="price">$5</p>
+  </div>
+  <button type="button" class="btn btn-small" data-add="philippines/isa-pang-kanta-zh" data-name="Isa Pang Kanta! · 中文" data-collection="Pilipinas" data-href="../collections/philippines.html">Add to cart</button>
+</li>
+<li class="product" data-collection="philippines" data-search="isa pang kanta! · 한국어 pilipinas kain na, on the fridge" data-more hidden data-mlang="ko">
+  <button type="button" class="product-art" data-view aria-label="See Isa Pang Kanta! · 한국어 larger"><img class="mag" src="../assets/art/philippines/isa-pang-kanta-ko.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
+  <div class="product-info">
+    <h3 translate="no"><a href="../m/philippines/isa-pang-kanta-ko.html">Isa Pang Kanta! · 한국어</a></h3>
+    <p class="spec">2 × 2 in magnet</p>
+    <p class="price">$5</p>
+  </div>
+  <button type="button" class="btn btn-small" data-add="philippines/isa-pang-kanta-ko" data-name="Isa Pang Kanta! · 한국어" data-collection="Pilipinas" data-href="../collections/philippines.html">Add to cart</button>
+</li>
+<li class="product" data-collection="philippines" data-search="isa pang kanta! · русский pilipinas kain na, on the fridge" data-more hidden data-mlang="ru">
+  <button type="button" class="product-art" data-view aria-label="See Isa Pang Kanta! · Русский larger"><img class="mag" src="../assets/art/philippines/isa-pang-kanta-ru.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
+  <div class="product-info">
+    <h3 translate="no"><a href="../m/philippines/isa-pang-kanta-ru.html">Isa Pang Kanta! · Русский</a></h3>
+    <p class="spec">2 × 2 in magnet</p>
+    <p class="price">$5</p>
+  </div>
+  <button type="button" class="btn btn-small" data-add="philippines/isa-pang-kanta-ru" data-name="Isa Pang Kanta! · Русский" data-collection="Pilipinas" data-href="../collections/philippines.html">Add to cart</button>
+</li>
+<li class="product" data-collection="philippines" data-search="isa pang kanta! · العربية pilipinas kain na, on the fridge" data-more hidden data-mlang="ar">
+  <button type="button" class="product-art" data-view aria-label="See Isa Pang Kanta! · العربية larger"><img class="mag" src="../assets/art/philippines/isa-pang-kanta-ar.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
+  <div class="product-info">
+    <h3 translate="no"><a href="../m/philippines/isa-pang-kanta-ar.html">Isa Pang Kanta! · العربية</a></h3>
+    <p class="spec">2 × 2 in magnet</p>
+    <p class="price">$5</p>
+  </div>
+  <button type="button" class="btn btn-small" data-add="philippines/isa-pang-kanta-ar" data-name="Isa Pang Kanta! · العربية" data-collection="Pilipinas" data-href="../collections/philippines.html">Add to cart</button>
+</li>
+<li class="product" data-collection="philippines" data-search="gigil! pilipinas kain na, on the fridge" data-more hidden data-mlang="en">
   <button type="button" class="product-art" data-view aria-label="See Gigil! larger"><img class="mag" src="../assets/art/philippines/gigil.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
   <div class="product-info">
     <h3 translate="no"><a href="../m/philippines/gigil.html">Gigil!</a></h3>
@@ -433,6 +919,87 @@
     <p class="price">$5</p>
   </div>
   <button type="button" class="btn btn-small" data-add="philippines/gigil" data-name="Gigil!" data-collection="Pilipinas" data-href="../collections/philippines.html">Add to cart</button>
+</li>
+<li class="product" data-collection="philippines" data-search="gigil! · português pilipinas kain na, on the fridge" data-more hidden data-mlang="pt">
+  <button type="button" class="product-art" data-view aria-label="See Gigil! · Português larger"><img class="mag" src="../assets/art/philippines/gigil-pt.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
+  <div class="product-info">
+    <h3 translate="no"><a href="../m/philippines/gigil-pt.html">Gigil! · Português</a></h3>
+    <p class="spec">2 × 2 in magnet</p>
+    <p class="price">$5</p>
+  </div>
+  <button type="button" class="btn btn-small" data-add="philippines/gigil-pt" data-name="Gigil! · Português" data-collection="Pilipinas" data-href="../collections/philippines.html">Add to cart</button>
+</li>
+<li class="product" data-collection="philippines" data-search="gigil! · español pilipinas kain na, on the fridge" data-more hidden data-mlang="es">
+  <button type="button" class="product-art" data-view aria-label="See Gigil! · Español larger"><img class="mag" src="../assets/art/philippines/gigil-es.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
+  <div class="product-info">
+    <h3 translate="no"><a href="../m/philippines/gigil-es.html">Gigil! · Español</a></h3>
+    <p class="spec">2 × 2 in magnet</p>
+    <p class="price">$5</p>
+  </div>
+  <button type="button" class="btn btn-small" data-add="philippines/gigil-es" data-name="Gigil! · Español" data-collection="Pilipinas" data-href="../collections/philippines.html">Add to cart</button>
+</li>
+<li class="product" data-collection="philippines" data-search="gigil! · français pilipinas kain na, on the fridge" data-more hidden data-mlang="fr">
+  <button type="button" class="product-art" data-view aria-label="See Gigil! · Français larger"><img class="mag" src="../assets/art/philippines/gigil-fr.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
+  <div class="product-info">
+    <h3 translate="no"><a href="../m/philippines/gigil-fr.html">Gigil! · Français</a></h3>
+    <p class="spec">2 × 2 in magnet</p>
+    <p class="price">$5</p>
+  </div>
+  <button type="button" class="btn btn-small" data-add="philippines/gigil-fr" data-name="Gigil! · Français" data-collection="Pilipinas" data-href="../collections/philippines.html">Add to cart</button>
+</li>
+<li class="product" data-collection="philippines" data-search="gigil! · tagalog pilipinas kain na, on the fridge" data-more hidden data-mlang="fil">
+  <button type="button" class="product-art" data-view aria-label="See Gigil! · Tagalog larger"><img class="mag" src="../assets/art/philippines/gigil-fil.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
+  <div class="product-info">
+    <h3 translate="no"><a href="../m/philippines/gigil-fil.html">Gigil! · Tagalog</a></h3>
+    <p class="spec">2 × 2 in magnet</p>
+    <p class="price">$5</p>
+  </div>
+  <button type="button" class="btn btn-small" data-add="philippines/gigil-fil" data-name="Gigil! · Tagalog" data-collection="Pilipinas" data-href="../collections/philippines.html">Add to cart</button>
+</li>
+<li class="product" data-collection="philippines" data-search="gigil! · tiếng việt pilipinas kain na, on the fridge" data-more hidden data-mlang="vi">
+  <button type="button" class="product-art" data-view aria-label="See Gigil! · Tiếng Việt larger"><img class="mag" src="../assets/art/philippines/gigil-vi.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
+  <div class="product-info">
+    <h3 translate="no"><a href="../m/philippines/gigil-vi.html">Gigil! · Tiếng Việt</a></h3>
+    <p class="spec">2 × 2 in magnet</p>
+    <p class="price">$5</p>
+  </div>
+  <button type="button" class="btn btn-small" data-add="philippines/gigil-vi" data-name="Gigil! · Tiếng Việt" data-collection="Pilipinas" data-href="../collections/philippines.html">Add to cart</button>
+</li>
+<li class="product" data-collection="philippines" data-search="gigil! · 中文 pilipinas kain na, on the fridge" data-more hidden data-mlang="zh">
+  <button type="button" class="product-art" data-view aria-label="See Gigil! · 中文 larger"><img class="mag" src="../assets/art/philippines/gigil-zh.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
+  <div class="product-info">
+    <h3 translate="no"><a href="../m/philippines/gigil-zh.html">Gigil! · 中文</a></h3>
+    <p class="spec">2 × 2 in magnet</p>
+    <p class="price">$5</p>
+  </div>
+  <button type="button" class="btn btn-small" data-add="philippines/gigil-zh" data-name="Gigil! · 中文" data-collection="Pilipinas" data-href="../collections/philippines.html">Add to cart</button>
+</li>
+<li class="product" data-collection="philippines" data-search="gigil! · 한국어 pilipinas kain na, on the fridge" data-more hidden data-mlang="ko">
+  <button type="button" class="product-art" data-view aria-label="See Gigil! · 한국어 larger"><img class="mag" src="../assets/art/philippines/gigil-ko.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
+  <div class="product-info">
+    <h3 translate="no"><a href="../m/philippines/gigil-ko.html">Gigil! · 한국어</a></h3>
+    <p class="spec">2 × 2 in magnet</p>
+    <p class="price">$5</p>
+  </div>
+  <button type="button" class="btn btn-small" data-add="philippines/gigil-ko" data-name="Gigil! · 한국어" data-collection="Pilipinas" data-href="../collections/philippines.html">Add to cart</button>
+</li>
+<li class="product" data-collection="philippines" data-search="gigil! · русский pilipinas kain na, on the fridge" data-more hidden data-mlang="ru">
+  <button type="button" class="product-art" data-view aria-label="See Gigil! · Русский larger"><img class="mag" src="../assets/art/philippines/gigil-ru.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
+  <div class="product-info">
+    <h3 translate="no"><a href="../m/philippines/gigil-ru.html">Gigil! · Русский</a></h3>
+    <p class="spec">2 × 2 in magnet</p>
+    <p class="price">$5</p>
+  </div>
+  <button type="button" class="btn btn-small" data-add="philippines/gigil-ru" data-name="Gigil! · Русский" data-collection="Pilipinas" data-href="../collections/philippines.html">Add to cart</button>
+</li>
+<li class="product" data-collection="philippines" data-search="gigil! · العربية pilipinas kain na, on the fridge" data-more hidden data-mlang="ar">
+  <button type="button" class="product-art" data-view aria-label="See Gigil! · العربية larger"><img class="mag" src="../assets/art/philippines/gigil-ar.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
+  <div class="product-info">
+    <h3 translate="no"><a href="../m/philippines/gigil-ar.html">Gigil! · العربية</a></h3>
+    <p class="spec">2 × 2 in magnet</p>
+    <p class="price">$5</p>
+  </div>
+  <button type="button" class="btn btn-small" data-add="philippines/gigil-ar" data-name="Gigil! · العربية" data-collection="Pilipinas" data-href="../collections/philippines.html">Add to cart</button>
 </li>
 <li class="product" data-collection="philippines" data-search="banaue pilipinas kain na, on the fridge" data-more hidden>
   <button type="button" class="product-art" data-view aria-label="See Banaue larger"><img class="mag" src="../assets/art/philippines/banaue.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
@@ -746,10 +1313,10 @@
 </dialog>
 
 <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
-<script src="../assets/firebase-config.js?v=71"></script>
-<script src="../assets/delivery.js?v=71"></script>
-<script src="../assets/site.js?v=71"></script>
-<script src="../assets/store.js?v=71"></script>
-<script src="../assets/checkout.js?v=71"></script>
+<script src="../assets/firebase-config.js?v=72"></script>
+<script src="../assets/delivery.js?v=72"></script>
+<script src="../assets/site.js?v=72"></script>
+<script src="../assets/store.js?v=72"></script>
+<script src="../assets/checkout.js?v=72"></script>
 </body>
 </html>

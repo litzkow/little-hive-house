@@ -1,5 +1,5 @@
 """Birth Flowers."""
-from design_i18n import make
+from design_i18n import make, more
 
 T = make([
     ("January", "Janeiro", "Enero", "Janvier", "Enero", "Tháng Một", "一月", "1월", "Январь", "يناير"),
@@ -24,3 +24,12 @@ T = make([
 TITLE = {s: [s.split("-")[0].title(), s.split("-", 1)[1].replace("-", " ").upper()] for s in
          ["january-carnation", "february-violet", "march-daffodil", "april-daisy", "may-lily-of-the-valley", "june-rose", "july-larkspur",
           "august-poppy", "september-aster"]}
+
+more(T, """
+October | Outubro | Octubre | Octobre | Oktubre | Tháng Mười | 十月 | 10월 | Октябрь | أكتوبر
+COSMOS | cosmos | cosmos | cosmos | cosmos | cúc vạn thọ tây | 秋英 | 코스모스 | космея | كوزموس
+November | Novembro | Noviembre | Novembre | Nobyembre | Tháng Mười Một | 十一月 | 11월 | Ноябрь | نوفمبر
+CHRYSANTHEMUM | crisântemo | crisantemo | chrysanthème | krisantemo | hoa cúc | 菊花 | 국화 | хризантема | أقحوان
+December | Dezembro | Diciembre | Décembre | Disyembre | Tháng Mười Hai | 十二月 | 12월 | Декабрь | ديسمبر
+HOLLY | azevinho | acebo | houx | holly | nhựa ruồi | 冬青 | 호랑가시나무 | падуб | البهشية
+""")

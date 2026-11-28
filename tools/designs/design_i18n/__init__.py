@@ -17,3 +17,24 @@ def make(rows):
             e["ar"] = " ".join(e["ar"].translate(str.maketrans("", "", "«»()…“”")).split())
         out[key] = e
     return out
+
+
+def rows(text):
+    """Rows written one per line: english | pt | es | fr | fil | vi | zh | ko | ru | ar  (blank lines and # comments skipped)."""
+    out = []
+    for line in text.strip().splitlines():
+        line = line.strip()
+        if not line or line.startswith("#"):
+            continue
+        parts = [p.strip() for p in line.split("|")]
+        assert len(parts) == 10, line
+        out.append(tuple(parts))
+    return out
+
+
+def more(T, text):
+    """Adds the lines of the designs behind "See more" to a collection's table."""
+    new = make(rows(text))
+    dup = set(new) & set(T)
+    assert not dup, f"already in the table: {sorted(dup)}"
+    T.update(new)

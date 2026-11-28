@@ -465,7 +465,8 @@ window.LHH_LOCALE = { en: 'en-US', es: 'es-US', pt: 'pt-BR', zh: 'zh-CN', fil: '
                     (!term || it.getAttribute('data-search').indexOf(term) !== -1);
         /* the rest wait behind "See more" only on the full list: a collection or a search shows everything */
         var ok = match && (expanded || !!term || current !== 'all' || !it.hasAttribute('data-more'));
-        it.hidden = !ok; if (match) shown++;
+        /* a design drawn in several languages counts once: only the version in the chosen language */
+        it.hidden = !ok; if (match && !it.classList.contains('mlang-off')) shown++;
       });
       tabs.forEach(function (t) { t.setAttribute('aria-pressed', String(t.getAttribute('data-filter') === current)); });
       countEl.textContent = current === 'all' && !term && countEl.getAttribute('data-all') ? countEl.getAttribute('data-all') : shown + (shown === 1 ? ' design' : ' designs');
@@ -484,6 +485,7 @@ window.LHH_LOCALE = { en: 'en-US', es: 'es-US', pt: 'pt-BR', zh: 'zh-CN', fil: '
       });
     });
     q.addEventListener('input', apply);
+    document.addEventListener('lhh-mlang', apply);   /* the language menu changed which versions are on */
     apply();
   }
 
@@ -774,6 +776,7 @@ document.addEventListener("click", function (e) {
     }
     var sels = document.querySelectorAll('[data-mlang-select]');
     for (var j = 0; j < sels.length; j++) sels[j].value = cur;
+    document.dispatchEvent(new Event('lhh-mlang'));
   }
   document.addEventListener('change', function (e) {
     var t = e.target;

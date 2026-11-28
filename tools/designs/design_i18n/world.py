@@ -57,3 +57,73 @@ _S = {"paris": "Paris", "japan": "Japan", "rio-de-janeiro": "Rio de Janeiro", "s
       "barcelona": "Barcelona", "petra": "Petra", "budapest": "Budapest", "marrakech": "Marrakech", "sydney": "Sydney", "berlin": "Berlin",
       "chichen-itza": "Chichén Itzá", "cairo": "Cairo", "norway": "Norway", "cape-town": "Cape Town", "great-wall": "Great Wall"}
 TITLE = {k: [v.upper()] for k, v in _S.items()}
+
+# ---- the designs behind "See more": the place and the line under it, put together from its parts
+P = {  # pt, es, fr, fil, vi, zh, ko, ru, ar
+    "LAND OF FIRE & ICE": ("terra de fogo e gelo", "tierra de fuego y hielo", "terre de feu et de glace", "lupain ng apoy at yelo", "xứ sở lửa và băng", "冰与火之地", "불과 얼음의 땅", "земля огня и льда", "أرض النار والجليد"),
+    "ENGLAND": ("inglaterra", "inglaterra", "angleterre", "inglatera", "anh", "英格兰", "잉글랜드", "англия", "إنجلترا"),
+    "UNITED KINGDOM": ("reino unido", "reino unido", "royaume-uni", "united kingdom", "vương quốc anh", "英国", "영국", "великобритания", "المملكة المتحدة"),
+    "SCOTLAND": ("escócia", "escocia", "écosse", "scotland", "scotland", "苏格兰", "스코틀랜드", "шотландия", "اسكتلندا"),
+    "CANADA": ("canadá", "canadá", "canada", "canada", "canada", "加拿大", "캐나다", "канада", "كندا"),
+    "QUÉBEC": ("quebec", "quebec", "québec", "québec", "québec", "魁北克", "퀘벡", "квебек", "كيبيك"),
+    "ALBERTA": ("alberta", "alberta", "alberta", "alberta", "alberta", "艾伯塔", "앨버타", "альберта", "ألبرتا"),
+    "VIETNAM": ("vietnã", "vietnam", "viêt nam", "vietnam", "việt nam", "越南", "베트남", "вьетнам", "فيتنام"),
+    "ASIA": ("ásia", "asia", "asie", "asya", "châu á", "亚洲", "아시아", "азия", "آسيا"),
+    "EUROPE": ("europa", "europa", "europe", "europa", "châu âu", "欧洲", "유럽", "европа", "أوروبا"),
+    "ITALIA": ("itália", "italia", "italie", "italya", "ý", "意大利", "이탈리아", "италия", "إيطاليا"),
+    "ITALY": ("itália", "italia", "italie", "italya", "ý", "意大利", "이탈리아", "италия", "إيطاليا"),
+    "EST. 753 BC": ("desde 753 a.c.", "desde 753 a. c.", "depuis 753 av. j.-c.", "mula 753 bc", "từ năm 753 tcn", "始于公元前753年", "기원전 753년부터", "с 753 г. до н. э.", "منذ 753 ق.م"),
+    "SWITZERLAND": ("suíça", "suiza", "suisse", "switzerland", "thụy sĩ", "瑞士", "스위스", "швейцария", "سويسرا"),
+    "FRENCH POLYNESIA": ("polinésia francesa", "polinesia francesa", "polynésie française", "french polynesia", "polynésie thuộc pháp", "法属波利尼西亚", "프랑스령 폴리네시아", "французская полинезия", "بولينيزيا الفرنسية"),
+    "COLOMBIA": ("colômbia", "colombia", "colombie", "colombia", "colombia", "哥伦比亚", "콜롬비아", "колумбия", "كولومبيا"),
+    "CARIBBEAN": ("caribe", "caribe", "caraïbes", "caribbean", "caribe", "加勒比", "카리브해", "карибы", "الكاريبي"),
+    "LIGURIA": ("ligúria", "liguria", "ligurie", "liguria", "liguria", "利古里亚", "리구리아", "лигурия", "ليغوريا"),
+    "CAMPANIA": ("campânia", "campania", "campanie", "campania", "campania", "坎帕尼亚", "캄파니아", "кампания", "كامبانيا"),
+    "TÜRKİYE": ("turquia", "turquía", "turquie", "türkiye", "thổ nhĩ kỳ", "土耳其", "튀르키예", "турция", "تركيا"),
+    "BOSPHORUS": ("bósforo", "bósforo", "bosphore", "bosporus", "eo biển bosphorus", "博斯普鲁斯海峡", "보스포루스", "босфор", "البوسفور"),
+    "ARGENTINA": ("argentina", "argentina", "argentine", "argentina", "argentina", "阿根廷", "아르헨티나", "аргентина", "الأرجنتين"),
+    "CHILE": ("chile", "chile", "chili", "chile", "chile", "智利", "칠레", "чили", "تشيلي"),
+    "SOUTH AMERICA": ("américa do sul", "sudamérica", "amérique du sud", "timog amerika", "nam mỹ", "南美洲", "남아메리카", "южная америка", "أمريكا الجنوبية"),
+    "CZECHIA": ("tchéquia", "chequia", "tchéquie", "czechia", "séc", "捷克", "체코", "чехия", "التشيك"),
+    "THAILAND": ("tailândia", "tailandia", "thaïlande", "thailand", "thái lan", "泰国", "태국", "таиланд", "تايلاند"),
+    "CUBA": ("cuba", "cuba", "cuba", "cuba", "cuba", "古巴", "쿠바", "куба", "كوبا"),
+    "FRANCE": ("frança", "francia", "france", "pransiya", "pháp", "法国", "프랑스", "франция", "فرنسا"),
+    "LAVENDER FIELDS": ("campos de lavanda", "campos de lavanda", "champs de lavande", "bukid ng lavender", "cánh đồng oải hương", "薰衣草田", "라벤더 밭", "лавандовые поля", "حقول الخزامى"),
+    "SOUTH KOREA": ("coreia do sul", "corea del sur", "corée du sud", "south korea", "hàn quốc", "韩国", "대한민국", "южная корея", "كوريا الجنوبية"),
+    "NEW ZEALAND": ("nova zelândia", "nueva zelanda", "nouvelle-zélande", "new zealand", "new zealand", "新西兰", "뉴질랜드", "новая зеландия", "نيوزيلندا"),
+    "FIORDLAND": ("fiordland", "fiordland", "fiordland", "fiordland", "fiordland", "峡湾国家公园", "피오르드랜드", "фьордленд", "فيوردلاند"),
+    "IRELAND": ("irlanda", "irlanda", "irlande", "ireland", "ireland", "爱尔兰", "아일랜드", "ирландия", "أيرلندا"),
+    "INDIA": ("índia", "india", "inde", "india", "ấn độ", "印度", "인도", "индия", "الهند"),
+    "AGRA": ("agra", "agra", "agra", "agra", "agra", "阿格拉", "아그라", "агра", "آغرا"),
+    "GREECE": ("grécia", "grecia", "grèce", "gresya", "hy lạp", "希腊", "그리스", "греция", "اليونان"),
+    "PORTUGAL": ("portugal", "portugal", "portugal", "portugal", "bồ đào nha", "葡萄牙", "포르투갈", "португалия", "البرتغال"),
+    "DOURO RIVER": ("rio douro", "río duero", "fleuve douro", "ilog douro", "sông douro", "杜罗河", "도루강", "река дору", "نهر دورو"),
+    "JAPAN": ("japão", "japón", "japon", "hapon", "nhật bản", "日本", "일본", "япония", "اليابان"),
+    "TOKYO": ("tóquio", "tokio", "tokyo", "tokyo", "tokyo", "东京", "도쿄", "токио", "طوكيو"),
+    "CROATIA": ("croácia", "croacia", "croatie", "croatia", "croatia", "克罗地亚", "크로아티아", "хорватия", "كرواتيا"),
+    "ADRIATIC": ("adriático", "adriático", "adriatique", "adriatic", "biển adriatic", "亚得里亚海", "아드리아해", "адриатика", "الأدرياتيكي"),
+    "MEXICO": ("méxico", "méxico", "mexique", "mexico", "mexico", "墨西哥", "멕시코", "мексика", "المكسيك"),
+    "AUSTRIA": ("áustria", "austria", "autriche", "austria", "áo", "奥地利", "오스트리아", "австрия", "النمسا"),
+    "INDONESIA": ("indonésia", "indonesia", "indonésie", "indonesia", "indonesia", "印度尼西亚", "인도네시아", "индонезия", "إندونيسيا"),
+    "UNITED ARAB EMIRATES": ("emirados árabes unidos", "emiratos árabes unidos", "émirats arabes unis", "united arab emirates", "các tiểu vương quốc ả rập thống nhất", "阿拉伯联合酋长国", "아랍에미리트", "оаэ", "الإمارات العربية المتحدة"),
+}
+MORE = ["Iceland", "London", "Québec City", "Edinburgh", "Ha Long Bay", "Rome", "Swiss Alps", "Bora Bora", "Cartagena", "Cinque Terre", "Hong Kong",
+        "Istanbul", "Patagonia", "Prague", "Bangkok", "Amalfi Coast", "Havana", "Provence", "Seoul", "Milford Sound", "Dublin", "Taj Mahal", "Athens",
+        "Buenos Aires", "Porto", "Banff", "Mykonos", "Pisa", "Tokyo", "Dubrovnik", "Cancún", "Vienna", "Bali", "Dubai"]
+SUBS = ["LAND OF FIRE & ICE", "ENGLAND · UNITED KINGDOM", "CANADA · QUÉBEC", "SCOTLAND · UNITED KINGDOM", "VIETNAM · ASIA", "ITALIA · EST. 753 BC",
+        "SWITZERLAND · EUROPE", "FRENCH POLYNESIA", "COLOMBIA · CARIBBEAN", "ITALY · LIGURIA", "TÜRKİYE · BOSPHORUS", "ARGENTINA · CHILE",
+        "CZECHIA · EUROPE", "THAILAND · ASIA", "ITALY · CAMPANIA", "CUBA · CARIBBEAN", "FRANCE · LAVENDER FIELDS", "SOUTH KOREA · ASIA",
+        "NEW ZEALAND · FIORDLAND", "IRELAND · EUROPE", "INDIA · AGRA", "GREECE · EUROPE", "ARGENTINA · SOUTH AMERICA", "PORTUGAL · DOURO RIVER",
+        "CANADA · ALBERTA", "JAPAN · TOKYO", "CROATIA · ADRIATIC", "MEXICO · CARIBBEAN", "AUSTRIA · EUROPE", "INDONESIA · ASIA", "UNITED ARAB EMIRATES"]
+
+
+def _sub(line):
+    parts = [p.strip() for p in line.split("·")]
+    return tuple(" · ".join(P[p][i] for p in parts) for i in range(9))
+
+
+_new = [(n.upper(),) + N[n] for n in MORE]
+_new += [(s,) + _sub(s) for s in SUBS if s.casefold() not in T]
+T.update(make(_new))
+TITLE.update({n.lower().replace("é", "e").replace("ú", "u").replace(" ", "-"): [n.upper()] for n in MORE})
+TITLE["ha-long-bay"] = ["HA LONG BAY"]

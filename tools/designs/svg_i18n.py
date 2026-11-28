@@ -262,6 +262,18 @@ def localize(svg, T, lang, grow=1.1):
     svg, n2 = _curved(svg, T, lang, grow)
     n += n2
     where = _lines(svg)
+    rows = []   # every line's baseline and size: Arabic letters reach higher and lower than Latin ones
+    for m in TEXT_RE.finditer(svg):
+        a = dict(ATTR_RE.findall(m.group(1)))
+        try:
+            rows.append((float(a["y"]), float(a.get("font-size", "20")), float(a["x"])))
+        except (KeyError, ValueError):
+            pass
+
+    def arabic_cap(x, y, size):
+        """The most an Arabic line may grow without its letters touching the line above or below it."""
+        gaps = [abs(y - y1) for y1, s1, x1 in rows if abs(y - y1) > 0.3 * max(size, s1) and abs(y - y1) < 2.5 * max(size, s1)]
+        return min(gaps) * 0.72 if gaps else size
 
     def sub(m):
         nonlocal n
@@ -297,6 +309,8 @@ def localize(svg, T, lang, grow=1.1):
         if r in ("cjk", "arabic"):
             ls = 0 if r == "arabic" else ls
         fs = TP.fit(t, font, size * (0.92 if r == "arabic" else 1), room, ls, w)
+        if r == "arabic":
+            fs = min(fs, max(arabic_cap(x, y, size), size * 0.6))
         # a line that would become tiny is a sign the translation is too long: keep it readable, it may touch the edge
         if fs < size * 0.55:
             fs = TP.fit(t, font, size * 0.55, max(room, edge + 40), ls, w)
@@ -328,10 +342,14 @@ def run(cols=None):
             subprocess.run([sys.executable, str(pathlib.Path(__file__).with_name("cjk_chunks.py")), cjk], check=True, capture_output=True)
             TP._cjk_fonts.cache_clear()
         made = 0
-        for slug in [s for s in c["order"] if not re.search(r"-(pt|es|fr|fil|vi|zh|ko|ru|ar)$", s)]:
+        for slug in [s for s in c["order"] + c.get("more", []) if not re.search(r"-(pt|es|fr|fil|vi|zh|ko|ru|ar)$", s)]:
             src = ROOT / "designs" / c["slug"] / f"{slug}.svg"
+            if not src.exists():
+                continue
             svg = src.read_text()
             Td = table(c["slug"], slug)
+            if slug in getattr(module(c["slug"]), "SKIP", ()):   # its main words are drawn, not text: stays English
+                Td = {}
             outs = {lang: localize(svg, Td, lang) for lang in LANGS}
             # a design is in every language or only in English: a visitor who picked a language must never lose a design
             # (a language whose words are the same, like "Chicago", gets a copy)
