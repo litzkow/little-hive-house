@@ -2406,6 +2406,492 @@
    "collectionName": "Horror Classics",
    "price": 5
   },
+  "horror/dracula-pt": {
+   "title": "Drácula · Português",
+   "collection": "horror",
+   "collectionName": "Horror Classics",
+   "price": 5
+  },
+  "horror/dracula-es": {
+   "title": "Drácula · Español",
+   "collection": "horror",
+   "collectionName": "Horror Classics",
+   "price": 5
+  },
+  "horror/dracula-fr": {
+   "title": "Dracula · Français",
+   "collection": "horror",
+   "collectionName": "Horror Classics",
+   "price": 5
+  },
+  "horror/dracula-fil": {
+   "title": "Dracula · Tagalog",
+   "collection": "horror",
+   "collectionName": "Horror Classics",
+   "price": 5
+  },
+  "horror/dracula-vi": {
+   "title": "Dracula · Tiếng Việt",
+   "collection": "horror",
+   "collectionName": "Horror Classics",
+   "price": 5
+  },
+  "horror/dracula-zh": {
+   "title": "德古拉 · 中文",
+   "collection": "horror",
+   "collectionName": "Horror Classics",
+   "price": 5
+  },
+  "horror/dracula-ko": {
+   "title": "드라큘라 · 한국어",
+   "collection": "horror",
+   "collectionName": "Horror Classics",
+   "price": 5
+  },
+  "horror/dracula-ru": {
+   "title": "Дракула · Русский",
+   "collection": "horror",
+   "collectionName": "Horror Classics",
+   "price": 5
+  },
+  "horror/dracula-ar": {
+   "title": "دراكولا · العربية",
+   "collection": "horror",
+   "collectionName": "Horror Classics",
+   "price": 5
+  },
+  "horror/nosferatu-pt": {
+   "title": "Nosferatu · Português",
+   "collection": "horror",
+   "collectionName": "Horror Classics",
+   "price": 5
+  },
+  "horror/nosferatu-es": {
+   "title": "Nosferatu · Español",
+   "collection": "horror",
+   "collectionName": "Horror Classics",
+   "price": 5
+  },
+  "horror/nosferatu-fr": {
+   "title": "Nosferatu · Français",
+   "collection": "horror",
+   "collectionName": "Horror Classics",
+   "price": 5
+  },
+  "horror/nosferatu-fil": {
+   "title": "Nosferatu · Tagalog",
+   "collection": "horror",
+   "collectionName": "Horror Classics",
+   "price": 5
+  },
+  "horror/nosferatu-vi": {
+   "title": "Nosferatu · Tiếng Việt",
+   "collection": "horror",
+   "collectionName": "Horror Classics",
+   "price": 5
+  },
+  "horror/nosferatu-zh": {
+   "title": "Nosferatu · 中文",
+   "collection": "horror",
+   "collectionName": "Horror Classics",
+   "price": 5
+  },
+  "horror/nosferatu-ko": {
+   "title": "Nosferatu · 한국어",
+   "collection": "horror",
+   "collectionName": "Horror Classics",
+   "price": 5
+  },
+  "horror/nosferatu-ru": {
+   "title": "Nosferatu · Русский",
+   "collection": "horror",
+   "collectionName": "Horror Classics",
+   "price": 5
+  },
+  "horror/nosferatu-ar": {
+   "title": "Nosferatu · العربية",
+   "collection": "horror",
+   "collectionName": "Horror Classics",
+   "price": 5
+  },
+  "horror/the-headless-horseman-pt": {
+   "title": "O cavaleiro sem cabeça · Português",
+   "collection": "horror",
+   "collectionName": "Horror Classics",
+   "price": 5
+  },
+  "horror/the-headless-horseman-es": {
+   "title": "El jinete sin cabeza · Español",
+   "collection": "horror",
+   "collectionName": "Horror Classics",
+   "price": 5
+  },
+  "horror/the-headless-horseman-fr": {
+   "title": "Le cavalier sans tête · Français",
+   "collection": "horror",
+   "collectionName": "Horror Classics",
+   "price": 5
+  },
+  "horror/the-headless-horseman-fil": {
+   "title": "Ang mangangabayo na walang ulo · Tagalog",
+   "collection": "horror",
+   "collectionName": "Horror Classics",
+   "price": 5
+  },
+  "horror/the-headless-horseman-vi": {
+   "title": "Kỵ sĩ không đầu · Tiếng Việt",
+   "collection": "horror",
+   "collectionName": "Horror Classics",
+   "price": 5
+  },
+  "horror/the-headless-horseman-zh": {
+   "title": "无头骑士 · 中文",
+   "collection": "horror",
+   "collectionName": "Horror Classics",
+   "price": 5
+  },
+  "horror/the-headless-horseman-ko": {
+   "title": "머리 없는 기사 · 한국어",
+   "collection": "horror",
+   "collectionName": "Horror Classics",
+   "price": 5
+  },
+  "horror/the-headless-horseman-ru": {
+   "title": "Всадник без головы · Русский",
+   "collection": "horror",
+   "collectionName": "Horror Classics",
+   "price": 5
+  },
+  "horror/the-headless-horseman-ar": {
+   "title": "الفارس مقطوع الرأس · العربية",
+   "collection": "horror",
+   "collectionName": "Horror Classics",
+   "price": 5
+  },
+  "horror/the-masque-of-the-red-death-pt": {
+   "title": "A máscara da morte rubra · Português",
+   "collection": "horror",
+   "collectionName": "Horror Classics",
+   "price": 5
+  },
+  "horror/the-masque-of-the-red-death-es": {
+   "title": "La máscara de la muerte roja · Español",
+   "collection": "horror",
+   "collectionName": "Horror Classics",
+   "price": 5
+  },
+  "horror/the-masque-of-the-red-death-fr": {
+   "title": "Le masque de la mort rouge · Français",
+   "collection": "horror",
+   "collectionName": "Horror Classics",
+   "price": 5
+  },
+  "horror/the-masque-of-the-red-death-fil": {
+   "title": "Ang maskara ng pulang kamatayan · Tagalog",
+   "collection": "horror",
+   "collectionName": "Horror Classics",
+   "price": 5
+  },
+  "horror/the-masque-of-the-red-death-vi": {
+   "title": "Mặt nạ của tử thần đỏ · Tiếng Việt",
+   "collection": "horror",
+   "collectionName": "Horror Classics",
+   "price": 5
+  },
+  "horror/the-masque-of-the-red-death-zh": {
+   "title": "红死病的假面舞会 · 中文",
+   "collection": "horror",
+   "collectionName": "Horror Classics",
+   "price": 5
+  },
+  "horror/the-masque-of-the-red-death-ko": {
+   "title": "붉은 죽음의 가면 · 한국어",
+   "collection": "horror",
+   "collectionName": "Horror Classics",
+   "price": 5
+  },
+  "horror/the-masque-of-the-red-death-ru": {
+   "title": "Маска красной смерти · Русский",
+   "collection": "horror",
+   "collectionName": "Horror Classics",
+   "price": 5
+  },
+  "horror/the-masque-of-the-red-death-ar": {
+   "title": "قناع الموت الأحمر · العربية",
+   "collection": "horror",
+   "collectionName": "Horror Classics",
+   "price": 5
+  },
+  "horror/bloody-mary-pt": {
+   "title": "Bloody Mary · Português",
+   "collection": "horror",
+   "collectionName": "Horror Classics",
+   "price": 5
+  },
+  "horror/bloody-mary-es": {
+   "title": "Bloody Mary · Español",
+   "collection": "horror",
+   "collectionName": "Horror Classics",
+   "price": 5
+  },
+  "horror/bloody-mary-fr": {
+   "title": "Bloody Mary · Français",
+   "collection": "horror",
+   "collectionName": "Horror Classics",
+   "price": 5
+  },
+  "horror/bloody-mary-fil": {
+   "title": "Bloody Mary · Tagalog",
+   "collection": "horror",
+   "collectionName": "Horror Classics",
+   "price": 5
+  },
+  "horror/bloody-mary-vi": {
+   "title": "Bloody Mary · Tiếng Việt",
+   "collection": "horror",
+   "collectionName": "Horror Classics",
+   "price": 5
+  },
+  "horror/bloody-mary-zh": {
+   "title": "Bloody Mary · 中文",
+   "collection": "horror",
+   "collectionName": "Horror Classics",
+   "price": 5
+  },
+  "horror/bloody-mary-ko": {
+   "title": "Bloody Mary · 한국어",
+   "collection": "horror",
+   "collectionName": "Horror Classics",
+   "price": 5
+  },
+  "horror/bloody-mary-ru": {
+   "title": "Bloody Mary · Русский",
+   "collection": "horror",
+   "collectionName": "Horror Classics",
+   "price": 5
+  },
+  "horror/bloody-mary-ar": {
+   "title": "Bloody Mary · العربية",
+   "collection": "horror",
+   "collectionName": "Horror Classics",
+   "price": 5
+  },
+  "horror/the-call-of-cthulhu-pt": {
+   "title": "O chamado de cthulhu · Português",
+   "collection": "horror",
+   "collectionName": "Horror Classics",
+   "price": 5
+  },
+  "horror/the-call-of-cthulhu-es": {
+   "title": "La llamada de cthulhu · Español",
+   "collection": "horror",
+   "collectionName": "Horror Classics",
+   "price": 5
+  },
+  "horror/the-call-of-cthulhu-fr": {
+   "title": "L'appel de cthulhu · Français",
+   "collection": "horror",
+   "collectionName": "Horror Classics",
+   "price": 5
+  },
+  "horror/the-call-of-cthulhu-fil": {
+   "title": "Ang tawag ni cthulhu · Tagalog",
+   "collection": "horror",
+   "collectionName": "Horror Classics",
+   "price": 5
+  },
+  "horror/the-call-of-cthulhu-vi": {
+   "title": "Tiếng gọi của cthulhu · Tiếng Việt",
+   "collection": "horror",
+   "collectionName": "Horror Classics",
+   "price": 5
+  },
+  "horror/the-call-of-cthulhu-zh": {
+   "title": "克苏鲁的呼唤 · 中文",
+   "collection": "horror",
+   "collectionName": "Horror Classics",
+   "price": 5
+  },
+  "horror/the-call-of-cthulhu-ko": {
+   "title": "크툴루의 부름 · 한국어",
+   "collection": "horror",
+   "collectionName": "Horror Classics",
+   "price": 5
+  },
+  "horror/the-call-of-cthulhu-ru": {
+   "title": "Зов ктулху · Русский",
+   "collection": "horror",
+   "collectionName": "Horror Classics",
+   "price": 5
+  },
+  "horror/the-call-of-cthulhu-ar": {
+   "title": "نداء كثولو · العربية",
+   "collection": "horror",
+   "collectionName": "Horror Classics",
+   "price": 5
+  },
+  "horror/the-fall-of-the-house-of-usher-pt": {
+   "title": "A queda da casa de usher · Português",
+   "collection": "horror",
+   "collectionName": "Horror Classics",
+   "price": 5
+  },
+  "horror/the-fall-of-the-house-of-usher-es": {
+   "title": "La caída de la casa usher · Español",
+   "collection": "horror",
+   "collectionName": "Horror Classics",
+   "price": 5
+  },
+  "horror/the-fall-of-the-house-of-usher-fr": {
+   "title": "La chute de la maison usher · Français",
+   "collection": "horror",
+   "collectionName": "Horror Classics",
+   "price": 5
+  },
+  "horror/the-fall-of-the-house-of-usher-fil": {
+   "title": "Ang pagbagsak ng bahay ng usher · Tagalog",
+   "collection": "horror",
+   "collectionName": "Horror Classics",
+   "price": 5
+  },
+  "horror/the-fall-of-the-house-of-usher-vi": {
+   "title": "Sự sụp đổ của dòng họ usher · Tiếng Việt",
+   "collection": "horror",
+   "collectionName": "Horror Classics",
+   "price": 5
+  },
+  "horror/the-fall-of-the-house-of-usher-zh": {
+   "title": "厄舍府的倒塌 · 中文",
+   "collection": "horror",
+   "collectionName": "Horror Classics",
+   "price": 5
+  },
+  "horror/the-fall-of-the-house-of-usher-ko": {
+   "title": "어셔가의 몰락 · 한국어",
+   "collection": "horror",
+   "collectionName": "Horror Classics",
+   "price": 5
+  },
+  "horror/the-fall-of-the-house-of-usher-ru": {
+   "title": "Падение дома ашеров · Русский",
+   "collection": "horror",
+   "collectionName": "Horror Classics",
+   "price": 5
+  },
+  "horror/the-fall-of-the-house-of-usher-ar": {
+   "title": "سقوط بيت آشر · العربية",
+   "collection": "horror",
+   "collectionName": "Horror Classics",
+   "price": 5
+  },
+  "horror/krampus-pt": {
+   "title": "Krampus · Português",
+   "collection": "horror",
+   "collectionName": "Horror Classics",
+   "price": 5
+  },
+  "horror/krampus-es": {
+   "title": "Krampus · Español",
+   "collection": "horror",
+   "collectionName": "Horror Classics",
+   "price": 5
+  },
+  "horror/krampus-fr": {
+   "title": "Krampus · Français",
+   "collection": "horror",
+   "collectionName": "Horror Classics",
+   "price": 5
+  },
+  "horror/krampus-fil": {
+   "title": "Krampus · Tagalog",
+   "collection": "horror",
+   "collectionName": "Horror Classics",
+   "price": 5
+  },
+  "horror/krampus-vi": {
+   "title": "Krampus · Tiếng Việt",
+   "collection": "horror",
+   "collectionName": "Horror Classics",
+   "price": 5
+  },
+  "horror/krampus-zh": {
+   "title": "Krampus · 中文",
+   "collection": "horror",
+   "collectionName": "Horror Classics",
+   "price": 5
+  },
+  "horror/krampus-ko": {
+   "title": "Krampus · 한국어",
+   "collection": "horror",
+   "collectionName": "Horror Classics",
+   "price": 5
+  },
+  "horror/krampus-ru": {
+   "title": "Krampus · Русский",
+   "collection": "horror",
+   "collectionName": "Horror Classics",
+   "price": 5
+  },
+  "horror/krampus-ar": {
+   "title": "Krampus · العربية",
+   "collection": "horror",
+   "collectionName": "Horror Classics",
+   "price": 5
+  },
+  "horror/the-jersey-devil-pt": {
+   "title": "Diabo de jersey · Português",
+   "collection": "horror",
+   "collectionName": "Horror Classics",
+   "price": 5
+  },
+  "horror/the-jersey-devil-es": {
+   "title": "Diablo de jersey · Español",
+   "collection": "horror",
+   "collectionName": "Horror Classics",
+   "price": 5
+  },
+  "horror/the-jersey-devil-fr": {
+   "title": "Diable du jersey · Français",
+   "collection": "horror",
+   "collectionName": "Horror Classics",
+   "price": 5
+  },
+  "horror/the-jersey-devil-fil": {
+   "title": "Demonyo ng jersey · Tagalog",
+   "collection": "horror",
+   "collectionName": "Horror Classics",
+   "price": 5
+  },
+  "horror/the-jersey-devil-vi": {
+   "title": "Quỷ jersey · Tiếng Việt",
+   "collection": "horror",
+   "collectionName": "Horror Classics",
+   "price": 5
+  },
+  "horror/the-jersey-devil-zh": {
+   "title": "泽西恶魔 · 中文",
+   "collection": "horror",
+   "collectionName": "Horror Classics",
+   "price": 5
+  },
+  "horror/the-jersey-devil-ko": {
+   "title": "저지 데블 · 한국어",
+   "collection": "horror",
+   "collectionName": "Horror Classics",
+   "price": 5
+  },
+  "horror/the-jersey-devil-ru": {
+   "title": "Дьявол из джерси · Русский",
+   "collection": "horror",
+   "collectionName": "Horror Classics",
+   "price": 5
+  },
+  "horror/the-jersey-devil-ar": {
+   "title": "شيطان جيرسي · العربية",
+   "collection": "horror",
+   "collectionName": "Horror Classics",
+   "price": 5
+  },
   "furry-friends/cat-mom": {
    "title": "Cat Mom",
    "collection": "furry-friends",
@@ -6144,6 +6630,1626 @@
    "collectionName": "Great Masters",
    "price": 5
   },
+  "great-masters/the-starry-night-pt": {
+   "title": "A Noite Estrelada · Português",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/the-starry-night-es": {
+   "title": "La noche estrellada · Español",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/the-starry-night-fr": {
+   "title": "La Nuit étoilée · Français",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/the-starry-night-fil": {
+   "title": "Ang Mabituing Gabi · Tagalog",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/the-starry-night-vi": {
+   "title": "Đêm đầy sao · Tiếng Việt",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/the-starry-night-zh": {
+   "title": "星月夜 · 中文",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/the-starry-night-ko": {
+   "title": "별이 빛나는 밤 · 한국어",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/the-starry-night-ru": {
+   "title": "Звёздная ночь · Русский",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/the-starry-night-ar": {
+   "title": "ليلة النجوم · العربية",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/the-great-wave-pt": {
+   "title": "A Grande Onda · Português",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/the-great-wave-es": {
+   "title": "La gran ola · Español",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/the-great-wave-fr": {
+   "title": "La Grande Vague · Français",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/the-great-wave-fil": {
+   "title": "Ang Malaking Alon · Tagalog",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/the-great-wave-vi": {
+   "title": "Sóng lừng · Tiếng Việt",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/the-great-wave-zh": {
+   "title": "神奈川冲浪里 · 中文",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/the-great-wave-ko": {
+   "title": "거대한 파도 · 한국어",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/the-great-wave-ru": {
+   "title": "Большая волна · Русский",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/the-great-wave-ar": {
+   "title": "الموجة العظيمة · العربية",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/cafe-terrace-at-night-pt": {
+   "title": "Terraço do Café à Noite · Português",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/cafe-terrace-at-night-es": {
+   "title": "Terraza de café por la noche · Español",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/cafe-terrace-at-night-fr": {
+   "title": "Terrasse du café le soir · Français",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/cafe-terrace-at-night-fil": {
+   "title": "Terasa ng Kapihan sa Gabi · Tagalog",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/cafe-terrace-at-night-vi": {
+   "title": "Hiên quán cà phê về đêm · Tiếng Việt",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/cafe-terrace-at-night-zh": {
+   "title": "夜晚的露天咖啡座 · 中文",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/cafe-terrace-at-night-ko": {
+   "title": "밤의 카페 테라스 · 한국어",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/cafe-terrace-at-night-ru": {
+   "title": "Ночная терраса кафе · Русский",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/cafe-terrace-at-night-ar": {
+   "title": "مقهى الرصيف ليلًا · العربية",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/the-kiss-pt": {
+   "title": "O Beijo · Português",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/the-kiss-es": {
+   "title": "El beso · Español",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/the-kiss-fr": {
+   "title": "Le Baiser · Français",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/the-kiss-fil": {
+   "title": "Ang Halik · Tagalog",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/the-kiss-vi": {
+   "title": "Nụ hôn · Tiếng Việt",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/the-kiss-zh": {
+   "title": "吻 · 中文",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/the-kiss-ko": {
+   "title": "키스 · 한국어",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/the-kiss-ru": {
+   "title": "Поцелуй · Русский",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/the-kiss-ar": {
+   "title": "القبلة · العربية",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/water-lilies-pt": {
+   "title": "Ninfeias · Português",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/water-lilies-es": {
+   "title": "Nenúfares · Español",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/water-lilies-fr": {
+   "title": "Les Nymphéas · Français",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/water-lilies-fil": {
+   "title": "Mga Water Lily · Tagalog",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/water-lilies-vi": {
+   "title": "Hoa súng · Tiếng Việt",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/water-lilies-zh": {
+   "title": "睡莲 · 中文",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/water-lilies-ko": {
+   "title": "수련 · 한국어",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/water-lilies-ru": {
+   "title": "Кувшинки · Русский",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/water-lilies-ar": {
+   "title": "زنابق الماء · العربية",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/sunflowers-pt": {
+   "title": "Girassóis · Português",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/sunflowers-es": {
+   "title": "Los girasoles · Español",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/sunflowers-fr": {
+   "title": "Les Tournesols · Français",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/sunflowers-fil": {
+   "title": "Mga Mirasol · Tagalog",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/sunflowers-vi": {
+   "title": "Hoa hướng dương · Tiếng Việt",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/sunflowers-zh": {
+   "title": "向日葵 · 中文",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/sunflowers-ko": {
+   "title": "해바라기 · 한국어",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/sunflowers-ru": {
+   "title": "Подсолнухи · Русский",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/sunflowers-ar": {
+   "title": "زهور عباد الشمس · العربية",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/almond-blossoms-pt": {
+   "title": "Amendoeira em Flor · Português",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/almond-blossoms-es": {
+   "title": "Almendro en flor · Español",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/almond-blossoms-fr": {
+   "title": "Amandier en fleurs · Français",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/almond-blossoms-fil": {
+   "title": "Namumulaklak na Almendras · Tagalog",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/almond-blossoms-vi": {
+   "title": "Hoa hạnh nhân · Tiếng Việt",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/almond-blossoms-zh": {
+   "title": "杏花 · 中文",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/almond-blossoms-ko": {
+   "title": "꽃 피는 아몬드 나무 · 한국어",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/almond-blossoms-ru": {
+   "title": "Цветущие ветки миндаля · Русский",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/almond-blossoms-ar": {
+   "title": "أزهار اللوز · العربية",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/red-fuji-pt": {
+   "title": "Fuji Vermelho · Português",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/red-fuji-es": {
+   "title": "Fuji rojo · Español",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/red-fuji-fr": {
+   "title": "Fuji rouge · Français",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/red-fuji-fil": {
+   "title": "Pulang Fuji · Tagalog",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/red-fuji-vi": {
+   "title": "Phú Sĩ đỏ · Tiếng Việt",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/red-fuji-zh": {
+   "title": "赤富士 · 中文",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/red-fuji-ko": {
+   "title": "붉은 후지산 · 한국어",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/red-fuji-ru": {
+   "title": "Красная Фудзи · Русский",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/red-fuji-ar": {
+   "title": "فوجي الأحمر · العربية",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/plum-garden-pt": {
+   "title": "Jardim de Ameixeiras em Kameido · Português",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/plum-garden-es": {
+   "title": "Jardín de ciruelos en Kameido · Español",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/plum-garden-fr": {
+   "title": "Jardin de pruniers à Kameido · Français",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/plum-garden-fil": {
+   "title": "Hardin ng Plum sa Kameido · Tagalog",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/plum-garden-vi": {
+   "title": "Vườn mận ở Kameido · Tiếng Việt",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/plum-garden-zh": {
+   "title": "龟户梅屋铺 · 中文",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/plum-garden-ko": {
+   "title": "가메이도의 매화 정원 · 한국어",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/plum-garden-ru": {
+   "title": "Сливовый сад в Камэйдо · Русский",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/plum-garden-ar": {
+   "title": "حديقة البرقوق في كاميدو · العربية",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/wheatfield-with-cypresses-pt": {
+   "title": "Campo de Trigo com Ciprestes · Português",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/wheatfield-with-cypresses-es": {
+   "title": "Campo de trigo con cipreses · Español",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/wheatfield-with-cypresses-fr": {
+   "title": "Champ de blé avec cyprès · Français",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/wheatfield-with-cypresses-fil": {
+   "title": "Bukid ng Trigo at mga Sipres · Tagalog",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/wheatfield-with-cypresses-vi": {
+   "title": "Cánh đồng lúa mì và cây bách · Tiếng Việt",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/wheatfield-with-cypresses-zh": {
+   "title": "有柏树的麦田 · 中文",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/wheatfield-with-cypresses-ko": {
+   "title": "사이프러스가 있는 밀밭 · 한국어",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/wheatfield-with-cypresses-ru": {
+   "title": "Пшеничное поле с кипарисами · Русский",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/wheatfield-with-cypresses-ar": {
+   "title": "حقل قمح مع أشجار السرو · العربية",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/irises-pt": {
+   "title": "Íris · Português",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/irises-es": {
+   "title": "Lirios · Español",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/irises-fr": {
+   "title": "Les Iris · Français",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/irises-fil": {
+   "title": "Mga Iris · Tagalog",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/irises-vi": {
+   "title": "Hoa diên vĩ · Tiếng Việt",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/irises-zh": {
+   "title": "鸢尾花 · 中文",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/irises-ko": {
+   "title": "붓꽃 · 한국어",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/irises-ru": {
+   "title": "Ирисы · Русский",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/irises-ar": {
+   "title": "السوسن · العربية",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/the-scream-pt": {
+   "title": "O Grito · Português",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/the-scream-es": {
+   "title": "El grito · Español",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/the-scream-fr": {
+   "title": "Le Cri · Français",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/the-scream-fil": {
+   "title": "Ang Sigaw · Tagalog",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/the-scream-vi": {
+   "title": "Tiếng thét · Tiếng Việt",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/the-scream-zh": {
+   "title": "呐喊 · 中文",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/the-scream-ko": {
+   "title": "절규 · 한국어",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/the-scream-ru": {
+   "title": "Крик · Русский",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/the-scream-ar": {
+   "title": "الصرخة · العربية",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/tree-of-life-pt": {
+   "title": "A Árvore da Vida · Português",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/tree-of-life-es": {
+   "title": "El árbol de la vida · Español",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/tree-of-life-fr": {
+   "title": "L'Arbre de vie · Français",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/tree-of-life-fil": {
+   "title": "Ang Puno ng Buhay · Tagalog",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/tree-of-life-vi": {
+   "title": "Cây sự sống · Tiếng Việt",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/tree-of-life-zh": {
+   "title": "生命之树 · 中文",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/tree-of-life-ko": {
+   "title": "생명의 나무 · 한국어",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/tree-of-life-ru": {
+   "title": "Древо жизни · Русский",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/tree-of-life-ar": {
+   "title": "شجرة الحياة · العربية",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/impression-sunrise-pt": {
+   "title": "Impressão, Nascer do Sol · Português",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/impression-sunrise-es": {
+   "title": "Impresión, sol naciente · Español",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/impression-sunrise-fr": {
+   "title": "Impression, soleil levant · Français",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/impression-sunrise-fil": {
+   "title": "Impresyon, Pagsikat ng Araw · Tagalog",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/impression-sunrise-vi": {
+   "title": "Ấn tượng, mặt trời mọc · Tiếng Việt",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/impression-sunrise-zh": {
+   "title": "日出·印象 · 中文",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/impression-sunrise-ko": {
+   "title": "인상, 해돋이 · 한국어",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/impression-sunrise-ru": {
+   "title": "Впечатление. Восходящее солнце · Русский",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/impression-sunrise-ar": {
+   "title": "انطباع، شروق الشمس · العربية",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/sunday-on-la-grande-jatte-pt": {
+   "title": "Um Domingo na Grande Jatte · Português",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/sunday-on-la-grande-jatte-es": {
+   "title": "Un domingo en La Grande Jatte · Español",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/sunday-on-la-grande-jatte-fr": {
+   "title": "Un dimanche à la Grande Jatte · Français",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/sunday-on-la-grande-jatte-fil": {
+   "title": "Isang Linggo sa La Grande Jatte · Tagalog",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/sunday-on-la-grande-jatte-vi": {
+   "title": "Chủ nhật trên đảo La Grande Jatte · Tiếng Việt",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/sunday-on-la-grande-jatte-zh": {
+   "title": "大碗岛的星期天下午 · 中文",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/sunday-on-la-grande-jatte-ko": {
+   "title": "그랑드 자트 섬의 일요일 오후 · 한국어",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/sunday-on-la-grande-jatte-ru": {
+   "title": "Воскресный день на острове Гранд-Жатт · Русский",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/sunday-on-la-grande-jatte-ar": {
+   "title": "يوم أحد في جزيرة لا غراند جات · العربية",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/the-japanese-footbridge-pt": {
+   "title": "A Ponte Japonesa · Português",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/the-japanese-footbridge-es": {
+   "title": "El puente japonés · Español",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/the-japanese-footbridge-fr": {
+   "title": "Le Pont japonais · Français",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/the-japanese-footbridge-fil": {
+   "title": "Ang Tulay na Hapon · Tagalog",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/the-japanese-footbridge-vi": {
+   "title": "Cây cầu Nhật Bản · Tiếng Việt",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/the-japanese-footbridge-zh": {
+   "title": "日本桥 · 中文",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/the-japanese-footbridge-ko": {
+   "title": "일본식 다리 · 한국어",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/the-japanese-footbridge-ru": {
+   "title": "Японский мостик · Русский",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/the-japanese-footbridge-ar": {
+   "title": "الجسر الياباني · العربية",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/the-bedroom-pt": {
+   "title": "O Quarto · Português",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/the-bedroom-es": {
+   "title": "El dormitorio · Español",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/the-bedroom-fr": {
+   "title": "La Chambre · Français",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/the-bedroom-fil": {
+   "title": "Ang Silid-tulugan · Tagalog",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/the-bedroom-vi": {
+   "title": "Phòng ngủ · Tiếng Việt",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/the-bedroom-zh": {
+   "title": "卧室 · 中文",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/the-bedroom-ko": {
+   "title": "침실 · 한국어",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/the-bedroom-ru": {
+   "title": "Спальня · Русский",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/the-bedroom-ar": {
+   "title": "غرفة النوم · العربية",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/the-little-street-pt": {
+   "title": "A Ruazinha · Português",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/the-little-street-es": {
+   "title": "La callejuela · Español",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/the-little-street-fr": {
+   "title": "La Ruelle · Français",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/the-little-street-fil": {
+   "title": "Ang Munting Kalye · Tagalog",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/the-little-street-vi": {
+   "title": "Con phố nhỏ · Tiếng Việt",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/the-little-street-zh": {
+   "title": "小街 · 中文",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/the-little-street-ko": {
+   "title": "작은 거리 · 한국어",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/the-little-street-ru": {
+   "title": "Улочка · Русский",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/the-little-street-ar": {
+   "title": "الشارع الصغير · العربية",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/view-of-delft-pt": {
+   "title": "Vista de Delft · Português",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/view-of-delft-es": {
+   "title": "Vista de Delft · Español",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/view-of-delft-fr": {
+   "title": "Vue de Delft · Français",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/view-of-delft-fil": {
+   "title": "Tanawin ng Delft · Tagalog",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/view-of-delft-vi": {
+   "title": "Quang cảnh Delft · Tiếng Việt",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/view-of-delft-zh": {
+   "title": "代尔夫特一景 · 中文",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/view-of-delft-ko": {
+   "title": "델프트 풍경 · 한국어",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/view-of-delft-ru": {
+   "title": "Вид Делфта · Русский",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/view-of-delft-ar": {
+   "title": "منظر دلفت · العربية",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/birch-forest-pt": {
+   "title": "Floresta de Bétulas · Português",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/birch-forest-es": {
+   "title": "Bosque de abedules · Español",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/birch-forest-fr": {
+   "title": "Forêt de bouleaux · Français",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/birch-forest-fil": {
+   "title": "Kagubatan ng Birch · Tagalog",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/birch-forest-vi": {
+   "title": "Rừng bạch dương · Tiếng Việt",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/birch-forest-zh": {
+   "title": "白桦林 · 中文",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/birch-forest-ko": {
+   "title": "자작나무 숲 · 한국어",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/birch-forest-ru": {
+   "title": "Берёзовая роща · Русский",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/birch-forest-ar": {
+   "title": "غابة البتولا · العربية",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/several-circles-pt": {
+   "title": "Vários Círculos · Português",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/several-circles-es": {
+   "title": "Varios círculos · Español",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/several-circles-fr": {
+   "title": "Quelques cercles · Français",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/several-circles-fil": {
+   "title": "Ilang Bilog · Tagalog",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/several-circles-vi": {
+   "title": "Vài vòng tròn · Tiếng Việt",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/several-circles-zh": {
+   "title": "几个圆圈 · 中文",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/several-circles-ko": {
+   "title": "몇 개의 원 · 한국어",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/several-circles-ru": {
+   "title": "Несколько кругов · Русский",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/several-circles-ar": {
+   "title": "عدة دوائر · العربية",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/the-fighting-temeraire-pt": {
+   "title": "O Temeraire · Português",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/the-fighting-temeraire-es": {
+   "title": "El Temerario · Español",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/the-fighting-temeraire-fr": {
+   "title": "Le Dernier Voyage du Téméraire · Français",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/the-fighting-temeraire-fil": {
+   "title": "Ang Temeraire · Tagalog",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/the-fighting-temeraire-vi": {
+   "title": "Chiến hạm Temeraire · Tiếng Việt",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/the-fighting-temeraire-zh": {
+   "title": "战舰无畏号 · 中文",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/the-fighting-temeraire-ko": {
+   "title": "전함 테메레르 · 한국어",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/the-fighting-temeraire-ru": {
+   "title": "Последний рейс «Отважного · Русский",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/the-fighting-temeraire-ar": {
+   "title": "السفينة المقاتلة تيميرير · العربية",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/wanderer-above-the-sea-of-fog-pt": {
+   "title": "O Viajante sobre o Mar de Névoa · Português",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/wanderer-above-the-sea-of-fog-es": {
+   "title": "El caminante sobre el mar de nubes · Español",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/wanderer-above-the-sea-of-fog-fr": {
+   "title": "Le Voyageur contemplant une mer de nuages · Français",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/wanderer-above-the-sea-of-fog-fil": {
+   "title": "Ang Manlalakbay sa Dagat ng Ulap · Tagalog",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/wanderer-above-the-sea-of-fog-vi": {
+   "title": "Kẻ lữ hành trên biển sương mù · Tiếng Việt",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/wanderer-above-the-sea-of-fog-zh": {
+   "title": "雾海上的旅人 · 中文",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/wanderer-above-the-sea-of-fog-ko": {
+   "title": "안개 바다 위의 방랑자 · 한국어",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/wanderer-above-the-sea-of-fog-ru": {
+   "title": "Странник над морем тумана · Русский",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/wanderer-above-the-sea-of-fog-ar": {
+   "title": "المتجول فوق بحر الضباب · العربية",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/hunters-in-the-snow-pt": {
+   "title": "Caçadores na Neve · Português",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/hunters-in-the-snow-es": {
+   "title": "Cazadores en la nieve · Español",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/hunters-in-the-snow-fr": {
+   "title": "Chasseurs dans la neige · Français",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/hunters-in-the-snow-fil": {
+   "title": "Mga Mangangaso sa Niyebe · Tagalog",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/hunters-in-the-snow-vi": {
+   "title": "Thợ săn trên tuyết · Tiếng Việt",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/hunters-in-the-snow-zh": {
+   "title": "雪中猎人 · 中文",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/hunters-in-the-snow-ko": {
+   "title": "눈 속의 사냥꾼들 · 한국어",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/hunters-in-the-snow-ru": {
+   "title": "Охотники на снегу · Русский",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/hunters-in-the-snow-ar": {
+   "title": "صيادون في الثلج · العربية",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/still-life-with-apples-pt": {
+   "title": "Natureza-Morta com Maçãs · Português",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/still-life-with-apples-es": {
+   "title": "Bodegón con manzanas · Español",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/still-life-with-apples-fr": {
+   "title": "Nature morte aux pommes · Français",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/still-life-with-apples-fil": {
+   "title": "Still Life na may Mansanas · Tagalog",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/still-life-with-apples-vi": {
+   "title": "Tĩnh vật với táo · Tiếng Việt",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/still-life-with-apples-zh": {
+   "title": "苹果静物 · 中文",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/still-life-with-apples-ko": {
+   "title": "사과가 있는 정물 · 한국어",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/still-life-with-apples-ru": {
+   "title": "Натюрморт с яблоками · Русский",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/still-life-with-apples-ar": {
+   "title": "طبيعة صامتة مع تفاح · العربية",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/poppy-field-pt": {
+   "title": "Campo de Papoulas · Português",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/poppy-field-es": {
+   "title": "Campo de amapolas · Español",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/poppy-field-fr": {
+   "title": "Les Coquelicots · Français",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/poppy-field-fil": {
+   "title": "Bukid ng Poppy · Tagalog",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/poppy-field-vi": {
+   "title": "Cánh đồng anh túc · Tiếng Việt",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/poppy-field-zh": {
+   "title": "罂粟花田 · 中文",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/poppy-field-ko": {
+   "title": "양귀비 들판 · 한국어",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/poppy-field-ru": {
+   "title": "Маковое поле · Русский",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/poppy-field-ar": {
+   "title": "حقل الخشخاش · العربية",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/sudden-shower-pt": {
+   "title": "Chuva Repentina · Português",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/sudden-shower-es": {
+   "title": "Aguacero repentino · Español",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/sudden-shower-fr": {
+   "title": "Averse soudaine · Français",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/sudden-shower-fil": {
+   "title": "Biglang Ulan · Tagalog",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/sudden-shower-vi": {
+   "title": "Cơn mưa bất chợt · Tiếng Việt",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/sudden-shower-zh": {
+   "title": "骤雨 · 中文",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/sudden-shower-ko": {
+   "title": "갑작스러운 소나기 · 한국어",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/sudden-shower-ru": {
+   "title": "Внезапный ливень · Русский",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/sudden-shower-ar": {
+   "title": "زخة مطر مفاجئة · العربية",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/tiger-in-a-tropical-storm-pt": {
+   "title": "Tigre numa Tempestade Tropical · Português",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/tiger-in-a-tropical-storm-es": {
+   "title": "Tigre en una tormenta tropical · Español",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/tiger-in-a-tropical-storm-fr": {
+   "title": "Tigre dans une tempête tropicale · Français",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/tiger-in-a-tropical-storm-fil": {
+   "title": "Tigre sa Bagyong Tropikal · Tagalog",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/tiger-in-a-tropical-storm-vi": {
+   "title": "Hổ trong bão nhiệt đới · Tiếng Việt",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/tiger-in-a-tropical-storm-zh": {
+   "title": "热带风暴中的老虎 · 中文",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/tiger-in-a-tropical-storm-ko": {
+   "title": "열대 폭풍 속의 호랑이 · 한국어",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/tiger-in-a-tropical-storm-ru": {
+   "title": "Тигр в тропическую грозу · Русский",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/tiger-in-a-tropical-storm-ar": {
+   "title": "نمر في عاصفة استوائية · العربية",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/walk-on-the-beach-pt": {
+   "title": "Passeio à Beira-Mar · Português",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/walk-on-the-beach-es": {
+   "title": "Paseo a orillas del mar · Español",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/walk-on-the-beach-fr": {
+   "title": "Promenade au bord de la mer · Français",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/walk-on-the-beach-fil": {
+   "title": "Paglalakad sa Dalampasigan · Tagalog",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/walk-on-the-beach-vi": {
+   "title": "Dạo bước trên bãi biển · Tiếng Việt",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/walk-on-the-beach-zh": {
+   "title": "海边漫步 · 中文",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/walk-on-the-beach-ko": {
+   "title": "해변 산책 · 한국어",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/walk-on-the-beach-ru": {
+   "title": "Прогулка по берегу моря · Русский",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/walk-on-the-beach-ar": {
+   "title": "نزهة على الشاطئ · العربية",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/spring-mucha-pt": {
+   "title": "Primavera, de As Estações · Português",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/spring-mucha-es": {
+   "title": "Primavera, de Las estaciones · Español",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/spring-mucha-fr": {
+   "title": "Printemps, des Saisons · Français",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/spring-mucha-fil": {
+   "title": "Tagsibol, mula sa The Seasons · Tagalog",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/spring-mucha-vi": {
+   "title": "Mùa xuân, trong bộ Bốn mùa · Tiếng Việt",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/spring-mucha-zh": {
+   "title": "春，出自《四季》 · 中文",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/spring-mucha-ko": {
+   "title": "봄, 「사계」 연작 · 한국어",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/spring-mucha-ru": {
+   "title": "Весна, из цикла «Времена года · Русский",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/spring-mucha-ar": {
+   "title": "الربيع، من سلسلة الفصول · العربية",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
   "mythology/medusa": {
    "title": "Medusa",
    "collection": "mythology",
@@ -6320,6 +8426,492 @@
   },
   "mythology/the-churning-of-the-ocean": {
    "title": "The Churning of the Ocean",
+   "collection": "mythology",
+   "collectionName": "Mythology",
+   "price": 5
+  },
+  "mythology/medusa-pt": {
+   "title": "Medusa · Português",
+   "collection": "mythology",
+   "collectionName": "Mythology",
+   "price": 5
+  },
+  "mythology/medusa-es": {
+   "title": "Medusa · Español",
+   "collection": "mythology",
+   "collectionName": "Mythology",
+   "price": 5
+  },
+  "mythology/medusa-fr": {
+   "title": "Méduse · Français",
+   "collection": "mythology",
+   "collectionName": "Mythology",
+   "price": 5
+  },
+  "mythology/medusa-fil": {
+   "title": "Medusa · Tagalog",
+   "collection": "mythology",
+   "collectionName": "Mythology",
+   "price": 5
+  },
+  "mythology/medusa-vi": {
+   "title": "Medusa · Tiếng Việt",
+   "collection": "mythology",
+   "collectionName": "Mythology",
+   "price": 5
+  },
+  "mythology/medusa-zh": {
+   "title": "美杜莎 · 中文",
+   "collection": "mythology",
+   "collectionName": "Mythology",
+   "price": 5
+  },
+  "mythology/medusa-ko": {
+   "title": "메두사 · 한국어",
+   "collection": "mythology",
+   "collectionName": "Mythology",
+   "price": 5
+  },
+  "mythology/medusa-ru": {
+   "title": "Медуза · Русский",
+   "collection": "mythology",
+   "collectionName": "Mythology",
+   "price": 5
+  },
+  "mythology/medusa-ar": {
+   "title": "ميدوسا · العربية",
+   "collection": "mythology",
+   "collectionName": "Mythology",
+   "price": 5
+  },
+  "mythology/quetzalcoatl-pt": {
+   "title": "Quetzalcoatl · Português",
+   "collection": "mythology",
+   "collectionName": "Mythology",
+   "price": 5
+  },
+  "mythology/quetzalcoatl-es": {
+   "title": "Quetzalcoatl · Español",
+   "collection": "mythology",
+   "collectionName": "Mythology",
+   "price": 5
+  },
+  "mythology/quetzalcoatl-fr": {
+   "title": "Quetzalcoatl · Français",
+   "collection": "mythology",
+   "collectionName": "Mythology",
+   "price": 5
+  },
+  "mythology/quetzalcoatl-fil": {
+   "title": "Quetzalcoatl · Tagalog",
+   "collection": "mythology",
+   "collectionName": "Mythology",
+   "price": 5
+  },
+  "mythology/quetzalcoatl-vi": {
+   "title": "Quetzalcoatl · Tiếng Việt",
+   "collection": "mythology",
+   "collectionName": "Mythology",
+   "price": 5
+  },
+  "mythology/quetzalcoatl-zh": {
+   "title": "Quetzalcoatl · 中文",
+   "collection": "mythology",
+   "collectionName": "Mythology",
+   "price": 5
+  },
+  "mythology/quetzalcoatl-ko": {
+   "title": "Quetzalcoatl · 한국어",
+   "collection": "mythology",
+   "collectionName": "Mythology",
+   "price": 5
+  },
+  "mythology/quetzalcoatl-ru": {
+   "title": "Quetzalcoatl · Русский",
+   "collection": "mythology",
+   "collectionName": "Mythology",
+   "price": 5
+  },
+  "mythology/quetzalcoatl-ar": {
+   "title": "Quetzalcoatl · العربية",
+   "collection": "mythology",
+   "collectionName": "Mythology",
+   "price": 5
+  },
+  "mythology/the-simurgh-pt": {
+   "title": "O Simurgh · Português",
+   "collection": "mythology",
+   "collectionName": "Mythology",
+   "price": 5
+  },
+  "mythology/the-simurgh-es": {
+   "title": "El Simurgh · Español",
+   "collection": "mythology",
+   "collectionName": "Mythology",
+   "price": 5
+  },
+  "mythology/the-simurgh-fr": {
+   "title": "Le Simurgh · Français",
+   "collection": "mythology",
+   "collectionName": "Mythology",
+   "price": 5
+  },
+  "mythology/the-simurgh-fil": {
+   "title": "Ang Simurgh · Tagalog",
+   "collection": "mythology",
+   "collectionName": "Mythology",
+   "price": 5
+  },
+  "mythology/the-simurgh-vi": {
+   "title": "Simurgh · Tiếng Việt",
+   "collection": "mythology",
+   "collectionName": "Mythology",
+   "price": 5
+  },
+  "mythology/the-simurgh-zh": {
+   "title": "西摩格 · 中文",
+   "collection": "mythology",
+   "collectionName": "Mythology",
+   "price": 5
+  },
+  "mythology/the-simurgh-ko": {
+   "title": "시무르그 · 한국어",
+   "collection": "mythology",
+   "collectionName": "Mythology",
+   "price": 5
+  },
+  "mythology/the-simurgh-ru": {
+   "title": "Симург · Русский",
+   "collection": "mythology",
+   "collectionName": "Mythology",
+   "price": 5
+  },
+  "mythology/the-simurgh-ar": {
+   "title": "السيمرغ · العربية",
+   "collection": "mythology",
+   "collectionName": "Mythology",
+   "price": 5
+  },
+  "mythology/mauis-fishhook-pt": {
+   "title": "O anzol de maui · Português",
+   "collection": "mythology",
+   "collectionName": "Mythology",
+   "price": 5
+  },
+  "mythology/mauis-fishhook-es": {
+   "title": "El anzuelo de maui · Español",
+   "collection": "mythology",
+   "collectionName": "Mythology",
+   "price": 5
+  },
+  "mythology/mauis-fishhook-fr": {
+   "title": "L'hameçon de maui · Français",
+   "collection": "mythology",
+   "collectionName": "Mythology",
+   "price": 5
+  },
+  "mythology/mauis-fishhook-fil": {
+   "title": "Kawit ni maui · Tagalog",
+   "collection": "mythology",
+   "collectionName": "Mythology",
+   "price": 5
+  },
+  "mythology/mauis-fishhook-vi": {
+   "title": "Lưỡi câu của maui · Tiếng Việt",
+   "collection": "mythology",
+   "collectionName": "Mythology",
+   "price": 5
+  },
+  "mythology/mauis-fishhook-zh": {
+   "title": "毛伊的鱼钩 · 中文",
+   "collection": "mythology",
+   "collectionName": "Mythology",
+   "price": 5
+  },
+  "mythology/mauis-fishhook-ko": {
+   "title": "마우이의 낚싯바늘 · 한국어",
+   "collection": "mythology",
+   "collectionName": "Mythology",
+   "price": 5
+  },
+  "mythology/mauis-fishhook-ru": {
+   "title": "Крючок мауи · Русский",
+   "collection": "mythology",
+   "collectionName": "Mythology",
+   "price": 5
+  },
+  "mythology/mauis-fishhook-ar": {
+   "title": "صنارة ماوي · العربية",
+   "collection": "mythology",
+   "collectionName": "Mythology",
+   "price": 5
+  },
+  "mythology/orpheus-pt": {
+   "title": "Orfeu · Português",
+   "collection": "mythology",
+   "collectionName": "Mythology",
+   "price": 5
+  },
+  "mythology/orpheus-es": {
+   "title": "Orfeo · Español",
+   "collection": "mythology",
+   "collectionName": "Mythology",
+   "price": 5
+  },
+  "mythology/orpheus-fr": {
+   "title": "Orphée · Français",
+   "collection": "mythology",
+   "collectionName": "Mythology",
+   "price": 5
+  },
+  "mythology/orpheus-fil": {
+   "title": "Orpheus · Tagalog",
+   "collection": "mythology",
+   "collectionName": "Mythology",
+   "price": 5
+  },
+  "mythology/orpheus-vi": {
+   "title": "Orpheus · Tiếng Việt",
+   "collection": "mythology",
+   "collectionName": "Mythology",
+   "price": 5
+  },
+  "mythology/orpheus-zh": {
+   "title": "俄耳甫斯 · 中文",
+   "collection": "mythology",
+   "collectionName": "Mythology",
+   "price": 5
+  },
+  "mythology/orpheus-ko": {
+   "title": "오르페우스 · 한국어",
+   "collection": "mythology",
+   "collectionName": "Mythology",
+   "price": 5
+  },
+  "mythology/orpheus-ru": {
+   "title": "Орфей · Русский",
+   "collection": "mythology",
+   "collectionName": "Mythology",
+   "price": 5
+  },
+  "mythology/orpheus-ar": {
+   "title": "أورفيوس · العربية",
+   "collection": "mythology",
+   "collectionName": "Mythology",
+   "price": 5
+  },
+  "mythology/the-labyrinth-pt": {
+   "title": "O Labirinto · Português",
+   "collection": "mythology",
+   "collectionName": "Mythology",
+   "price": 5
+  },
+  "mythology/the-labyrinth-es": {
+   "title": "El Laberinto · Español",
+   "collection": "mythology",
+   "collectionName": "Mythology",
+   "price": 5
+  },
+  "mythology/the-labyrinth-fr": {
+   "title": "Le Labyrinthe · Français",
+   "collection": "mythology",
+   "collectionName": "Mythology",
+   "price": 5
+  },
+  "mythology/the-labyrinth-fil": {
+   "title": "Ang Labirinto · Tagalog",
+   "collection": "mythology",
+   "collectionName": "Mythology",
+   "price": 5
+  },
+  "mythology/the-labyrinth-vi": {
+   "title": "Mê cung · Tiếng Việt",
+   "collection": "mythology",
+   "collectionName": "Mythology",
+   "price": 5
+  },
+  "mythology/the-labyrinth-zh": {
+   "title": "迷宫 · 中文",
+   "collection": "mythology",
+   "collectionName": "Mythology",
+   "price": 5
+  },
+  "mythology/the-labyrinth-ko": {
+   "title": "미궁 · 한국어",
+   "collection": "mythology",
+   "collectionName": "Mythology",
+   "price": 5
+  },
+  "mythology/the-labyrinth-ru": {
+   "title": "Лабиринт · Русский",
+   "collection": "mythology",
+   "collectionName": "Mythology",
+   "price": 5
+  },
+  "mythology/the-labyrinth-ar": {
+   "title": "المتاهة · العربية",
+   "collection": "mythology",
+   "collectionName": "Mythology",
+   "price": 5
+  },
+  "mythology/gilgamesh-pt": {
+   "title": "Gilgamesh · Português",
+   "collection": "mythology",
+   "collectionName": "Mythology",
+   "price": 5
+  },
+  "mythology/gilgamesh-es": {
+   "title": "Gilgamesh · Español",
+   "collection": "mythology",
+   "collectionName": "Mythology",
+   "price": 5
+  },
+  "mythology/gilgamesh-fr": {
+   "title": "Gilgamesh · Français",
+   "collection": "mythology",
+   "collectionName": "Mythology",
+   "price": 5
+  },
+  "mythology/gilgamesh-fil": {
+   "title": "Gilgamesh · Tagalog",
+   "collection": "mythology",
+   "collectionName": "Mythology",
+   "price": 5
+  },
+  "mythology/gilgamesh-vi": {
+   "title": "Gilgamesh · Tiếng Việt",
+   "collection": "mythology",
+   "collectionName": "Mythology",
+   "price": 5
+  },
+  "mythology/gilgamesh-zh": {
+   "title": "吉尔伽美什 · 中文",
+   "collection": "mythology",
+   "collectionName": "Mythology",
+   "price": 5
+  },
+  "mythology/gilgamesh-ko": {
+   "title": "길가메시 · 한국어",
+   "collection": "mythology",
+   "collectionName": "Mythology",
+   "price": 5
+  },
+  "mythology/gilgamesh-ru": {
+   "title": "Гильгамеш · Русский",
+   "collection": "mythology",
+   "collectionName": "Mythology",
+   "price": 5
+  },
+  "mythology/gilgamesh-ar": {
+   "title": "جلجامش · العربية",
+   "collection": "mythology",
+   "collectionName": "Mythology",
+   "price": 5
+  },
+  "mythology/fenrir-pt": {
+   "title": "Fenrir · Português",
+   "collection": "mythology",
+   "collectionName": "Mythology",
+   "price": 5
+  },
+  "mythology/fenrir-es": {
+   "title": "Fenrir · Español",
+   "collection": "mythology",
+   "collectionName": "Mythology",
+   "price": 5
+  },
+  "mythology/fenrir-fr": {
+   "title": "Fenrir · Français",
+   "collection": "mythology",
+   "collectionName": "Mythology",
+   "price": 5
+  },
+  "mythology/fenrir-fil": {
+   "title": "Fenrir · Tagalog",
+   "collection": "mythology",
+   "collectionName": "Mythology",
+   "price": 5
+  },
+  "mythology/fenrir-vi": {
+   "title": "Fenrir · Tiếng Việt",
+   "collection": "mythology",
+   "collectionName": "Mythology",
+   "price": 5
+  },
+  "mythology/fenrir-zh": {
+   "title": "芬里尔 · 中文",
+   "collection": "mythology",
+   "collectionName": "Mythology",
+   "price": 5
+  },
+  "mythology/fenrir-ko": {
+   "title": "펜리르 · 한국어",
+   "collection": "mythology",
+   "collectionName": "Mythology",
+   "price": 5
+  },
+  "mythology/fenrir-ru": {
+   "title": "Фенрир · Русский",
+   "collection": "mythology",
+   "collectionName": "Mythology",
+   "price": 5
+  },
+  "mythology/fenrir-ar": {
+   "title": "فنرير · العربية",
+   "collection": "mythology",
+   "collectionName": "Mythology",
+   "price": 5
+  },
+  "mythology/the-phoenix-pt": {
+   "title": "A fênix · Português",
+   "collection": "mythology",
+   "collectionName": "Mythology",
+   "price": 5
+  },
+  "mythology/the-phoenix-es": {
+   "title": "El fénix · Español",
+   "collection": "mythology",
+   "collectionName": "Mythology",
+   "price": 5
+  },
+  "mythology/the-phoenix-fr": {
+   "title": "Le phénix · Français",
+   "collection": "mythology",
+   "collectionName": "Mythology",
+   "price": 5
+  },
+  "mythology/the-phoenix-fil": {
+   "title": "Ang phoenix · Tagalog",
+   "collection": "mythology",
+   "collectionName": "Mythology",
+   "price": 5
+  },
+  "mythology/the-phoenix-vi": {
+   "title": "Phượng hoàng · Tiếng Việt",
+   "collection": "mythology",
+   "collectionName": "Mythology",
+   "price": 5
+  },
+  "mythology/the-phoenix-zh": {
+   "title": "凤凰 · 中文",
+   "collection": "mythology",
+   "collectionName": "Mythology",
+   "price": 5
+  },
+  "mythology/the-phoenix-ko": {
+   "title": "불사조 · 한국어",
+   "collection": "mythology",
+   "collectionName": "Mythology",
+   "price": 5
+  },
+  "mythology/the-phoenix-ru": {
+   "title": "Феникс · Русский",
+   "collection": "mythology",
+   "collectionName": "Mythology",
+   "price": 5
+  },
+  "mythology/the-phoenix-ar": {
+   "title": "العنقاء · العربية",
    "collection": "mythology",
    "collectionName": "Mythology",
    "price": 5
@@ -7890,6 +10482,708 @@
    "collectionName": "Night Sky",
    "price": 5
   },
+  "night-sky/to-the-moon-and-back-pt": {
+   "title": "Te amo ATÉ A LUA E DE VOLTA · Português",
+   "collection": "night-sky",
+   "collectionName": "Night Sky",
+   "price": 5
+  },
+  "night-sky/to-the-moon-and-back-es": {
+   "title": "Te quiero HASTA LA LUNA Y DE REGRESO · Español",
+   "collection": "night-sky",
+   "collectionName": "Night Sky",
+   "price": 5
+  },
+  "night-sky/to-the-moon-and-back-fr": {
+   "title": "Je t'aime JUSQU'À LA LUNE ET RETOUR · Français",
+   "collection": "night-sky",
+   "collectionName": "Night Sky",
+   "price": 5
+  },
+  "night-sky/to-the-moon-and-back-fil": {
+   "title": "Mahal kita HANGGANG BUWAN AT PABALIK · Tagalog",
+   "collection": "night-sky",
+   "collectionName": "Night Sky",
+   "price": 5
+  },
+  "night-sky/to-the-moon-and-back-vi": {
+   "title": "Yêu bạn ĐẾN MẶT TRĂNG RỒI QUAY VỀ · Tiếng Việt",
+   "collection": "night-sky",
+   "collectionName": "Night Sky",
+   "price": 5
+  },
+  "night-sky/to-the-moon-and-back-zh": {
+   "title": "爱你到月球再回来 · 中文",
+   "collection": "night-sky",
+   "collectionName": "Night Sky",
+   "price": 5
+  },
+  "night-sky/to-the-moon-and-back-ko": {
+   "title": "사랑해 달까지 갔다 올 만큼 · 한국어",
+   "collection": "night-sky",
+   "collectionName": "Night Sky",
+   "price": 5
+  },
+  "night-sky/to-the-moon-and-back-ru": {
+   "title": "Люблю тебя ДО ЛУНЫ И ОБРАТНО · Русский",
+   "collection": "night-sky",
+   "collectionName": "Night Sky",
+   "price": 5
+  },
+  "night-sky/to-the-moon-and-back-ar": {
+   "title": "أحبك إلى القمر والعودة · العربية",
+   "collection": "night-sky",
+   "collectionName": "Night Sky",
+   "price": 5
+  },
+  "night-sky/aries-pt": {
+   "title": "Áries · Português",
+   "collection": "night-sky",
+   "collectionName": "Night Sky",
+   "price": 5
+  },
+  "night-sky/aries-es": {
+   "title": "Aries · Español",
+   "collection": "night-sky",
+   "collectionName": "Night Sky",
+   "price": 5
+  },
+  "night-sky/aries-fr": {
+   "title": "Bélier · Français",
+   "collection": "night-sky",
+   "collectionName": "Night Sky",
+   "price": 5
+  },
+  "night-sky/aries-fil": {
+   "title": "Aries · Tagalog",
+   "collection": "night-sky",
+   "collectionName": "Night Sky",
+   "price": 5
+  },
+  "night-sky/aries-vi": {
+   "title": "Bạch dương · Tiếng Việt",
+   "collection": "night-sky",
+   "collectionName": "Night Sky",
+   "price": 5
+  },
+  "night-sky/aries-zh": {
+   "title": "白羊座 · 中文",
+   "collection": "night-sky",
+   "collectionName": "Night Sky",
+   "price": 5
+  },
+  "night-sky/aries-ko": {
+   "title": "양자리 · 한국어",
+   "collection": "night-sky",
+   "collectionName": "Night Sky",
+   "price": 5
+  },
+  "night-sky/aries-ru": {
+   "title": "Овен · Русский",
+   "collection": "night-sky",
+   "collectionName": "Night Sky",
+   "price": 5
+  },
+  "night-sky/aries-ar": {
+   "title": "الحمل · العربية",
+   "collection": "night-sky",
+   "collectionName": "Night Sky",
+   "price": 5
+  },
+  "night-sky/taurus-pt": {
+   "title": "Touro · Português",
+   "collection": "night-sky",
+   "collectionName": "Night Sky",
+   "price": 5
+  },
+  "night-sky/taurus-es": {
+   "title": "Tauro · Español",
+   "collection": "night-sky",
+   "collectionName": "Night Sky",
+   "price": 5
+  },
+  "night-sky/taurus-fr": {
+   "title": "Taureau · Français",
+   "collection": "night-sky",
+   "collectionName": "Night Sky",
+   "price": 5
+  },
+  "night-sky/taurus-fil": {
+   "title": "Taurus · Tagalog",
+   "collection": "night-sky",
+   "collectionName": "Night Sky",
+   "price": 5
+  },
+  "night-sky/taurus-vi": {
+   "title": "Kim ngưu · Tiếng Việt",
+   "collection": "night-sky",
+   "collectionName": "Night Sky",
+   "price": 5
+  },
+  "night-sky/taurus-zh": {
+   "title": "金牛座 · 中文",
+   "collection": "night-sky",
+   "collectionName": "Night Sky",
+   "price": 5
+  },
+  "night-sky/taurus-ko": {
+   "title": "황소자리 · 한국어",
+   "collection": "night-sky",
+   "collectionName": "Night Sky",
+   "price": 5
+  },
+  "night-sky/taurus-ru": {
+   "title": "Телец · Русский",
+   "collection": "night-sky",
+   "collectionName": "Night Sky",
+   "price": 5
+  },
+  "night-sky/taurus-ar": {
+   "title": "الثور · العربية",
+   "collection": "night-sky",
+   "collectionName": "Night Sky",
+   "price": 5
+  },
+  "night-sky/gemini-pt": {
+   "title": "Gêmeos · Português",
+   "collection": "night-sky",
+   "collectionName": "Night Sky",
+   "price": 5
+  },
+  "night-sky/gemini-es": {
+   "title": "Géminis · Español",
+   "collection": "night-sky",
+   "collectionName": "Night Sky",
+   "price": 5
+  },
+  "night-sky/gemini-fr": {
+   "title": "Gémeaux · Français",
+   "collection": "night-sky",
+   "collectionName": "Night Sky",
+   "price": 5
+  },
+  "night-sky/gemini-fil": {
+   "title": "Gemini · Tagalog",
+   "collection": "night-sky",
+   "collectionName": "Night Sky",
+   "price": 5
+  },
+  "night-sky/gemini-vi": {
+   "title": "Song tử · Tiếng Việt",
+   "collection": "night-sky",
+   "collectionName": "Night Sky",
+   "price": 5
+  },
+  "night-sky/gemini-zh": {
+   "title": "双子座 · 中文",
+   "collection": "night-sky",
+   "collectionName": "Night Sky",
+   "price": 5
+  },
+  "night-sky/gemini-ko": {
+   "title": "쌍둥이자리 · 한국어",
+   "collection": "night-sky",
+   "collectionName": "Night Sky",
+   "price": 5
+  },
+  "night-sky/gemini-ru": {
+   "title": "Близнецы · Русский",
+   "collection": "night-sky",
+   "collectionName": "Night Sky",
+   "price": 5
+  },
+  "night-sky/gemini-ar": {
+   "title": "الجوزاء · العربية",
+   "collection": "night-sky",
+   "collectionName": "Night Sky",
+   "price": 5
+  },
+  "night-sky/cancer-pt": {
+   "title": "Câncer · Português",
+   "collection": "night-sky",
+   "collectionName": "Night Sky",
+   "price": 5
+  },
+  "night-sky/cancer-es": {
+   "title": "Cáncer · Español",
+   "collection": "night-sky",
+   "collectionName": "Night Sky",
+   "price": 5
+  },
+  "night-sky/cancer-fr": {
+   "title": "Cancer · Français",
+   "collection": "night-sky",
+   "collectionName": "Night Sky",
+   "price": 5
+  },
+  "night-sky/cancer-fil": {
+   "title": "Cancer · Tagalog",
+   "collection": "night-sky",
+   "collectionName": "Night Sky",
+   "price": 5
+  },
+  "night-sky/cancer-vi": {
+   "title": "Cự giải · Tiếng Việt",
+   "collection": "night-sky",
+   "collectionName": "Night Sky",
+   "price": 5
+  },
+  "night-sky/cancer-zh": {
+   "title": "巨蟹座 · 中文",
+   "collection": "night-sky",
+   "collectionName": "Night Sky",
+   "price": 5
+  },
+  "night-sky/cancer-ko": {
+   "title": "게자리 · 한국어",
+   "collection": "night-sky",
+   "collectionName": "Night Sky",
+   "price": 5
+  },
+  "night-sky/cancer-ru": {
+   "title": "Рак · Русский",
+   "collection": "night-sky",
+   "collectionName": "Night Sky",
+   "price": 5
+  },
+  "night-sky/cancer-ar": {
+   "title": "السرطان · العربية",
+   "collection": "night-sky",
+   "collectionName": "Night Sky",
+   "price": 5
+  },
+  "night-sky/leo-pt": {
+   "title": "Leão · Português",
+   "collection": "night-sky",
+   "collectionName": "Night Sky",
+   "price": 5
+  },
+  "night-sky/leo-es": {
+   "title": "Leo · Español",
+   "collection": "night-sky",
+   "collectionName": "Night Sky",
+   "price": 5
+  },
+  "night-sky/leo-fr": {
+   "title": "Lion · Français",
+   "collection": "night-sky",
+   "collectionName": "Night Sky",
+   "price": 5
+  },
+  "night-sky/leo-fil": {
+   "title": "Leo · Tagalog",
+   "collection": "night-sky",
+   "collectionName": "Night Sky",
+   "price": 5
+  },
+  "night-sky/leo-vi": {
+   "title": "Sư tử · Tiếng Việt",
+   "collection": "night-sky",
+   "collectionName": "Night Sky",
+   "price": 5
+  },
+  "night-sky/leo-zh": {
+   "title": "狮子座 · 中文",
+   "collection": "night-sky",
+   "collectionName": "Night Sky",
+   "price": 5
+  },
+  "night-sky/leo-ko": {
+   "title": "사자자리 · 한국어",
+   "collection": "night-sky",
+   "collectionName": "Night Sky",
+   "price": 5
+  },
+  "night-sky/leo-ru": {
+   "title": "Лев · Русский",
+   "collection": "night-sky",
+   "collectionName": "Night Sky",
+   "price": 5
+  },
+  "night-sky/leo-ar": {
+   "title": "الأسد · العربية",
+   "collection": "night-sky",
+   "collectionName": "Night Sky",
+   "price": 5
+  },
+  "night-sky/virgo-pt": {
+   "title": "Virgem · Português",
+   "collection": "night-sky",
+   "collectionName": "Night Sky",
+   "price": 5
+  },
+  "night-sky/virgo-es": {
+   "title": "Virgo · Español",
+   "collection": "night-sky",
+   "collectionName": "Night Sky",
+   "price": 5
+  },
+  "night-sky/virgo-fr": {
+   "title": "Vierge · Français",
+   "collection": "night-sky",
+   "collectionName": "Night Sky",
+   "price": 5
+  },
+  "night-sky/virgo-fil": {
+   "title": "Virgo · Tagalog",
+   "collection": "night-sky",
+   "collectionName": "Night Sky",
+   "price": 5
+  },
+  "night-sky/virgo-vi": {
+   "title": "Xử nữ · Tiếng Việt",
+   "collection": "night-sky",
+   "collectionName": "Night Sky",
+   "price": 5
+  },
+  "night-sky/virgo-zh": {
+   "title": "处女座 · 中文",
+   "collection": "night-sky",
+   "collectionName": "Night Sky",
+   "price": 5
+  },
+  "night-sky/virgo-ko": {
+   "title": "처녀자리 · 한국어",
+   "collection": "night-sky",
+   "collectionName": "Night Sky",
+   "price": 5
+  },
+  "night-sky/virgo-ru": {
+   "title": "Дева · Русский",
+   "collection": "night-sky",
+   "collectionName": "Night Sky",
+   "price": 5
+  },
+  "night-sky/virgo-ar": {
+   "title": "العذراء · العربية",
+   "collection": "night-sky",
+   "collectionName": "Night Sky",
+   "price": 5
+  },
+  "night-sky/libra-pt": {
+   "title": "Libra · Português",
+   "collection": "night-sky",
+   "collectionName": "Night Sky",
+   "price": 5
+  },
+  "night-sky/libra-es": {
+   "title": "Libra · Español",
+   "collection": "night-sky",
+   "collectionName": "Night Sky",
+   "price": 5
+  },
+  "night-sky/libra-fr": {
+   "title": "Balance · Français",
+   "collection": "night-sky",
+   "collectionName": "Night Sky",
+   "price": 5
+  },
+  "night-sky/libra-fil": {
+   "title": "Libra · Tagalog",
+   "collection": "night-sky",
+   "collectionName": "Night Sky",
+   "price": 5
+  },
+  "night-sky/libra-vi": {
+   "title": "Thiên bình · Tiếng Việt",
+   "collection": "night-sky",
+   "collectionName": "Night Sky",
+   "price": 5
+  },
+  "night-sky/libra-zh": {
+   "title": "天秤座 · 中文",
+   "collection": "night-sky",
+   "collectionName": "Night Sky",
+   "price": 5
+  },
+  "night-sky/libra-ko": {
+   "title": "천칭자리 · 한국어",
+   "collection": "night-sky",
+   "collectionName": "Night Sky",
+   "price": 5
+  },
+  "night-sky/libra-ru": {
+   "title": "Весы · Русский",
+   "collection": "night-sky",
+   "collectionName": "Night Sky",
+   "price": 5
+  },
+  "night-sky/libra-ar": {
+   "title": "الميزان · العربية",
+   "collection": "night-sky",
+   "collectionName": "Night Sky",
+   "price": 5
+  },
+  "night-sky/scorpio-pt": {
+   "title": "Escorpião · Português",
+   "collection": "night-sky",
+   "collectionName": "Night Sky",
+   "price": 5
+  },
+  "night-sky/scorpio-es": {
+   "title": "Escorpio · Español",
+   "collection": "night-sky",
+   "collectionName": "Night Sky",
+   "price": 5
+  },
+  "night-sky/scorpio-fr": {
+   "title": "Scorpion · Français",
+   "collection": "night-sky",
+   "collectionName": "Night Sky",
+   "price": 5
+  },
+  "night-sky/scorpio-fil": {
+   "title": "Scorpio · Tagalog",
+   "collection": "night-sky",
+   "collectionName": "Night Sky",
+   "price": 5
+  },
+  "night-sky/scorpio-vi": {
+   "title": "Bọ cạp · Tiếng Việt",
+   "collection": "night-sky",
+   "collectionName": "Night Sky",
+   "price": 5
+  },
+  "night-sky/scorpio-zh": {
+   "title": "天蝎座 · 中文",
+   "collection": "night-sky",
+   "collectionName": "Night Sky",
+   "price": 5
+  },
+  "night-sky/scorpio-ko": {
+   "title": "전갈자리 · 한국어",
+   "collection": "night-sky",
+   "collectionName": "Night Sky",
+   "price": 5
+  },
+  "night-sky/scorpio-ru": {
+   "title": "Скорпион · Русский",
+   "collection": "night-sky",
+   "collectionName": "Night Sky",
+   "price": 5
+  },
+  "night-sky/scorpio-ar": {
+   "title": "العقرب · العربية",
+   "collection": "night-sky",
+   "collectionName": "Night Sky",
+   "price": 5
+  },
+  "night-sky/sagittarius-pt": {
+   "title": "Sagitário · Português",
+   "collection": "night-sky",
+   "collectionName": "Night Sky",
+   "price": 5
+  },
+  "night-sky/sagittarius-es": {
+   "title": "Sagitario · Español",
+   "collection": "night-sky",
+   "collectionName": "Night Sky",
+   "price": 5
+  },
+  "night-sky/sagittarius-fr": {
+   "title": "Sagittaire · Français",
+   "collection": "night-sky",
+   "collectionName": "Night Sky",
+   "price": 5
+  },
+  "night-sky/sagittarius-fil": {
+   "title": "Sagittarius · Tagalog",
+   "collection": "night-sky",
+   "collectionName": "Night Sky",
+   "price": 5
+  },
+  "night-sky/sagittarius-vi": {
+   "title": "Nhân mã · Tiếng Việt",
+   "collection": "night-sky",
+   "collectionName": "Night Sky",
+   "price": 5
+  },
+  "night-sky/sagittarius-zh": {
+   "title": "射手座 · 中文",
+   "collection": "night-sky",
+   "collectionName": "Night Sky",
+   "price": 5
+  },
+  "night-sky/sagittarius-ko": {
+   "title": "궁수자리 · 한국어",
+   "collection": "night-sky",
+   "collectionName": "Night Sky",
+   "price": 5
+  },
+  "night-sky/sagittarius-ru": {
+   "title": "Стрелец · Русский",
+   "collection": "night-sky",
+   "collectionName": "Night Sky",
+   "price": 5
+  },
+  "night-sky/sagittarius-ar": {
+   "title": "القوس · العربية",
+   "collection": "night-sky",
+   "collectionName": "Night Sky",
+   "price": 5
+  },
+  "night-sky/capricorn-pt": {
+   "title": "Capricórnio · Português",
+   "collection": "night-sky",
+   "collectionName": "Night Sky",
+   "price": 5
+  },
+  "night-sky/capricorn-es": {
+   "title": "Capricornio · Español",
+   "collection": "night-sky",
+   "collectionName": "Night Sky",
+   "price": 5
+  },
+  "night-sky/capricorn-fr": {
+   "title": "Capricorne · Français",
+   "collection": "night-sky",
+   "collectionName": "Night Sky",
+   "price": 5
+  },
+  "night-sky/capricorn-fil": {
+   "title": "Capricorn · Tagalog",
+   "collection": "night-sky",
+   "collectionName": "Night Sky",
+   "price": 5
+  },
+  "night-sky/capricorn-vi": {
+   "title": "Ma kết · Tiếng Việt",
+   "collection": "night-sky",
+   "collectionName": "Night Sky",
+   "price": 5
+  },
+  "night-sky/capricorn-zh": {
+   "title": "摩羯座 · 中文",
+   "collection": "night-sky",
+   "collectionName": "Night Sky",
+   "price": 5
+  },
+  "night-sky/capricorn-ko": {
+   "title": "염소자리 · 한국어",
+   "collection": "night-sky",
+   "collectionName": "Night Sky",
+   "price": 5
+  },
+  "night-sky/capricorn-ru": {
+   "title": "Козерог · Русский",
+   "collection": "night-sky",
+   "collectionName": "Night Sky",
+   "price": 5
+  },
+  "night-sky/capricorn-ar": {
+   "title": "الجدي · العربية",
+   "collection": "night-sky",
+   "collectionName": "Night Sky",
+   "price": 5
+  },
+  "night-sky/aquarius-pt": {
+   "title": "Aquário · Português",
+   "collection": "night-sky",
+   "collectionName": "Night Sky",
+   "price": 5
+  },
+  "night-sky/aquarius-es": {
+   "title": "Acuario · Español",
+   "collection": "night-sky",
+   "collectionName": "Night Sky",
+   "price": 5
+  },
+  "night-sky/aquarius-fr": {
+   "title": "Verseau · Français",
+   "collection": "night-sky",
+   "collectionName": "Night Sky",
+   "price": 5
+  },
+  "night-sky/aquarius-fil": {
+   "title": "Aquarius · Tagalog",
+   "collection": "night-sky",
+   "collectionName": "Night Sky",
+   "price": 5
+  },
+  "night-sky/aquarius-vi": {
+   "title": "Bảo bình · Tiếng Việt",
+   "collection": "night-sky",
+   "collectionName": "Night Sky",
+   "price": 5
+  },
+  "night-sky/aquarius-zh": {
+   "title": "水瓶座 · 中文",
+   "collection": "night-sky",
+   "collectionName": "Night Sky",
+   "price": 5
+  },
+  "night-sky/aquarius-ko": {
+   "title": "물병자리 · 한국어",
+   "collection": "night-sky",
+   "collectionName": "Night Sky",
+   "price": 5
+  },
+  "night-sky/aquarius-ru": {
+   "title": "Водолей · Русский",
+   "collection": "night-sky",
+   "collectionName": "Night Sky",
+   "price": 5
+  },
+  "night-sky/aquarius-ar": {
+   "title": "الدلو · العربية",
+   "collection": "night-sky",
+   "collectionName": "Night Sky",
+   "price": 5
+  },
+  "night-sky/pisces-pt": {
+   "title": "Peixes · Português",
+   "collection": "night-sky",
+   "collectionName": "Night Sky",
+   "price": 5
+  },
+  "night-sky/pisces-es": {
+   "title": "Piscis · Español",
+   "collection": "night-sky",
+   "collectionName": "Night Sky",
+   "price": 5
+  },
+  "night-sky/pisces-fr": {
+   "title": "Poissons · Français",
+   "collection": "night-sky",
+   "collectionName": "Night Sky",
+   "price": 5
+  },
+  "night-sky/pisces-fil": {
+   "title": "Pisces · Tagalog",
+   "collection": "night-sky",
+   "collectionName": "Night Sky",
+   "price": 5
+  },
+  "night-sky/pisces-vi": {
+   "title": "Song ngư · Tiếng Việt",
+   "collection": "night-sky",
+   "collectionName": "Night Sky",
+   "price": 5
+  },
+  "night-sky/pisces-zh": {
+   "title": "双鱼座 · 中文",
+   "collection": "night-sky",
+   "collectionName": "Night Sky",
+   "price": 5
+  },
+  "night-sky/pisces-ko": {
+   "title": "물고기자리 · 한국어",
+   "collection": "night-sky",
+   "collectionName": "Night Sky",
+   "price": 5
+  },
+  "night-sky/pisces-ru": {
+   "title": "Рыбы · Русский",
+   "collection": "night-sky",
+   "collectionName": "Night Sky",
+   "price": 5
+  },
+  "night-sky/pisces-ar": {
+   "title": "الحوت · العربية",
+   "collection": "night-sky",
+   "collectionName": "Night Sky",
+   "price": 5
+  },
   "birth-flowers/january-carnation": {
    "title": "January · Carnation",
    "collection": "birth-flowers",
@@ -7958,6 +11252,492 @@
   },
   "birth-flowers/december-holly": {
    "title": "December · Holly",
+   "collection": "birth-flowers",
+   "collectionName": "Birth Flowers",
+   "price": 5
+  },
+  "birth-flowers/january-carnation-pt": {
+   "title": "Janeiro CRAVO · Português",
+   "collection": "birth-flowers",
+   "collectionName": "Birth Flowers",
+   "price": 5
+  },
+  "birth-flowers/january-carnation-es": {
+   "title": "Enero CLAVEL · Español",
+   "collection": "birth-flowers",
+   "collectionName": "Birth Flowers",
+   "price": 5
+  },
+  "birth-flowers/january-carnation-fr": {
+   "title": "Janvier ŒILLET · Français",
+   "collection": "birth-flowers",
+   "collectionName": "Birth Flowers",
+   "price": 5
+  },
+  "birth-flowers/january-carnation-fil": {
+   "title": "Enero CARNATION · Tagalog",
+   "collection": "birth-flowers",
+   "collectionName": "Birth Flowers",
+   "price": 5
+  },
+  "birth-flowers/january-carnation-vi": {
+   "title": "Tháng Một CẨM CHƯỚNG · Tiếng Việt",
+   "collection": "birth-flowers",
+   "collectionName": "Birth Flowers",
+   "price": 5
+  },
+  "birth-flowers/january-carnation-zh": {
+   "title": "一月康乃馨 · 中文",
+   "collection": "birth-flowers",
+   "collectionName": "Birth Flowers",
+   "price": 5
+  },
+  "birth-flowers/january-carnation-ko": {
+   "title": "1월 카네이션 · 한국어",
+   "collection": "birth-flowers",
+   "collectionName": "Birth Flowers",
+   "price": 5
+  },
+  "birth-flowers/january-carnation-ru": {
+   "title": "Январь ГВОЗДИКА · Русский",
+   "collection": "birth-flowers",
+   "collectionName": "Birth Flowers",
+   "price": 5
+  },
+  "birth-flowers/january-carnation-ar": {
+   "title": "يناير القرنفل · العربية",
+   "collection": "birth-flowers",
+   "collectionName": "Birth Flowers",
+   "price": 5
+  },
+  "birth-flowers/february-violet-pt": {
+   "title": "Fevereiro VIOLETA · Português",
+   "collection": "birth-flowers",
+   "collectionName": "Birth Flowers",
+   "price": 5
+  },
+  "birth-flowers/february-violet-es": {
+   "title": "Febrero VIOLETA · Español",
+   "collection": "birth-flowers",
+   "collectionName": "Birth Flowers",
+   "price": 5
+  },
+  "birth-flowers/february-violet-fr": {
+   "title": "Février VIOLETTE · Français",
+   "collection": "birth-flowers",
+   "collectionName": "Birth Flowers",
+   "price": 5
+  },
+  "birth-flowers/february-violet-fil": {
+   "title": "Pebrero VIOLETA · Tagalog",
+   "collection": "birth-flowers",
+   "collectionName": "Birth Flowers",
+   "price": 5
+  },
+  "birth-flowers/february-violet-vi": {
+   "title": "Tháng Hai HOA VIOLET · Tiếng Việt",
+   "collection": "birth-flowers",
+   "collectionName": "Birth Flowers",
+   "price": 5
+  },
+  "birth-flowers/february-violet-zh": {
+   "title": "二月紫罗兰 · 中文",
+   "collection": "birth-flowers",
+   "collectionName": "Birth Flowers",
+   "price": 5
+  },
+  "birth-flowers/february-violet-ko": {
+   "title": "2월 제비꽃 · 한국어",
+   "collection": "birth-flowers",
+   "collectionName": "Birth Flowers",
+   "price": 5
+  },
+  "birth-flowers/february-violet-ru": {
+   "title": "Февраль ФИАЛКА · Русский",
+   "collection": "birth-flowers",
+   "collectionName": "Birth Flowers",
+   "price": 5
+  },
+  "birth-flowers/february-violet-ar": {
+   "title": "فبراير البنفسج · العربية",
+   "collection": "birth-flowers",
+   "collectionName": "Birth Flowers",
+   "price": 5
+  },
+  "birth-flowers/march-daffodil-pt": {
+   "title": "Março NARCISO · Português",
+   "collection": "birth-flowers",
+   "collectionName": "Birth Flowers",
+   "price": 5
+  },
+  "birth-flowers/march-daffodil-es": {
+   "title": "Marzo NARCISO · Español",
+   "collection": "birth-flowers",
+   "collectionName": "Birth Flowers",
+   "price": 5
+  },
+  "birth-flowers/march-daffodil-fr": {
+   "title": "Mars JONQUILLE · Français",
+   "collection": "birth-flowers",
+   "collectionName": "Birth Flowers",
+   "price": 5
+  },
+  "birth-flowers/march-daffodil-fil": {
+   "title": "Marso DAFFODIL · Tagalog",
+   "collection": "birth-flowers",
+   "collectionName": "Birth Flowers",
+   "price": 5
+  },
+  "birth-flowers/march-daffodil-vi": {
+   "title": "Tháng Ba THỦY TIÊN · Tiếng Việt",
+   "collection": "birth-flowers",
+   "collectionName": "Birth Flowers",
+   "price": 5
+  },
+  "birth-flowers/march-daffodil-zh": {
+   "title": "三月水仙 · 中文",
+   "collection": "birth-flowers",
+   "collectionName": "Birth Flowers",
+   "price": 5
+  },
+  "birth-flowers/march-daffodil-ko": {
+   "title": "3월 수선화 · 한국어",
+   "collection": "birth-flowers",
+   "collectionName": "Birth Flowers",
+   "price": 5
+  },
+  "birth-flowers/march-daffodil-ru": {
+   "title": "Март НАРЦИСС · Русский",
+   "collection": "birth-flowers",
+   "collectionName": "Birth Flowers",
+   "price": 5
+  },
+  "birth-flowers/march-daffodil-ar": {
+   "title": "مارس النرجس · العربية",
+   "collection": "birth-flowers",
+   "collectionName": "Birth Flowers",
+   "price": 5
+  },
+  "birth-flowers/april-daisy-pt": {
+   "title": "Abril MARGARIDA · Português",
+   "collection": "birth-flowers",
+   "collectionName": "Birth Flowers",
+   "price": 5
+  },
+  "birth-flowers/april-daisy-es": {
+   "title": "Abril MARGARITA · Español",
+   "collection": "birth-flowers",
+   "collectionName": "Birth Flowers",
+   "price": 5
+  },
+  "birth-flowers/april-daisy-fr": {
+   "title": "Avril MARGUERITE · Français",
+   "collection": "birth-flowers",
+   "collectionName": "Birth Flowers",
+   "price": 5
+  },
+  "birth-flowers/april-daisy-fil": {
+   "title": "Abril DAISY · Tagalog",
+   "collection": "birth-flowers",
+   "collectionName": "Birth Flowers",
+   "price": 5
+  },
+  "birth-flowers/april-daisy-vi": {
+   "title": "Tháng Tư CÚC DẠI · Tiếng Việt",
+   "collection": "birth-flowers",
+   "collectionName": "Birth Flowers",
+   "price": 5
+  },
+  "birth-flowers/april-daisy-zh": {
+   "title": "四月雏菊 · 中文",
+   "collection": "birth-flowers",
+   "collectionName": "Birth Flowers",
+   "price": 5
+  },
+  "birth-flowers/april-daisy-ko": {
+   "title": "4월 데이지 · 한국어",
+   "collection": "birth-flowers",
+   "collectionName": "Birth Flowers",
+   "price": 5
+  },
+  "birth-flowers/april-daisy-ru": {
+   "title": "Апрель РОМАШКА · Русский",
+   "collection": "birth-flowers",
+   "collectionName": "Birth Flowers",
+   "price": 5
+  },
+  "birth-flowers/april-daisy-ar": {
+   "title": "أبريل الأقحوان · العربية",
+   "collection": "birth-flowers",
+   "collectionName": "Birth Flowers",
+   "price": 5
+  },
+  "birth-flowers/may-lily-of-the-valley-pt": {
+   "title": "Maio LÍRIO-DO-VALE · Português",
+   "collection": "birth-flowers",
+   "collectionName": "Birth Flowers",
+   "price": 5
+  },
+  "birth-flowers/may-lily-of-the-valley-es": {
+   "title": "Mayo LIRIO DE LOS VALLES · Español",
+   "collection": "birth-flowers",
+   "collectionName": "Birth Flowers",
+   "price": 5
+  },
+  "birth-flowers/may-lily-of-the-valley-fr": {
+   "title": "Mai MUGUET · Français",
+   "collection": "birth-flowers",
+   "collectionName": "Birth Flowers",
+   "price": 5
+  },
+  "birth-flowers/may-lily-of-the-valley-fil": {
+   "title": "Mayo LILY OF THE VALLEY · Tagalog",
+   "collection": "birth-flowers",
+   "collectionName": "Birth Flowers",
+   "price": 5
+  },
+  "birth-flowers/may-lily-of-the-valley-vi": {
+   "title": "Tháng Năm LINH LAN · Tiếng Việt",
+   "collection": "birth-flowers",
+   "collectionName": "Birth Flowers",
+   "price": 5
+  },
+  "birth-flowers/may-lily-of-the-valley-zh": {
+   "title": "五月铃兰 · 中文",
+   "collection": "birth-flowers",
+   "collectionName": "Birth Flowers",
+   "price": 5
+  },
+  "birth-flowers/may-lily-of-the-valley-ko": {
+   "title": "5월 은방울꽃 · 한국어",
+   "collection": "birth-flowers",
+   "collectionName": "Birth Flowers",
+   "price": 5
+  },
+  "birth-flowers/may-lily-of-the-valley-ru": {
+   "title": "Май ЛАНДЫШ · Русский",
+   "collection": "birth-flowers",
+   "collectionName": "Birth Flowers",
+   "price": 5
+  },
+  "birth-flowers/may-lily-of-the-valley-ar": {
+   "title": "مايو زنبق الوادي · العربية",
+   "collection": "birth-flowers",
+   "collectionName": "Birth Flowers",
+   "price": 5
+  },
+  "birth-flowers/june-rose-pt": {
+   "title": "Junho ROSA · Português",
+   "collection": "birth-flowers",
+   "collectionName": "Birth Flowers",
+   "price": 5
+  },
+  "birth-flowers/june-rose-es": {
+   "title": "Junio ROSA · Español",
+   "collection": "birth-flowers",
+   "collectionName": "Birth Flowers",
+   "price": 5
+  },
+  "birth-flowers/june-rose-fr": {
+   "title": "Juin ROSE · Français",
+   "collection": "birth-flowers",
+   "collectionName": "Birth Flowers",
+   "price": 5
+  },
+  "birth-flowers/june-rose-fil": {
+   "title": "Hunyo ROSAS · Tagalog",
+   "collection": "birth-flowers",
+   "collectionName": "Birth Flowers",
+   "price": 5
+  },
+  "birth-flowers/june-rose-vi": {
+   "title": "Tháng Sáu HOA HỒNG · Tiếng Việt",
+   "collection": "birth-flowers",
+   "collectionName": "Birth Flowers",
+   "price": 5
+  },
+  "birth-flowers/june-rose-zh": {
+   "title": "六月玫瑰 · 中文",
+   "collection": "birth-flowers",
+   "collectionName": "Birth Flowers",
+   "price": 5
+  },
+  "birth-flowers/june-rose-ko": {
+   "title": "6월 장미 · 한국어",
+   "collection": "birth-flowers",
+   "collectionName": "Birth Flowers",
+   "price": 5
+  },
+  "birth-flowers/june-rose-ru": {
+   "title": "Июнь РОЗА · Русский",
+   "collection": "birth-flowers",
+   "collectionName": "Birth Flowers",
+   "price": 5
+  },
+  "birth-flowers/june-rose-ar": {
+   "title": "يونيو الورد · العربية",
+   "collection": "birth-flowers",
+   "collectionName": "Birth Flowers",
+   "price": 5
+  },
+  "birth-flowers/july-larkspur-pt": {
+   "title": "Julho ESPORINHA · Português",
+   "collection": "birth-flowers",
+   "collectionName": "Birth Flowers",
+   "price": 5
+  },
+  "birth-flowers/july-larkspur-es": {
+   "title": "Julio ESPUELA DE CABALLERO · Español",
+   "collection": "birth-flowers",
+   "collectionName": "Birth Flowers",
+   "price": 5
+  },
+  "birth-flowers/july-larkspur-fr": {
+   "title": "Juillet PIED-D'ALOUETTE · Français",
+   "collection": "birth-flowers",
+   "collectionName": "Birth Flowers",
+   "price": 5
+  },
+  "birth-flowers/july-larkspur-fil": {
+   "title": "Hulyo LARKSPUR · Tagalog",
+   "collection": "birth-flowers",
+   "collectionName": "Birth Flowers",
+   "price": 5
+  },
+  "birth-flowers/july-larkspur-vi": {
+   "title": "Tháng Bảy PHI YẾN · Tiếng Việt",
+   "collection": "birth-flowers",
+   "collectionName": "Birth Flowers",
+   "price": 5
+  },
+  "birth-flowers/july-larkspur-zh": {
+   "title": "七月飞燕草 · 中文",
+   "collection": "birth-flowers",
+   "collectionName": "Birth Flowers",
+   "price": 5
+  },
+  "birth-flowers/july-larkspur-ko": {
+   "title": "7월 참제비고깔 · 한국어",
+   "collection": "birth-flowers",
+   "collectionName": "Birth Flowers",
+   "price": 5
+  },
+  "birth-flowers/july-larkspur-ru": {
+   "title": "Июль ДЕЛЬФИНИУМ · Русский",
+   "collection": "birth-flowers",
+   "collectionName": "Birth Flowers",
+   "price": 5
+  },
+  "birth-flowers/july-larkspur-ar": {
+   "title": "يوليو العائق · العربية",
+   "collection": "birth-flowers",
+   "collectionName": "Birth Flowers",
+   "price": 5
+  },
+  "birth-flowers/august-poppy-pt": {
+   "title": "Agosto PAPOULA · Português",
+   "collection": "birth-flowers",
+   "collectionName": "Birth Flowers",
+   "price": 5
+  },
+  "birth-flowers/august-poppy-es": {
+   "title": "Agosto AMAPOLA · Español",
+   "collection": "birth-flowers",
+   "collectionName": "Birth Flowers",
+   "price": 5
+  },
+  "birth-flowers/august-poppy-fr": {
+   "title": "Août COQUELICOT · Français",
+   "collection": "birth-flowers",
+   "collectionName": "Birth Flowers",
+   "price": 5
+  },
+  "birth-flowers/august-poppy-fil": {
+   "title": "Agosto POPPY · Tagalog",
+   "collection": "birth-flowers",
+   "collectionName": "Birth Flowers",
+   "price": 5
+  },
+  "birth-flowers/august-poppy-vi": {
+   "title": "Tháng Tám ANH TÚC · Tiếng Việt",
+   "collection": "birth-flowers",
+   "collectionName": "Birth Flowers",
+   "price": 5
+  },
+  "birth-flowers/august-poppy-zh": {
+   "title": "八月罂粟花 · 中文",
+   "collection": "birth-flowers",
+   "collectionName": "Birth Flowers",
+   "price": 5
+  },
+  "birth-flowers/august-poppy-ko": {
+   "title": "8월 양귀비 · 한국어",
+   "collection": "birth-flowers",
+   "collectionName": "Birth Flowers",
+   "price": 5
+  },
+  "birth-flowers/august-poppy-ru": {
+   "title": "Август МАК · Русский",
+   "collection": "birth-flowers",
+   "collectionName": "Birth Flowers",
+   "price": 5
+  },
+  "birth-flowers/august-poppy-ar": {
+   "title": "أغسطس شقائق النعمان · العربية",
+   "collection": "birth-flowers",
+   "collectionName": "Birth Flowers",
+   "price": 5
+  },
+  "birth-flowers/september-aster-pt": {
+   "title": "Setembro ÁSTER · Português",
+   "collection": "birth-flowers",
+   "collectionName": "Birth Flowers",
+   "price": 5
+  },
+  "birth-flowers/september-aster-es": {
+   "title": "Septiembre ÁSTER · Español",
+   "collection": "birth-flowers",
+   "collectionName": "Birth Flowers",
+   "price": 5
+  },
+  "birth-flowers/september-aster-fr": {
+   "title": "Septembre ASTER · Français",
+   "collection": "birth-flowers",
+   "collectionName": "Birth Flowers",
+   "price": 5
+  },
+  "birth-flowers/september-aster-fil": {
+   "title": "Setyembre ASTER · Tagalog",
+   "collection": "birth-flowers",
+   "collectionName": "Birth Flowers",
+   "price": 5
+  },
+  "birth-flowers/september-aster-vi": {
+   "title": "Tháng Chín CÚC TÂY · Tiếng Việt",
+   "collection": "birth-flowers",
+   "collectionName": "Birth Flowers",
+   "price": 5
+  },
+  "birth-flowers/september-aster-zh": {
+   "title": "九月紫菀 · 中文",
+   "collection": "birth-flowers",
+   "collectionName": "Birth Flowers",
+   "price": 5
+  },
+  "birth-flowers/september-aster-ko": {
+   "title": "9월 과꽃 · 한국어",
+   "collection": "birth-flowers",
+   "collectionName": "Birth Flowers",
+   "price": 5
+  },
+  "birth-flowers/september-aster-ru": {
+   "title": "Сентябрь АСТРА · Русский",
+   "collection": "birth-flowers",
+   "collectionName": "Birth Flowers",
+   "price": 5
+  },
+  "birth-flowers/september-aster-ar": {
+   "title": "سبتمبر النجمية · العربية",
    "collection": "birth-flowers",
    "collectionName": "Birth Flowers",
    "price": 5
@@ -8142,6 +11922,492 @@
    "collectionName": "Storybook Classics",
    "price": 5
   },
+  "storybook-classics/the-raven-pt": {
+   "title": "O corvo · Português",
+   "collection": "storybook-classics",
+   "collectionName": "Storybook Classics",
+   "price": 5
+  },
+  "storybook-classics/the-raven-es": {
+   "title": "El cuervo · Español",
+   "collection": "storybook-classics",
+   "collectionName": "Storybook Classics",
+   "price": 5
+  },
+  "storybook-classics/the-raven-fr": {
+   "title": "Le corbeau · Français",
+   "collection": "storybook-classics",
+   "collectionName": "Storybook Classics",
+   "price": 5
+  },
+  "storybook-classics/the-raven-fil": {
+   "title": "Ang uwak · Tagalog",
+   "collection": "storybook-classics",
+   "collectionName": "Storybook Classics",
+   "price": 5
+  },
+  "storybook-classics/the-raven-vi": {
+   "title": "Con quạ · Tiếng Việt",
+   "collection": "storybook-classics",
+   "collectionName": "Storybook Classics",
+   "price": 5
+  },
+  "storybook-classics/the-raven-zh": {
+   "title": "乌鸦 · 中文",
+   "collection": "storybook-classics",
+   "collectionName": "Storybook Classics",
+   "price": 5
+  },
+  "storybook-classics/the-raven-ko": {
+   "title": "갈까마귀 · 한국어",
+   "collection": "storybook-classics",
+   "collectionName": "Storybook Classics",
+   "price": 5
+  },
+  "storybook-classics/the-raven-ru": {
+   "title": "Ворон · Русский",
+   "collection": "storybook-classics",
+   "collectionName": "Storybook Classics",
+   "price": 5
+  },
+  "storybook-classics/the-raven-ar": {
+   "title": "الغراب · العربية",
+   "collection": "storybook-classics",
+   "collectionName": "Storybook Classics",
+   "price": 5
+  },
+  "storybook-classics/peter-pan-pt": {
+   "title": "Peter pan · Português",
+   "collection": "storybook-classics",
+   "collectionName": "Storybook Classics",
+   "price": 5
+  },
+  "storybook-classics/peter-pan-es": {
+   "title": "Peter pan · Español",
+   "collection": "storybook-classics",
+   "collectionName": "Storybook Classics",
+   "price": 5
+  },
+  "storybook-classics/peter-pan-fr": {
+   "title": "Peter pan · Français",
+   "collection": "storybook-classics",
+   "collectionName": "Storybook Classics",
+   "price": 5
+  },
+  "storybook-classics/peter-pan-fil": {
+   "title": "Peter pan · Tagalog",
+   "collection": "storybook-classics",
+   "collectionName": "Storybook Classics",
+   "price": 5
+  },
+  "storybook-classics/peter-pan-vi": {
+   "title": "Peter pan · Tiếng Việt",
+   "collection": "storybook-classics",
+   "collectionName": "Storybook Classics",
+   "price": 5
+  },
+  "storybook-classics/peter-pan-zh": {
+   "title": "彼得·潘 · 中文",
+   "collection": "storybook-classics",
+   "collectionName": "Storybook Classics",
+   "price": 5
+  },
+  "storybook-classics/peter-pan-ko": {
+   "title": "피터 팬 · 한국어",
+   "collection": "storybook-classics",
+   "collectionName": "Storybook Classics",
+   "price": 5
+  },
+  "storybook-classics/peter-pan-ru": {
+   "title": "Питер пэн · Русский",
+   "collection": "storybook-classics",
+   "collectionName": "Storybook Classics",
+   "price": 5
+  },
+  "storybook-classics/peter-pan-ar": {
+   "title": "بيتر بان · العربية",
+   "collection": "storybook-classics",
+   "collectionName": "Storybook Classics",
+   "price": 5
+  },
+  "storybook-classics/the-secret-garden-pt": {
+   "title": "O Jardim Secreto · Português",
+   "collection": "storybook-classics",
+   "collectionName": "Storybook Classics",
+   "price": 5
+  },
+  "storybook-classics/the-secret-garden-es": {
+   "title": "El jardín secreto · Español",
+   "collection": "storybook-classics",
+   "collectionName": "Storybook Classics",
+   "price": 5
+  },
+  "storybook-classics/the-secret-garden-fr": {
+   "title": "Le Jardin secret · Français",
+   "collection": "storybook-classics",
+   "collectionName": "Storybook Classics",
+   "price": 5
+  },
+  "storybook-classics/the-secret-garden-fil": {
+   "title": "Ang Lihim na Hardin · Tagalog",
+   "collection": "storybook-classics",
+   "collectionName": "Storybook Classics",
+   "price": 5
+  },
+  "storybook-classics/the-secret-garden-vi": {
+   "title": "Khu vườn bí mật · Tiếng Việt",
+   "collection": "storybook-classics",
+   "collectionName": "Storybook Classics",
+   "price": 5
+  },
+  "storybook-classics/the-secret-garden-zh": {
+   "title": "秘密花园 · 中文",
+   "collection": "storybook-classics",
+   "collectionName": "Storybook Classics",
+   "price": 5
+  },
+  "storybook-classics/the-secret-garden-ko": {
+   "title": "비밀의 정원 · 한국어",
+   "collection": "storybook-classics",
+   "collectionName": "Storybook Classics",
+   "price": 5
+  },
+  "storybook-classics/the-secret-garden-ru": {
+   "title": "Таинственный сад · Русский",
+   "collection": "storybook-classics",
+   "collectionName": "Storybook Classics",
+   "price": 5
+  },
+  "storybook-classics/the-secret-garden-ar": {
+   "title": "الحديقة السرية · العربية",
+   "collection": "storybook-classics",
+   "collectionName": "Storybook Classics",
+   "price": 5
+  },
+  "storybook-classics/sherlock-holmes-pt": {
+   "title": "Sherlock holmes · Português",
+   "collection": "storybook-classics",
+   "collectionName": "Storybook Classics",
+   "price": 5
+  },
+  "storybook-classics/sherlock-holmes-es": {
+   "title": "Sherlock holmes · Español",
+   "collection": "storybook-classics",
+   "collectionName": "Storybook Classics",
+   "price": 5
+  },
+  "storybook-classics/sherlock-holmes-fr": {
+   "title": "Sherlock holmes · Français",
+   "collection": "storybook-classics",
+   "collectionName": "Storybook Classics",
+   "price": 5
+  },
+  "storybook-classics/sherlock-holmes-fil": {
+   "title": "Sherlock holmes · Tagalog",
+   "collection": "storybook-classics",
+   "collectionName": "Storybook Classics",
+   "price": 5
+  },
+  "storybook-classics/sherlock-holmes-vi": {
+   "title": "Sherlock holmes · Tiếng Việt",
+   "collection": "storybook-classics",
+   "collectionName": "Storybook Classics",
+   "price": 5
+  },
+  "storybook-classics/sherlock-holmes-zh": {
+   "title": "夏洛克·福尔摩斯 · 中文",
+   "collection": "storybook-classics",
+   "collectionName": "Storybook Classics",
+   "price": 5
+  },
+  "storybook-classics/sherlock-holmes-ko": {
+   "title": "셜록 홈즈 · 한국어",
+   "collection": "storybook-classics",
+   "collectionName": "Storybook Classics",
+   "price": 5
+  },
+  "storybook-classics/sherlock-holmes-ru": {
+   "title": "Шерлок холмс · Русский",
+   "collection": "storybook-classics",
+   "collectionName": "Storybook Classics",
+   "price": 5
+  },
+  "storybook-classics/sherlock-holmes-ar": {
+   "title": "شيرلوك هولمز · العربية",
+   "collection": "storybook-classics",
+   "collectionName": "Storybook Classics",
+   "price": 5
+  },
+  "storybook-classics/the-velveteen-rabbit-pt": {
+   "title": "O Coelho de Veludo · Português",
+   "collection": "storybook-classics",
+   "collectionName": "Storybook Classics",
+   "price": 5
+  },
+  "storybook-classics/the-velveteen-rabbit-es": {
+   "title": "El conejo de terciopelo · Español",
+   "collection": "storybook-classics",
+   "collectionName": "Storybook Classics",
+   "price": 5
+  },
+  "storybook-classics/the-velveteen-rabbit-fr": {
+   "title": "Le Lapin de velours · Français",
+   "collection": "storybook-classics",
+   "collectionName": "Storybook Classics",
+   "price": 5
+  },
+  "storybook-classics/the-velveteen-rabbit-fil": {
+   "title": "Ang Kunehong Pelus · Tagalog",
+   "collection": "storybook-classics",
+   "collectionName": "Storybook Classics",
+   "price": 5
+  },
+  "storybook-classics/the-velveteen-rabbit-vi": {
+   "title": "Chú thỏ nhung · Tiếng Việt",
+   "collection": "storybook-classics",
+   "collectionName": "Storybook Classics",
+   "price": 5
+  },
+  "storybook-classics/the-velveteen-rabbit-zh": {
+   "title": "绒布小兔子 · 中文",
+   "collection": "storybook-classics",
+   "collectionName": "Storybook Classics",
+   "price": 5
+  },
+  "storybook-classics/the-velveteen-rabbit-ko": {
+   "title": "벨벳 토끼 · 한국어",
+   "collection": "storybook-classics",
+   "collectionName": "Storybook Classics",
+   "price": 5
+  },
+  "storybook-classics/the-velveteen-rabbit-ru": {
+   "title": "Плюшевый заяц · Русский",
+   "collection": "storybook-classics",
+   "collectionName": "Storybook Classics",
+   "price": 5
+  },
+  "storybook-classics/the-velveteen-rabbit-ar": {
+   "title": "الأرنب المخملي · العربية",
+   "collection": "storybook-classics",
+   "collectionName": "Storybook Classics",
+   "price": 5
+  },
+  "storybook-classics/dracula-pt": {
+   "title": "Drácula · Português",
+   "collection": "storybook-classics",
+   "collectionName": "Storybook Classics",
+   "price": 5
+  },
+  "storybook-classics/dracula-es": {
+   "title": "Drácula · Español",
+   "collection": "storybook-classics",
+   "collectionName": "Storybook Classics",
+   "price": 5
+  },
+  "storybook-classics/dracula-fr": {
+   "title": "Dracula · Français",
+   "collection": "storybook-classics",
+   "collectionName": "Storybook Classics",
+   "price": 5
+  },
+  "storybook-classics/dracula-fil": {
+   "title": "Dracula · Tagalog",
+   "collection": "storybook-classics",
+   "collectionName": "Storybook Classics",
+   "price": 5
+  },
+  "storybook-classics/dracula-vi": {
+   "title": "Dracula · Tiếng Việt",
+   "collection": "storybook-classics",
+   "collectionName": "Storybook Classics",
+   "price": 5
+  },
+  "storybook-classics/dracula-zh": {
+   "title": "德古拉 · 中文",
+   "collection": "storybook-classics",
+   "collectionName": "Storybook Classics",
+   "price": 5
+  },
+  "storybook-classics/dracula-ko": {
+   "title": "드라큘라 · 한국어",
+   "collection": "storybook-classics",
+   "collectionName": "Storybook Classics",
+   "price": 5
+  },
+  "storybook-classics/dracula-ru": {
+   "title": "Дракула · Русский",
+   "collection": "storybook-classics",
+   "collectionName": "Storybook Classics",
+   "price": 5
+  },
+  "storybook-classics/dracula-ar": {
+   "title": "دراكولا · العربية",
+   "collection": "storybook-classics",
+   "collectionName": "Storybook Classics",
+   "price": 5
+  },
+  "storybook-classics/hamlet-pt": {
+   "title": "Hamlet · Português",
+   "collection": "storybook-classics",
+   "collectionName": "Storybook Classics",
+   "price": 5
+  },
+  "storybook-classics/hamlet-es": {
+   "title": "Hamlet · Español",
+   "collection": "storybook-classics",
+   "collectionName": "Storybook Classics",
+   "price": 5
+  },
+  "storybook-classics/hamlet-fr": {
+   "title": "Hamlet · Français",
+   "collection": "storybook-classics",
+   "collectionName": "Storybook Classics",
+   "price": 5
+  },
+  "storybook-classics/hamlet-fil": {
+   "title": "Hamlet · Tagalog",
+   "collection": "storybook-classics",
+   "collectionName": "Storybook Classics",
+   "price": 5
+  },
+  "storybook-classics/hamlet-vi": {
+   "title": "Hamlet · Tiếng Việt",
+   "collection": "storybook-classics",
+   "collectionName": "Storybook Classics",
+   "price": 5
+  },
+  "storybook-classics/hamlet-zh": {
+   "title": "哈姆雷特 · 中文",
+   "collection": "storybook-classics",
+   "collectionName": "Storybook Classics",
+   "price": 5
+  },
+  "storybook-classics/hamlet-ko": {
+   "title": "햄릿 · 한국어",
+   "collection": "storybook-classics",
+   "collectionName": "Storybook Classics",
+   "price": 5
+  },
+  "storybook-classics/hamlet-ru": {
+   "title": "Гамлет · Русский",
+   "collection": "storybook-classics",
+   "collectionName": "Storybook Classics",
+   "price": 5
+  },
+  "storybook-classics/hamlet-ar": {
+   "title": "هاملت · العربية",
+   "collection": "storybook-classics",
+   "collectionName": "Storybook Classics",
+   "price": 5
+  },
+  "storybook-classics/alice-in-wonderland-pt": {
+   "title": "AS AVENTURAS DE ALICE no País das Maravilhas · Português",
+   "collection": "storybook-classics",
+   "collectionName": "Storybook Classics",
+   "price": 5
+  },
+  "storybook-classics/alice-in-wonderland-es": {
+   "title": "LAS AVENTURAS DE ALICIA en el País de las Maravillas · Español",
+   "collection": "storybook-classics",
+   "collectionName": "Storybook Classics",
+   "price": 5
+  },
+  "storybook-classics/alice-in-wonderland-fr": {
+   "title": "LES AVENTURES D'ALICE au pays des merveilles · Français",
+   "collection": "storybook-classics",
+   "collectionName": "Storybook Classics",
+   "price": 5
+  },
+  "storybook-classics/alice-in-wonderland-fil": {
+   "title": "ANG MGA PAKIKIPAGSAPALARAN NI ALICE sa Wonderland · Tagalog",
+   "collection": "storybook-classics",
+   "collectionName": "Storybook Classics",
+   "price": 5
+  },
+  "storybook-classics/alice-in-wonderland-vi": {
+   "title": "ALICE Ở XỨ SỞ thần tiên · Tiếng Việt",
+   "collection": "storybook-classics",
+   "collectionName": "Storybook Classics",
+   "price": 5
+  },
+  "storybook-classics/alice-in-wonderland-zh": {
+   "title": "爱丽丝梦游仙境 · 中文",
+   "collection": "storybook-classics",
+   "collectionName": "Storybook Classics",
+   "price": 5
+  },
+  "storybook-classics/alice-in-wonderland-ko": {
+   "title": "이상한 나라의 앨리스 · 한국어",
+   "collection": "storybook-classics",
+   "collectionName": "Storybook Classics",
+   "price": 5
+  },
+  "storybook-classics/alice-in-wonderland-ru": {
+   "title": "ПРИКЛЮЧЕНИЯ АЛИСЫ в Стране чудес · Русский",
+   "collection": "storybook-classics",
+   "collectionName": "Storybook Classics",
+   "price": 5
+  },
+  "storybook-classics/alice-in-wonderland-ar": {
+   "title": "مغامرات أليس في بلاد العجائب · العربية",
+   "collection": "storybook-classics",
+   "collectionName": "Storybook Classics",
+   "price": 5
+  },
+  "storybook-classics/don-quixote-pt": {
+   "title": "Dom Quixote · Português",
+   "collection": "storybook-classics",
+   "collectionName": "Storybook Classics",
+   "price": 5
+  },
+  "storybook-classics/don-quixote-es": {
+   "title": "Don Quijote · Español",
+   "collection": "storybook-classics",
+   "collectionName": "Storybook Classics",
+   "price": 5
+  },
+  "storybook-classics/don-quixote-fr": {
+   "title": "Don Quichotte · Français",
+   "collection": "storybook-classics",
+   "collectionName": "Storybook Classics",
+   "price": 5
+  },
+  "storybook-classics/don-quixote-fil": {
+   "title": "Don Quixote · Tagalog",
+   "collection": "storybook-classics",
+   "collectionName": "Storybook Classics",
+   "price": 5
+  },
+  "storybook-classics/don-quixote-vi": {
+   "title": "Đôn Ki-hô-tê · Tiếng Việt",
+   "collection": "storybook-classics",
+   "collectionName": "Storybook Classics",
+   "price": 5
+  },
+  "storybook-classics/don-quixote-zh": {
+   "title": "堂吉诃德 · 中文",
+   "collection": "storybook-classics",
+   "collectionName": "Storybook Classics",
+   "price": 5
+  },
+  "storybook-classics/don-quixote-ko": {
+   "title": "돈키호테 · 한국어",
+   "collection": "storybook-classics",
+   "collectionName": "Storybook Classics",
+   "price": 5
+  },
+  "storybook-classics/don-quixote-ru": {
+   "title": "Дон Кихот · Русский",
+   "collection": "storybook-classics",
+   "collectionName": "Storybook Classics",
+   "price": 5
+  },
+  "storybook-classics/don-quixote-ar": {
+   "title": "دون كيخوتي · العربية",
+   "collection": "storybook-classics",
+   "collectionName": "Storybook Classics",
+   "price": 5
+  },
   "fairy-tales/little-red-riding-hood": {
    "title": "Little Red Riding Hood",
    "collection": "fairy-tales",
@@ -8322,6 +12588,492 @@
    "collectionName": "Fairy Tales & Myths",
    "price": 5
   },
+  "fairy-tales/little-red-riding-hood-pt": {
+   "title": "Chapeuzinho Vermelho · Português",
+   "collection": "fairy-tales",
+   "collectionName": "Fairy Tales & Myths",
+   "price": 5
+  },
+  "fairy-tales/little-red-riding-hood-es": {
+   "title": "Caperucita Roja · Español",
+   "collection": "fairy-tales",
+   "collectionName": "Fairy Tales & Myths",
+   "price": 5
+  },
+  "fairy-tales/little-red-riding-hood-fr": {
+   "title": "Le Petit Chaperon rouge · Français",
+   "collection": "fairy-tales",
+   "collectionName": "Fairy Tales & Myths",
+   "price": 5
+  },
+  "fairy-tales/little-red-riding-hood-fil": {
+   "title": "Si Pulang Kapa · Tagalog",
+   "collection": "fairy-tales",
+   "collectionName": "Fairy Tales & Myths",
+   "price": 5
+  },
+  "fairy-tales/little-red-riding-hood-vi": {
+   "title": "Cô bé quàng khăn đỏ · Tiếng Việt",
+   "collection": "fairy-tales",
+   "collectionName": "Fairy Tales & Myths",
+   "price": 5
+  },
+  "fairy-tales/little-red-riding-hood-zh": {
+   "title": "小红帽 · 中文",
+   "collection": "fairy-tales",
+   "collectionName": "Fairy Tales & Myths",
+   "price": 5
+  },
+  "fairy-tales/little-red-riding-hood-ko": {
+   "title": "빨간 모자 · 한국어",
+   "collection": "fairy-tales",
+   "collectionName": "Fairy Tales & Myths",
+   "price": 5
+  },
+  "fairy-tales/little-red-riding-hood-ru": {
+   "title": "Красная Шапочка · Русский",
+   "collection": "fairy-tales",
+   "collectionName": "Fairy Tales & Myths",
+   "price": 5
+  },
+  "fairy-tales/little-red-riding-hood-ar": {
+   "title": "ليلى والذئب · العربية",
+   "collection": "fairy-tales",
+   "collectionName": "Fairy Tales & Myths",
+   "price": 5
+  },
+  "fairy-tales/rapunzel-pt": {
+   "title": "Rapunzel · Português",
+   "collection": "fairy-tales",
+   "collectionName": "Fairy Tales & Myths",
+   "price": 5
+  },
+  "fairy-tales/rapunzel-es": {
+   "title": "Rapunzel · Español",
+   "collection": "fairy-tales",
+   "collectionName": "Fairy Tales & Myths",
+   "price": 5
+  },
+  "fairy-tales/rapunzel-fr": {
+   "title": "Raiponce · Français",
+   "collection": "fairy-tales",
+   "collectionName": "Fairy Tales & Myths",
+   "price": 5
+  },
+  "fairy-tales/rapunzel-fil": {
+   "title": "Rapunzel · Tagalog",
+   "collection": "fairy-tales",
+   "collectionName": "Fairy Tales & Myths",
+   "price": 5
+  },
+  "fairy-tales/rapunzel-vi": {
+   "title": "Rapunzel ơi · Tiếng Việt",
+   "collection": "fairy-tales",
+   "collectionName": "Fairy Tales & Myths",
+   "price": 5
+  },
+  "fairy-tales/rapunzel-zh": {
+   "title": "长发公主 · 中文",
+   "collection": "fairy-tales",
+   "collectionName": "Fairy Tales & Myths",
+   "price": 5
+  },
+  "fairy-tales/rapunzel-ko": {
+   "title": "라푼젤 · 한국어",
+   "collection": "fairy-tales",
+   "collectionName": "Fairy Tales & Myths",
+   "price": 5
+  },
+  "fairy-tales/rapunzel-ru": {
+   "title": "Рапунцель · Русский",
+   "collection": "fairy-tales",
+   "collectionName": "Fairy Tales & Myths",
+   "price": 5
+  },
+  "fairy-tales/rapunzel-ar": {
+   "title": "رابونزل، · العربية",
+   "collection": "fairy-tales",
+   "collectionName": "Fairy Tales & Myths",
+   "price": 5
+  },
+  "fairy-tales/hansel-and-gretel-pt": {
+   "title": "João e Maria · Português",
+   "collection": "fairy-tales",
+   "collectionName": "Fairy Tales & Myths",
+   "price": 5
+  },
+  "fairy-tales/hansel-and-gretel-es": {
+   "title": "Hansel y Gretel · Español",
+   "collection": "fairy-tales",
+   "collectionName": "Fairy Tales & Myths",
+   "price": 5
+  },
+  "fairy-tales/hansel-and-gretel-fr": {
+   "title": "Hansel et Gretel · Français",
+   "collection": "fairy-tales",
+   "collectionName": "Fairy Tales & Myths",
+   "price": 5
+  },
+  "fairy-tales/hansel-and-gretel-fil": {
+   "title": "Hansel at Gretel · Tagalog",
+   "collection": "fairy-tales",
+   "collectionName": "Fairy Tales & Myths",
+   "price": 5
+  },
+  "fairy-tales/hansel-and-gretel-vi": {
+   "title": "Hansel và Gretel · Tiếng Việt",
+   "collection": "fairy-tales",
+   "collectionName": "Fairy Tales & Myths",
+   "price": 5
+  },
+  "fairy-tales/hansel-and-gretel-zh": {
+   "title": "糖果屋 · 中文",
+   "collection": "fairy-tales",
+   "collectionName": "Fairy Tales & Myths",
+   "price": 5
+  },
+  "fairy-tales/hansel-and-gretel-ko": {
+   "title": "헨젤과 그레텔 · 한국어",
+   "collection": "fairy-tales",
+   "collectionName": "Fairy Tales & Myths",
+   "price": 5
+  },
+  "fairy-tales/hansel-and-gretel-ru": {
+   "title": "Гензель и Гретель · Русский",
+   "collection": "fairy-tales",
+   "collectionName": "Fairy Tales & Myths",
+   "price": 5
+  },
+  "fairy-tales/hansel-and-gretel-ar": {
+   "title": "هانسل وغريتل · العربية",
+   "collection": "fairy-tales",
+   "collectionName": "Fairy Tales & Myths",
+   "price": 5
+  },
+  "fairy-tales/the-little-mermaid-pt": {
+   "title": "A Pequena Sereia · Português",
+   "collection": "fairy-tales",
+   "collectionName": "Fairy Tales & Myths",
+   "price": 5
+  },
+  "fairy-tales/the-little-mermaid-es": {
+   "title": "La Sirenita · Español",
+   "collection": "fairy-tales",
+   "collectionName": "Fairy Tales & Myths",
+   "price": 5
+  },
+  "fairy-tales/the-little-mermaid-fr": {
+   "title": "La Petite Sirène · Français",
+   "collection": "fairy-tales",
+   "collectionName": "Fairy Tales & Myths",
+   "price": 5
+  },
+  "fairy-tales/the-little-mermaid-fil": {
+   "title": "Ang Munting Sirena · Tagalog",
+   "collection": "fairy-tales",
+   "collectionName": "Fairy Tales & Myths",
+   "price": 5
+  },
+  "fairy-tales/the-little-mermaid-vi": {
+   "title": "Nàng tiên cá · Tiếng Việt",
+   "collection": "fairy-tales",
+   "collectionName": "Fairy Tales & Myths",
+   "price": 5
+  },
+  "fairy-tales/the-little-mermaid-zh": {
+   "title": "海的女儿 · 中文",
+   "collection": "fairy-tales",
+   "collectionName": "Fairy Tales & Myths",
+   "price": 5
+  },
+  "fairy-tales/the-little-mermaid-ko": {
+   "title": "인어공주 · 한국어",
+   "collection": "fairy-tales",
+   "collectionName": "Fairy Tales & Myths",
+   "price": 5
+  },
+  "fairy-tales/the-little-mermaid-ru": {
+   "title": "Русалочка · Русский",
+   "collection": "fairy-tales",
+   "collectionName": "Fairy Tales & Myths",
+   "price": 5
+  },
+  "fairy-tales/the-little-mermaid-ar": {
+   "title": "حورية البحر الصغيرة · العربية",
+   "collection": "fairy-tales",
+   "collectionName": "Fairy Tales & Myths",
+   "price": 5
+  },
+  "fairy-tales/cinderella-pt": {
+   "title": "Cinderela · Português",
+   "collection": "fairy-tales",
+   "collectionName": "Fairy Tales & Myths",
+   "price": 5
+  },
+  "fairy-tales/cinderella-es": {
+   "title": "Cenicienta · Español",
+   "collection": "fairy-tales",
+   "collectionName": "Fairy Tales & Myths",
+   "price": 5
+  },
+  "fairy-tales/cinderella-fr": {
+   "title": "Cendrillon · Français",
+   "collection": "fairy-tales",
+   "collectionName": "Fairy Tales & Myths",
+   "price": 5
+  },
+  "fairy-tales/cinderella-fil": {
+   "title": "Cinderella · Tagalog",
+   "collection": "fairy-tales",
+   "collectionName": "Fairy Tales & Myths",
+   "price": 5
+  },
+  "fairy-tales/cinderella-vi": {
+   "title": "Lọ Lem · Tiếng Việt",
+   "collection": "fairy-tales",
+   "collectionName": "Fairy Tales & Myths",
+   "price": 5
+  },
+  "fairy-tales/cinderella-zh": {
+   "title": "灰姑娘 · 中文",
+   "collection": "fairy-tales",
+   "collectionName": "Fairy Tales & Myths",
+   "price": 5
+  },
+  "fairy-tales/cinderella-ko": {
+   "title": "신데렐라 · 한국어",
+   "collection": "fairy-tales",
+   "collectionName": "Fairy Tales & Myths",
+   "price": 5
+  },
+  "fairy-tales/cinderella-ru": {
+   "title": "Золушка · Русский",
+   "collection": "fairy-tales",
+   "collectionName": "Fairy Tales & Myths",
+   "price": 5
+  },
+  "fairy-tales/cinderella-ar": {
+   "title": "سندريلا · العربية",
+   "collection": "fairy-tales",
+   "collectionName": "Fairy Tales & Myths",
+   "price": 5
+  },
+  "fairy-tales/the-princess-and-the-pea-pt": {
+   "title": "A Princesa e a Ervilha · Português",
+   "collection": "fairy-tales",
+   "collectionName": "Fairy Tales & Myths",
+   "price": 5
+  },
+  "fairy-tales/the-princess-and-the-pea-es": {
+   "title": "La princesa y el guisante · Español",
+   "collection": "fairy-tales",
+   "collectionName": "Fairy Tales & Myths",
+   "price": 5
+  },
+  "fairy-tales/the-princess-and-the-pea-fr": {
+   "title": "La Princesse au petit pois · Français",
+   "collection": "fairy-tales",
+   "collectionName": "Fairy Tales & Myths",
+   "price": 5
+  },
+  "fairy-tales/the-princess-and-the-pea-fil": {
+   "title": "Ang Prinsesa at ang Gisantes · Tagalog",
+   "collection": "fairy-tales",
+   "collectionName": "Fairy Tales & Myths",
+   "price": 5
+  },
+  "fairy-tales/the-princess-and-the-pea-vi": {
+   "title": "Nàng công chúa và hạt đậu · Tiếng Việt",
+   "collection": "fairy-tales",
+   "collectionName": "Fairy Tales & Myths",
+   "price": 5
+  },
+  "fairy-tales/the-princess-and-the-pea-zh": {
+   "title": "豌豆公主 · 中文",
+   "collection": "fairy-tales",
+   "collectionName": "Fairy Tales & Myths",
+   "price": 5
+  },
+  "fairy-tales/the-princess-and-the-pea-ko": {
+   "title": "공주와 완두콩 · 한국어",
+   "collection": "fairy-tales",
+   "collectionName": "Fairy Tales & Myths",
+   "price": 5
+  },
+  "fairy-tales/the-princess-and-the-pea-ru": {
+   "title": "Принцесса на горошине · Русский",
+   "collection": "fairy-tales",
+   "collectionName": "Fairy Tales & Myths",
+   "price": 5
+  },
+  "fairy-tales/the-princess-and-the-pea-ar": {
+   "title": "الأميرة وحبة البازلاء · العربية",
+   "collection": "fairy-tales",
+   "collectionName": "Fairy Tales & Myths",
+   "price": 5
+  },
+  "fairy-tales/sleeping-beauty-pt": {
+   "title": "A Bela Adormecida · Português",
+   "collection": "fairy-tales",
+   "collectionName": "Fairy Tales & Myths",
+   "price": 5
+  },
+  "fairy-tales/sleeping-beauty-es": {
+   "title": "La Bella Durmiente · Español",
+   "collection": "fairy-tales",
+   "collectionName": "Fairy Tales & Myths",
+   "price": 5
+  },
+  "fairy-tales/sleeping-beauty-fr": {
+   "title": "La Belle au bois dormant · Français",
+   "collection": "fairy-tales",
+   "collectionName": "Fairy Tales & Myths",
+   "price": 5
+  },
+  "fairy-tales/sleeping-beauty-fil": {
+   "title": "Ang Natutulog na Prinsesa · Tagalog",
+   "collection": "fairy-tales",
+   "collectionName": "Fairy Tales & Myths",
+   "price": 5
+  },
+  "fairy-tales/sleeping-beauty-vi": {
+   "title": "Người đẹp ngủ trong rừng · Tiếng Việt",
+   "collection": "fairy-tales",
+   "collectionName": "Fairy Tales & Myths",
+   "price": 5
+  },
+  "fairy-tales/sleeping-beauty-zh": {
+   "title": "睡美人 · 中文",
+   "collection": "fairy-tales",
+   "collectionName": "Fairy Tales & Myths",
+   "price": 5
+  },
+  "fairy-tales/sleeping-beauty-ko": {
+   "title": "잠자는 숲속의 공주 · 한국어",
+   "collection": "fairy-tales",
+   "collectionName": "Fairy Tales & Myths",
+   "price": 5
+  },
+  "fairy-tales/sleeping-beauty-ru": {
+   "title": "Спящая красавица · Русский",
+   "collection": "fairy-tales",
+   "collectionName": "Fairy Tales & Myths",
+   "price": 5
+  },
+  "fairy-tales/sleeping-beauty-ar": {
+   "title": "الأميرة النائمة · العربية",
+   "collection": "fairy-tales",
+   "collectionName": "Fairy Tales & Myths",
+   "price": 5
+  },
+  "fairy-tales/jack-and-the-beanstalk-pt": {
+   "title": "João e o pé de feijão · Português",
+   "collection": "fairy-tales",
+   "collectionName": "Fairy Tales & Myths",
+   "price": 5
+  },
+  "fairy-tales/jack-and-the-beanstalk-es": {
+   "title": "Juan y las habichuelas mágicas · Español",
+   "collection": "fairy-tales",
+   "collectionName": "Fairy Tales & Myths",
+   "price": 5
+  },
+  "fairy-tales/jack-and-the-beanstalk-fr": {
+   "title": "Jack et le haricot magique · Français",
+   "collection": "fairy-tales",
+   "collectionName": "Fairy Tales & Myths",
+   "price": 5
+  },
+  "fairy-tales/jack-and-the-beanstalk-fil": {
+   "title": "Si jack at ang puno ng bitsuwelas · Tagalog",
+   "collection": "fairy-tales",
+   "collectionName": "Fairy Tales & Myths",
+   "price": 5
+  },
+  "fairy-tales/jack-and-the-beanstalk-vi": {
+   "title": "Jack và cây đậu thần · Tiếng Việt",
+   "collection": "fairy-tales",
+   "collectionName": "Fairy Tales & Myths",
+   "price": 5
+  },
+  "fairy-tales/jack-and-the-beanstalk-zh": {
+   "title": "杰克与魔豆 · 中文",
+   "collection": "fairy-tales",
+   "collectionName": "Fairy Tales & Myths",
+   "price": 5
+  },
+  "fairy-tales/jack-and-the-beanstalk-ko": {
+   "title": "잭과 콩나무 · 한국어",
+   "collection": "fairy-tales",
+   "collectionName": "Fairy Tales & Myths",
+   "price": 5
+  },
+  "fairy-tales/jack-and-the-beanstalk-ru": {
+   "title": "Джек и бобовый стебель · Русский",
+   "collection": "fairy-tales",
+   "collectionName": "Fairy Tales & Myths",
+   "price": 5
+  },
+  "fairy-tales/jack-and-the-beanstalk-ar": {
+   "title": "جاك وشجرة الفاصولياء · العربية",
+   "collection": "fairy-tales",
+   "collectionName": "Fairy Tales & Myths",
+   "price": 5
+  },
+  "fairy-tales/snow-white-pt": {
+   "title": "Branca de Neve · Português",
+   "collection": "fairy-tales",
+   "collectionName": "Fairy Tales & Myths",
+   "price": 5
+  },
+  "fairy-tales/snow-white-es": {
+   "title": "Blancanieves · Español",
+   "collection": "fairy-tales",
+   "collectionName": "Fairy Tales & Myths",
+   "price": 5
+  },
+  "fairy-tales/snow-white-fr": {
+   "title": "Blanche-Neige · Français",
+   "collection": "fairy-tales",
+   "collectionName": "Fairy Tales & Myths",
+   "price": 5
+  },
+  "fairy-tales/snow-white-fil": {
+   "title": "Snow White · Tagalog",
+   "collection": "fairy-tales",
+   "collectionName": "Fairy Tales & Myths",
+   "price": 5
+  },
+  "fairy-tales/snow-white-vi": {
+   "title": "Bạch Tuyết · Tiếng Việt",
+   "collection": "fairy-tales",
+   "collectionName": "Fairy Tales & Myths",
+   "price": 5
+  },
+  "fairy-tales/snow-white-zh": {
+   "title": "白雪公主 · 中文",
+   "collection": "fairy-tales",
+   "collectionName": "Fairy Tales & Myths",
+   "price": 5
+  },
+  "fairy-tales/snow-white-ko": {
+   "title": "백설공주 · 한국어",
+   "collection": "fairy-tales",
+   "collectionName": "Fairy Tales & Myths",
+   "price": 5
+  },
+  "fairy-tales/snow-white-ru": {
+   "title": "Белоснежка · Русский",
+   "collection": "fairy-tales",
+   "collectionName": "Fairy Tales & Myths",
+   "price": 5
+  },
+  "fairy-tales/snow-white-ar": {
+   "title": "بياض الثلج · العربية",
+   "collection": "fairy-tales",
+   "collectionName": "Fairy Tales & Myths",
+   "price": 5
+  },
   "wise-words/carpe-diem": {
    "title": "Carpe Diem",
    "collection": "wise-words",
@@ -8498,6 +13250,492 @@
   },
   "wise-words/well-done": {
    "title": "Well Done Is Better Than Well Said",
+   "collection": "wise-words",
+   "collectionName": "Wise Words",
+   "price": 5
+  },
+  "wise-words/carpe-diem-pt": {
+   "title": "Aproveite o dia · Português",
+   "collection": "wise-words",
+   "collectionName": "Wise Words",
+   "price": 5
+  },
+  "wise-words/carpe-diem-es": {
+   "title": "Aprovecha el día · Español",
+   "collection": "wise-words",
+   "collectionName": "Wise Words",
+   "price": 5
+  },
+  "wise-words/carpe-diem-fr": {
+   "title": "Cueille le jour · Français",
+   "collection": "wise-words",
+   "collectionName": "Wise Words",
+   "price": 5
+  },
+  "wise-words/carpe-diem-fil": {
+   "title": "Samantalahin ang araw · Tagalog",
+   "collection": "wise-words",
+   "collectionName": "Wise Words",
+   "price": 5
+  },
+  "wise-words/carpe-diem-vi": {
+   "title": "Hãy sống trọn hôm nay · Tiếng Việt",
+   "collection": "wise-words",
+   "collectionName": "Wise Words",
+   "price": 5
+  },
+  "wise-words/carpe-diem-zh": {
+   "title": "把握今天 · 中文",
+   "collection": "wise-words",
+   "collectionName": "Wise Words",
+   "price": 5
+  },
+  "wise-words/carpe-diem-ko": {
+   "title": "오늘을 즐겨라 · 한국어",
+   "collection": "wise-words",
+   "collectionName": "Wise Words",
+   "price": 5
+  },
+  "wise-words/carpe-diem-ru": {
+   "title": "Лови момент · Русский",
+   "collection": "wise-words",
+   "collectionName": "Wise Words",
+   "price": 5
+  },
+  "wise-words/carpe-diem-ar": {
+   "title": "اغتنم اليوم · العربية",
+   "collection": "wise-words",
+   "collectionName": "Wise Words",
+   "price": 5
+  },
+  "wise-words/a-single-step-pt": {
+   "title": "Uma jornada de mil milhas · Português",
+   "collection": "wise-words",
+   "collectionName": "Wise Words",
+   "price": 5
+  },
+  "wise-words/a-single-step-es": {
+   "title": "Un viaje de mil millas · Español",
+   "collection": "wise-words",
+   "collectionName": "Wise Words",
+   "price": 5
+  },
+  "wise-words/a-single-step-fr": {
+   "title": "Un voyage de mille lieues · Français",
+   "collection": "wise-words",
+   "collectionName": "Wise Words",
+   "price": 5
+  },
+  "wise-words/a-single-step-fil": {
+   "title": "Ang paglalakbay na sanlibong milya · Tagalog",
+   "collection": "wise-words",
+   "collectionName": "Wise Words",
+   "price": 5
+  },
+  "wise-words/a-single-step-vi": {
+   "title": "Hành trình vạn dặm · Tiếng Việt",
+   "collection": "wise-words",
+   "collectionName": "Wise Words",
+   "price": 5
+  },
+  "wise-words/a-single-step-zh": {
+   "title": "千里之行 · 中文",
+   "collection": "wise-words",
+   "collectionName": "Wise Words",
+   "price": 5
+  },
+  "wise-words/a-single-step-ko": {
+   "title": "천 리 길도 · 한국어",
+   "collection": "wise-words",
+   "collectionName": "Wise Words",
+   "price": 5
+  },
+  "wise-words/a-single-step-ru": {
+   "title": "Путь в тысячу ли · Русский",
+   "collection": "wise-words",
+   "collectionName": "Wise Words",
+   "price": 5
+  },
+  "wise-words/a-single-step-ar": {
+   "title": "رحلة الألف ميل · العربية",
+   "collection": "wise-words",
+   "collectionName": "Wise Words",
+   "price": 5
+  },
+  "wise-words/per-aspera-ad-astra-pt": {
+   "title": "Através das dificuldades até as estrelas · Português",
+   "collection": "wise-words",
+   "collectionName": "Wise Words",
+   "price": 5
+  },
+  "wise-words/per-aspera-ad-astra-es": {
+   "title": "A través de las dificultades hasta las estrellas · Español",
+   "collection": "wise-words",
+   "collectionName": "Wise Words",
+   "price": 5
+  },
+  "wise-words/per-aspera-ad-astra-fr": {
+   "title": "Par les épreuves jusqu'aux étoiles · Français",
+   "collection": "wise-words",
+   "collectionName": "Wise Words",
+   "price": 5
+  },
+  "wise-words/per-aspera-ad-astra-fil": {
+   "title": "Sa gitna ng hirap patungo sa mga bituin · Tagalog",
+   "collection": "wise-words",
+   "collectionName": "Wise Words",
+   "price": 5
+  },
+  "wise-words/per-aspera-ad-astra-vi": {
+   "title": "Vượt gian nan đến các vì sao · Tiếng Việt",
+   "collection": "wise-words",
+   "collectionName": "Wise Words",
+   "price": 5
+  },
+  "wise-words/per-aspera-ad-astra-zh": {
+   "title": "历经艰险，终达星辰 · 中文",
+   "collection": "wise-words",
+   "collectionName": "Wise Words",
+   "price": 5
+  },
+  "wise-words/per-aspera-ad-astra-ko": {
+   "title": "역경을 넘어 별을 향해 · 한국어",
+   "collection": "wise-words",
+   "collectionName": "Wise Words",
+   "price": 5
+  },
+  "wise-words/per-aspera-ad-astra-ru": {
+   "title": "Через тернии к звёздам · Русский",
+   "collection": "wise-words",
+   "collectionName": "Wise Words",
+   "price": 5
+  },
+  "wise-words/per-aspera-ad-astra-ar": {
+   "title": "عبر المشقات إلى النجوم · العربية",
+   "collection": "wise-words",
+   "collectionName": "Wise Words",
+   "price": 5
+  },
+  "wise-words/such-stuff-as-dreams-pt": {
+   "title": "Somos feitos da mesma matéria que os sonhos · Português",
+   "collection": "wise-words",
+   "collectionName": "Wise Words",
+   "price": 5
+  },
+  "wise-words/such-stuff-as-dreams-es": {
+   "title": "Estamos hechos de la misma materia que los sueños · Español",
+   "collection": "wise-words",
+   "collectionName": "Wise Words",
+   "price": 5
+  },
+  "wise-words/such-stuff-as-dreams-fr": {
+   "title": "Nous sommes de l'étoffe dont sont faits les rêves · Français",
+   "collection": "wise-words",
+   "collectionName": "Wise Words",
+   "price": 5
+  },
+  "wise-words/such-stuff-as-dreams-fil": {
+   "title": "Tayo ay gawa sa bagay na gaya ng mga panaginip · Tagalog",
+   "collection": "wise-words",
+   "collectionName": "Wise Words",
+   "price": 5
+  },
+  "wise-words/such-stuff-as-dreams-vi": {
+   "title": "Chúng ta được làm nên từ chất liệu của giấc mơ · Tiếng Việt",
+   "collection": "wise-words",
+   "collectionName": "Wise Words",
+   "price": 5
+  },
+  "wise-words/such-stuff-as-dreams-zh": {
+   "title": "我们都是梦织成的 · 中文",
+   "collection": "wise-words",
+   "collectionName": "Wise Words",
+   "price": 5
+  },
+  "wise-words/such-stuff-as-dreams-ko": {
+   "title": "우리는 꿈과 같은 재료로 만들어졌다 · 한국어",
+   "collection": "wise-words",
+   "collectionName": "Wise Words",
+   "price": 5
+  },
+  "wise-words/such-stuff-as-dreams-ru": {
+   "title": "Мы созданы из вещества того же, что и сны · Русский",
+   "collection": "wise-words",
+   "collectionName": "Wise Words",
+   "price": 5
+  },
+  "wise-words/such-stuff-as-dreams-ar": {
+   "title": "نحن مصنوعون من مادة الأحلام · العربية",
+   "collection": "wise-words",
+   "collectionName": "Wise Words",
+   "price": 5
+  },
+  "wise-words/to-thine-own-self-be-true-pt": {
+   "title": "Sê fiel a ti mesmo · Português",
+   "collection": "wise-words",
+   "collectionName": "Wise Words",
+   "price": 5
+  },
+  "wise-words/to-thine-own-self-be-true-es": {
+   "title": "Sé fiel a ti mismo · Español",
+   "collection": "wise-words",
+   "collectionName": "Wise Words",
+   "price": 5
+  },
+  "wise-words/to-thine-own-self-be-true-fr": {
+   "title": "Sois fidèle à toi-même · Français",
+   "collection": "wise-words",
+   "collectionName": "Wise Words",
+   "price": 5
+  },
+  "wise-words/to-thine-own-self-be-true-fil": {
+   "title": "Maging tapat sa iyong sarili · Tagalog",
+   "collection": "wise-words",
+   "collectionName": "Wise Words",
+   "price": 5
+  },
+  "wise-words/to-thine-own-self-be-true-vi": {
+   "title": "Hãy thật lòng với chính mình · Tiếng Việt",
+   "collection": "wise-words",
+   "collectionName": "Wise Words",
+   "price": 5
+  },
+  "wise-words/to-thine-own-self-be-true-zh": {
+   "title": "对你自己忠实 · 中文",
+   "collection": "wise-words",
+   "collectionName": "Wise Words",
+   "price": 5
+  },
+  "wise-words/to-thine-own-self-be-true-ko": {
+   "title": "너 자신에게 진실하라 · 한국어",
+   "collection": "wise-words",
+   "collectionName": "Wise Words",
+   "price": 5
+  },
+  "wise-words/to-thine-own-self-be-true-ru": {
+   "title": "Будь верен самому себе · Русский",
+   "collection": "wise-words",
+   "collectionName": "Wise Words",
+   "price": 5
+  },
+  "wise-words/to-thine-own-self-be-true-ar": {
+   "title": "كن صادقًا مع نفسك · العربية",
+   "collection": "wise-words",
+   "collectionName": "Wise Words",
+   "price": 5
+  },
+  "wise-words/know-thyself-pt": {
+   "title": "Conhece-te a ti mesmo · Português",
+   "collection": "wise-words",
+   "collectionName": "Wise Words",
+   "price": 5
+  },
+  "wise-words/know-thyself-es": {
+   "title": "Conócete a ti mismo · Español",
+   "collection": "wise-words",
+   "collectionName": "Wise Words",
+   "price": 5
+  },
+  "wise-words/know-thyself-fr": {
+   "title": "Connais-toi toi-même · Français",
+   "collection": "wise-words",
+   "collectionName": "Wise Words",
+   "price": 5
+  },
+  "wise-words/know-thyself-fil": {
+   "title": "Kilalanin ang sarili · Tagalog",
+   "collection": "wise-words",
+   "collectionName": "Wise Words",
+   "price": 5
+  },
+  "wise-words/know-thyself-vi": {
+   "title": "Hãy biết mình · Tiếng Việt",
+   "collection": "wise-words",
+   "collectionName": "Wise Words",
+   "price": 5
+  },
+  "wise-words/know-thyself-zh": {
+   "title": "认识你自己 · 中文",
+   "collection": "wise-words",
+   "collectionName": "Wise Words",
+   "price": 5
+  },
+  "wise-words/know-thyself-ko": {
+   "title": "너 자신을 알라 · 한국어",
+   "collection": "wise-words",
+   "collectionName": "Wise Words",
+   "price": 5
+  },
+  "wise-words/know-thyself-ru": {
+   "title": "Познай себя · Русский",
+   "collection": "wise-words",
+   "collectionName": "Wise Words",
+   "price": 5
+  },
+  "wise-words/know-thyself-ar": {
+   "title": "اعرف نفسك · العربية",
+   "collection": "wise-words",
+   "collectionName": "Wise Words",
+   "price": 5
+  },
+  "wise-words/the-unexamined-life-pt": {
+   "title": "Uma vida sem reflexão · Português",
+   "collection": "wise-words",
+   "collectionName": "Wise Words",
+   "price": 5
+  },
+  "wise-words/the-unexamined-life-es": {
+   "title": "Una vida sin examen · Español",
+   "collection": "wise-words",
+   "collectionName": "Wise Words",
+   "price": 5
+  },
+  "wise-words/the-unexamined-life-fr": {
+   "title": "Une vie sans examen · Français",
+   "collection": "wise-words",
+   "collectionName": "Wise Words",
+   "price": 5
+  },
+  "wise-words/the-unexamined-life-fil": {
+   "title": "Ang buhay na hindi sinusuri · Tagalog",
+   "collection": "wise-words",
+   "collectionName": "Wise Words",
+   "price": 5
+  },
+  "wise-words/the-unexamined-life-vi": {
+   "title": "Một cuộc đời không tự vấn · Tiếng Việt",
+   "collection": "wise-words",
+   "collectionName": "Wise Words",
+   "price": 5
+  },
+  "wise-words/the-unexamined-life-zh": {
+   "title": "未经审视的人生 · 中文",
+   "collection": "wise-words",
+   "collectionName": "Wise Words",
+   "price": 5
+  },
+  "wise-words/the-unexamined-life-ko": {
+   "title": "성찰하지 않는 삶은 · 한국어",
+   "collection": "wise-words",
+   "collectionName": "Wise Words",
+   "price": 5
+  },
+  "wise-words/the-unexamined-life-ru": {
+   "title": "Жизнь без исследования · Русский",
+   "collection": "wise-words",
+   "collectionName": "Wise Words",
+   "price": 5
+  },
+  "wise-words/the-unexamined-life-ar": {
+   "title": "الحياة التي لا تُختبر · العربية",
+   "collection": "wise-words",
+   "collectionName": "Wise Words",
+   "price": 5
+  },
+  "wise-words/omnia-vincit-amor-pt": {
+   "title": "O amor vence tudo · Português",
+   "collection": "wise-words",
+   "collectionName": "Wise Words",
+   "price": 5
+  },
+  "wise-words/omnia-vincit-amor-es": {
+   "title": "El amor lo vence todo · Español",
+   "collection": "wise-words",
+   "collectionName": "Wise Words",
+   "price": 5
+  },
+  "wise-words/omnia-vincit-amor-fr": {
+   "title": "L'amour triomphe de tout · Français",
+   "collection": "wise-words",
+   "collectionName": "Wise Words",
+   "price": 5
+  },
+  "wise-words/omnia-vincit-amor-fil": {
+   "title": "Nananaig ang pag-ibig sa lahat · Tagalog",
+   "collection": "wise-words",
+   "collectionName": "Wise Words",
+   "price": 5
+  },
+  "wise-words/omnia-vincit-amor-vi": {
+   "title": "Tình yêu chinh phục tất cả · Tiếng Việt",
+   "collection": "wise-words",
+   "collectionName": "Wise Words",
+   "price": 5
+  },
+  "wise-words/omnia-vincit-amor-zh": {
+   "title": "爱征服一切 · 中文",
+   "collection": "wise-words",
+   "collectionName": "Wise Words",
+   "price": 5
+  },
+  "wise-words/omnia-vincit-amor-ko": {
+   "title": "사랑은 모든 것을 이긴다 · 한국어",
+   "collection": "wise-words",
+   "collectionName": "Wise Words",
+   "price": 5
+  },
+  "wise-words/omnia-vincit-amor-ru": {
+   "title": "Любовь побеждает всё · Русский",
+   "collection": "wise-words",
+   "collectionName": "Wise Words",
+   "price": 5
+  },
+  "wise-words/omnia-vincit-amor-ar": {
+   "title": "الحب ينتصر على كل شيء · العربية",
+   "collection": "wise-words",
+   "collectionName": "Wise Words",
+   "price": 5
+  },
+  "wise-words/philosophy-begins-in-wonder-pt": {
+   "title": "A filosofia começa no espanto · Português",
+   "collection": "wise-words",
+   "collectionName": "Wise Words",
+   "price": 5
+  },
+  "wise-words/philosophy-begins-in-wonder-es": {
+   "title": "La filosofía empieza en el asombro · Español",
+   "collection": "wise-words",
+   "collectionName": "Wise Words",
+   "price": 5
+  },
+  "wise-words/philosophy-begins-in-wonder-fr": {
+   "title": "La philosophie commence dans l'étonnement · Français",
+   "collection": "wise-words",
+   "collectionName": "Wise Words",
+   "price": 5
+  },
+  "wise-words/philosophy-begins-in-wonder-fil": {
+   "title": "Ang pilosopiya ay nagsisimula sa pagkamangha · Tagalog",
+   "collection": "wise-words",
+   "collectionName": "Wise Words",
+   "price": 5
+  },
+  "wise-words/philosophy-begins-in-wonder-vi": {
+   "title": "Triết học bắt đầu từ sự kinh ngạc · Tiếng Việt",
+   "collection": "wise-words",
+   "collectionName": "Wise Words",
+   "price": 5
+  },
+  "wise-words/philosophy-begins-in-wonder-zh": {
+   "title": "哲学始于惊奇 · 中文",
+   "collection": "wise-words",
+   "collectionName": "Wise Words",
+   "price": 5
+  },
+  "wise-words/philosophy-begins-in-wonder-ko": {
+   "title": "철학은 경이에서 시작된다 · 한국어",
+   "collection": "wise-words",
+   "collectionName": "Wise Words",
+   "price": 5
+  },
+  "wise-words/philosophy-begins-in-wonder-ru": {
+   "title": "Философия начинается с удивления · Русский",
+   "collection": "wise-words",
+   "collectionName": "Wise Words",
+   "price": 5
+  },
+  "wise-words/philosophy-begins-in-wonder-ar": {
+   "title": "الفلسفة تبدأ بالدهشة · العربية",
    "collection": "wise-words",
    "collectionName": "Wise Words",
    "price": 5

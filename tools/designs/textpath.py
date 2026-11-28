@@ -256,6 +256,30 @@ def _bidi_runs(s):
     return res
 
 
+_MIRROR = str.maketrans("()«»[]{}<>", ")(»«][}{><")
+
+
+def _split_uncovered(runs, font):
+    """Punctuation the Arabic font doesn't have («», –, …, ·, brackets) becomes its own run, drawn in a font that has it."""
+    cm = _cmap(font)
+    out = []
+    for r in runs:
+        if _LTR_RUN.fullmatch(r) or not r.strip():
+            out.append(r)
+            continue
+        cur, bad = "", None
+        for ch in r:
+            b = ord(ch) not in cm and not ch.isspace()
+            if cur and b != bad:
+                out.append(cur)
+                cur = ""
+            cur += ch
+            bad = b
+        if cur:
+            out.append(cur)
+    return out
+
+
 def _rtl(s, name):
     return resolve(s, name) in ("arabic", "hebrew")
 
@@ -264,14 +288,21 @@ def measure(s, name, size, ls=0, wght=None):  # noqa: F811
     if not _rtl(s, name):
         return _one_measure(s, name, size, ls, wght)
     r = resolve(s, name)
-    return sum(_one_measure(run, r, size, 0, None) for run in _bidi_runs(s))
+    return sum(_one_measure(_rtl_run(run, r), r, size, 0, None) for run in _split_uncovered(_bidi_runs(s), r))
+
+
+def _rtl_run(run, font):
+    """A run inside right-to-left text: brackets and quotes that aren't in the font are mirrored, as a browser would."""
+    if _LTR_RUN.fullmatch(run) or all(ord(c) in _cmap(font) for c in run):
+        return run
+    return run.translate(_MIRROR)
 
 
 def path(s, x, y, name, size, fill, anchor="middle", ls=0, wght=None, extra=""):  # noqa: F811
     if not _rtl(s, name):
         return _one_path(s, x, y, name, size, fill, anchor, ls, wght, extra)
     r = resolve(s, name)
-    runs = _bidi_runs(s)[::-1]          # visual order, left to right
+    runs = [_rtl_run(x, r) for x in _split_uncovered(_bidi_runs(s), r)][::-1]   # visual order, left to right
     ws = [_one_measure(run, r, size, 0, None) for run in runs]
     total = sum(ws)
     cx = x - total / 2 if anchor == "middle" else (x - total if anchor == "end" else x)

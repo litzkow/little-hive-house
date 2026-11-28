@@ -27,7 +27,7 @@ def _title(mod, slug, lang, english):
     if lines:
         T = S.table(mod.__name__.split(".")[-1].replace("_", "-"), slug)
         parts = [S.translate(T, l, lang) or l for l in lines]
-        t = ("" if lang == "zh" else " ").join(p.strip() for p in parts)
+        t = ("" if lang == "zh" else " ").join(p.strip() for p in parts).strip(" ,.:;，。、：“”«»\"")
         t = t[:1].upper() + t[1:] if lang not in ("zh", "ko", "ar") else t
         letters = [c for c in t if c.isalpha()]
         if letters and all(c.isupper() for c in letters) and lang not in ("zh", "ko", "ar"):

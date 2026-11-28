@@ -12,5 +12,8 @@ def make(rows):
         key = " ".join(html.unescape(r[0]).replace("’", "'").split()).casefold()
         # "BEACH" and "beach" are the same key: if two designs need different words, one goes in D (by design)
         assert key not in out, f"twice in the table: {r[0]!r}"
-        out[key] = dict(zip(LANGS, r[1:]))
+        e = dict(zip(LANGS, r[1:]))
+        if e.get("ar"):   # quotes, brackets and ellipses don't sit right in a right-to-left line drawn as paths: plain text reads best
+            e["ar"] = " ".join(e["ar"].translate(str.maketrans("", "", "«»()…“”")).split())
+        out[key] = e
     return out
