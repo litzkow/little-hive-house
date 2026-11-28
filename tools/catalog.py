@@ -525,3 +525,7 @@ for _arch in ALL_COLLECTIONS:
 COLLECTIONS.extend(MORE_COLLECTIONS)
 MORE_COLLECTIONS = []
 GROUPS[0]["children"] = list(HERITAGE_ALL)
+
+# Nov 2026: the designs with words, in every site language (tools/design_langs.py)
+import design_langs as _dl  # noqa: E402
+_dl.apply(COLLECTIONS, ALL_COLLECTIONS)

@@ -53,18 +53,29 @@ DECOR_JS = "[" + ",".join(f"[{a},{b},'{c}']" for a, b, c in DECOR) + "]"
 
 BY_SLUG = {c["slug"]: c for c in COLLECTIONS}
 CUR = ' aria-current="page"'
+def base_order(c):
+    """The designs of a collection, each once: the same design in other languages isn't another design."""
+    langs = c.get("langs") or {}
+    return [s for s in c["order"] if langs.get(s, "en") == "en"]
+
+
+def with_versions(c, bases):
+    """These designs and, right after each, the same design in the other languages."""
+    alt = c.get("alt") or {}
+    out = []
+    for s in bases:
+        out += list(alt[s].values()) if s in alt else [s]
+    return out
+
+
 def count(c):
-    """Every design of a collection: the first ones and the ones behind "See more"."""
-    return len(c["order"]) + len(more_of(c))
-
-
-def n_langs(c):
-    return len(set(c["langs"].values())) if c.get("langs") else 1
+    """Every design of a collection: the first ones and the ones behind "See more" (each design once, not per language)."""
+    return len(base_order(c)) + len(more_of(c))
 
 
 def shown_count(c):
-    """What a visitor sees: a Faith collection shows one language at a time (each design is drawn in every language)."""
-    return count(c) // n_langs(c)
+    """What a visitor sees: one language at a time."""
+    return count(c)
 
 
 # the languages a Faith magnet is drawn in, each in its own name (the same 10 as the site)
@@ -391,7 +402,8 @@ def product(pg, col, slug, show_col=True, more=False):
     search = E(f'{t} {col["name"]} {col["tag"]}'.lower())
     extra = " data-more hidden" if more else ""
     if col.get("langs"):
-        extra += f' data-mlang="{col["langs"][slug]}"'
+        if slug in col["langs"]:   # designs without words are the same in every language: always shown
+            extra += f' data-mlang="{col["langs"][slug]}"'
     return f"""<li class="product" data-collection="{col["slug"]}" data-search="{search}"{extra}>
   <button type="button" class="product-art" data-view aria-label="See {E(t)} larger">{pg.svg(col["slug"], slug)}</button>
   <div class="product-info">
@@ -418,7 +430,7 @@ def col_card(pg, col):
         # three magnets in the fan even when the group has only two collections: take turns between them
         picks, depth = [], 0
         while len(picks) < 3 and depth < 3:
-            picks += [(k["slug"], k["order"][depth]) for k in kids if depth < len(k["order"])]
+            picks += [(k["slug"], base_order(k)[depth]) for k in kids if depth < len(base_order(k))]
             depth += 1
         fan = "".join(f'<span class="m">{pg.svg(c, sl, cls="fan-svg")}</span>' for c, sl in picks[:3])
         n = sum(shown_count(k) for k in kids)
@@ -1176,7 +1188,7 @@ def page_products():
         k = title_for(c, x).lower()
         TITLE_COUNT[k] = TITLE_COUNT.get(k, 0) + 1
     for c, x in live:
-        sib = [y for y in by_col[c["slug"]][1] if y != x and (not c.get("langs") or c["langs"][y] == c["langs"][x])]
+        sib = [y for y in by_col[c["slug"]][1] if y != x and (not c.get("langs") or c["langs"].get(y, "en") == c["langs"].get(x, "en"))]
         page_product(c, x, sib[:8])
     keep = {f'{c["slug"]}/{x}.html' for c, x in live}
     base = ROOT / "m"
@@ -1346,7 +1358,7 @@ def page_group(g):
     cards += "\n" + "\n".join(col_card(pg, k).replace("<li", "<li data-more hidden", 1) for k in extra_kids)
     rows = []
     for k in kids:
-        items = "\n".join(product(pg, k, s, show_col=False) for s in k["order"][:8 * n_langs(k)])
+        items = "\n".join(product(pg, k, s, show_col=False) for s in with_versions(k, base_order(k)[:8]))
         rows.append(f"""  <section class="tight">
     <div class="wrap">
       <div class="section-head">

@@ -10,6 +10,8 @@ from fontTools.ttLib import TTFont
 
 FONTS = pathlib.Path(__file__).resolve().parents[1] / "fonts"
 FILES = {
+    "anton": "Anton-Regular.ttf",
+    "mono": "DMMono-Medium.ttf",
     "cinzel": "Cinzel[wght].ttf",
     "playfair": "PlayfairDisplay-Italic[wght].ttf",
     "cormorant": "CormorantGaramond-SemiBoldItalic.ttf",
@@ -168,7 +170,7 @@ _cjk_measure, _cjk_path = None, None
 FALLBACK = {
     "cinzel": ["notoserif"], "dmserif": ["notoserif"], "playfair": ["notoserif-it"], "cormorant": ["notoserif-it", "playfair"],
     "jost": ["josefin", "notoserif"], "josefin": ["jost", "notoserif"], "dancing": ["caveat", "marck", "notoserif-it"],
-    "caveat": ["dancing", "notoserif-it"], "bebas": ["oswald"], "anton": ["oswald"],
+    "caveat": ["dancing", "notoserif-it"], "bebas": ["oswald"], "anton": ["oswald"], "mono": ["jost", "notoserif"],
 }
 
 
