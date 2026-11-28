@@ -32,7 +32,7 @@ def group_kids(g):
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 DESIGNS = ROOT / "designs"
-VERSION = "69"
+VERSION = "70"
 E = html.escape
 
 FONTS = ("https://fonts.googleapis.com/css2?family=Anton&family=Bebas+Neue&family=Cinzel:wght@500;600"
@@ -324,8 +324,29 @@ def header(pg, active):
 
 
 def tabs_links(pg, active):
+    faith = next((g for g in GROUPS if g["slug"] == "faith"), None)
+    if faith and active in faith["children"]:
+        # inside Faith the tabs are the faiths (Thiago, Nov 2026: they belong under Faith, not among the other collections)
+        kids = group_kids(faith)
+        items = [f'<a class="tab" href="{pg.p}collections/faith.html">All of Faith <small>{sum(shown_count(k) for k in kids)}</small></a>']
+        for c in kids:
+            cur = ' aria-current="page"' if c["slug"] == active else ""
+            items.append(f'<a class="tab" href="{pg.p}collections/{c["slug"]}.html"{cur}>{E(c["name"])} <small>{shown_count(c)}</small></a>')
+        return f"""<div class="tabs-bar">
+  <nav class="wrap tabs" aria-label="Faith collections">
+    {chr(10).join("    " + i for i in items).strip()}
+  </nav>
+</div>
+"""
     items = [f'<a class="tab" href="{pg.p}shop.html"{CUR if active == "all" else ""}>All <small>{TOTAL_TEXT}</small></a>']
+    faith_done = False
     for c in COLLECTIONS:
+        if faith and c["slug"] in faith["children"]:
+            if not faith_done:
+                faith_done = True
+                cur = ' aria-current="page"' if active == "faith" else ""
+                items.append(f'<a class="tab" href="{pg.p}collections/faith.html"{cur}>Faith <small>{sum(shown_count(k) for k in group_kids(faith))}</small></a>')
+            continue
         cur = ' aria-current="page"' if c["slug"] == active else ""
         items.append(f'<a class="tab"{season_attr(c)} href="{pg.p}collections/{c["slug"]}.html"{cur}>{E(c["name"])} <small>{shown_count(c)}</small></a>')
     return f"""<div class="tabs-bar">
@@ -338,7 +359,14 @@ def tabs_links(pg, active):
 
 def tabs_filters():
     items = [f'<button type="button" class="tab" data-filter="all" aria-pressed="true">All <small>{TOTAL_TEXT}</small></button>']
+    faith_done = False
     for c in COLLECTIONS:
+        if c["slug"].startswith("faith-"):
+            if not faith_done:   # one Faith filter for all the faiths (site.js matches faith-*)
+                faith_done = True
+                n = sum(shown_count(k) for k in COLLECTIONS if k["slug"].startswith("faith-"))
+                items.append(f'<button type="button" class="tab" data-filter="faith" aria-pressed="false">Faith <small>{n}</small></button>')
+            continue
         items.append(f'<button type="button" class="tab" data-filter="{c["slug"]}" aria-pressed="false">{E(c["name"])} <small>{count(c)}</small></button>')
     return f"""<div class="tabs-bar">
   <div class="wrap tabs" role="group" aria-label="Filter by collection">

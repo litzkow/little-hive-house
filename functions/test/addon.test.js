@@ -103,3 +103,14 @@ test("the owners open it on one order, by number", async () => {
   assert.equal(r.addOn.priceAt, FRIDAY);
   assert.equal(db.get("orders/o1").addOn.allowed, true);
 });
+
+test("a signed-in customer's open order is found by itself (the cart offers adding to it)", async () => {
+  const { A, db } = setup();
+  db.docs.set("orders/o1", { ...db.get("orders/o1"), uid: "u1" });
+  const me = { uid: "u1", token: { email: "camila@example.com", email_verified: true, firebase: { sign_in_provider: "password" } } };
+  const r = await A.addOnMine({}, me);
+  assert.equal(r.order.number, "LHH-1023");
+  assert.equal(r.order.sale.pct, 30);
+  const other = { uid: "u2", token: { email: "x@example.com", email_verified: true, firebase: { sign_in_provider: "password" } } };
+  assert.equal((await A.addOnMine({}, other)).order, null);
+});

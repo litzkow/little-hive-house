@@ -461,7 +461,7 @@ window.LHH_LOCALE = { en: 'en-US', es: 'es-US', pt: 'pt-BR', zh: 'zh-CN', fil: '
       var term = (q.value || '').trim().toLowerCase();
       var shown = 0;
       items.forEach(function (it) {
-        var match = (current === 'all' || it.getAttribute('data-collection') === current) &&
+        var match = (current === 'all' || it.getAttribute('data-collection') === current || (current === 'faith' && /^faith-/.test(it.getAttribute('data-collection') || ''))) &&
                     (!term || it.getAttribute('data-search').indexOf(term) !== -1);
         /* the rest wait behind "See more" only on the full list: a collection or a search shows everything */
         var ok = match && (expanded || !!term || current !== 'all' || !it.hasAttribute('data-more'));

@@ -13,6 +13,7 @@
      for one amount and shipping still charges it once (payments.js captureOrder is unchanged). If the customer leaves
      the Checkout, nothing changes.
 
+   addOnMine() -> {order: {id, number, until, sale} | null}   the signed-in customer's open order (the cart offers it)
    addOnStatus({number, email} | {id}) -> {allowed, reason, number, until, sale}
    addOnQuote({...order, cart}) -> {pricing: {goods, sale}, lines}
    addOnCheckout({...order, cart, lang}) -> {url}
@@ -82,6 +83,19 @@ async function addOnStatus(data, auth) {
   const priced = reason ? null : priceCart([{ kind: "design", id: "places/new-york", qty: 1 }], loadCatalog(), priceAtOf(order));
   const sale = priced && priced.totals.sale ? { name: priced.totals.sale.name, pct: priced.totals.sale.pct || 0 } : null;
   return { allowed: !reason, reason, number: order.number, until: (order.addOn && order.addOn.until) || null, sale };
+}
+
+/** Signed-in customer: their order that is open for adding right now, if any (the cart offers it by itself). */
+async function addOnMine(data, auth) {
+  U.requireAccount(auth);
+  const mine = await require("./customer").findMine(auth);
+  for (const { id, data: o } of mine) {
+    if (blockReason(o)) continue;
+    const priced = priceCart([{ kind: "design", id: "places/new-york", qty: 1 }], loadCatalog(), priceAtOf(o));
+    const sale = priced.totals.sale ? { name: priced.totals.sale.name, pct: priced.totals.sale.pct || 0 } : null;
+    return { order: { id, number: o.number, until: (o.addOn && o.addOn.until) || null, sale } };
+  }
+  return { order: null };
 }
 
 async function addOnQuote(data, auth) {
@@ -240,4 +254,4 @@ async function adminAllowAddOn(data, auth) {
   return { ok: true, number: o.number, addOn };
 }
 
-module.exports = { addOnStatus, addOnQuote, addOnCheckout, completeAddOn, adminAllowAddOn, _internal: { blockReason, quote, priceAtOf } };
+module.exports = { addOnMine, addOnStatus, addOnQuote, addOnCheckout, completeAddOn, adminAllowAddOn, _internal: { blockReason, quote, priceAtOf } };

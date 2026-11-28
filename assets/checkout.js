@@ -191,7 +191,7 @@
     d.textContent = (a.sale ? 'Your ' + a.sale + ' prices are kept for these magnets. ' : '') + 'They ship together with your order, with no extra shipping. Your card is only charged when it ships.';
     var q = document.createElement('p'); q.className = 'addon-quote'; q.setAttribute('aria-live', 'polite');
     var x = document.createElement('button'); x.type = 'button'; x.className = 'linklike addon-cancel'; x.textContent = 'Make a separate order instead';
-    x.addEventListener('click', function () { try { localStorage.removeItem(ADDON_KEY); } catch (e) {} addOnView(); });
+    x.addEventListener('click', function () { try { localStorage.removeItem(ADDON_KEY); sessionStorage.setItem('lhh-addon-no', a.number); } catch (e) {} addOnView(); });
     addBox.append(t, d, q, x);
     var cart = payloadCart();
     if (!cart.length) return;
@@ -204,6 +204,18 @@
   }
   document.addEventListener('lhh:cart', function () { setTimeout(addOnView, 0); });
   addOnView();
+  /* signed in (Safari keeps them signed in): if the owners opened one of their orders for adding, the cart offers it by
+     itself, no link or email needed. "Make a separate order instead" turns it off for this visit. */
+  S.ready().then(function (r) {
+    if (!S.isMember(r.user) || addOn()) return null;
+    return S.call('addOnMine', {}).then(function (res) {
+      var o = res && res.order;
+      var no = null; try { no = sessionStorage.getItem('lhh-addon-no'); } catch (e) {}
+      if (!o || no === o.number) return;
+      try { localStorage.setItem(ADDON_KEY, JSON.stringify({ who: { id: o.id }, number: o.number, until: o.until, sale: o.sale && o.sale.name ? o.sale.name : '', auto: true })); } catch (e) {}
+      addOnView();
+    });
+  }).catch(function () {});
 
   function startAddOn(a, cart) {
     var packs = cart.filter(function (l) { return l.kind === 'custom' && Array.isArray(l.photos) && l.photos.length; });

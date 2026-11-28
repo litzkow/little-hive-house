@@ -62,6 +62,7 @@ exports.swapOrderPhoto = callable("swapOrderPhoto", photoswap, null, { timeoutSe
 exports.removeOrderPhoto = callable("removeOrderPhoto", photoswap, null, { timeoutSeconds: 300, memory: "1GiB" });
 // orderBySession may confirm the payment itself (before the webhook) and then builds the print sheet: give it room
 // the customer adds magnets to an order that's still waiting, when the owners allowed it (addon.js)
+exports.addOnMine = callable("addOnMine", addon);
 exports.addOnStatus = callable("addOnStatus", addon);
 exports.addOnQuote = callable("addOnQuote", addon);
 exports.addOnCheckout = callable("addOnCheckout", addon, null, { timeoutSeconds: 120, memory: "512MiB" });

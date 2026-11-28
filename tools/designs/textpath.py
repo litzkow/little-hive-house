@@ -20,6 +20,11 @@ FILES = {
     "dancing": "DancingScript-SemiBold.ttf",
     "bebas": "BebasNeue-Regular.ttf",
     "gurmukhi": "noto-serif-gurmukhi-700.ttf",
+    # fallbacks with Cyrillic and Vietnamese (Nov 2026, the site in 10 languages)
+    "notoserif": "noto-serif-700-normal.ttf",
+    "notoserif-it": "noto-serif-600-italic.ttf",
+    "oswald": "oswald-600-normal.ttf",
+    "marck": "marck-script-400.ttf",
     "hebrew": "frank-ruhl-libre-hebrew-700-normal.ttf",
     "arabic": "amiri-arabic-700-normal.ttf",
     "deva": "noto-serif-devanagari-devanagari-600-normal.ttf",
@@ -83,7 +88,8 @@ def fit(s, name, size, max_w, ls=0, wght=None):
 @functools.lru_cache(None)
 def _cjk_fonts():
     out = []
-    for f in sorted((FONTS / "cjk").glob("*.ttf")):
+    rank = lambda f: (0 if "-sc-" in f.name else 1 if "-tc-" in f.name else 2, f.name)   # simplified Chinese shapes first
+    for f in sorted((FONTS / "cjk").glob("*.ttf"), key=rank):
         tt = TTFont(str(f))
         out.append((tt, tt.getBestCmap(), tt["head"].unitsPerEm))
     return out
@@ -99,10 +105,26 @@ def _cjk_find(ch):
 _plain_measure, _plain_path = measure, path
 
 
+def _plain_covers(c):
+    return ord(c) in TTFont(str(FONTS / FILES["notoserif"])).getBestCmap() if "notoserif" in FILES else False
+
+
+def _cjk_adv(c, size):
+    if c == " ":
+        return size * 0.3
+    if c == "\u3000":
+        return size
+    try:
+        tt, g, upm = _cjk_find(c)
+        return tt["hmtx"][g][0] * size / upm
+    except KeyError:
+        return _plain_measure(c, "notoserif", size * 0.9)
+
+
 def measure(s, name, size, ls=0, wght=None):  # noqa: F811
     if name != "cjk":
         return _plain_measure(s, name, size, ls, wght)
-    return sum(_cjk_find(c)[0]["hmtx"][_cjk_find(c)[1]][0] * size / _cjk_find(c)[2] for c in s) + ls * max(0, len(s) - 1)
+    return sum(_cjk_adv(c, size) for c in s) + ls * max(0, len(s) - 1)
 
 
 def path(s, x, y, name, size, fill, anchor="middle", ls=0, wght=None, extra=""):  # noqa: F811
@@ -112,7 +134,18 @@ def path(s, x, y, name, size, fill, anchor="middle", ls=0, wght=None, extra=""):
     cx = x - width / 2 if anchor == "middle" else (x - width if anchor == "end" else x)
     parts = []
     for c in s:
-        tt, g, upm = _cjk_find(c)
+        if c in " \u3000":
+            cx += _cjk_adv(c, size) + ls
+            continue
+        try:
+            tt, g, upm = _cjk_find(c)
+        except KeyError:
+            if not _plain_covers(c):
+                raise
+            sub = _plain_path(c, cx, y, "notoserif", size * 0.9, fill, anchor="start")   # digits, colons and Latin letters in a CJK line
+            parts.append(sub.split('d="', 1)[1].split('"', 1)[0])
+            cx += _plain_measure(c, "notoserif", size * 0.9) + ls
+            continue
         k = size / upm
         gs = tt.getGlyphSet()
         pen = SVGPathPen(gs, ntos=lambda v: f"{v:.1f}".rstrip("0").rstrip("."))
@@ -120,6 +153,75 @@ def path(s, x, y, name, size, fill, anchor="middle", ls=0, wght=None, extra=""):
         parts.append(pen.getCommands())
         cx += tt["hmtx"][g][0] * k + ls
     return f'<path d="{" ".join(parts)}" fill="{fill}"{extra}/>'
+
+
+def fit(s, name, size, max_w, ls=0, wght=None):  # noqa: F811
+    w = measure(s, name, size, ls, wght)
+    return size if w <= max_w else size * max_w / w
+
+
+
+# ---- every language (Nov 2026): a font that lacks a letter hands the line to a close font that has it ----
+_core_measure, _core_path = measure, path
+_cjk_measure, _cjk_path = None, None
+
+FALLBACK = {
+    "cinzel": ["notoserif"], "dmserif": ["notoserif"], "playfair": ["notoserif-it"], "cormorant": ["notoserif-it", "playfair"],
+    "jost": ["josefin", "notoserif"], "josefin": ["jost", "notoserif"], "dancing": ["caveat", "marck", "notoserif-it"],
+    "caveat": ["dancing", "notoserif-it"], "bebas": ["oswald"], "anton": ["oswald"],
+}
+
+
+@functools.lru_cache(None)
+def _cmap(name):
+    return TTFont(str(FONTS / FILES[name])).getBestCmap()
+
+
+def _covers(name, s):
+    cm = _cmap(name)
+    return all(ord(c) in cm or c in " \u00a0\u200c\u200d" for c in s)
+
+
+def script_font(s):
+    """A font for a whole line in a script the Latin fonts don't have (None for Latin, Cyrillic, Vietnamese)."""
+    for c in s:
+        o = ord(c)
+        if 0x3040 <= o <= 0x30FF or 0x3400 <= o <= 0x9FFF or 0xF900 <= o <= 0xFAFF or 0xAC00 <= o <= 0xD7AF or 0x1100 <= o <= 0x11FF or 0x3130 <= o <= 0x318F:
+            return "cjk"
+        if 0x0600 <= o <= 0x06FF or 0xFB50 <= o <= 0xFDFF or 0xFE70 <= o <= 0xFEFF:
+            return "arabic"
+        if 0x0590 <= o <= 0x05FF:
+            return "hebrew"
+        if 0x0900 <= o <= 0x097F:
+            return "deva"
+        if 0x0A00 <= o <= 0x0A7F:
+            return "gurmukhi"
+    return None
+
+
+def resolve(s, name):
+    """The font that will really draw `s` when `name` is asked for."""
+    if name == "cjk":
+        return name
+    sf = script_font(s)
+    if sf and sf != name:
+        return sf
+    if name not in FILES or _covers(name, s):
+        return name
+    for alt in FALLBACK.get(name, []) + ["notoserif"]:
+        if _covers(alt, s):
+            return alt
+    return name
+
+
+def measure(s, name, size, ls=0, wght=None):  # noqa: F811
+    r = resolve(s, name)
+    return _core_measure(s, r, size, ls, wght if r == name else (wght if r in ("cinzel", "playfair", "jost", "josefin") else None))
+
+
+def path(s, x, y, name, size, fill, anchor="middle", ls=0, wght=None, extra=""):  # noqa: F811
+    r = resolve(s, name)
+    return _core_path(s, x, y, r, size, fill, anchor, ls, wght if r == name else (wght if r in ("cinzel", "playfair", "jost", "josefin") else None), extra)
 
 
 def fit(s, name, size, max_w, ls=0, wght=None):  # noqa: F811
