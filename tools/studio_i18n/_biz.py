@@ -79,7 +79,7 @@ This week | Esta semana | Esta semana | Cette semaine | Ngayong linggo | Tuần 
 Tires rotated | Rodízio de pneus | Rotación de llantas | Permutation des pneus | Tires rotated | Đảo lốp | 轮胎换位 | 타이어 위치 교환 | Перестановка шин | تدوير الإطارات
 Today’s specials | Especiais do dia | Especiales del día | Plats du jour | Specials ngayon | Món đặc biệt hôm nay | 今日特选 | 오늘의 특선 | Блюда дня | أطباق اليوم
 Treat\\nyourself. | Mime-se. | Consiéntete. | Faites-vous\\nplaisir. | I-treat\\nang sarili. | Hãy tự\\nthưởng mình. | 犒劳\\n自己。 | 나에게\\n선물을. | Побалуйте\\nсебя. | دلّل\\nنفسك.
-Tue, March 9 | Ter, 9 de março | Mar, 9 de marzo | Mar. 9 mars | Mar, Marso 9 | T3, 9 tháng 3 | 3月9日（周二） | 3월 9일 (화) | Вт, 9 марта | الثلاثاء 9 مارس
+Tue, March 9 | Ter, 9 de março | Mar, 9 de marzo | Mar. 9 mars | Mar, Marso 9 | T3, 9 tháng 3 | 3月9日（周二） | 3월 9일 (화) | Вт, 9 марта | الثلاثاء، 9 مارس
 We answer 24/7, holidays too. | Atendemos 24h, inclusive feriados. | Atendemos 24/7, también en días festivos. | On répond 24 h/24, même les jours fériés. | Sumasagot kami 24/7, pati holiday. | Chúng tôi trực 24/7, kể cả ngày lễ. | 全天候接听，节假日也不例外。 | 연중무휴 24시간 응대합니다. | Отвечаем 24/7, и в праздники тоже. | نرد على مدار الساعة، حتى في العطلات.
 Weddings | Casamentos | Bodas | Mariages | Kasal | Đám cưới | 婚礼 | 웨딩 | Свадьбы | الأعراس
 Weddings and more, one tap away. | Casamentos e mais, a um toque. | Bodas y más, a un toque. | Mariages et plus, en un clic. | Kasal at iba pa, isang tap lang. | Đám cưới và hơn thế, chỉ một chạm. | 婚礼及更多，一触即达。 | 웨딩과 그 이상, 한 번의 터치로. | Свадьбы и не только — в одно касание. | الأعراس وأكثر، بلمسة واحدة.
