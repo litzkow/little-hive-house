@@ -11,7 +11,16 @@
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   /* Arabic and Hebrew words read right to left inside the line, whatever the magnet's layout */
   var RTL = /[\u0590-\u08FF\uFB1D-\uFDFF\uFE70-\uFEFF]/;
-  function T(s) { var h = esc(s).replace(/\n/g, '<br>'); return RTL.test(h) ? '<bdi dir="rtl">' + h + '</bdi>' : h; }
+  /* words for the magnet: Arabic is written right to left, with its phone numbers, dates and times kept in their own order
+     ("(555) 266-3317" would come out as "3317-266 (555)") */
+  var NUM = /\(?\d[\d()\-–.:\/ ]*\d\)?/g;
+  function T(s) {
+    s = String(s == null ? '' : s);
+    if (!RTL.test(s)) return esc(s).replace(/\n/g, '<br>');
+    var out = '', last = 0;
+    s.replace(NUM, function (m, at) { out += esc(s.slice(last, at)) + '<bdi dir="ltr">' + esc(m) + '</bdi>'; last = at + m.length; return m; });
+    return '<bdi dir="rtl">' + (out + esc(s.slice(last))).replace(/\n/g, '<br>') + '</bdi>';
+  }
 
   /* ---------------------------------------------------------------- icons (64 x 64, drawn in the color c) */
   var S = 'fill="none" stroke="{c}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"';
@@ -219,7 +228,7 @@
   };
   L.punch = function (p) {
     var n = 10, dots = '';
-    for (var i = 0; i < n; i++) dots += '<div style="width:78px;height:78px;border-radius:50%;border:3px solid ' + p.ac + ';' + (i === n - 1 ? 'background:' + p.ac + ';' : '') + 'display:grid;place-items:center;font:700 16px ' + JO + ';color:' + p.bg + '">' + (i === n - 1 ? 'FREE' : '') + '</div>';
+    for (var i = 0; i < n; i++) dots += '<div style="width:78px;height:78px;border-radius:50%;border:3px solid ' + p.ac + ';' + (i === n - 1 ? 'background:' + p.ac + ';' : '') + 'display:grid;place-items:center;font:700 16px ' + JO + ';color:' + p.bg + '">' + (i === n - 1 ? T(def(p.free, 'FREE')) : '') + '</div>';
     return '<div style="' + SQ + 'background:' + p.bg + ';color:' + p.ink + ';padding:40px 40px 0;text-align:center">' +
       '<div style="display:flex;align-items:center;justify-content:center;gap:14px">' + ic(p.icon, p.logo ? 84 : 66, p.ac) + one('min-width:0;font:' + def(p.font, 'italic 700 52px/1.1 ' + PL), T(p.name)) + '</div>' +
       one('font:700 19px ' + JO + ';letter-spacing:6px;margin-top:10px;color:' + p.ac, T(p.sub)) +
@@ -408,6 +417,16 @@
 
   /* shrink every one-line text that runs past its box (call when the magnet is in the page at its real size) */
   function fit(root) {
+    /* Arabic and Vietnamese in a big tight heading (line-height under 1.1, made for plain capitals): their tall letters
+       and stacked accents would reach the line above or the next line of words, so the lines get the room they need */
+    root.querySelectorAll('div,span,p,h1,h2,h3,b,i,strong,em,bdi').forEach(function (el) {
+      var txt = '';
+      for (var c = el.firstChild; c; c = c.nextSibling) if (c.nodeType === 3) txt += c.nodeValue;
+      var ar = /[\u0600-\u06FF]/.test(txt) && el.querySelector('br'), vi = /[\u1EA0-\u1EF9\u0102\u0103\u01A0\u01A1\u01AF\u01B0]/.test(txt);
+      if (!ar && !vi) return;
+      var cs = getComputedStyle(el.tagName === 'BDI' ? el.parentElement : el), f = parseFloat(cs.fontSize), lh = parseFloat(cs.lineHeight);
+      if (f >= 40 && lh && lh < f * 1.1) el.style.lineHeight = vi ? '1.18' : '1.12';
+    });
     root.querySelectorAll('[data-fit]').forEach(function (el) {
       /* the size the design asked for, kept the first time (clearing the inline size would undo the font shorthand) */
       if (!el.getAttribute('data-fs')) el.setAttribute('data-fs', parseFloat(getComputedStyle(el).fontSize));
@@ -418,6 +437,19 @@
       var par = el.parentElement, ps = par ? getComputedStyle(par) : null;
       var room = function () { var w = el.clientWidth; if (ps) w = Math.min(w, par.clientWidth - parseFloat(ps.paddingLeft) - parseFloat(ps.paddingRight)); return w; };
       while (el.scrollWidth > room() + 1 && fs > 8 && n++ < 40) { fs *= .93; el.style.fontSize = fs + 'px'; }
+    });
+    /* any other line of words with a word too long for its box (a long name, a long word in another language): it
+       shrinks too, never below 60% of its size. Giant decorative letters (150 px and up) are left alone. */
+    root.querySelectorAll('div,span,p,h1,h2,h3,h4,b,i,strong,em').forEach(function (el) {
+      if (el.hasAttribute('data-fit') || !el.clientWidth) return;
+      var own = false;
+      for (var c = el.firstChild; c; c = c.nextSibling) if (c.nodeType === 3 && c.nodeValue.trim()) { own = true; break; }
+      if (!own) return;
+      if (!el.getAttribute('data-fs')) el.setAttribute('data-fs', parseFloat(getComputedStyle(el).fontSize));
+      var fs0 = parseFloat(el.getAttribute('data-fs')), fs = fs0, n = 0;
+      if (fs0 >= 150) return;
+      el.style.fontSize = fs + 'px';
+      while (el.scrollWidth > el.clientWidth + 1 && fs > fs0 * .6 && n++ < 12) { fs *= .95; el.style.fontSize = fs + 'px'; }
     });
   }
 

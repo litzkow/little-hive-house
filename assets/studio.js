@@ -178,7 +178,8 @@
   var LABEL = {
     name: 'Name', sub: 'Small line', head: 'Headline', line: 'Message', phone: 'Phone', web: 'Website or @',
     since: 'Side note', kicker: 'Label', offer: 'Offer', mono: 'Initials', a: 'First name', b: 'Second name', date: 'Date',
-    place: 'Place', year: 'Year', school: 'School or team', hand0: 'Written on line 1', hand1: 'Written on line 2'
+    place: 'Place', year: 'Year', school: 'School or team', hand0: 'Written on line 1', hand1: 'Written on line 2',
+    l1: 'Label 1', l2: 'Label 2', month: 'Month', stub: 'Side tab', scan: 'Under the code', free: 'Last box', you: 'Under offer 1', them: 'Under offer 2'
   };
   var MULTI = { head: 1, line: 1 };
   var d = null, ch = null, logoBlob = null, photoBlob = null, did = '';

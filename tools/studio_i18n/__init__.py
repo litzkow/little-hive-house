@@ -57,6 +57,8 @@ def _cased(orig, t, lang):
         return t.upper()
     if orig[:1].isupper() and t[:1].islower():   # "May 2027" -> "Maio de 2027"
         return t[:1].upper() + t[1:]
+    if orig[:1].islower() and t[:1].isupper() and not t[1:2].isupper():   # "family deals" inside a sentence
+        return t[:1].lower() + t[1:]
     return t
 
 
@@ -139,6 +141,17 @@ def _pattern(s, lang):
             mn = MONTHS[lang].split()[mi - 1]
             return {"pt": f"{d} de {mn}", "es": f"{d} de {mn}", "fr": f"{d} {mn}", "fil": f"{mn} {d}", "ru": f"{d} {mn}", "ar": f"{d} {mn}"}[lang]
         return {"vi": f"{d} tháng {mi}", "zh": f"{mi}月{d}日", "ko": f"{mi}월 {d}일"}[lang]
+    m = re.fullmatch(r"(jan|feb|mar|apr|jun|jul|aug|sept?|oct|nov|dec)\.?\s+(\d{1,2})", t, re.I)   # Mar 3 (an appointment card)
+    if m:
+        mi, d = [x[:3] for x in EN_MONTHS].index(m.group(1).lower()[:3]) + 1, m.group(2)
+        short = {"pt": "jan fev mar abr mai jun jul ago set out nov dez", "es": "ene feb mar abr may jun jul ago sep oct nov dic",
+                 "fr": "janv. févr. mars avr. mai juin juil. août sept. oct. nov. déc.", "ru": "янв. февр. мар. апр. мая июн. июл. авг. сент. окт. нояб. дек."}
+        if lang in short:
+            return f"{d} {short[lang].split()[mi - 1]}"
+        if lang in ("fil", "ar"):
+            mn = MONTHS[lang].split()[mi - 1]
+            return f"{mn[:3]} {d}" if lang == "fil" else f"{d} {mn}"
+        return {"vi": f"{d} tháng {mi}", "zh": f"{mi}月{d}日", "ko": f"{mi}월 {d}일"}[lang]
     m = re.fullmatch(r"(?:(coming|born)\s+)?" + mo + r"\s+(\d{4})", t, re.I)   # May 2027
     if m and not m.group(1):
         mi, y = EN_MONTHS.index(m.group(2).lower()) + 1, m.group(3)
@@ -156,6 +169,14 @@ def _pattern(s, lang):
                 "fr": f"{h24} h" + ("" if mm == "00" else f" {mm}"), "fil": t, "vi": f"{h}:{mm} {'chiều' if ap == 'pm' else 'sáng'}" if mm != "00" else f"{h} giờ {'chiều' if ap == 'pm' else 'sáng'}",
                 "zh": f"{'下午' if ap == 'pm' else '上午'}{h}点" + ("" if mm == "00" else f"{mm}分"), "ko": f"{'오후' if ap == 'pm' else '오전'} {h}시" + ("" if mm == "00" else f" {mm}분"),
                 "ru": f"{h24}:{mm}", "ar": f"{h}:{mm} {'مساءً' if ap == 'pm' else 'صباحًا'}" if mm != "00" else f"{h} {'مساءً' if ap == 'pm' else 'صباحًا'}"}[lang]
+    m = re.fullmatch(r"(\$\d+|\d+%)\s+off", t, re.I)   # $50 OFF, 15% OFF
+    if m:
+        v = m.group(1)
+        return {"pt": "{} de desconto", "es": "{} de descuento", "fr": "{} de réduction", "fil": "{} off", "vi": "Giảm {}", "zh": "立减{}",
+                "ko": "{} 할인", "ru": "Скидка {}", "ar": "خصم {}"}[lang].format(v)
+    m = re.fullmatch(r"(\d{1,2}(?::\d\d)?\s*(?:am|pm))\s*[–-]\s*(\d{1,2}(?::\d\d)?\s*(?:am|pm))", t, re.I)   # 9 am – 6 pm
+    if m:
+        return _pattern(m.group(1), lang) + " – " + _pattern(m.group(2), lang)
     m = re.fullmatch(r"class of\s+(\d{4})", t, re.I)
     if m:
         return {"pt": "Formandos {}", "es": "Generación {}", "fr": "Promo {}", "fil": "Batch {}", "vi": "Khóa {}", "zh": "{}届", "ko": "{}년 졸업",
@@ -168,15 +189,105 @@ def _pattern(s, lang):
 def tr(T, s, lang):
     if not isinstance(s, str) or not s.strip():
         return None
+    m = re.fullmatch(r"(\d\d)\.(\d\d)\.(\d\d)", s.strip())   # 03.14.27 on its own
+    if m and int(m.group(1)) <= 12 and int(m.group(2)) > 12:
+        mm, dd, yy = m.groups()
+        return f"{yy}.{mm}.{dd}" if lang in ("zh", "ko") else (None if lang == "fil" else f"{dd}.{mm}.{yy}")
     t = _tr(T, s, lang)
-    if t is None and " · " in s and norm(s) not in T:
-        # "THE GARCIAS · EST. 2015": each part on its own (a part without letters stays as it is)
-        parts = [x.strip() for x in s.split(" · ")]
+    if t is None and norm(s) not in T:   # "09 · 25 · 2027" (month first, as in the US): each language's order
+        m = re.fullmatch(r"(\d\d) · (\d\d) · (\d{4})((?: · .+)?)", s.strip())
+        if m and int(m.group(1)) <= 12:
+            mm, dd, yy, rest = m.groups()
+            d = f"{yy} · {mm} · {dd}" if lang in ("zh", "ko") else (f"{mm} · {dd} · {yy}" if lang == "fil" else f"{dd} · {mm} · {yy}")
+            if not rest:
+                return d
+            r = tr(T, rest[3:], lang)
+            return d + " · " + (r if r is not None else rest[3:])
+    if t is None and norm(s) not in T:   # "Sat, May 8": the weekday and the date, each language's way
+        m = re.fullmatch(r"(mon|tue|wed|thu|fri|sat|sun)[a-z]*\.?, (.+)", s.strip(), re.I)
+        if m:
+            wd, dt = tr(T, s.strip().split(",")[0], lang), _pattern(m.group(2), lang)
+            if wd and dt:
+                t = f"{dt}（{wd}）" if lang == "zh" else f"{dt} ({wd})" if lang == "ko" else f"{wd}، {dt}" if lang == "ar" else f"{wd}, {dt}"
+    if t is None and norm(s) not in T:
+        t = _sentence(T, s, lang)
+    sep = next((x for x in (" · ", " – ", " & ") if x in s), None)
+    if t is None and sep and norm(s) not in T:
+        # "THE GARCIAS · EST. 2015", "Mon – Fri": each part on its own (a part without letters stays as it is)
+        parts = [x.strip() for x in s.split(sep)]
         # a part the table keeps as it is in this language (a pet's name) stays as it is
-        out = [x if not re.search(r"[^\W\d_]", x) else (_tr(T, x, lang) or (x if norm(x) in T else None)) for x in parts]
+        def date(x):   # 06.19.27 -> 19.06.27 (27.06.19 in Chinese and Korean)
+            m = re.fullmatch(r"(\d\d)\.(\d\d)\.(\d\d)", x)
+            if not m or int(m.group(1)) > 12:
+                return x
+            mm, dd, yy = m.groups()
+            return f"{yy}.{mm}.{dd}" if lang in ("zh", "ko") else (x if lang == "fil" else f"{dd}.{mm}.{yy}")
+        out = [date(x) if not re.search(r"[^\W\d_]", x) else (tr(T, x, lang) or (x if norm(x) in T else None)) for x in parts]
         if all(o is not None for o in out):
-            t = " · ".join(out)
+            j = sep
+            if sep == " & " and lang in ("ru",):
+                j = " и "
+            elif sep == " & " and lang == "ar":
+                j = " و"
+            t = j.join(out)
     return t
+
+
+# sentences the business designs build from a kind of business's services ("Pizza by the slice, family deals and more.")
+SENTENCES = [
+    (r"(.+) and more, one tap away\.", {"pt": "{0} e mais, a um toque.", "es": "{0} y más, a un toque.", "fr": "{0} et plus, en un clic.",
+        "fil": "{0} at iba pa, isang tap lang.", "vi": "{0} và hơn thế, chỉ một chạm.", "zh": "{0}等等，一触即达。", "ko": "{0} 등, 터치 한 번으로.",
+        "ru": "{0} и не только — в одно касание.", "ar": "{0} والمزيد، بلمسة واحدة."}),
+    (r"(.+?), (.+) and more\. Call or text anytime\.", {"pt": "{0}, {1} e mais. Ligue ou mande mensagem quando quiser.",
+        "es": "{0}, {1} y más. Llama o escribe cuando quieras.", "fr": "{0}, {1} et plus. Appelez ou écrivez quand vous voulez.",
+        "fil": "{0}, {1} at iba pa. Tumawag o mag-text anumang oras.", "vi": "{0}, {1} và hơn thế. Gọi hoặc nhắn tin bất cứ lúc nào.",
+        "zh": "{0}、{1}等等。随时致电或发短信。", "ko": "{0}, {1} 등. 언제든 전화나 문자 주세요.",
+        "ru": "{0}, {1} и не только. Звоните или пишите в любое время.", "ar": "{0} و{1} والمزيد. اتصل أو راسلنا في أي وقت."}),
+    (r"(.+?), (.+) and more\.?", {"pt": "{0}, {1} e mais.", "es": "{0}, {1} y más.", "fr": "{0}, {1} et plus.", "fil": "{0}, {1} at iba pa.",
+        "vi": "{0}, {1} và hơn thế.", "zh": "{0}、{1}等等。", "ko": "{0}, {1} 등.", "ru": "{0}, {1} и не только.", "ar": "{0} و{1} والمزيد."}),
+    (r"(.+?), (.+) and (.+)\.", {"pt": "{0}, {1} e {2}.", "es": "{0}, {1} y {2}.", "fr": "{0}, {1} et {2}.", "fil": "{0}, {1} at {2}.",
+        "vi": "{0}, {1} và {2}.", "zh": "{0}、{1}和{2}。", "ko": "{0}, {1}, {2}.", "ru": "{0}, {1} и {2}.", "ar": "{0} و{1} و{2}."}),
+    (r"(.+) and more", {"pt": "{0} e mais", "es": "{0} y más", "fr": "{0} et plus", "fil": "{0} at iba pa", "vi": "{0} và hơn thế",
+        "zh": "{0}等等", "ko": "{0} 등", "ru": "{0} и не только", "ar": "{0} والمزيد"}),
+]
+
+
+# the same, with a business's name that stays as it is
+NAMED = [
+    (r"A little help from your friends at (.+)", {"pt": "Uma ajudinha dos seus amigos da {0}", "es": "Una ayudita de tus amigos de {0}",
+        "fr": "Un petit coup de main de vos amis de {0}", "fil": "Kaunting tulong mula sa mga kaibigan mo sa {0}",
+        "vi": "Chút giúp đỡ từ những người bạn ở {0}", "zh": "来自{0}朋友们的小帮手", "ko": "{0}이(가) 드리는 작은 도움",
+        "ru": "Небольшая помощь от друзей из {0}", "ar": "مساعدة صغيرة من أصدقائك في {0}"}),
+    (r"Thanks to our sponsor, (.+)", {"pt": "Obrigado ao nosso patrocinador, {0}", "es": "Gracias a nuestro patrocinador, {0}",
+        "fr": "Merci à notre partenaire, {0}", "fil": "Salamat sa aming sponsor, {0}", "vi": "Cảm ơn nhà tài trợ {0}", "zh": "感谢赞助商{0}",
+        "ko": "후원해 주신 {0}에 감사드립니다", "ru": "Спасибо нашему спонсору — {0}", "ar": "شكرًا لراعينا {0}"}),
+    (r"vs ([A-Z][\w’']+)", {"pt": "x {0}", "es": "vs. {0}", "fr": "contre {0}", "fil": "vs {0}", "vi": "gặp {0}", "zh": "对阵{0}", "ko": "vs {0}",
+        "ru": "против {0}", "ar": "ضد {0}"}),
+    (r"at ([A-Z][\w’']+)", {"pt": "fora, x {0}", "es": "visita a {0}", "fr": "chez {0}", "fil": "sa {0}", "vi": "sân khách {0}", "zh": "客场对阵{0}",
+        "ko": "원정 {0}", "ru": "в гостях у {0}", "ar": "خارج الأرض ضد {0}"}),
+    (r"Go\s+([A-Z][\w’']+)!", {"pt": "Vai, {0}!", "es": "¡Vamos, {0}!", "fr": "Allez les {0} !", "fil": "Go {0}!", "vi": "Cố lên {0}!", "zh": "{0}加油！",
+        "ko": "{0} 파이팅!", "ru": "Вперёд, {0}!", "ar": "هيا يا {0}!"}),
+]
+
+
+def _sentence(T, s, lang):
+    for rx, out in NAMED:
+        m = re.fullmatch(rx, s.strip())
+        if m:
+            t = out[lang].format(*[tr(T, g, lang) or g for g in m.groups()])
+            if "\n" in s and " " in t:   # "Go\nTigers!": keep the break
+                t = t.replace(", ", ",\n", 1) if ", " in t else t.replace(" ", "\n", 1)
+            return t
+    for rx, out in SENTENCES:
+        m = re.fullmatch(rx, s.strip())
+        if not m:
+            continue
+        parts = [tr(T, g.strip(), lang) for g in m.groups()]
+        if all(p is not None for p in parts):
+            if lang in ("zh", "ko", "ar", "vi", "ru", "fil"):
+                pass
+            return out[lang].format(*parts)
+    return None
 
 
 def _tr(T, s, lang):
@@ -195,6 +306,8 @@ def _tr(T, s, lang):
     if not e or lang not in e:
         return None
     t = e[lang]
+    if norm(t) == k:   # the same words (a name, "Latte"): exactly as the design writes them
+        return s.strip()
     if end and t[-1:] not in ".!?。！":
         t += "！" if end == "!" and lang == "zh" else end
     return _breaks(s, _cased(s, t, lang), lang)

@@ -2,6 +2,14 @@
 from studio_i18n import make, rows
 
 COMMON = make(rows("""
+SCAN ME | Escaneie | Escanéame | Scannez-moi | I-scan ako | Quét tôi | 扫一扫 | 스캔하세요 | Сканируй | امسحني
+FOR YOU | Para você | Para ti | Pour vous | Para sa iyo | Cho bạn | 给你 | 당신에게 | Вам | لك
+FOR THEM | Para o amigo | Para tu amigo | Pour votre ami | Para sa kaibigan | Cho bạn bè | 给朋友 | 친구에게 | Другу | لصديقك
+ADMIT ONE | Ingresso | Entrada | Entrée | Tiket | Vé vào cửa | 入场券 | 입장권 | Вход | تذكرة دخول
+NEXT | Próxima | Próxima | Prochain | Susunod | Lần tới | 下次 | 다음 | Далее | القادم
+MARCH | Março | Marzo | Mars | Marso | Tháng 3 | 三月 | 3월 | Март | مارس
+FILTER | Filtro | Filtro | Filtre | Filter | Lọc | 滤网 | 필터 | Фильтр | الفلتر
+TAX | Impostos | Impuestos | Impôts | Buwis | Thuế | 报税 | 세금 | Налоги | الضرائب
 # ---- the sample people: a name that family would have in each country
 Olivia | Alice | Valentina | Louise | Althea | An | 小雨 | 서아 | Алиса | ليان
 Olivia Rose | Alice Maria | Valentina Rosa | Louise Rose | Althea Rose | An Nhiên | 小雨 | 서아 | Алиса | ليان

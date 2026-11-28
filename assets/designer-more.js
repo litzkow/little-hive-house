@@ -110,7 +110,7 @@
       one('font:600 28px ' + JT + ';margin-top:6px', T(p.head)) +
       '<div style="display:flex;align-items:center;gap:12px;margin-top:20px">' + ic(p.icon, p.logo ? 70 : 52, p.ink) + '<div style="min-width:0;flex:1">' + one('font:400 32px/1.1 ' + DS, T(p.name)) + one('font:600 24px ' + JT, T(p.phone)) + '</div></div>' +
       '<div style="font:500 16px ' + JT + ';opacity:.7;margin-top:14px">' + T(p.line) + '</div></div>' +
-      '<div style="width:96px;border-left:4px dashed ' + p.soft + ';display:flex;align-items:center;justify-content:center;background:' + p.ac + '"><div style="writing-mode:vertical-rl;font:400 40px ' + A + ';letter-spacing:6px;color:' + p.bg + ';white-space:nowrap">ADMIT ONE</div></div></div></div>';
+      '<div style="width:96px;border-left:4px dashed ' + p.soft + ';display:flex;align-items:center;justify-content:center;background:' + p.ac + '"><div style="writing-mode:vertical-rl;font:400 40px ' + A + ';letter-spacing:6px;color:' + p.bg + ';white-space:nowrap">' + T(def(p.stub, 'ADMIT ONE')) + '</div></div></div></div>';
   };
   /* business card on the fridge */
   L.bizcard = function (p) {
@@ -233,7 +233,7 @@
       '<div style="flex:1;min-width:0">' + ic(p.icon, p.logo ? 90 : 62, p.bg) + '<div style="font:400 64px/1 ' + A + ';text-transform:uppercase;margin-top:18px">' + T(p.head) + '</div>' +
       '<div style="font:500 24px/1.25 ' + JT + ';margin-top:14px">' + T(p.line) + '</div>' + one('font:400 32px/1.1 ' + DS + ';margin-top:20px', T(p.name)) + one('font:600 22px ' + JT, T(p.web || p.phone)) + '</div>' +
       '<div style="width:236px;height:450px;flex:none;border-radius:38px;background:#111;padding:14px;box-shadow:0 14px 30px rgba(0,0,0,.3)"><div style="height:100%;border-radius:28px;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:#111">' +
-      h.qr(p.url, 180, '#111111') + '<div style="font:700 15px ' + JO + ';letter-spacing:4px">SCAN ME</div></div></div></div>';
+      h.qr(p.url, 180, '#111111') + '<div style="font:700 15px ' + JO + ';letter-spacing:4px">' + T(def(p.scan, 'SCAN ME')) + '</div></div></div></div>';
   };
   /* reviews: stars and QR */
   L.review = function (p) {
@@ -247,7 +247,7 @@
   L.referral = function (p) {
     return '<div style="' + SQ + 'background:' + p.ac + ';color:' + p.bg + ';text-align:center;padding:40px 40px 0">' +
       one('font:700 20px ' + JO + ';letter-spacing:8px', T(p.kicker)) + '<div style="display:flex;justify-content:center;gap:18px;margin-top:20px">' +
-      [0, 1].map(function (i) { return '<div style="width:200px;height:200px;border-radius:50%;background:' + p.bg + ';color:' + p.ac + ';display:grid;place-items:center"><div>' + one('font:400 74px/1 ' + A, T(p.offer)) + '<div style="font:700 17px ' + JO + ';letter-spacing:4px;margin-top:4px">' + (i ? 'FOR THEM' : 'FOR YOU') + '</div></div></div>'; }).join('') + '</div>' +
+      [0, 1].map(function (i) { return '<div style="width:200px;height:200px;border-radius:50%;background:' + p.bg + ';color:' + p.ac + ';display:grid;place-items:center"><div>' + one('font:400 74px/1 ' + A, T(p.offer)) + '<div style="font:700 17px ' + JO + ';letter-spacing:4px;margin-top:4px">' + T(i ? def(p.them, 'FOR THEM') : def(p.you, 'FOR YOU')) + '</div></div></div>'; }).join('') + '</div>' +
       '<div style="font:500 26px/1.25 ' + JT + ';margin-top:20px">' + T(p.head) + '</div>' +
       '<div style="display:flex;align-items:center;justify-content:center;gap:12px;margin-top:18px">' + ic(p.icon, p.logo ? 70 : 48, p.bg) + '<div style="text-align:left;min-width:0">' + one('font:400 32px/1.1 ' + DS, T(p.name)) + one('font:600 22px ' + JT, T(p.phone)) + '</div></div></div>';
   };
@@ -450,7 +450,7 @@
     var hnd = p.hand || ['', ''];
     return '<div style="' + SQ + 'background:' + p.bg + ';color:' + p.ink + ';padding:40px 44px">' +
       '<div style="display:flex;align-items:center;gap:14px">' + ic(p.icon, p.logo ? 84 : 58, p.ac) + '<div style="min-width:0;flex:1">' + one('font:400 38px/1.1 ' + DS, T(p.name)) + one('font:700 16px ' + JO + ';letter-spacing:5px;color:' + p.ac, T(p.sub)) + '</div></div>' +
-      '<div style="display:flex;gap:24px;align-items:center;margin-top:30px"><div style="width:200px;flex:none;border-radius:20px;overflow:hidden;box-shadow:0 8px 20px rgba(0,0,0,.15)"><div style="background:' + p.ac + ';color:' + p.bg + ';text-align:center;padding:10px 0 6px;font:400 34px ' + A + ';letter-spacing:3px">' + esc(def(p.month, 'NEXT')) + '</div>' +
+      '<div style="display:flex;gap:24px;align-items:center;margin-top:30px"><div style="width:200px;flex:none;border-radius:20px;overflow:hidden;box-shadow:0 8px 20px rgba(0,0,0,.15)"><div style="background:' + p.ac + ';color:' + p.bg + ';text-align:center;padding:10px 0 6px;font:400 34px ' + A + ';letter-spacing:3px">' + T(def(p.month, 'NEXT')) + '</div>' +
       '<div style="background:#fff;color:#222;text-align:center;font:400 120px/1.1 ' + BE + ';height:150px;display:grid;place-items:center;padding-top:10px">' + (T(hnd[0]) || '&nbsp;') + '</div></div>' +
       '<div style="min-width:0;flex:1"><div style="font:italic 700 40px/1.1 ' + PL + '">' + T(p.head) + '</div><div style="font:400 40px/1.1 ' + CA + ';color:#1F3B73;margin-top:12px;border-bottom:2px solid ' + p.ink + '">' + (T(hnd[1]) || '&nbsp;') + '</div></div></div>' +
       '<div style="position:absolute;left:0;right:0;bottom:0;height:80px;background:' + p.ac + ';color:' + p.bg + ';display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 44px">' + one('min-width:0;flex:1;font:600 22px ' + JT, T(p.line)) + one('flex:none;font:400 44px/1 ' + BE + ';letter-spacing:1px;padding-top:6px', T(p.phone)) + '</div></div>';

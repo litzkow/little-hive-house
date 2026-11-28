@@ -13,6 +13,17 @@ PROWS = [("name", "With your name"), ("photo", "With a photo"), ("useful", "Usef
 EROWS = [("date", "Save the date"), ("photo", "With a photo"), ("thanks", "Thank-yous & favors"), ("qr", "Scan me"), ("party", "Party time")]
 
 
+
+def _cut(s, n):
+    """Shorten "A · B · C" by whole parts, never mid-word ("Weddings · Offices · Parti")."""
+    if len(s) <= n:
+        return s
+    parts = s.split(" · ")
+    while len(parts) > 1 and len(" · ".join(parts)) > n:
+        parts.pop()
+    out = " · ".join(parts)
+    return out if len(out) <= n else out[:n].rsplit(" ", 1)[0]
+
 def phone(seed):
     n = int(hashlib.md5(seed.encode()).hexdigest()[:6], 16)
     return f"(555) {200 + n % 700:03d}-{1000 + (n >> 10) % 9000:04d}"
@@ -295,7 +306,7 @@ def recipes_business(k):
     if k.get("appt"):
         add("useful", "L_appt", dict(name=n0, sub=sub, head="Your next visit", line="Need to reschedule? Call", phone=ph(n0)), icon=k["icon"], hand=("Tue, March 9", "10:30 am"))
         add("useful", "remind", dict(name=n1, sub=sub, head="Your next visit", line="Need to change it? Call", phone=ph(n1)), icon=il, month="MARCH", hand=("9", "10:30 am"))
-        add("useful", "sticky", dict(head="Don’t forget!", line=f"Your next {svc[0].lower()} is on ______", name=n2, phone=ph(n2)), icon=k["icon"])
+        add("useful", "sticky", dict(head="Don’t forget!", line="Your next appointment is on ______", name=n2, phone=ph(n2)), icon=k["icon"])
     if k.get("checklist"):
         add("useful", "checklist", dict(head="Checklist", line="A little help from your friends at " + n0, name=n0, phone=ph(n0)), icon=k["icon"], rows=k["checklist"])
         add("useful", "L_useful", dict(head="Good to know", line="Keep it on the fridge", name=n1, phone=ph(n1)), icon=k["icon"], rows=[(b or "·", a) for a, b in k["checklist"]][:5], kw=0, vf="500 25px Jost")
@@ -315,16 +326,16 @@ def recipes_business(k):
     # your brand, beautifully
     brand = [("L_classic", dict(name=n0, sub=sub, line=svc[0] + " · " + svc[1], phone=ph(n0)), {}),
              ("L_mono", dict(mono="".join(w[0] for w in n1.replace("&", "").split()[:2]).upper(), name=n1.upper(), sub=sub.title(), phone=ph(n1), web=web(n1)), {}),
-             ("L_badge", dict(name=n2, sub=sub[:28], since="EST. 2012", line=svc[0] + " · " + svc[1], phone=ph(n2)), {}),
+             ("L_badge", dict(name=n2, sub=_cut(sub, 28), since="EST. 2012", line=svc[0] + " · " + svc[1], phone=ph(n2)), {}),
              ("label", dict(name=n0, sub=svc[0].upper(), since="EST. 2009", line=sub.title(), phone=ph(n0)), {}),
              ("minimal", dict(name=n1, sub=sub.title(), phone=ph(n1), web=web(n1)), {}),
              ("bizcard", dict(name=n2, sub=sub, phone=ph(n2), line="123 Main Street", web="Mon – Sat · 9 am – 6 pm"), {}),
-             ("L_split", dict(name=n0, sub=sub[:30], items0=svc[0], phone=ph(n0), web=web(n0), since="LOCALLY OWNED"), {"items": svc}),
-             ("seal", dict(name=n1, sub=sub[:30], phone=ph(n1)), {}),
+             ("L_split", dict(name=n0, sub=_cut(sub, 30), items0=svc[0], phone=ph(n0), web=web(n0), since="LOCALLY OWNED"), {"items": svc}),
+             ("seal", dict(name=n1, sub=_cut(sub, 30), phone=ph(n1)), {}),
              ("ribbon", dict(name=n2, sub=sub, line=svc[0] + " · " + svc[1] + " · " + svc[2], phone=ph(n2)), {}),
              ("gradient", dict(head=heads[1 % len(heads)], line=f"{svc[0]}, {svc[1].lower()} and {svc[2].lower()}.", name=n0, web=web(n0), phone=ph(n0)), {}),
              ("geo", dict(name=n1, sub=sub, line=svc[0] + " · " + svc[1], phone=ph(n1)), {}),
-             ("stamp", dict(name=n2, sub=sub.title()[:26], since="EST. 2015", phone=ph(n2)), {}),
+             ("stamp", dict(name=n2, sub=_cut(sub.title(), 26), since="EST. 2015", phone=ph(n2)), {}),
              ("crest", dict(mono="".join(w[0] for w in n0.replace("&", "").split()[:2]).upper(), name=n0.upper(), sub=sub.title(), phone=ph(n0)), {}),
              ("watercolor", dict(name=n1, sub=sub, line=svc[0] + ", " + svc[1].lower() + " and more", phone=ph(n1), web=web(n1)), {})]
     g = k["group"]
@@ -630,7 +641,7 @@ def _pl(lay, n, sub, line, foot, mono):
     return {
         "L_classic": dict(name=n, sub=sub, line=line, phone=foot),
         "crest": dict(mono=mono, name=n.upper(), sub=line if len(line) < 34 else sub.title(), phone=foot),
-        "label": dict(since=sub, name=n, sub=foot.upper()[:22], line=line, phone=""),
+        "label": dict(since=sub, name=n, sub=_cut(foot.upper(), 22), line=line, phone=""),
         "ribbon": dict(name=n, sub=sub, line=line, phone=foot),
         "seal": dict(name=n, sub=sub, phone=foot),
         "watercolor": dict(name=n, sub=sub, line=line, phone=foot, web=""),

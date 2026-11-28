@@ -327,22 +327,22 @@ LAYOUT = {"L_bar": "bar", "L_hazard": "hazard", "L_classic": "classic", "L_split
           "G_year": "year", "G_pennant": "pennant", "E_party": "party", "E_qr": "eqr"}
 # the words a customer can change, in the order the studio asks for them
 TEXT = {"bar": "name sub head line phone", "hazard": "name sub head phone line", "classic": "name sub line phone", "split": "name sub items phone web since",
-        "badge": "name sub since line phone", "appt": "name sub head hand line phone", "qr": "name line head phone web", "coupon": "kicker offer head name phone line",
-        "useful": "head line rows name phone", "punch": "name sub head line", "mono": "mono name sub phone web", "word": "sub head line name phone",
+        "badge": "name sub since line phone", "appt": "name sub head l1 l2 hand line phone", "qr": "name line head phone web", "coupon": "kicker offer head name phone line",
+        "useful": "head line rows name phone", "punch": "name sub head line free", "mono": "mono name sub phone web", "word": "sub head line name phone",
         "photo": "sub name line phone", "hours": "name sub head rows phone line", "thanks": "head line name phone", "names": "sub a b date place",
         "botanical": "sub a b date place", "bigdate": "sub date a b place line", "wphoto": "head line", "polaroid": "head date line", "year": "sub year head line",
         "pennant": "school head line sub", "party": "sub head line date", "eqr": "head sub line"}
 NEW_TEXT = {"neon": "sub name head line phone", "kraft": "name sub head line phone", "chalk": "name head rows phone", "watercolor": "name sub line phone web",
-            "ticket": "kicker offer head name phone line", "bizcard": "name sub phone line web", "retro": "sub name line phone", "stamp": "name sub since phone",
+            "ticket": "kicker offer head name phone line stub", "bizcard": "name sub phone line web", "retro": "sub name line phone", "stamp": "name sub since phone",
             "label": "since name sub line phone", "bignum": "name sub head phone line", "bubble": "head line name phone", "sticky": "head line name phone",
             "magazine": "name sub head line phone", "halfphoto": "name sub line phone web", "frame": "name sub phone", "archphoto": "name sub phone",
-            "diagonal": "name head line sub phone", "qrbig": "head line name", "qrphone": "head line name web", "review": "head line name",
-            "referral": "kicker offer head name phone", "emergency": "head line rows name phone", "gradient": "head line name web phone", "minimal": "name sub phone web",
+            "diagonal": "name head line sub phone", "qrbig": "head line name", "qrphone": "head line name web scan", "review": "head line name",
+            "referral": "kicker offer head name phone you them", "emergency": "head line rows name phone", "gradient": "head line name web phone", "minimal": "name sub phone web",
             "crest": "mono name sub phone", "burst": "kicker offer head name phone", "receipt": "name sub rows head phone", "tag": "kicker offer head name phone",
             "pin": "head name line phone", "clock": "name head rows phone line", "diner": "sub name line phone", "floral": "sub name line phone",
             "wave": "name sub head line phone", "geo": "name sub line phone", "blobs": "head line name phone", "jersey": "name year sub line",
             "blueprint": "name sub head line since phone", "pole": "name sub line phone", "paws": "name sub line phone", "deco": "mono name sub phone",
-            "ribbon": "name sub line phone", "remind": "name sub head hand line phone", "checklist": "head line rows name phone", "circlephoto": "name sub phone",
+            "ribbon": "name sub line phone", "remind": "name sub month head hand line phone", "checklist": "head line rows name phone", "circlephoto": "name sub phone",
             "snapshot": "head name phone", "stripes": "kicker offer head name phone", "wreath": "head line name phone", "menu": "name sub head rows line phone",
             "seal": "name sub phone", "hero": "name sub phone", "duo": "sub head line name phone", "invite": "sub head date line",
             "photocircle": "head line", "film": "head line", "monodate": "sub a b date place", "bigtype": "sub head line date"}
@@ -370,8 +370,8 @@ def export(d):
             for i, (x, y) in enumerate(d["rows"]): text[f"rows{i}a"] = plain(x); text[f"rows{i}b"] = plain(y)
         elif k == "hand":
             h = d.get("hand", ("Tue, March 9", "10:30 am")); text["hand0"] = plain(h[0]); text["hand1"] = plain(h[1])
-        else:
-            text[k] = plain(d.get(k, ""))
+        else:   # words a layout draws on its own ("Date", "ADMIT ONE") are words too: they change with the language
+            text[k] = plain(d.get(k, {"l1": "Date", "l2": "Time", "stub": "ADMIT ONE", "month": "NEXT", "scan": "SCAN ME", "free": "FREE", "you": "FOR YOU", "them": "FOR THEM"}.get(k, "")))
     for k, v in d.items():
         if k in META or k in text or k in ("items", "rows", "hand"):
             continue
