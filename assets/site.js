@@ -759,7 +759,7 @@ document.addEventListener("click", function (e) {
    (li.product[data-mlang]) and show one language: the visitor's pick, else the site's language, else English.
    The menu ([data-mlang-select]) changes it for the whole visit and is remembered. */
 (function () {
-  if (!document.querySelector('[data-mlang]')) return;
+  if (!document.querySelector('[data-mlang],[data-mlang-select]')) return;
   var OK = /^(en|pt|es|fr|fil|vi|zh|ko|ru|ar|all)$/;
   function initial() {
     var q = new URLSearchParams(location.search).get('mlang');   /* a link can open a language: ?mlang=pt */

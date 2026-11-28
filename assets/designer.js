@@ -9,7 +9,9 @@
   var DATA = window.LHHDesigns || { list: [], pal: {} };
 
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
-  function T(s) { return esc(s).replace(/\n/g, '<br>'); }
+  /* Arabic and Hebrew words read right to left inside the line, whatever the magnet's layout */
+  var RTL = /[\u0590-\u08FF\uFB1D-\uFDFF\uFE70-\uFEFF]/;
+  function T(s) { var h = esc(s).replace(/\n/g, '<br>'); return RTL.test(h) ? '<bdi dir="rtl">' + h + '</bdi>' : h; }
 
   /* ---------------------------------------------------------------- icons (64 x 64, drawn in the color c) */
   var S = 'fill="none" stroke="{c}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"';
@@ -364,18 +366,29 @@
     return { bg: d.colors.bg, ink: d.colors.ink, ac: d.colors.ac, soft: d.colors.soft || mix(d.colors.bg, d.colors.ac, .2), own: false };
   }
 
-  /* the words: the design's own unless the customer changed them */
+  /* the language a design's sample words are shown in: the visitor's pick for the magnets, else the site's */
+  var DL = /^(pt|es|fr|fil|vi|zh|ko|ru|ar)$/;
+  function dlang() {
+    if (window.LHH_DLANG != null) return window.LHH_DLANG;
+    try { var s = localStorage.getItem('lhh-mlang'); if (s === 'en' || DL.test(s || '')) return s; } catch (e) {}
+    return DL.test(window.LHH_LANG || '') ? window.LHH_LANG : 'en';
+  }
+  /* the design's sample words in that language (only the words the table has), or null */
+  function local(d) { var l = dlang(); return d.i18n && d.i18n[l] ? d.i18n[l] : null; }
+  /* the words: the design's own unless the customer changed them. With no choices at all (a picture of the design)
+     the sample words are in the visitor's language; an order always carries its words (assets/studio.js open) */
   function words(d, ch) {
-    var t = {}, k;
-    for (k in d.text) t[k] = d.text[k];
+    var t = {}, k, loc = ch ? null : local(d);
+    for (k in d.text) t[k] = loc && k in loc ? loc[k] : d.text[k];
     if (ch && ch.text) for (k in ch.text) if (k in d.text) t[k] = ch.text[k];
     return t;
   }
 
   /* design (from LHHDesigns) + choices {colors, text, icon, logo, photo, url} -> html of the 600 x 600 magnet */
   function render(d, ch) {
+    var bare = !ch;   /* a picture of the design, nobody's order: sample words in the visitor's language */
     ch = ch || {};
-    var c = colorsOf(d, ch), t = words(d, ch), p = {}, k;
+    var c = colorsOf(d, ch), t = words(d, bare ? null : ch), p = {}, k;
     for (k in d.opt) p[k] = d.opt[k];
     if (!c.own) for (k in d.tweak) p[k] = d.tweak[k];   /* the little color touches of the original */
     for (k in t) p[k] = t[k];
@@ -388,7 +401,7 @@
     if (d.opt.rows) p.rows = d.opt.rows.map(function (r, i) { return [('rows' + i + 'a') in t ? t['rows' + i + 'a'] : r[0], ('rows' + i + 'b') in t ? t['rows' + i + 'b'] : r[1]]; });
     if (d.opt.hand) p.hand = [t.hand0 != null ? t.hand0 : d.opt.hand[0], t.hand1 != null ? t.hand1 : d.opt.hand[1]];
     cur = p;
-    var html = (L[d.layout] || L.thanks)(p);
+    var html = helped((L[d.layout] || L.thanks)(p));
     cur = null;
     return html;
   }
@@ -435,6 +448,31 @@
     ["Jost", "normal", "100 900", "Jost.ttf"], ["Caveat", "normal", "100 900", "Caveat.ttf"], ["Playfair Display", "italic", "100 900", "PlayfairItalic.ttf"],
     ["DM Serif Display", "normal", "400", "DMSerifDisplay.ttf"], ["Cinzel", "normal", "100 900", "Cinzel.ttf"], ["Cormorant Garamond", "normal", "100 900", "CormorantItalic.ttf"],
     ["Cormorant Garamond", "italic", "100 900", "CormorantItalic.ttf"], ["Dancing Script", "normal", "100 900", "DancingScript.ttf"], ["DM Mono", "normal", "500", "DMMono.ttf"]];
+  /* letters a design font doesn't have (Russian in Bebas Neue, Vietnamese in Jost...) come from a font of the same
+     feel, only for those letters (unicode-range), so a Russian or Vietnamese magnet never mixes in a system font */
+  var CYR = 'U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116',
+    VIE = 'U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB';
+  var EXTRA = [["LHHx Oswald", "oswald-cyrillic-700-normal.woff2", CYR], ["LHHx Oswald", "oswald-vietnamese-700-normal.woff2", VIE],
+    ["LHHx Montserrat", "montserrat-cyrillic-700-normal.woff2", CYR], ["LHHx Montserrat", "montserrat-vietnamese-500-normal.woff2", VIE],
+    ["LHHx Patrick", "patrick-hand-vietnamese-400-normal.woff2", VIE],
+    ["LHHx Playfair", "playfair-display-cyrillic-700-normal.woff2", CYR], ["LHHx Playfair", "playfair-display-vietnamese-700-normal.woff2", VIE],
+    ["LHHx Marck", "marck-script-cyrillic-400-normal.woff2", CYR],
+    ["LHHx Mono", "roboto-mono-cyrillic-500-normal.woff2", CYR], ["LHHx Mono", "roboto-mono-vietnamese-500-normal.woff2", VIE]];
+  /* each design font and the font its missing letters come from (a browser only looks for a letter in the next family
+     of the list, not in another face of the same family, so the helper is a family of its own) */
+  var HELP = { "Anton": "LHHx Oswald", "'Bebas Neue'": "LHHx Oswald", "'Josefin Sans'": "LHHx Montserrat", "Jost": "LHHx Montserrat",
+    "Caveat": "LHHx Patrick", "Cinzel": "LHHx Playfair", "'DM Serif Display'": "LHHx Playfair", "'Dancing Script'": "LHHx Marck", "'DM Mono'": "LHHx Mono" };
+  var HELP_RE = /Anton|'Bebas Neue'|'Josefin Sans'|Jost|Caveat|Cinzel|'DM Serif Display'|'Dancing Script'|'DM Mono'/g;
+  function helped(html) {
+    return html.replace(/(font-family="[^"]*"|font-family:[^;"]*|font:[^;"]*)/g, function (seg) {
+      return seg.replace(HELP_RE, function (m) { return m + ",'" + HELP[m] + "'"; });
+    });
+  }
+  function extraFace(f, src) { return "@font-face{font-family:'" + f[0] + "';font-weight:100 900;src:url(" + src + ") format('woff2');unicode-range:" + f[2] + ';font-display:swap}'; }
+  (function () {
+    var css = EXTRA.map(function (f) { return extraFace(f, base() + 'assets/fonts/x/' + f[1]); }).join('');
+    var st = document.createElement('style'); st.textContent = css; (document.head || document.documentElement).appendChild(st);
+  })();
   var fontCssP = null;
   function asDataUrl(blob) { return new Promise(function (res, rej) { var r = new FileReader(); r.onload = function () { res(r.result); }; r.onerror = rej; r.readAsDataURL(blob); }); }
   function fetchData(url) { return fetch(url, { mode: 'cors' }).then(function (r) { if (!r.ok) throw new Error(r.status + ' ' + url); return r.blob(); }).then(asDataUrl); }
@@ -443,7 +481,9 @@
     var base = (window.LHHDesignBase || '') + 'assets/fonts/';
     fontCssP = Promise.all(FONT_FILES.map(function (f) {
       return fetchData(base + f[3]).then(function (u) { return "@font-face{font-family:'" + f[0] + "';font-style:" + f[1] + ';font-weight:' + f[2] + ";src:url(" + u + ") format('truetype')}"; });
-    })).then(function (a) { return a.join(''); }, function (e) { fontCssP = null; throw e; });
+    }).concat(EXTRA.map(function (f) {
+      return fetchData(base + 'x/' + f[1]).then(function (u) { return extraFace(f, u); });
+    }))).then(function (a) { return a.join(''); }, function (e) { fontCssP = null; throw e; });
     return fontCssP;
   }
   function inlinePictures(root) {
@@ -525,7 +565,7 @@
   /* more layouts and illustrations live in assets/designer-more.js, drawn with these same helpers */
   var helpers = { esc: esc, T: T, ic: ic, star: star, qr: qr, photo: photo, def: def, one: one, mix: mix, SQ: SQ,
     F: { A: A, BE: BE, JO: JO, JT: JT, CA: CA, PL: PL, DS: DS, CI: CI, CO: CO, DA: DA }, cur: function () { return cur; } };
-  window.LHHDesigner = { layouts: L, illus: ILLUS, h: helpers, stock: DATA.stock || [], toPng: toPng, render: render, fit: fit, paint: paint, icons: ICONS, palettes: DATA.pal, designs: list, get: function (s) { return byslug[s]; }, load: load, need: need, data: DATA, esc: esc,
+  window.LHHDesigner = { dlang: dlang, local: local, layouts: L, illus: ILLUS, h: helpers, stock: DATA.stock || [], toPng: toPng, render: render, fit: fit, paint: paint, icons: ICONS, palettes: DATA.pal, designs: list, get: function (s) { return byslug[s]; }, load: load, need: need, data: DATA, esc: esc,
     /* does this design take a photo / a QR link (the studio and Hive Admin show the right boxes) */
     hasPhoto: function (d) { return !!(d && (d.opt.photoUrl || /^(photo|wphoto|polaroid|magazine|halfphoto|frame|archphoto|circlephoto|snapshot|photocircle|film)$/.test(d.layout))); },
     hasQR: function (d) { return !!(d && /^(qr|eqr|qrbig|qrphone|review)$/.test(d.layout)); } };

@@ -32,7 +32,7 @@ def group_kids(g):
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 DESIGNS = ROOT / "designs"
-VERSION = "72"
+VERSION = "73"
 E = html.escape
 
 FONTS = ("https://fonts.googleapis.com/css2?family=Anton&family=Bebas+Neue&family=Cinzel:wght@500;600"
@@ -1826,7 +1826,8 @@ def studio_html(pg, page, pkg, who):
     first = next(iter(sets), "")
     return f"""  <section class="tight" id="designs" data-gallery data-page="{page}"{"" if many else f' data-dz-only="{first}"'}>
     <div class="wrap">
-      <div class="section-head"><div><p class="eyebrow">Design studio</p><h2>Pick a design, make it yours</h2></div><p>{n_all:,} ready-made designs for {who}. Tap one to change the colors and the words{", add your logo" if page == "business" else ", add your photo"} and see it right away.</p></div>{pick_html}
+      <div class="section-head"><div><p class="eyebrow">Design studio</p><h2>Pick a design, make it yours</h2></div><p>{n_all:,} ready-made designs for {who}. Tap one to change the colors and the words{", add your logo" if page == "business" else ", add your photo"} and see it right away.</p></div>
+      {mlang_picker("designs")}{pick_html}
       <div class="dz-view" data-dz-view{" hidden" if many else ""}>
         {'<div class="dz-crumb"><button type="button" class="dz-back" data-dz-up>← Back</button><h3 data-dz-vtitle></h3></div>' if many else ""}
         <div class="dz-rows" data-dz-rows><p class="hint">Loading the designs…</p></div>

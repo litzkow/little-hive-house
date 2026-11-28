@@ -407,9 +407,10 @@ def write_sets():
     """assets/designs/<set>.json, one per set (the studio loads a set when it opens), and the small index for designs.js."""
     out = ROOT / "assets" / "designs"
     out.mkdir(exist_ok=True)
+    import studio_i18n  # tools/ is on the path (build.py and this file run from it)
     by = {}
     for d in DESIGNS:
-        by.setdefault(d["set"], []).append(export(d))
+        by.setdefault(d["set"], []).append(studio_i18n.apply(export(d)))
     for k, lst in by.items():
         (out / f"{k}.json").write_text(json.dumps(lst, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     for f in out.glob("*.json"):
@@ -435,11 +436,13 @@ def js():
         sets[k] = {"page": meta["page"], "name": meta["name"], "group": meta["group"], "icon": meta["icon"], "il": meta.get("il", ""), "words": meta.get("words", ""),
                    "n": len(lst), "rows": [r for r in meta["rows"] if r in rows], "first": lst[0]["slug"] if lst else ""}
     where = {d["slug"]: d["set"] for d in DESIGNS}
+    # the designs whose words are in the other languages: their pictures are assets/occasions/<slug>-<lang>.webp too
+    tl = sorted(d["slug"] for lst in by.values() for d in lst if d.get("i18n"))
     rownames = dict(KITS.ROWS + KITS.PROWS + KITS.EROWS + KITS.PHOTO_ROWS)
     feat = dict(FEATURED)
     feat["personalize"] = [("Most loved", [by[k][i]["slug"] for i in (0, 1, 3) for k in [p["key"] for p in KITS.PSETS] if len(by.get(k, [])) > i][:16])]
     v = hashlib.md5(json.dumps(by, sort_keys=True).encode()).hexdigest()[:8]
-    data = {"v": v, "pal": P, "stock": stock, "sets": sets, "where": where, "rowNames": rownames, "featured": feat,
+    data = {"v": v, "pal": P, "stock": stock, "sets": sets, "where": where, "tl": tl, "rowNames": rownames, "featured": feat,
             "groups": [KITS.G_FOOD, KITS.G_HEALTH, KITS.G_HOME, KITS.G_MONEY, KITS.G_BEAUTY, KITS.G_PETS, KITS.G_AUTO, KITS.G_COMM, KITS.G_SHOPS, KITS.G_OTHER]}
     return "window.LHHDesigns=" + json.dumps(data, ensure_ascii=False, separators=(",", ":")) + ";"
 
@@ -462,14 +465,15 @@ RFONTS = "".join(f"@font-face{{font-family:{n};src:url('file://{F}/{f}'){x}}}" f
     ("'Dancing Script'", "DancingScript-SemiBold.ttf", ""), ("Anton", "Anton-Regular.ttf", ""), ("'DM Mono'", "DMMono-Medium.ttf", ";font-weight:500")])
 
 
-def render_batch(ds, cols=5, size=360, out=None, ext="webp"):
+def render_batch(ds, cols=5, size=360, out=None, ext="webp", lang=""):
     """Many designs on one page, one screenshot, then cut: much faster than one browser per design."""
     from PIL import Image
     tmp = pathlib.Path(tempfile.mkdtemp())
     rows = (len(ds) + cols - 1) // cols
-    data = json.dumps({"pal": P, "list": [export(d) for d in ds], "stock": []}, ensure_ascii=False)
+    import studio_i18n
+    data = json.dumps({"pal": P, "list": [studio_i18n.apply(export(d)) for d in ds], "stock": []}, ensure_ascii=False)
     (tmp / "p.html").write_text(f"""<!doctype html><html><head><meta charset='utf-8'><style>{RFONTS}*{{margin:0;padding:0;box-sizing:border-box}}body{{width:{cols * 600}px;display:flex;flex-wrap:wrap}}.c{{width:600px;height:600px;overflow:hidden;position:relative}}</style>
-<script>window.LHHDesignBase='file://{ROOT}/';window.LHHDesigns={data};</script><script src='file://{ROOT}/assets/qr.js'></script><script src='file://{ROOT}/assets/designer.js'></script><script src='file://{ROOT}/assets/designer-more.js'></script></head>
+<script>window.LHHDesignBase='file://{ROOT}/';window.LHH_DLANG={json.dumps(lang)};window.LHHDesigns={data};</script><script src='file://{ROOT}/assets/qr.js'></script><script src='file://{ROOT}/assets/designer.js'></script><script src='file://{ROOT}/assets/designer-more.js'></script></head>
 <body><script>var D=LHHDesigner;D.designs.forEach(function(d){{var c=document.createElement('div');c.className='c';c.innerHTML=D.render(d);document.body.appendChild(c);}});
 document.fonts.ready.then(function(){{document.querySelectorAll('.c').forEach(function(c){{D.fit(c)}})}});</script></body></html>""", encoding="utf-8")
     png = tmp / "o.png"
@@ -481,8 +485,9 @@ document.fonts.ready.then(function(){{document.querySelectorAll('.c').forEach(fu
         x, y = (i % cols) * 600, (i // cols) * 600
         tile = im.crop((x, y, x + 600, y + 600))
         if size != 600: tile = tile.resize((size, size), Image.LANCZOS)
-        if ext == "png": tile.save((out or OUT) / f"{d['slug']}.png")
-        else: tile.save((out or OUT) / f"{d['slug']}.webp", quality=80, method=5)
+        name = d["slug"] + (f"-{lang}" if lang else "")
+        if ext == "png": tile.save((out or OUT) / f"{name}.png")
+        else: tile.save((out or OUT) / f"{name}.webp", quality=80, method=5)
     return len(ds)
 
 
@@ -513,6 +518,30 @@ def sheet(page):
         im.paste(Image.open(OUT / f"{d['slug']}.webp").convert("RGB").resize((t, t)), (x, y))
     im.save(f"/tmp/biz_sheet_{page}.png")
 
+
+if __name__ == "__main__" and sys.argv[1:2] == ["langs"]:
+    # python3 tools/biz_designs.py langs [set ...]: the pictures of the designs whose words are in other languages
+    # (assets/occasions/<slug>-<lang>.webp), redrawn when missing or when the set's table is newer
+    import studio_i18n
+    want = set(sys.argv[2:])
+    jobs = []
+    for lang in studio_i18n.LANGS:
+        todo = []
+        for d in DESIGNS:
+            if want and d["set"] not in want:
+                continue
+            e = studio_i18n.apply(export(d))
+            if lang not in e.get("i18n", {}):
+                continue
+            f = OUT / f"{d['slug']}-{lang}.webp"
+            src = ROOT / "tools" / "studio_i18n" / f"{d['set'].replace('-', '_')}.py"
+            if not f.exists() or (src.exists() and src.stat().st_mtime > f.stat().st_mtime) or "all" in want:
+                todo.append(d)
+        jobs += [(todo[i:i + 25], lang) for i in range(0, len(todo), 25)]
+    with ThreadPoolExecutor(4) as ex:
+        done = sum(ex.map(lambda j: render_batch(j[0], lang=j[1]), jobs))
+    print("rendered", done)
+    sys.exit(0)
 
 if __name__ == "__main__" and sys.argv[1:2] == ["batch"]:
     # python3 tools/biz_designs.py batch [all]: the generated designs (the hand-made ones keep their 600 px pictures)

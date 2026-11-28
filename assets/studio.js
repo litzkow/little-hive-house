@@ -30,9 +30,19 @@
   }
   gal.querySelectorAll('.dz-ki,.dz-gi').forEach(art);
 
+  /* designs whose words are in the visitor's language show that picture (assets/occasions/<slug>-<lang>.webp) */
+  var TL = {}; (DATA.tl || []).forEach(function (s) { TL[s] = 1; });
+  function pic(slug) { var l = D.dlang ? D.dlang() : 'en'; return slug + (l !== 'en' && TL[slug] ? '-' + l : ''); }
   function card(slug) {
-    return '<li class="dz-card"><button type="button" data-design="' + slug + '" aria-label="Open this design"><img src="' + assetBase + 'assets/occasions/' + slug + '.webp" alt="" width="360" height="360" loading="lazy" decoding="async"><span class="dz-go">Make it yours →</span></button></li>';
+    return '<li class="dz-card"><button type="button" data-design="' + slug + '" aria-label="Open this design"><img src="' + assetBase + 'assets/occasions/' + pic(slug) + '.webp" alt="" width="360" height="360" loading="lazy" decoding="async"><span class="dz-go">Make it yours →</span></button></li>';
   }
+  /* the language menu changed: the pictures follow */
+  document.addEventListener('lhh-mlang', function () {
+    gal.querySelectorAll('.dz-card [data-design] img').forEach(function (im) {
+      var s = im.closest('[data-design]').getAttribute('data-design');
+      im.src = assetBase + 'assets/occasions/' + pic(s) + '.webp';
+    });
+  });
   function row(title, slugs, key) {
     if (!slugs.length) return '';
     return '<div class="dz-row" data-row="' + (key || '') + '"><div class="dz-rh"><h4>' + D.esc(title) + ' <small>' + slugs.length + '</small></h4>' +
@@ -210,8 +220,11 @@
     if (!D.get(slug)) { D.need(slug).then(function (x) { if (x) open(slug); }); return; }
     d = D.get(slug); if (!d) return;
     ch = { text: {} }; logoBlob = photoBlob = null; did = rid();
+    /* the sample words in the visitor's language become the customer's words (so the order carries them) */
+    var loc = D.local ? D.local(d) : null;
+    if (loc) Object.keys(loc).forEach(function (k) { if (k in d.text) ch.text[k] = loc[k]; });
     $('[data-dz-title]').textContent = d.title;
-    $('[data-dz-fields]').innerHTML = Object.keys(d.text).map(function (k) { return field(k, d.text[k]); }).join('') +
+    $('[data-dz-fields]').innerHTML = Object.keys(d.text).map(function (k) { return field(k, k in ch.text ? ch.text[k] : d.text[k]); }).join('') +
       (D.hasQR(d) ? '<div class="field dz-f"><label for="dz-url">Link for the QR code</label><input id="dz-url" type="url" inputmode="url" maxlength="200" placeholder="https://your-site.com" data-dz-url></div>' : '');
     $('[data-dz-photo-box]').hidden = !D.hasPhoto(d);
     if (!$('[data-dz-photo-box]').hidden) { fillStock(); sortStock(); }

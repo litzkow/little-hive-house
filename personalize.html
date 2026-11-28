@@ -26,7 +26,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Bebas+Neue&family=Cinzel:wght@500;600&family=DM+Mono:wght@500&family=DM+Serif+Display&family=Josefin+Sans:wght@600;700;800&family=Jost:wght@400;500;600;700&family=Playfair+Display:ital,wght@1,700&family=Caveat:wght@600&family=Dancing+Script:wght@600&family=Cormorant+Garamond:ital,wght@1,600&display=swap">
-<link rel="stylesheet" href="assets/site.css?v=72">
+<link rel="stylesheet" href="assets/site.css?v=73">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-VHW80371B0"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-VHW80371B0");(function(){if(navigator.globalPrivacyControl)return;!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version="2.0";n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,"script","https://connect.facebook.net/en_US/fbevents.js");fbq("init","1824876368823217");fbq("track","PageView");})();window.lhhTrack=function(n,p){try{gtag("event",n,p||{});}catch(e){}try{var M={view_item:"ViewContent",add_to_cart:"AddToCart",begin_checkout:"InitiateCheckout",purchase:"Purchase",add_to_wishlist:"AddToWishlist"}[n];if(M&&window.fbq){p=p||{};var it=p.items||[],d={currency:p.currency||"USD",content_type:"product",content_ids:it.map(function(i){return String(i.item_id)}),num_items:it.reduce(function(t,i){return t+(Number(i.quantity)||1)},0)};if(p.value!=null)d.value=Number(p.value)||0;if(M==="Purchase"&&p.transaction_id)fbq("track",M,d,{eventID:String(p.transaction_id)});else fbq("track",M,d);}}catch(e){}};</script>
 </head>
@@ -164,6 +164,7 @@
   <section class="tight" id="designs" data-gallery data-page="personalize">
     <div class="wrap">
       <div class="section-head"><div><p class="eyebrow">Design studio</p><h2>Pick a design, make it yours</h2></div><p>833 ready-made designs for your home. Tap one to change the colors and the words, add your photo and see it right away.</p></div>
+      <label class="mlang"><span class="mlang-label">Language of the designs:</span><select class="mlang-sel" data-mlang-select><option value="en" lang="en" translate="no">English</option><option value="pt" lang="pt" translate="no">Português</option><option value="es" lang="es" translate="no">Español</option><option value="fr" lang="fr" translate="no">Français</option><option value="fil" lang="fil" translate="no">Tagalog</option><option value="vi" lang="vi" translate="no">Tiếng Việt</option><option value="zh" lang="zh" translate="no">中文</option><option value="ko" lang="ko" translate="no">한국어</option><option value="ru" lang="ru" translate="no">Русский</option><option value="ar" lang="ar" translate="no">العربية</option><option value="all">All</option></select></label>
       <div class="dz-pick" data-dz-home>
         <h3 class="dz-ask">What would you like on your fridge?</h3>
         <div class="dz-search"><svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="9" r="6"/><path d="M14 14l4 4"/></svg><input type="search" data-dz-search placeholder="Type: dog, grandma, baby, family name…" aria-label="Type: dog, grandma, baby, family name…" autocomplete="off"></div>
@@ -396,15 +397,15 @@
 </dialog>
 
 <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
-<script src="assets/firebase-config.js?v=72"></script>
-<script src="assets/delivery.js?v=72"></script>
-<script src="assets/site.js?v=72"></script>
-<script src="assets/store.js?v=72"></script>
-<script src="assets/checkout.js?v=72"></script>
-<script src="assets/qr.js?v=72"></script>
-<script src="assets/designs.js?v=72"></script>
-<script src="assets/designer.js?v=72"></script>
-<script src="assets/designer-more.js?v=72"></script>
-<script src="assets/studio.js?v=72"></script>
+<script src="assets/firebase-config.js?v=73"></script>
+<script src="assets/delivery.js?v=73"></script>
+<script src="assets/site.js?v=73"></script>
+<script src="assets/store.js?v=73"></script>
+<script src="assets/checkout.js?v=73"></script>
+<script src="assets/qr.js?v=73"></script>
+<script src="assets/designs.js?v=73"></script>
+<script src="assets/designer.js?v=73"></script>
+<script src="assets/designer-more.js?v=73"></script>
+<script src="assets/studio.js?v=73"></script>
 </body>
 </html>
