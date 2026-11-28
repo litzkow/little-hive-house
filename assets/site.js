@@ -759,6 +759,8 @@ document.addEventListener("click", function (e) {
 (function () {
   if (!document.querySelector('[data-mlang]')) return;
   function initial() {
+    var q = new URLSearchParams(location.search).get('mlang');   /* a link can open a language: ?mlang=pt */
+    if (/^(en|pt|es|all)$/.test(q || '')) { try { localStorage.setItem('lhh-mlang', q); } catch (e) {} return q; }
     try { var s = localStorage.getItem('lhh-mlang'); if (/^(en|pt|es|all)$/.test(s)) return s; } catch (e) {}
     var l = window.LHH_LANG || 'en';
     return l === 'pt' || l === 'es' ? l : 'en';

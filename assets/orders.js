@@ -417,6 +417,8 @@
     return panel;
   }
 
+  /* where "Choose magnets" goes: ?add=<collection> on the link the owners send (read before the page tidies the address) */
+  var ADD_TO = (function () { var a = new URLSearchParams(location.search).get('add'); return a && /^[a-z0-9-]{2,40}$/.test(a) ? 'collections/' + a + '.html' : 'collections/index.html'; })();
   /* the owners let this order take more magnets (functions/addon.js): a button that starts "adding" in the cart */
   function addOnPanel(o, who) {
     if (o.status !== 'paid') return null;
@@ -431,7 +433,7 @@
         h('div', { class: 'oactions' },
           h('button', { type: 'button', class: 'btn btn-honey btn-small', onclick: function () {
             try { localStorage.setItem('lhh-addon', JSON.stringify({ who: who, number: r.number || o.number, until: r.until, sale: sale })); } catch (e) {}
-            location.href = BASE + 'collections/index.html';
+            location.href = BASE + ADD_TO;
           } }, 'Choose magnets')));
       panel.hidden = false;
     }).catch(function () {});
