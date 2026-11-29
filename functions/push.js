@@ -7,7 +7,16 @@
      admin's uid/email and which kinds they want (prefs).
    - mail.send() calls notifyAdmins(kind, data) for every admin_* email, so every alert the shop gets by email also
      arrives as a notification. Never throws: a failed push must not break an order.
-   - Sending uses the `web-push` package (VAPID JWT + aes128gcm payload encryption); tests inject a fake sender. */
+   - Sending uses the `web-push` package (VAPID JWT + aes128gcm payload encryption); tests inject a fake sender.
+   - Apple (and the other push services) can drop a subscription on their own: an iOS update, Safari data cleared, the
+     app unused for a long time. Then a send answers 404/410 and the phone is taken off the list. So:
+       · adminPushDevices/{deviceKey} remembers every phone that ever turned notifications on (who, which phone, its
+         current subscription, its choices), even after the subscription is gone;
+       · adminPushLog keeps one line per removal / restore / replacement (which phone, when, why, the error);
+       · every time the app opens on a phone that already allowed notifications it calls {action: "check"}: a missing or
+         changed subscription is put back by itself (admin-more.js pushSelfCheck);
+       · watchPush() runs every morning: a phone that left the list, keeps failing, or an admin with no phone at all
+         gets one email (and a notification to the phones that still work) saying which phone and what to do. */
 
 const crypto = require("crypto");
 const deps = require("./deps");
@@ -17,10 +26,12 @@ const U = require("./util");
 /* email kind -> preference key the owner can switch off in Settings */
 const KIND_PREF = {
   admin_new_order: "orders", admin_contact: "messages", admin_suggestion: "messages", admin_quote: "quotes", admin_dispute: "disputes",
-  admin_delivery_check: "delivery", admin_delivered: "delivery", admin_site_problem: "orders", admin_payment_hold: "payments", admin_sales_tax: "taxes", admin_newsletter: "messages", admin_return: "orders", admin_supplies: "orders", admin_ads: "orders", admin_social: "messages", admin_photo_swap: "orders", admin_content: "messages", push_test: null,
+  admin_delivery_check: "delivery", admin_delivered: "delivery", admin_site_problem: "orders", admin_payment_hold: "payments", admin_sales_tax: "taxes", admin_newsletter: "messages", admin_return: "orders", admin_supplies: "orders", admin_ads: "orders", admin_social: "messages", admin_photo_swap: "orders", admin_content: "messages", admin_push_watch: null, push_test: null, push_check: null,
 };
 const PREFS = ["orders", "payments", "messages", "quotes", "disputes", "delivery", "taxes"];
 const COLL = "adminPush";
+const DEVICES = "adminPushDevices";
+const LOG = "adminPushLog";
 
 let injectedSender = null;
 /** Tests: setSender(async (subscription, payloadString, options) => {...}) ; null restores web-push. */
@@ -177,6 +188,14 @@ function message(kind, data) {
       if (!d.text) return null;
       return { title: "🎬 Conteúdo", body: clip(d.text, 170), url: "/admin/#content", tag: d.tag || "content", urgency: "normal" };
     }
+    case "admin_push_watch": {
+      const p = d.problems || [];
+      if (!p.length) return null;
+      const one = p.length === 1 ? p[0] : null;
+      return { title: "🔕 Notificações: um aparelho parou", body: one ? clip(`${one.who}: ${one.what}`, 170) : `${p.length} aparelhos com problema. Veja o e-mail.`, url: "/admin/#settings", tag: "push-watch", urgency: "high" };
+    }
+    case "push_check":
+      return { title: "🐝 Notificações em dia", body: "Conferência automática: este aparelho continua recebendo os avisos da loja.", url: "/admin/#settings", tag: "push-check", urgency: "low", silent: true };
     case "push_test":
       return { title: "🐝 Notificações ativadas", body: "É assim que os avisos da Little Hive House vão chegar neste aparelho.", url: "/admin/#settings", tag: "push-test", urgency: "normal" };
     default:
@@ -191,28 +210,79 @@ function wants(doc, kind) {
   return !(doc.prefs && doc.prefs[key] === false);
 }
 
+/* ---------- the phones: registry and log ---------- */
+const DEVICE_ID_RE = /^[A-Za-z0-9_-]{8,64}$/;
+const deviceKeyOf = (data, subDocId) => (data && DEVICE_ID_RE.test(String(data.deviceId || "")) ? String(data.deviceId) : `sub-${subDocId}`);
+const REASONS = {
+  "gone-404": "a Apple (ou o navegador) disse que esta inscrição não existe mais (404)",
+  "gone-410": "a Apple (ou o navegador) cancelou esta inscrição (410)",
+  failures: "20 envios seguidos falharam",
+  replaced: "o aparelho fez uma inscrição nova e a antiga saiu",
+  "turned-off": "desligado em Configurações neste aparelho",
+};
+/** One line in adminPushLog. Never throws. */
+async function logEvent(event, fields) {
+  try {
+    await deps.db().collection(LOG).add({ at: nowIso(), event, ...fields });
+  } catch (e) { console.warn("[push] log failed", e && e.message); }
+}
+function describe(data, subDocId) {
+  const s = data || {};
+  return { subId: subDocId, deviceKey: deviceKeyOf(s, subDocId), device: s.device || "", name: s.name || "", email: s.email || "", uid: s.uid || "", host: s.host || "",
+    createdAt: s.createdAt || "", lastSentAt: s.lastSentAt || "", lastSeenAt: s.lastSeenAt || "", failures: Number(s.failures) || 0 };
+}
+/** Puts the phone in the registry as receiving, with its current subscription doc. */
+async function register(subDocId, data, extra) {
+  const key = deviceKeyOf(data, subDocId);
+  const ref = deps.db().collection(DEVICES).doc(key);
+  const cur = (await ref.get()).data() || {};
+  await ref.set({ deviceKey: key, deviceId: data.deviceId || "", uid: data.uid || cur.uid || "", email: data.email || cur.email || "", name: data.name || cur.name || "",
+    device: data.device || cur.device || "", subId: subDocId, active: true, optedOut: false, prefs: data.prefs || cur.prefs || null,
+    since: cur.active && cur.subId === subDocId ? cur.since || nowIso() : nowIso(), lastSeenAt: data.lastSeenAt || cur.lastSeenAt || "",
+    removedAt: null, removedReason: null, removedCode: null, removedError: null, alertedAt: null, failAlertedAt: null, ...(extra || {}) }, { merge: true });
+  return key;
+}
+/** Takes a subscription off the list, writing why in the log and in the registry. Never throws. */
+async function dropSub(snap, { reason, code, error, keepActive = false, by } = {}) {
+  try {
+    const s = snap.data() || {};
+    await snap.ref.delete();
+    const info = describe(s, snap.id);
+    await logEvent(reason === "replaced" ? "replaced" : reason === "turned-off" ? "turned-off" : "removed",
+      { ...info, reason, why: REASONS[reason] || reason, code: code || null, error: error ? String(error).slice(0, 300) : s.lastError || null, by: by || "server" });
+    if (keepActive) return;
+    const ref = deps.db().collection(DEVICES).doc(info.deviceKey);
+    const cur = (await ref.get()).data() || {};
+    if (cur.subId && cur.subId !== snap.id) return;          // the phone already has a newer subscription
+    await ref.set({ deviceKey: info.deviceKey, deviceId: s.deviceId || "", uid: info.uid, email: info.email, name: info.name, device: info.device,
+      prefs: s.prefs || cur.prefs || null, subId: null, active: false, optedOut: reason === "turned-off", removedAt: nowIso(), removedReason: reason,
+      removedCode: code || null, removedError: error ? String(error).slice(0, 300) : s.lastError || null, alertedAt: null, since: cur.since || s.createdAt || "" }, { merge: true });
+  } catch (e) { console.warn("[push] drop failed", e && e.message); }
+}
+
 /** Sends one payload to one stored subscription doc. Returns "sent" | "gone" | "failed". */
 async function deliver(snap, msg, keys) {
   const s = snap.data();
   const sub = { endpoint: s.endpoint, keys: { p256dh: s.keys && s.keys.p256dh, auth: s.keys && s.keys.auth } };
-  const payload = JSON.stringify({ title: msg.title, body: msg.body, url: msg.url, tag: msg.tag });
+  const payload = JSON.stringify({ title: msg.title, body: msg.body, url: msg.url, tag: msg.tag, ...(msg.silent ? { silent: true } : {}) });
   try {
     await sender()(sub, payload, {
       TTL: 24 * 3600, urgency: msg.urgency || "normal",
       vapidDetails: { subject: `mailto:${mailAdmin() || "support@littlehivehouse.com"}`, publicKey: keys.publicKey, privateKey: keys.privateKey },
     });
-    await snap.ref.update({ lastSentAt: nowIso(), failures: 0 }).catch(() => {});
+    await snap.ref.update({ lastSentAt: nowIso(), failures: 0, lastError: null }).catch(() => {});
     return "sent";
   } catch (err) {
     const code = err && (err.statusCode || err.status);
-    if (code === 404 || code === 410) {             // the phone unsubscribed or the app was removed
-      await snap.ref.delete().catch(() => {});
+    const text = String((err && (err.body || err.message)) || err).slice(0, 300);
+    if (code === 404 || code === 410) {             // the phone unsubscribed, the app was removed, or Apple dropped it
+      await dropSub(snap, { reason: `gone-${code}`, code, error: text });
       return "gone";
     }
     console.warn("[push] send failed", code || "", err && err.message);
     const failures = (Number(s.failures) || 0) + 1;
-    if (failures >= 20) await snap.ref.delete().catch(() => {});
-    else await snap.ref.update({ failures, lastError: String((err && err.message) || err).slice(0, 200) }).catch(() => {});
+    if (failures >= 20) await dropSub(snap, { reason: "failures", code: code || null, error: text });
+    else await snap.ref.update({ failures, lastError: text.slice(0, 200), lastFailAt: nowIso() }).catch(() => {});
     return "failed";
   }
 }
@@ -254,6 +324,58 @@ function cleanPrefs(p) {
   return out;
 }
 
+const cleanDeviceId = (v) => (DEVICE_ID_RE.test(String(v || "")) ? String(v) : "");
+const whoName = (auth, data) => U.text(String((data && data.name) || (auth.token && auth.token.name) || "").trim().split(/\s+/)[0], 40);
+
+/** Saves this phone's subscription (new or the same one again) and puts the phone in the registry as receiving.
+    Another subscription of the same phone (same deviceId) is replaced. Returns {prefs, restored, why}. */
+async function saveSub(data, auth, { check = false } = {}) {
+  const db = deps.db();
+  const sub = cleanSubscription(data && data.subscription);
+  const deviceId = cleanDeviceId(data && data.deviceId);
+  const id = subId(sub.endpoint);
+  const ref = db.collection(COLL).doc(id);
+  const snap = await ref.get();
+  const cur = snap.exists ? snap.data() : null;
+  const at = nowIso();
+  const devKey = deviceKeyOf({ deviceId }, id);
+  const dev = (await db.collection(DEVICES).doc(devKey).get()).data() || null;
+  // the choices: what they sent, else this subscription's, else what this phone had before Apple dropped it
+  const prefs = cleanPrefs(data && data.prefs !== undefined ? data.prefs : cur ? cur.prefs : dev ? dev.prefs : null);
+  const doc = { ...sub, prefs, uid: auth.uid, email: String(auth.token.email || "").toLowerCase(), name: whoName(auth, data) || (cur && cur.name) || "",
+    device: U.text(data && data.device, 80) || (cur && cur.device) || "", deviceId: deviceId || (cur && cur.deviceId) || "",
+    appVersion: U.text(data && data.appVersion, 20), createdAt: cur ? cur.createdAt || at : at, updatedAt: at, lastSeenAt: at };
+  if (!cur) doc.failures = 0;
+  await ref.set(doc, { merge: true });
+  // the same phone's older subscriptions go away (the phone made a new one)
+  if (doc.deviceId) {
+    const olds = await db.collection(COLL).where("deviceId", "==", doc.deviceId).get();
+    for (const o of olds.docs) if (o.id !== id) await dropSub(o, { reason: "replaced", keepActive: true, by: doc.email });
+  }
+  // a subscription from before deviceIds existed lives in the registry under sub-{id}: move it to the phone's key
+  if (doc.deviceId && devKey !== `sub-${id}`) {
+    const legacy = db.collection(DEVICES).doc(`sub-${id}`);
+    if ((await legacy.get()).exists) await legacy.delete();
+  }
+  await register(id, doc);
+  // the same person's same kind of phone that left the list before (e.g. Safari data cleared, so it came back with a new
+  // deviceId) is this phone again: it stops counting as missing
+  const gone = await db.collection(DEVICES).where("email", "==", doc.email).get();
+  for (const g of gone.docs) {
+    const x = g.data();
+    if (g.id !== deviceKeyOf(doc, id) && !x.active && (x.device || "") === doc.device) await g.ref.delete();
+  }
+  let restored = false, why = "";
+  if (check && !cur) {
+    restored = true;
+    why = dev && dev.removedReason ? REASONS[dev.removedReason] || dev.removedReason : "este aparelho não estava na lista";
+    await logEvent("restored", { ...describe(doc, id), reason: dev && dev.removedReason ? dev.removedReason : "missing", why: `reinscrito sozinho ao abrir o app (${why})`, by: doc.email });
+  } else if (check && cur && cur.keys && (cur.keys.p256dh !== sub.keys.p256dh || cur.keys.auth !== sub.keys.auth)) {
+    await logEvent("restored", { ...describe(doc, id), reason: "keys-changed", why: "as chaves da inscrição mudaram; atualizadas ao abrir o app", by: doc.email });
+  }
+  return { prefs, restored, why };
+}
+
 async function adminPush(data, auth) {
   U.requireAdmin(auth);
   const action = U.text(data && data.action, 20);
@@ -267,17 +389,19 @@ async function adminPush(data, auth) {
     return snap.exists ? { subscribed: true, prefs: cleanPrefs(snap.data().prefs) } : { subscribed: false, prefs: cleanPrefs(null) };
   }
   if (action === "subscribe") {
-    const sub = cleanSubscription(data && data.subscription);
-    const ref = db.collection(COLL).doc(subId(sub.endpoint));
-    const snap = await ref.get();
-    const at = nowIso();
-    const prefs = cleanPrefs(data && data.prefs !== undefined ? data.prefs : snap.exists ? snap.data().prefs : null);
-    await ref.set({ ...sub, prefs, uid: auth.uid, email: String(auth.token.email || "").toLowerCase(),
-      device: U.text(data && data.device, 80), createdAt: snap.exists ? snap.data().createdAt || at : at, updatedAt: at, failures: 0 });
-    return { ok: true, subscribed: true, prefs };
+    const r = await saveSub(data, auth);
+    return { ok: true, subscribed: true, prefs: r.prefs };
+  }
+  if (action === "check") {
+    // the app opened on a phone that already allowed notifications: make sure the server still has this subscription
+    const r = await saveSub({ ...data, prefs: undefined }, auth, { check: true });
+    return { ok: true, subscribed: true, prefs: r.prefs, restored: r.restored, why: r.why };
   }
   if (action === "unsubscribe") {
-    if (endpoint) await db.collection(COLL).doc(subId(endpoint)).delete();
+    if (endpoint) {
+      const snap = await db.collection(COLL).doc(subId(endpoint)).get();
+      if (snap.exists) await dropSub(snap, { reason: "turned-off", by: String(auth.token.email || "").toLowerCase() });
+    }
     return { ok: true, subscribed: false };
   }
   if (action === "test") {
@@ -287,7 +411,106 @@ async function adminPush(data, auth) {
     if (!r.sent) fail("unavailable", r.gone ? "This phone is no longer subscribed. Turn notifications on again." : "The test notification could not be sent. Try again in a minute.");
     return { ok: true };
   }
+  if (action === "log") {
+    // Settings: the phones and the last things that happened to them
+    const [devs, log] = await Promise.all([db.collection(DEVICES).get(), db.collection(LOG).orderBy("at", "desc").limit(200).get()]);
+    const phones = devs.docs.map((d) => { const x = d.data(); return { key: d.id, device: x.device || "", name: x.name || "", email: x.email || "", active: !!x.active, optedOut: !!x.optedOut,
+      removedAt: x.removedAt || null, removedReason: x.removedReason || null, why: x.removedReason ? REASONS[x.removedReason] || x.removedReason : "", lastSeenAt: x.lastSeenAt || null }; })
+      .sort((a, b) => Number(b.active) - Number(a.active) || String(a.email).localeCompare(String(b.email)));
+    const events = log.docs.map((d) => d.data()).sort((a, b) => String(b.at).localeCompare(String(a.at))).slice(0, 20)
+      .map((e) => ({ at: e.at, event: e.event, device: e.device || "", name: e.name || "", email: e.email || "", why: e.why || "", code: e.code || null, error: e.error ? String(e.error).slice(0, 140) : "" }));
+    return { phones, events };
+  }
   fail("invalid-argument", "Unknown action.");
 }
 
-module.exports = { notifyAdmins, message, adminPush, setSender, generateVapidKeys, vapidKeys, resetCache, subId, KIND_PREF, PREFS, magnetsOf };
+/* ---------- every morning: is every admin's phone still on the list? ---------- */
+const DAY = 86400000;
+const PROBE_AFTER = 3 * DAY;       // a phone that got nothing for 3 days gets one quiet check notification
+const REALERT_AFTER = 3 * DAY;     // the same problem is repeated at most every 3 days
+const KEEP_LOG = 180 * DAY;
+const ago = (iso, now) => (iso ? now - Date.parse(iso) : Infinity);
+const fmtDay = (iso) => (iso ? new Date(iso).toLocaleString("pt-BR", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", timeZone: "America/New_York" }) : "");
+function whoOf(x) {
+  const dev = x.device || "aparelho";
+  const person = x.name || (x.email ? x.email.split("@")[0] : "");
+  return person ? `${dev} de ${person}${x.email ? ` (${x.email})` : ""}` : dev;
+}
+const FIX_OPEN = "Abra o Hive Admin nesse aparelho (pelo ícone na tela de início): ele se inscreve de novo sozinho e avisa na tela. Se não voltar em 1 minuto, vá em Configurações › Notificações e toque em Ligar notificações. Se lá disser que estão bloqueadas, abra os Ajustes do iPhone › Notificações › Hive Admin › Permitir notificações.";
+
+async function watchPush({ now = Date.now() } = {}) {
+  const db = deps.db();
+  const out = { probed: 0, problems: [], phones: 0, removedLog: 0 };
+  // 1. every subscription is in the registry (the ones from before the registry existed too)
+  let subs = (await db.collection(COLL).get()).docs;
+  const devSnap = await db.collection(DEVICES).get();
+  const devs = new Map(devSnap.docs.map((d) => [d.id, d.data()]));
+  for (const s of subs) {
+    const key = deviceKeyOf(s.data(), s.id);
+    const dv = devs.get(key);
+    if (!dv || !dv.active || dv.subId !== s.id) { await register(s.id, s.data()); devs.set(key, (await db.collection(DEVICES).doc(key).get()).data()); }
+  }
+  // 2. a quiet check to the phones that got nothing for a while: a dead subscription only shows itself when we send
+  const toProbe = subs.filter((s) => ago(s.data().lastSentAt, now) > PROBE_AFTER && ago(s.data().createdAt, now) > DAY);
+  if (toProbe.length) {
+    const keys = await vapidKeys();
+    const msg = message("push_check", {});
+    for (const s of toProbe) { await deliver(s, msg, keys); out.probed += 1; }
+    subs = (await db.collection(COLL).get()).docs;
+  }
+  // 3. what is wrong
+  const fresh = new Map((await db.collection(DEVICES).get()).docs.map((d) => [d.id, d.data()]));
+  const alerts = [];
+  for (const [key, d] of fresh) {
+    if (d.active || d.optedOut) continue;
+    if (ago(d.alertedAt, now) < REALERT_AFTER) continue;
+    alerts.push({ key, field: "alertedAt", who: whoOf(d), email: d.email || "", what: `saiu da lista${d.removedAt ? ` em ${fmtDay(d.removedAt)}` : ""}: ${REASONS[d.removedReason] || d.removedReason || "motivo não registrado"}.`,
+      error: d.removedError || "", fix: FIX_OPEN });
+  }
+  for (const s of subs) {
+    const x = s.data();
+    if (!(Number(x.failures) > 0) || ago(x.lastSentAt, now) < DAY) continue;
+    const key = deviceKeyOf(x, s.id), d = fresh.get(key) || {};
+    if (ago(d.failAlertedAt, now) < REALERT_AFTER) continue;
+    alerts.push({ key, field: "failAlertedAt", who: whoOf(x), email: x.email || "", what: `parou de receber: ${x.failures} ${x.failures === 1 ? "envio falhou" : "envios seguidos falharam"}${x.lastFailAt ? `, o último em ${fmtDay(x.lastFailAt)}` : ""}.`,
+      error: x.lastError || "", fix: FIX_OPEN });
+  }
+  // an admin with no phone receiving at all (also covers phones removed before this registry existed)
+  const receiving = new Set(subs.map((s) => String(s.data().email || "").toLowerCase()).filter(Boolean));
+  const known = new Set([...fresh.values()].map((d) => String(d.email || "").toLowerCase()).filter(Boolean));
+  const watch = (await db.collection("meta").doc("pushWatch").get()).data() || {};
+  const noneAlerted = { ...(watch.noneAlerted || {}) };
+  for (const email of new Set([...require("./config").adminEmails(), ...known])) {
+    if (receiving.has(email)) { delete noneAlerted[email]; continue; }
+    // already explained (now or in an earlier email) by the phone of hers/his that left the list
+    // or she/he turned it off on purpose
+    if ([...fresh.values()].some((d) => String(d.email || "").toLowerCase() === email && !d.active)) continue;
+    if (ago(noneAlerted[email], now) < REALERT_AFTER) continue;
+    alerts.push({ none: email, who: email, email, what: "nenhum aparelho desta pessoa está recebendo notificações.", error: "", fix: `No celular dessa pessoa: ${FIX_OPEN}` });
+  }
+  out.phones = subs.length;
+  out.problems = alerts.map((a) => ({ who: a.who, what: a.what, error: a.error, fix: a.fix }));
+  // 4. one email (the phones that still work get it as a notification too, through mail.send)
+  if (alerts.length) {
+    const working = subs.map((s) => whoOf(s.data()));
+    let sent = false;
+    try {
+      const r = await require("./mail").send({ to: mailAdmin(), kind: "admin_push_watch", data: { problems: out.problems, working, checkedAt: new Date(now).toISOString() } });
+      sent = !r || !r.skipped || r.reason === "no key";
+    } catch (e) { console.warn("[push] watch mail failed", e && e.message); }
+    if (sent) {
+      const stamp = new Date(now).toISOString();
+      for (const a of alerts) {
+        if (a.key) await db.collection(DEVICES).doc(a.key).set({ [a.field]: stamp }, { merge: true });
+        if (a.none) noneAlerted[a.none] = stamp;
+      }
+    }
+  }
+  await db.collection("meta").doc("pushWatch").set({ lastRun: new Date(now).toISOString(), phones: subs.length, problems: alerts.length, probed: out.probed, noneAlerted }, { merge: true });
+  // 5. the log keeps 180 days
+  const old = await db.collection(LOG).where("at", "<=", new Date(now - KEEP_LOG).toISOString()).get();
+  for (const d of old.docs) { await d.ref.delete(); out.removedLog += 1; }
+  return out;
+}
+
+module.exports = { notifyAdmins, message, adminPush, watchPush, REASONS, setSender, generateVapidKeys, vapidKeys, resetCache, subId, KIND_PREF, PREFS, magnetsOf };

@@ -55,6 +55,7 @@ const SUBJECTS = {
   password_reset: () => "Reset your Little Hive House password",
   abandoned_checkout: () => "You left something in your cart",
   admin_new_order: (d) => `New order ${(d.order && d.order.number) || ""}`,
+  admin_push_watch: () => "Notificações: um aparelho parou de receber",
   admin_dispute: (d) => `Dispute opened on order ${(d.order && d.order.number) || ""}`,
   admin_delivery_check: (d) => `${(d.orders || []).length} shipped orders not marked delivered`,
   admin_sales_tax: (d) => `Sales tax de ${(d.period && d.period.label) || "o mês passado"}: declarar até ${(d.period && d.period.dueLabel) || "dia 20"}`,

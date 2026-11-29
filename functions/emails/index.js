@@ -35,6 +35,7 @@ const KINDS = {
   newsletter: require("./kinds/newsletter"),
   admin_newsletter: require("./kinds/admin_newsletter"),
   admin_site_problem: require("./kinds/admin_site_problem"),
+  admin_push_watch: require("./kinds/admin_push_watch"),
 };
 /** Kinds that are marketing (need consent + unsubscribe link). */
 const MARKETING = new Set(["abandoned_checkout", "newsletter_welcome", "newsletter"]);

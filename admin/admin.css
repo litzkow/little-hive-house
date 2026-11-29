@@ -924,3 +924,11 @@ details.ct-sch-box[open] summary { margin-bottom: 4px; }
 .dz-ed-stock button { padding: 0; border: 0; border-radius: 6px; overflow: hidden; cursor: pointer; }
 .dz-ed-stock img { width: 100%; height: auto; display: block; }
 @media (max-width: 760px) { .dz-ed { grid-template-columns: 1fr; } .dz-ed-ctl { max-height: none; } }
+
+/* the bar on top when this phone stopped getting notifications (admin-more.js pushSelfCheck) */
+.push-banner{position:fixed;left:12px;right:12px;top:calc(env(safe-area-inset-top,0px) + 10px);z-index:60;display:flex;align-items:center;gap:10px;justify-content:space-between;
+  padding:10px 12px;border-radius:14px;background:#2B2118;color:#FFF6E5;font-size:14px;line-height:1.35;box-shadow:0 8px 24px rgba(43,33,24,.25)}
+.push-banner span{display:flex;gap:8px;align-items:flex-start}
+.push-banner svg{width:18px;height:18px;flex:none;margin-top:1px}
+.push-banner .icon-btn{color:#FFF6E5}
+@media (min-width:900px){.push-banner{left:auto;max-width:460px}}

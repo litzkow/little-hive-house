@@ -190,6 +190,12 @@ exports.deliveredFollowUp = onSchedule({ region: REGION, schedule: "every day 09
   await supplies().checkSupplies().catch((err) => console.warn("[checkSupplies] failed", err.message));
 });
 
+/* ---------- every morning: is every owner's phone still getting the notifications? (push.js watchPush) ---------- */
+exports.pushWatch = onSchedule({ region: REGION, schedule: "every day 08:20", timeZone: "America/New_York", timeoutSeconds: 120 }, async () => {
+  const r = await push().watchPush();
+  console.log("[pushWatch]", JSON.stringify({ phones: r.phones, probed: r.probed, problems: r.problems.length }));
+});
+
 /* ---------- every morning: the ads robot reads what each channel spent and sold, and acts inside the teto (ads.js) ---------- */
 /* ---------- every 15 minutes: the paid Etsy orders come into Hive Admin (etsy-orders.js) ---------- */
 exports.etsyOrders = onSchedule({ region: REGION, schedule: "every 15 minutes", timeZone: "America/New_York", timeoutSeconds: 300, memory: "256MiB" }, async () => {

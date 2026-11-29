@@ -6,7 +6,7 @@
    It also shows the owners' notifications (Web Push from functions/push.js: new orders, messages, card holds…). */
 'use strict';
 
-var CACHE = 'hive-admin-shell-v105';
+var CACHE = 'hive-admin-shell-v106';
 var SHELL = ['./', 'index.html', 'admin.css', 'boot.js', 'i18n-pt.js', 'i18n.js', 'reports.js', 'zip.js', 'admin.js', 'admin-order.js', 'admin-more.js', 'admin-plan.js', 'admin-visits.js', 'admin-returns.js', 'admin-etsy.js', 'admin-tiktok.js', 'admin-supplies.js', 'admin-ads.js', 'admin-content.js',
   'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png', '../assets/favicon.svg'];
 
@@ -66,8 +66,17 @@ self.addEventListener('push', function (event) {
     body: d.body || '', icon: new URL('icons/icon-192.png', scope).href, badge: new URL('icons/icon-192.png', scope).href,
     data: { url: d.url || scope }, timestamp: Date.now(),
   };
-  if (d.tag) { opts.tag = d.tag; opts.renotify = true; }
+  if (d.tag) { opts.tag = d.tag; opts.renotify = !d.silent; }
+  if (d.silent) opts.silent = true;          /* the daily check (push.js push_check) makes no sound */
   event.waitUntil(self.registration.showNotification(d.title || 'Little Hive House', opts));
+});
+
+/* the browser changed this phone's subscription by itself: an open app checks it with the server right away
+   (admin-more.js pushSelfCheck); a closed one does it the next time it opens */
+self.addEventListener('pushsubscriptionchange', function (event) {
+  event.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(function (list) {
+    list.forEach(function (c) { c.postMessage({ type: 'hive-push-changed' }); });
+  }));
 });
 
 self.addEventListener('notificationclick', function (event) {

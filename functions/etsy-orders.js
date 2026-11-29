@@ -9,7 +9,7 @@
    The buyer is Etsy's customer: no email from us (Etsy talks to them). When the owners ship, the tracking number goes to
    Etsy (functions/admin.js adminShip -> shipToEtsy), which tells the buyer. Order docs: orders/etsy-<receipt id>. */
 
-const { nowIso, mailAdmin } = require("./config");
+const { nowIso } = require("./config");
 const deps = require("./deps");
 const O = require("./orders");
 const E = () => require("./etsy")._internal;
@@ -148,7 +148,7 @@ async function importOrders({ days = 30 } = {}) {
       if (!order) continue;
       sum.added++;
       // the owners hear about it like a site order (email + phone); the buyer gets nothing from us
-      try { await require("./mail").send({ to: mailAdmin(), kind: "admin_new_order", data: { order: { id: ref.id, ...O.emailOrder(ref.id, order), source: "etsy" } } }); } catch (e) { /* never blocks */ }
+      await require("./order-alert").newOrderAlert(ref.id, order, "etsy");
     }
     if (list.length < 50) break;
     offset += 50;

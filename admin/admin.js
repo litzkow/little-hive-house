@@ -438,6 +438,8 @@
     Promise.all([loadOrders(), loadSettings(), loadFrames()]).then(function () {
       renderShell();
       route();
+      /* this phone still on the notification list? (admin-more.js: subscribes again by itself if Apple dropped it) */
+      setTimeout(function () { if (window.LHHAdmin.pushSelfCheck) window.LHHAdmin.pushSelfCheck('open'); }, 1200);
       /* background: badges for reviews */
       loadCol('reviews').then(updateBadges).catch(function () {});
       loadCol('returns').then(updateBadges).catch(function () {});

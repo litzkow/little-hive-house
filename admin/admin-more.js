@@ -1137,6 +1137,116 @@
     for (var i = 0; i < b.length; i++) out[i] = b.charCodeAt(i);
     return out;
   }
+  /* this phone's own id (kept on the phone), so the server knows a new subscription is the same phone coming back */
+  var DEV_KEY = 'lhh-push-device', HAD_KEY = 'lhh-push-on', APP_V = 'shell-v106';
+  function deviceId() {
+    try {
+      var v = localStorage.getItem(DEV_KEY);
+      if (!/^[A-Za-z0-9_-]{8,64}$/.test(v || '')) {
+        var b = new Uint8Array(16); (window.crypto || window.msCrypto).getRandomValues(b);
+        v = 'd' + Array.prototype.map.call(b, function (x) { return ('0' + x.toString(16)).slice(-2); }).join('');
+        localStorage.setItem(DEV_KEY, v);
+      }
+      return v;
+    } catch (e) { return ''; }
+  }
+  function hadOn(on) {
+    try { if (on === true) localStorage.setItem(HAD_KEY, '1'); else if (on === false) localStorage.removeItem(HAD_KEY); return localStorage.getItem(HAD_KEY) === '1'; } catch (e) { return false; }
+  }
+  function myName() { var u = S.user || {}; return String(u.displayName || '').trim().split(/\s+/)[0] || ''; }
+  function subPayload(sub, extra) {
+    return Object.assign({ subscription: sub.toJSON(), device: deviceName(), deviceId: deviceId(), name: myName(), appVersion: APP_V }, extra || {});
+  }
+  function sameKey(sub, key) {
+    try {
+      var a = sub && sub.options && sub.options.applicationServerKey;
+      if (!a || !key) return true;                       // can't tell: keep it, the server check decides
+      var x = new Uint8Array(a), y = b64ToBytes(key);
+      if (x.length !== y.length) return false;
+      for (var i = 0; i < x.length; i++) if (x[i] !== y[i]) return false;
+      return true;
+    } catch (e) { return true; }
+  }
+  /* a bar on top of every screen when this phone stopped getting notifications and needs a tap to turn them back on */
+  function banner(kind) {
+    var el = document.getElementById('push-banner');
+    if (!kind) { if (el) el.remove(); return; }
+    if (!el) { el = document.createElement('div'); el.id = 'push-banner'; el.className = 'push-banner'; el.setAttribute('role', 'status'); document.body.appendChild(el); }
+    el.innerHTML = kind === 'denied'
+      ? '<span>' + icon('info') + ' Notifications are blocked on this ' + esc(deviceName()) + '. ' + (isIOS() ? 'Open the iPhone Settings › Notifications › Hive Admin › Allow Notifications.' : 'Allow them in the browser’s site settings.') + '</span><button class="icon-btn" data-act="pushBannerClose" aria-label="Close">×</button>'
+      : '<span>' + icon('info') + ' This ' + esc(deviceName()) + ' stopped getting order notifications.</span><button class="btn btn-honey btn-sm" data-act="notifOn">Turn back on</button>';
+  }
+  ACT.pushBannerClose = function () { banner(null); };
+  /** Every time the app opens (and comes back to the screen after a while) on a phone that already allowed
+      notifications: the server must still have this phone's subscription. Missing or changed, it subscribes again by
+      itself (Apple drops subscriptions after an iOS update, Safari data cleared, a long time unused…). */
+  var checking = null, lastCheck = 0;
+  function pushSelfCheck(why) {
+    if (!pushSupported() || !S.admin || checking) return checking || Promise.resolve(null);
+    if (why === 'back' && Date.now() - lastCheck < 30 * 60000) return Promise.resolve(null);
+    var perm = Notification.permission;
+    if (perm !== 'granted') {
+      if (hadOn()) banner(perm === 'denied' ? 'denied' : 'tap');
+      return Promise.resolve(null);
+    }
+    lastCheck = Date.now();
+    var made = false;
+    checking = navigator.serviceWorker.ready.then(function (reg) {
+      var key = notif.key ? Promise.resolve(notif.key) : h.call('adminPush', { action: 'key' }).then(function (r) { return (notif.key = r.publicKey); });
+      return key.then(function (k) {
+        return reg.pushManager.getSubscription().then(function (sub) {
+          if (sub && !sameKey(sub, k)) return sub.unsubscribe().then(function () { return null; }, function () { return null; });
+          return sub;
+        }).then(function (sub) {
+          if (sub) return sub;
+          made = true;
+          return reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: b64ToBytes(k) });
+        });
+      });
+    }).then(function (sub) {
+      return h.call('adminPush', Object.assign({ action: 'check' }, subPayload(sub))).then(function (r) {
+        notif.sub = sub; notif.state = 'on'; notif.prefs = r.prefs; notif.err = '';
+        hadOn(true); banner(null); paintNotif();
+        if (r.restored || made) h.toast('Notifications were turned back on for this ' + deviceName() + ' by themselves.');
+        return r;
+      });
+    }).catch(function (e) {
+      /* the phone wants a tap to subscribe again: the bar on top does it */
+      if (hadOn() || made) banner('tap');
+      console.warn('[push] self-check', e && e.message);
+      return null;
+    }).then(function (r) { checking = null; return r; });
+    return checking;
+  }
+  A.pushSelfCheck = pushSelfCheck;
+  document.addEventListener('visibilitychange', function () { if (!document.hidden && S.admin) pushSelfCheck('back'); });
+  if ('serviceWorker' in navigator) navigator.serviceWorker.addEventListener('message', function (e) { if (e.data && e.data.type === 'hive-push-changed') { lastCheck = 0; pushSelfCheck('changed'); } });
+
+  /* the phones on the list and what happened to them (adminPushLog), for when something stops */
+  var pushLog = { data: null, loading: false };
+  var EVENT_NAMES = { removed: 'Left the list', restored: 'Back on the list', replaced: 'New subscription', 'turned-off': 'Turned off' };
+  function logBody() {
+    var d = pushLog.data;
+    if (!d) return '';
+    var phones = (d.phones || []).map(function (p) {
+      return '<li><b>' + esc(p.device || 'Device') + '</b> · <span translate="no">' + esc(p.name || p.email) + '</span> · ' +
+        (p.active ? '<span class="ok">' + 'receiving' + '</span>' : p.optedOut ? '<span class="muted">' + 'turned off' + '</span>' : '<span class="err">' + 'not receiving' + '</span>') +
+        (!p.active && p.removedAt ? ' <span class="tiny muted">(' + esc(h.ago(p.removedAt)) + ')</span>' : '') + '</li>';
+    }).join('');
+    var events = (d.events || []).map(function (e) {
+      return '<li><span class="tiny muted">' + esc(h.fmtDT ? h.fmtDT(e.at) : e.at) + '</span> · <b>' + esc(EVENT_NAMES[e.event] || e.event) + '</b> · ' + esc(e.device || '') +
+        ' <span translate="no">' + esc(e.name || e.email || '') + '</span><br><span class="tiny muted" translate="no">' + esc(e.why || '') + (e.code ? ' · ' + esc(String(e.code)) : '') + '</span></li>';
+    }).join('');
+    return '<details class="gap-top"><summary class="small">Phones and history</summary>' +
+      (phones ? '<ul class="small" style="margin:8px 0 0;padding-left:18px">' + phones + '</ul>' : '<p class="small muted">No phone on the list yet.</p>') +
+      (events ? '<p class="small gap-top"><b>Last changes</b></p><ul class="small" style="margin:4px 0 0;padding-left:18px">' + events + '</ul>' : '') + '</details>';
+  }
+  function loadPushLog() {
+    if (pushLog.loading) return;
+    pushLog.loading = true;
+    h.call('adminPush', { action: 'log' }).then(function (d) { pushLog.data = d; }).catch(function () {}).then(function () { pushLog.loading = false; paintNotif(); });
+  }
+
   function notifBody() {
     if (!pushSupported()) {
       if (isIOS() && !isInstalled()) return '<p class="small">On iPhone, notifications work in the <b>Hive Admin app</b>. Add it to your home screen first (steps below), open it from there, sign in and come back to Settings.</p>';
@@ -1149,7 +1259,7 @@
     if (notif.state !== 'on') {
       return '<p class="small">Get a notification on this ' + esc(deviceName()) + ' when an order comes in, a customer writes, a card hold is ending and more. Each phone turns it on once.</p>' +
         (notif.err ? '<p class="err">' + esc(notif.err) + '</p>' : '') +
-        '<div class="row gap-top"><button class="btn btn-honey btn-sm" data-act="notifOn">' + icon('check') + 'Turn on notifications</button></div>';
+        '<div class="row gap-top"><button class="btn btn-honey btn-sm" data-act="notifOn">' + icon('check') + 'Turn on notifications</button></div>' + logBody();
     }
     return '<p class="small">' + icon('check') + ' Notifications are on for this ' + esc(deviceName()) + '. Choose what you want to hear about:</p>' +
       '<div class="stack gap-top" id="notif-kinds">' + NOTIF_KINDS.map(function (k) {
@@ -1157,7 +1267,7 @@
           '<span><b>' + esc(k[1]) + '</b><br><span class="small muted">' + esc(k[2]) + '</span></span></label>';
       }).join('') + '</div>' +
       (notif.err ? '<p class="err">' + esc(notif.err) + '</p>' : '') +
-      '<div class="row gap-top"><button class="btn btn-ghost btn-sm" data-act="notifTest">Send a test</button><button class="btn btn-ghost btn-sm" data-act="notifOff">Turn off on this device</button></div>';
+      '<div class="row gap-top"><button class="btn btn-ghost btn-sm" data-act="notifTest">Send a test</button><button class="btn btn-ghost btn-sm" data-act="notifOff">Turn off on this device</button></div>' + logBody();
   }
   function notifCard() { return '<section class="card" id="notif-card"><div class="card-head"><h2>Notifications</h2></div><div id="notif-body">' + notifBody() + '</div></section>'; }
   function paintNotif() {
@@ -1168,7 +1278,7 @@
       cb.addEventListener('change', function () {
         var prefs = {};
         Array.prototype.forEach.call(b.querySelectorAll('input[data-notif]'), function (x) { prefs[x.getAttribute('data-notif')] = x.checked; });
-        h.call('adminPush', { action: 'subscribe', subscription: notif.sub.toJSON(), prefs: prefs, device: deviceName() })
+        h.call('adminPush', Object.assign({ action: 'subscribe' }, subPayload(notif.sub, { prefs: prefs })))
           .then(function (r) { notif.prefs = r.prefs; h.toast('Saved.'); })
           .catch(function (e) { cb.checked = !cb.checked; h.toast(h.friendlyError(e), true); });
       });
@@ -1176,14 +1286,17 @@
   }
   function loadNotif() {
     if (!pushSupported()) return;
+    loadPushLog();
+    if (Notification.permission === 'granted') {
+      /* already allowed on this phone: the self-check puts the subscription back if the server lost it */
+      pushSelfCheck('settings').then(function (r) { if (!r && notif.state === 'loading') { notif.state = 'off'; paintNotif(); } loadPushLog(); });
+      return;
+    }
     navigator.serviceWorker.ready.then(function (reg) {
       return Promise.all([reg.pushManager.getSubscription(), notif.key ? notif.key : h.call('adminPush', { action: 'key' }).then(function (r) { return r.publicKey; })]);
     }).then(function (got) {
       notif.sub = got[0]; notif.key = got[1];
-      if (!notif.sub) { notif.state = 'off'; paintNotif(); return; }
-      return h.call('adminPush', { action: 'status', endpoint: notif.sub.endpoint }).then(function (r) {
-        notif.state = r.subscribed && Notification.permission === 'granted' ? 'on' : 'off'; notif.prefs = r.prefs; paintNotif();
-      });
+      notif.state = 'off'; paintNotif();
     }).catch(function (e) { notif.state = 'off'; notif.err = h.friendlyError(e); paintNotif(); });
   }
   ACT.notifOn = function (btn) {
@@ -1198,14 +1311,17 @@
       var key = notif.key ? Promise.resolve(notif.key) : h.call('adminPush', { action: 'key' }).then(function (r) { return (notif.key = r.publicKey); });
       return key.then(function (k) {
         return reg.pushManager.getSubscription().then(function (old) {
+          if (old && !sameKey(old, k)) return old.unsubscribe().then(function () { return null; }, function () { return null; });
+          return old;
+        }).then(function (old) {
           return old || reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: b64ToBytes(k) });
         });
       });
     }).then(function (sub) {
       notif.sub = sub;
-      return h.call('adminPush', { action: 'subscribe', subscription: sub.toJSON(), device: deviceName() });
+      return h.call('adminPush', Object.assign({ action: 'subscribe' }, subPayload(sub)));
     }).then(function (r) {
-      notif.state = 'on'; notif.prefs = r.prefs; paintNotif();
+      notif.state = 'on'; notif.prefs = r.prefs; hadOn(true); banner(null); h.busy(btn, false); paintNotif(); loadPushLog();
       return h.call('adminPush', { action: 'test', endpoint: notif.sub.endpoint }).then(function () { h.toast('Notifications are on. A test is on its way.'); }, function () { h.toast('Notifications are on.'); });
     }).catch(function (e) {
       h.busy(btn, false); notif.err = e && e.message && !e.code ? e.message : h.friendlyError(e); paintNotif();
@@ -1222,7 +1338,7 @@
     var sub = notif.sub;
     h.call('adminPush', { action: 'unsubscribe', endpoint: sub && sub.endpoint })
       .then(function () { return sub ? sub.unsubscribe() : null; })
-      .then(function () { notif.state = 'off'; notif.sub = null; paintNotif(); h.toast('Notifications are off on this device.'); })
+      .then(function () { notif.state = 'off'; notif.sub = null; hadOn(false); paintNotif(); loadPushLog(); h.toast('Notifications are off on this device.'); })
       .catch(function (e) { h.busy(btn, false); h.toast(h.friendlyError(e), true); });
   };
 

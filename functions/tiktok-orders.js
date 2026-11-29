@@ -9,7 +9,7 @@
    the order page ships the package (drop-off) and gets TikTok's label PDF; the tracking number comes from TikTok and
    the order is marked shipped here. Order docs: orders/tiktok-<TikTok order id>. */
 
-const { nowIso, mailAdmin, fail } = require("./config");
+const { nowIso, fail } = require("./config");
 const deps = require("./deps");
 const O = require("./orders");
 const T = () => require("./tiktok")._internal;
@@ -119,7 +119,7 @@ async function importOrders({ days = 30 } = {}) {
       });
       if (!order) continue;
       sum.added++;
-      try { await require("./mail").send({ to: mailAdmin(), kind: "admin_new_order", data: { order: { id: ref.id, ...O.emailOrder(ref.id, order), source: "tiktok" } } }); } catch (e) { /* never blocks */ }
+      await require("./order-alert").newOrderAlert(ref.id, order, "tiktok");
     }
     token = d.next_page_token || "";
     if (!token) break;
