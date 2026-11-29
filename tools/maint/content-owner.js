@@ -35,6 +35,13 @@ const isMe = (by, name) => /claude/i.test(`${by || ""} ${name || ""}`);
       say(`${it.id} | ${it.status} | ${it.kind} | ${it.date || "-"} ${it.time || ""} | ${f} | ${it.byName || it.by || "-"} | at ${String(it.at || "").slice(0, 16)} | ${it.title} | nota: ${String(it.notes || "").slice(0, 300)} | leg: ${String(it.caption || "").slice(0, 160)}`);
     }
     say(`${rows.length} posts`);
+  } else if (v === "captions") {
+    /* os agendados: legenda inteira (em base64, para não quebrar no log) e os produtos escolhidos no post */
+    for (const d of all) {
+      const it = d.data();
+      if (it.status !== "scheduled" || !it.sched || it.sched.state !== "waiting") continue;
+      say(`CAP ${d.id} ${it.date} ${it.time} ${(it.products || []).length} ${Buffer.from(String(it.caption || "")).toString("base64")}`);
+    }
   } else if (v.startsWith("schedule:") || v.startsWith("schedule-dry:")) {
     /* agenda vários posts de uma vez, como o botão Agendar do app (functions/content.js "schedule"): na hora, o
        contentPublish publica no Instagram e no Facebook. VALUE "schedule:<base64 JSON [{id, date, time, at, notes}]>"
