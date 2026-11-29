@@ -35,6 +35,38 @@ const isMe = (by, name) => /claude/i.test(`${by || ""} ${name || ""}`);
       say(`${it.id} | ${it.status} | ${it.kind} | ${it.date || "-"} ${it.time || ""} | ${f} | ${it.byName || it.by || "-"} | at ${String(it.at || "").slice(0, 16)} | ${it.title} | nota: ${String(it.notes || "").slice(0, 300)} | leg: ${String(it.caption || "").slice(0, 160)}`);
     }
     say(`${rows.length} posts`);
+  } else if (v.startsWith("schedule:") || v.startsWith("schedule-dry:")) {
+    /* agenda vários posts de uma vez, como o botão Agendar do app (functions/content.js "schedule"): na hora, o
+       contentPublish publica no Instagram e no Facebook. VALUE "schedule:<base64 JSON [{id, date, time, at, notes}]>"
+       (at = a hora em UTC, já calculada). "schedule-dry:" só mostra o que faria. Só posts prontos e sem agendamento. */
+    const dry = v.startsWith("schedule-dry:");
+    const list = JSON.parse(Buffer.from(v.slice(v.indexOf(":") + 1), "base64").toString("utf8"));
+    const byId = new Map(all.map((d) => [d.id, d]));
+    const opts = { shareToFeed: true, trial: "", audioName: "", collaborators: [], tags: [], firstComment: "", commentsOff: false, fbCaption: "", fbTitle: "" };
+    let n = 0;
+    for (const x of list) {
+      const d = byId.get(x.id);
+      if (!d) { say(`${x.id}: não existe`); continue; }
+      const it = d.data();
+      if (it.status !== "ready" || (it.sched && ["waiting", "processing", "done"].includes(it.sched.state))) { say(`${it.title}: pulado (status ${it.status}${it.sched ? ", " + it.sched.state : ""})`); continue; }
+      if (!(Date.parse(x.at) > Date.now() + 10 * 60000)) { say(`${it.title}: pulado (horário já passou)`); continue; }
+      const media = (it.files || []).filter((f) => /^(image|video)\//.test(f.type || ""));
+      const vids = media.filter((f) => /^video\//.test(f.type)), imgs = media.filter((f) => /^image\//.test(f.type));
+      let files, format;
+      if (vids.length === 1 && !imgs.length) { files = vids; format = "reel"; }
+      else if (!vids.length && imgs.length) { files = imgs.slice(0, 10); format = "post"; }
+      else { say(`${it.title}: pulado (mistura de ${vids.length} vídeos e ${imgs.length} fotos, precisa escolher)`); continue; }
+      files = files.map((f) => ({ path: f.path, type: f.type, name: f.name || "", alt: "" }));
+      const nets = { instagram: true, facebook: true };
+      say(`${dry ? "[teste] " : ""}${it.title}: ${format} com ${files.length} arquivo(s) [${files.map((f) => f.name || f.path.split("/").pop()).join(", ")}] · ${x.date} ${x.time} (NY) · Instagram e Facebook`);
+      if (dry) continue;
+      await d.ref.update({ status: "scheduled", date: x.date, time: x.time, nets: { ...(it.nets || {}), ...nets }, cover: null, ...(x.notes ? { notes: x.notes } : {}),
+        sched: { at: x.at, nets, format, files, path: files[0].path, type: files[0].type, cover: null, offsetMs: null, opts,
+          state: "waiting", err: "", done: {}, ig: {}, fb: {}, warns: [], igCreation: "", by: "Thiago" },
+        updatedAt: new Date().toISOString() });
+      n++;
+    }
+    say(`${dry ? "teste: " : ""}${n} posts agendados`);
   } else if (v.startsWith("export:")) {
     const ids = v.slice(7).split(","); fs.mkdirSync("/tmp/content-out", { recursive: true }); const man = [];
     for (const d of all.filter((x) => ids.includes(x.id))) {
