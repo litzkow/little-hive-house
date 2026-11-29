@@ -26,6 +26,15 @@ const isMe = (by, name) => /claude/i.test(`${by || ""} ${name || ""}`);
       if (Object.keys(patch).length) { await d.ref.set(patch, { merge: true }); n++; say(`${it.title}: agora em nome de ${owner.byName}`); }
     }
     say(`${n} posts passados para ${owner.byName}`);
+  } else if (v === "list") {
+    /* tudo que está no Conteúdo, uma linha por post: id, status, tipo, data/hora, arquivos, autor, título, nota e começo da legenda */
+    const rows = all.map((d) => ({ id: d.id, ...d.data() }))
+      .sort((a, b) => String(b.at || "").localeCompare(String(a.at || "")));
+    for (const it of rows) {
+      const f = (it.files || []).map((x) => (/^video\//.test(x.type || "") ? "V" : "F") + (x.dur ? x.dur + "s" : "")).join("+") || "-";
+      say(`${it.id} | ${it.status} | ${it.kind} | ${it.date || "-"} ${it.time || ""} | ${f} | ${it.byName || it.by || "-"} | at ${String(it.at || "").slice(0, 16)} | ${it.title} | nota: ${String(it.notes || "").slice(0, 300)} | leg: ${String(it.caption || "").slice(0, 160)}`);
+    }
+    say(`${rows.length} posts`);
   } else if (v.startsWith("export:")) {
     const ids = v.slice(7).split(","); fs.mkdirSync("/tmp/content-out", { recursive: true }); const man = [];
     for (const d of all.filter((x) => ids.includes(x.id))) {
