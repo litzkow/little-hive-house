@@ -11,4 +11,10 @@ const say = (s) => console.log(`::warning title=etsy::${String(s).replace(/\n/g,
   say(`rastreio para o Etsy: ${/transactions_w/.test(a.scope || "") ? "SIM" : "NÃO"}`);
   const r = await require("../../functions/etsy-orders").importOrders({ days: 30 });
   say(`pedidos: ${JSON.stringify(r)}`);
+  // the last Etsy orders, without the buyer's data: number, status and what to make (the repo's logs are public)
+  const last = await db.collection("orders").where("source", "==", "etsy").get();
+  last.docs.map((d) => d.data()).sort((x, y) => String(y.createdAt).localeCompare(String(x.createdAt))).slice(0, 5).forEach((o) => {
+    const its = (o.items || []).map((it) => `${it.kind}:${it.id || "-"}:"${String(it.title || "").slice(0, 60)}"×${it.qty || it.magnets || 1}${it.etsy && it.etsy.option ? ` [${it.etsy.option}]` : ""}`).join(" + ");
+    say(`${o.number} · ${o.status} · ${String(o.createdAt).slice(0, 16)} · ${its}`);
+  });
 })().catch((e) => { say(`erro: ${e.message}`); process.exit(1); });
