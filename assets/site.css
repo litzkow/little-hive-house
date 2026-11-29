@@ -1373,6 +1373,8 @@ s.was { opacity: .55; font-weight: 400; margin-right: 2px; }
 .sale-deals li strong { font-family: 'Josefin Sans', Jost, sans-serif; font-size: 22px; color: var(--ink, #2B2118); }
 .sale-deals li.sale-deals-day { background: #F2A81D; border-color: #F2A81D; }
 .sale-deals li.sale-deals-day strong, .sale-deals li.sale-deals-day span { color: #2B2118; }
+/* the special day is over (tools/build.py sale_home_switch sets html.sale-day-over): its card goes away */
+html.sale-day-over .sale-deals li.sale-deals-day { display: none; }
 .sale-note-small { font-size: 14px; opacity: .75; margin: 12px 0 0; }
 .sale-ended { font-weight: 600; }
 

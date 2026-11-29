@@ -828,7 +828,10 @@ def sale_home_switch():
     days = ",".join(f'[{json.dumps(d["start"])},{json.dumps(d["end"])}]' for d in SALE.get("days", []))
     return (f'<script>(function(){{var n=Date.now(),h=document.documentElement;'
             f'if(n>=Date.parse({json.dumps(SALE["start"])})&&n<Date.parse({json.dumps(SALE["end"])}))h.classList.add("sale-live");'
-            f'[{days}].forEach(function(d){{if(n>=Date.parse(d[0])&&n<Date.parse(d[1]))h.classList.add("sale-today")}})}})()</script>\n  ')
+            f'var D=[{days}];D.forEach(function(d){{if(n>=Date.parse(d[0])&&n<Date.parse(d[1]))h.classList.add("sale-today")}});'
+            # the special day is over (Black Friday): its card leaves the sale, the rest stays until the sale ends
+            f'if(D.length&&D.every(function(d){{return n>=Date.parse(d[1])}})){{h.classList.add("sale-day-over");'
+            f'var s=document.createElement("style");s.textContent=".sale-deals li.sale-deals-day{{display:none}}";document.head.appendChild(s)}}}})()</script>\n  ')
 
 
 def sale_home():
@@ -2026,7 +2029,7 @@ def page_sale():
 </main>
 {footer(pg)}
 """
-    ended = "<script>window.addEventListener('load', function () { if (window.LHH && LHH.sale && !LHH.sale()) { var e = document.querySelector('[data-sale-ended]'); if (e) e.hidden = false; document.querySelectorAll('[data-sale-deals]').forEach(function (d) { d.hidden = true; }); } });</script>"
+    ended = sale_home_switch().strip() + "\n<script>window.addEventListener('load', function () { if (window.LHH && LHH.sale && !LHH.sale()) { var e = document.querySelector('[data-sale-ended]'); if (e) e.hidden = false; document.querySelectorAll('[data-sale-deals]').forEach(function (d) { d.hidden = true; }); } });</script>"
     write("black-friday.html", head(pg, f"{SALE['name']}: {SALE['pct']}% off everything", f"{SALE['name']} at Little Hive House: {SALE['pct']}% off everything, or buy 3 designs and get 1 free. Photo magnets, Personalize and business magnets too.", "black-friday.html")
           + body + chrome_end(pg).replace("</body>", ended + "\n</body>"))
 
