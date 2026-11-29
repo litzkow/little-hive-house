@@ -35,6 +35,24 @@ const isMe = (by, name) => /claude/i.test(`${by || ""} ${name || ""}`);
       say(`${it.id} | ${it.status} | ${it.kind} | ${it.date || "-"} ${it.time || ""} | ${f} | ${it.byName || it.by || "-"} | at ${String(it.at || "").slice(0, 16)} | ${it.title} | nota: ${String(it.notes || "").slice(0, 300)} | leg: ${String(it.caption || "").slice(0, 160)}`);
     }
     say(`${rows.length} posts`);
+  } else if (v.startsWith("fix:")) {
+    /* VALUE "fix:<base64 JSON [{id, unschedule, notes, products}]>": tira da agenda (volta a pronto, com a nota) e/ou
+       escolhe os produtos marcados no post (item.products, como o planner do app: social.js marca esses). */
+    const list = JSON.parse(Buffer.from(v.slice(4), "base64").toString("utf8"));
+    const byId = new Map(all.map((d) => [d.id, d]));
+    for (const x of list) {
+      const d = byId.get(x.id);
+      if (!d) { say(`${x.id}: não existe`); continue; }
+      const it = d.data(), patch = { updatedAt: new Date().toISOString() };
+      if (x.unschedule) {
+        if (it.sched && ["processing", "done"].includes(it.sched.state)) { say(`${it.title}: já saiu ou está saindo, não deu para tirar`); continue; }
+        Object.assign(patch, { sched: null, status: "ready", date: null, time: null });
+      }
+      if (x.notes) patch.notes = x.notes;
+      if (Array.isArray(x.products)) patch.products = x.products.map((rid) => ({ rid }));
+      await d.ref.update(patch);
+      say(`${it.title}: ${x.unschedule ? "tirado da agenda" : ""}${x.products ? ` produtos: ${x.products.join(", ")}` : ""}`);
+    }
   } else if (v === "captions") {
     /* os agendados: legenda inteira (em base64, para não quebrar no log) e os produtos escolhidos no post */
     for (const d of all) {
