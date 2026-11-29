@@ -18,6 +18,7 @@ const TOKEN_URL = "https://api.etsy.com/v3/public/oauth/token";
 const CONNECT_URL = "https://www.etsy.com/oauth/connect";
 const SCOPES = "listings_r listings_w shops_r shops_w transactions_r transactions_w";   // transactions_w: the tracking number of Etsy orders shipped from Hive Admin
 const CUSTOM_PROPERTY = 513;   // Etsy's first custom variation ("Design", "Pack size")
+const CUSTOM_PROPERTY_2 = 514; // Etsy's second custom variation ("Language")
 const QUANTITY = 99;           // made to order: it never runs out
 const SHIPPING = { title: "USPS Ground Advantage", cost: 5.49, minDays: 2, maxDays: 5 };
 const PROCESSING = { min: 1, max: 2 };
@@ -146,11 +147,22 @@ async function setup(shopId) {
 
 /* ---------- one listing ---------- */
 function inventory(l, readinessStateId) {
-  const v = l.variations[0];
+  const v = l.variations[0], w = l.variations[1];
+  const offer = (i) => [{ price: r2(v.prices ? v.prices[i] : l.price), quantity: QUANTITY, is_enabled: true, readiness_state_id: readinessStateId }];
+  if (w) {   // two menus (Faith: "Phrase" and "Language"): one product per pair, sku n = phrase * languages + language + 1
+    const products = [];
+    v.options.forEach((o, i) => w.options.forEach((lang, j) => products.push({
+      sku: `${l.id}-${i * w.options.length + j + 1}`.slice(0, 32),
+      property_values: [{ property_id: CUSTOM_PROPERTY, property_name: v.name, value_ids: [], values: [o] },
+                        { property_id: CUSTOM_PROPERTY_2, property_name: w.name, value_ids: [], values: [lang] }],
+      offerings: offer(i),
+    })));
+    return { products, price_on_property: [], quantity_on_property: [], sku_on_property: [CUSTOM_PROPERTY, CUSTOM_PROPERTY_2], readiness_state_on_property: [] };
+  }
   const products = v.options.map((o, i) => ({
     sku: `${l.id}-${i + 1}`.slice(0, 32),
     property_values: [{ property_id: CUSTOM_PROPERTY, property_name: v.name, value_ids: [], values: [o] }],
-    offerings: [{ price: r2(v.prices ? v.prices[i] : l.price), quantity: QUANTITY, is_enabled: true, readiness_state_id: readinessStateId }],
+    offerings: offer(i),
   }));
   return { products, price_on_property: v.prices ? [CUSTOM_PROPERTY] : [], quantity_on_property: [], sku_on_property: [CUSTOM_PROPERTY], readiness_state_on_property: [] };
 }

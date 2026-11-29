@@ -54,8 +54,13 @@ function itemFor(t, l) {
   const note = perso ? `Etsy personalization: ${perso}` : "";
   if (!l) return { kind: "custom", title: String(t.title || "Etsy item").slice(0, 120), magnets: qty, price: unit, qty: 1, notes: note, etsy: { listingId: t.listing_id, transactionId: t.transaction_id } };
   if (l.kind === "design") {
-    const opt = vari(t, /design/i);
-    const n = Number((/^(\d{1,3})/.exec(opt) || [])[1]);
+    const two = l.variations && l.variations[1];
+    const opt = two ? `${vari(t, /phrase/i)} · ${vari(t, /language/i)}` : vari(t, /design/i);
+    let n = Number((/^(\d{1,3})/.exec(opt) || [])[1]);
+    if (two) {   // "03 Be still" + "Korean" -> the 3rd phrase in the 8th language
+      const j = two.options.indexOf(vari(t, /language/i));
+      n = n && j >= 0 ? (n - 1) * two.options.length + j + 1 : NaN;
+    }
     const id = (l.designs || [])[n - 1];
     if (id) {
       const c = require("./catalog.json").designs[id] || {};

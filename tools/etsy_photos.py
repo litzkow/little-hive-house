@@ -46,6 +46,9 @@ _SCENES = {  # name: (pixels per inch in the scene, from the cup or mug in it)
     "halloween": 66, "holidays": 62, "summer": 58, "pets": 64, "kitchen": 64, "fairy": 64, "myth": 62, "night": 64,
     "flowers": 64, "library": 64, "artist": 62, "wise": 64, "bee": 66, "brasil": 64, "italia": 64,
     "retro": 64, "family": 64, "gift": 64, "garden": 62,
+    # Faith (Nov 2026), one scene per faith
+    "faith-christian": 58, "faith-jewish": 58, "faith-islamic": 60, "faith-hindu": 58, "faith-buddhist": 58,
+    "faith-spiritist": 58, "faith-sikh": 60, "faith-umbanda": 60, "faith-bahai": 58, "faith-taoist": 58,
 }
 SCENE = {k: {"file": f"bg-{k}.jpg", "crop": FULL, "inch": v, "light": (1, 0.6)} for k, v in _SCENES.items()}
 # the diner table's checks fool the prop finder: the free part of the table, by hand (fractions of the scene)
@@ -61,6 +64,10 @@ COLLECTION_SCENE = {
     "bumper-stickers": "retro", "night-sky": "night", "great-masters": "artist", "horror": "horror",
     "mythology": "myth", "home-notes": "linen", "birth-flowers": "flowers", "storybook-classics": "library",
     "fairy-tales": "fairy", "wise-words": "wise",
+    "faith-christian": "faith-christian", "faith-jewish": "faith-jewish", "faith-islamic": "faith-islamic",
+    "faith-hindu": "faith-hindu", "faith-buddhist": "faith-buddhist", "faith-spiritist": "faith-spiritist",
+    "faith-sikh": "faith-sikh", "faith-umbanda-candomble": "faith-umbanda", "faith-bahai": "faith-bahai",
+    "faith-taoist": "faith-taoist",
 }
 PHOTO_SCENE = {"photo-magnets": "gift", "pet-photo-magnets": "garden", "family-photo-magnets": "family"}
 # photo-magnet listings: sample customer magnets (assets/showcase, made with the real print renderer)
@@ -411,7 +418,7 @@ def header(d, kicker, title, y=170):
     text_center(d, (W / 2, y + 125), title, font("josefin", 112, 700), BROWN)
 
 
-def design_charts(name, designs, arts):
+def design_charts(name, designs, arts, title="Pick your design"):
     """"Pick your design" guides: every design, numbered in the site's order, 6 x 4 per photo."""
     per = 24
     pages = [designs[i:i + per] for i in range(0, len(designs), per)]
@@ -420,7 +427,7 @@ def design_charts(name, designs, arts):
         im = cream_bg()
         d = ImageDraw.Draw(im)
         kick = f"{name} collection" + (f"  ({p + 1} of {len(pages)})" if len(pages) > 1 else "")
-        header(d, kick, "Pick your design", y=150)
+        header(d, kick, title, y=150)
         cols, size, gx, gy, top = 6, 330, 455, 470, 420
         left = (W - (cols - 1) * gx) / 2
         for i, (slug, dname) in enumerate(page):
@@ -525,12 +532,56 @@ def pack_chart(packs):
     return im
 
 
+def language_chart(name, phrase, arts, slugs, langs):
+    """Faith: one phrase in all 10 languages, each with its language, 5 x 2."""
+    im = cream_bg()
+    d = ImageDraw.Draw(im)
+    header(d, f"{name} collection: every phrase in", "10 languages", y=150)
+    cols, size, gx, gy, top = 5, 400, 540, 690, 430
+    left = (W - (cols - 1) * gx) / 2
+    for i, (slug, lang) in enumerate(zip(slugs, langs)):
+        r, c = divmod(i, cols)
+        x, y = left + c * gx, top + r * gy + size / 2
+        im = drop_tile(im, Image.open(arts[slug]), x, y, size, 0, shadow=0.18)
+        d = ImageDraw.Draw(im)
+        d.text((x, y + size / 2 + 70), lang, font=font("jost", 44, 500), fill=BROWN, anchor="ms")
+    text_center(d, (W / 2, H - 70), f"Shown: {phrase}. Pick the phrase, then the language.", font("jost", 46, 400), BROWN_SOFT)
+    return im
+
+
+def build_faith(listing):
+    """Faith listings (tools/etsy_faith.py): two menus, Phrase and Language. Photos: the faith's own scene with six
+    phrases, the fridge with the first phrase in five languages, the numbered phrase guide (the English designs),
+    the language guide and the real size."""
+    lid = listing["id"]
+    L = len(listing["variations"][1]["options"])
+    slugs = [x.split("/", 1)[1] for x in listing["designs"]]
+    english = slugs[::L]
+    first = slugs[:L]
+    arts = render_art(lid, sorted(set(english + first)))
+    names = dict(site_designs(lid))
+    sc = COLLECTION_SCENE[lid]
+    six = [Image.open(arts[x]) for x in english[:6]]
+    spots, k = free_layout(sc, len(six), 7)
+    photos = [lifestyle(sc, [(im, x, y, a) for im, (x, y, a) in zip(six, spots)], seed=3, scale=k)]
+    five = [Image.open(arts[first[j]]) for j in (0, 1, 2, 6, 9)]   # English, Portuguese, Spanish, Chinese, Arabic
+    spots, k = free_layout("fridge", len(five), 5)
+    photos.append(lifestyle("fridge", [(im, x, y, a) for im, (x, y, a) in zip(five, spots)], seed=4, shadow=0.3, scale=k))
+    guide = [(x, o.split(" ", 1)[1]) for x, o in zip(english, listing["variations"][0]["options"])]
+    photos += design_charts(listing["name"], guide, arts, "Pick your phrase")
+    photos.append(language_chart(listing["name"], names[english[0]], arts, first, listing["variations"][1]["options"]))
+    photos.append(size_photo(Image.open(arts[english[0]])))
+    return photos
+
+
 # ---------- per listing ----------
 def build(listing, keep_last):
     lid = listing["id"]
     out = OUT / lid
     photos = []
-    if listing["kind"] == "design":
+    if len(listing["variations"]) > 1:
+        photos = build_faith(listing)
+    elif listing["kind"] == "design":
         designs = site_designs(lid)
         arts = render_art(lid, [s for s, _ in designs])
         imgs = [Image.open(arts[s]) for s, _ in designs]

@@ -45,6 +45,7 @@ const optionName = (o) => String(o).replace(/\s*·\s*$/, "").replace(/\s+/g, " "
 function description(l) {
   let t = String(l.description || "");
   t = t.replace(/Pick your design in the menu\./g, "Pick your design from the options.");
+  t = t.replace(/ in the two menus\./g, " in the options.");
   t = t.replace(/\n*SHIPPING\n[^\n]*(\n|$)/, "\n");
   t = t.replace(/ships in 1 to 2 business days with USPS tracking/gi, "ships in 1 to 2 business days with tracking");
   t = t.replace(/Questions\? Send us a message\./, "Questions? Send us a message on TikTok.");
@@ -109,8 +110,18 @@ async function warehouseId() {
   return w.id;
 }
 
+/** The SKUs: one per design ("Design"), or for two menus (Faith) one per phrase and language, seller_sku n counted the
+    same way as Etsy's (phrase * languages + language + 1). img = which SKU picture goes with it (one per first-menu value). */
+function skuRows(l) {
+  const v = l.variations[0], w = l.variations[1];
+  if (!w) return v.options.map((o, i) => ({ n: i + 1, img: i, attrs: [{ name: "Design", value_name: optionName(o) }] }));
+  const out = [];
+  v.options.forEach((o, i) => w.options.forEach((lang, j) => out.push({ n: i * w.options.length + j + 1, img: i,
+    attrs: [{ name: v.name, value_name: optionName(o) }, { name: w.name, value_name: optionName(lang) }] })));
+  return out;
+}
+
 function body(l, mainUris, skuUris, wh, skuIds = {}) {
-  const v = l.variations[0];
   return {
     title: title(l),
     description: description(l),
@@ -121,10 +132,10 @@ function body(l, mainUris, skuUris, wh, skuIds = {}) {
     package_dimensions: TIKTOK.dims,
     product_attributes: ATTRS.map(([id, value]) => ({ id, values: [{ id: value }] })),
     is_cod_allowed: false,
-    skus: v.options.map((o, i) => ({
-      ...(skuIds[`${l.id}-${i + 1}`] ? { id: skuIds[`${l.id}-${i + 1}`] } : {}),
-      seller_sku: `${l.id}-${i + 1}`.slice(0, 50),
-      sales_attributes: [{ name: "Design", value_name: optionName(o), ...(skuUris[i] ? { sku_img: { uri: skuUris[i] } } : {}) }],
+    skus: skuRows(l).map(({ n, attrs, img }) => ({
+      ...(skuIds[`${l.id}-${n}`] ? { id: skuIds[`${l.id}-${n}`] } : {}),
+      seller_sku: `${l.id}-${n}`.slice(0, 50),
+      sales_attributes: attrs.map((a, k) => ({ ...a, ...(k === 0 && skuUris[img] ? { sku_img: { uri: skuUris[img] } } : {}) })),
       price: { amount: TIKTOK.price.toFixed(2), currency: "USD" },
       inventory: [{ warehouse_id: wh, quantity: TIKTOK.stock }],
     })),
@@ -143,7 +154,10 @@ async function publish(id, { draft = false, force = false } = {}) {
   const main = [];
   for (let n = 1; n <= photoCount(l); n++) main.push(await upload(await shape(await fetchBytes(tiktokImg(l, n)), false), `${l.id}-${n}.jpg`, "MAIN_IMAGE"));
   const skuUris = [];
-  for (const slug of l.designs || []) skuUris.push(await upload(await shape(await fetchBytes(artImg(slug)), false), `${slug.replace(/\//g, "-")}.jpg`, "ATTRIBUTE_IMAGE"));
+  // one SKU picture per first-menu value (a design; for Faith, each phrase's first design, the English one)
+  const w = l.variations[1] ? l.variations[1].options.length : 1;
+  const pics = (l.designs || []).filter((_, k) => k % w === 0);
+  for (const slug of pics) skuUris.push(await upload(await shape(await fetchBytes(artImg(slug)), false), `${slug.replace(/\//g, "-")}.jpg`, "ATTRIBUTE_IMAGE"));
   if (skuUris.length !== l.variations[0].options.length) skuUris.length = 0;   // all or none (TikTok's rule)
   const json = { ...body(l, main, skuUris, wh, (done && done.skus) || {}), ...(draft ? { save_mode: "AS_DRAFT" } : {}) };
   const d = done && done.productId
@@ -187,7 +201,7 @@ async function setOnSale(ids, on) {
 
 async function status() {
   const done = (await col().doc("products").get()).data() || {};
-  return LISTINGS().map((l) => ({ id: l.id, name: l.name, section: l.section, designs: l.variations[0].options.length, ...(done[l.id] || { state: "" }) }));
+  return LISTINGS().map((l) => ({ id: l.id, name: l.name, section: l.section, designs: (l.designs || []).length || l.variations[0].options.length, ...(done[l.id] || { state: "" }) }));
 }
 
 module.exports = { publish, refresh, status, setOnSale, setPhotoTools, _internal: { body, description, optionName, TIKTOK, ATTRS } };

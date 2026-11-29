@@ -34,6 +34,16 @@
   "birth-flowers": 5,
   "storybook-classics": 6,
   "fairy-tales": 6,
-  "wise-words": 6
+  "wise-words": 6,
+  "faith-christian": 7,
+  "faith-jewish": 6,
+  "faith-islamic": 6,
+  "faith-hindu": 6,
+  "faith-buddhist": 6,
+  "faith-spiritist": 6,
+  "faith-sikh": 6,
+  "faith-umbanda-candomble": 6,
+  "faith-bahai": 6,
+  "faith-taoist": 6
  }
 }

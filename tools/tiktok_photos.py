@@ -12,6 +12,7 @@ TikTok takes 9 photos at most: a collection with more than 80 designs would lose
 Usage:  python3 tools/tiktok_photos.py [collection ...]      (then raise "imagesVersion" in functions/tiktok-photos.json)
 """
 import json
+import os
 import pathlib
 import sys
 
@@ -41,11 +42,11 @@ def hero(slug):
     return E.drop_tile(im, Image.open(big).convert("RGB") if big.exists() else art(slug), S / 2, S / 2 - 20, 980, 0, shadow=0.26)
 
 
-def cover(name, slugs, n):
+def cover(name, slugs, n, sub=None):
     im = E.cream_bg(S, S)
     d = ImageDraw.Draw(im)
     head(d, "Little Hive House", name, y=150, size=104 if len(name) <= 18 else 84)
-    E.text_center(d, (S / 2, 345), f"{n} designs  ·  2 x 2 in square fridge magnets", E.font("jost", 40, 420), E.BROWN_SOFT)
+    E.text_center(d, (S / 2, 345), sub or f"{n} designs  ·  2 x 2 in square fridge magnets", E.font("jost", 40, 420), E.BROWN_SOFT)
     show = slugs[:9]
     cols = 3 if len(show) >= 5 else len(show)
     rows = (len(show) + cols - 1) // cols
@@ -62,14 +63,14 @@ def cover(name, slugs, n):
     return im
 
 
-def guides(name, designs):
+def guides(name, designs, title="Pick your design"):
     pages = [designs[i:i + PER] for i in range(0, len(designs), PER)]
     out = []
     for p, page in enumerate(pages):
         im = E.cream_bg(S, S)
         d = ImageDraw.Draw(im)
         kick = f"{name}" + (f"  ({p + 1} of {len(pages)})" if len(pages) > 1 else "")
-        head(d, kick, "Pick your design", y=130, size=80)
+        head(d, kick, title, y=130, size=80)
         cols, size, gx, gy = 4, 240, 345, 322
         rows = (len(page) + cols - 1) // cols
         top = 290 + (4 - rows) * gy / 2
@@ -143,7 +144,46 @@ def good_to_know():
     return im
 
 
+def languages(name, slugs, langs):
+    """Faith: the first phrase in the 10 languages, each with its language (the second menu)."""
+    im = E.cream_bg(S, S)
+    d = ImageDraw.Draw(im)
+    head(d, name, "Every phrase in 10 languages", y=130, size=70)
+    cols, size, gx, gy, top = 4, 260, 350, 360, 300
+    rows = [slugs[0:4], slugs[4:8], slugs[8:10]]
+    k = 0
+    for r, row in enumerate(rows):
+        for c, slug in enumerate(row):
+            x = S / 2 + (c - (len(row) - 1) / 2) * gx
+            y = top + r * gy + size / 2
+            im = E.drop_tile(im, art(slug), x, y, size, 0, shadow=0.18)
+            d = ImageDraw.Draw(im)
+            d.text((x, y + size / 2 + 44), langs[k], font=E.font("jost", 32, 500), fill=E.BROWN, anchor="ms")
+            k += 1
+    E.text_center(d, (S / 2, S - 90), "Pick the phrase, then the language", E.font("caveat", 60), "#C57A0A")
+    return im
+
+
+def build_two(l):
+    """Faith (two menus: Phrase and Language): the English design of each phrase, numbered like the Phrase menu."""
+    L = len(l["variations"][1]["options"])
+    english = l["designs"][::L]
+    designs = [(slug, o.split(" ", 1)[1]) for slug, o in zip(english, l["variations"][0]["options"])]
+    photos = [hero(english[0]), cover(l["name"], english, len(english), f"{len(english)} phrases  ·  10 languages  ·  2 x 2 in magnets")] + guides(l["name"], designs, "Pick your phrase")
+    photos += [languages(l["name"], l["designs"][:L], l["variations"][1]["options"]), actual_size(english[0]), good_to_know()]
+    return photos[:9]
+
+
 def build(l):
+    if len(l["variations"]) > 1:
+        photos = build_two(l)
+        out = OUT / l["id"]
+        out.mkdir(parents=True, exist_ok=True)
+        for old in out.glob("*.jpg"):
+            old.unlink()
+        for i, im in enumerate(photos):
+            im.convert("RGB").save(out / f"{i + 1}.jpg", quality=84, optimize=True, progressive=True)
+        return len(photos)
     names = [o for o in l["variations"][0]["options"]]
     designs = []
     for i, slug in enumerate(l["designs"]):
@@ -172,7 +212,8 @@ def main(only):
     meta = ROOT / "functions" / "tiktok-photos.json"
     m = json.loads(meta.read_text()) if meta.exists() else {"imagesVersion": 0, "photos": {}}
     m["photos"].update(counts)
-    m["imagesVersion"] = int(m.get("imagesVersion", 0)) + 1
+    if os.environ.get("BUMP", "1") == "1":   # BUMP=0: only new collections, the ones already on TikTok stay as they are
+        m["imagesVersion"] = int(m.get("imagesVersion", 0)) + 1
     meta.write_text(json.dumps(m, indent=1) + "\n")
 
 
