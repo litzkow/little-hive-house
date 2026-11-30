@@ -622,8 +622,13 @@
       var qty = it.qty == null ? 1 : R.num(it.qty);
       if (it.kind === 'design') return n + Math.max(1, qty);
       if (it.kind === 'photos') return n + (R.num(it.packSize) * Math.max(1, qty) || (it.photos || []).length);
+      if (studioItem(it)) return n + R.num(it.size) * Math.max(1, qty);
       return n;
     }, 0);
+  }
+  /* a design made in the studio (Personalize, business, Faith...): printed from its print file, so it gets a border too */
+  function studioItem(it) {
+    return !!(it && it.kind === 'package' && !it.digital && (typeof it.printFace === 'string' || (it.design && it.design.slug)));
   }
   function sheetStatus(o) {
     var ps = o.printSheet;
@@ -672,8 +677,8 @@
   function bordersPanel(o) {
     var pb = o.printBorders || {}, items = pb.items || {}, per = pb.photos || {}, set = Object.keys(items).length + Object.keys(per).length, pack = -1;
     var rows = (o.items || []).map(function (it, i) {
-      if (!it || (it.kind !== 'design' && it.kind !== 'photos')) return '';
-      var name = it.kind === 'design' ? (it.title || it.id) : 'Photo magnets, ' + (it.packSize || (it.photos || []).length) + '-pack';
+      if (!it || (it.kind !== 'design' && it.kind !== 'photos' && !studioItem(it))) return '';
+      var name = it.kind === 'photos' ? 'Photo magnets, ' + (it.packSize || (it.photos || []).length) + '-pack' : (it.title || it.id || 'Design') + (it.kind === 'package' && R.num(it.size) > 1 ? ' (' + R.num(it.size) + ' magnets)' : '');
       var row = '<div class="tp-item"><div class="small"><b>' + esc(name) + '</b>' + (it.qty > 1 ? ' ×' + esc(it.qty) : '') + '</div>' +
         h.borderPicker(items[i] || '', { def: it.kind === 'photos' ? 'Photo default (Settings)' : 'Same as above', small: true, attrs: ' data-item="' + i + '"' }) + '</div>';
       if (it.kind !== 'photos' || !Array.isArray(it.photos) || !it.photos.length) return row;

@@ -497,8 +497,8 @@ def render(d):
     data = js()
     (tmp / "p.html").write_text(f"""<!doctype html><html><head><meta charset='utf-8'><style>{RFONTS}*{{margin:0;padding:0;box-sizing:border-box}}html,body{{width:600px;height:600px;overflow:hidden}}</style>
 <script>window.LHHDesignBase='file://{ROOT}/';</script><script src='file://{ROOT}/assets/qr.js'></script><script>{data}</script><script src='file://{ROOT}/assets/designer.js'></script><script src='file://{ROOT}/assets/designer-more.js'></script></head>
-<body><div id=m></div><script>var D=LHHDesigner,m=document.getElementById('m');m.innerHTML=D.render(D.get({json.dumps(d['slug'])}));
-document.fonts.ready.then(function(){{D.fit(m)}});</script></body></html>""", encoding="utf-8")
+<body><div id=m></div><script>var D=LHHDesigner,m=document.getElementById('m');D.need({json.dumps(d['slug'])}).then(function(x){{m.innerHTML=D.render(x);
+return document.fonts.ready}}).then(function(){{D.fit(m)}});</script></body></html>""", encoding="utf-8")
     png = tmp / "o.png"
     subprocess.run(["google-chrome", "--headless=new", "--disable-gpu", "--no-sandbox", "--hide-scrollbars", "--allow-file-access-from-files",
                     "--window-size=600,600", "--force-device-scale-factor=2", "--virtual-time-budget=4000",
