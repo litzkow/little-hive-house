@@ -1115,7 +1115,7 @@ def page_product(col, slug, siblings):
     url = f"https://littlehivehouse.com/{path}"
     desc = design_text(col, t)
     ld = {
-        "@context": "https://schema.org/", "@type": "Product", "name": f"{t} magnet", "sku": f'{col["slug"]}/{slug}',
+        "@context": "https://schema.org/", "@type": "Product", "name": f"{t} magnet", "sku": feed_id(col["slug"], slug),
         "image": f"https://littlehivehouse.com/{img}", "description": desc, "brand": {"@type": "Brand", "name": "Little Hive House"},
         "category": f'Fridge magnets > {col["name"]}',
         "offers": {"@type": "Offer", "url": url, "priceCurrency": "USD", "price": f"{PRICE:.2f}", "availability": "https://schema.org/InStock",
