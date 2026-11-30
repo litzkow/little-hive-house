@@ -635,7 +635,7 @@ function drawSheet(doc, F, { order, page, sheets, placed, images, date, geo, bor
     for (const t of placed) {
       if (!t.label) continue;
       const sl = slots[t.slot];
-      doc.text(t.label, sl.x, sl.y + sl.size + geo.gapPt / 2 - 3, { width: sl.size, align: "center", lineBreak: false });
+      doc.text(t.label, sl.x, sl.y + sl.size + geo.gapPt / 2 - 4, { width: sl.size, align: "center", lineBreak: false });
     }
   }
   doc.font(F.body).fontSize(6.5).fillColor("#8A7A66");
