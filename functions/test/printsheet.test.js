@@ -488,3 +488,15 @@ test("a studio design with its print picture fills the pack's magnets; without o
   const b = P.planTiles({ ...order, printBorders: { items: { 0: "#13294b" } } });
   assert.equal(b.tiles[0].border, "#13294B");
 });
+
+test("borderRect: on labelled sheets the colour stays out of the white band under each piece, for every punch size", () => {
+  for (const cut of [2.1, 2.3, 2.55, 2.8, 2.95]) {
+    const g = P.geometry(cut, 2.0), pt = P.tilePositions(cut, 2.0);
+    const top = P.borderRect(pt[0], g, true), below = P.borderRect(pt[g.cols], g, true);
+    const free = below.y - (top.y + top.h);
+    assert.ok(free >= 7.9, `cut ${cut}: ${free} pt of white between rows`);
+    const plain = P.borderRect(pt[0], g);
+    assert.equal(top.w, plain.size, "sideways the colour still goes into the gap");
+    assert.equal(plain.w, plain.h);
+  }
+});

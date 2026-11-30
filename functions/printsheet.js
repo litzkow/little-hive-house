@@ -554,11 +554,16 @@ function registerFonts(doc) {
 
 /** Pure: the coloured square drawn behind a picture (any border but white): the piece the punch cuts plus a little extra
  * all round, so a punch a little off centre still cuts that colour, while some white stays between two pieces. Points. */
-function borderRect(slot, geo) {
+function borderRect(slot, geo, labels = false) {
   // as far into the white between two pieces as it goes (a thin line stays), so a punch well off centre still cuts colour
   const extra = Math.max(0, Math.min(0.2 * 72, geo.gapPt / 2 - 0.02 * 72));
-  return { x: r6(slot.x - extra), y: r6(slot.y - extra), size: r6(slot.size + 2 * extra) };
+  // sheets with order numbers under the pieces ("Print together"): the colour stops at the cut above and below, so the
+  // white between two rows stays free for the number (29 Nov 2026: it was printing on top of the colour)
+  const ey = labels ? Math.max(0, Math.min(extra, geo.gapPt / 2 - LABEL_ROOM_PT / 2)) : extra;
+  const w = r6(slot.size + 2 * extra), h = r6(slot.size + 2 * ey);
+  return { x: r6(slot.x - extra), y: r6(slot.y - ey), size: w, w, h };
 }
+const LABEL_ROOM_PT = 8;   /* the white band kept for an order number (5.5 pt type plus a little air) */
 /* Border = the paper around each picture, which wraps over the edge of the magnet. Any colour: Settings › Printing has the
    default, an order (printBorders {all, items: {<item index>: colour}}) or a test sheet can change it per item. */
 const WHITE = "#FFFFFF";
@@ -621,7 +626,7 @@ function drawSheet(doc, F, { order, page, sheets, placed, images, date, geo, bor
     let c = t.border || base;
     used.add(c);
     if (c === AUTO) c = (edges && edges.get(t.key)) || WHITE;
-    if (c !== WHITE) { const r = borderRect(slots[t.slot], geo); doc.rect(r.x, r.y, r.size, r.size).fill(c); }
+    if (c !== WHITE) { const r = borderRect(slots[t.slot], geo, !!labels); doc.rect(r.x, r.y, r.w, r.h).fill(c); }
     if (img) doc.image(img, a.x, a.y, { width: a.size, height: a.size });
   }
   // "Print together": the order each piece belongs to, small, in the white space under the piece (outside the cut)
@@ -630,7 +635,7 @@ function drawSheet(doc, F, { order, page, sheets, placed, images, date, geo, bor
     for (const t of placed) {
       if (!t.label) continue;
       const sl = slots[t.slot];
-      doc.text(t.label, sl.x, sl.y + sl.size + geo.gapPt / 2 - 2.6, { width: sl.size, align: "center", lineBreak: false });
+      doc.text(t.label, sl.x, sl.y + sl.size + geo.gapPt / 2 - 3, { width: sl.size, align: "center", lineBreak: false });
     }
   }
   doc.font(F.body).fontSize(6.5).fillColor("#8A7A66");
