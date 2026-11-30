@@ -193,17 +193,42 @@ function planTiles(order, photoBorder = null) {
 
 /* ---------- "Print together" (Hive Admin, Orders: several orders on shared sheets) ---------- */
 const LOGO_STYLES = { cream: "#FFF6E5", honey: "#F2A81D" };
-const MAX_BATCH_ORDERS = 30, MAX_LOGOS = 45;
+const MAX_BATCH_ORDERS = 30, MAX_LOGOS = 45, MAX_EXTRAS = 90;
 /** The shop's logo magnet (assets/print/_shop/logo-<style>.jpg, tools/logo_faces.py), its own colour all round. */
 function logoTile(style) {
   const s = LOGO_STYLES[style] ? style : "cream";
   return { kind: "design", id: `_shop/logo-${s}`, collection: "_shop", slug: `logo-${s}`, title: "Logo magnet", key: `design:_shop/logo-${s}`, border: LOGO_STYLES[s], label: "Logo" };
 }
+/** Pure: [{id: "collection/slug", qty, title?}] -> the extra shop designs the owner put on the sheets (29 Nov 2026), at most
+ * MAX_EXTRAS pieces; ids not shaped like a design are dropped. */
+function cleanExtras(list) {
+  const out = [];
+  let left = MAX_EXTRAS;
+  for (const x of Array.isArray(list) ? list : []) {
+    const id = String((x && x.id) || "");
+    if (!/^[a-z0-9_-]+\/[a-z0-9_-]+$/i.test(id)) continue;
+    const qty = Math.min(left, Math.max(0, toInt(x.qty, 1)));
+    if (!qty) continue;
+    out.push({ id, qty, title: String((x && x.title) || id).slice(0, 80) });
+    left -= qty;
+    if (!left) break;
+  }
+  return out;
+}
+function extraTiles(extras) {
+  const tiles = [];
+  for (const x of cleanExtras(extras)) {
+    const [collection, slug] = x.id.split("/");
+    for (let i = 0; i < x.qty; i++) tiles.push({ kind: "design", id: x.id, collection, slug, title: x.title, key: `design:${x.id}`, label: "Extra" });
+  }
+  return tiles;
+}
 /**
  * Pure: the magnets of several orders, one after the other on shared sheets (each piece labelled with its order
- * number), then exactly `logos` logo magnets (none unless asked). {tiles, sheets, skipped, truncated, total, numbers, logos, spaces}.
+ * number), then any extra designs the owner added, then exactly `logos` logo magnets (none unless asked).
+ * {tiles, sheets, skipped, truncated, total, numbers, logos, extras, spaces}.
  */
-function planBatch(entries, { logos = 0, logoStyle = "cream", perPage = PER_PAGE, photoBorder = null } = {}) {
+function planBatch(entries, { logos = 0, logoStyle = "cream", extras = [], perPage = PER_PAGE, photoBorder = null } = {}) {
   const tiles = [], skipped = [], numbers = [];
   for (const e of entries || []) {
     const order = (e && e.order) || {};
@@ -213,12 +238,14 @@ function planBatch(entries, { logos = 0, logoStyle = "cream", perPage = PER_PAGE
     p.tiles.forEach((t) => tiles.push({ ...t, label: num, order: num }));
     p.skipped.forEach((x) => skipped.push({ ...x, order: num }));
   }
+  const more = extraTiles(extras);
+  more.forEach((t) => tiles.push(t));
   const n = Math.min(MAX_LOGOS, toInt(logos));
   for (let i = 0; i < n; i++) tiles.push(logoTile(logoStyle));
   const truncated = tiles.length > MAX_TILES;
   const list = truncated ? tiles.slice(0, MAX_TILES) : tiles;
   const sheets = pageCount(list.length, perPage);
-  return { tiles: list, sheets, skipped, truncated, total: tiles.length, numbers, logos: n, spaces: sheets * perPage - list.length };
+  return { tiles: list, sheets, skipped, truncated, total: tiles.length, numbers, logos: n, extras: more.length, spaces: sheets * perPage - list.length };
 }
 
 /** Which sheet and slot each tile lands on: [{page, slot, ...tile}]. */
@@ -811,7 +838,7 @@ async function buildBatchDetailed(entries, opts = {}) {
   const all = { items: [] };
   entries.forEach((e) => (e.order.items || []).forEach((it) => all.items.push(it)));
   const ctx = makeContext(all, opts);
-  const plan = planBatch(entries, { logos: opts.logos, logoStyle: opts.logoStyle, perPage: ctx.geo.perPage, photoBorder: opts.photoBorder });
+  const plan = planBatch(entries, { logos: opts.logos, logoStyle: opts.logoStyle, extras: opts.extras, perPage: ctx.geo.perPage, photoBorder: opts.photoBorder });
   ctx.frames = ctx.packs ? await loadFrames(ctx) : { none: NONE_FRAME };
   const uniq = new Map();
   for (const t of plan.tiles) if (!uniq.has(t.key)) uniq.set(t.key, t);
@@ -838,7 +865,9 @@ async function buildBatchDetailed(entries, opts = {}) {
       const on = placed.filter((t) => t.page === p);
       const nums = [...new Set(on.map((t) => t.order).filter(Boolean))];
       const logos = on.filter((t) => t.label === "Logo").length;
-      const head = (nums.length ? `${nums.length === 1 ? "Order" : "Orders"} ${nums.join(", ")}` : "") + (logos ? `${nums.length ? " + " : ""}${plural(logos, "logo magnet")}` : "");
+      const extra = on.filter((t) => t.label === "Extra").length;
+      const parts = [nums.length ? `${nums.length === 1 ? "Order" : "Orders"} ${nums.join(", ")}` : "", extra ? plural(extra, "extra magnet") : "", logos ? plural(logos, "logo magnet") : ""].filter(Boolean);
+      const head = parts.join(" + ");
       drawSheet(s.doc, s.F, { order: { number: head }, page: p, sheets: plan.sheets, placed: on, images: embedded, date, geo: ctx.geo, border: ctx.border, edges, labels: true });
     }
     s.doc.end();
@@ -854,7 +883,7 @@ async function buildBatchDetailed(entries, opts = {}) {
     slip = await k.done;
     slipPages = k.state.pages;
   }
-  return { pdf, slip, pages, slipPages, sheets: plan.sheets, perPage: ctx.geo.perPage, tiles: plan.tiles.length, spaces: plan.spaces, logos: plan.logos,
+  return { pdf, slip, pages, slipPages, sheets: plan.sheets, perPage: ctx.geo.perPage, tiles: plan.tiles.length, spaces: plan.spaces, logos: plan.logos, extras: plan.extras,
     numbers: plan.numbers, warnings: warnings.slice(0, 10) };
 }
 let batchBuilder = buildBatchDetailed;
@@ -865,13 +894,13 @@ function setBatchBuilder(fn) { batchBuilder = fn || buildBatchDetailed; }
  * Builds and saves a "Print together" batch at orders/_batches/<stamp>/ (kept like the orders' own sheets) and returns
  * short-lived links: {url (magnets, null when nothing prints), slipUrl, sheets, perPage, tiles, spaces, logos, warnings}.
  */
-async function generateBatch(entries, { by = "admin", logos = 0, logoStyle = "cream" } = {}) {
+async function generateBatch(entries, { by = "admin", logos = 0, logoStyle = "cream", extras = [] } = {}) {
   const settings = await printSettings();
-  const out = await batchBuilder(entries, { logos, logoStyle, cut: settings.cut, image: settings.image, visible: settings.visible, enhance: settings.enhance, border: settings.border, photoBorder: settings.photoBorder });
+  const out = await batchBuilder(entries, { logos, logoStyle, extras, cut: settings.cut, image: settings.image, visible: settings.visible, enhance: settings.enhance, border: settings.border, photoBorder: settings.photoBorder });
   const bucket = deps.bucket();
   const stamp = `${nowIso().replace(/[-:.TZ]/g, "").slice(0, 14)}-${crypto.randomBytes(3).toString("hex")}`;
   const dir = `orders/_batches/${stamp}`;
-  const label = { number: out.numbers && out.numbers.length ? out.numbers.join("-") : "logo-magnets" };
+  const label = { number: out.numbers && out.numbers.length ? out.numbers.join("-") : "extra-magnets" };
   let url = null, slipUrl = null;
   if (out.pdf) {
     await savePdf(bucket, `${dir}/print-sheet.pdf`, out.pdf, label, stamp, by, "sheet");
@@ -882,7 +911,7 @@ async function generateBatch(entries, { by = "admin", logos = 0, logoStyle = "cr
     slipUrl = (await downloadUrl(`${dir}/packing-slips.pdf`, `LHH-packing-slips-${stamp.slice(0, 8)}.pdf`)).url;
   }
   console.log(`[printsheet] batch ${stamp}: ${(out.numbers || []).length} orders, ${out.tiles} tiles, ${out.sheets} sheets`);
-  return { url, slipUrl, sheets: out.sheets, perPage: out.perPage || PER_PAGE, tiles: out.tiles, spaces: out.spaces, logos: out.logos, warnings: out.warnings || [] };
+  return { url, slipUrl, sheets: out.sheets, perPage: out.perPage || PER_PAGE, tiles: out.tiles, spaces: out.spaces, logos: out.logos, extras: out.extras || 0, warnings: out.warnings || [] };
 }
 
 /** buildPrintSheet(orderId, order) -> Buffer (the magnets PDF). */
@@ -968,6 +997,6 @@ module.exports = {
   pageCount, geometry, cutSize, imageSize, tilePositions, borderRect, borderColour, itemBorder, colourName, ringMean, WHITE, AUTO, fillIndexes, windowPx, planTiles, placeTiles, frameId, fileName, storagePath, enhanceParams, printSettings,
   addressLines, magnetCount, slipRows, fmtDate, overlaySvg, placeholderSvg, ensureFontconfig,
   buildPrintSheet, buildPrintSheetDetailed, generateForOrder, tryGenerate, setBuilder, downloadUrl, tokenUrl,
-  LOGO_STYLES, MAX_BATCH_ORDERS, MAX_LOGOS, logoTile, planBatch, buildBatchDetailed, generateBatch, setBatchBuilder,
+  LOGO_STYLES, MAX_BATCH_ORDERS, MAX_LOGOS, MAX_EXTRAS, cleanExtras, logoTile, planBatch, buildBatchDetailed, generateBatch, setBatchBuilder,
   _internal: { renderDesign, renderPhoto, makeContext, loadFrames, assemblePdf, enhancePhoto, loadSharp, loadPdfkit },   // for diagnostics / visual checks
 };

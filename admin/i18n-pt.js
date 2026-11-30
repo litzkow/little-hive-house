@@ -1,5 +1,18 @@
 /* Hive Admin in Portuguese: English text -> Portuguese (i18n.js). * stands for a number, a name or a date. */
 window.LHH_PT = {
+"Print with extra magnets": "Imprimir com ímãs a mais",
+"This order’s magnets, plus any designs and logo magnets you add here, on the same sheets.": "Os ímãs deste pedido, mais os designs e ímãs de logo que você colocar aqui, nas mesmas folhas.",
+"Other designs": "Outros designs",
+"Any design from the shop, as many as you want": "Qualquer design da loja, quantos quiser",
+"Search: a name, a place, a collection": "Buscar: um nome, um lugar, uma coleção",
+"Searching…": "Buscando…",
+"Nothing found. Try another word.": "Nada encontrado. Tente outra palavra.",
+"The design list didn’t load. Check the internet and try again.": "A lista de designs não carregou. Confira a internet e tente de novo.",
+"Added: *": "Adicionado: *",
+"One less": "Um a menos",
+"One more": "Um a mais",
+"Add magnets to the sheet": "Pôr mais ímãs na folha",
+"Put other designs or logo magnets on this order’s sheets": "Pôr outros designs ou ímãs de logo nas folhas deste pedido",
 "Notifications are blocked on this *. Open the iPhone Settings › Notifications › Hive Admin › Allow Notifications.": "As notificações estão bloqueadas neste *. Abra os Ajustes do iPhone › Notificações › Hive Admin › Permitir notificações.",
 "Notifications are blocked on this *. Allow them in the browser’s site settings.": "As notificações estão bloqueadas neste *. Libere nas configurações do site no navegador.",
 "This * stopped getting order notifications.": "Este * parou de receber as notificações de pedidos.",

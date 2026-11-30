@@ -32,6 +32,11 @@ test("planBatch: 4 + 5 magnets fit on one sheet; 4 + 6 take two and leave 8 empt
   assert.equal(logo.border, "#F2A81D");
   assert.equal(P.planBatch([], { logos: 9 }).sheets, 1, "a sheet of logo magnets only");
   assert.equal(P.planBatch([], { logos: 999 }).logos, P.MAX_LOGOS);
+  const x = P.planBatch([a], { extras: [{ id: "places/new-york", qty: 2, title: "New York" }], logos: 1 });
+  assert.equal(x.tiles.length, 7, "4 + 2 extras + 1 logo");
+  assert.deepEqual(x.tiles.slice(4, 6).map((t) => [t.collection, t.slug, t.label]), [["places", "new-york", "Extra"], ["places", "new-york", "Extra"]]);
+  assert.equal(x.tiles[6].label, "Logo");
+  assert.equal(P.planBatch([], { extras: [{ id: "places/new-york", qty: 500 }] }).extras, P.MAX_EXTRAS);
 });
 
 test("adminPrintBatch saves both PDFs and returns links; paid orders only; admins only", async () => {
@@ -59,6 +64,11 @@ test("adminPrintBatch saves both PDFs and returns links; paid orders only; admin
   assert.equal(saved.length, 2);
   await assert.rejects(A.adminPrintBatch({ orderIds: ["a", "p"] }, ADMIN), /hasn't been paid/);
   await assert.rejects(A.adminPrintBatch({ orderIds: [] }, ADMIN), /at least one order/);
+  // extra shop designs: only real catalog ids, the title from the catalog, works without orders
+  const e = await A.adminPrintBatch({ orderIds: [], extras: [{ id: "places/new-york", qty: 3, title: "x" }, { id: "nope/nothing", qty: 2 }, { id: "../etc", qty: 1 }] }, ADMIN);
+  assert.deepEqual(seen.opts.extras, [{ id: "places/new-york", qty: 3, title: "New York" }]);
+  assert.equal(e.tiles, 3);
+  assert.equal(e.sheets, 1);
   await assert.rejects(A.adminPrintBatch({ orderIds: ["a"] }, { uid: "x", token: {} }));
   P.setBatchBuilder(null);
 });

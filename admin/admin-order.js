@@ -667,7 +667,8 @@
       '<div class="row wrap" style="gap:10px;margin-bottom:8px">' +
       (tiles ? '<button class="btn btn-honey" data-act="printSheet" data-which="sheet">' + icon('print') + 'Magnets PDF (glossy)</button>' : '') +
       '<button class="btn ' + (tiles ? 'btn-ghost' : 'btn-honey') + '" data-act="printSheet" data-which="slip">' + icon('print') + 'Packing slip PDF</button>' +
-      '<button class="btn btn-ghost btn-sm" data-act="printSheet" data-rebuild="1" title="Make the PDFs again from the photos and designs">' + icon('refresh') + 'Rebuild</button></div>' +
+      '<button class="btn btn-ghost btn-sm" data-act="printSheet" data-rebuild="1" title="Make the PDFs again from the photos and designs">' + icon('refresh') + 'Rebuild</button>' +
+      (o.status !== 'pending' ? '<button class="btn btn-ghost btn-sm" data-act="printPlus" data-order="' + esc(o.id) + '" title="Put other designs or logo magnets on this order’s sheets">' + icon('plus') + 'Add magnets to the sheet</button>' : '') + '</div>' +
       '<p class="sheet-status" id="sheet-status" style="margin:0 0 14px">' + sheetStatus(o) + '</p>' + (tiles ? bordersPanel(o) : '') +
       '<ol class="steps-n">' + steps.map(function (s) { return '<li><div>' + s + '</div></li>'; }).join('') + '</ol>' + more + '</section>';
   }

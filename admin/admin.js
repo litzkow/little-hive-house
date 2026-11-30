@@ -100,6 +100,7 @@
   }
 
   var ICON = {
+    plus: '<path d="M12 5v14M5 12h14"/>',
     home: '<path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5.5v-6h-5v6H4a1 1 0 0 1-1-1z"/>',
     orders: '<path d="M3 7.5 12 3l9 4.5v9L12 21l-9-4.5z"/><path d="m3 7.5 9 4.5 9-4.5M12 12v9"/>',
     customers: '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.7c1.9.7 3.1 2.4 3.5 5.3"/>',
@@ -1060,32 +1061,59 @@
       var q = Math.max(1, R.num(it.qty) || 1);
       if (it.kind === 'design') return a + q;
       if (it.kind === 'photos') return a + (R.num(it.packSize) * q || (it.photos || []).length);
+      if (it.kind === 'package' && !it.digital && typeof it.printFace === 'string') return a + R.num(it.size) * q;   /* studio designs */
       return a;
     }, 0);
   }
   ACT.bulkPrint = function (el) {
     var ids = Object.keys(S.ui.orders.sel).filter(function (k) { return S.ui.orders.sel[k]; });
-    var orders = ids.map(findOrder).filter(Boolean).sort(function (a, b) { return (R.orderDate(a) || R.toMs(a.createdAt)) - (R.orderDate(b) || R.toMs(b.createdAt)); });
+    printTogether(el, ids.map(findOrder).filter(Boolean));
+  };
+  /* one order's sheet with extra designs or logo magnets on it (the "Add magnets" button on the order page) */
+  ACT.printPlus = function (el) {
+    var o = findOrder(el.getAttribute('data-order'));
+    if (o) printTogether(el, [o]);
+  };
+  /* every shop design (assets/feed-ids.json, written by tools/build.py): [{id, title, coll}], loaded the first time it's needed */
+  var allDesigns = null;
+  function loadAllDesigns() {
+    if (allDesigns) return Promise.resolve(allDesigns);
+    return fetch('../assets/feed-ids.json', { cache: 'force-cache' }).then(function (r) { return r.json(); }).then(function (d) {
+      var seen = {};
+      allDesigns = Object.keys(d).map(function (k) { return d[k]; }).filter(function (v) {
+        if (!v || !/^[\w-]+\/[\w-]+$/.test(v[0]) || seen[v[0]]) return false;
+        seen[v[0]] = 1; return true;
+      }).map(function (v) { return { id: v[0], title: String(v[1] || v[0]), coll: String(v[2] || ''), q: (v[1] + ' ' + v[2] + ' ' + v[0]).toLowerCase() }; });
+      return allDesigns;
+    });
+  }
+  function printTogether(el, orders) {
+    orders = orders.slice().sort(function (a, b) { return (R.orderDate(a) || R.toMs(a.createdAt)) - (R.orderDate(b) || R.toMs(b.createdAt)); });
     var mags = orders.reduce(function (a, o) { return a + printableOf(o); }, 0);
     var per = R.perSheet(S.settings && S.settings.printCutIn);
-    var st = { logos: 0, style: 'cream' };
+    var st = { logos: 0, style: 'cream', extras: [] };
+    var nExtras = function () { return st.extras.reduce(function (a, x) { return a + x.qty; }, 0); };
     var summary = function () {
-      var n = mags + st.logos, sheets = Math.ceil(n / per), empty = sheets * per - n;
-      var apart = orders.reduce(function (a, o) { return a + Math.ceil(printableOf(o) / per); }, 0) + Math.ceil(st.logos / per);
+      var n = mags + nExtras() + st.logos, sheets = Math.ceil(n / per), empty = sheets * per - n;
+      var apart = orders.reduce(function (a, o) { return a + Math.ceil(printableOf(o) / per); }, 0) + Math.ceil((nExtras() + st.logos) / per);
       return '<b>' + plural(n, 'magnet') + '</b> · <b>' + plural(sheets, 'sheet') + '</b>' + (sheets ? '<span> · ' + plural(empty, 'empty space') + '</span>' : '') +
         (apart > sheets ? '<span class="ok-text"> · ' + plural(apart - sheets, 'sheet') + ' saved</span>' : '');
     };
     var list = orders.map(function (o) { return '<li><b>' + esc(orderNo(o)) + '</b> <span class="muted">' + esc(custName(o)) + ' · ' + plural(printableOf(o), 'magnet') + '</span></li>'; }).join('');
-    dialog({ title: 'Print together', ok: 'Make the sheets', html:
-      '<p class="small muted">These orders share the magnet sheets, one after the other. Each piece has its order number printed small under it, outside the cut.</p>' +
+    dialog({ title: orders.length === 1 ? 'Print with extra magnets' : 'Print together', ok: 'Make the sheets', html:
+      '<p class="small muted">' + (orders.length === 1 ? 'This order’s magnets, plus any designs and logo magnets you add here, on the same sheets.' : 'These orders share the magnet sheets, one after the other. Each piece has its order number printed small under it, outside the cut.') + '</p>' +
       '<ul class="pb-list">' + list + '</ul>' +
+      '<div class="pb-extra"><span><b>Other designs</b><span class="tiny muted">Any design from the shop, as many as you want</span></span>' +
+      '<input type="search" id="pb-q" placeholder="Search: a name, a place, a collection" autocomplete="off" enterkeyhint="search">' +
+      '<div id="pb-res" class="pb-res"></div><div id="pb-added" class="pb-added"></div></div>' +
       '<div class="pb-logo"><span><b>Logo magnets</b><span class="tiny muted">Only the ones you add here</span></span>' +
       '<span class="stepper"><button type="button" class="btn btn-ghost btn-sm" data-pb="-1" aria-label="One less logo magnet">−</button><output id="pb-logos" aria-live="polite">0</output><button type="button" class="btn btn-ghost btn-sm" data-pb="1" aria-label="One more logo magnet">+</button></span></div>' +
       '<div class="pb-style" role="radiogroup" aria-label="Logo magnet colour"><label><input type="radio" name="pb-style" value="cream" checked> Cream</label><label><input type="radio" name="pb-style" value="honey"> Honey</label></div>' +
       '<p class="small" id="pb-sum">' + summary() + '</p>' }).then(function (ok) {
       if (!ok) return;
       busy(el, true, 'Making the sheets…');
-      call('adminPrintBatch', { orderIds: orders.map(function (o) { return o.id; }), logos: st.logos, logoStyle: st.style }).then(function (res) {
+      call('adminPrintBatch', { orderIds: orders.map(function (o) { return o.id; }), logos: st.logos, logoStyle: st.style,
+        extras: st.extras.map(function (x) { return { id: x.id, qty: x.qty }; }) }).then(function (res) {
         busy(el, false);
         var a = function (url, label) { return url ? '<a class="btn btn-honey" href="' + esc(url) + '" target="_blank" rel="noopener">' + icon('external') + label + '</a>' : ''; };
         dialog({ title: 'Sheets ready', ok: false, cancel: 'Close', html:
@@ -1100,7 +1128,50 @@
       b.addEventListener('click', function () { st.logos = Math.max(0, Math.min(45, st.logos + Number(b.getAttribute('data-pb')))); sync(); });
     });
     Array.prototype.forEach.call(d.querySelectorAll('input[name="pb-style"]'), function (r) { r.addEventListener('change', function () { if (r.checked) st.style = r.value; }); });
-  };
+    /* other designs: search, tap to add, then more or fewer of each */
+    var q = d.querySelector('#pb-q'), res = d.querySelector('#pb-res'), added = d.querySelector('#pb-added'), timer = 0;
+    var thumb = function (id) { return '<img src="../assets/art/' + esc(id) + '.webp" alt="" width="44" height="44" loading="lazy">'; };
+    var drawAdded = function () {
+      added.innerHTML = st.extras.map(function (x, i) {
+        return '<div class="pb-row">' + thumb(x.id) + '<span class="pb-name"><b>' + esc(x.title) + '</b><span class="tiny muted">' + esc(x.coll) + '</span></span>' +
+          '<span class="stepper"><button type="button" class="btn btn-ghost btn-sm" data-pbx="' + i + '" data-d="-1" aria-label="One less">−</button><output>' + x.qty + '</output>' +
+          '<button type="button" class="btn btn-ghost btn-sm" data-pbx="' + i + '" data-d="1" aria-label="One more">+</button></span></div>';
+      }).join('');
+      sync();
+    };
+    var search = function () {
+      var words = q.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+      if (!words.length) { res.innerHTML = ''; return; }
+      res.innerHTML = '<p class="tiny muted">Searching…</p>';
+      loadAllDesigns().then(function (all) {
+        var hits = all.filter(function (x) { return words.every(function (w) { return x.q.indexOf(w) >= 0; }); }).slice(0, 40);
+        res.innerHTML = hits.length ? hits.map(function (x) {
+          return '<button type="button" class="pb-row pb-hit" data-id="' + esc(x.id) + '">' + thumb(x.id) + '<span class="pb-name"><b>' + esc(x.title) + '</b><span class="tiny muted">' + esc(x.coll) + '</span></span><span class="pb-plus">+</span></button>';
+        }).join('') : '<p class="tiny muted">Nothing found. Try another word.</p>';
+      }).catch(function () { res.innerHTML = '<p class="tiny neg">The design list didn’t load. Check the internet and try again.</p>'; });
+    };
+    q.addEventListener('input', function () { clearTimeout(timer); timer = setTimeout(search, 250); });
+    q.addEventListener('keydown', function (ev) { if (ev.key === 'Enter') { ev.preventDefault(); search(); } });
+    res.addEventListener('click', function (ev) {
+      var b = ev.target.closest('.pb-hit');
+      if (!b) return;
+      var x = allDesigns.filter(function (y) { return y.id === b.getAttribute('data-id'); })[0];
+      if (!x) return;
+      var have = st.extras.filter(function (y) { return y.id === x.id; })[0];
+      if (have) have.qty = Math.min(90, have.qty + 1); else st.extras.push({ id: x.id, title: x.title, coll: x.coll, qty: 1 });
+      drawAdded();
+      toast('Added: ' + x.title);
+    });
+    added.addEventListener('click', function (ev) {
+      var b = ev.target.closest('[data-pbx]');
+      if (!b) return;
+      var i = Number(b.getAttribute('data-pbx')), x = st.extras[i];
+      if (!x) return;
+      x.qty += Number(b.getAttribute('data-d'));
+      if (x.qty < 1) st.extras.splice(i, 1); else if (nExtras() > 90) x.qty -= 1;
+      drawAdded();
+    });
+  }
   ACT.bulkProd = function (el) {
     var ids = Object.keys(S.ui.orders.sel).filter(function (k) { return S.ui.orders.sel[k]; })
       .filter(function (id) { var o = findOrder(id); return o && R.stage(o) === 'to_fulfil'; });

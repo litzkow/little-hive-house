@@ -597,9 +597,10 @@ async function adminPhotoUrls(data, auth) {
  * the packing slip (packing-slip.pdf, plain paper); makes (or remakes, with rebuild) the PDFs first when needed.
  */
 /**
- * adminPrintBatch({orderIds, logos?, logoStyle?: "cream" | "honey"}) -> {url, slipUrl, sheets, perPage, tiles, spaces, logos}
+ * adminPrintBatch({orderIds, logos?, logoStyle?: "cream" | "honey", extras?: [{id, qty}]}) -> {url, slipUrl, sheets, perPage, tiles, spaces, logos, extras}
  * "Print together": the magnets of several paid orders on shared sheets (each piece with its order number under it), plus
- * exactly the number of logo magnets the owner asked for (0 by default), and one PDF with all their packing slips.
+ * any shop designs the owner adds (extras, 29 Nov 2026), exactly the number of logo magnets asked for (0 by default),
+ * and one PDF with all their packing slips. Works with no orders too (only extras or logo magnets).
  */
 async function adminPrintBatch(data, auth) {
   U.requireAdmin(auth);
@@ -608,7 +609,11 @@ async function adminPrintBatch(data, auth) {
   if (ids.length > printsheet.MAX_BATCH_ORDERS) fail("invalid-argument", `Print up to ${printsheet.MAX_BATCH_ORDERS} orders together.`);
   const logos = Math.max(0, Math.min(printsheet.MAX_LOGOS, Math.floor(Number(data && data.logos) || 0)));
   const logoStyle = data && data.logoStyle === "honey" ? "honey" : "cream";
-  if (!ids.length && !logos) fail("invalid-argument", "Pick at least one order, or some logo magnets.");
+  const catalog = require("./catalog.json").designs || {};
+  const extras = printsheet.cleanExtras((Array.isArray(data && data.extras) ? data.extras : [])
+    .filter((x) => x && catalog[String(x.id)])
+    .map((x) => ({ id: String(x.id), qty: x.qty, title: catalog[String(x.id)].title })));
+  if (!ids.length && !logos && !extras.length) fail("invalid-argument", "Pick at least one order, some designs or some logo magnets.");
   const entries = [];
   for (const orderId of ids) {
     const { id, order } = await loadOrder(orderId);
@@ -618,7 +623,7 @@ async function adminPrintBatch(data, auth) {
   // oldest first, so the pieces follow the order list
   entries.sort((a, b) => String(a.order.paidAt || a.order.createdAt || "").localeCompare(String(b.order.paidAt || b.order.createdAt || "")));
   try {
-    return { ok: true, ...(await printsheet.generateBatch(entries, { by: U.who(auth), logos, logoStyle })) };
+    return { ok: true, ...(await printsheet.generateBatch(entries, { by: U.who(auth), logos, logoStyle, extras })) };
   } catch (err) {
     if (err instanceof AppError) throw err;
     console.error("[adminPrintBatch] build failed", ids, err);
