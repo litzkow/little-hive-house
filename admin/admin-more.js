@@ -709,7 +709,7 @@
       '<div class="small muted" style="margin-top:4px">4 cards per Letter sheet: cut on the small marks. Card stock or matte paper, 100% (Actual size).</div></li>' +
       '<li><b>Kraft envelopes</b> <span class="small muted">(A7, 5.25 × 7.25 in, printed on the front, the side without the flap)</span>' +
       '<div class="row wrap gap-top" style="gap:8px">' + [['label', 'Vintage label'], ['wreath', 'Laurel'], ['words', 'To your fridge'], ['corners', 'With love']].map(function (e) {
-        return '<a class="btn btn-ghost btn-sm" href="../print-files/envelope-' + e[0] + '.pdf?v=1" target="_blank" rel="noopener">' + icon('print') + esc(e[1]) + '</a>';
+        return '<a class="btn btn-ghost btn-sm" href="../print-files/envelope-' + e[0] + '.pdf?v=2" target="_blank" rel="noopener">' + icon('print') + esc(e[1]) + '</a>';
       }).join('') + '</div>' +
       '<div class="small muted" style="margin-top:6px">One envelope at a time in the rear tray, standing up, front facing up and the flap closed on the left. Paper size <b>5×7 in</b> (or Envelope A7 if the app lists it), paper type <b>Envelope</b> (or Plain paper), 100%. Dark ink only: kraft has no white. Let it dry a minute before putting the magnets in. The first time, try one envelope to see which way it goes in.</div></li></ul></section>' +
       '<section class="card"><div class="card-head"><h2>Print it well</h2></div><ol class="small" style="padding-left:18px;margin:0;display:grid;gap:6px">' +

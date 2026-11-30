@@ -2,7 +2,7 @@
 the shipping mailer. Printed on the FRONT (the side without the flap), lying down: the PDF page is 7.25 x 5.25 in.
 
 Inkjet on brown kraft: there is no white ink and light colours sink into the paper, so everything is dark brown ink
-(KRAFT_INK) with a deep honey accent, in lines and type, no big solid areas (they soak, smear and curl the paper).
+(KRAFT_INK); honey only in tiny accents, never for text (honey type vanished on real kraft prints),, no big solid areas (they soak, smear and curl the paper).
 Nothing within 0.4 in of the edges (the printer's margin and the envelope's seams).
 
 Run: python3 tools/envelopes.py            -> print-files/envelope-<name>.pdf, one per design
@@ -263,7 +263,7 @@ def d_label(c, name=None):
     c.setFont("Cinzel", 25) if "Cinzel" in pdfmetrics.getRegisteredFontNames() else c.setFont("Serif", 25)
     c.setFillColor(INK)
     c.drawCentredString(W / 2, y + bh * 0.42, "Little Hive House")
-    caps(c, "EST. 2026  ·  HANDMADE IN SMALL BATCHES", W / 2, y + bh * 0.42 - 20, 6.6, HONEY, 1.6)
+    caps(c, "EST. 2026  ·  HANDMADE IN SMALL BATCHES", W / 2, y + bh * 0.42 - 20, 7, INK, 1.6)   # honey vanished on kraft (Nov 2026)
     c.setStrokeColor(INK)
     c.setLineWidth(0.6)
     c.line(W / 2 - 1.2 * IN, y + bh * 0.25, W / 2 + 1.2 * IN, y + bh * 0.25)
@@ -348,7 +348,7 @@ def d_words(c, name=None):
     c.line(W / 2 + 0.2 * IN, H * 0.58, W / 2 + 1.6 * IN, H * 0.58)
     hexagon(c, W / 2, H * 0.58, 4, INK, 0.7, fill=HONEY)
     centred(c, "to your fridge", W / 2, H * 0.43, "Garamond", 46)
-    caps(c, "LITTLE HIVE HOUSE  ·  EST. 2026", W / 2, H * 0.27, 7.4, HONEY, 2.2)
+    caps(c, "LITTLE HIVE HOUSE  ·  EST. 2026", W / 2, H * 0.27, 7.4, INK, 2.2)
     caps(c, "HANDMADE IN SMALL BATCHES", W / 2, M + 4, 6.4, SOFT, 1.8)
 
 
