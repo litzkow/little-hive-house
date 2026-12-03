@@ -653,7 +653,25 @@ async function adminPrintBatch(data, auth) {
     entries.push({ ref, id, order });
   }
   let more = extras;
-  if (entries.length === 1) {
+  if (entries.length === 1 && data && data.reprint && typeof data.reprint === "object") {
+    // "Print photos again" (2 Dec 2026): only the photos picked ("<item>:<photo>"), once each, with one border colour;
+    // a separate PDF, so the order's own sheets and its saved extras stay as they are
+    const e = entries[0];
+    const keys = new Set((Array.isArray(data.reprint.photos) ? data.reprint.photos : []).map(String).filter((k) => /^\d{1,3}:\d{1,3}$/.test(k)).slice(0, printsheet.MAX_TILES));
+    const border = printsheet.borderColour(data.reprint.border, null);
+    const items = [], perItem = {};
+    (e.order.items || []).forEach((it, i) => {
+      if (!it || it.kind !== "photos" || !Array.isArray(it.photos)) return;
+      const photos = it.photos.filter((p, j) => p && keys.has(`${i}:${j}`));
+      if (!photos.length) return;
+      if (border) perItem[items.length] = border;
+      items.push({ ...it, photos, packSize: photos.length, qty: 1 });
+    });
+    if (!items.length) fail("invalid-argument", "Pick at least one photo to print again.");
+    const pb = e.order.printBorders || {};
+    e.order = { ...e.order, items, printExtras: [], printBorders: border ? { all: border, items: perItem, photos: {} } : { all: pb.all || null, items: {}, photos: {} } };
+    more = [];
+  } else if (entries.length === 1) {
     // one order ("Add magnets to the sheet" on its page): the extras are kept on the order, for printing only, so its own
     // Magnets PDF has them too and the order page lists them (2 Dec 2026). The dialog's list replaces the saved one.
     const e = entries[0];

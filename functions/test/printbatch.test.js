@@ -157,3 +157,28 @@ test("adminPrintExtras: the order page changes the extras straight away (fewer, 
   assert.equal(late.ignored, true);
   assert.deepEqual(db.docs.get("orders/m").printExtras.map((x) => x.border), ["auto", "auto"]);
 });
+
+test("reprint: only the picked photos, once each, with the border asked for; the order's sheets and extras stay", async () => {
+  process.env.ADMIN_EMAILS = "owner@lhh.com";
+  const db = new FakeDB();
+  deps.set({ db, auth: new FakeAuth(), bucket: new FakeBucket(), getDownloadURL: async (f) => `https://dl.example/${f.name}` });
+  const ph = (k, n) => Array.from({ length: n }, (_, i) => ({ path: `uploads/u/${k}-${i}.jpg` }));
+  const extras = [{ id: "places/new-york", qty: 1, title: "New York" }];
+  db.docs.set("orders/r", { number: "LHH-1010", status: "paid", items: [{ kind: "photos", packSize: 9, qty: 1, photos: ph("a", 9), border: "#FFFFFF" }, { kind: "photos", packSize: 4, qty: 1, photos: ph("b", 4) }],
+    printSheet: { v: P.SHEET_V, path: "x.pdf" }, printExtras: extras });
+  let seen = null;
+  P.setBatchBuilder(async (entries, opts) => {
+    seen = P.planBatch(entries, opts);
+    return { pdf: Buffer.from("%PDF"), slip: Buffer.from("%PDF"), sheets: seen.sheets, perPage: 9, tiles: seen.tiles.length, extras: seen.extras, extraSheets: seen.extraSheets, numbers: seen.numbers, warnings: [] };
+  });
+  const A = require("../admin");
+  const r = await A.adminPrintBatch({ orderIds: ["r"], reprint: { photos: ["0:2", "0:8", "1:0", "1:3", "1:1", "9:9", "x"], border: "#000000" } }, ADMIN);
+  assert.equal(r.tiles, 5);
+  assert.deepEqual(seen.tiles.map((t) => t.path), ["uploads/u/a-2.jpg", "uploads/u/a-8.jpg", "uploads/u/b-0.jpg", "uploads/u/b-1.jpg", "uploads/u/b-3.jpg"]);
+  assert.ok(seen.tiles.every((t) => t.border === "#000000"), "black, even over the item's own white");
+  const o = db.docs.get("orders/r");
+  assert.deepEqual(o.printExtras, extras);
+  assert.equal(o.printSheet.v, P.SHEET_V);
+  await assert.rejects(A.adminPrintBatch({ orderIds: ["r"], reprint: { photos: [] } }, ADMIN), /Pick at least one photo/);
+  P.setBatchBuilder(null);
+});

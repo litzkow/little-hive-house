@@ -136,6 +136,20 @@ jobs:
         if: always() && inputs.task == 'client-errors'
         env: { HOURS: "${{ inputs.value }}" }
         run: node tools/maint/client-errors.js
+      - name: "Reimprimir fotos de um pedido (PDF criptografado só para quem pediu)"
+        if: inputs.task == 'reprint'
+        env: { VALUE: "${{ inputs.value }}", GCLOUD_PROJECT: "${{ vars.FIREBASE_PROJECT || 'little-hive-house' }}" }
+        run: |
+          (cd functions && npm install --no-audit --no-fund --omit=dev >/dev/null)
+          node tools/maint/reprint.js
+          mkdir -p handoff && openssl rand -out /tmp/k.bin 32
+          openssl pkeyutl -encrypt -pubin -inkey tools/maint/handoff.pub.pem -pkeyopt rsa_padding_mode:oaep -in /tmp/k.bin -out handoff/k.enc
+          openssl enc -aes-256-cbc -pbkdf2 -salt -in /tmp/out.pdf -out handoff/pdf.enc -pass file:/tmp/k.bin
+          rm -f /tmp/k.bin /tmp/out.pdf
+      - name: "Reimprimir: guardar o PDF criptografado (1 dia)"
+        if: inputs.task == 'reprint'
+        uses: actions/upload-artifact@v4
+        with: { name: reprint, path: handoff/, retention-days: 1 }
       - name: "Imprimir juntos: o que saiu nas últimas folhas (sem dados de clientes; value = quantas)"
         if: always() && inputs.task == 'batch-check'
         env: { N: "${{ inputs.value }}" }
@@ -353,7 +367,7 @@ jobs:
             ads-next-reel) node tools/maint/ads-next-reel.js ;;
             ads-check-ad) node tools/maint/ads-check-ad.js ;;
             check-ads) echo "(feito nos passos acima)" ;;
-            client-errors|fix-crops|autocrop-check|check-order|check-shippo|check-analytics|addon-allow|batch-check) echo "(done in its own steps above)" ;;
+            client-errors|fix-crops|autocrop-check|check-order|check-shippo|check-analytics|addon-allow|batch-check|reprint) echo "(done in its own steps above)" ;;
             *) echo "::error::Unknown task ${{ inputs.task }}"; exit 1 ;;
           esac
 
