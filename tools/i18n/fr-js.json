@@ -145,5 +145,8 @@
  "Update cart": "Mettre à jour le panier",
  "Editing the photo magnets in your cart": "Modification des magnets photo de votre panier",
  "Change frames, captions or photos, then tap Update cart.": "Changez les cadres, les légendes ou les photos, puis touchez Mettre à jour le panier.",
- "Photo magnets updated": "Magnets photo mis à jour"
+ "Photo magnets updated": "Magnets photo mis à jour",
+ "They ship together with your order, with no extra shipping.": "Ils partent avec votre commande, sans frais de livraison en plus.",
+ "Your card is only charged when it ships.": "Votre carte n’est débitée qu’à l’expédition.",
+ "You pay only for these magnets now. The rest of your order is already paid.": "Vous ne payez maintenant que ces aimants. Le reste de votre commande est déjà réglé."
 }

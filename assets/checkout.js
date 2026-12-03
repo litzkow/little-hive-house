@@ -188,17 +188,20 @@
     var t = document.createElement('p'); t.className = 'addon-title';
     t.textContent = 'Adding to your order ' + a.number;
     var d = document.createElement('p'); d.className = 'addon-text';
-    d.textContent = (a.sale ? 'Your ' + a.sale + ' prices are kept for these magnets. ' : '') + 'They ship together with your order, with no extra shipping. Your card is only charged when it ships.';
+    d.textContent = (a.sale ? 'Your ' + a.sale + ' prices are kept for these magnets. ' : '') + 'They ship together with your order, with no extra shipping.';
+    /* how it's paid (3 Dec 2026): a held card moves to the new total; an order already charged pays only the new magnets */
+    var pay = document.createElement('p'); pay.className = 'addon-text';
     var q = document.createElement('p'); q.className = 'addon-quote'; q.setAttribute('aria-live', 'polite');
     var x = document.createElement('button'); x.type = 'button'; x.className = 'linklike addon-cancel'; x.textContent = 'Make a separate order instead';
     x.addEventListener('click', function () { try { localStorage.removeItem(ADDON_KEY); sessionStorage.setItem('lhh-addon-no', a.number); } catch (e) {} addOnView(); });
-    addBox.append(t, d, q, x);
+    addBox.append(t, d, pay, q, x);
     var cart = payloadCart();
     if (!cart.length) return;
     var seq = ++quoteSeq;
     q.textContent = 'Checking your price…';
     S.ready().then(function () { return S.call('addOnQuote', Object.assign({ cart: cart }, a.who)); }).then(function (r) {
       if (seq !== quoteSeq) return;
+      pay.textContent = r.paid ? 'You pay only for these magnets now. The rest of your order is already paid.' : 'Your card is only charged when it ships.';
       q.textContent = 'These magnets: $' + Number(r.goods).toFixed(2) + (r.saved > 0 ? ' (you save $' + Number(r.saved).toFixed(2) + ')' : '') + ' + sales tax where it applies.';
     }).catch(function (e) { if (seq === quoteSeq) q.textContent = S.message(e); });
   }

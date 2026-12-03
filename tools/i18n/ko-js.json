@@ -145,5 +145,8 @@
  "Update cart": "장바구니 업데이트",
  "Editing the photo magnets in your cart": "장바구니에 담긴 사진 자석을 편집하고 있어요",
  "Change frames, captions or photos, then tap Update cart.": "프레임, 문구, 사진을 바꾼 뒤 장바구니 업데이트를 누르세요.",
- "Photo magnets updated": "사진 자석을 업데이트했어요"
+ "Photo magnets updated": "사진 자석을 업데이트했어요",
+ "They ship together with your order, with no extra shipping.": "주문과 함께 배송되며 추가 배송비는 없습니다.",
+ "Your card is only charged when it ships.": "카드 결제는 배송될 때만 청구됩니다.",
+ "You pay only for these magnets now. The rest of your order is already paid.": "지금은 이 자석들만 결제하시면 됩니다. 나머지 주문은 이미 결제되었습니다."
 }
