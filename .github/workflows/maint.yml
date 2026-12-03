@@ -136,6 +136,12 @@ jobs:
         if: always() && inputs.task == 'client-errors'
         env: { HOURS: "${{ inputs.value }}" }
         run: node tools/maint/client-errors.js
+      - name: "Imprimir juntos: o que saiu nas últimas folhas (sem dados de clientes; value = quantas)"
+        if: always() && inputs.task == 'batch-check'
+        env: { N: "${{ inputs.value }}" }
+        run: |
+          which pdftotext || (sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils >/dev/null)
+          node tools/maint/batch-check.js
       - name: "Pedido: pedido encontrado"
         if: always() && inputs.task == 'check-order'
         env: { ORDER: "${{ inputs.value }}", CHECK: found, SHIPPO_API_KEY: "${{ secrets.SHIPPO_API_KEY }}" }
