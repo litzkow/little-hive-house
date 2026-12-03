@@ -4,7 +4,12 @@
    that border (the same as Hive Admin's "Print photos again"). The PDF is written to /tmp/out.pdf, then the workflow
    encrypts it for the person who asked (tools/maint/handoff.pub.pem), so no customer photo is ever public. */
 const fs = require("fs");
+const { Firestore } = require("@google-cloud/firestore");
+const { Storage } = require("@google-cloud/storage");
+const PROJECT = process.env.PROJECT || "little-hive-house";
 const deps = require("../../functions/deps");
+// the Google libraries directly (firebase-admin can't read GitHub's sign-in file); the batch link is not needed here
+deps.set({ db: new Firestore({ projectId: PROJECT, ignoreUndefinedProperties: true }), bucket: new Storage({ projectId: PROJECT }).bucket(`${PROJECT}.firebasestorage.app`), getDownloadURL: async () => "" });
 const P = require("../../functions/printsheet");
 (async () => {
   const [num, keys, border] = String(process.env.VALUE || "").split("|");
