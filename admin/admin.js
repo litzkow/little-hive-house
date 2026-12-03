@@ -1072,7 +1072,10 @@
   /* one order's sheet with extra designs or logo magnets on it (the "Add magnets" button on the order page) */
   ACT.printPlus = function (el) {
     var o = findOrder(el.getAttribute('data-order'));
-    if (o) printTogether(el, [o]);
+    if (!o) return;
+    // the order as it is now, so the extras already on it are in the list to change or remove
+    busy(el, true);
+    refreshOrder(o.id).catch(function () { return o; }).then(function (fresh) { busy(el, false); printTogether(el, [fresh || o]); });
   };
   /* every shop design (assets/feed-ids.json, written by tools/build.py): [{id, title, coll}], loaded the first time it's needed */
   var allDesigns = null;
@@ -1120,7 +1123,7 @@
       call('adminPrintBatch', { orderIds: orders.map(function (o) { return o.id; }), logos: st.logos, logoStyle: st.style,
         extras: st.extras.map(function (x) { return x.border ? { id: x.id, qty: x.qty, border: x.border } : { id: x.id, qty: x.qty }; }) }).then(function (res) {
         busy(el, false);
-        if (one) refreshOrder(orders[0].id);
+        if (one) refreshOrder(orders[0].id).then(function () { var y = window.scrollY; route(); window.scrollTo(0, y); });
         var xs = Array.isArray(res.extraSheets) ? res.extraSheets : [];
         var a = function (url, label) { return url ? '<a class="btn btn-honey" href="' + esc(url) + '" target="_blank" rel="noopener">' + icon('external') + label + '</a>' : ''; };
         dialog({ title: 'Sheets ready', ok: false, cancel: 'Close', html:

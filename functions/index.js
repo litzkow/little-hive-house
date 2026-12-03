@@ -117,6 +117,7 @@ exports.adminEtsy = callable("adminEtsy", () => require("./etsy"), null, { timeo
 // TikTok Shop (tiktok.js): connection, products, orders
 exports.adminTikTok = callable("adminTikTok", () => require("./tiktok"), null, { timeoutSeconds: 300, memory: "512MiB" });
 exports.adminPrintBatch = callable("adminPrintBatch", admin, null, { timeoutSeconds: 540, memory: "2GiB" });
+exports.adminPrintExtras = callable("adminPrintExtras", admin);
 // a test PDF of designs / photos without an order, and deleting test orders
 exports.adminTestSheet = callable("adminTestSheet", admin, null, { timeoutSeconds: 300, memory: "1GiB" });
 exports.adminLastTestSheet = callable("adminLastTestSheet", admin);

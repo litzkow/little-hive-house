@@ -66,7 +66,7 @@ test("adminPrintBatch saves both PDFs and returns links; paid orders only; admin
   await assert.rejects(A.adminPrintBatch({ orderIds: [] }, ADMIN), /at least one order/);
   // extra shop designs: only real catalog ids, the title from the catalog, works without orders
   const e = await A.adminPrintBatch({ orderIds: [], extras: [{ id: "places/new-york", qty: 3, title: "x" }, { id: "nope/nothing", qty: 2 }, { id: "../etc", qty: 1 }] }, ADMIN);
-  assert.deepEqual(seen.opts.extras, [{ id: "places/new-york", qty: 3, title: "New York" }]);
+  assert.deepEqual(seen.opts.extras, [{ id: "places/new-york", qty: 3, title: "New York", coll: "USA Places" }]);
   assert.equal(e.tiles, 3);
   assert.equal(e.sheets, 1);
   await assert.rejects(A.adminPrintBatch({ orderIds: ["a"] }, { uid: "x", token: {} }));
@@ -133,4 +133,22 @@ test("extras: each one can have its own border colour; without one they follow t
   await A.adminPrintBatch({ orderIds: ["k"], extras: [{ id: "places/new-york", qty: 1, border: "auto" }, { id: "places/statue-of-liberty", qty: 1 }, { id: "places/new-york", qty: 1 }] }, ADMIN);
   assert.equal(db.docs.get("orders/k").printExtras[0].border, "auto");
   P.setBatchBuilder(null);
+});
+
+test("adminPrintExtras: the order page changes the extras straight away (fewer, removed, border), admins only", async () => {
+  process.env.ADMIN_EMAILS = "owner@lhh.com";
+  const db = new FakeDB();
+  deps.set({ db, auth: new FakeAuth(), bucket: new FakeBucket() });
+  db.docs.set("orders/m", { number: "LHH-1009", status: "paid", items: [design(1)], printSheet: { v: P.SHEET_V, path: "x.pdf" },
+    printExtras: [{ id: "places/new-york", qty: 2, title: "New York" }, { id: "places/statue-of-liberty", qty: 1, title: "Statue of Liberty" }] });
+  const A = require("../admin");
+  const r = await A.adminPrintExtras({ orderId: "m", extras: [{ id: "places/new-york", qty: 1, border: "#000000" }] }, ADMIN);
+  assert.deepEqual(r.printExtras.map((x) => [x.id, x.qty, x.border]), [["places/new-york", 1, "#000000"]]);
+  const o = db.docs.get("orders/m");
+  assert.equal(o.printExtras.length, 1);
+  assert.equal(o.printSheet.stale, "extras");
+  await A.adminPrintExtras({ orderId: "m", extras: [] }, ADMIN);
+  assert.deepEqual(db.docs.get("orders/m").printExtras, []);
+  assert.equal(P.planTiles(db.docs.get("orders/m")).tiles.length, 1);
+  await assert.rejects(A.adminPrintExtras({ orderId: "m", extras: [] }, { uid: "x", token: {} }));
 });

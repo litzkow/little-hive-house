@@ -602,6 +602,37 @@ async function adminPhotoUrls(data, auth) {
  * any shop designs the owner adds (extras, 29 Nov 2026), exactly the number of logo magnets asked for (0 by default),
  * and one PDF with all their packing slips. Works with no orders too (only extras or logo magnets).
  */
+/** The extra shop designs asked for ([{id, qty, border?}]): real catalog ids only, at most MAX_EXTRAS pieces. */
+function cleanCatalogExtras(list) {
+  const printsheet = require("./printsheet");
+  const catalog = require("./catalog.json").designs || {};
+  return printsheet.cleanExtras((Array.isArray(list) ? list : [])
+    .filter((x) => x && catalog[String(x.id)])
+    .map((x) => ({ id: String(x.id), qty: x.qty, title: catalog[String(x.id)].title, border: x.border })))
+    .map((x) => ({ ...x, coll: (catalog[x.id] && catalog[x.id].collectionName) || "" }));
+}
+/** Keeps an order's extras (for printing only) and, when they changed, has its own Magnets PDF made again. */
+async function savePrintExtras(ref, order, keep) {
+  const sig = (list) => JSON.stringify((list || []).map((x) => [x.id, x.qty, x.border || ""]));
+  if (sig(order.printExtras) === sig(keep)) return false;
+  const upd = { printExtras: keep, updatedAt: nowIso() };
+  if (order.printSheet) upd.printSheet = { ...order.printSheet, v: 0, stale: "extras" };   // made again on the next download
+  await ref.update(upd);
+  return true;
+}
+
+/**
+ * adminPrintExtras({orderId, extras: [{id, qty, border?}]}) -> {printExtras}
+ * The order page's "Extra magnets on the sheet": changes them straight away (more, fewer, removed, border colour).
+ */
+async function adminPrintExtras(data, auth) {
+  U.requireAdmin(auth);
+  const { ref, order } = await loadOrder(data && data.orderId);
+  const keep = cleanCatalogExtras(data && data.extras);
+  await savePrintExtras(ref, order, keep);
+  return { ok: true, printExtras: keep };
+}
+
 async function adminPrintBatch(data, auth) {
   U.requireAdmin(auth);
   const printsheet = require("./printsheet");
@@ -609,10 +640,7 @@ async function adminPrintBatch(data, auth) {
   if (ids.length > printsheet.MAX_BATCH_ORDERS) fail("invalid-argument", `Print up to ${printsheet.MAX_BATCH_ORDERS} orders together.`);
   const logos = Math.max(0, Math.min(printsheet.MAX_LOGOS, Math.floor(Number(data && data.logos) || 0)));
   const logoStyle = data && data.logoStyle === "honey" ? "honey" : "cream";
-  const catalog = require("./catalog.json").designs || {};
-  const extras = printsheet.cleanExtras((Array.isArray(data && data.extras) ? data.extras : [])
-    .filter((x) => x && catalog[String(x.id)])
-    .map((x) => ({ id: String(x.id), qty: x.qty, title: catalog[String(x.id)].title, border: x.border })));
+  const extras = cleanCatalogExtras(data && data.extras);
   if (!ids.length && !logos && !extras.length) fail("invalid-argument", "Pick at least one order, some designs or some logo magnets.");
   const entries = [];
   for (const orderId of ids) {
@@ -623,16 +651,10 @@ async function adminPrintBatch(data, auth) {
   let more = extras;
   if (entries.length === 1) {
     // one order ("Add magnets to the sheet" on its page): the extras are kept on the order, for printing only, so its own
-    // Magnets PDF has them too and the dialog shows them next time (2 Dec 2026). The dialog's list replaces the saved one.
-    const e = entries[0], keep = extras.map((x) => ({ id: x.id, qty: x.qty, title: x.title, coll: (catalog[x.id] && catalog[x.id].collectionName) || "", ...(x.border ? { border: x.border } : {}) }));
-    const sig = (list) => JSON.stringify((list || []).map((x) => [x.id, x.qty, x.border || ""]));
-    const same = sig(e.order.printExtras) === sig(keep);
-    if (!same) {
-      const upd = { printExtras: keep, updatedAt: nowIso() };
-      if (e.order.printSheet) upd.printSheet = { ...e.order.printSheet, v: 0, stale: "extras" };   // made again on the next download
-      await e.ref.update(upd);
-    }
-    e.order = { ...e.order, printExtras: keep };
+    // Magnets PDF has them too and the order page lists them (2 Dec 2026). The dialog's list replaces the saved one.
+    const e = entries[0];
+    await savePrintExtras(e.ref, e.order, extras);
+    e.order = { ...e.order, printExtras: extras };
     more = [];
   }
   entries.forEach((e) => delete e.ref);
@@ -861,6 +883,6 @@ module.exports = {
   refundOrder, _internal: { photoUrl, thumbUrl },
   adminDeleteOrder, adminTestSheet, adminLastTestSheet, deletable, adminPhotoFraming,
   adminPreviewEmail, claimAdmin, adminSetStatus, adminShip, adminCapture, adminMarkDelivered, adminRefund, adminAddNote, adminResendEmail,
-  adminCreatePaymentLink, adminCreatePromo, adminListPromos, adminSaveSettings, adminPhotoUrls, adminModerateReview, adminPrintSheet, adminPrintBatch,
+  adminCreatePaymentLink, adminCreatePromo, adminListPromos, adminSaveSettings, adminPhotoUrls, adminModerateReview, adminPrintSheet, adminPrintBatch, adminPrintExtras,
   DEFAULT_SETTINGS, promoView, deliverOrder,
 };

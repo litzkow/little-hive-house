@@ -670,11 +670,67 @@
       '<button class="btn ' + (tiles ? 'btn-ghost' : 'btn-honey') + '" data-act="printSheet" data-which="slip">' + icon('print') + 'Packing slip PDF</button>' +
       '<button class="btn btn-ghost btn-sm" data-act="printSheet" data-rebuild="1" title="Make the PDFs again from the photos and designs">' + icon('refresh') + 'Rebuild</button>' +
       (o.status !== 'pending' ? '<button class="btn btn-ghost btn-sm" data-act="printPlus" data-order="' + esc(o.id) + '" title="Put other designs or logo magnets on this order’s sheets">' + icon('plus') + 'Add magnets to the sheet</button>' : '') + '</div>' +
-      '<p class="sheet-status" id="sheet-status" style="margin:0 0 14px">' + sheetStatus(o) + '</p>' + (tiles ? bordersPanel(o) : '') +
+      '<p class="sheet-status" id="sheet-status" style="margin:0 0 14px">' + sheetStatus(o) + '</p>' + extrasPanel(o) + (tiles ? bordersPanel(o) : '') +
       '<ol class="steps-n">' + steps.map(function (s) { return '<li><div>' + s + '</div></li>'; }).join('') + '</ol>' + more + '</section>';
   }
   /* Opens the PDF in a new tab. The tab is opened right away (synchronously, in the tap) so iPhone Safari doesn't block it,
      then pointed at the signed link when the server answers. */
+  /* "Extra magnets on the sheet" (2 Dec 2026): the shop designs put on this order's sheets as gifts, for printing only.
+     Each one can be made more, fewer, removed or given its own border colour; every change is saved straight away. */
+  function savedExtras(o) {
+    return (Array.isArray(o.printExtras) ? o.printExtras : []).filter(function (x) { return x && x.id; })
+      .map(function (x) { return { id: x.id, title: String(x.title || x.id), coll: String(x.coll || ''), qty: Math.max(1, R.num(x.qty) || 1), border: x.border === 'auto' ? 'auto' : h.normColour(x.border) }; });
+  }
+  function extrasPanel(o) {
+    var list = savedExtras(o);
+    if (!list.length) return '';
+    var n = list.reduce(function (a, x) { return a + x.qty; }, 0);
+    return '<div class="panel ex-panel" id="ex-panel"><div class="ex-head"><b>Extra magnets on the sheet</b> <span class="small muted">' + h.plural(n, 'magnet') + ' · only on the print sheets</span></div>' +
+      list.map(function (x, i) {
+        return '<div class="ex-item"><div class="pb-row"><img src="../assets/art/' + esc(x.id) + '.webp" alt="" width="44" height="44" loading="lazy">' +
+          '<span class="pb-name"><b>' + esc(x.title) + '</b><span class="tiny muted">' + esc(x.coll) + '</span></span>' +
+          '<span class="stepper"><button type="button" class="btn btn-ghost btn-sm" data-act="exQty" data-i="' + i + '" data-d="-1" aria-label="One less">−</button><output>' + x.qty + '</output>' +
+          '<button type="button" class="btn btn-ghost btn-sm" data-act="exQty" data-i="' + i + '" data-d="1" aria-label="One more">+</button></span>' +
+          '<button type="button" class="icon-btn" data-act="exDel" data-i="' + i + '" aria-label="Remove" title="Remove">' + icon('trash') + '</button></div>' +
+          '<div class="pb-border"><span class="tiny muted">Border colour</span>' + h.borderPicker(x.border || '', { def: 'Same as the order', small: true, attrs: ' data-exb="' + i + '"' }) + '</div></div>';
+      }).join('') + '</div>';
+  }
+  var exTimer = 0;
+  function saveExtras(o, list, redraw) {
+    o.printExtras = list;
+    if (o.printSheet) { o.printSheet.v = 0; o.printSheet.stale = 'extras'; }
+    var st = document.getElementById('sheet-status');
+    if (st) st.innerHTML = sheetStatus(o);
+    if (redraw) { var p = document.getElementById('ex-panel'); if (p) p.outerHTML = extrasPanel(o) || ''; }
+    clearTimeout(exTimer);
+    exTimer = setTimeout(function () {
+      h.call('adminPrintExtras', { orderId: o.id, extras: list.map(function (x) { return x.border ? { id: x.id, qty: x.qty, border: x.border } : { id: x.id, qty: x.qty }; }) })
+        .then(function () { h.toast(T('Saved', 'Salvo')); })
+        .catch(function (e) { h.toast(h.friendlyError(e), true); h.refreshOrder(o.id).then(rerender); });
+    }, 500);
+  }
+  ACT.exQty = function (b) {
+    var o = current; if (!o) return;
+    var list = savedExtras(o), x = list[Number(b.getAttribute('data-i'))];
+    if (!x) return;
+    x.qty = Math.min(90, x.qty + Number(b.getAttribute('data-d')));
+    if (x.qty < 1) list.splice(list.indexOf(x), 1);
+    saveExtras(o, list, true);
+  };
+  ACT.exDel = function (b) {
+    var o = current; if (!o) return;
+    var list = savedExtras(o);
+    list.splice(Number(b.getAttribute('data-i')), 1);
+    saveExtras(o, list, true);
+  };
+  document.addEventListener('bpick', function (ev) {
+    var box = ev.target && ev.target.closest && ev.target.closest('[data-exb]'), o = current;
+    if (!box || !o) return;
+    var list = savedExtras(o), x = list[Number(box.getAttribute('data-exb'))];
+    if (!x) return;
+    x.border = ev.detail || '';
+    saveExtras(o, list, false);
+  });
   /* the border around each picture on the magnets PDF (functions/printsheet.js): one for all, and/or one per item */
   function bordersPanel(o) {
     var pb = o.printBorders || {}, items = pb.items || {}, per = pb.photos || {}, set = Object.keys(items).length + Object.keys(per).length, pack = -1;
