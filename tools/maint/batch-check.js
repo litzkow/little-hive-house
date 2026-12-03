@@ -33,7 +33,7 @@ const db = new Firestore({ projectId: PROJECT });
       if (snap.empty) { console.log(`  ${num}: not found`); continue; }
       const o = snap.docs[0].data();
       const kinds = (o.items || []).map((it) => `${it.kind}${it.kind === "photos" ? `(${it.packSize || (it.photos || []).length})` : ""}x${it.qty || 1}${it.kind === "package" ? ` size ${it.size}` : ""}`);
-      console.log(`  ${num}: status ${o.status}, channel ${o.channel || o.source || "site"}, items ${kinds.join(", ")}, extraKeys ${Object.keys(o).filter((k) => /extra|gift|bonus/i.test(k)).join(",") || "-"}`);
+      console.log(`  ${num}: status ${o.status}, channel ${o.channel || o.source || "site"}, items ${kinds.join(", ")}, printExtras ${JSON.stringify((o.printExtras || []).map((x) => [x.id, x.qty, x.border || ""]))}, printSheet ${o.printSheet ? `v${o.printSheet.v} ${o.printSheet.stale || ""} tiles ${o.printSheet.tiles}` : "-"}`);
     }
   }
 })().catch((e) => { console.error(e.message); process.exit(1); });
