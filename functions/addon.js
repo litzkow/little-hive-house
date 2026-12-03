@@ -57,7 +57,9 @@ function blockReason(o, now = Date.now()) {
   if (!a || !a.allowed) return "Adding to an order isn't open for this order. Please contact us and we'll help.";
   if (a.until && Date.parse(a.until) < now) return "The time to add to this order has ended. Please contact us and we'll help.";
   if (o.status !== "paid") return "We've already started making this order, so nothing can be added anymore. Please contact us and we'll help.";
-  if (!o.payment || o.payment.state !== "authorized" || !(o.stripe && o.stripe.paymentIntent)) {
+  // card held (pays the whole new total, the hold moves) or already charged ("Charge now" before a hold ends: pays
+  // only the added magnets, charged right away) (3 Dec 2026)
+  if (!o.payment || !["authorized", "captured"].includes(o.payment.state) || !(o.stripe && o.stripe.paymentIntent)) {
     return "This order's payment can't be changed online. Please contact us and we'll help.";
   }
   return null;
@@ -105,7 +107,7 @@ async function addOnQuote(data, auth) {
   const { priced, goods } = quote(order, data && data.cart);
   const t = priced.totals;
   return { goods: dollars(goods), before: dollars(t.sub), saved: dollars(t.sub - goods), sale: t.sale ? { name: t.sale.name, pct: t.sale.pct || 0, kind: t.sale.kind } : null,
-    magnets: t.magnets };
+    magnets: t.magnets, paid: order.payment.state === "captured" };   // paid: the order is already charged, only these now
 }
 
 async function addOnCheckout(data, auth, rawRequest) {
@@ -123,24 +125,29 @@ async function addOnCheckout(data, auth, rawRequest) {
   const p = order.pricing || {};
   const before = cents(Number(p.total || 0) - Number(p.tax || 0));   // the order as it was, before tax (goods + shipping)
   const addPriced = { ...priced, totals: { ...priced.totals, ship: 0, total: goods } };
-  const lines = [{
+  const difference = order.payment.state === "captured";   // the order is already paid: only the new magnets now
+  const lines = (difference ? [] : [{
     price_data: { currency: "usd", unit_amount: before,
       product_data: { name: (pt ? `Seu pedido ${order.number} (já feito)` : `Your order ${order.number} (already placed)`).slice(0, 240),
         description: pt ? "Os ímãs que você já pediu, pelo mesmo preço" : "The magnets you already ordered, at the same price",
         ...(taxOn ? { tax_code: C.TAX_GOODS } : {}) },
       ...(taxOn ? { tax_behavior: "exclusive" } : {}) },
     quantity: 1,
-  }].concat(C.stripeLineItems(addPriced, siteUrl(), taxOn, lang));
+  }]).concat(C.stripeLineItems(addPriced, siteUrl(), taxOn, lang));
   const sessionId = `${id}-${Date.now().toString(36)}`;
   const params = {
     mode: "payment", line_items: lines, client_reference_id: id,
     metadata: { orderId: id, addOn: "1" },
-    payment_intent_data: { metadata: { orderId: id, addOn: "1" }, description: `Little Hive House order ${order.number} (with added magnets)`, capture_method: "manual" },
+    payment_intent_data: difference
+      ? { metadata: { orderId: id, addOn: "1", difference: "1" }, description: `Little Hive House order ${order.number} (added magnets)` }
+      : { metadata: { orderId: id, addOn: "1" }, description: `Little Hive House order ${order.number} (with added magnets)`, capture_method: "manual" },
     shipping_address_collection: { allowed_countries: ["US", "CA"] },
     shipping_options: [{ shipping_rate_data: { type: "fixed_amount", fixed_amount: { amount: 0, currency: "usd" },
       display_name: pt ? "Frete já incluído no seu pedido" : "Shipping already in your order", ...(taxOn ? { tax_behavior: "exclusive", tax_code: C.TAX_SHIPPING } : {}) } }],
-    custom_text: { submit: { message: pt ? "Seu cartão só é cobrado quando o pedido for enviado. A reserva anterior do seu pedido é cancelada." :
-      "Your card is only charged when your order ships. The earlier hold for your order is released." } },
+    custom_text: { submit: { message: difference
+      ? (pt ? "Você paga agora só os ímãs que adicionou. O resto do seu pedido já está pago." : "You only pay for the magnets you added now. The rest of your order is already paid.")
+      : (pt ? "Seu cartão só é cobrado quando o pedido for enviado. A reserva anterior do seu pedido é cancelada." :
+        "Your card is only charged when your order ships. The earlier hold for your order is released.") } },
     customer_email: order.email || undefined,
     success_url: `${siteUrl()}/thank-you.html?order=${id}&session={CHECKOUT_SESSION_ID}&added=1`,
     cancel_url: `${siteUrl()}/shop.html?checkout=canceled`,
@@ -160,7 +167,7 @@ async function addOnCheckout(data, auth, rawRequest) {
     }
   }
   await ref.update({
-    "addOn.pending": { sessionId: session.id, items: priced.items, goods: dollars(goods), at: nowIso(),
+    "addOn.pending": { sessionId: session.id, items: priced.items, goods: dollars(goods), at: nowIso(), mode: difference ? "difference" : "replace",
       sale: priced.totals.sale ? { name: priced.totals.sale.name, pct: priced.totals.sale.pct || 0 } : null },
     updatedAt: nowIso(),
   });
@@ -189,21 +196,29 @@ async function completeAddOn(session) {
     if (done.some((d) => d.sessionId === session.id)) return;   // already merged (webhook and thank-you page both call this)
     if (!pend || pend.sessionId !== session.id) return;
     const at = nowIso();
-    oldPi = o.stripe && o.stripe.paymentIntent;
+    const diff = pend.mode === "difference";   // the order was already charged: this payment is only the added magnets
+    oldPi = diff ? null : o.stripe && o.stripe.paymentIntent;
     const taxCents = Number.isFinite(session.total_details && session.total_details.amount_tax) ? session.total_details.amount_tax : 0;
-    const total = Number.isFinite(session.amount_total) ? dollars(session.amount_total) : Number(o.pricing.total || 0) + pend.goods;
+    const paidNow = Number.isFinite(session.amount_total) ? dollars(session.amount_total) : pend.goods;
+    const total = diff ? dollars(cents((o.pricing && o.pricing.total) || 0) + cents(paidNow))
+      : Number.isFinite(session.amount_total) ? dollars(session.amount_total) : Number(o.pricing.total || 0) + pend.goods;
     const ship = C.addressFromSession(session);
-    const pricing = { ...(o.pricing || {}), total, tax: dollars(taxCents), added: dollars(cents((o.pricing && o.pricing.added) || 0) + cents(pend.goods)) };
-    added = { sessionId: session.id, at, items: pend.items, goods: pend.goods, sale: pend.sale || null, paymentIntent: newPi, replaced: oldPi };
+    const tax = diff ? dollars(cents((o.pricing && o.pricing.tax) || 0) + taxCents) : dollars(taxCents);
+    const pricing = { ...(o.pricing || {}), total, tax, added: dollars(cents((o.pricing && o.pricing.added) || 0) + cents(pend.goods)) };
+    added = { sessionId: session.id, at, items: pend.items, goods: pend.goods, sale: pend.sale || null, paymentIntent: newPi, replaced: oldPi,
+      ...(diff ? { mode: "difference", paid: paidNow } : {}) };
     const upd = {
       items: (o.items || []).concat(pend.items), pricing,
-      payment: authorized ? { state: "authorized", authorizedAt: at, captureBefore: C.captureBefore(piObj) || new Date(Date.parse(at) + 7 * DAY).toISOString() }
+      payment: diff ? o.payment
+        : authorized ? { state: "authorized", authorizedAt: at, captureBefore: C.captureBefore(piObj) || new Date(Date.parse(at) + 7 * DAY).toISOString() }
         : { state: "captured", capturedAt: at },
-      stripe: { ...(o.stripe || {}), paymentIntent: newPi, sessionId: session.id },
+      // the difference is a payment of its own; the order's main payment stays the first one
+      stripe: diff ? { ...(o.stripe || {}), extraPayments: ((o.stripe && o.stripe.extraPayments) || []).concat([{ paymentIntent: newPi, sessionId: session.id, amount: paidNow, at }]) }
+        : { ...(o.stripe || {}), paymentIntent: newPi, sessionId: session.id },
       shipping: ship && ship.address && ship.address.line1 ? ship : o.shipping,
       "addOn": { ...o.addOn, pending: null, done: done.concat([added]) },
       timeline: (o.timeline || []).concat([{ at, status: "paid", text: `Magnets added to your order: ${pend.items.reduce((n, it) => n + (Number(it.qty) || 1) * (Number(it.count) || 1), 0)} more.` }]),
-      adminNotes: (o.adminNotes || []).concat([{ at, by: "system", text: `The customer added magnets for $${Number(pend.goods).toFixed(2)}${pend.sale ? ` (${pend.sale.name} prices kept)` : ""}. New total $${total.toFixed(2)}; the card hold moved to the new payment.` }]),
+      adminNotes: (o.adminNotes || []).concat([{ at, by: "system", text: `The customer added magnets for $${Number(pend.goods).toFixed(2)}${pend.sale ? ` (${pend.sale.name} prices kept)` : ""}. New total $${total.toFixed(2)}; ${diff ? `$${paidNow.toFixed(2)} charged now as a separate payment (${newPi}); a refund of the added magnets is made in Stripe on that payment.` : "the card hold moved to the new payment."}` }]),
       updatedAt: at,
     };
     tx.update(ref, upd);

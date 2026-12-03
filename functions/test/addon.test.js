@@ -11,7 +11,7 @@ const ADMIN = { uid: "admin1", token: { email: "litzkowthiago@gmail.com", admin:
 // Black Friday day (27 Nov 2026, 30% off and free shipping in catalog.json) vs. the next day (20% off)
 const FRIDAY = "2026-11-27T19:00:00.000Z";
 
-function setup({ status = "paid", addOn = true, until = "2099-01-01T00:00:00.000Z" } = {}) {
+function setup({ status = "paid", addOn = true, until = "2099-01-01T00:00:00.000Z", payment = { state: "authorized" } } = {}) {
   Object.assign(process.env, { STRIPE_SECRET_KEY: "sk_test_x", RESEND_API_KEY: "re_x", SITE_URL: "https://littlehivehouse.com",
     MAIL_FROM: "Little Hive House <hello@littlehivehouse.com>", MAIL_ADMIN: "support@littlehivehouse.com", ADMIN_EMAILS: "litzkowthiago@gmail.com" });
   const db = new FakeDB(), net = fakeNet();
@@ -21,7 +21,7 @@ function setup({ status = "paid", addOn = true, until = "2099-01-01T00:00:00.000
     number: "LHH-1023", email: "camila@example.com", name: "Camila", status, createdAt: FRIDAY, paidAt: FRIDAY,
     items: [{ kind: "design", id: "fall/pumpkin-patch", title: "Pumpkin Patch", collection: "fall", qty: 2, unit: 5 }],
     pricing: { subtotal: 10, shipping: 0, tax: 0.42, total: 7.42, currency: "usd" },
-    payment: { state: "authorized" }, stripe: { paymentIntent: "pi_old" },
+    payment, stripe: { paymentIntent: "pi_old" },
     ...(addOn ? { addOn: { allowed: true, priceAt: FRIDAY, until } } : {}),
     timeline: [], adminNotes: [], emails: {},
   });
@@ -113,4 +113,31 @@ test("a signed-in customer's open order is found by itself (the cart offers addi
   assert.equal(r.order.sale.pct, 30);
   const other = { uid: "u2", token: { email: "x@example.com", email_verified: true, firebase: { sign_in_provider: "password" } } };
   assert.equal((await A.addOnMine({}, other)).order, null);
+});
+
+test("already charged (\"Charge now\" before the hold ended): she pays only the added magnets, charged at once; the first payment stays", async () => {
+  const { A, db, net } = setup({ payment: { state: "captured", capturedAt: "2026-12-03T05:00:00.000Z" } });
+  assert.equal((await A.addOnStatus(who, null)).allowed, true);
+  let p = null;
+  net.handlers["POST /v1/checkout/sessions"] = (x) => { p = x; return { id: "cs_diff", url: "https://checkout.stripe.com/c/cs_diff" }; };
+  await A.addOnCheckout({ ...who, cart, lang: "en" }, null, null);
+  assert.equal(p["payment_intent_data[capture_method]"], undefined, "charged right away, no hold");
+  assert.equal(p["payment_intent_data[metadata][difference]"], "1");
+  assert.ok(!Object.keys(p).some((k) => /line_items\[\d+\]\[price_data\]\[product_data\]\[name\]/.test(k) && /already placed/.test(p[k])), "no line for the order already paid");
+  assert.match(p["custom_text[submit][message]"], /only pay for the magnets you added/);
+  assert.equal(db.get("orders/o1").addOn.pending.mode, "difference");
+  const session = {
+    id: "cs_diff", client_reference_id: "o1", metadata: { orderId: "o1", addOn: "1" }, payment_status: "paid", amount_total: 742,
+    total_details: { amount_tax: 42 }, customer_details: { email: "camila@example.com", name: "Camila", address: { line1: "1 Main St", city: "Atlanta", state: "GA", postal_code: "30301", country: "US" } },
+    payment_intent: { id: "pi_diff", status: "succeeded" },
+  };
+  await require("../checkout").completeCheckout(session);
+  const o = db.get("orders/o1");
+  assert.equal(o.items.length, 3);
+  assert.equal(o.stripe.paymentIntent, "pi_old", "the main payment stays the first one");
+  assert.deepEqual(o.stripe.extraPayments.map((x) => [x.paymentIntent, x.amount]), [["pi_diff", 7.42]]);
+  assert.equal(o.payment.state, "captured");
+  assert.equal(o.pricing.total, 14.84);
+  assert.equal(o.pricing.tax, 0.84);
+  assert.ok(!net.calls.some((c) => /cancel/.test(c.path)), "nothing canceled");
 });
