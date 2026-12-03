@@ -353,7 +353,7 @@ jobs:
             ads-next-reel) node tools/maint/ads-next-reel.js ;;
             ads-check-ad) node tools/maint/ads-check-ad.js ;;
             check-ads) echo "(feito nos passos acima)" ;;
-            client-errors|fix-crops|autocrop-check|check-order|check-shippo|check-analytics|addon-allow) echo "(done in its own steps above)" ;;
+            client-errors|fix-crops|autocrop-check|check-order|check-shippo|check-analytics|addon-allow|batch-check) echo "(done in its own steps above)" ;;
             *) echo "::error::Unknown task ${{ inputs.task }}"; exit 1 ;;
           esac
 
