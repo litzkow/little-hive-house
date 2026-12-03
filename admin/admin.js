@@ -1096,7 +1096,7 @@
     var savedN = function (o) { return saved(o).reduce(function (a, x) { return a + (R.num(x.qty) || 1); }, 0); };
     var mags = orders.reduce(function (a, o) { return a + printableOf(o) + (one ? 0 : savedN(o)); }, 0);
     var per = R.perSheet(S.settings && S.settings.printCutIn);
-    var st = { logos: 0, style: 'cream', extras: one ? saved(orders[0]).map(function (x) { return { id: x.id, title: String(x.title || x.id), coll: String(x.coll || ''), qty: Math.max(1, R.num(x.qty) || 1) }; }) : [] };
+    var st = { logos: 0, style: 'cream', extras: one ? saved(orders[0]).map(function (x) { return { id: x.id, title: String(x.title || x.id), coll: String(x.coll || ''), qty: Math.max(1, R.num(x.qty) || 1), border: x.border === 'auto' ? 'auto' : normColour(x.border) }; }) : [] };
     var nExtras = function () { return st.extras.reduce(function (a, x) { return a + x.qty; }, 0); };
     var summary = function () {
       var n = mags + nExtras() + st.logos, sheets = Math.ceil(n / per), empty = sheets * per - n;
@@ -1118,7 +1118,7 @@
       if (!ok) return;
       busy(el, true, 'Making the sheets…');
       call('adminPrintBatch', { orderIds: orders.map(function (o) { return o.id; }), logos: st.logos, logoStyle: st.style,
-        extras: st.extras.map(function (x) { return { id: x.id, qty: x.qty }; }) }).then(function (res) {
+        extras: st.extras.map(function (x) { return x.border ? { id: x.id, qty: x.qty, border: x.border } : { id: x.id, qty: x.qty }; }) }).then(function (res) {
         busy(el, false);
         if (one) refreshOrder(orders[0].id);
         var xs = Array.isArray(res.extraSheets) ? res.extraSheets : [];
@@ -1143,7 +1143,8 @@
       added.innerHTML = st.extras.map(function (x, i) {
         return '<div class="pb-row">' + thumb(x.id) + '<span class="pb-name"><b>' + esc(x.title) + '</b><span class="tiny muted">' + esc(x.coll) + '</span></span>' +
           '<span class="stepper"><button type="button" class="btn btn-ghost btn-sm" data-pbx="' + i + '" data-d="-1" aria-label="One less">−</button><output>' + x.qty + '</output>' +
-          '<button type="button" class="btn btn-ghost btn-sm" data-pbx="' + i + '" data-d="1" aria-label="One more">+</button></span></div>';
+          '<button type="button" class="btn btn-ghost btn-sm" data-pbx="' + i + '" data-d="1" aria-label="One more">+</button></span></div>' +
+          '<div class="pb-border"><span class="tiny muted">Border colour</span>' + borderPicker(x.border || '', { def: 'Same as the order', small: true, attrs: ' data-pbb="' + i + '"' }) + '</div>';
       }).join('');
       sync();
     };
@@ -1169,6 +1170,11 @@
       if (have) have.qty = Math.min(90, have.qty + 1); else st.extras.push({ id: x.id, title: x.title, coll: x.coll, qty: 1 });
       drawAdded();
       toast('Added: ' + x.title);
+    });
+    /* each extra's border colour (2 Dec 2026): kept without redrawing, so the colour wheel stays open */
+    added.addEventListener('bpick', function (ev) {
+      var box = ev.target.closest('[data-pbb]'), x = box && st.extras[Number(box.getAttribute('data-pbb'))];
+      if (x) x.border = ev.detail || '';
     });
     added.addEventListener('click', function (ev) {
       var b = ev.target.closest('[data-pbx]');

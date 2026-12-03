@@ -187,7 +187,7 @@ function planTiles(order, photoBorder = null) {
     }
   });
   // extra shop designs the owners saved on this order for printing only (2 Dec 2026: gifts; nowhere else, not on the slip)
-  extraTiles(order && order.printExtras).forEach((t) => tiles.push(t));
+  extraTiles(order && order.printExtras, borderColour(order && order.printBorders && order.printBorders.all, null)).forEach((t) => tiles.push(t));
   const truncated = tiles.length > MAX_TILES;
   const list = truncated ? tiles.slice(0, MAX_TILES) : tiles;
   return { tiles: list, sheets: pageCount(list.length), skipped, truncated, total: tiles.length };
@@ -211,17 +211,19 @@ function cleanExtras(list) {
     if (!/^[a-z0-9_-]+\/[a-z0-9_-]+$/i.test(id)) continue;
     const qty = Math.min(left, Math.max(0, toInt(x.qty, 1)));
     if (!qty) continue;
-    out.push({ id, qty, title: String((x && x.title) || id).slice(0, 80) });
+    const border = borderColour(x && x.border, null);   // its own border colour, else the order's / the sheet's
+    out.push({ id, qty, title: String((x && x.title) || id).slice(0, 80), ...(border ? { border } : {}) });
     left -= qty;
     if (!left) break;
   }
   return out;
 }
-function extraTiles(extras) {
+function extraTiles(extras, fallbackBorder = null) {
   const tiles = [];
   for (const x of cleanExtras(extras)) {
     const [collection, slug] = x.id.split("/");
-    for (let i = 0; i < x.qty; i++) tiles.push({ kind: "design", id: x.id, collection, slug, title: x.title, key: `design:${x.id}`, label: "Extra" });
+    const border = x.border || fallbackBorder;
+    for (let i = 0; i < x.qty; i++) tiles.push({ kind: "design", id: x.id, collection, slug, title: x.title, key: `design:${x.id}`, label: "Extra", ...(border ? { border } : {}) });
   }
   return tiles;
 }

@@ -1250,6 +1250,8 @@ window.LHH_PT = {
 "Making the sheets…": "Fazendo as folhas…",
 "Sheets ready": "Folhas prontas",
 "on sheet *": "na folha *",
+"Border colour": "Cor da borda",
+"Same as the order": "Igual ao pedido",
 "The extra magnets changed: tapping a button makes the sheets again with them.": "Os ímãs extras mudaram: tocar num botão faz as folhas de novo com eles.",
 "on sheets *": "nas folhas *",
 "* of * magnets: * and *. Print the magnets on glossy photo paper at 100%, and the packing slips on plain paper. The links work for about an hour.": "* de * ímãs: * e *. Imprima os ímãs no papel fotográfico brilhante a 100% e as folhas de envio em papel comum. Os links valem por cerca de uma hora.",

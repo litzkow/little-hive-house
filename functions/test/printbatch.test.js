@@ -112,3 +112,25 @@ test("one order: the extras are kept on the order for printing only, in its own 
   assert.equal(P.planTiles(db.docs.get("orders/g")).tiles.length, 13);
   P.setBatchBuilder(null);
 });
+
+test("extras: each one can have its own border colour; without one they follow the order's colour for all", async () => {
+  process.env.ADMIN_EMAILS = "owner@lhh.com";
+  const db = new FakeDB(), bucket = new FakeBucket();
+  deps.set({ db, auth: new FakeAuth(), bucket, getDownloadURL: async (f) => `https://dl.example/${f.name}` });
+  db.docs.set("orders/k", { number: "LHH-1008", status: "paid", items: [design(1)], printBorders: { all: "#F7F0E3" } });
+  P.setBatchBuilder(async (entries, opts) => {
+    const plan = P.planBatch(entries, opts);
+    return { pdf: Buffer.from("%PDF"), slip: Buffer.from("%PDF"), sheets: plan.sheets, perPage: 9, tiles: plan.tiles.length, extras: plan.extras, extraSheets: plan.extraSheets, numbers: plan.numbers, warnings: [] };
+  });
+  const A = require("../admin");
+  await A.adminPrintBatch({ orderIds: ["k"], extras: [{ id: "places/new-york", qty: 1, border: "#b3261e" }, { id: "places/statue-of-liberty", qty: 1 }, { id: "places/new-york", qty: 1, border: "nonsense" }] }, ADMIN);
+  const o = db.docs.get("orders/k");
+  assert.equal(o.printExtras[0].border, "#B3261E");
+  assert.equal(o.printExtras[1].border, undefined);
+  const t = P.planTiles(o).tiles;
+  assert.deepEqual(t.slice(1).map((x) => x.border), ["#B3261E", "#F7F0E3", "#F7F0E3"], "own colour, else the order's");
+  // only the colour changed: saved again and the order's PDF made again
+  await A.adminPrintBatch({ orderIds: ["k"], extras: [{ id: "places/new-york", qty: 1, border: "auto" }, { id: "places/statue-of-liberty", qty: 1 }, { id: "places/new-york", qty: 1 }] }, ADMIN);
+  assert.equal(db.docs.get("orders/k").printExtras[0].border, "auto");
+  P.setBatchBuilder(null);
+});

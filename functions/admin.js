@@ -612,7 +612,7 @@ async function adminPrintBatch(data, auth) {
   const catalog = require("./catalog.json").designs || {};
   const extras = printsheet.cleanExtras((Array.isArray(data && data.extras) ? data.extras : [])
     .filter((x) => x && catalog[String(x.id)])
-    .map((x) => ({ id: String(x.id), qty: x.qty, title: catalog[String(x.id)].title })));
+    .map((x) => ({ id: String(x.id), qty: x.qty, title: catalog[String(x.id)].title, border: x.border })));
   if (!ids.length && !logos && !extras.length) fail("invalid-argument", "Pick at least one order, some designs or some logo magnets.");
   const entries = [];
   for (const orderId of ids) {
@@ -624,8 +624,9 @@ async function adminPrintBatch(data, auth) {
   if (entries.length === 1) {
     // one order ("Add magnets to the sheet" on its page): the extras are kept on the order, for printing only, so its own
     // Magnets PDF has them too and the dialog shows them next time (2 Dec 2026). The dialog's list replaces the saved one.
-    const e = entries[0], keep = extras.map((x) => ({ id: x.id, qty: x.qty, title: x.title, coll: (catalog[x.id] && catalog[x.id].collectionName) || "" }));
-    const same = JSON.stringify((e.order.printExtras || []).map((x) => [x.id, x.qty])) === JSON.stringify(keep.map((x) => [x.id, x.qty]));
+    const e = entries[0], keep = extras.map((x) => ({ id: x.id, qty: x.qty, title: x.title, coll: (catalog[x.id] && catalog[x.id].collectionName) || "", ...(x.border ? { border: x.border } : {}) }));
+    const sig = (list) => JSON.stringify((list || []).map((x) => [x.id, x.qty, x.border || ""]));
+    const same = sig(e.order.printExtras) === sig(keep);
     if (!same) {
       const upd = { printExtras: keep, updatedAt: nowIso() };
       if (e.order.printSheet) upd.printSheet = { ...e.order.printSheet, v: 0, stale: "extras" };   // made again on the next download
