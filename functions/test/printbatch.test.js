@@ -72,3 +72,43 @@ test("adminPrintBatch saves both PDFs and returns links; paid orders only; admin
   await assert.rejects(A.adminPrintBatch({ orderIds: ["a"] }, { uid: "x", token: {} }));
   P.setBatchBuilder(null);
 });
+
+test("one order: the extras are kept on the order for printing only, in its own sheet and in later batches (2 Dec 2026)", async () => {
+  process.env.ADMIN_EMAILS = "owner@lhh.com";
+  const db = new FakeDB(), bucket = new FakeBucket();
+  deps.set({ db, auth: new FakeAuth(), bucket, getDownloadURL: async (f) => `https://dl.example/${f.name}` });
+  const photos = { kind: "photos", packSize: 4, qty: 1, photos: [1, 2, 3, 4].map((n) => ({ path: `uploads/u/${n}.jpg` })) };
+  db.docs.set("orders/g", { number: "LHH-1006", status: "paid", paidAt: "2026-12-01T10:00:00Z", items: [photos, design(9)], printSheet: { v: P.SHEET_V, path: "orders/g/print-sheet.pdf" } });
+  db.docs.set("orders/h", { number: "LHH-1007", status: "paid", paidAt: "2026-12-02T10:00:00Z", items: [design(1)] });
+  let seen = null;
+  P.setBatchBuilder(async (entries, opts) => {
+    seen = { entries, opts };
+    const plan = P.planBatch(entries, opts);
+    return { pdf: Buffer.from("%PDF fake"), slip: Buffer.from("%PDF slips"), pages: plan.sheets, sheets: plan.sheets, perPage: 9, tiles: plan.tiles.length, spaces: plan.spaces, logos: plan.logos, extras: plan.extras, extraSheets: plan.extraSheets, numbers: plan.numbers, warnings: [] };
+  });
+  const A = require("../admin");
+  const r = await A.adminPrintBatch({ orderIds: ["g"], extras: [{ id: "places/new-york", qty: 2 }] }, ADMIN);
+  assert.equal(r.tiles, 15, "13 of the order + 2 extras");
+  assert.equal(r.extras, 2);
+  assert.deepEqual(r.extraSheets, [2]);
+  const o = db.docs.get("orders/g");
+  assert.deepEqual(o.printExtras.map((x) => [x.id, x.qty, x.title]), [["places/new-york", 2, "New York"]]);
+  assert.equal(o.printSheet.v, 0, "the order's own PDF is made again with them");
+  assert.equal(o.items.length, 2, "nothing added to the order's items (not on the slip, the weight or the totals)");
+  // the order's own Magnets PDF has them after its magnets
+  const own = P.planTiles(o);
+  assert.equal(own.tiles.length, 15);
+  assert.deepEqual(own.tiles.slice(13).map((t) => [t.collection, t.slug, t.label]), [["places", "new-york", "Extra"], ["places", "new-york", "Extra"]]);
+  // printed with another order: they go after this order's magnets, labelled Extra
+  await A.adminPrintBatch({ orderIds: ["g", "h"] }, ADMIN);
+  const b = P.planBatch(seen.entries, seen.opts);
+  assert.equal(b.tiles.length, 16);
+  assert.equal(b.extras, 2);
+  assert.deepEqual(b.tiles.slice(13, 15).map((t) => [t.label, t.order]), [["Extra", "LHH-1006"], ["Extra", "LHH-1006"]]);
+  assert.equal(b.tiles[15].label, "LHH-1007");
+  // removed in the dialog: gone from the order too
+  await A.adminPrintBatch({ orderIds: ["g"], extras: [] }, ADMIN);
+  assert.deepEqual(db.docs.get("orders/g").printExtras, []);
+  assert.equal(P.planTiles(db.docs.get("orders/g")).tiles.length, 13);
+  P.setBatchBuilder(null);
+});

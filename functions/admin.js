@@ -616,14 +616,29 @@ async function adminPrintBatch(data, auth) {
   if (!ids.length && !logos && !extras.length) fail("invalid-argument", "Pick at least one order, some designs or some logo magnets.");
   const entries = [];
   for (const orderId of ids) {
-    const { id, order } = await loadOrder(orderId);
+    const { ref, id, order } = await loadOrder(orderId);
     if (order.status === "pending") fail("failed-precondition", `${order.number || id} hasn't been paid yet, so there is nothing to print.`);
-    entries.push({ id, order });
+    entries.push({ ref, id, order });
   }
+  let more = extras;
+  if (entries.length === 1) {
+    // one order ("Add magnets to the sheet" on its page): the extras are kept on the order, for printing only, so its own
+    // Magnets PDF has them too and the dialog shows them next time (2 Dec 2026). The dialog's list replaces the saved one.
+    const e = entries[0], keep = extras.map((x) => ({ id: x.id, qty: x.qty, title: x.title, coll: (catalog[x.id] && catalog[x.id].collectionName) || "" }));
+    const same = JSON.stringify((e.order.printExtras || []).map((x) => [x.id, x.qty])) === JSON.stringify(keep.map((x) => [x.id, x.qty]));
+    if (!same) {
+      const upd = { printExtras: keep, updatedAt: nowIso() };
+      if (e.order.printSheet) upd.printSheet = { ...e.order.printSheet, v: 0, stale: "extras" };   // made again on the next download
+      await e.ref.update(upd);
+    }
+    e.order = { ...e.order, printExtras: keep };
+    more = [];
+  }
+  entries.forEach((e) => delete e.ref);
   // oldest first, so the pieces follow the order list
   entries.sort((a, b) => String(a.order.paidAt || a.order.createdAt || "").localeCompare(String(b.order.paidAt || b.order.createdAt || "")));
   try {
-    return { ok: true, ...(await printsheet.generateBatch(entries, { by: U.who(auth), logos, logoStyle, extras })) };
+    return { ok: true, ...(await printsheet.generateBatch(entries, { by: U.who(auth), logos, logoStyle, extras: more })) };
   } catch (err) {
     if (err instanceof AppError) throw err;
     console.error("[adminPrintBatch] build failed", ids, err);

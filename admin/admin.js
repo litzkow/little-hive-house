@@ -1089,9 +1089,14 @@
   }
   function printTogether(el, orders) {
     orders = orders.slice().sort(function (a, b) { return (R.orderDate(a) || R.toMs(a.createdAt)) - (R.orderDate(b) || R.toMs(b.createdAt)); });
-    var mags = orders.reduce(function (a, o) { return a + printableOf(o); }, 0);
+    var one = orders.length === 1;
+    /* extras saved on an order (for printing only): with one order they are in the list below to change; with several
+       they print after their order's magnets */
+    var saved = function (o) { return (Array.isArray(o.printExtras) ? o.printExtras : []).filter(function (x) { return x && x.id; }); };
+    var savedN = function (o) { return saved(o).reduce(function (a, x) { return a + (R.num(x.qty) || 1); }, 0); };
+    var mags = orders.reduce(function (a, o) { return a + printableOf(o) + (one ? 0 : savedN(o)); }, 0);
     var per = R.perSheet(S.settings && S.settings.printCutIn);
-    var st = { logos: 0, style: 'cream', extras: [] };
+    var st = { logos: 0, style: 'cream', extras: one ? saved(orders[0]).map(function (x) { return { id: x.id, title: String(x.title || x.id), coll: String(x.coll || ''), qty: Math.max(1, R.num(x.qty) || 1) }; }) : [] };
     var nExtras = function () { return st.extras.reduce(function (a, x) { return a + x.qty; }, 0); };
     var summary = function () {
       var n = mags + nExtras() + st.logos, sheets = Math.ceil(n / per), empty = sheets * per - n;
@@ -1099,7 +1104,7 @@
       return '<b>' + plural(n, 'magnet') + '</b> · <b>' + plural(sheets, 'sheet') + '</b>' + (sheets ? '<span> · ' + plural(empty, 'empty space') + '</span>' : '') +
         (apart > sheets ? '<span class="ok-text"> · ' + plural(apart - sheets, 'sheet') + ' saved</span>' : '');
     };
-    var list = orders.map(function (o) { return '<li><b>' + esc(orderNo(o)) + '</b> <span class="muted">' + esc(custName(o)) + ' · ' + plural(printableOf(o), 'magnet') + '</span></li>'; }).join('');
+    var list = orders.map(function (o) { return '<li><b>' + esc(orderNo(o)) + '</b> <span class="muted">' + esc(custName(o)) + ' · ' + plural(printableOf(o), 'magnet') + (!one && savedN(o) ? ' + ' + plural(savedN(o), 'extra') : '') + '</span></li>'; }).join('');
     dialog({ title: orders.length === 1 ? 'Print with extra magnets' : 'Print together', ok: 'Make the sheets', html:
       '<p class="small muted">' + (orders.length === 1 ? 'This order’s magnets, plus any designs and logo magnets you add here, on the same sheets.' : 'These orders share the magnet sheets, one after the other. Each piece has its order number printed small under it, outside the cut.') + '</p>' +
       '<ul class="pb-list">' + list + '</ul>' +
@@ -1115,9 +1120,12 @@
       call('adminPrintBatch', { orderIds: orders.map(function (o) { return o.id; }), logos: st.logos, logoStyle: st.style,
         extras: st.extras.map(function (x) { return { id: x.id, qty: x.qty }; }) }).then(function (res) {
         busy(el, false);
+        if (one) refreshOrder(orders[0].id);
+        var xs = Array.isArray(res.extraSheets) ? res.extraSheets : [];
         var a = function (url, label) { return url ? '<a class="btn btn-honey" href="' + esc(url) + '" target="_blank" rel="noopener">' + icon('external') + label + '</a>' : ''; };
         dialog({ title: 'Sheets ready', ok: false, cancel: 'Close', html:
           '<p class="small muted">' + plural(R.num(res.sheets), 'sheet') + ' of ' + (R.num(res.perPage) || 9) + ' magnets: ' + plural(R.num(res.tiles), 'magnet') + ' and ' + plural(R.num(res.spaces), 'empty space') + '. Print the magnets on glossy photo paper at 100%, and the packing slips on plain paper. The links work for about an hour.</p>' +
+          (R.num(res.extras) && xs.length ? '<p class="small"><b>' + plural(R.num(res.extras), 'extra magnet') + '</b> <span>' + (xs.length === 1 ? 'on sheet ' + xs[0] : 'on sheets ' + xs.join(', ')) + '</span></p>' : '') +
           '<p class="row">' + a(res.url, 'Magnets PDF') + a(res.slipUrl, 'Packing slips') + '</p>' });
       }).catch(function (e) { busy(el, false); toast('Couldn’t make the sheets: ' + friendlyError(e), true); });
     });

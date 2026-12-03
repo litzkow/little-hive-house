@@ -186,6 +186,8 @@ function planTiles(order, photoBorder = null) {
       skipped.push({ kind: "custom", title: it.title || "Custom order", qty: 1, size: toInt(it.magnets) });
     }
   });
+  // extra shop designs the owners saved on this order for printing only (2 Dec 2026: gifts; nowhere else, not on the slip)
+  extraTiles(order && order.printExtras).forEach((t) => tiles.push(t));
   const truncated = tiles.length > MAX_TILES;
   const list = truncated ? tiles.slice(0, MAX_TILES) : tiles;
   return { tiles: list, sheets: pageCount(list.length), skipped, truncated, total: tiles.length };
@@ -235,7 +237,7 @@ function planBatch(entries, { logos = 0, logoStyle = "cream", extras = [], perPa
     const num = String(order.number || e.id || "");
     numbers.push(num);
     const p = planTiles(order, photoBorder);
-    p.tiles.forEach((t) => tiles.push({ ...t, label: num, order: num }));
+    p.tiles.forEach((t) => tiles.push({ ...t, label: t.label === "Extra" ? "Extra" : num, order: num }));
     p.skipped.forEach((x) => skipped.push({ ...x, order: num }));
   }
   const more = extraTiles(extras);
@@ -245,7 +247,8 @@ function planBatch(entries, { logos = 0, logoStyle = "cream", extras = [], perPa
   const truncated = tiles.length > MAX_TILES;
   const list = truncated ? tiles.slice(0, MAX_TILES) : tiles;
   const sheets = pageCount(list.length, perPage);
-  return { tiles: list, sheets, skipped, truncated, total: tiles.length, numbers, logos: n, extras: more.length, spaces: sheets * perPage - list.length };
+  const extraSheets = [...new Set(list.map((t, i) => (t.label === "Extra" ? Math.floor(i / perPage) + 1 : 0)).filter(Boolean))];
+  return { tiles: list, sheets, skipped, truncated, total: tiles.length, numbers, logos: n, extras: list.filter((t) => t.label === "Extra").length, extraSheets, spaces: sheets * perPage - list.length };
 }
 
 /** Which sheet and slot each tile lands on: [{page, slot, ...tile}]. */
@@ -888,7 +891,7 @@ async function buildBatchDetailed(entries, opts = {}) {
     slip = await k.done;
     slipPages = k.state.pages;
   }
-  return { pdf, slip, pages, slipPages, sheets: plan.sheets, perPage: ctx.geo.perPage, tiles: plan.tiles.length, spaces: plan.spaces, logos: plan.logos, extras: plan.extras,
+  return { pdf, slip, pages, slipPages, sheets: plan.sheets, perPage: ctx.geo.perPage, tiles: plan.tiles.length, spaces: plan.spaces, logos: plan.logos, extras: plan.extras, extraSheets: plan.extraSheets || [],
     numbers: plan.numbers, warnings: warnings.slice(0, 10) };
 }
 let batchBuilder = buildBatchDetailed;
@@ -916,7 +919,7 @@ async function generateBatch(entries, { by = "admin", logos = 0, logoStyle = "cr
     slipUrl = (await downloadUrl(`${dir}/packing-slips.pdf`, `LHH-packing-slips-${stamp.slice(0, 8)}.pdf`)).url;
   }
   console.log(`[printsheet] batch ${stamp}: ${(out.numbers || []).length} orders, ${out.tiles} tiles, ${out.sheets} sheets`);
-  return { url, slipUrl, sheets: out.sheets, perPage: out.perPage || PER_PAGE, tiles: out.tiles, spaces: out.spaces, logos: out.logos, extras: out.extras || 0, warnings: out.warnings || [] };
+  return { url, slipUrl, sheets: out.sheets, perPage: out.perPage || PER_PAGE, tiles: out.tiles, spaces: out.spaces, logos: out.logos, extras: out.extras || 0, extraSheets: out.extraSheets || [], warnings: out.warnings || [] };
 }
 
 /** buildPrintSheet(orderId, order) -> Buffer (the magnets PDF). */
