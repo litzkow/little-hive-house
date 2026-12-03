@@ -669,7 +669,8 @@
       (tiles ? '<button class="btn btn-honey" data-act="printSheet" data-which="sheet">' + icon('print') + 'Magnets PDF (glossy)</button>' : '') +
       '<button class="btn ' + (tiles ? 'btn-ghost' : 'btn-honey') + '" data-act="printSheet" data-which="slip">' + icon('print') + 'Packing slip PDF</button>' +
       '<button class="btn btn-ghost btn-sm" data-act="printSheet" data-rebuild="1" title="Make the PDFs again from the photos and designs">' + icon('refresh') + 'Rebuild</button>' +
-      (o.status !== 'pending' ? '<button class="btn btn-ghost btn-sm" data-act="printPlus" data-order="' + esc(o.id) + '" title="Put other designs or logo magnets on this order’s sheets">' + icon('plus') + 'Add magnets to the sheet</button>' : '') + '</div>' +
+      (o.status !== 'pending' ? '<button class="btn btn-ghost btn-sm" data-act="printPlus" data-order="' + esc(o.id) + '" title="Put other designs or logo magnets on this order’s sheets">' + icon('plus') + 'Add magnets to the sheet</button>' : '') +
+      (o.status !== 'pending' && photoItems(o).length ? '<button class="btn btn-ghost btn-sm" data-act="reprint" title="A PDF with only the photos you pick, to make them again">' + icon('refresh') + 'Print photos again</button>' : '') + '</div>' +
       '<p class="sheet-status" id="sheet-status" style="margin:0 0 14px">' + sheetStatus(o) + '</p>' + extrasPanel(o) + (tiles ? bordersPanel(o) : '') +
       '<ol class="steps-n">' + steps.map(function (s) { return '<li><div>' + s + '</div></li>'; }).join('') + '</ol>' + more + '</section>';
   }
@@ -740,6 +741,52 @@
     x.border = ev.detail || '';
     saveExtras(o, list, false);
   });
+  /* "Print photos again" (2 Dec 2026): pick some of the customer's photos and get a PDF with only those, once each,
+     with one border colour (black to start). The order's own sheets and its extra magnets are not touched. */
+  ACT.reprint = function (btn) {
+    var o = current; if (!o) return;
+    var all = [], gi = 0;
+    (o.items || []).forEach(function (it, i) {
+      if (!it || it.kind !== 'photos') return;
+      (it.photos || []).forEach(function (p, j) { if (p && p.path) all.push({ key: i + ':' + j, p: p, gi: gi }); gi++; });
+    });
+    var pick = {};
+    h.dialog({ title: 'Print photos again', ok: 'Make the PDF', html:
+      '<p class="small muted">Tap the photos to make again. Each one comes out once.</p>' +
+      '<div class="rp-grid" id="rp-grid">' + all.map(function (x, n) {
+        return '<button type="button" class="rp-ph" data-k="' + esc(x.key) + '" aria-pressed="false"><span class="rp-n">' + (n + 1) + '</span><span class="rp-ok">' + icon('check') + '</span></button>';
+      }).join('') + '</div>' +
+      '<p class="small"><b id="rp-count">0 photos</b></p>' +
+      '<div class="pb-border" style="padding-left:0;border:0"><span class="tiny muted">Border colour</span>' + h.borderPicker('#000000', { small: true, id: 'rp-border' }) + '</div>' })
+      .then(function (ok) {
+        var keys = Object.keys(pick).filter(function (k) { return pick[k]; });
+        if (!ok) return;
+        if (!keys.length) { h.toast('Pick at least one photo.', true); return; }
+        var border = h.bpickValue(document.getElementById('rp-border')) || '#000000';
+        h.busy(btn, true, 'Making the PDF…');
+        h.call('adminPrintBatch', { orderIds: [o.id], reprint: { photos: keys, border: border } }).then(function (res) {
+          h.busy(btn, false);
+          var a = function (url, label) { return url ? '<a class="btn btn-honey" href="' + esc(url) + '" target="_blank" rel="noopener">' + icon('external') + label + '</a>' : ''; };
+          h.dialog({ title: 'PDF ready', ok: false, cancel: 'Close', html: '<p class="small muted">' + h.plural(R.num(res.tiles), 'magnet') + ' · ' + h.plural(R.num(res.sheets), 'sheet') + '. The link works for about an hour.</p><p class="row">' + a(res.url, 'Magnets PDF') + '</p>' });
+        }).catch(function (e) { h.busy(btn, false); h.toast('Couldn’t make the PDF: ' + h.friendlyError(e), true); });
+      });
+    var d = document.querySelector('dialog.modal:last-of-type');
+    if (!d) return;
+    var grid = d.querySelector('#rp-grid'), count = d.querySelector('#rp-count');
+    grid.addEventListener('click', function (ev) {
+      var b = ev.target.closest('.rp-ph'); if (!b) return;
+      var k = b.getAttribute('data-k'); pick[k] = !pick[k];
+      b.setAttribute('aria-pressed', pick[k] ? 'true' : 'false');
+      var n = Object.keys(pick).filter(function (x) { return pick[x]; }).length;
+      count.textContent = h.plural(n, 'photo');
+    });
+    getUrls(o).then(function (u) {
+      all.forEach(function (x) {
+        var b = grid.querySelector('[data-k="' + x.key + '"]'), src = thumbFor(u, x.p, x.gi);
+        if (b && src) b.style.backgroundImage = 'url("' + src.replace(/"/g, '%22') + '")';
+      });
+    }).catch(function () { /* the numbers stay */ });
+  };
   /* the border around each picture on the magnets PDF (functions/printsheet.js): one for all, and/or one per item */
   function bordersPanel(o) {
     var pb = o.printBorders || {}, items = pb.items || {}, per = pb.photos || {}, set = Object.keys(items).length + Object.keys(per).length, pack = -1;

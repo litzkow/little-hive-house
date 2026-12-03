@@ -950,3 +950,12 @@ details.ct-sch-box[open] summary { margin-bottom: 4px; }
 .push-banner svg{width:18px;height:18px;flex:none;margin-top:1px}
 .push-banner .icon-btn{color:#FFF6E5}
 @media (min-width:900px){.push-banner{left:auto;max-width:460px}}
+
+/* Print photos again: the order's photos to tap */
+.rp-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: 8px; margin: 10px 0; }
+.rp-ph { position: relative; aspect-ratio: 1; border-radius: 10px; border: 2px solid var(--line); background: var(--card, #fff) center / cover no-repeat; padding: 0; cursor: pointer; }
+.rp-ph[aria-pressed="true"] { border-color: var(--honey, #F2A81D); box-shadow: 0 0 0 3px rgba(242, 168, 29, .45); }
+.rp-n { position: absolute; left: 5px; top: 5px; min-width: 20px; padding: 1px 5px; border-radius: 99px; background: rgba(0,0,0,.6); color: #fff; font-size: 12px; line-height: 18px; }
+.rp-ok { position: absolute; right: 5px; top: 5px; width: 22px; height: 22px; border-radius: 50%; background: var(--honey, #F2A81D); color: #2B2118; display: none; place-items: center; }
+.rp-ok svg { width: 14px; height: 14px; }
+.rp-ph[aria-pressed="true"] .rp-ok { display: grid; }
