@@ -628,8 +628,12 @@ async function savePrintExtras(ref, order, keep) {
 async function adminPrintExtras(data, auth) {
   U.requireAdmin(auth);
   const { ref, order } = await loadOrder(data && data.orderId);
+  // a change made before the last one saved arrives late: it is ignored, so the newest choice always stays
+  const seq = Number(data && data.seq) || 0;
+  if (seq && Number(order.printExtrasSeq) > seq) return { ok: true, ignored: true, printExtras: order.printExtras || [] };
   const keep = cleanCatalogExtras(data && data.extras);
   await savePrintExtras(ref, order, keep);
+  if (seq) await ref.update({ printExtrasSeq: seq });
   return { ok: true, printExtras: keep };
 }
 

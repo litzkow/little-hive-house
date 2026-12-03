@@ -151,4 +151,9 @@ test("adminPrintExtras: the order page changes the extras straight away (fewer, 
   assert.deepEqual(db.docs.get("orders/m").printExtras, []);
   assert.equal(P.planTiles(db.docs.get("orders/m")).tiles.length, 1);
   await assert.rejects(A.adminPrintExtras({ orderId: "m", extras: [] }, { uid: "x", token: {} }));
+  // two quick changes arriving out of order: the newer one stays
+  await A.adminPrintExtras({ orderId: "m", seq: 200, extras: [{ id: "places/new-york", qty: 1, border: "auto" }, { id: "places/statue-of-liberty", qty: 1, border: "auto" }] }, ADMIN);
+  const late = await A.adminPrintExtras({ orderId: "m", seq: 100, extras: [{ id: "places/new-york", qty: 1, border: "auto" }, { id: "places/statue-of-liberty", qty: 1 }] }, ADMIN);
+  assert.equal(late.ignored, true);
+  assert.deepEqual(db.docs.get("orders/m").printExtras.map((x) => x.border), ["auto", "auto"]);
 });

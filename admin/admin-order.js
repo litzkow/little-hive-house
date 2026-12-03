@@ -695,19 +695,28 @@
           '<div class="pb-border"><span class="tiny muted">Border colour</span>' + h.borderPicker(x.border || '', { def: 'Same as the order', small: true, attrs: ' data-exb="' + i + '"' }) + '</div></div>';
       }).join('') + '</div>';
   }
-  var exTimer = 0;
+  /* saves go one at a time, newest last (2 Dec 2026: two quick taps could arrive out of order and the older list won) */
+  var exTimer = 0, exPending = null, exBusy = null;
+  function flushExtras() {
+    clearTimeout(exTimer);
+    if (exBusy) return exBusy.then(flushExtras);
+    if (!exPending) return Promise.resolve();
+    var job = exPending; exPending = null;
+    exBusy = h.call('adminPrintExtras', { orderId: job.o.id, seq: job.seq, extras: job.list.map(function (x) { return x.border ? { id: x.id, qty: x.qty, border: x.border } : { id: x.id, qty: x.qty }; }) })
+      .then(function () { if (!exPending) h.toast(T('Saved', 'Salvo')); })
+      .catch(function (e) { h.toast(h.friendlyError(e), true); return h.refreshOrder(job.o.id).then(rerender); })
+      .then(function () { exBusy = null; });
+    return exBusy.then(flushExtras);
+  }
   function saveExtras(o, list, redraw) {
     o.printExtras = list;
     if (o.printSheet) { o.printSheet.v = 0; o.printSheet.stale = 'extras'; }
     var st = document.getElementById('sheet-status');
     if (st) st.innerHTML = sheetStatus(o);
     if (redraw) { var p = document.getElementById('ex-panel'); if (p) p.outerHTML = extrasPanel(o) || ''; }
+    exPending = { o: o, list: list.slice(), seq: Date.now() };
     clearTimeout(exTimer);
-    exTimer = setTimeout(function () {
-      h.call('adminPrintExtras', { orderId: o.id, extras: list.map(function (x) { return x.border ? { id: x.id, qty: x.qty, border: x.border } : { id: x.id, qty: x.qty }; }) })
-        .then(function () { h.toast(T('Saved', 'Salvo')); })
-        .catch(function (e) { h.toast(h.friendlyError(e), true); h.refreshOrder(o.id).then(rerender); });
-    }, 500);
+    exTimer = setTimeout(flushExtras, 400);
   }
   ACT.exQty = function (b) {
     var o = current; if (!o) return;
@@ -786,7 +795,8 @@
       h.busy(btn, true, rebuild ? 'Rebuilding…' : 'Opening…');
       var args = { orderId: o.id, rebuild: rebuild, which: which };
       if (borders) args.borders = borders;
-      h.call('adminPrintSheet', args).then(function (res) {
+      // any extra-magnet change still being saved goes first, so the PDF has it
+      flushExtras().then(function () { return h.call('adminPrintSheet', args); }).then(function (res) {
         h.busy(btn, false);
         if (!res || !res.url) throw new Error('No link came back.');
         if (tab && !tab.closed) tab.location.href = res.url;
