@@ -20,6 +20,12 @@ const db = new Firestore({ projectId: PROJECT });
     let text = "";
     try { text = execFileSync("pdftotext", ["-layout", tmp, "-"]).toString(); } catch (e) { text = ""; }
     const heads = text.split("\n").map((s) => s.trim()).filter((s) => /^(Orders? |\d+ extra|\d+ logo)/.test(s) || /extra magnet|logo magnet/.test(s));
+    try {
+      console.log(execFileSync("pdfimages", ["-list", tmp]).toString().split("\n").slice(0, 40).join("\n"));
+      fs.rmSync("/tmp/im", { recursive: true, force: true }); fs.mkdirSync("/tmp/im");
+      execFileSync("pdfimages", ["-png", "-p", tmp, "/tmp/im/i"]);
+      console.log(execFileSync("python3", ["-c", "import glob,PIL.Image as I,PIL.ImageStat as S\nfor f in sorted(glob.glob('/tmp/im/*.png')):\n im=I.open(f).convert('L'); st=S.Stat(im); print(f.split('/')[-1], im.size, 'mean %.0f sd %.0f' % (st.mean[0], st.stddev[0]))"]).toString());
+    } catch (e) { console.log("images: " + e.message); }
     heads.slice(0, 12).forEach((h) => console.log("  sheet: " + h.replace(/\s{2,}/g, " | ").slice(0, 160)));
     const nums = [...new Set((text.match(/LHH-\d+/g) || []))];
     for (const num of nums.slice(0, 5)) {
