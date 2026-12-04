@@ -71,16 +71,44 @@ function periods(days) {
   return [{ startDate: `${days - 1}daysAgo`, endDate: "today", name: "cur" }, { startDate: `${2 * days - 1}daysAgo`, endDate: `${days}daysAgo`, name: "prev" }];
 }
 
+/* Robots (3 Dec 2026): Meta checks every ad by opening the shop from its data centers, and Google Analytics counts those
+   visits as people (Windows computers, a few seconds, never buying). They come from the towns where the data centers
+   are, so the report leaves those out: the small data-center towns whole, and the big cities with a data center
+   (Fort Worth) only on computers, where people from there still count on their phones. Ireland and Sweden are
+   left out whole: the shop only ships in the US, and the visits from there were Meta's (Clonee/Dublin, Luleå). */
+// [city, region]: the town's whole traffic (a small town where Meta or Google has a data center)
+const BOT_TOWNS = [["Prineville", "Oregon"], ["Boardman", "Oregon"], ["Forest City", "North Carolina"], ["Altoona", "Iowa"], ["Gallatin", "Tennessee"],
+  ["Papillion", "Nebraska"], ["Springfield", "Nebraska"], ["Los Lunas", "New Mexico"], ["New Albany", "Ohio"], ["Sandston", "Virginia"],
+  ["Ashburn", "Virginia"], ["Stanton Springs", "Georgia"], ["Social Circle", "Georgia"]];
+// [city, region]: a big city with a data center: only its computer visits (people there still count on their phones)
+const BOT_BIG = [["Fort Worth", "Texas"], ["Mesa", "Arizona"], ["Huntsville", "Alabama"], ["Henrico", "Virginia"], ["DeKalb", "Illinois"],
+  ["Council Bluffs", "Iowa"], ["Eagle Mountain", "Utah"]];
+const eq = (fieldName, value) => ({ filter: { fieldName, stringFilter: { matchType: "EXACT", value, caseSensitive: false } } });
+const inList = (fieldName, values) => ({ filter: { fieldName, inListFilter: { values, caseSensitive: false } } });
+/** GA's filter for "a robot's visit". Realtime has no region: there the towns go by name alone (Springfield, a name
+   many towns share, only in the period reports). */
+function botExpr({ realtime = false } = {}) {
+  const town = ([city, region]) => realtime ? eq("city", city) : { andGroup: { expressions: [eq("city", city), eq("region", region)] } };
+  const towns = BOT_TOWNS.filter(([c]) => !(realtime && c === "Springfield"));
+  return { orGroup: { expressions: [
+    { andGroup: { expressions: [eq("countryId", "US"), { orGroup: { expressions: towns.map(town) } }] } },
+    { andGroup: { expressions: [eq("countryId", "US"), eq("deviceCategory", "desktop"), { orGroup: { expressions: BOT_BIG.map(town) } }] } },
+    inList("countryId", ["IE", "SE"]),
+  ] } };
+}
+const PEOPLE = { notExpression: botExpr() };
+const PEOPLE_NOW = { notExpression: botExpr({ realtime: true }) };
+
 const TOTALS = ["activeUsers", "newUsers", "sessions", "screenPageViews", "averageSessionDuration", "engagementRate", "userEngagementDuration", "purchaseRevenue", "ecommercePurchases", "addToCarts"];
 
 function requests(days) {
   const cur = [periods(days)[0]];
   const by = (dim, metrics, opts = {}) => ({ dateRanges: cur, dimensions: [].concat(dim).map((name) => ({ name })), metrics: metrics.map((name) => ({ name })),
-    orderBys: [{ metric: { metricName: metrics[0] }, desc: true }], limit: opts.limit || 50, ...(opts.filter ? { dimensionFilter: opts.filter } : {}) });
+    orderBys: [{ metric: { metricName: metrics[0] }, desc: true }], limit: opts.limit || 50, dimensionFilter: opts.filter || PEOPLE });
   return [
     [
-      { dateRanges: periods(days), metrics: TOTALS.map((name) => ({ name })) },
-      { dateRanges: cur, dimensions: [{ name: "date" }], metrics: [{ name: "activeUsers" }, { name: "sessions" }, { name: "screenPageViews" }], orderBys: [{ dimension: { dimensionName: "date" } }], limit: 400 },
+      { dateRanges: periods(days), metrics: TOTALS.map((name) => ({ name })), dimensionFilter: PEOPLE },
+      { dateRanges: cur, dimensions: [{ name: "date" }], metrics: [{ name: "activeUsers" }, { name: "sessions" }, { name: "screenPageViews" }], orderBys: [{ dimension: { dimensionName: "date" } }], limit: 400, dimensionFilter: PEOPLE },
       by(["country", "countryId"], ["activeUsers", "sessions"], { limit: 30 }),
       by(["region", "countryId"], ["activeUsers"], { limit: 100 }),
       by(["city", "region", "countryId"], ["activeUsers"], { limit: 30 }),
@@ -100,8 +128,10 @@ function requests(days) {
       by(["itemName", "itemCategory"], ["itemsViewed", "itemsAddedToCart", "itemsPurchased"], { limit: 25 }),
     ],
     [
-      { dateRanges: cur, dimensions: [{ name: "dayOfWeek" }, { name: "hour" }], metrics: [{ name: "sessions" }], limit: 200 },
+      { dateRanges: cur, dimensions: [{ name: "dayOfWeek" }, { name: "hour" }], metrics: [{ name: "sessions" }], limit: 200, dimensionFilter: PEOPLE },
       by("landingPage", ["sessions"], { limit: 12 }),
+      // how many robot visits were left out (the page says so)
+      { dateRanges: cur, metrics: [{ name: "activeUsers" }, { name: "sessions" }], dimensionFilter: botExpr() },
     ],
   ];
 }
@@ -167,13 +197,23 @@ function shape(batches, days) {
     items: rows(C[4] || {}).filter((r) => !NOT_SET.has(r.itemName)).map((r) => ({ name: r.itemName, category: NOT_SET.has(r.itemCategory) ? "" : r.itemCategory,
       viewed: r.itemsViewed, added: r.itemsAddedToCart, bought: r.itemsPurchased })).sort((a, b) => (b.viewed + b.added * 3) - (a.viewed + a.added * 3)).slice(0, 20),
     heat,
+    robots: { users: num((rows(D[2] || {})[0] || {}).activeUsers), visits: num((rows(D[2] || {})[0] || {}).sessions) },
     landing: list(D[1] || {}, "landingPage", "sessions", 12).map((x) => ({ ...x, path: cleanPath(x.name), name: PAGE_NAMES[cleanPath(x.name)] || null })),
   };
 }
 
+/** The request without the robot filter: only if Google ever refuses the filter, so the page still opens. */
+const unfiltered = (r) => { const { dimensionFilter, ...rest } = r; return rest; };
 async function fetchReport(days) {
-  const batches = await Promise.all(requests(days).map((reqs) => ga("batchRunReports", { requests: reqs })));
-  return shape(batches, days);
+  try {
+    const batches = await Promise.all(requests(days).map((reqs) => ga("batchRunReports", { requests: reqs })));
+    return shape(batches, days);
+  } catch (e) {
+    if (!/filter|invalid|INVALID_ARGUMENT/i.test(String(e.message))) throw e;
+    console.warn("[analytics] robot filter refused, report without it:", e.message);
+    const batches = await Promise.all(requests(days).map((reqs) => ga("batchRunReports", { requests: reqs.filter((r) => !(r.dimensionFilter && r.dimensions === undefined && r.metrics.length === 2)).map(unfiltered) })));
+    return { ...shape(batches, days), robots: { users: 0, visits: 0, unfiltered: true } };
+  }
 }
 
 async function adminAnalytics(data, auth) {
@@ -183,7 +223,7 @@ async function adminAnalytics(data, auth) {
   if (!data.refresh) {
     const snap = await ref.get();
     const c = snap.exists ? snap.data() : null;
-    if (c && c.report && Date.now() - Date.parse(c.at) < CACHE_MS) return { ...c.report, range, at: c.at, cached: true };
+    if (c && c.report && c.report.robots && Date.now() - Date.parse(c.at) < CACHE_MS) return { ...c.report, range, at: c.at, cached: true };
   }
   const report = await fetchReport(RANGES[range]);
   const at = new Date().toISOString();
@@ -207,8 +247,13 @@ function shapeLive(answers) {
 }
 async function adminAnalyticsLive(data, auth) {
   U.requireAdmin(auth);
-  const rt = (dims) => ga("runRealtimeReport", { dimensions: dims.map((name) => ({ name })), metrics: [{ name: "activeUsers" }], limit: 50 });
-  const answers = await Promise.all([rt([]), rt(["city", "country", "countryId"]), rt(["unifiedScreenName"]), rt(["minutesAgo"]), rt(["deviceCategory"])]);
+  const rt = (dims) => ga("runRealtimeReport", { dimensions: dims.map((name) => ({ name })), metrics: [{ name: "activeUsers" }], limit: 50, dimensionFilter: PEOPLE_NOW });
+  let answers;
+  try { answers = await Promise.all([rt([]), rt(["city", "country", "countryId"]), rt(["unifiedScreenName"]), rt(["minutesAgo"]), rt(["deviceCategory"])]); } catch (e) {
+    if (!/filter|invalid|INVALID_ARGUMENT/i.test(String(e.message))) throw e;
+    const rt0 = (dims) => ga("runRealtimeReport", { dimensions: dims.map((name) => ({ name })), metrics: [{ name: "activeUsers" }], limit: 50 });
+    answers = await Promise.all([rt0([]), rt0(["city", "country", "countryId"]), rt0(["unifiedScreenName"]), rt0(["minutesAgo"]), rt0(["deviceCategory"])]);
+  }
   return { ...shapeLive(answers), at: new Date().toISOString() };
 }
 
@@ -227,5 +272,5 @@ async function warm() {
   }
 }
 
-module.exports = { adminAnalytics, adminAnalyticsLive, warm, shape, shapeLive, requests, periods, cleanPath, RANGES, ga, rows,
+module.exports = { adminAnalytics, adminAnalyticsLive, warm, shape, shapeLive, requests, periods, cleanPath, RANGES, ga, rows, botExpr,
   _reset: () => { tokenCache = null; } };

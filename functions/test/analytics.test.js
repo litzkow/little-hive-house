@@ -135,3 +135,16 @@ test("warm writes the 28-day report and an ok status; only admins can read", asy
   await assert.rejects(analytics.adminAnalytics({}, { uid: "x", token: {} }));
   await assert.rejects(analytics.adminAnalyticsLive({}, null));
 });
+
+test("robots: every report leaves out Meta's data-center visits, and says how many it left out", () => {
+  const A = require("../analytics");
+  const reqs = A.requests(28).flat();
+  const robotsReq = reqs.filter((r) => r.dimensionFilter && !r.dimensionFilter.notExpression);
+  assert.equal(robotsReq.length, 1, "one request counts the robots");
+  assert.ok(reqs.filter((r) => r !== robotsReq[0]).every((r) => r.dimensionFilter && (r.dimensionFilter.notExpression || r.dimensionFilter.filter)), "the rest leave them out");
+  const s = JSON.stringify(A.botExpr());
+  ["Prineville", "Forest City", "Altoona", "Gallatin", "Fort Worth", "Nebraska", "IE", "SE", "desktop"].forEach((w) => assert.ok(s.includes(w), w));
+  assert.ok(!JSON.stringify(A.botExpr({ realtime: true })).includes("region"), "realtime has no region");
+  const rep = A.shape([{ reports: [] }, { reports: [] }, { reports: [] }, { reports: [{}, {}, { dimensionHeaders: [], metricHeaders: [{ name: "activeUsers" }, { name: "sessions" }], rows: [{ dimensionValues: [], metricValues: [{ value: "1145" }, { value: "1200" }] }] }] }], 28);
+  assert.deepEqual(rep.robots, { users: 1145, visits: 1200 });
+});

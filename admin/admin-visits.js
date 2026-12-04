@@ -212,6 +212,12 @@
     var empty = !t.activeUsers && !t.sessions;
     var note = empty ? '<div class="callout calm">' + icon('info') + '<p class="small">' + esc(T('The Google Analytics tag went on the shop on November 3, 2026. Visits show up here a few hours after they happen; the “Right now” box above is instant.',
       'A medição do Google Analytics entrou na loja em 3 de novembro de 2026. As visitas aparecem aqui algumas horas depois; o quadro “Agora” acima é na hora.')) + '</p></div>' : '';
+    /* robots left out (3 Dec 2026): Meta's ad checks from its data centers aren't people */
+    var rb = d.robots || {};
+    if (rb.unfiltered) note += '<div class="callout calm">' + icon('info') + '<p class="small">' + esc(T('Google didn’t accept the robot filter this time: these numbers still include Meta’s robots.',
+      'O Google não aceitou o filtro de robôs desta vez: estes números ainda contam os robôs da Meta.')) + '</p></div>';
+    else if (rb.users > 0) note += '<p class="small muted" style="margin:0 0 10px">' + esc(T('Only people: ' + n0(rb.users) + ' robot visitors left out (Meta checking the ads from its data centers).',
+      'Só pessoas: ' + n0(rb.users) + ' visitantes robôs ficaram de fora (a Meta conferindo os anúncios dos centros de dados dela).')) + '</p>';
 
     var tiles = '<div class="tiles lead">' +
       h.tile(T('Visitors', 'Visitantes'), n0(t.activeUsers), delta(t.activeUsers, p.activeUsers, true), true) +
