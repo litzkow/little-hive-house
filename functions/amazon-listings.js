@@ -230,6 +230,10 @@ const shortIssues = (list) => (list || []).map((i) => ({
   message: String(i.message || "").replace(/https?:\/\/\S+/g, "(link)").replace(/\s+/g, " ").slice(0, 240), attrs: (i.attributeNames || []).slice(0, 4),
 }));
 
+/* "We are reviewing this listing… up to 48 hours" comes as an ERROR but asks nothing: Amazon publishes it after its own
+   review (4 Dec 2026: Fall, Christmas and Holidays showed "Needs a fix" for it). It counts as a note, not a problem. */
+const isReview = (x) => /reviewing this listing|allow up to 48 hours/i.test(String(x && x.message));
+const asNote = (x) => (isReview(x) ? { ...x, severity: "INFO" } : x);
 /** Sends a collection's listings to Amazon: preview (check) or for real (publish). The issues are grouped: the same
     problem on 56 designs is shown once, with how many. */
 async function send(id, { preview }) {
@@ -244,7 +248,7 @@ async function send(id, { preview }) {
     let r, list;
     try {
       r = await put(st.sellerId, it.sku, it.body, preview);
-      list = shortIssues(r && r.issues);
+      list = shortIssues(r && r.issues).map(asNote);
     } catch (e) {
       if (/connected|resource-exhausted/i.test(`${e.code} ${e.message}`)) throw e;
       r = { status: "INVALID" };
@@ -341,13 +345,19 @@ async function work({ budgetMs = 7.5 * 60000, now = () => Date.now() } = {}) {
   return { left: (q.ids || []).length };
 }
 
+/** A row saved before isReview existed: when Amazon's only "error" was its review, it was sent fine. */
+function fixReview(row) {
+  if (!row || row.state !== "issues" || !(row.issues || []).length) return row;
+  const issues = row.issues.map(asNote);
+  return issues.some((x) => x.severity === "ERROR") ? row : { ...row, issues, state: "sent" };
+}
 async function status() {
   const done = (await col().doc("listings").get()).data() || {};
   const p = price(sitePrice());
   return {
     price: p, sitePrice: sitePrice(), queue: await queueStatus(),
-    collections: LISTINGS().map((l) => ({ id: l.id, name: l.name, section: l.section, designs: rows(l).length, ...(done[l.id] || { state: "" }) })),
+    collections: LISTINGS().map((l) => ({ id: l.id, name: l.name, section: l.section, designs: rows(l).length, ...fixReview(done[l.id] || { state: "" }) })),
   };
 }
 
-module.exports = { send, refresh, refreshPending, status, enqueue, work, setPause, _internal: { price, rows, childTitle, parentTitle, description, bullets, keywords, bodies, childBody, parentBody, collectionImgs, AMAZON } };
+module.exports = { send, refresh, refreshPending, status, enqueue, work, setPause, _internal: { isReview, fixReview, price, rows, childTitle, parentTitle, description, bullets, keywords, bodies, childBody, parentBody, collectionImgs, AMAZON } };
