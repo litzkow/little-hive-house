@@ -64,5 +64,11 @@
  "Choose how many": "Piliin kung ilan",
  "1 to 3": "1 hanggang 3",
  "Pick a pack, or add as many photos as you like, from 1 to 100. Square magnets, each 2 × 2 inches with a glossy finish. Mix them with any of our designs in the same order.": "Pumili ng pack, o magdagdag ng kahit ilang litrato, mula 1 hanggang 100. Square na magnet, bawat isa 2 × 2 pulgada (5 cm) at makintab. Puwedeng ihalo sa kahit anong disenyo namin sa iisang order.",
- "Names, dates or anything we should know": "Pangalan, petsa o kahit anong dapat naming malaman"
+ "Names, dates or anything we should know": "Pangalan, petsa o kahit anong dapat naming malaman",
+ "Drag the photo or use the arrows to move it. Pinch or slide to zoom.": "I-drag ang litrato o gamitin ang mga arrow para ilipat. I-pinch o i-slide para mag-zoom.",
+ "Move the photo": "Ilipat ang litrato",
+ "Move up": "Ilipat pataas",
+ "Move down": "Ilipat pababa",
+ "Move left": "Ilipat pakaliwa",
+ "Move right": "Ilipat pakanan"
 }

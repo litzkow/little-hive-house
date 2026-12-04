@@ -494,6 +494,7 @@
     all.textContent = 'Apply this frame to all ' + n + ' photos';
     zoomIn.value = String(cropOf(p).z || 1);
     zoomIn.disabled = !p.w; $('adjust-reset').disabled = !p.w;
+    Array.prototype.forEach.call(document.querySelectorAll('#studio-adjust [data-nudge]'), function (b) { b.disabled = !p.w; });
   }
   /* lettering for the caption: one chip per style the frame allows, each written in its own font */
   function drawLettering(p, f) {
@@ -640,6 +641,18 @@
   }, { passive: false });
   zoomIn.addEventListener('input', function () { var p = photos[current], c = cropOf(p); setCrop(p, { x: c.x, y: c.y, z: Number(zoomIn.value) }, true); });
   zoomIn.addEventListener('change', cropSettled);
+  /* the arrows under the zoom: move the photo a little each tap (a 25th of the magnet), same limits as dragging */
+  Array.prototype.forEach.call(document.querySelectorAll('#studio-adjust [data-nudge]'), function (b) {
+    b.addEventListener('click', function () {
+      var p = photos[current]; if (!p || !p.w) return;
+      var d = b.getAttribute('data-nudge').split(',').map(Number), w = frameOf(p).window;
+      var r = region(p.w, p.h, w[2], w[3], p.crop), c = cropOf(p);
+      var cx = (r.left + r.width / 2) / p.w, cy = (r.top + r.height / 2) / p.h;
+      var sx = (600 / 25) * (r.width / w[2]) / p.w, sy = (600 / 25) * (r.height / w[3]) / p.h;
+      setCrop(p, { x: cx - d[0] * sx, y: cy - d[1] * sy, z: c.z || 1 }, true);
+      clearTimeout(settleTimer); settleTimer = setTimeout(cropSettled, 300);
+    });
+  });
   $('adjust-reset').onclick = function () { var p = photos[current]; if (!p) return; p.crop = null; updateStudio(); cropSettled(); say('Photo centred again.'); };
 
   /* ---------- wiring ---------- */

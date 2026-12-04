@@ -167,9 +167,9 @@
         html: '<p class="small muted">Drag the photo to move it. Zoom with the slider or with two fingers. This is how it prints.</p>' +
           '<div class="mag" id="adj-mag" style="position:relative;width:min(320px,72vw);aspect-ratio:1/1;margin:8px auto;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none">' +
           '<div id="adj-art" style="width:100%;height:100%"></div><div id="adj-touch" style="position:absolute;inset:0;touch-action:none"></div></div>' +
-          '<div class="row" style="justify-content:center;gap:6px;margin-bottom:8px">' +
-          '<button type="button" class="btn btn-ghost btn-sm" data-nudge="0,-1" aria-label="Move up">↑</button><button type="button" class="btn btn-ghost btn-sm" data-nudge="0,1" aria-label="Move down">↓</button>' +
-          '<button type="button" class="btn btn-ghost btn-sm" data-nudge="-1,0" aria-label="Move left">←</button><button type="button" class="btn btn-ghost btn-sm" data-nudge="1,0" aria-label="Move right">→</button></div>' +
+          '<div class="row" style="justify-content:center;gap:6px;margin-bottom:8px;touch-action:manipulation">' +
+          '<button type="button" class="btn btn-ghost btn-sm" style="touch-action:manipulation" data-nudge="0,-1" aria-label="Move up">↑</button><button type="button" class="btn btn-ghost btn-sm" style="touch-action:manipulation" data-nudge="0,1" aria-label="Move down">↓</button>' +
+          '<button type="button" class="btn btn-ghost btn-sm" style="touch-action:manipulation" data-nudge="-1,0" aria-label="Move left">←</button><button type="button" class="btn btn-ghost btn-sm" style="touch-action:manipulation" data-nudge="1,0" aria-label="Move right">→</button></div>' +
           '<label class="field"><span>Zoom</span><input type="range" id="adj-z" min="1" max="4" step="0.01" value="' + work.crop.z + '"></label>' +
           '<div class="row" style="gap:8px;margin-bottom:8px"><button type="button" class="btn btn-ghost btn-sm" id="adj-centre">Centre it</button></div>'
       }).then(function (ok) {

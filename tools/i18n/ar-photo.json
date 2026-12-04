@@ -64,5 +64,11 @@
  "Choose how many": "اختر العدد",
  "1 to 3": "من 1 إلى 3",
  "Pick a pack, or add as many photos as you like, from 1 to 100. Square magnets, each 2 × 2 inches with a glossy finish. Mix them with any of our designs in the same order.": "اختر باقة، أو أضف ما تشاء من الصور، من 1 إلى 100. مغناطيسات مربعة، كل واحد 2 × 2 إنش (5 سم) بلمسة لامعة. اخلطها مع أي من تصاميمنا في الطلب نفسه.",
- "Names, dates or anything we should know": "أسماء، تواريخ أو أي شيء يجب أن نعرفه"
+ "Names, dates or anything we should know": "أسماء، تواريخ أو أي شيء يجب أن نعرفه",
+ "Drag the photo or use the arrows to move it. Pinch or slide to zoom.": "اسحب الصورة أو استخدم الأسهم لتحريكها. قرّب بإصبعين أو حرّك الشريط للتكبير.",
+ "Move the photo": "تحريك الصورة",
+ "Move up": "تحريك للأعلى",
+ "Move down": "تحريك للأسفل",
+ "Move left": "تحريك لليسار",
+ "Move right": "تحريك لليمين"
 }

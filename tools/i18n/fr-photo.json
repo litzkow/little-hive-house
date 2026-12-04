@@ -64,5 +64,11 @@
  "Choose how many": "Choisissez la quantité",
  "1 to 3": "1 à 3",
  "Pick a pack, or add as many photos as you like, from 1 to 100. Square magnets, each 2 × 2 inches with a glossy finish. Mix them with any of our designs in the same order.": "Choisissez un lot, ou ajoutez autant de photos que vous voulez, de 1 à 100. Aimants carrés de 5 × 5 cm, finition brillante. Mélangez-les avec nos modèles dans la même commande.",
- "Names, dates or anything we should know": "Prénoms, dates ou tout ce que nous devons savoir"
+ "Names, dates or anything we should know": "Prénoms, dates ou tout ce que nous devons savoir",
+ "Drag the photo or use the arrows to move it. Pinch or slide to zoom.": "Faites glisser la photo ou utilisez les flèches pour la déplacer. Pincez ou glissez pour zoomer.",
+ "Move the photo": "Déplacer la photo",
+ "Move up": "Déplacer vers le haut",
+ "Move down": "Déplacer vers le bas",
+ "Move left": "Déplacer vers la gauche",
+ "Move right": "Déplacer vers la droite"
 }

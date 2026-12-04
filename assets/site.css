@@ -523,6 +523,11 @@ html.studio-open { overflow: hidden; }
 .zoom-row input[type=range] { flex: 1; min-width: 0; accent-color: var(--ink); height: 32px; }
 .zoom-row .linkish { padding: 0; min-height: 32px; font-size: 13px; }
 .studio-adjust .cap-help { text-align: center; }
+/* arrows to move the photo a little at a time (Dec 2026); manipulation: tapping fast doesn't zoom the page on iPhone */
+.nudge-row { display: flex; justify-content: center; gap: 8px; }
+.nudge { min-width: 44px; min-height: 36px; border: 1px solid var(--line, #E8D6B3); border-radius: 10px; background: var(--bg, #FFFCF4); color: var(--ink, #2B2118); font-size: 18px; line-height: 1; cursor: pointer; touch-action: manipulation; }
+.nudge:disabled { opacity: .4; cursor: default; }
+.studio-adjust, .studio-mag { touch-action: manipulation; }
 .studio-fname span { color: var(--muted); }
 .studio-cap { display: grid; gap: 6px; }
 .studio-cap .label { margin: 0; }
