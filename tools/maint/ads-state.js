@@ -12,5 +12,10 @@ const db = new Firestore({ projectId: process.env.PROJECT || "little-hive-house"
   console.log("== posts (robot order)");
   (st.posts || []).forEach((p, i) => console.log(`${i + 1}. ${p.id} | ${p.type} | score ${Math.round(p.score)} views ${p.views || 0} | ${String(p.at).slice(0, 10)} | never ${!!(st.never || {})[p.id]} | ${p.permalink} | ${cap(p.caption)}`));
   console.log("== never", Object.keys(st.never || {}).join(","));
+  const cfg = (await db.collection("ads").doc("config").get()).data() || {};
+  console.log("== config", JSON.stringify({ auto: cfg.auto, monthCap: cfg.monthCap, rules: cfg.rules, meta: cfg.channels && cfg.channels.meta }));
+  console.log("== eligible", (st.posts || []).map((p) => `${p.id}:${p.eligible === false ? "NO " + (p.why || "") : "ok"}`).join(" "));
+  const logs = (await db.collection("adsLog").orderBy("at", "desc").limit(25).get()).docs.map((d) => d.data());
+  console.log("== log"); logs.forEach((l) => console.log(`${String(l.at).slice(0, 16)} ${l.channel} ${l.kind}: ${String(l.pt || "").slice(0, 160)}`));
   console.log("== adset", st.adsetId, st.adsetStatus, st.adsetDaily, "nextReel", JSON.stringify(st.nextReel || null));
 })().catch((e) => { console.error(e.message); process.exit(1); });
