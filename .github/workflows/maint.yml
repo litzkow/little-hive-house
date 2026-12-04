@@ -150,6 +150,9 @@ jobs:
         if: inputs.task == 'reprint'
         uses: actions/upload-artifact@v4
         with: { name: reprint, path: handoff/, retention-days: 1 }
+      - name: "Anúncios: o que o robô está impulsionando (só posts da loja)"
+        if: inputs.task == 'ads-state'
+        run: node tools/maint/ads-state.js
       - name: "Imprimir juntos: o que saiu nas últimas folhas (sem dados de clientes; value = quantas)"
         if: always() && inputs.task == 'batch-check'
         env: { N: "${{ inputs.value }}" }
@@ -367,7 +370,7 @@ jobs:
             ads-next-reel) node tools/maint/ads-next-reel.js ;;
             ads-check-ad) node tools/maint/ads-check-ad.js ;;
             check-ads) echo "(feito nos passos acima)" ;;
-            client-errors|fix-crops|autocrop-check|check-order|check-shippo|check-analytics|addon-allow|batch-check|reprint) echo "(done in its own steps above)" ;;
+            client-errors|fix-crops|autocrop-check|check-order|check-shippo|check-analytics|addon-allow|batch-check|reprint|ads-state) echo "(done in its own steps above)" ;;
             *) echo "::error::Unknown task ${{ inputs.task }}"; exit 1 ;;
           esac
 

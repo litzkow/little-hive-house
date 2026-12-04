@@ -1,13 +1,16 @@
 "use strict";
-/* Anúncios: the robot's last run, its boosts and the newest lines of its log (no customer data). */
+/* What the ads robot is doing (Instagram/Facebook): the boosted posts and the candidates, with captions and numbers.
+   Only the shop's own public posts, no customer data. Run by maint.yml (task ads-state). */
 const { Firestore } = require("@google-cloud/firestore");
 const db = new Firestore({ projectId: process.env.PROJECT || "little-hive-house" });
-const say = (s) => console.log(`::warning title=anuncios::${String(s).replace(/\n/g, " ").slice(0, 900)}`);
 (async () => {
   const st = (await db.collection("ads").doc("state").get()).data() || {};
-  const r = st.lastRun || {};
-  say(`última rodada: ${r.at} por ${r.by} · erros: ${JSON.stringify(r.errors || {})}`);
-  Object.entries(st.boosts || {}).forEach(([id, b]) => say(`impulso ${id}: ${b.status || ""} · $${b.daily || 0}/dia · gasto $${b.spend || 0} · ${b.why || ""} ${b.err || ""}`));
-  const log = (st.log || []).slice(-6);
-  log.forEach((l) => say(`${l.at} · ${l.pt || l.en || ""}`));
-})().catch((e) => { console.log(`::error::${e.message}`); process.exit(1); });
+  const cap = (s) => String(s || "").replace(/\s+/g, " ").slice(0, 110);
+  console.log("== boosts");
+  Object.values(st.boosts || {}).sort((a, b) => String(b.startedAt).localeCompare(String(a.startedAt))).forEach((b) =>
+    console.log(`${b.id} | ${b.status}${b.why ? "/" + b.why : ""} | by ${b.by} | ${String(b.startedAt).slice(0, 10)} | $${b.spend} clicks ${b.clicks} carts ${b.carts || 0} sales $${b.revenue || 0} | ${b.type} | ${b.permalink} | ${cap(b.caption)}`));
+  console.log("== posts (robot order)");
+  (st.posts || []).forEach((p, i) => console.log(`${i + 1}. ${p.id} | ${p.type} | score ${Math.round(p.score)} views ${p.views || 0} | ${String(p.at).slice(0, 10)} | never ${!!(st.never || {})[p.id]} | ${p.permalink} | ${cap(p.caption)}`));
+  console.log("== never", Object.keys(st.never || {}).join(","));
+  console.log("== adset", st.adsetId, st.adsetStatus, st.adsetDaily, "nextReel", JSON.stringify(st.nextReel || null));
+})().catch((e) => { console.error(e.message); process.exit(1); });
