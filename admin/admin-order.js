@@ -465,7 +465,15 @@
     return '<div class="labelbuy"><div class="row between wrap"><div class="stack" style="gap:2px;min-width:0;flex:1"><b>TikTok label</b><span class="small muted">TikTok makes the label (it pays the postage from the sale). Print it, stick it on and drop the package at the post office or the carrier on the label. The tracking goes to the order by itself.</span></div>' +
       '<button class="btn btn-honey" type="button" data-act="ttLabel">' + icon('truck') + 'Get TikTok label</button></div><p class="err" id="tt-label-err" hidden></p></div>';
   }
+  /* Amazon orders: the label is bought in Seller Central (Buy Shipping); Amazon gets the tracking and the order turns shipped here by itself */
+  function amazonBox(o) {
+    var az = o.amazon || {};
+    return '<div class="labelbuy"><div class="row between wrap"><div class="stack" style="gap:2px;min-width:0;flex:1"><b>Amazon label</b><span class="small muted">Buy the label in Seller Central (Buy shipping): Amazon pays it from the sale and tells the buyer. Ship by ' +
+      esc(az.shipBy ? h.fmtDate(az.shipBy) : 'the date in Seller Central') + '. It turns shipped here by itself within 15 minutes.</span></div>' +
+      (az.url ? '<a class="btn btn-honey" href="' + esc(az.url) + '" target="_blank" rel="noopener">' + icon('truck') + 'Open in Amazon</a>' : '') + '</div></div>';
+  }
   function labelPrint(o) {
+    if (o.source === 'amazon') return '';
     if (o.source === 'tiktok') return '<div class="row between wrap gap-top"><span class="small muted">TikTok label</span><button class="btn btn-ghost btn-sm" type="button" data-act="ttLabel">' + icon('print') + 'Print the label again</button></div>';
     var L = (o.fulfillment || {}).label;
     if (!L || L.test || !L.url) return '';
@@ -512,12 +520,13 @@
     if (st === 'to_fulfil') {
       return '<section class="card tint"><div class="card-head"><div><h2>Make &amp; ship</h2><p class="sub">Paid ' + esc(h.ago(R.orderDate(o))) + ' · ' + h.plural(R.magnetsOf(o), 'magnet') + '</p></div>' +
         '<button class="btn btn-sm" data-act="startProd">Start production</button></div>' + holdBox(o) +
-        (o.source === 'tiktok' ? tiktokBox(o) + '</section>' :
+        (o.source === 'tiktok' ? tiktokBox(o) + '</section>' : o.source === 'amazon' ? amazonBox(o) + '</section>' :
         labelBox(o) + '<details class="panel" open><summary>Bought the label somewhere else? Type the tracking</summary><div>' + pirateBox(o) + shipForm(o) + '</div></details></section>');
     }
     if (st === 'in_production') {
       var since = (o.timeline || []).filter(function (t) { return t.status === 'in_production'; }).pop();
       if (o.source === 'tiktok') return '<section class="card tint">' + head('Ship it', 'In production' + (since ? ' since ' + esc(h.fmtDate(since.at)) : '') + '. Close the parcel, then get the TikTok label.') + tiktokBox(o) + '</section>';
+      if (o.source === 'amazon') return '<section class="card tint">' + head('Ship it', 'In production' + (since ? ' since ' + esc(h.fmtDate(since.at)) : '') + '. Close the parcel, then buy the label in Amazon.') + amazonBox(o) + '</section>';
       return '<section class="card tint">' + head('Ship it', 'In production' + (since ? ' since ' + esc(h.fmtDate(since.at)) : '') + '. Close the parcel, then buy the label.') + holdBox(o) + labelBox(o) +
         '<details class="panel" open><summary>Bought the label somewhere else? Type the tracking</summary><div>' + pirateBox(o) + shipForm(o) + '</div></details></section>';
     }
@@ -872,10 +881,11 @@
       '<div class="sect"><b>' + esc(h.custName(o)) + '</b>' + (o.email ? '<br><a href="mailto:' + esc(o.email) + '">' + esc(o.email) + '</a>' : '') + (ph ? '<br><a href="tel:' + esc(ph) + '">' + esc(ph) + '</a>' : '') +
       '<p class="small muted" style="margin-top:6px"><a href="#orders?tab=all&q=' + encodeURIComponent(o.email || '') + '">' + h.plural(others.length, 'order') + '</a> · ' + money(spent) + ' spent' + (o.uid ? ' · has an account' : ' · guest checkout') + '</p></div>' +
       '<div class="sect"><div class="row between"><h3>Ship to</h3>' + (lines.length ? '<button class="btn btn-ghost btn-sm" data-act="copy" data-copy="' + esc(addr) + '">' + icon('copy') + 'Copy</button>' : '') + '</div>' +
-      (lines.length ? '<address class="addr">' + esc(addr) + '</address>' : '<p class="muted">No address yet (not paid).</p>') + '</div>' +
+      (o.source === 'amazon' ? (lines.length ? '<address class="addr">' + esc(addr) + '</address>' : '') + '<p class="small muted">The full address stays in Amazon: the label is bought there.</p>'
+        : lines.length ? '<address class="addr">' + esc(addr) + '</address>' : '<p class="muted">No address yet (not paid).</p>') + '</div>' +
       (o.giftMessage ? '<div class="sect"><h3>Gift message</h3><p class="quote" translate="no">' + esc(o.giftMessage) + '</p></div>' : '') +
       (o.notes ? '<div class="sect"><h3>Note from the customer</h3><p class="quote" translate="no">' + esc(o.notes) + '</p></div>' : '') +
-      (window.LHHAdsOrigin && o.source !== 'etsy' && o.source !== 'tiktok' && o.status !== 'pending' ? '<div class="sect"><h3>Where they came from</h3><p translate="no"><a href="#ads">' + esc(window.LHHAdsOrigin(o.ref)) + '</a></p></div>' : '') + '</section>';
+      (window.LHHAdsOrigin && o.source !== 'etsy' && o.source !== 'tiktok' && o.source !== 'amazon' && o.status !== 'pending' ? '<div class="sect"><h3>Where they came from</h3><p translate="no"><a href="#ads">' + esc(window.LHHAdsOrigin(o.ref)) + '</a></p></div>' : '') + '</section>';
   }
   function paymentCard(o) {
     if (o.source === 'tiktok') {   /* paid on TikTok Shop (functions/tiktok-orders.js): TikTok keeps the money and talks to the buyer */
@@ -883,6 +893,13 @@
       return '<section class="card"><div class="card-head"><h2>Payment</h2>' + (tk.url ? '<a class="btn btn-ghost btn-sm" href="' + esc(tk.url) + '" target="_blank" rel="noopener">TikTok ' + icon('external') + '</a>' : '') + '</div>' +
         '<dl class="kv"><dt>Paid on TikTok</dt><dd>' + money(pt.total) + '</dd><dt>TikTok order</dt><dd translate="no">' + esc(tk.orderId || '') + '</dd></dl>' +
         '<p class="small muted">Refunds, messages and returns for this order are done in TikTok Shop (Seller Center). The label comes from TikTok too.</p></section>';
+    }
+    if (o.source === 'amazon') {   /* paid on Amazon (functions/amazon-orders.js): Amazon keeps the money and talks to the buyer */
+      var pa = R.pricing(o), az = o.amazon || {};
+      return '<section class="card"><div class="card-head"><h2>Payment</h2>' + (az.url ? '<a class="btn btn-ghost btn-sm" href="' + esc(az.url) + '" target="_blank" rel="noopener">Amazon ' + icon('external') + '</a>' : '') + '</div>' +
+        '<dl class="kv"><dt>Paid on Amazon</dt><dd>' + money(pa.total) + '</dd><dt>Amazon order</dt><dd translate="no">' + esc(az.orderId || '') + '</dd>' +
+        (az.prime ? '<dt>Prime</dt><dd>Yes</dd>' : '') + '</dl>' +
+        '<p class="small muted">Refunds, messages and returns for this order are done in Seller Central. The buyer’s name and address stay in Amazon.</p></section>';
     }
     if (o.source === 'etsy') {   /* paid on Etsy (functions/etsy-orders.js): Etsy keeps the money and talks to the buyer */
       var pe = R.pricing(o);
@@ -955,7 +972,7 @@
     return R.toMs(v) ? 'Sent ' + h.fmtDT(v) : 'Sent';
   }
   function emailsCard(o) {
-    if (o.source === 'etsy' || o.source === 'tiktok') return '';   /* Etsy and TikTok email their buyers themselves */
+    if (o.source === 'etsy' || o.source === 'tiktok' || o.source === 'amazon') return '';   /* Etsy, TikTok and Amazon email their buyers themselves */
     var e = o.emails || {}, st = R.stage(o);
     var allowed = { confirmation: R.isSale(o), shipped: R.wasShipped(o), outForDelivery: !!e.outForDelivery, delivered: st === 'delivered', refund: R.refundedTotal(o) > 0 };
     if (o.status === 'pending') {

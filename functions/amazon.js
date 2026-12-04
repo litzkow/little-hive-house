@@ -112,6 +112,7 @@ async function adminAmazon(data, auth) {
     if (data.refresh) await L.refresh();
     return L.status();
   }
+  if (action === "queue") return require("./amazon-listings").enqueue(String(data.mode || ""), data.ids, U.who(auth));
   if (action === "check" || action === "publish") {
     const id = U.text(data.id, 80, { required: true, field: "the collection" });
     return require("./amazon-listings").send(id, { preview: action === "check" });

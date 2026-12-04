@@ -178,3 +178,28 @@ test("main photo: the design alone on white, 2000 px", { skip: !hasSharp && "sha
   await I.handle({ method: "GET", query: { d: slug } }, res);
   assert.equal(res.s, 200); assert.equal(res.h["Content-Type"], "image/jpeg");
 });
+
+test("queue: one tap lines up the collections; the job works through them in its time and says when it's done", async () => {
+  let n = 0;
+  const { db, M } = setup(() => ok({ status: "VALID", issues: [] }));
+  const pushed = [];
+  require("../push").setSender(async (sub, payload) => { pushed.push(JSON.parse(payload)); return { statusCode: 201 }; });
+  db.docs.set("amazon/listings", { places: { state: "live", sentAt: "x" } });
+  const q = await M.adminAmazon({ action: "queue", mode: "publish" }, ADMIN);
+  assert.equal(q.total, LISTINGS.length - 1);   // places is already on sale
+  const L = require("../amazon-listings");
+  // a short budget: only the first collection
+  let t = 0;
+  const r1 = await L.work({ budgetMs: 6, now: () => (t += 5) });
+  assert.equal(r1.left, LISTINGS.length - 2);
+  assert.equal((await L.status()).queue.left, LISTINGS.length - 2);
+  const r2 = await L.work({ budgetMs: 1e9 });
+  assert.equal(r2.left, 0);
+  assert.equal(db.get("amazon/queue"), undefined);
+  assert.equal((await L.status()).queue, null);
+  const rows = db.get("amazon/listings");
+  assert.equal(rows.brasil.state, "sent");
+  assert.equal(rows.places.state, "live");
+  await assert.rejects(M.adminAmazon({ action: "queue", mode: "nope" }, ADMIN), /Unknown mode/);
+  n++;
+});

@@ -221,8 +221,15 @@ exports.etsyOrders = onSchedule({ region: REGION, schedule: "every 15 minutes", 
   try { await require("./tiktok-orders").importOrders(); } catch (e) { console.warn("[tiktokOrders]", e.message); }
   try { await require("./tiktok-products").refresh({ onlyPending: true }); } catch (e) { console.warn("[tiktokProducts]", e.message); }
   try { await require("./tiktok-promotions").sync(); } catch (e) { console.warn("[tiktokPromos]", e.message); }
+  // the paid Amazon orders come in the same way (amazon-orders.js)
+  try { await require("./amazon-orders").importOrders(); } catch (e) { console.warn("[amazonOrders]", e.message); }
   // the Amazon listings sent: on sale yet? (amazon-listings.js)
   try { await require("./amazon-listings").refreshPending(); } catch (e) { console.warn("[amazonListings]", e.message); }
+});
+
+/* ---------- every 10 minutes: the Amazon line (amazon-listings.js): checks or publishes the collections asked for on the Amazon page ---------- */
+exports.amazonQueue = onSchedule({ region: REGION, schedule: "every 10 minutes", timeZone: "America/New_York", timeoutSeconds: 540, memory: "512MiB" }, async () => {
+  try { await require("./amazon-listings").work(); } catch (e) { console.warn("[amazonQueue]", e.message); }
 });
 
 /* ---------- every 10 minutes: Instagram & Facebook looked after (social.js): products tagged on the posts, comments and Direct ---------- */

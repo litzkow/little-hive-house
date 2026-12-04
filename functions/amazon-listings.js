@@ -292,13 +292,57 @@ async function refreshPending() {
   if (ids.length) await refresh(ids);
 }
 
+/* ---------- the queue: one tap checks or publishes every collection, in the background ---------- */
+/** Puts collections in line (amazon/queue). check: all of them; publish: those not sent yet (or with issues). */
+async function enqueue(mode, ids, by) {
+  if (mode !== "check" && mode !== "publish") fail("invalid-argument", "Unknown mode.");
+  const st = await A().status();
+  if (!st.connected) fail("failed-precondition", "Amazon isn't connected yet.");
+  const done = (await col().doc("listings").get()).data() || {};
+  const all = LISTINGS().map((l) => l.id);
+  let list = Array.isArray(ids) && ids.length ? all.filter((id) => ids.includes(id)) : all;
+  if (mode === "publish" && !(Array.isArray(ids) && ids.length)) list = list.filter((id) => !done[id] || !["sent", "live"].includes(done[id].state));
+  await col().doc("queue").set({ mode, ids: list, total: list.length, done: 0, bad: 0, startedAt: nowIso(), by: by || "" });
+  return queueStatus();
+}
+async function queueStatus() {
+  const q = (await col().doc("queue").get()).data();
+  return q && (q.ids || []).length ? { mode: q.mode, left: q.ids.length, total: q.total, done: q.done, startedAt: q.startedAt } : null;
+}
+/** The scheduled job (index.js, every 10 minutes): works through the line for up to `budgetMs`, then stops; the next
+    run goes on. When the line is empty, a notification says how it went. */
+async function work({ budgetMs = 7.5 * 60000, now = () => Date.now() } = {}) {
+  const t0 = now();
+  let q = (await col().doc("queue").get()).data();
+  if (!q || !(q.ids || []).length) return { idle: true };
+  while ((q.ids || []).length && now() - t0 < budgetMs) {
+    const id = q.ids[0];
+    let r = null;
+    try { r = await send(id, { preview: q.mode === "check" }); } catch (e) {
+      if (/connected|resource-exhausted/i.test(`${e.code} ${e.message}`)) { console.warn("[amazonQueue] stopped", e.message); break; }
+      await col().doc("listings").set({ [id]: { error: String(e.message || e).slice(0, 300), at: nowIso() } }, { merge: true });
+    }
+    q = { ...q, ids: q.ids.slice(1), done: (q.done || 0) + 1, bad: (q.bad || 0) + (r && r.issues.some((x) => x.severity === "ERROR") ? 1 : r ? 0 : 1) };
+    await col().doc("queue").set(q);
+  }
+  if (!(q.ids || []).length) {
+    await col().doc("queue").delete();
+    const what = q.mode === "check" ? "conferidas" : "enviadas";
+    const text = q.bad
+      ? `${q.done} coleções ${what}; ${q.bad} com problema apontado pela Amazon. Veja na página Amazon.`
+      : q.mode === "check" ? `As ${q.done} coleções passaram na conferência da Amazon. Prontas para publicar.` : `As ${q.done} coleções foram enviadas. A Amazon leva algumas horas para pôr à venda.`;
+    await require("./push").notifyAdmins("admin_amazon", { text, tag: `amazon-${q.mode}` }).catch(() => {});
+  }
+  return { left: (q.ids || []).length };
+}
+
 async function status() {
   const done = (await col().doc("listings").get()).data() || {};
   const p = price(sitePrice());
   return {
-    price: p, sitePrice: sitePrice(),
+    price: p, sitePrice: sitePrice(), queue: await queueStatus(),
     collections: LISTINGS().map((l) => ({ id: l.id, name: l.name, section: l.section, designs: rows(l).length, ...(done[l.id] || { state: "" }) })),
   };
 }
 
-module.exports = { send, refresh, refreshPending, status, setPause, _internal: { price, rows, childTitle, parentTitle, description, bullets, keywords, bodies, childBody, parentBody, collectionImgs, AMAZON } };
+module.exports = { send, refresh, refreshPending, status, enqueue, work, setPause, _internal: { price, rows, childTitle, parentTitle, description, bullets, keywords, bodies, childBody, parentBody, collectionImgs, AMAZON } };

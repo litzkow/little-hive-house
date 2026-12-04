@@ -163,6 +163,8 @@
     var t = pricing(o).total;
     // TikTok Shop keeps its referral fee (8% of what the buyer paid, tax out; it includes the card fee) instead of Stripe
     if (o.source === 'tiktok') return { amount: t > 0 ? round2(t * 0.08) : 0, estimated: true };
+    // Amazon Handmade keeps 15% of the sale (item and shipping), at least $1 a magnet; no card fee on top
+    if (o.source === 'amazon') return { amount: t > 0 ? round2(Math.max(t * 0.15, magnetsOf(o) * 1)) : 0, estimated: true };
     return { amount: t > 0 ? round2(t * s.stripePct / 100 + s.stripeFixed) : 0, estimated: true };
   }
   function wasShipped(o) {
@@ -200,7 +202,11 @@
       default: return true;
     }
   }
-  function customerKey(o) { return String(o.email || (o.shipping && o.shipping.name) || o.uid || '').trim().toLowerCase(); }
+  function customerKey(o) {
+    // Amazon keeps its buyers' names and emails: each Amazon order counts as its own customer
+    if (o.source === 'amazon') return 'amazon:' + String((o.amazon && o.amazon.orderId) || o.id || '').toLowerCase();
+    return String(o.email || (o.shipping && o.shipping.name) || o.uid || '').trim().toLowerCase();
+  }
 
   /* ---------- a period ---------- */
   function emptyMetrics() {

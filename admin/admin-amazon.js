@@ -1,6 +1,8 @@
 /* Little Hive House admin: Amazon (functions/amazon.js). The app "Hive Admin" in Amazon's Solution Provider Portal links
    the Amazon Handmade store to the Hive Admin: its keys are pasted here once, checked with Amazon and kept on the shop's
-   server, never shown again. The screen picks its own language (T(en, pt)), translate="no". */
+   server, never shown again. Then the collections (functions/amazon-listings.js): checked with Amazon in test mode and
+   published, both in the background (one tap, a notification when done). The screen picks its own language (T(en, pt)),
+   translate="no". */
 (function () {
   'use strict';
   var A = window.LHHAdmin, h = A.h, V = A.VIEWS, ACT = A.ACT;
@@ -15,7 +17,7 @@
     if (/refresh token/.test(msg)) return T(msg, 'Isso não é o refresh token do “Authorize app” (começa com Atzr|).');
     return h.friendlyError(e);
   }
-  var st = { data: null, loading: false, err: '', busy: false, form: {} };
+  var st = { data: null, loading: false, err: '', busy: false, form: {}, list: null, loadingList: false, queuing: false, open: {} };
   function load() {
     if (st.loading) return;
     st.loading = true;
@@ -43,17 +45,93 @@
   function connected(d) {
     return '<section class="card"><div class="card-head"><h2>' + T('Connection', 'Conexão') + '</h2></div>' +
       '<p class="ok">' + icon('check') + ' ' + T('Connected to ', 'Conectado à loja ') + '<b>' + esc(d.store || 'Little Hive House') + '</b> (amazon.com)</p>' +
-      '<p class="small muted">' + T('Seller ID ', 'ID de vendedor ') + esc(d.sellerId || '') + '</p>' +
-      '<p class="small">' + T('Next: the collections go up as Amazon Handmade listings from here, with Amazon prices (the site’s plus about 20%, for Amazon’s 15% fee).',
-        'Próximo passo: as coleções entram como anúncios do Amazon Handmade daqui, com preço da Amazon (o do site mais uns 20%, por causa da comissão de 15%).') + '</p>' +
-      '<p><button class="linkish small" data-act="amazonDisconnect">' + T('Disconnect', 'Desconectar') + '</button></p></section>';
+      '<p class="small muted">' + T('Seller ID ', 'ID de vendedor ') + esc(d.sellerId || '') + ' · <button class="linkish small" data-act="amazonDisconnect">' + T('Disconnect', 'Desconectar') + '</button></p></section>';
+  }
+
+  /* ---------- the collections on Amazon ---------- */
+  function loadList(refresh) {
+    if (st.loadingList) return;
+    st.loadingList = true;
+    h.call('adminAmazon', { action: 'listings', refresh: !!refresh }).then(function (d) { st.list = d; })
+      .catch(function (e) { h.toast(errText(e), true); if (!st.list) st.list = { collections: [] }; })
+      .then(function () { st.loadingList = false; if (A.parseHash().view === 'amazon') h.route(); });
+  }
+  var STATE = {
+    live: ['On sale', 'À venda', 'ok'],
+    sent: ['Amazon is setting it up', 'Em preparo na Amazon', 'warn'],
+    issues: ['Needs a fix', 'Precisa de ajuste', 'err'],
+    checkedOk: ['Ready to publish', 'Pronto para publicar', 'ok'],
+    checkedBad: ['Needs a fix', 'Precisa de ajuste', 'err'],
+    '': ['Not checked', 'Não conferido', '']
+  };
+  function stateOf(c) {
+    if (c.state === 'live' || c.state === 'sent' || c.state === 'issues') return c.state;
+    if (c.checked === 'ok') return 'checkedOk';
+    if (c.checked === 'issues') return 'checkedBad';
+    return '';
+  }
+  function issuesHtml(c) {
+    if (!(c.issues || []).length || !st.open[c.id]) return '';
+    return '<ul class="az-issues small">' + c.issues.map(function (x) {
+      return '<li class="' + (x.severity === 'ERROR' ? 'az-err' : 'muted') + '">' + (x.severity === 'ERROR' ? T('Error', 'Erro') : T('Warning', 'Aviso')) +
+        (x.count > 1 ? ' (' + x.count + T(' listings', ' anúncios') + ')' : '') + ': ' + esc(x.message) + '</li>';
+    }).join('') + '</ul>';
+  }
+  function queueHtml(q) {
+    var what = q.mode === 'check' ? T('Checking', 'Conferindo') : T('Publishing', 'Publicando');
+    return '<div class="az-queue"><p><b>' + what + ' ' + (q.done || 0) + T(' of ', ' de ') + q.total + T(' collections…', ' coleções…') + '</b></p>' +
+      '<p class="small muted">' + T('It runs on the shop’s server: you can close the app. It starts within 10 minutes and you get a notification when it’s done.',
+        'Roda no servidor da loja: pode fechar o app. Começa em até 10 minutos e chega um aviso no celular quando terminar.') + '</p>' +
+      '<p><button class="btn btn-sm" data-act="amazonReload">' + icon('refresh') + T('Update', 'Atualizar') + '</button></p></div>';
+  }
+  function listings() {
+    var d = st.list;
+    if (!d) {
+      loadList(false);
+      return '<section class="card"><div class="card-head"><h2>' + T('Collections', 'Coleções') + '</h2></div><div class="loading"><span>' + T('Loading…', 'Carregando…') + '</span></div></section>';
+    }
+    var cols = d.collections || [];
+    var designs = cols.reduce(function (a, c) { return a + (c.designs || 0); }, 0);
+    var counts = { live: 0, sent: 0, bad: 0, ok: 0, none: 0 };
+    cols.forEach(function (c) {
+      var s = stateOf(c);
+      if (s === 'live') counts.live++; else if (s === 'sent') counts.sent++; else if (s === 'issues' || s === 'checkedBad') counts.bad++; else if (s === 'checkedOk') counts.ok++; else counts.none++;
+    });
+    var toPublish = cols.filter(function (c) { var s = stateOf(c); return s !== 'live' && s !== 'sent'; }).length;
+    var price = d.price ? '$' + Number(d.price).toFixed(2) : '';
+    var actions = d.queue ? queueHtml(d.queue)
+      : '<div class="az-acts">' +
+        '<button class="btn" data-act="amazonQueue" data-mode="check"' + (st.queuing ? ' disabled' : '') + '>' + icon('check') + T('Check everything with Amazon', 'Conferir tudo com a Amazon') + '</button>' +
+        (toPublish ? '<button class="btn btn-honey" data-act="amazonQueue" data-mode="publish"' + (st.queuing ? ' disabled' : '') + '>' + icon('shop') + T('Publish the ' + toPublish + ' collections', 'Publicar as ' + toPublish + ' coleções') + '</button>' : '') +
+        '</div><p class="tiny muted">' + T('Checking is a test: Amazon reads every listing and says what it would refuse, nothing is created. Publishing puts them on sale.',
+          'Conferir é um teste: a Amazon lê cada anúncio e diz o que recusaria, nada é criado. Publicar põe à venda.') + '</p>';
+    var list = cols.map(function (c) {
+      var k = stateOf(c), s = STATE[k];
+      var pill = k === 'live' && c.asin
+        ? '<a class="pill ok" href="https://www.amazon.com/dp/' + esc(c.asin) + '" target="_blank" rel="noopener">' + esc(T(s[0], s[1])) + ' ' + icon('external') + '</a>'
+        : (c.issues || []).length
+          ? '<button class="pill ' + s[2] + '" data-act="amazonIssues" data-id="' + esc(c.id) + '">' + esc(T(s[0], s[1])) + ' ' + (st.open[c.id] ? '▴' : '▾') + '</button>'
+          : '<span class="pill ' + s[2] + '">' + esc(T(s[0], s[1])) + '</span>';
+      return '<li class="et-row az-row"><div><b>' + esc(c.name) + '</b><span class="small muted"> · ' + c.designs + ' designs</span>' +
+        (c.error ? '<div class="small err">' + esc(errText({ message: c.error })) + '</div>' : '') + issuesHtml(c) + '</div>' + pill + '</li>';
+    }).join('');
+    var pl = function (n, en1, enN, pt1, ptN) { return n ? n + ' ' + (n === 1 ? T(en1, pt1) : T(enN, ptN)) : ''; };
+    var sum = [pl(counts.live, 'on sale', 'on sale', 'à venda', 'à venda'), pl(counts.sent, 'being set up', 'being set up', 'em preparo', 'em preparo'),
+      pl(counts.ok, 'ready', 'ready', 'pronta', 'prontas'), pl(counts.bad, 'needs a fix', 'need a fix', 'precisa de ajuste', 'precisam de ajuste'),
+      pl(counts.none, 'not checked', 'not checked', 'sem conferir', 'sem conferir')]
+      .filter(Boolean).join(' · ');
+    return '<section class="card"><div class="card-head"><div><h2>' + T('Collections', 'Coleções') + '</h2><p class="sub">' +
+      T(cols.length + ' collections, ' + designs + ' designs, ' + price + ' each on Amazon (the site’s $' + d.sitePrice + ' plus about 20%, for Amazon’s 15% fee). Each collection is one listing with its designs as options; Faith in English, Spanish and Portuguese.',
+        cols.length + ' coleções, ' + designs + ' designs, ' + price + ' cada na Amazon (os $' + d.sitePrice + ' do site mais uns 20%, por causa da comissão de 15% da Amazon). Cada coleção é um anúncio com os designs como opções; Faith em inglês, espanhol e português.') +
+      '</p></div></div>' +
+      (sum ? '<p class="small"><b>' + esc(sum) + '</b></p>' : '') + actions + '<ul class="et-list">' + list + '</ul></section>';
   }
   V.amazon = function () {
     if (!st.data && !st.err) load();
     var d = st.data;
     var body = st.err ? '<p class="err">' + esc(st.err) + '</p>'
       : !d ? '<div class="loading"><span>' + T('Loading…', 'Carregando…') + '</span></div>'
-      : d.connected ? connected(d) : connectForm();
+      : d.connected ? connected(d) + listings() : connectForm();
     var html = '<div translate="no" class="az-page"><div class="page-head"><div><p class="eyebrow">' + T('Sales channels', 'Canais de venda') + '</p><h1>Amazon</h1>' +
       '<p class="sub">' + T('The Little Hive House store on Amazon Handmade, run from here.', 'A loja Little Hive House no Amazon Handmade, cuidada daqui.') + '</p></div></div>' + body + '</div>';
     return { title: 'Amazon', html: html };
@@ -67,6 +145,27 @@
       .then(function (d) { st.data = d; st.form = {}; h.toast(T('Amazon connected.', 'Amazon conectada.')); })
       .catch(function (e) { h.toast(errText(e), true); })
       .then(function () { st.busy = false; h.route(); });
+  };
+  ACT.amazonReload = function () { loadList(true); h.route(); };
+  ACT.amazonIssues = function (el) { var id = el.getAttribute('data-id'); st.open[id] = !st.open[id]; h.route(); };
+  ACT.amazonQueue = function (el) {
+    var mode = el.getAttribute('data-mode');
+    var go = function () {
+      st.queuing = true; h.route();
+      h.call('adminAmazon', { action: 'queue', mode: mode }).then(function (q) {
+        if (st.list) st.list.queue = q;
+        h.toast(mode === 'check' ? T('Check started. You get a notification when it’s done.', 'Conferência começou. Chega um aviso quando terminar.')
+          : T('Publishing started. You get a notification when it’s done.', 'Publicação começou. Chega um aviso quando terminar.'));
+      }).catch(function (e) { h.toast(errText(e), true); })
+        .then(function () { st.queuing = false; h.route(); });
+    };
+    if (mode !== 'publish') { go(); return; }
+    var n = (st.list && st.list.collections || []).filter(function (c) { return c.state !== 'live' && c.state !== 'sent'; }).length;
+    h.dialog({ title: T('Publish on Amazon?', 'Publicar na Amazon?'),
+      html: '<p>' + T(n + ' collections go on sale on amazon.com at $' + Number(st.list.price).toFixed(2) + ' a magnet. Amazon takes a few hours to show them.',
+        n + ' coleções vão à venda na amazon.com a $' + Number(st.list.price).toFixed(2) + ' o ímã. A Amazon leva algumas horas para mostrar.') + '</p>',
+      ok: T('Publish', 'Publicar'), cancel: T('Cancel', 'Cancelar') })
+      .then(function (ok) { if (ok) go(); });
   };
   ACT.amazonDisconnect = function () {
     h.dialog({ title: T('Disconnect Amazon?', 'Desconectar a Amazon?'), html: '<p>' + T('The keys are erased from the shop’s server.', 'As chaves são apagadas do servidor da loja.') + '</p>', ok: T('Disconnect', 'Desconectar'), cancel: T('Cancel', 'Cancelar') })
