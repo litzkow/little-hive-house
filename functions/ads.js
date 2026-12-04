@@ -223,7 +223,40 @@ function landing(mediaId, page = "") {
 }
 /** A post for buyers of many (businesses, weddings, graduations, parties) sends the ad to that page, not the home page. */
 const BULK_PAGE = { business: "business.html", wedding: "weddings.html", graduation: "graduation.html", party: "parties.html" };
-const pageFor = (caption) => { const t = themesOf(caption); const k = ["business", "wedding", "graduation", "party"].find((x) => t.includes(x)); return k ? BULK_PAGE[k] : ""; };
+/** The page an ad opens (3 Dec 2026, "each ad opens the page of what it shows"): buyers of many go to their page; a post
+   about photo magnets to the photo maker; about Personalize to Personalize; about a collection (by its name in the
+   caption: Christmas, Brasil, Bee Kind...) to that collection; anything else to the home page. */
+const pageFor = (caption) => {
+  const c = String(caption || ""), t = themesOf(c);
+  const k = ["business", "wedding", "graduation", "party"].find((x) => t.includes(x));
+  if (k) return BULK_PAGE[k];
+  if (/personali[sz]e|your name|your pet's name|make it yours/i.test(c)) return "personalize.html";
+  if (/camera roll|your (own )?(photos?|pictures?|memories)|photo magnets?|from your phone/i.test(c)) return "photo-magnets.html";
+  const col = collectionIn(c);
+  return col ? `collections/${col}.html` : "";
+};
+let COLS = null;
+/** The collection a caption names ("Our Christmas magnets...", "The Brasil collection..."), from the catalog. */
+function collectionIn(caption) {
+  if (!COLS) {
+    COLS = [];
+    try {
+      const seen = {};
+      Object.entries(require("./catalog.json").designs || {}).forEach(([id, d]) => {
+        const slug = id.split("/")[0];
+        if (seen[slug] || !d.collectionName) return;
+        seen[slug] = 1;
+        COLS.push({ slug, name: String(d.collectionName) });
+      });
+      COLS.push({ slug: "christmas", name: "Santa" }, { slug: "christmas", name: "stocking" }, { slug: "fall", name: "pumpkin" }, { slug: "brasil", name: "Brazil" },
+        { slug: "kitchen-words", name: "coffee" }, { slug: "kitchen-words", name: "espresso" });
+      COLS.sort((a, b) => b.name.length - a.name.length);   // "Fairy Tales & Myths" before "Myths"
+    } catch (e) { COLS = []; }
+  }
+  const low = caption.toLowerCase();
+  const hit = COLS.find((x) => new RegExp(`(^|[^a-z])${x.name.toLowerCase().replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}([^a-z]|$)`).test(low));
+  return hit ? hit.slug : "";
+}
 /** The one campaign every boosted post lives in (made the first time). */
 async function campaign(meta, state) {
   if (state.metaCampaignId) return state.metaCampaignId;

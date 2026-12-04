@@ -556,7 +556,7 @@ test("posts for buyers of many get their own groups and send the ad to their pag
   assert.ok(A._internal.themesOf("Holiday office party favors for your team").includes("party"));
   assert.equal(A._internal.pageFor("Your logo on 100 fridges"), "business.html");
   assert.equal(A._internal.pageFor("Save the dates your guests keep"), "weddings.html");
-  assert.equal(A._internal.pageFor("Pumpkin spice or sweater weather?"), "");
+  assert.equal(A._internal.pageFor("Pumpkin spice or sweater weather?"), "collections/fall.html", "a fall post opens the Fall collection (3 Dec 2026)");
   assert.match(A._internal.landing("123", "business.html"), /\/business\.html\?utm_source=instagram&utm_medium=paid/);
   assert.ok(A._internal.THEMES.business.behaviors.includes("Small business owners"));
 });
@@ -621,4 +621,14 @@ test("stalePost: sales, holidays and deadlines stop two days after they came out
   assert.equal(A.stalePost({ caption: "Happy Thanksgiving from our hive", at: "2026-11-26T10:00:00Z" }, now), true);
   assert.equal(A.stalePost({ caption: "Meet the makers behind Little Hive House", at: "2026-12-03T10:00:00Z" }, now), true);
   assert.equal(A.stalePost({ caption: "Santa, but make it a fridge magnet", at: "2026-11-01T10:00:00Z" }, now), false);
+});
+
+test("each ad opens the page of what it shows (photo maker, a collection, business), else the home page", () => {
+  const { A } = setup();
+  const pf = A._internal.pageFor;
+  assert.equal(pf("From your camera roll to your fridge in 4 steps"), "photo-magnets.html");
+  assert.equal(pf("Santa, but make it a fridge magnet. Little gifts"), "collections/christmas.html");
+  assert.equal(pf("The Brasil collection is our love letter to home"), "collections/brasil.html");
+  assert.equal(pf("Logo magnets for your small business clients"), "business.html");
+  assert.equal(pf("Every detail, made with care"), "");
 });
