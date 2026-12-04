@@ -15,6 +15,7 @@ const get = (url) => new Promise((ok, no) => https.get(url, (r) => { let b = "";
   const d = await M.call("GET", "/definitions/2020-09-01/productTypes/DECORATIVE_MAGNET", { query: { marketplaceIds: M.US, requirements: "LISTING", locale: "en_US", sellerId: st.sellerId } });
   say(`tipo: ${d.productType} versão ${d.productTypeVersion && d.productTypeVersion.version} · propriedades: ${Object.keys(d.propertyGroups || {}).join(", ")}`);
   const schema = JSON.parse(await get(d.schema.link.resource));
+  require("fs").writeFileSync("/tmp/amazon-schema.json", JSON.stringify(schema));
   say(`obrigatórios: ${(schema.required || []).join(", ")}`);
   const props = schema.properties || {};
   for (const k of ["item_type_keyword", "handmade_classification", "variation_theme", "supplier_declared_has_product_identifier_exemption", "recommended_browse_nodes", "fulfillment_availability", "merchant_shipping_group"]) {
