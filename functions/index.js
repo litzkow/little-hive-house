@@ -121,7 +121,7 @@ exports.adminEtsy = callable("adminEtsy", () => require("./etsy"), null, { timeo
 // TikTok Shop (tiktok.js): connection, products, orders
 exports.adminTikTok = callable("adminTikTok", () => require("./tiktok"), null, { timeoutSeconds: 300, memory: "512MiB" });
 // Amazon (amazon.js): connection through the SP-API, listings
-exports.adminAmazon = callable("adminAmazon", () => require("./amazon"), null, { timeoutSeconds: 300, memory: "512MiB" });
+exports.adminAmazon = callable("adminAmazon", () => require("./amazon"), null, { timeoutSeconds: 540, memory: "512MiB" });
 exports.adminPrintBatch = callable("adminPrintBatch", admin, null, { timeoutSeconds: 540, memory: "2GiB" });
 exports.adminPrintExtras = callable("adminPrintExtras", admin);
 // a test PDF of designs / photos without an order, and deleting test orders
@@ -148,6 +148,14 @@ exports.clientLog = onRequest({ region: REGION, timeoutSeconds: 30, memory: "256
     res.status(out.status).send(out.body);
   } catch (err) {
     console.error("[clientLog] unexpected error", err);
+    res.status(500).send("error");
+  }
+});
+
+/* ---------- Amazon: a design's main photo, the magnet alone on white (amazon-image.js), downloaded by Amazon ---------- */
+exports.amazonImage = onRequest({ region: REGION, timeoutSeconds: 60, memory: "512MiB", maxInstances: 5 }, async (req, res) => {
+  try { await require("./amazon-image").handle(req, res); } catch (err) {
+    console.error("[amazonImage]", err.message);
     res.status(500).send("error");
   }
 });
@@ -213,6 +221,8 @@ exports.etsyOrders = onSchedule({ region: REGION, schedule: "every 15 minutes", 
   try { await require("./tiktok-orders").importOrders(); } catch (e) { console.warn("[tiktokOrders]", e.message); }
   try { await require("./tiktok-products").refresh({ onlyPending: true }); } catch (e) { console.warn("[tiktokProducts]", e.message); }
   try { await require("./tiktok-promotions").sync(); } catch (e) { console.warn("[tiktokPromos]", e.message); }
+  // the Amazon listings sent: on sale yet? (amazon-listings.js)
+  try { await require("./amazon-listings").refreshPending(); } catch (e) { console.warn("[amazonListings]", e.message); }
 });
 
 /* ---------- every 10 minutes: Instagram & Facebook looked after (social.js): products tagged on the posts, comments and Direct ---------- */

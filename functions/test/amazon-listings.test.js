@@ -1,0 +1,164 @@
+"use strict";
+/* Amazon listings (amazon-listings.js, amazon-image.js): one parent per collection and one child per design with the
+   Etsy/TikTok SKUs, the site's price plus ~20%, titles of 75 characters at most, no Etsy words in the text, Faith in
+   three languages; "check" sends everything in VALIDATION_PREVIEW (nothing created) and groups Amazon's issues;
+   the main photo is the design alone on white, 2000 px, only for designs on sale. */
+const test = require("node:test");
+const assert = require("node:assert/strict");
+const { FakeDB, FakeAuth } = require("./fakes");
+const deps = require("../deps");
+
+const LISTINGS = require("../etsy-listings.json").listings.filter((l) => l.kind === "design");
+const byId = (id) => LISTINGS.find((l) => l.id === id);
+
+test("price: the site's $5 is $5.99 on Amazon; always ends in .99 and is at least 20% more", () => {
+  const { price } = require("../amazon-listings")._internal;
+  assert.equal(price(5), 5.99);
+  for (const p of [4, 5, 6, 12, 20]) {
+    const a = price(p);
+    assert.ok(a >= p * 1.2 - 0.01, `${p} -> ${a}`);
+    assert.equal(Math.round(a * 100) % 100, 99);
+  }
+});
+
+test("rows: every design with the Etsy/TikTok SKU number; Faith only in English, Spanish and Portuguese", () => {
+  const { rows } = require("../amazon-listings")._internal;
+  const places = rows(byId("places"));
+  assert.equal(places.length, 56);
+  assert.deepEqual(places[0], { n: 1, slug: "places/grand-canyon-classic", name: "Grand Canyon", style: "01 Grand Canyon" });
+  const faith = byId("faith-christian");
+  const fr = rows(faith);
+  const langs = faith.variations[1].options.length;
+  assert.equal(fr.length, faith.variations[0].options.length * 3);
+  assert.deepEqual([...new Set(fr.map((r) => r.lang))].sort(), ["English", "Portuguese", "Spanish"]);
+  for (const r of fr) {
+    const i = faith.variations[0].options.findIndex((o) => o.replace(/\s*·\s*$/, "").trim() === r.style.split(", ")[0]);
+    const j = faith.variations[1].options.findIndex((o) => o.replace(/\s*·\s*$/, "").trim() === r.lang);
+    assert.equal(r.n, i * langs + j + 1);
+    assert.equal(r.slug, faith.designs[r.n - 1]);
+  }
+  // styles are unique inside a collection (Amazon tells the children apart by them)
+  for (const l of LISTINGS) { const s = rows(l).map((r) => r.style); assert.equal(new Set(s).size, s.length, l.id); }
+});
+
+test("titles: 75 characters at most, the design's name first, Handmade when it fits", () => {
+  const { rows, childTitle, parentTitle } = require("../amazon-listings")._internal;
+  for (const l of LISTINGS) {
+    assert.ok(parentTitle(l).length <= 75, parentTitle(l));
+    for (const r of rows(l)) {
+      const t = childTitle(l, r);
+      assert.ok(t.length <= 75 && t.startsWith(r.name), t);
+    }
+  }
+  const b = byId("brasil");
+  assert.equal(childTitle(b, rows(b)[0]), "Saudade Classic Fridge Magnet, 2x2 Inch Square, Handmade, Brasil");
+  assert.equal(rows(byId("birth-flowers"))[1].name, "February Violet");
+  const f = rows(byId("faith-christian")).find((r) => r.lang === "Spanish");
+  assert.match(childTitle(byId("faith-christian"), f), /Fridge Magnet, Spanish, 2x2 Inch Square/);
+});
+
+test("text: no Etsy menus, messages, USPS or mockup words; five bullets; search words under 250 bytes", () => {
+  const { description, bullets, keywords } = require("../amazon-listings")._internal;
+  for (const l of LISTINGS) {
+    const d = description(l);
+    assert.doesNotMatch(d, /menu|Send us a message|USPS|SHIPPING|mockup/i, l.id);
+    assert.match(d, /WHAT YOU GET/);
+    assert.equal(bullets(l).length, 5);
+    assert.ok(Buffer.byteLength(keywords(l)) < 250);
+  }
+});
+
+test("bodies: parent first, children point to it, the offer and the photos", () => {
+  process.env.SITE_URL = "https://littlehivehouse.com";
+  const { bodies } = require("../amazon-listings")._internal;
+  const all = bodies(byId("places"));
+  assert.equal(all.length, 57);
+  assert.equal(all[0].sku, "places");
+  const p = all[0].body.attributes, c = all[1].body.attributes;
+  assert.equal(p.parentage_level[0].value, "parent");
+  assert.equal(p.purchasable_offer, undefined);
+  assert.equal(all[1].sku, "places-1");
+  assert.equal(c.child_parent_sku_relationship[0].parent_sku, "places");
+  assert.equal(c.style[0].value, "01 Grand Canyon");
+  assert.equal(c.purchasable_offer[0].our_price[0].schedule[0].value_with_tax, 5.99);
+  assert.equal(c.fulfillment_availability[0].quantity, 99);
+  assert.equal(c.supplier_declared_has_product_identifier_exemption[0].value, true);
+  assert.match(c.main_product_image_locator[0].media_location, /cloudfunctions\.net\/amazonImage\?d=places%2Fgrand-canyon-classic/);
+  assert.match(c.other_product_image_locator_1[0].media_location, /\/tiktok\/img\/places\/2\.jpg/);
+  assert.equal(all[0].body.productType, "DECORATIVE_MAGNET");
+});
+
+function setup(answer) {
+  process.env.ADMIN_EMAILS = "thiago@lhh.com";
+  const db = new FakeDB(); deps.set({ db, auth: new FakeAuth() });
+  db.docs.set("amazon/auth", { refreshToken: "Atzr|x", clientId: "c", clientSecret: "s", access: "Atza|t", accessExpiresAt: 2e12, sellerId: "AOOYLNV4NSVZU" });
+  const M = require("../amazon");
+  const L = require("../amazon-listings");
+  L.setPause(async () => {});
+  const calls = [];
+  M._internal.setTransport(async (url, init) => { calls.push({ url, init }); return answer(url, init, calls.length); }, () => 1e12);
+  return { db, M, calls };
+}
+const ok = (j, status = 200) => ({ ok: status < 400, status, json: async () => j });
+const ADMIN = { uid: "u", token: { admin: true, email: "thiago@lhh.com" } };
+
+test("check: every listing in VALIDATION_PREVIEW, parent first; the same issue on many designs is shown once", async () => {
+  const { db, M, calls } = setup((url, init) => {
+    const sku = decodeURIComponent(new URL(url).pathname.split("/").pop());
+    return ok({ sku, status: sku === "birth-flowers" ? "VALID" : "INVALID", issues: sku === "birth-flowers" ? [] : [{ code: "90220", message: "Brand not approved", severity: "ERROR", attributeNames: ["brand"] }] });
+  });
+  const r = await M.adminAmazon({ action: "check", id: "birth-flowers" }, ADMIN);
+  assert.equal(calls.length, 13);
+  assert.match(calls[0].url, /\/listings\/2021-08-01\/items\/AOOYLNV4NSVZU\/birth-flowers\?/);
+  assert.match(calls[0].url, /mode=VALIDATION_PREVIEW/);
+  assert.equal(calls[0].init.method, "PUT");
+  assert.equal(r.issues.length, 1);
+  assert.equal(r.issues[0].count, 12);
+  assert.equal(r.checked, "issues");
+  const row = db.get("amazon/listings")["birth-flowers"];
+  assert.equal(row.checked, "issues"); assert.equal(row.state, undefined);
+  // publish: no preview mode, and it's remembered as sent
+  const s = setup(() => ok({ status: "ACCEPTED", issues: [] }));
+  const p = await s.M.adminAmazon({ action: "publish", id: "birth-flowers" }, ADMIN);
+  assert.doesNotMatch(s.calls[0].url, /VALIDATION_PREVIEW/);
+  assert.equal(p.state, "sent");
+  // an Amazon error on one listing is an issue, not the end of the collection
+  const e = setup((url, init, n) => (n === 2 ? ok({ errors: [{ code: "InvalidInput", message: "bad style" }] }, 400) : ok({ status: "VALID", issues: [] })));
+  const er = await e.M.adminAmazon({ action: "check", id: "birth-flowers" }, ADMIN);
+  assert.equal(e.calls.length, 13);
+  assert.equal(er.issues[0].message, "bad style");
+  await assert.rejects(M.adminAmazon({ action: "check", id: "nope" }, ADMIN), /Unknown collection/);
+});
+
+test("listings: each collection with its designs, Amazon's price and where it is", async () => {
+  const { db, M } = setup(() => ok({}));
+  db.docs.set("amazon/listings", { places: { state: "sent", sentAt: "2026-12-04" } });
+  const s = await M.adminAmazon({ action: "listings" }, ADMIN);
+  assert.equal(s.price, 5.99);
+  assert.equal(s.collections.length, LISTINGS.length);
+  assert.equal(s.collections.find((c) => c.id === "places").state, "sent");
+  assert.equal(s.collections.find((c) => c.id === "faith-jewish").designs, 45);
+});
+
+test("main photo: the design alone on white, 2000 px; unknown or odd names get nothing", async () => {
+  process.env.SITE_URL = "https://littlehivehouse.com";
+  const sharp = require("sharp");
+  const art = await sharp({ create: { width: 1200, height: 1200, channels: 3, background: "#1f6b3a" } }).jpeg().toBuffer();
+  const I = require("../amazon-image");
+  const asked = [];
+  I.setFetch(async (u) => { asked.push(u); return u.includes("/assets/print/brasil/saudade-classic.jpg") ? art : null; });
+  const slug = byId("brasil").designs[0];
+  const buf = await I.draw(slug);
+  assert.ok(buf, slug);
+  const meta = await sharp(buf).metadata();
+  assert.equal(meta.width, 2000); assert.equal(meta.format, "jpeg");
+  const { data } = await sharp(buf).extract({ left: 0, top: 0, width: 10, height: 10 }).raw().toBuffer({ resolveWithObject: true });
+  assert.ok(data.every((v) => v >= 250), "corner is white");
+  const mid = await sharp(buf).extract({ left: 1000, top: 1000, width: 1, height: 1 }).raw().toBuffer();
+  assert.ok(mid[1] > mid[0] && mid[1] > mid[2], "the art is in the middle");
+  assert.equal(await I.draw("../etc/passwd"), null);
+  assert.equal(await I.draw("places/not-a-design"), null);
+  const res = { s: 0, h: {}, status(n) { this.s = n; return this; }, set(k, v) { this.h[k] = v; }, send(b) { this.b = b; } };
+  await I.handle({ method: "GET", query: { d: slug } }, res);
+  assert.equal(res.s, 200); assert.equal(res.h["Content-Type"], "image/jpeg");
+});

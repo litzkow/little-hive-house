@@ -106,6 +106,16 @@ async function adminAmazon(data, auth) {
   if (action === "status") return status();
   if (action === "connect") return connect(data || {});
   if (action === "disconnect") { await col().doc("auth").delete(); return status(); }
+  // the collections on Amazon (amazon-listings.js): see them, check one with Amazon (nothing created), send one for real
+  if (action === "listings") {
+    const L = require("./amazon-listings");
+    if (data.refresh) await L.refresh();
+    return L.status();
+  }
+  if (action === "check" || action === "publish") {
+    const id = U.text(data.id, 80, { required: true, field: "the collection" });
+    return require("./amazon-listings").send(id, { preview: action === "check" });
+  }
   fail("invalid-argument", "Unknown action.");
 }
 

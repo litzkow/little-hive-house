@@ -1,0 +1,301 @@
+"use strict";
+/* The design collections on Amazon (Little Hive House, Amazon Handmade, amazon.com), as close to the website as
+   possible (owners, Dec 2026). One parent listing per collection and one child per design ("Style"), like the site's
+   collections and TikTok's products. The SKUs are the same as Etsy's and TikTok's: "<collection>-<n>" for a design
+   (n counted the same way: for Faith, phrase * languages + language + 1), "<collection>" for the parent, so an order
+   finds its design anywhere.
+   - Price: the site's price plus about 20% (Amazon keeps 15% of every sale), ending in .99: $5 -> $5.99.
+   - Titles: 75 characters at most (Amazon Handmade's limit).
+   - Photos: the main one is the design's own art on white (amazonImage in index.js draws it from the 1200 px print
+     file: Amazon wants the product alone on pure white); then the collection's square photos made for TikTok
+     (tiktok/img/<collection>/<n>.jpg: the site's look, the actual size, good to know). Never the photos of the
+     owners making magnets: those were only for the brand approval.
+   - No barcode: the brand's GTIN exemption (asked on 4 Dec 2026, case 24061590541).
+   - Faith: on Amazon in English, Spanish and Portuguese only (the US store's buyers), not all ten languages.
+   Before anything goes on sale, "check" sends every listing to Amazon in VALIDATION_PREVIEW mode: Amazon says what
+   it would refuse, nothing is created. amazon/listings remembers each collection: state, issues, ASINs. */
+
+const { fail, siteUrl, nowIso, REGION } = require("./config");
+const deps = require("./deps");
+const A = () => require("./amazon")._internal;
+
+const AMAZON = {
+  markup: 1.2,                // the site's price + ~20%: Amazon's 15% referral fee
+  stock: 99,                  // made to order
+  leadDays: 2,                // ships in 1 to 2 business days, like the site
+  productType: "DECORATIVE_MAGNET",
+  faithLanguages: ["English", "Spanish", "Portuguese"],
+  titleMax: 75,
+  // one magnet in its sleeve, in a kraft A7 envelope with the cards
+  weightLb: 0.15,
+  pkg: { length: 7, width: 5, height: 1 },
+};
+
+const LISTINGS = () => require("./etsy-listings.json").listings.filter((l) => l.kind === "design");
+const CATALOG = () => require("./catalog.json");
+const col = () => deps.db().collection("amazon");
+
+/** $5 -> 5.99: the site's price plus ~20%, up to the next dollar, minus a cent. */
+function price(site) {
+  const up = Math.round(Number(site) * AMAZON.markup * 100) / 100;
+  return Math.max(0.99, Math.ceil(up) - 0.01);
+}
+const sitePrice = () => Number(CATALOG().designPrice) || 5;
+
+/** "01 Grand Canyon" -> "Grand Canyon". */
+const plain = (o) => String(o).replace(/\s*·\s*$/, "").replace(/\s*·\s*/g, " ").replace(/^\s*\d+\s+/, "").replace(/\s+/g, " ").trim();
+const optionLabel = (o) => String(o).replace(/\s*·\s*$/, "").replace(/\s+/g, " ").trim();
+
+/** The designs of a collection that go on Amazon, with their SKU number (the same as Etsy's and TikTok's). */
+function rows(l) {
+  const v = l.variations[0], w = l.variations[1];
+  const designs = l.designs || [];
+  if (!w) return v.options.map((o, i) => ({ n: i + 1, slug: designs[i], name: plain(o), style: optionLabel(o) }));
+  const out = [];
+  v.options.forEach((o, i) => w.options.forEach((lang, j) => {
+    if (!AMAZON.faithLanguages.includes(optionLabel(lang))) return;
+    const n = i * w.options.length + j + 1;
+    out.push({ n, slug: designs[n - 1], name: plain(o), lang: optionLabel(lang), style: `${optionLabel(o)}, ${optionLabel(lang)}` });
+  }));
+  return out;
+}
+
+/** Fits a title in 75 characters: drops the least important parts first, then cuts at a word. */
+function fit(parts) {
+  for (let k = parts.length; k >= 1; k--) {
+    const t = parts.slice(0, k).join(", ");
+    if (t.length <= AMAZON.titleMax) return t;
+  }
+  return parts[0].slice(0, AMAZON.titleMax).replace(/\s+\S*$/, "");
+}
+const childTitle = (l, r) => fit([`${r.name} Fridge Magnet`, ...(r.lang && r.lang !== "English" ? [r.lang] : []), "2x2 Inch Square", "Handmade", l.name]);
+const parentTitle = (l) => fit([`${l.name} Fridge Magnets`, "2x2 Inch Square", "Handmade"]);
+
+/** The Etsy text, for Amazon: no Etsy menus or messages, no shipping promise (Amazon shows its own). */
+function description(l) {
+  let t = String(l.description || "");
+  t = t.replace(/ Pick your design in the menu\.[^\n]*/g, "");
+  t = t.replace(/ Pick (a|your) phrase[^\n]*/g, "");
+  t = t.replace(/ in the two menus\./g, ".");
+  t = t.replace(/\n*SHIPPING\n[^\n]*(\n|$)/, "\n");
+  t = t.replace(/ Your order ships in 1 to 2 business days with USPS tracking\./g, " Every order ships in 1 to 2 business days.");
+  t = t.replace(/\n*Questions\? Send us a message\.[^\n]*/g, "");
+  t = t.replace(/,? and some listing photos are digital mockups of the real magnet/, "");
+  return t.replace(/\n{3,}/g, "\n\n").trim().slice(0, 2000);
+}
+const firstPara = (l) => String(l.description || "").split(/\n{2,}/)[0].replace(/\s+/g, " ").trim();
+function bullets(l) {
+  return [
+    firstPara(l),
+    "2 x 2 inch square magnet with square corners, a glossy wipe-clean front and a strong magnet back that holds notes and photos.",
+    "Handmade to order by Little Hive House: designed by us, then printed, pressed and packed by hand in our small studio in the USA.",
+    "Arrives in a protective sleeve, ready to give: a little gift for a birthday, a housewarming, a teacher or a friend.",
+    `Part of our ${l.name} collection: mix and match designs to make a fridge that feels like home.`,
+  ].map((s) => s.slice(0, 700));
+}
+/** Search words: the Etsy tags, under Amazon's 250 bytes. */
+function keywords(l) {
+  let out = "";
+  for (const t of l.tags || []) { const next = out ? `${out} ${t}` : t; if (Buffer.byteLength(next) > 249) break; out = next; }
+  return out;
+}
+
+/* ---------- photos ---------- */
+const imageFn = () => `https://${REGION}-${process.env.GCLOUD_PROJECT || "little-hive-house"}.cloudfunctions.net/amazonImage`;
+const PHOTOS = () => require("./tiktok-photos.json");
+const photoV = () => Number(PHOTOS().imagesVersion) || 1;
+/** The design alone on white (amazonImage draws it). */
+const designImg = (slug) => `${imageFn()}?d=${encodeURIComponent(slug)}&v=${photoV()}`;
+/** The collection's square photos: 2 = the collection, then the last two (actual size, good to know). */
+function collectionImgs(l) {
+  const n = Math.min(9, Number(PHOTOS().photos[l.id]) || 0);
+  if (!n) return [];
+  const pick = [...new Set([2, n - 1, n].filter((k) => k >= 1 && k <= n))];
+  return pick.map((k) => `${siteUrl()}/tiktok/img/${l.id}/${k}.jpg?v=${photoV()}`);
+}
+
+/* ---------- the listing ---------- */
+const MP = () => A().US;
+const lang = (value) => [{ value, language_tag: "en_US", marketplace_id: MP() }];
+const val = (value) => [{ value, marketplace_id: MP() }];
+
+function common(l) {
+  return {
+    item_name: null,   // set by each
+    brand: lang("Little Hive House"),
+    bullet_point: bullets(l).map((value) => ({ value, language_tag: "en_US", marketplace_id: MP() })),
+    product_description: lang(description(l)),
+    generic_keyword: lang(keywords(l)),
+    country_of_origin: val("US"),
+    fabric_type: lang("Metal shell, glossy photo paper, clear protective cover, magnet back"),
+    supplier_declared_dg_hz_regulation: val("not_applicable"),
+    item_type_keyword: val("refrigerator-magnets"),
+    handmade_classification: val("hand_designed"),
+    supplier_declared_has_product_identifier_exemption: val(true),
+    condition_type: val("new_new"),
+    batteries_required: val(false),
+    variation_theme: [{ name: "STYLE_NAME" }],
+  };
+}
+
+function parentBody(l) {
+  const imgs = collectionImgs(l);
+  const hero = rows(l)[0];
+  return {
+    productType: AMAZON.productType, requirements: "LISTING",
+    attributes: {
+      ...common(l),
+      item_name: lang(parentTitle(l)),
+      parentage_level: val("parent"),
+      child_parent_sku_relationship: [{ child_relationship_type: "variation", marketplace_id: MP() }],
+      ...(hero && hero.slug ? { main_product_image_locator: [{ media_location: designImg(hero.slug), marketplace_id: MP() }] } : {}),
+      ...Object.fromEntries(imgs.map((u, i) => [`other_product_image_locator_${i + 1}`, [{ media_location: u, marketplace_id: MP() }]])),
+    },
+  };
+}
+
+function childBody(l, r) {
+  const p = price(sitePrice());
+  const imgs = collectionImgs(l);
+  return {
+    productType: AMAZON.productType, requirements: "LISTING",
+    attributes: {
+      ...common(l),
+      item_name: lang(childTitle(l, r)),
+      parentage_level: val("child"),
+      child_parent_sku_relationship: [{ child_relationship_type: "variation", parent_sku: l.id, marketplace_id: MP() }],
+      style: lang(r.style),
+      model_name: lang(r.name.slice(0, 160)),
+      model_number: val(`${l.id}-${r.n}`),
+      part_number: val(`${l.id}-${r.n}`),
+      manufacturer: lang("Little Hive House"),
+      included_components: lang("1 magnet"),
+      material: lang("Metal"),
+      color: lang("Multicolor"),
+      item_shape: lang("Square"),
+      size: lang("2 x 2 Inch"),
+      number_of_items: val(1),
+      unit_count: [{ value: 1, type: { value: "Count", language_tag: "en_US" }, marketplace_id: MP() }],
+      item_package_dimensions: [{
+        length: { value: AMAZON.pkg.length, unit: "inches" }, width: { value: AMAZON.pkg.width, unit: "inches" },
+        height: { value: AMAZON.pkg.height, unit: "inches" }, marketplace_id: MP(),
+      }],
+      item_package_weight: [{ value: AMAZON.weightLb, unit: "pounds", marketplace_id: MP() }],
+      list_price: [{ currency: "USD", value: p, marketplace_id: MP() }],
+      purchasable_offer: [{ currency: "USD", marketplace_id: MP(), our_price: [{ schedule: [{ value_with_tax: p }] }] }],
+      fulfillment_availability: [{ fulfillment_channel_code: "DEFAULT", quantity: AMAZON.stock, lead_time_to_ship_max_days: AMAZON.leadDays }],
+      merchant_shipping_group: val("legacy-template-id"),
+      ...(r.slug ? { main_product_image_locator: [{ media_location: designImg(r.slug), marketplace_id: MP() }] } : {}),
+      ...Object.fromEntries(imgs.map((u, i) => [`other_product_image_locator_${i + 1}`, [{ media_location: u, marketplace_id: MP() }]])),
+    },
+  };
+}
+
+/** Every listing of a collection, parent first (Amazon needs the parent before its children). */
+function bodies(l) {
+  return [{ sku: l.id, parent: true, body: parentBody(l) }, ...rows(l).map((r) => ({ sku: `${l.id}-${r.n}`, n: r.n, body: childBody(l, r) }))];
+}
+
+/* ---------- Amazon ---------- */
+let pause = (ms) => new Promise((r) => setTimeout(r, ms));
+/** Tests skip the waits. */
+function setPause(fn) { pause = fn || ((ms) => new Promise((r) => setTimeout(r, ms))); }
+
+/** One listing to Amazon (putListingsItem). preview = VALIDATION_PREVIEW: checked, nothing created. Retries when
+    Amazon says to slow down (5 a second). */
+async function put(sellerId, sku, body, preview) {
+  for (let attempt = 1; ; attempt++) {
+    try {
+      return await A().call("PUT", `/listings/2021-08-01/items/${encodeURIComponent(sellerId)}/${encodeURIComponent(sku)}`, {
+        query: { marketplaceIds: MP(), includedData: "issues", ...(preview ? { mode: "VALIDATION_PREVIEW" } : {}) }, json: body,
+      });
+    } catch (e) {
+      if (attempt >= 4 || !/resource-exhausted|429|throttl|QuotaExceeded/i.test(`${e.code} ${e.message}`)) throw e;
+      await pause(1500 * attempt);
+    }
+  }
+}
+
+/** Amazon's issues, short and the same each time (the page shows them; errors stop the sale, warnings don't). */
+const shortIssues = (list) => (list || []).map((i) => ({
+  severity: String(i.severity || "").toUpperCase(), code: String(i.code || ""),
+  message: String(i.message || "").replace(/\s+/g, " ").slice(0, 240), attrs: (i.attributeNames || []).slice(0, 4),
+}));
+
+/** Sends a collection's listings to Amazon: preview (check) or for real (publish). The issues are grouped: the same
+    problem on 56 designs is shown once, with how many. */
+async function send(id, { preview }) {
+  const l = LISTINGS().find((x) => x.id === id);
+  if (!l) fail("invalid-argument", "Unknown collection.");
+  const st = await A().status();
+  if (!st.connected) fail("failed-precondition", "Amazon isn't connected yet.");
+  const all = bodies(l);
+  const issues = new Map();
+  let bad = 0, sent = 0;
+  for (const it of all) {
+    let r, list;
+    try {
+      r = await put(st.sellerId, it.sku, it.body, preview);
+      list = shortIssues(r && r.issues);
+    } catch (e) {
+      if (/connected|resource-exhausted/i.test(`${e.code} ${e.message}`)) throw e;
+      r = { status: "INVALID" };
+      list = [{ severity: "ERROR", code: "REQUEST", message: String(e.message || e).replace(/^Amazon: /, "").slice(0, 240), attrs: [] }];
+    }
+    sent++;
+    if (String((r && r.status) || "").toUpperCase() === "INVALID" || list.some((x) => x.severity === "ERROR")) bad++;
+    for (const x of list) {
+      const key = `${x.severity}|${x.code}|${x.message}`;
+      const g = issues.get(key) || { ...x, count: 0, example: it.sku };
+      g.count++; issues.set(key, g);
+    }
+    await pause(220);   // under Amazon's 5 a second
+  }
+  const errors = [...issues.values()].filter((x) => x.severity === "ERROR");
+  const row = {
+    name: l.name, listings: all.length, price: price(sitePrice()), at: nowIso(),
+    issues: [...issues.values()].sort((a, b) => (a.severity === "ERROR" ? 0 : 1) - (b.severity === "ERROR" ? 0 : 1) || b.count - a.count).slice(0, 12),
+    ...(preview ? { checked: errors.length ? "issues" : "ok", checkedAt: nowIso(), bad }
+      : { state: errors.length ? "issues" : "sent", sentAt: nowIso(), bad }),
+  };
+  await col().doc("listings").set({ [l.id]: row }, { merge: true });
+  return { id: l.id, sent, ...row };
+}
+
+/** Where each collection is on Amazon: asks for the parent and the first design (ASIN, on sale or not). */
+async function refresh(ids) {
+  const st = await A().status();
+  if (!st.connected) return;
+  const done = (await col().doc("listings").get()).data() || {};
+  for (const id of ids || Object.keys(done)) {
+    const row = done[id];
+    if (!row || !row.sentAt) continue;
+    try {
+      const r = await A().call("GET", `/listings/2021-08-01/items/${encodeURIComponent(st.sellerId)}/${encodeURIComponent(`${id}-1`)}`, { query: { marketplaceIds: MP(), includedData: "summaries,issues" } });
+      const s = ((r && r.summaries) || [])[0] || {};
+      const live = (s.status || []).map((x) => String(x).toUpperCase());
+      const errs = shortIssues(r && r.issues).filter((x) => x.severity === "ERROR");
+      const state = live.includes("BUYABLE") ? "live" : errs.length ? "issues" : "sent";
+      await col().doc("listings").set({ [id]: { ...row, state, asin: s.asin || row.asin || "", ...(errs.length ? { issues: errs.slice(0, 6).map((x) => ({ ...x, count: 1, example: `${id}-1` })) } : {}), checkedLiveAt: nowIso() } }, { merge: true });
+    } catch (e) { /* not there yet: the next check tries again */ }
+    await pause(600);
+  }
+}
+
+/** The 15-minute job: collections sent but not on sale yet, at most a few each time. */
+async function refreshPending() {
+  const done = (await col().doc("listings").get()).data() || {};
+  const ids = Object.entries(done).filter(([, r]) => r && r.sentAt && r.state !== "live").map(([id]) => id).slice(0, 8);
+  if (ids.length) await refresh(ids);
+}
+
+async function status() {
+  const done = (await col().doc("listings").get()).data() || {};
+  const p = price(sitePrice());
+  return {
+    price: p, sitePrice: sitePrice(),
+    collections: LISTINGS().map((l) => ({ id: l.id, name: l.name, section: l.section, designs: rows(l).length, ...(done[l.id] || { state: "" }) })),
+  };
+}
+
+module.exports = { send, refresh, refreshPending, status, setPause, _internal: { price, rows, childTitle, parentTitle, description, bullets, keywords, bodies, childBody, parentBody, collectionImgs, AMAZON } };

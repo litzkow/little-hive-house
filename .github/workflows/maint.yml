@@ -322,6 +322,12 @@ jobs:
         if: inputs.task == 'amazon-probe'
         uses: actions/upload-artifact@v4
         with: { name: amazon-schema, path: /tmp/amazon-schema.json, if-no-files-found: ignore }
+      - name: "Amazon: confere os anúncios de uma coleção (modo de teste, nada é criado)"
+        if: inputs.task == 'amazon-check'
+        env: { GCLOUD_PROJECT: "${{ vars.FIREBASE_PROJECT || 'little-hive-house' }}", VALUE: "${{ inputs.value }}" }
+        run: |
+          (cd functions && npm install --no-audit --no-fund --omit=dev >/dev/null)
+          node tools/maint/amazon-check.js
       - name: "Etsy e TikTok Shop: o que dá para ler de visitas (só leitura)"
         if: inputs.task == 'market-probe'
         env: { ETSY_KEYSTRING: "${{ secrets.ETSY_KEYSTRING }}", ETSY_SHARED_SECRET: "${{ secrets.ETSY_SHARED_SECRET }}" }
@@ -416,7 +422,7 @@ jobs:
             ads-next-reel) node tools/maint/ads-next-reel.js ;;
             ads-check-ad) node tools/maint/ads-check-ad.js ;;
             check-ads) echo "(feito nos passos acima)" ;;
-            client-errors|fix-crops|autocrop-check|check-order|check-shippo|check-analytics|addon-allow|batch-check|reprint|ads-state|ads-tune|stripe-wallets|ads-relink|ads-run|market-probe|amazon-probe|fn-logs) echo "(done in its own steps above)" ;;
+            client-errors|fix-crops|autocrop-check|check-order|check-shippo|check-analytics|addon-allow|batch-check|reprint|ads-state|ads-tune|stripe-wallets|ads-relink|ads-run|market-probe|amazon-probe|amazon-check|fn-logs) echo "(done in its own steps above)" ;;
             *) echo "::error::Unknown task ${{ inputs.task }}"; exit 1 ;;
           esac
 
