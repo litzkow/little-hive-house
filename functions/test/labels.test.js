@@ -209,3 +209,9 @@ test("the settings keep a return address", async () => {
   assert.equal(s.shipFrom.state, "GA");
   assert.equal(s.magnetOz, 0.5);
 });
+
+test("top and bottom are swapped on the page, so the label lands on the sticker the owners picked", () => {
+  const labels = require("../labels");
+  assert.equal(labels.halfTop("bottom"), 54);          // the first half of the page = the bottom sticker as it comes out
+  assert.equal(labels.halfTop("top"), 396 + 54);
+});

@@ -231,6 +231,16 @@ function pngSize(buf) {
   if (!buf || buf.length < 24 || buf.readUInt32BE(0) !== 0x89504e47) return null;
   return { w: buf.readUInt32BE(16), h: buf.readUInt32BE(20) };
 }
+/* Pure: where on the PDF page a label goes, in points from the top of the page (pdfkit counts down). The Canon pulls the
+   sheet from the rear tray so that the page's first half lands on the sticker the owners call the bottom one: printing
+   "top" put the label on the bottom sticker and the other way round (4 Dec 2026). So the halves are swapped here, to
+   match the sticker they actually see. */
+const PRINT_SWAPPED = true;
+function halfTop(half) {
+  const HALF = 396, LH = 288;
+  const onFirst = (half === "bottom") === PRINT_SWAPPED;
+  return (onFirst ? 0 : HALF) + (HALF - LH) / 2;
+}
 function halfSheetPdf(png, half) {
   const PDFDocument = require("./printsheet")._internal.loadPdfkit();
   const size = pngSize(png);
@@ -239,8 +249,8 @@ function halfSheetPdf(png, half) {
     const doc = new PDFDocument({ size: "LETTER", margin: 0, info: { Title: "USPS label · Little Hive House" } });
     const out = [];
     doc.on("data", (b) => out.push(b)); doc.on("end", () => resolve(Buffer.concat(out))); doc.on("error", reject);
-    const W = 612, HALF = 396, LW = 432, LH = 288;          // points: the page, half the page, the label lying down (6 x 4 in)
-    const x0 = (W - LW) / 2, y0 = (half === "bottom" ? HALF : 0) + (HALF - LH) / 2;
+    const W = 612, LW = 432, LH = 288;                      // points: the page, the label lying down (6 x 4 in)
+    const x0 = (W - LW) / 2, y0 = halfTop(half);
     if (size.w > size.h) doc.image(png, x0, y0, { width: LW, height: LH });
     else { doc.save(); doc.translate(x0 + LW, y0); doc.rotate(90); doc.image(png, 0, 0, { width: LH, height: LW }); doc.restore(); }
     doc.end();
@@ -258,7 +268,7 @@ async function adminLabelPdf(data, auth) {
   const L = order.fulfillment && order.fulfillment.label;
   if (!L || !L.url) fail("not-found", "This order has no label from the app.");
   const printsheet = require("./printsheet");
-  const p = `labels/${id}-${half}.pdf`, bucket = deps.bucket();
+  const p = `labels/${id}-${half}-v2.pdf`   /* v2: halves swapped (4 Dec 2026), so older files are made again */, bucket = deps.bucket();
   let exists = false;
   try { [exists] = await bucket.file(p).exists(); } catch (e) { exists = false; }
   if (!exists || (L.builtFor && L.builtFor !== L.url)) {
@@ -273,4 +283,4 @@ async function adminLabelPdf(data, auth) {
   return { ok: true, url: link.url, half };
 }
 
-module.exports = { _internal: { settings, fromAddress, toAddress, parcel, pickRate, packageFor }, PACKAGES, prudentOz, SAFETY_OZ, adminLabelPdf, setHalfSheet, halfSheetPdf, pngSize, FREE_LABELS, LABEL_FEE, adminLabelQuote, adminBuyLabel, DEFAULTS, suggestOz, pickRate, fromAddress, toAddress, countMagnets };
+module.exports = { _internal: { settings, fromAddress, toAddress, parcel, pickRate, packageFor }, PACKAGES, prudentOz, SAFETY_OZ, adminLabelPdf, setHalfSheet, halfSheetPdf, halfTop, pngSize, FREE_LABELS, LABEL_FEE, adminLabelQuote, adminBuyLabel, DEFAULTS, suggestOz, pickRate, fromAddress, toAddress, countMagnets };
