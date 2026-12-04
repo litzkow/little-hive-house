@@ -25,6 +25,10 @@ INK = P.KRAFT_INK
 HONEY = HexColor("#A8640A")        # honey that still reads on kraft (the shop's #E59A12 turns muddy and faint)
 SOFT = HexColor("#5A4330")         # a lighter brown for small print
 M = 0.4 * IN                       # keep clear of the edges
+# Printed from the iPhone with Paper Size 5x7 (there is no A7 option), the printer lines the page up with the end that
+# feeds in first, so the art landed 1/8 in to the left on the real envelope (Dec 2026: 2.75 in left vs 3 in right).
+# Every design is pushed right by that much so it comes out centred.
+SHIFT_X = 0.125 * IN
 
 
 def caps(c, text, x, y, size, color=INK, spacing=1.6, font="Caps"):
@@ -432,6 +436,7 @@ def build(key, fn, name=None, path=None):
     c = canvas.Canvas(str(path), pagesize=(W, H))
     c.setTitle(f"Envelope · {key} · Little Hive House")
     c.setAuthor("Little Hive House")
+    c.translate(SHIFT_X, 0)
     fn(c, name)
     c.showPage()
     c.save()
