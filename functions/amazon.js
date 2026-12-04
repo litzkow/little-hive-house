@@ -56,6 +56,8 @@ async function call(method, path, { query, json } = {}) {
   const res = await fetcher(`${API}${path}${q}`, {
     method, headers: { "x-amz-access-token": token, Accept: "application/json", ...(json ? { "Content-Type": "application/json" } : {}) },
     body: json ? JSON.stringify(json) : undefined,
+    // Amazon fetches the photos while it checks a listing: give it time, but never hang forever
+    signal: AbortSignal.timeout(90000),
   });
   let out = null;
   try { out = await res.json(); } catch (e) { out = null; }

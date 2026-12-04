@@ -213,7 +213,8 @@ async function put(sellerId, sku, body, preview) {
         query: { marketplaceIds: MP(), includedData: "issues", ...(preview ? { mode: "VALIDATION_PREVIEW" } : {}) }, json: body,
       });
     } catch (e) {
-      if (attempt >= 4 || !/resource-exhausted|429|throttl|QuotaExceeded/i.test(`${e.code} ${e.message}`)) throw e;
+      // too fast for Amazon, or the request took too long: try again a little later
+      if (attempt >= 4 || !/resource-exhausted|429|throttl|QuotaExceeded|TimeoutError|aborted/i.test(`${e.code} ${e.name} ${e.message}`)) throw e;
       await pause(1500 * attempt);
     }
   }

@@ -29,14 +29,25 @@ async function draw(slug) {
   const sharp = require("sharp");
   const face = await sharp(art).resize(SIDE, SIDE, { fit: "cover" }).flatten({ background: "#ffffff" }).png().toBuffer();
   const off = Math.round((S - SIDE) / 2);
-  // the shadow: a dark square, blurred, a little lower than the magnet
+  return sharp(await backdrop())
+    .composite([{ input: face, left: off, top: off }])
+    .jpeg({ quality: 90 }).toBuffer();
+}
+
+/** The white square with the magnet's soft shadow: the same for every design, so it's drawn once per server. */
+let backdropBuf = null;
+async function backdrop() {
+  if (backdropBuf) return backdropBuf;
+  const sharp = require("sharp");
+  const off = Math.round((S - SIDE) / 2);
+  // a dark square, blurred, a little lower than the magnet
   const shadow = await sharp({ create: { width: S, height: S, channels: 4, background: { r: 255, g: 255, b: 255, alpha: 0 } } })
     .composite([{ input: await sharp({ create: { width: SIDE, height: SIDE, channels: 4, background: { r: 0, g: 0, b: 0, alpha: 0.28 } } }).png().toBuffer(), left: off + 6, top: off + 22 }])
     .png().toBuffer();
   const blurred = await sharp(shadow).blur(18).png().toBuffer();
-  return sharp({ create: { width: S, height: S, channels: 3, background: "#ffffff" } })
-    .composite([{ input: blurred, left: 0, top: 0 }, { input: face, left: off, top: off }])
-    .jpeg({ quality: 90 }).toBuffer();
+  backdropBuf = await sharp({ create: { width: S, height: S, channels: 3, background: "#ffffff" } })
+    .composite([{ input: blurred, left: 0, top: 0 }]).png().toBuffer();
+  return backdropBuf;
 }
 
 /** GET ?d=<collection>/<design>: the JPEG, kept by caches for a year (a new art version changes ?v=). */

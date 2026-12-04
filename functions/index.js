@@ -153,7 +153,7 @@ exports.clientLog = onRequest({ region: REGION, timeoutSeconds: 30, memory: "256
 });
 
 /* ---------- Amazon: a design's main photo, the magnet alone on white (amazon-image.js), downloaded by Amazon ---------- */
-exports.amazonImage = onRequest({ region: REGION, timeoutSeconds: 60, memory: "512MiB", maxInstances: 5 }, async (req, res) => {
+exports.amazonImage = onRequest({ region: REGION, timeoutSeconds: 60, memory: "1GiB", maxInstances: 10, concurrency: 4 }, async (req, res) => {
   try { await require("./amazon-image").handle(req, res); } catch (err) {
     console.error("[amazonImage]", err.message);
     res.status(500).send("error");
