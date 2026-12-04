@@ -309,7 +309,7 @@ test("a newly paid order gets its PDF in Storage, printSheet on the order and th
   assert.equal(o.printSheet.slipPath, "orders/ord1/packing-slip.pdf");
   assert.equal(o.printSheet.cut, 2.45, "the default punch size");
   assert.equal(o.printSheet.enhance, true);
-  assert.equal(o.printSheet.v, 7);
+  assert.equal(o.printSheet.v, P.SHEET_V);
   assert.equal(o.printSheet.image, 2.02);
   assert.ok(o.printSheet.at && o.printSheet.bytes > 0 && o.printSheet.slipBytes > 0);
   const slip = bucket.files.get("orders/ord1/packing-slip.pdf");
@@ -409,7 +409,7 @@ test("adminPrintSheet: admins only, paid orders only, returns a short-lived sign
   await db.collection("orders").doc("ord5").update({ printSheet: { ...first, v: undefined } });
   const old = await admin.adminPrintSheet({ orderId: "ord5" }, ADMIN);
   assert.equal(old.rebuilt, true);
-  assert.equal(db.get("orders/ord5").printSheet.v, 7);
+  assert.equal(db.get("orders/ord5").printSheet.v, P.SHEET_V);
 
   await new Promise((r) => setTimeout(r, 5));
   const r2 = await admin.adminPrintSheet({ orderId: "ord5", rebuild: true }, ADMIN);
@@ -499,4 +499,17 @@ test("borderRect: on labelled sheets the colour stays out of the white band unde
     assert.equal(top.w, plain.size, "sideways the colour still goes into the gap");
     assert.equal(plain.w, plain.h);
   }
+});
+
+test("corner marks: a tiny cross on each of the 4 corners of every piece, coloured to show on the border", () => {
+  const slot = P.tilePositions(P.CUT_IN, P.IMAGE_IN)[0];
+  const m = P.cornerMarks(slot);
+  assert.equal(m.length, 8);
+  const centres = new Set(m.filter((l) => l[1] === l[3]).map((l) => `${(l[0] + l[2]) / 2},${l[1]}`));
+  const r = (v) => Math.round(v * 1e6) / 1e6;
+  for (const x of [slot.x, slot.x + slot.size]) for (const y of [slot.y, slot.y + slot.size]) assert.ok(centres.has(`${r(x)},${r(y)}`));
+  for (const l of m) assert.ok(Math.hypot(l[2] - l[0], l[3] - l[1]) <= 2 * P.MARK_ARM + 1e-6);
+  assert.equal(P.markColour("#000000"), "#FFFFFF");
+  assert.equal(P.markColour("#FFFFFF"), "#555555");
+  assert.equal(P.markColour("#F3E7CF"), "#555555");
 });

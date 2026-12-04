@@ -50,7 +50,7 @@ const IMAGE_MIN = 1.9, IMAGE_MAX = 2.3;
    the photo carries on past it, onto the edge (15 Nov 2026: heads with headroom on screen came out touching the edge). */
 const VISIBLE_IN = 1.9;
 /* printSheet.v: sheets made with an older layout are made again when downloaded (4: photos fitted to the visible front). */
-const SHEET_V = 7;
+const SHEET_V = 8;   // 8: tiny marks on the 4 corners of each piece (Dec 2026)
 const VISIBLE_MIN = 1.7, VISIBLE_MAX = 2.02;
 const SIDE_IN = 0.3;                                 // smallest page margin left/right
 const PAGE_PT = { w: 8.5 * 72, h: 11 * 72 };         // 612 x 792
@@ -568,6 +568,26 @@ function borderRect(slot, geo, labels = false) {
   const w = r6(slot.size + 2 * extra), h = r6(slot.size + 2 * ey);
   return { x: r6(slot.x - extra), y: r6(slot.y - ey), size: w, w, h };
 }
+/* Where to cut when the colour runs past the cut (no edge to see): a tiny cross on each corner of the piece, where two
+   sides of the punch's square meet (4 Dec 2026). The punch's corners are cut off at an angle, so the crosses go with the
+   scrap and never end up on the magnet. */
+const MARK_ARM = 0.03 * 72;                          // each arm of the cross, from the corner (about 0.8 mm)
+const MARK_W = 0.35;                                 // line width, pt
+/** Pure: the short lines of the 4 corner crosses of a piece, [x1, y1, x2, y2] in points. */
+function cornerMarks(slot) {
+  const out = [], a = MARK_ARM;
+  for (const x of [slot.x, slot.x + slot.size]) for (const y of [slot.y, slot.y + slot.size]) {
+    out.push([r6(x - a), r6(y), r6(x + a), r6(y)], [r6(x), r6(y - a), r6(x), r6(y + a)]);
+  }
+  return out;
+}
+/** Pure: a colour for the corner crosses that shows on `bg` (white on dark colours, dark grey on light ones). */
+function markColour(bg) {
+  const m = /^#([0-9a-f]{6})$/i.exec(bg || "");
+  if (!m) return "#7A7A7A";
+  const n = parseInt(m[1], 16), lum = 0.299 * (n >> 16 & 255) + 0.587 * (n >> 8 & 255) + 0.114 * (n & 255);
+  return lum < 110 ? "#FFFFFF" : "#555555";
+}
 const LABEL_ROOM_PT = 8;   /* the white band kept for an order number (5.5 pt type plus a little air) */
 /* Border = the paper around each picture, which wraps over the edge of the magnet. Any colour: Settings › Printing has the
    default, an order (printBorders {all, items: {<item index>: colour}}) or a test sheet can change it per item. */
@@ -633,6 +653,7 @@ function drawSheet(doc, F, { order, page, sheets, placed, images, date, geo, bor
     if (c === AUTO) c = (edges && edges.get(t.key)) || WHITE;
     if (c !== WHITE) { const r = borderRect(slots[t.slot], geo, !!labels); doc.rect(r.x, r.y, r.w, r.h).fill(c); }
     if (img) doc.image(img, a.x, a.y, { width: a.size, height: a.size });
+    for (const m of cornerMarks(slots[t.slot])) doc.moveTo(m[0], m[1]).lineTo(m[2], m[3]).lineWidth(MARK_W).strokeColor(markColour(c)).stroke();
   }
   // "Print together": the order each piece belongs to, small, in the white space under the piece (outside the cut)
   if (labels) {
@@ -1002,6 +1023,7 @@ function renderOneForTest(tile, o) {
 }
 
 module.exports = {
+  cornerMarks, markColour, MARK_ARM,
   _renderOne: renderOneForTest, _toPrintVisible: toPrintVisible,
   DPI, COLS, ROWS, PER_PAGE, FACE_IN, FACE_PX, VISIBLE_IN, VISIBLE_MIN, VISIBLE_MAX, visibleSize, SHEET_V, PHOTO_BORDER, fillFor, CUT_IN, CUT_MIN, CUT_MAX, IMAGE_IN, IMAGE_MIN, IMAGE_MAX, PAGE_PT, SCALE, MAX_TILES, ALIASES, ENHANCE,
   pageCount, geometry, cutSize, imageSize, tilePositions, borderRect, borderColour, itemBorder, colourName, ringMean, WHITE, AUTO, fillIndexes, windowPx, planTiles, placeTiles, frameId, fileName, storagePath, enhanceParams, printSettings,
