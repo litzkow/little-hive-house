@@ -17,7 +17,10 @@ const SALE = Date.now() < SALE_END ? [
   "Christmas gifts, personalized magnets, photo magnets and business magnets, all on sale.",
   "",
 ] : [];
-const ANNOUNCEMENT = [...SALE,
+/* Christmas (4 Dec 2026): the same last day as the website (functions/delivery.js), gone by itself after it */
+const XMAS = (() => { try { return require("../../functions/delivery").christmas(new Date()); } catch (e) { return null; } })();
+const XMAS_LINES = XMAS && XMAS.inTime ? [`CHRISTMAS: order by ${XMAS.label} and it arrives before Christmas in the US.`, ""] : [];
+const ANNOUNCEMENT = [...SALE, ...XMAS_LINES,
   "Welcome to Little Hive House!",
   "",
   "NEW: magnets made just for you. Pick a design, tell us your words, and we send you a proof before we print.",
@@ -46,6 +49,6 @@ const ANNOUNCEMENT = [...SALE,
     headers: { "x-api-key": `${K}:${S}`, Authorization: `Bearer ${a.access}`, "Content-Type": "application/x-www-form-urlencoded", Accept: "application/json" },
     body: new URLSearchParams({ title: TITLE, announcement: ANNOUNCEMENT }).toString() });
   const j = await res.json().catch(() => ({}));
-  say(`shop update ${res.status}: title=${j.title || ""} | ${res.ok ? "announcement saved" : JSON.stringify(j).slice(0, 400)}`);
+  say(`shop update ${res.status}: ${j.url || ""} title=${j.title || ""} | ${res.ok ? "announcement saved" : JSON.stringify(j).slice(0, 400)}`);
   if (!res.ok) process.exit(1);
 })().catch((e) => { say("failed: " + e.message); process.exit(1); });
