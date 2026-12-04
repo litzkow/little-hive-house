@@ -71,14 +71,17 @@ function fit(parts) {
 const childTitle = (l, r) => fit([`${r.name} Fridge Magnet`, ...(r.lang && r.lang !== "English" ? [r.lang] : []), "2x2 Inch Square", "Handmade", l.name]);
 const parentTitle = (l) => fit([`${l.name} Fridge Magnets`, "2x2 Inch Square", "Handmade"]);
 
-/** The Etsy text, for Amazon: no Etsy menus or messages, no shipping promise (Amazon shows its own). */
+/** The Etsy text, for Amazon: no Etsy menus or messages, no shipping promise (Amazon shows its own and refuses
+    them, code 99300), nothing Amazon could take for a claim. */
 function description(l) {
   let t = String(l.description || "");
   t = t.replace(/ Pick your design in the menu\.[^\n]*/g, "");
   t = t.replace(/ Pick (a|your) phrase[^\n]*/g, "");
   t = t.replace(/ in the two menus\./g, ".");
   t = t.replace(/\n*SHIPPING\n[^\n]*(\n|$)/, "\n");
-  t = t.replace(/ Your order ships in 1 to 2 business days with USPS tracking\./g, " Every order ships in 1 to 2 business days.");
+  // Amazon refuses shipping promises and claims it can't check in a description ("false/promotional claims")
+  t = t.replace(/ Your order ships in 1 to 2 business days with USPS tracking\./g, "");
+  t = t.replace(/\bhand-painted\b/gi, "painted");
   t = t.replace(/\n*Questions\? Send us a message\.[^\n]*/g, "");
   t = t.replace(/,? and some listing photos are digital mockups of the real magnet/, "");
   return t.replace(/\n{3,}/g, "\n\n").trim().slice(0, 2000);

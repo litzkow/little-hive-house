@@ -61,7 +61,7 @@ test("text: no Etsy menus, messages, USPS or mockup words; five bullets; search 
   const { description, bullets, keywords } = require("../amazon-listings")._internal;
   for (const l of LISTINGS) {
     const d = description(l);
-    assert.doesNotMatch(d, /menu|Send us a message|USPS|SHIPPING|mockup/i, l.id);
+    assert.doesNotMatch(d, /menu|Send us a message|USPS|SHIPPING|mockup|ships in|free|hand-painted/i, l.id);
     assert.match(d, /WHAT YOU GET/);
     assert.equal(bullets(l).length, 5);
     assert.ok(Buffer.byteLength(keywords(l)) < 250);
