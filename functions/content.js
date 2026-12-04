@@ -102,7 +102,7 @@ async function syncMeta({ force = false } = {}) {
     || (same(caption, "") && items.find((i) => !i[key] && (i.source === "meta-pending" || i.source === "bs-manual" || (i.date && dayDiff(i.date, date) <= 2)) && same(i.caption, caption)))
     || (() => { const c = items.filter((i) => !i[key] && i.status === "scheduled" && i.date === date); return c.length === 1 ? c[0] : null; })();
   const add = (it) => { it.id = null; items.push(it); changed.set(it, it); return it; };
-  const counts = { instagram: 0, facebook: 0, scheduled: 0 }, errors = {}, gone = [];
+  const counts = { instagram: 0, facebook: 0, scheduled: 0 }, errors = {}, gone = [], remind = [];
 
   // Instagram: what is already posted
   if (meta.igUserId) {
@@ -115,8 +115,12 @@ async function syncMeta({ force = false } = {}) {
         const preview = m.thumbnail_url || (m.media_type === "VIDEO" ? "" : m.media_url) || "";
         const stats = { likes: Number(m.like_count) || 0, comments: Number(m.comments_count) || 0 };
         let it = match("igId", String(m.id), m.caption, date);
+        // a video that went out on Instagram in the last 3 days still has to go to TikTok (4 Dec 2026): the card shows
+        // "Post on TikTok" and the phones get a reminder once
+        const tiktokDue = kind === "video" && Date.now() - at < 3 * 86400000 && !(it && it.posted && it.posted.tiktok) && !(it && it.nets && it.nets.tiktok === false);
         if (!it) it = add({ ...cleanItem({ title: firstLine(m.caption).slice(0, 80) || "Post do Instagram", kind, status: "posted", date, time, caption: m.caption || "", nets: { instagram: true } }),
           files: [], posted: {}, source: "instagram", by: "Instagram", at: nowIso() });
+        if (tiktokDue && !it.tiktokAsked) { it.nets = { ...(it.nets || {}), tiktok: true }; it.tiktokAsked = nowIso(); remind.push(it); }
         // a video's own file on Instagram (its link expires in a few days; refreshed on every sync) to play it in the app
         touch(it, { igId: String(m.id), igLink: m.permalink || "", preview: preview || it.preview || "", igStats: stats, mediaUrl: kind === "video" ? m.media_url || "" : "", posted: { ...(it.posted || {}), instagram: it.posted && it.posted.instagram || new Date(at).toISOString() },
           nets: { ...(it.nets || {}), instagram: true }, date, time });     // the real day and time it went out
@@ -186,6 +190,9 @@ async function syncMeta({ force = false } = {}) {
     if (id) await col().doc(id).set(data, { merge: true }); else await col().add(data);
   }
   for (const id of gone) await col().doc(id).delete();
+  for (const it of remind) {
+    try { await require("./push").notifyAdmins("admin_content", { text: `🎵 Falta o TikTok: “${it.title || "o vídeo novo"}” saiu no Instagram. Toque aqui e em Postar no TikTok: a legenda já vai copiada.`, tag: `tiktok-${it.igId}` }); } catch (e) { /* never blocks */ }
+  }
   const out = { at: nowIso(), connected: true, counts, errors, ig: meta.igUsername || "" };
   await sref.set({ sync: out }, { merge: true });
   return out;

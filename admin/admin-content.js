@@ -271,7 +271,10 @@
     if (sc && sc.state !== 'processing') acts.push(btn('ctUnschedule', it, T('Cancel schedule', 'Cancelar agendamento')));
     if (pending) acts.push(btn('ctWhen', it, h.icon('calendar') + (it.date ? T('Change day and time', 'Mudar dia e hora') : T('Note day and time', 'Informar dia e hora')), !it.date));
     if (!out && !sc && !pending) acts.push(btn('ctPosted', it, T('Already out', 'Já saiu')));
-    if (out && it.nets && it.nets.tiktok && !(it.posted && it.posted.tiktok)) acts.push(btn('ctTiktok', it, T('Posted on TikTok', 'Postei no TikTok')));
+    if (out && it.nets && it.nets.tiktok && !(it.posted && it.posted.tiktok)) {
+      if (it.kind === 'video' && (videoFile(it) || /^https:\/\//.test(it.mediaUrl || ''))) acts.push(btn('ctTiktokPost', it, '🎵 ' + T('Post on TikTok', 'Postar no TikTok'), true));
+      acts.push(btn('ctTiktok', it, T('Posted on TikTok', 'Postei no TikTok')));
+    }
     acts.push(btn('ctEdit', it, T('Edit', 'Editar')));
     return '<article class="card ct-card ct-' + esc(it.status) + '" id="ct-' + esc(it.id) + '">' +
       '<div class="ct-top">' + badge + (nets ? '<div class="ct-nets">' + nets + '</div>' : '') + '</div>' +
@@ -437,6 +440,38 @@
   ACT.ctTab = function (el) { st.tab = el.getAttribute('data-tab'); st.more = false; h.route(); scrollTo(0, 0); };
   ACT.ctMore = function () { st.more = true; rerender(); };
   ACT.ctSync = function () { load('sync', {}, T('Up to date with Instagram and Facebook.', 'Atualizado com Instagram e Facebook.')); };
+  /* Instagram → TikTok in two taps (4 Dec 2026): TikTok doesn't let a shop's own tool post for it (its API only posts
+     privately until an audit that excludes tools like this one), so the app copies the caption and hands the video to
+     the phone's share menu: pick TikTok, paste the caption, post. Then it asks whether it went out, to tick it. */
+  function videoFile(it) { return (it.files || []).find(function (f) { return /^video\//.test(f.type || '') || /\.(mp4|mov|m4v)$/i.test(f.name || ''); }) || null; }
+  ACT.ctTiktokPost = function (el) {
+    var it = item(el.getAttribute('data-id')); if (!it) return;
+    var f = videoFile(it), label = el.innerHTML;
+    var reset = function () { el.disabled = false; el.innerHTML = label; };
+    if (it.caption) h.copyText(it.caption);
+    el.disabled = true; el.textContent = T('Preparing the video…', 'Preparando o vídeo…');
+    var ask = function () {
+      return h.dialog({ title: T('Did it go out on TikTok?', 'Saiu no TikTok?'), html: '<p>' + T('If it did, it gets ticked here.', 'Se saiu, fica marcado aqui.') + '</p>', ok: T('Yes, it’s out', 'Sim, saiu'), cancel: T('Not yet', 'Ainda não') })
+        .then(function (ok) { if (ok) ACT.ctTiktok(el); });
+    };
+    var openIt = function (url) { window.open(url, '_blank', 'noopener'); reset(); h.toast(T('Caption copied. Save the video (Share › Save Video), then post it on TikTok.', 'Legenda copiada. Salve o vídeo (Compartilhar › Salvar vídeo) e poste no TikTok.')); };
+    var share = function (file) {
+      return navigator.share({ files: [file], text: '' }).then(function () { reset(); return ask(); }, function (e) {
+        if (e && e.name === 'AbortError') { reset(); return; }
+        // the phone wants a fresh tap to open the share menu
+        return h.dialog({ title: T('Video ready', 'Vídeo pronto'), html: '<p>' + T('The caption is copied. Tap to choose TikTok.', 'A legenda já está copiada. Toque para escolher o TikTok.') + '</p>', ok: T('Open share menu', 'Abrir compartilhar'), cancel: T('Cancel', 'Cancelar') })
+          .then(function (ok) { if (!ok) { reset(); return; } return navigator.share({ files: [file] }).then(function () { reset(); return ask(); }, reset); });
+      });
+    };
+    (f ? urlOf(f.path) : Promise.resolve(it.mediaUrl)).then(function (url) {
+      if ((f && f.size > 350 * 1048576) || !navigator.canShare) return openIt(url);
+      return fetch(url).then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.blob(); }).then(function (b) {
+        var file = new File([b], (f && f.name) || 'little-hive-house.mp4', { type: (f && f.type) || b.type || 'video/mp4' });
+        if (!navigator.canShare({ files: [file] })) return openIt(url);
+        return share(file);
+      }, function () { openIt(url); });
+    }).catch(function (e) { reset(); h.toast(h.friendlyError(e), true); });
+  };
   ACT.ctTiktok = function (el) {
     var it = item(el.getAttribute('data-id')); if (!it) return;
     var nets = {}; NETS.forEach(function (n) { nets[n[0]] = !!(it.posted && it.posted[n[0]]); }); nets.tiktok = true;

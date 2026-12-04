@@ -473,3 +473,30 @@ test("options: several photos on Facebook become one post; a Story goes to both;
   assert.ok(!calls.some((c) => c.path === "ig8/comments"));
   assert.equal(db.get("content/k2").status, "posted");
 });
+
+test("a video that went out on Instagram gets 'Post on TikTok' and one reminder on the phones (not twice, not for old ones)", async () => {
+  const { db, pushes, C } = setup();
+  db.docs.set("settings/content", { seeded: "x", fix1: "x", fix2: "x" });
+  db.docs.set("ads/auth", { meta: { token: "EAAB" + "x".repeat(60), adAccountId: "act_1", pageId: "999", igUserId: "1784" } });
+  const now = Date.now();
+  globalThis.fetch = async (url) => {
+    const u = new URL(url), path = u.pathname.replace(/^\/v\d+\.\d+\//, "");
+    const ok = (j) => ({ ok: true, status: 200, json: async () => j });
+    if (path === "1784/media") return ok({ data: [
+      { id: "2001", caption: "The gift that won't end up in a drawer", media_type: "VIDEO", media_product_type: "REELS", permalink: "https://instagram.com/reel/a", timestamp: new Date(now - 3600000).toISOString(), media_url: "https://cdn/a.mp4" },
+      { id: "2002", caption: "An old reel", media_type: "VIDEO", media_product_type: "REELS", permalink: "https://instagram.com/reel/b", timestamp: new Date(now - 10 * 86400000).toISOString(), media_url: "https://cdn/b.mp4" },
+      { id: "2003", caption: "A photo", media_type: "IMAGE", permalink: "https://instagram.com/p/c", timestamp: new Date(now - 3600000).toISOString(), media_url: "https://cdn/c.jpg" }] });
+    if (path === "999") return ok({ access_token: "PAGE" + "y".repeat(40) });
+    if (["999/scheduled_posts", "999/posts", "999/videos"].includes(path)) return ok({ data: [] });
+    throw new Error("unexpected " + url);
+  };
+  let v = await C.adminContent({ action: "sync" }, THIAGO);
+  const a = v.items.find((i) => i.igId === "2001"), b = v.items.find((i) => i.igId === "2002"), c = v.items.find((i) => i.igId === "2003");
+  assert.equal(a.nets.tiktok, true); assert.ok(a.tiktokAsked);
+  assert.ok(!(b.nets && b.nets.tiktok)); assert.ok(!(c.nets && c.nets.tiktok));
+  const tk = pushes.filter((p) => /Falta o TikTok/.test(p.body));
+  assert.equal(tk.length, 2, "one for each phone");
+  db.docs.set("settings/content", { seeded: "x", fix1: "x", fix2: "x" });   // no 10-minute pause
+  await C.adminContent({ action: "sync" }, THIAGO);
+  assert.equal(pushes.filter((p) => /Falta o TikTok/.test(p.body)).length, 2, "not again");
+});
