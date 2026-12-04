@@ -29,6 +29,7 @@ const COL = {
 };
 const DATE_ONLY = new RegExp("^(about )?" + M + " \\d{1,2}([–-](" + M + " )?\\d{1,2})?(, \\d{4})?$");
 const P = [
+  [/^Finish by (.+) and it arrives before Christmas\.$/, (_, d) => "Tapusin bago ang " + date(d) + " at darating ito bago mag-Pasko."],
   [/^Here's everything that's coming your way, ordered (.+)\.$/, (_, d) => `Narito ang lahat ng papunta sa iyo, inorder noong ${date(d)}.`],
   [/^Here's everything that's coming your way\.$/, "Narito ang lahat ng papunta sa iyo."],
   [/^(\d+) magnets? coming your way\. We'll start making them by hand right away\.$/, "$1 magnet ang papunta sa iyo. Sisimulan na namin itong gawin nang kamay."],

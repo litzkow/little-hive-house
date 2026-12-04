@@ -60,6 +60,7 @@ const COL = {
 };
 const DATE_ONLY = new RegExp("^(about )?" + M + " \\d{1,2}([–-](" + M + " )?\\d{1,2})?(, \\d{4})?$");
 const P = [
+  [/^Finish by (.+) and it arrives before Christmas\.$/, (_, d) => "أكمل طلبك قبل " + date(d) + " ليصلك قبل عيد الميلاد."],
   [/^Here's everything that's coming your way, ordered (.+)\.$/, (_, d) => `هذا كل ما في طريقه إليك، طلبته في ${date(d)}.`],
   [/^Here's everything that's coming your way\.$/, "هذا كل ما في طريقه إليك."],
   [/^(\d+) magnets? coming your way\. We'll start making them by hand right away\.$/, (_, n) => `في طريقه إليك: ${mag(n)}. سنبدأ صنعها يدويًا فورًا.`],

@@ -93,7 +93,20 @@
     var e = opts.from ? estimate(opts.from, opts) : estimateAt(opts.now, opts);
     return range(e[0], e[1]);
   }
-  return { MAKE: MAKE, SHIP: SHIP, SHIP_CA: SHIP_CA, CUTOFF: CUTOFF, TZ: TZ, holidays: holidays, workday: workday, shipday: shipday,
+  /* Christmas (3 Dec 2026): from Nov 15 to Dec 25, the last day to order (before 5 pm) so even the latest arrival is by
+     Dec 24, and whether an order placed now still makes it. null the rest of the year. */
+  var DOW = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+  function christmas(now) {
+    var d = now || new Date(), t = today(TZ, d), y = t.getUTCFullYear(), eve = U(y, 11, 24);
+    if (t.getTime() < U(y, 10, 15).getTime() || t.getTime() > U(y, 11, 25).getTime()) return null;
+    var last = null;
+    for (var x = U(y, 10, 15); x.getTime() <= eve.getTime(); x = U(x.getUTCFullYear(), x.getUTCMonth(), x.getUTCDate() + 1)) {
+      if (estimate(x, {})[1].getTime() <= eve.getTime()) last = x;
+    }
+    return { last: last, label: last ? DOW[last.getUTCDay()] + ', ' + MON[last.getUTCMonth()] + ' ' + last.getUTCDate() : '',
+             short: last ? MON[last.getUTCMonth()] + ' ' + last.getUTCDate() : '', inTime: estimateAt(d)[1].getTime() <= eve.getTime() };
+  }
+  return { MAKE: MAKE, SHIP: SHIP, SHIP_CA: SHIP_CA, CUTOFF: CUTOFF, TZ: TZ, holidays: holidays, workday: workday, shipday: shipday, christmas: christmas,
            addBusinessDays: addBusinessDays, addShipDays: addShipDays, today: today, late: late, leaves: leaves, estimate: estimate,
            estimateAt: estimateAt, range: range, arrival: arrival };
 });

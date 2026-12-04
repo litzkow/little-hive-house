@@ -71,6 +71,8 @@ var PATTERNS = [
   [/^One more (.+)$/, "Mais um: $1"],
   [/^Add (\d+) more magnets for (\d+)% off your whole order\.$/, "Adicione mais $1 ímãs e ganhe $2% de desconto no pedido todo."],
   [/^Order today and it arrives about (.+) in the US\.$/, function (_, d) { return "Pedindo hoje, chega por volta de " + date(d) + " nos EUA."; }],
+  [/^Order by (.+) for Christmas · Free US shipping over \$35$/, function (_, d) { return "Peça até " + date(d) + " " + "para chegar no Natal" + " · " + "Frete grátis nos EUA em pedidos acima de $35"; }],
+  [/^In time for Christmas: order by (.+)\.$/, function (_, d) { return "Chega antes do Natal: peça até " + date(d) + "."; }],
   [/^Custom photo magnets$/, "Ímãs com foto personalizados"],
   [/^(.+) added to cart$/, function (_, x) { return tr(x) + " no carrinho"; }],
   [/^Your (\d+) magnets are in the cart$/, "Seus $1 ímãs estão no carrinho"],

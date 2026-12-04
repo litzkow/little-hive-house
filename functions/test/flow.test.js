@@ -283,6 +283,45 @@ test("expired checkout: one reminder, only with marketing consent", async () => 
   assert.ok(db.get(`orders/${no.orderId}`).abandonedAt);
 });
 
+test("checkout left (3 Dec 2026): open an hour, Stripe's recovery link in the email, Stripe's yes counts, one per person", async () => {
+  const { db, net, S } = setup();
+  const checkout = require("../checkout"), webhook = require("../webhook");
+  const r = await checkout.createCheckout({ cart: [{ kind: "design", id: "places/chicago", qty: 1 }] }, null);
+  const p = S.sessions[db.get(`orders/${r.orderId}`).stripe.sessionId].params;
+  assert.equal(p["after_expiration[recovery][enabled]"], "true");
+  assert.equal(p["consent_collection[promotions]"], "auto", "no yes on our cart: Stripe asks");
+  const left = Number(p.expires_at) - Math.floor(Date.now() / 1000);
+  assert.ok(left > 55 * 60 && left <= 60 * 60, "open about an hour");
+  const yes = await checkout.createCheckout({ cart: [{ kind: "design", id: "places/chicago", qty: 1 }], email: "c@x.com", marketing: true }, null);
+  assert.equal(S.sessions[db.get(`orders/${yes.orderId}`).stripe.sessionId].params["consent_collection[promotions]"], undefined, "already asked on our cart");
+  // the customer said yes on Stripe's page: the email goes, with the link that reopens the same cart
+  const url = "https://buy.stripe.com/r/live_abc";
+  await deliver(webhook, evt("evt_x1", "checkout.session.expired", { id: "cs1", client_reference_id: r.orderId,
+    customer_details: { email: "D@x.com" }, consent: { promotions: "opt_in" }, after_expiration: { recovery: { url, expires_at: 1900000000 } } }));
+  assert.deepEqual(net.emails.map((e) => e.to[0]), ["d@x.com"]);
+  assert.ok(net.emails[0].html.includes(url));
+  const o = db.get(`orders/${r.orderId}`);
+  assert.equal(o.recovery.url, url);
+  assert.equal(o.marketing, true);
+  // the same person leaves another checkout the same day: no second email
+  const r2 = await checkout.createCheckout({ cart: [{ kind: "design", id: "places/chicago", qty: 2 }], email: "d@x.com" }, null);
+  await deliver(webhook, evt("evt_x2", "checkout.session.expired", { id: "cs2", client_reference_id: r2.orderId,
+    customer_details: { email: "d@x.com" }, consent: { promotions: "opt_in" }, after_expiration: { recovery: { url, expires_at: 1900000000 } } }));
+  assert.equal(net.emails.length, 1);
+  // no yes anywhere: no email
+  const r3 = await checkout.createCheckout({ cart: [{ kind: "design", id: "places/chicago", qty: 1 }] }, null);
+  await deliver(webhook, evt("evt_x3", "checkout.session.expired", { id: "cs3", client_reference_id: r3.orderId, customer_details: { email: "e@x.com" } }));
+  assert.equal(net.emails.length, 1);
+});
+
+test("a checkout reopened from the email (recovered_from) completes the original order", async () => {
+  const { db } = setup();
+  const checkout = require("../checkout");
+  const r = await checkout.createCheckout({ cart: [{ kind: "design", id: "places/chicago", qty: 1 }] }, null);
+  const sid = db.get(`orders/${r.orderId}`).stripe.sessionId;
+  assert.equal(await checkout._internal.findOrderIdForSession({ id: "cs_new", recovered_from: sid }), r.orderId);
+});
+
 test("dispute flags the order and alerts the shop once", async () => {
   const { db, net, S } = setup();
   const checkout = require("../checkout"), webhook = require("../webhook");
@@ -473,4 +512,20 @@ test("backfillFees saves the real Stripe fee once Stripe has it", async () => {
   const r = await require("../scheduled").backfillFees();
   assert.equal(r.fixed, 1);
   assert.equal(db.docs.get("orders/o1").stripe.fee, 0.82);
+});
+
+test("if Stripe ever refuses the cart-recovery settings, the checkout still opens without them", async () => {
+  const { db, net } = setup();
+  const prev = net.handlers["POST /v1/checkout/sessions"];
+  let n = 0;
+  net.handlers["POST /v1/checkout/sessions"] = (p, ...rest) => {
+    n += 1;
+    if (p["after_expiration[recovery][enabled]"]) { const e = new Error("Invalid consent_collection: not available"); e.status = 400; throw e; }
+    return prev(p, ...rest);
+  };
+  const checkout = require("../checkout");
+  const r = await checkout.createCheckout({ cart: [{ kind: "design", id: "places/chicago", qty: 1 }] }, null);
+  assert.ok(r.url);
+  assert.equal(n, 2);
+  assert.ok(db.get(`orders/${r.orderId}`));
 });

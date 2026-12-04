@@ -105,4 +105,31 @@ async function deletePhotos(now = Date.now()) {
   return { deleted };
 }
 
-module.exports = { deliveredFollowUp, backfillFees, lateShipments, deletePhotos, DAYS, KEEP_ORDERED_DAYS, KEEP_UNORDERED_DAYS };
+/** Pure: the left checkouts due their second reminder (3 Dec 2026): emailed the first time 22+ hours ago (up to 4 days),
+   still not paid, with a link that still opens the cart, and never reminded a second time. */
+function secondReminders(docs, now = Date.now()) {
+  return docs.filter(({ data }) => {
+    const e = data.emails || {}, first = Date.parse(e.abandoned || ""), r = data.recovery || {};
+    if (data.status !== "pending" || !data.email || data.marketing !== true || !Number.isFinite(first) || e.abandoned2) return false;
+    if (!r.url || (r.expiresAt && Date.parse(r.expiresAt) < now + 3600000)) return false;
+    return now - first >= 22 * 3600000 && now - first <= 4 * 86400000;
+  });
+}
+/** Every 2 hours (index.js trackShipments): the second "your cart is still saved" email, once per order. */
+async function cartReminders(now = Date.now()) {
+  const db = deps.db();
+  const q = await db.collection("orders").where("status", "==", "pending").where("emails.abandoned", ">=", new Date(now - 4 * 86400000).toISOString()).limit(100).get();
+  const due = secondReminders(q.docs.map((d) => ({ id: d.id, data: d.data(), ref: d.ref })), now);
+  let sent = 0;
+  for (const d of due) {
+    // someone who paid another order since then isn't reminded about this one
+    const paid = await db.collection("orders").where("email", "==", d.data.email).where("paidAt", ">=", d.data.emails.abandoned).limit(1).get().catch(() => ({ empty: true }));
+    await d.ref.update({ "emails.abandoned2": new Date(now).toISOString() });
+    if (!paid.empty) continue;
+    await mail.send({ to: d.data.email, kind: "abandoned_checkout", data: { order: O.emailOrder(d.id, d.data), checkoutUrl: d.data.recovery.url, step: 2 } });
+    sent += 1;
+  }
+  return { due: due.length, sent };
+}
+
+module.exports = { deliveredFollowUp, cartReminders, secondReminders, backfillFees, lateShipments, deletePhotos, DAYS, KEEP_ORDERED_DAYS, KEEP_UNORDERED_DAYS };

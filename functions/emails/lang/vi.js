@@ -37,6 +37,7 @@ const COL = {
 };
 const DATE_ONLY = new RegExp("^(about )?" + M + " \\d{1,2}([–-](" + M + " )?\\d{1,2})?(, \\d{4})?$");
 const P = [
+  [/^Finish by (.+) and it arrives before Christmas\.$/, (_, d) => "Hoàn tất trước " + date(d) + " là hàng đến trước Giáng Sinh."],
   [/^Here's everything that's coming your way, ordered (.+)\.$/, (_, d) => `Đây là tất cả những gì đang đến với bạn, đặt ngày ${date(d)}.`],
   [/^Here's everything that's coming your way\.$/, "Đây là tất cả những gì đang đến với bạn."],
   [/^(\d+) magnets? coming your way\. We'll start making them by hand right away\.$/, "$1 nam châm đang đến với bạn. Chúng tôi sẽ bắt tay làm ngay."],

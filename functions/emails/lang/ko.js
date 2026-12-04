@@ -41,6 +41,7 @@ const COL = {
 };
 const DATE_ONLY = new RegExp("^(about )?" + M + " \\d{1,2}([–-](" + M + " )?\\d{1,2})?(, \\d{4})?$");
 const P = [
+  [/^Finish by (.+) and it arrives before Christmas\.$/, (_, d) => "" + date(d) + "까지 주문을 마치시면 크리스마스 전에 도착해요."],
   [/^Here's everything that's coming your way, ordered (.+)\.$/, (_, d) => `${date(d)}에 주문하신 상품이 모두 이렇게 가고 있어요.`],
   [/^Here's everything that's coming your way\.$/, "주문하신 상품이 모두 이렇게 가고 있어요."],
   [/^(\d+) magnets? coming your way\. We'll start making them by hand right away\.$/, "자석 $1개가 곧 찾아가요. 바로 손으로 만들기 시작할게요."],

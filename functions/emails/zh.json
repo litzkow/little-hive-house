@@ -309,5 +309,11 @@
  "Tracking": "物流",
  "Occasion": "场合",
  "Sent the wrong photo, or the same one twice? You can swap or remove photos until we start making your order:": "传错了照片，或同一张传了两次？在我们开始制作您的订单之前，您可以更换或移除照片：",
- "change your photos": "更改您的照片"
+ "change your photos": "更改您的照片",
+ "Standard shipping · arrives before Christmas": "标准运费 · 圣诞节前送达",
+ "Free shipping · arrives before Christmas": "免运费 · 圣诞节前送达",
+ "Your cart is still saved for you": "你的购物车还为你保留着",
+ "A quick reminder": "温馨提醒",
+ "Your picks are saved for 30 days": "你挑选的商品会保留 30 天",
+ "Your cart is saved just as you left it. One tap and you're back at checkout, nothing to choose again.": "购物车还是你离开时的样子。点一下就能回到结账页面，不用重新挑选。"
 }

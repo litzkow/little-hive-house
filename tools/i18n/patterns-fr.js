@@ -68,6 +68,8 @@ var PATTERNS = [
   [/^One more (.+)$/, "Un de plus : $1"],
   [/^Add (\d+) more magnets for (\d+)% off your whole order\.$/, "Ajoutez $1 aimants pour obtenir -$2 % sur toute la commande."],
   [/^Order today and it arrives about (.+) in the US\.$/, function (_, d) { return "Commandez aujourd'hui, livraison vers le " + date(d) + " aux États-Unis."; }],
+  [/^Order by (.+) for Christmas · Free US shipping over \$35$/, function (_, d) { return "Commandez avant le " + date(d) + " " + "pour Noël" + " · " + "Livraison gratuite aux États-Unis dès $35"; }],
+  [/^In time for Christmas: order by (.+)\.$/, function (_, d) { return "Livré avant Noël : commandez avant le " + date(d) + "."; }],
   [/^Custom photo magnets$/, "Aimants photo personnalisés"],
   [/^(.+) added to cart$/, function (_, x) { return tr(x) + " ajouté au panier"; }],
   [/^Your (\d+) magnets are in the cart$/, "Vos $1 aimants sont dans le panier"],

@@ -43,3 +43,16 @@ test("emails: the confirmation shows the estimated arrival; the shipped email sa
   assert.match(c.text, /shipping\.html/);
   assert.match(s.text, /expect it about Oct/);
 });
+
+test("christmas: the last day to order for Christmas (latest arrival by Dec 24), and whether an order now makes it", () => {
+  const at = (s) => D.christmas(new Date(s));
+  assert.equal(at("2026-12-03T23:00:00-05:00").label, "Tue, Dec 15");
+  assert.equal(at("2026-12-15T16:59:00-05:00").inTime, true);
+  assert.equal(at("2026-12-15T17:01:00-05:00").inTime, false, "after 5 pm it goes out a day later");
+  assert.equal(at("2026-12-20T10:00:00-05:00").inTime, false);
+  assert.equal(at("2026-11-10T10:00:00-05:00"), null, "only from Nov 15");
+  assert.equal(at("2026-12-26T10:00:00-05:00"), null, "and up to Dec 25");
+  // the promise holds: an order on the last day arrives by Dec 24 at the latest
+  const c = at("2026-12-03T12:00:00-05:00");
+  assert.ok(D.estimate(c.last, {})[1].getTime() <= Date.UTC(2026, 11, 24));
+});

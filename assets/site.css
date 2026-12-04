@@ -1484,3 +1484,30 @@ li.product.mlang-off{display:none !important}
 .addon-quote{margin:0 0 6px;font-weight:600}
 .addon-cancel{font-size:13px}
 .addon-cancel{background:none;border:0;padding:0;color:inherit;text-decoration:underline;cursor:pointer;font:inherit;font-size:13px}
+
+/* The magnets are exact 2x2" squares with square corners (3 Dec 2026, the owners' rule): every picture of a magnet on the
+   site shows square corners, never rounded ones, so the photo never promises something the magnet isn't. */
+.mag, .pdp-art .mag, .qv-art svg, .qv-art img, .fan .m, .fan .m svg, .fan .m img, .band-art .ph, .thumb-btn, .thumb.empty, .fprev,
+.studio-mag, .sw-art, .line-thumb, .othumb, .othumb.sm, .ret-thumb, .ret-ph img, .ideas img, .biz-row li img, .dz-card img, .dz-prev,
+.col-card .fan .m, .door .fan .m { border-radius: 1px !important; }
+@media (max-width: 760px) { .studio-mag { border-radius: 1px !important; } }
+/* Christmas line and the shipping price under the product price (3 Dec 2026) */
+.xmas-note { margin: 6px 0 0; font-weight: 600; color: var(--ink); }
+.xmas-note::before { content: "🎄 "; }
+.ship-line { margin: -4px 0 12px; font-size: 14px; color: var(--muted); }
+/* Home on the phone (3 Dec 2026): the first screen shows real magnets, the price and the shipping, not the big seal
+   (the seal stays on computers). On computers the magnets row stays hidden: the seal and the doors below show them. */
+.hero-peek, .hero-facts { display: none; }
+@media (max-width: 820px) {
+  .hero .seal { display: none; }
+  .hero { padding-block: 50px 36px; }
+  html.sale-live .hero { padding-top: 50px; }
+  .strip a.s1 { white-space: normal; text-wrap: balance; }
+  .hero-main { display: flex; flex-direction: column; }
+  .hero-main .eyebrow { order: 1; } .hero-main h1 { order: 2; margin-bottom: 14px; } .hero-peek { order: 3; }
+  .hero-facts { order: 4; } .hero-main .hero-actions { order: 5; } .hero-main .lede { order: 6; margin-top: 18px; } .hero-main .biz-hook { order: 7; }
+  .hero-peek { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 0 0 10px; }
+  .hero-peek img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 1px; box-shadow: var(--shadow); background: #fff; }
+  .hero-peek img:nth-child(odd) { transform: rotate(-2deg); } .hero-peek img:nth-child(even) { transform: rotate(2deg); }
+  .hero-facts { display: block; margin: 4px 0 4px; font-size: 15px; font-weight: 600; color: var(--muted); }
+}

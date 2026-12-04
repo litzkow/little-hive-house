@@ -87,13 +87,18 @@ function stripeLineItems(priced, base = siteUrl(), tax = false, lang = "en") {
   });
 }
 
-function sessionParams({ orderId, priced, email, tax = false, lang = "en" }) {
+/** How long a checkout stays open before it counts as left (3 Dec 2026): an hour, so the "your cart is waiting" email
+   goes out while the customer still remembers (Stripe's minimum is 30 minutes, its default 24 hours). */
+const CHECKOUT_OPEN_MIN = 60;
+function sessionParams({ orderId, priced, email, tax = false, lang = "en", marketing = false, now = Date.now(), recovery = true }) {
   const pt = lang === "pt";
   const base = siteUrl();
   const ship = priced.totals.ship;
   // design files only: nothing to ship (no address, no shipping line) and nothing to wait for (charged now)
   const digital = (priced.items || []).length > 0 && priced.items.every((it) => it.digital);
   const hold = chargeOnShip() && !digital;
+  let xmas = false;
+  try { const c = Delivery.christmas && Delivery.christmas(); xmas = !!(c && c.inTime); } catch (e) { xmas = false; }
   const p = {
     mode: "payment",
     line_items: stripeLineItems(priced, base, tax, lang),
@@ -101,7 +106,9 @@ function sessionParams({ orderId, priced, email, tax = false, lang = "en" }) {
     shipping_options: [{
       shipping_rate_data: {
         type: "fixed_amount", fixed_amount: { amount: ship, currency: "usd" },
-        display_name: pt ? (ship ? "Frete padrão" : "Frete grátis") : inLang(lang, ship ? "Standard shipping" : "Free shipping"),
+        // in Christmas season, while an order still makes it by Dec 24 (assets/delivery.js), the line says so (3 Dec 2026)
+        display_name: xmas ? (pt ? (ship ? "Frete padrão · chega antes do Natal" : "Frete grátis · chega antes do Natal") : inLang(lang, ship ? "Standard shipping · arrives before Christmas" : "Free shipping · arrives before Christmas"))
+          : pt ? (ship ? "Frete padrão" : "Frete grátis") : inLang(lang, ship ? "Standard shipping" : "Free shipping"),
         delivery_estimate: { minimum: { unit: "business_day", value: Delivery.MAKE[0] + Delivery.SHIP[0] }, maximum: { unit: "business_day", value: Delivery.MAKE[1] + 1 + Delivery.SHIP[1] } },
         ...(tax ? { tax_behavior: "exclusive", tax_code: TAX_SHIPPING } : {}),
       },
@@ -114,6 +121,14 @@ function sessionParams({ orderId, priced, email, tax = false, lang = "en" }) {
     ...(STRIPE_LOCALE[lang] ? { locale: STRIPE_LOCALE[lang] } : {}),
     success_url: `${base}/thank-you.html?order=${orderId}&session={CHECKOUT_SESSION_ID}`,
     cancel_url: `${base}/shop.html?checkout=canceled`,
+    // a checkout left open: after an hour Stripe closes it and gives a link that opens the same cart again on any phone
+    // or computer (30 days), for the reminder email. The email needs the customer's yes: asked on our cart (marketing)
+    // or, if not, by Stripe on its page.
+    ...(recovery ? {
+      expires_at: Math.floor(now / 1000) + CHECKOUT_OPEN_MIN * 60,
+      after_expiration: { recovery: { enabled: true, allow_promotion_codes: false } },
+      ...(marketing ? {} : { consent_collection: { promotions: "auto" } }),
+    } : {}),
   };
   if (tax) p.automatic_tax = { enabled: true };
   if (email) p.customer_email = email;
@@ -197,17 +212,26 @@ async function createCheckout(data, auth, rawRequest) {
   await ref.set(order);
   let session;
   let taxOn = taxWanted();
+  // the cart-recovery settings never stop a sale: if Stripe ever refuses them, the checkout opens without them
+  const open = async (tax) => {
+    const base = { orderId: ref.id, priced, email, tax, lang: order.lang, marketing: order.marketing === true };
+    try {
+      return await stripe.request("POST", "/checkout/sessions", sessionParams(base), { idempotencyKey: `checkout-${ref.id}${tax ? "" : "-notax"}` });
+    } catch (err) {
+      if (!/consent_collection|after_expiration|expires_at|recovery|promotions/i.test(String(err && err.message))) throw err;
+      console.warn("[checkout] cart recovery refused, opening without it:", err.message);
+      return stripe.request("POST", "/checkout/sessions", sessionParams({ ...base, recovery: false }), { idempotencyKey: `checkout-${ref.id}${tax ? "" : "-notax"}-plain` });
+    }
+  };
   try {
     try {
-      session = await stripe.request("POST", "/checkout/sessions", sessionParams({ orderId: ref.id, priced, email, tax: taxOn, lang: order.lang }),
-        { idempotencyKey: `checkout-${ref.id}${taxOn ? "" : "-notax"}` });
+      session = await open(taxOn);
     } catch (err) {
       if (!taxOn || !isTaxSetupError(err)) throw err;
       // Stripe Tax isn't switched on in the Stripe dashboard yet: take the order anyway, without tax, and tell the owners.
       console.warn("[checkout] Stripe Tax unavailable, continuing without tax:", err.message);
       taxOn = false;
-      session = await stripe.request("POST", "/checkout/sessions", sessionParams({ orderId: ref.id, priced, email, tax: false, lang: order.lang }),
-        { idempotencyKey: `checkout-${ref.id}-notax` });
+      session = await open(false);
     }
   } catch (err) {
     await ref.delete().catch(() => {});
@@ -278,7 +302,13 @@ async function findOrderIdForSession(session) {
   const q = session.payment_link
     ? await db.collection("orders").where("stripe.paymentLink", "==", session.payment_link).limit(1).get()
     : await db.collection("orders").where("stripe.sessionId", "==", session.id).limit(1).get();
-  return q.empty ? null : q.docs[0].id;
+  if (!q.empty) return q.docs[0].id;
+  // a checkout reopened from the "your cart is waiting" email (Stripe recovery): the order of the session it copies
+  if (session.recovered_from) {
+    const r = await db.collection("orders").where("stripe.sessionId", "==", session.recovered_from).limit(1).get();
+    if (!r.empty) return r.docs[0].id;
+  }
+  return null;
 }
 
 /**
@@ -443,4 +473,4 @@ async function trackOrder(data, auth, rawRequest) {
   return O.publicOrderView(doc.id, doc.data());
 }
 
-module.exports = { _checkPhotos: checkPhotos, chargeOnShip, HOLD_TEXT, captureBefore, TAX_GOODS, TAX_SHIPPING, taxWanted, isTaxSetupError, createCheckout, completeCheckout, orderBySession, trackOrder, retrieveSession, sessionParams, stripeLineItems, PHOTO_PATH, addressFromSession, feeFromSession };
+module.exports = { _checkPhotos: checkPhotos, _internal: { findOrderIdForSession }, chargeOnShip, HOLD_TEXT, captureBefore, TAX_GOODS, TAX_SHIPPING, taxWanted, isTaxSetupError, createCheckout, completeCheckout, orderBySession, trackOrder, retrieveSession, sessionParams, stripeLineItems, PHOTO_PATH, addressFromSession, feeFromSession };

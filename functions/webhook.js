@@ -26,12 +26,25 @@ async function onCompleted(obj) {
   return completeCheckout(session);
 }
 
+/** Someone who left several checkouts gets one reminder, not one per checkout: none if another order of theirs was
+   reminded in the last 3 days. */
+async function recentlyReminded(email, orderId) {
+  try {
+    const q = await deps.db().collection("orders").where("email", "==", email).limit(20).get();
+    const since = Date.now() - 3 * 864e5;
+    return q.docs.some((d) => d.id !== orderId && d.data().emails && d.data().emails.abandoned && Date.parse(d.data().emails.abandoned) > since);
+  } catch (e) { return false; }
+}
+
 async function onExpired(session) {
   const orderId = session.client_reference_id || (session.metadata && session.metadata.orderId);
   if (!orderId) return { skipped: "no order" };
   const db = deps.db();
   const ref = db.collection("orders").doc(orderId);
   let send = null;
+  const pre = await ref.get();
+  const guess = (pre.exists && pre.data().email) || ((session.customer_details && session.customer_details.email) || "").toLowerCase();
+  const reminded = guess ? await recentlyReminded(guess, orderId) : false;
   await db.runTransaction(async (tx) => {
     const snap = await tx.get(ref);
     if (!snap.exists) return;
@@ -39,14 +52,19 @@ async function onExpired(session) {
     if (o.status !== "pending") return;
     const at = nowIso();
     const email = o.email || ((session.customer_details && session.customer_details.email) || "").toLowerCase();
+    // the yes to emails: on our cart, or on Stripe's page (3 Dec 2026). Stripe only gives the email with that yes.
+    const ok = o.marketing === true || (session.consent && session.consent.promotions === "opt_in");
+    const recovery = (session.after_expiration && session.after_expiration.recovery) || {};
     const upd = { abandonedAt: o.abandonedAt || at, updatedAt: at };
-    if (email && o.marketing === true && !(o.emails && o.emails.abandoned)) {
+    if (recovery.url) upd.recovery = { url: recovery.url, expiresAt: recovery.expires_at ? new Date(recovery.expires_at * 1000).toISOString() : null };
+    if (email && ok) { upd.email = email; upd.marketing = true; }
+    if (email && ok && !(o.emails && o.emails.abandoned) && !reminded) {
       upd["emails.abandoned"] = at;
-      send = { id: orderId, order: { ...o, email } };
+      send = { id: orderId, order: { ...o, email }, url: recovery.url || "" };
     }
     tx.update(ref, upd);
   });
-  if (send) await mail.send({ to: send.order.email, kind: "abandoned_checkout", data: { order: O.emailOrder(send.id, send.order) } });
+  if (send) await mail.send({ to: send.order.email, kind: "abandoned_checkout", data: { order: O.emailOrder(send.id, send.order), checkoutUrl: send.url, step: 1 } });
   return { abandoned: true, emailed: !!send };
 }
 

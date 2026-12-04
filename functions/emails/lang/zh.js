@@ -43,6 +43,7 @@ const COL = {
 };
 const DATE_ONLY = new RegExp("^(about )?" + M + " \\d{1,2}([–-](" + M + " )?\\d{1,2})?(, \\d{4})?$");
 const P = [
+  [/^Finish by (.+) and it arrives before Christmas\.$/, (_, d) => "在 " + date(d) + " 前完成订单，就能在圣诞节前送达。"],
   [/^Here's everything that's coming your way, ordered (.+)\.$/, (_, d) => `这是要寄给你的所有东西，下单于 ${date(d)}。`],
   [/^Here's everything that's coming your way\.$/, "这是要寄给你的所有东西。"],
   [/^(\d+) magnets? coming your way\. We'll start making them by hand right away\.$/, "$1 个冰箱贴正在路上。我们马上开始手工制作。"],

@@ -73,6 +73,8 @@ var PATTERNS = [
   [/^One more (.+)$/, "하나 더: $1"],
   [/^Add (\d+) more magnets for (\d+)% off your whole order\.$/, function (_, k, p) { return "자석 " + k + "개만 더 담으면 전체 주문 " + off(p) + "."; }],
   [/^Order today and it arrives about (.+) in the US\.$/, function (_, d) { return "오늘 주문하면 미국 내 " + date(d) + "쯤 도착해요."; }],
+  [/^Order by (.+) for Christmas · Free US shipping over \$35$/, function (_, d) { return "크리스마스 전 도착: " + date(d) + " 까지 주문하세요" + " · " + "미국 내 $35 이상 주문 시 무료 배송"; }],
+  [/^In time for Christmas: order by (.+)\.$/, function (_, d) { return "크리스마스 전 도착: " + date(d) + " 까지 주문하세요."; }],
   [/^Custom photo magnets$/, "맞춤 사진 자석"],
   [/^(.+) added to cart$/, function (_, x) { return "장바구니에 담았어요: " + tr(x); }],
   [/^Your (\d+) magnets are in the cart$/, "자석 $1개를 장바구니에 담았어요"],

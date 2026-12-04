@@ -9,6 +9,24 @@ window.LHH_LOCALE = { en: 'en-US', es: 'es-US', pt: 'pt-BR', zh: 'zh-CN', fil: '
   var ETA = '';
   try { if (window.LHHDelivery) ETA = LHHDelivery.arrival(); } catch (e) { ETA = ''; }
   if (ETA) document.querySelectorAll('[data-eta]').forEach(function (el) { el.textContent = 'about ' + ETA; });
+  /* Christmas (3 Dec 2026): the last day to order for Christmas, on the top strip, under every arrival date and in the
+     cart; after it, the strip says orders arrive after Christmas. Only from Nov 15 to Dec 25 (assets/delivery.js). */
+  var XMAS = null;
+  try { if (window.LHHDelivery && LHHDelivery.christmas) XMAS = LHHDelivery.christmas(); } catch (e) { XMAS = null; }
+  var XMAS_LINE = XMAS && XMAS.inTime ? 'In time for Christmas: order by ' + XMAS.label + '.' : '';
+  if (XMAS) {
+    var s1 = document.querySelector('.strip .s1');
+    if (s1) s1.textContent = XMAS.inTime ? 'Order by ' + XMAS.label + ' for Christmas · Free US shipping over $35' : 'Orders placed now arrive after Christmas · Free US shipping over $35';
+    if (XMAS_LINE) document.querySelectorAll('.pdp-eta, .qv-eta').forEach(function (el) {
+      var x = document.createElement(el.tagName === 'LI' ? 'li' : 'p'); x.className = 'xmas-note'; x.textContent = XMAS_LINE;
+      el.parentNode.insertBefore(x, el.nextSibling);
+    });
+  }
+  /* the shipping price next to every product's price, so it never comes as a surprise (3 Dec 2026) */
+  document.querySelectorAll('.pdp-price, .qv-info > .price').forEach(function (el) {
+    var x = document.createElement('p'); x.className = 'ship-line'; x.textContent = 'Shipping $5.49 in the US, free over $35.';
+    el.parentNode.insertBefore(x, el.nextSibling);
+  });
   var KEY = 'lhh-cart';
   /* ---- problems customers hit, sent to the shop (functions/clientlog.js) so the owners hear about them right away ----
      No personal data: the kind of problem, the message, the page and the browser. At most 6 reports per page. */
@@ -313,6 +331,9 @@ window.LHH_LOCALE = { en: 'en-US', es: 'es-US', pt: 'pt-BR', zh: 'zh-CN', fil: '
     if (other) txt.push(ETA ? 'Order today and it arrives about ' + ETA + ' in the US.' : 'Made by hand in 1–2 business days, then 2–5 days in the mail.');
     if (pkg) txt.push('Big orders ship 3–5 business days after you approve the proof.');
     en.appendChild(document.createTextNode(txt.join(' ') + ' '));
+    var xn = $('xmas-cart');
+    if (!xn && XMAS_LINE) { xn = document.createElement('p'); xn.id = 'xmas-cart'; xn.className = 'ship-note xmas-note'; en.parentNode.insertBefore(xn, en.nextSibling); }
+    if (xn) { xn.textContent = XMAS_LINE; xn.hidden = !(XMAS_LINE && other); }
     var a = document.createElement('a'); a.href = ROOT + 'shipping.html'; a.textContent = 'Shipping details';
     en.appendChild(a);
   }

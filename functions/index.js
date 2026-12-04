@@ -170,6 +170,7 @@ exports.trackShipments = onSchedule({ region: REGION, schedule: "every 2 hours",
   await payments().checkHolds().catch((err) => console.warn("[checkHolds] failed", err.message));
   await scheduled().backfillFees().catch((err) => console.warn("[backfillFees] failed", err.message));
   await returns().checkReturns().catch((err) => console.warn("[checkReturns] failed", err.message));
+  await scheduled().cartReminders().catch((err) => console.warn("[cartReminders] failed", err.message));
 });
 
 /* ---------- every 3 hours: the 28-day visits report stays fresh (analytics.js warm) ---------- */

@@ -37,6 +37,7 @@ const COL = {
 };
 const DATE_ONLY = new RegExp("^(about )?" + M + " \\d{1,2}([–-](" + M + " )?\\d{1,2})?(, \\d{4})?$");
 const P = [
+  [/^Finish by (.+) and it arrives before Christmas\.$/, (_, d) => "Si terminas antes del " + date(d) + ", llega antes de Navidad."],
   [/^Here's everything that's coming your way, ordered (.+)\.$/, (_, d) => `Aquí está todo lo que va en camino, pedido el ${date(d)}.`],
   [/^Here's everything that's coming your way\.$/, "Aquí está todo lo que va en camino."],
   [/^(\d+) magnets? coming your way\. We'll start making them by hand right away\.$/, (_, n) => `${pl(n, "imán", "imanes")} en camino. Empezamos a hacerlos a mano ahora mismo.`],
