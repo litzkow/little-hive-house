@@ -45,17 +45,21 @@ const sitePrice = () => Number(CATALOG().designPrice) || 5;
 /** "01 Grand Canyon" -> "Grand Canyon". */
 const plain = (o) => String(o).replace(/\s*·\s*$/, "").replace(/\s*·\s*/g, " ").replace(/^\s*\d+\s+/, "").replace(/\s+/g, " ").trim();
 const optionLabel = (o) => String(o).replace(/\s*·\s*$/, "").replace(/\s+/g, " ").trim();
+/* Words Amazon turns down (4 Dec 2026): "Moby-Dick" as a Style ("'dick' is not a valid value"), and "Satnam" in the
+   search terms (a trademark there). The Style gets a name Amazon accepts; the tag is left out of the search terms. */
+const styleSafe = (s) => String(s).replace(/moby[\s-]*dick/gi, "Moby, the White Whale");
+const BLOCKED_TAGS = /\bsatnam\b/i;
 
 /** The designs of a collection that go on Amazon, with their SKU number (the same as Etsy's and TikTok's). */
 function rows(l) {
   const v = l.variations[0], w = l.variations[1];
   const designs = l.designs || [];
-  if (!w) return v.options.map((o, i) => ({ n: i + 1, slug: designs[i], name: plain(o), style: optionLabel(o) }));
+  if (!w) return v.options.map((o, i) => ({ n: i + 1, slug: designs[i], name: plain(o), style: styleSafe(optionLabel(o)) }));
   const out = [];
   v.options.forEach((o, i) => w.options.forEach((lang, j) => {
     if (!AMAZON.faithLanguages.includes(optionLabel(lang))) return;
     const n = i * w.options.length + j + 1;
-    out.push({ n, slug: designs[n - 1], name: plain(o), lang: optionLabel(lang), style: `${optionLabel(o)}, ${optionLabel(lang)}` });
+    out.push({ n, slug: designs[n - 1], name: plain(o), lang: optionLabel(lang), style: styleSafe(`${optionLabel(o)}, ${optionLabel(lang)}`) });
   }));
   return out;
 }
@@ -99,7 +103,7 @@ function bullets(l) {
 /** Search words: the Etsy tags, under Amazon's 250 bytes. */
 function keywords(l) {
   let out = "";
-  for (const t of l.tags || []) { const next = out ? `${out} ${t}` : t; if (Buffer.byteLength(next) > 249) break; out = next; }
+  for (const t of (l.tags || []).filter((x) => !BLOCKED_TAGS.test(x))) { const next = out ? `${out} ${t}` : t; if (Buffer.byteLength(next) > 249) break; out = next; }
   return out;
 }
 
