@@ -101,6 +101,39 @@ function bullets(l) {
   ].map((s) => s.slice(0, 700));
 }
 /** Search words: the Etsy tags, under Amazon's 250 bytes. */
+/** One design's own search terms (4 Dec 2026): its name, where it is (amazon-keywords.json), the language for Faith,
+    "souvenir" for places, then the collection's tags, each word once, inside Amazon's 249 bytes. */
+const KW = () => require("./amazon-keywords.json");
+const TRAVEL = new Set(["places", "world", "ink-cities", "city-sketches"]);
+function childKeywords(l, r) {
+  const seen = new Set(), out = [];
+  const add = (text) => {
+    for (const w of String(text || "").toLowerCase().replace(/[,.;:!?"()]/g, " ").split(/\s+/)) {
+      if (!w || seen.has(w) || BLOCKED_TAGS.test(w)) continue;
+      if (Buffer.byteLength([...out, w].join(" ")) > 249) return false;
+      seen.add(w); out.push(w);
+    }
+    return true;
+  };
+  add(r.name);
+  add((KW().where || {})[r.name]);
+  if (r.lang) add(r.lang);
+  if (TRAVEL.has(l.id) || /places|cities|travel/i.test(l.section || "")) add("souvenir travel gift");
+  // the collection's tags, minus the ones about another design (a Grand Canyon magnet isn't "new york magnet") or
+  // another language (a Portuguese verse isn't "spanish")
+  const mine = r.name.toLowerCase();
+  const others = [...new Set(rows(l).map((x) => x.name.toLowerCase()).filter((n) => n.length > 3 && !mine.includes(n) && !n.includes(mine)))];
+  const langs = ["english", "spanish", "portuguese"].filter((x) => !r.lang || x !== r.lang.toLowerCase());
+  const fits = (t) => {
+    const tt = t.toLowerCase();
+    if (BLOCKED_TAGS.test(tt)) return false;
+    if (others.some((n) => tt.includes(n))) return false;
+    if (r.lang && langs.some((x) => tt.includes(x))) return false;
+    return true;
+  };
+  for (const t of (l.tags || []).filter(fits)) if (!add(t)) break;
+  return out.join(" ");
+}
 function keywords(l) {
   let out = "";
   for (const t of (l.tags || []).filter((x) => !BLOCKED_TAGS.test(x))) { const next = out ? `${out} ${t}` : t; if (Buffer.byteLength(next) > 249) break; out = next; }
@@ -172,6 +205,7 @@ function childBody(l, r) {
       parentage_level: val("child"),
       child_parent_sku_relationship: [{ child_relationship_type: "variation", parent_sku: l.id, marketplace_id: MP() }],
       style: lang(r.style),
+      generic_keyword: lang(childKeywords(l, r)),
       model_name: lang(r.name.slice(0, 160)),
       model_number: val(`${l.id}-${r.n}`),
       part_number: val(`${l.id}-${r.n}`),
@@ -360,4 +394,4 @@ async function status() {
   };
 }
 
-module.exports = { send, refresh, refreshPending, status, enqueue, work, setPause, _internal: { isReview, fixReview, price, rows, childTitle, parentTitle, description, bullets, keywords, bodies, childBody, parentBody, collectionImgs, AMAZON } };
+module.exports = { send, refresh, refreshPending, status, enqueue, work, setPause, _internal: { childKeywords, isReview, fixReview, price, rows, childTitle, parentTitle, description, bullets, keywords, bodies, childBody, parentBody, collectionImgs, AMAZON } };
