@@ -150,6 +150,10 @@ jobs:
         if: inputs.task == 'reprint'
         uses: actions/upload-artifact@v4
         with: { name: reprint, path: handoff/, retention-days: 1 }
+      - name: "Stripe: Apple Pay, Google Pay e Link no pagamento (value = on para ligar)"
+        if: inputs.task == 'stripe-wallets'
+        env: { VALUE: "${{ inputs.value }}", STRIPE_SECRET_KEY: "${{ secrets.STRIPE_SECRET_KEY }}" }
+        run: node tools/maint/stripe-wallets.js
       - name: "Anúncios: nova estratégia em rodízio (value = posts que nunca devem ser impulsionados)"
         if: inputs.task == 'ads-tune'
         env: { NEVER: "${{ inputs.value }}", GCLOUD_PROJECT: "${{ vars.FIREBASE_PROJECT || 'little-hive-house' }}" }
@@ -376,7 +380,7 @@ jobs:
             ads-next-reel) node tools/maint/ads-next-reel.js ;;
             ads-check-ad) node tools/maint/ads-check-ad.js ;;
             check-ads) echo "(feito nos passos acima)" ;;
-            client-errors|fix-crops|autocrop-check|check-order|check-shippo|check-analytics|addon-allow|batch-check|reprint|ads-state|ads-tune) echo "(done in its own steps above)" ;;
+            client-errors|fix-crops|autocrop-check|check-order|check-shippo|check-analytics|addon-allow|batch-check|reprint|ads-state|ads-tune|stripe-wallets) echo "(done in its own steps above)" ;;
             *) echo "::error::Unknown task ${{ inputs.task }}"; exit 1 ;;
           esac
 
