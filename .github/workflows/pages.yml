@@ -1,0 +1,58 @@
+# Publica o site (littlehivehouse.com, com o Hive Admin) no GitHub Pages.
+# Antes (até 4 dez 2026) o GitHub publicava a pasta inteira sozinho ("pages-build-deployment"): 7,6 GB, quase tudo os
+# originais dos desenhos em designs/ (4,6 GB de SVG que o site nunca abre). Isso levava uns 10 minutos, o limite do
+# GitHub, e as publicações começaram a falhar por tempo. Aqui só vai o que o site usa, e o prazo é maior.
+# Para funcionar: Settings → Pages → Build and deployment → Source: "GitHub Actions" (uma vez).
+name: Publicar o site
+
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - "designs/**"
+      - "tools/**"
+      - "functions/**"
+      - "*.md"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# uma publicação por vez; se chegarem várias mudanças, só a mais nova espera (nenhuma é cortada no meio)
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - name: Baixar só o que o site usa
+        uses: actions/checkout@v4
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/designs/
+            !/tools/
+            !/functions/
+      - name: Tirar o que não é do site
+        run: |
+          rm -rf designs tools functions node_modules
+          rm -f README.md SETUP.md firebase.json .firebaserc firestore.rules firestore.indexes.json storage.rules
+          du -sh . --exclude=.git
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+      - name: Publicar
+        id: deploy
+        uses: actions/deploy-pages@v4
+        with:
+          timeout: 2400000
