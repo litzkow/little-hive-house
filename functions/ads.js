@@ -1169,4 +1169,4 @@ async function adminAds(data, auth) {
 }
 
 module.exports = { adminAds, run, plan, stalePost, season, dailyAllowed, capOf, extraOf, EXTRAS, boostNextReel, originOf, orderSales, monthTotals, etsyAdvice, tiktokPlan, PROMOTE_MIN, cleanConfig, plannedDaily, dayKey, dayStartSec, addDays, landing, minFromError, DEFAULTS,
-  _internal: { graph, version: () => META_VERSION(), audience, themesOf, THEMES, AUDIENCE_V, withTargeting, pageFor, landing, boost, recentPosts, metaDays, etsyDays, siteDays, syncReports, setPause: (ms) => { PAUSE_MS = ms; } } };
+  _internal: { graph, version: () => META_VERSION(), audience, themesOf, THEMES, AUDIENCE_V, withTargeting, pageFor, landing, boost, setStatus, recentPosts, metaDays, etsyDays, siteDays, syncReports, setPause: (ms) => { PAUSE_MS = ms; } } };
