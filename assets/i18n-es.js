@@ -77,6 +77,7 @@ var PATTERNS = [
   [/^Order today and it arrives about (.+) in the US\.$/, function (_, d) { return "Si pides hoy, llega alrededor del " + date(d) + " en EE. UU."; }],
   [/^Order by (.+) for Christmas · Free US shipping over \$35$/, function (_, d) { return "Pide antes del " + date(d) + " " + "para que llegue en Navidad" + " · " + "Envío gratis en EE. UU. en pedidos de más de $35"; }],
   [/^In time for Christmas: order by (.+)\.$/, function (_, d) { return "Llega antes de Navidad: pide antes del " + date(d) + "."; }],
+  [/^\$(\d+(?:\.\d\d)?) each$/, function (_, p) { return "$" + p + " cada uno"; }],
   [/^Custom photo magnets$/, "Imanes con foto personalizados"],
   [/^(.+) added to cart$/, function (_, x) { return tr(x) + " en el carrito"; }],
   [/^Your (\d+) magnets are in the cart$/, "Tus $1 imanes están en el carrito"],

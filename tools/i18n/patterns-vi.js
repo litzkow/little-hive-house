@@ -68,6 +68,7 @@ var PATTERNS = [
   [/^Order today and it arrives about (.+) in the US\.$/, function (_, d) { return "Đặt hôm nay, hàng đến khoảng " + date(d) + " ở Mỹ."; }],
   [/^Order by (.+) for Christmas · Free US shipping over \$35$/, function (_, d) { return "Đặt trước " + date(d) + " " + "để kịp Giáng Sinh" + " · " + "Miễn phí giao hàng ở Mỹ cho đơn trên $35"; }],
   [/^In time for Christmas: order by (.+)\.$/, function (_, d) { return "Kịp Giáng Sinh: đặt trước " + date(d) + "."; }],
+  [/^\$(\d+(?:\.\d\d)?) each$/, function (_, p) { return "$" + p + " mỗi cái"; }],
   [/^Custom photo magnets$/, "Nam châm ảnh theo yêu cầu"],
   [/^(.+) added to cart$/, function (_, x) { return "Đã thêm vào giỏ: " + tr(x); }],
   [/^Your (\d+) magnets are in the cart$/, "$1 nam châm của bạn đã vào giỏ"],

@@ -27,6 +27,18 @@ window.LHH_LOCALE = { en: 'en-US', es: 'es-US', pt: 'pt-BR', zh: 'zh-CN', fil: '
     var x = document.createElement('p'); x.className = 'ship-line'; x.textContent = 'Shipping $5.49 in the US, free over $35.';
     el.parentNode.insertBefore(x, el.nextSibling);
   });
+  /* the price of one magnet in each pack, so the bigger packs show what they save (3 Dec 2026) */
+  document.querySelectorAll('.pack input[data-price]').forEach(function (inp) {
+    var n = parseInt(inp.value, 10), p = parseFloat(inp.getAttribute('data-price')), lb = inp.nextElementSibling;
+    if (!(n > 1) || !(p > 0) || !lb || lb.querySelector('.each')) return;
+    var x = document.createElement('em'); x.className = 'each'; x.textContent = '$' + (p / n).toFixed(2) + ' each';
+    lb.appendChild(x);
+  });
+  document.querySelectorAll('.deal').forEach(function (el) {
+    if (el.classList.contains('alt') || !/\b3\b[^$]*\$12$/.test(el.textContent.trim()) || el.nextElementSibling && el.nextElementSibling.classList.contains('deal-each')) return;
+    var x = document.createElement('span'); x.className = 'deal deal-each'; x.textContent = '$4 each';
+    el.parentNode.insertBefore(x, el.nextSibling);
+  });
   var KEY = 'lhh-cart';
   /* ---- problems customers hit, sent to the shop (functions/clientlog.js) so the owners hear about them right away ----
      No personal data: the kind of problem, the message, the page and the browser. At most 6 reports per page. */

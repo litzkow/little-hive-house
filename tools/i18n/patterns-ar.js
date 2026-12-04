@@ -93,6 +93,7 @@ var PATTERNS = [
   [/^Order today and it arrives about (.+) in the US\.$/, function (_, d) { return "اطلب اليوم ويصلك داخل أمريكا نحو " + date(d) + "."; }],
   [/^Order by (.+) for Christmas · Free US shipping over \$35$/, function (_, d) { return "اطلب قبل " + date(d) + " " + "ليصلك قبل عيد الميلاد" + " · " + "شحن مجاني داخل أمريكا للطلبات فوق $35"; }],
   [/^In time for Christmas: order by (.+)\.$/, function (_, d) { return "يصل قبل عيد الميلاد: اطلب قبل " + date(d) + "."; }],
+  [/^\$(\d+(?:\.\d\d)?) each$/, function (_, p) { return "$" + p + " للقطعة"; }],
   [/^Custom photo magnets$/, "مغناطيسات صور مخصّصة"],
   [/^(.+) added to cart$/, function (_, x) { return "أُضيف إلى السلة: " + iso(tr(x)); }],
   [/^Your (\d+) magnets are in the cart$/, function (_, n) { return "في سلتك الآن: " + mag(n); }],

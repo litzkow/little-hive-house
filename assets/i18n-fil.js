@@ -68,6 +68,7 @@ var PATTERNS = [
   [/^Order today and it arrives about (.+) in the US\.$/, function (_, d) { return "Umorder ngayon at darating ito bandang " + date(d) + " sa US."; }],
   [/^Order by (.+) for Christmas · Free US shipping over \$35$/, function (_, d) { return "Umorder bago ang " + date(d) + " " + "para umabot sa Pasko" + " · " + "Libreng shipping sa US kapag lampas $35"; }],
   [/^In time for Christmas: order by (.+)\.$/, function (_, d) { return "Aabot bago mag-Pasko: umorder bago ang " + date(d) + "."; }],
+  [/^\$(\d+(?:\.\d\d)?) each$/, function (_, p) { return "$" + p + " bawat isa"; }],
   [/^Custom photo magnets$/, "Custom na photo magnets"],
   [/^(.+) added to cart$/, function (_, x) { return "Naidagdag sa cart: " + tr(x); }],
   [/^Your (\d+) magnets are in the cart$/, "Nasa cart na ang $1 magnet mo"],

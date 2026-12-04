@@ -72,6 +72,7 @@ var PATTERNS = [
   [/^Order today and it arrives about (.+) in the US\.$/, function (_, d) { return "今天下单，美国境内预计 " + date(d) + " 左右送达。"; }],
   [/^Order by (.+) for Christmas · Free US shipping over \$35$/, function (_, d) { return "圣诞节前送达：请在 " + date(d) + " 前下单" + " · " + "美国境内订单满 $35 免运费"; }],
   [/^In time for Christmas: order by (.+)\.$/, function (_, d) { return "圣诞节前送达：请在 " + date(d) + " 前下单。"; }],
+  [/^\$(\d+(?:\.\d\d)?) each$/, function (_, p) { return "每个 $" + p; }],
   [/^Custom photo magnets$/, "定制照片冰箱贴"],
   [/^(.+) added to cart$/, function (_, x) { return tr(x) + " 已加入购物车"; }],
   [/^Your (\d+) magnets are in the cart$/, "你的 $1 个冰箱贴已加入购物车"],

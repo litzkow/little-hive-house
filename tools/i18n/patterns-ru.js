@@ -83,6 +83,7 @@ var PATTERNS = [
   [/^Order today and it arrives about (.+) in the US\.$/, function (_, d) { return "Закажите сегодня, и по США он придёт примерно " + date(d) + "."; }],
   [/^Order by (.+) for Christmas · Free US shipping over \$35$/, function (_, d) { return "Закажите до " + date(d) + " " + "— успеем к Рождеству" + " · " + "Бесплатная доставка по США от $35"; }],
   [/^In time for Christmas: order by (.+)\.$/, function (_, d) { return "Успеем к Рождеству: закажите до " + date(d) + "."; }],
+  [/^\$(\d+(?:\.\d\d)?) each$/, function (_, p) { return "$" + p + " за штуку"; }],
   [/^Custom photo magnets$/, "Фотомагниты на заказ"],
   [/^(.+) added to cart$/, function (_, x) { return "Добавлено в корзину: " + tr(x); }],
   [/^Your (\d+) magnets are in the cart$/, function (_, n) { return "В корзине " + mag(n); }],
