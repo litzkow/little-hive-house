@@ -1,0 +1,35 @@
+"use strict";
+/* 4 Dec 2026: what Etsy and TikTok Shop let us read about visits (read-only, no customer data): Etsy listing views and
+   favorites; TikTok Shop's permissions and its analytics endpoints. Run by maint.yml (task market-probe). */
+process.env.SITE_URL = process.env.SITE_URL || "https://littlehivehouse.com";
+const { Firestore } = require("@google-cloud/firestore");
+require("../../functions/deps").set({ db: new Firestore({ projectId: process.env.PROJECT || "little-hive-house", ignoreUndefinedProperties: true }) });
+const say = (s) => console.log(`::warning title=market::${String(s).replace(/\n/g, " ").slice(0, 950)}`);
+(async () => {
+  try {
+    const E = require("../../functions/etsy")._internal;
+    const a = await E.readAuth();
+    let views = 0, favs = 0, n = 0; const top = [];
+    for (let off = 0; off < 1000; off += 100) {
+      const j = await E.call("GET", `/shops/${a.shopId}/listings/active?limit=100&offset=${off}`);
+      const r = (j && j.results) || [];
+      r.forEach((l) => { n++; views += Number(l.views) || 0; favs += Number(l.num_favorers) || 0; top.push([Number(l.views) || 0, String(l.title).slice(0, 50)]); });
+      if (r.length < 100) break;
+    }
+    top.sort((x, y) => y[0] - x[0]);
+    say(`etsy: ${n} anúncios ativos · ${views} visualizações no total · ${favs} favoritos · mais vistos: ${top.slice(0, 5).map((t) => `${t[0]} ${t[1]}`).join(" | ")}`);
+  } catch (e) { say(`etsy: ERRO ${e.message}`); }
+  try {
+    const T = require("../../functions/tiktok")._internal;
+    const a = (await T.readAuth()) || {};
+    say(`tiktok permissões: ${(a.scopes || []).join(", ")}`);
+    const end = new Date().toISOString().slice(0, 10), start = new Date(Date.now() - 27 * 86400000).toISOString().slice(0, 10);
+    for (const [label, path, query] of [
+      ["shop", "/analytics/202405/shop/performance", { start_date_ge: start, end_date_lt: end, granularity: "ALL", currency: "USD" }],
+      ["products", "/analytics/202405/shop_products/performance", { start_date_ge: start, end_date_lt: end, page_size: 10, currency: "USD" }],
+    ]) {
+      try { const d = await T.call("GET", path, { query }); say(`tiktok ${label}: ${JSON.stringify(d).slice(0, 900)}`); }
+      catch (e) { say(`tiktok ${label}: ERRO ${e.message.slice(0, 300)}`); }
+    }
+  } catch (e) { say(`tiktok: ERRO ${e.message}`); }
+})();
