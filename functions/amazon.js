@@ -72,7 +72,8 @@ async function status() {
   };
 }
 
-const clean = (s, max) => String(s || "").trim().slice(0, max);
+// copied on a phone, keys often come with spaces, line breaks or invisible characters: none belong in them
+const clean = (s, max) => String(s || "").replace(/[\s\u200B-\u200D\uFEFF]/g, "").slice(0, max);
 
 /** The keys pasted on the page: checked with Amazon (a token, then the shop's marketplaces) before they are kept. */
 async function connect(data) {
@@ -82,7 +83,8 @@ async function connect(data) {
   };
   if (!/^amzn1\.application-oa2-client\./.test(auth.clientId)) fail("invalid-argument", "That isn't the app's Client identifier (it starts with amzn1.application-oa2-client.).");
   if (auth.clientSecret.length < 20) fail("invalid-argument", "Paste the app's Client secret too.");
-  if (!/^Atzr\|/.test(auth.refreshToken)) fail("invalid-argument", "That isn't the refresh token from “Authorize app” (it starts with Atzr|).");
+  if (auth.refreshToken.length < 20) fail("invalid-argument", "That isn't the refresh token from “Authorize app” (it starts with Atzr|).");
+  // anything else is for Amazon to judge: its answer says what's wrong
   const t = await lwa(auth);
   await col().doc("auth").set({ ...auth, ...t, at: nowIso() });
   try {

@@ -15,7 +15,7 @@
     if (/refresh token/.test(msg)) return T(msg, 'Isso não é o refresh token do “Authorize app” (começa com Atzr|).');
     return h.friendlyError(e);
   }
-  var st = { data: null, loading: false, err: '', busy: false };
+  var st = { data: null, loading: false, err: '', busy: false, form: {} };
   function load() {
     if (st.loading) return;
     st.loading = true;
@@ -34,9 +34,9 @@
       '<li>' + T('Tap Connect. The keys stay on the shop’s server and are never shown again; don’t send them in chats or emails.',
         'Toque em Conectar. As chaves ficam no servidor da loja e não aparecem de novo; não mande em chat nem e-mail.') + '</li></ol>' +
       '<form id="az-form" class="stack" autocomplete="off">' +
-      '<label class="field"><span>Client identifier</span><input class="input" name="clientId" autocomplete="off" autocapitalize="off" spellcheck="false"></label>' +
-      '<label class="field"><span>Client secret</span><input class="input" name="clientSecret" type="password" autocomplete="off" autocapitalize="off" spellcheck="false"></label>' +
-      '<label class="field"><span>Refresh token</span><textarea class="input" name="refreshToken" rows="3" autocomplete="off" autocapitalize="off" spellcheck="false"></textarea></label>' +
+      '<label class="field"><span>Client identifier</span><input class="input" name="clientId" autocomplete="off" autocapitalize="off" spellcheck="false" value="' + esc(st.form.clientId || '') + '"></label>' +
+      '<label class="field"><span>Client secret</span><input class="input" name="clientSecret" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" value="' + esc(st.form.clientSecret || '') + '"></label>' +
+      '<label class="field"><span>Refresh token</span><textarea class="input" name="refreshToken" rows="3" autocomplete="off" autocapitalize="off" spellcheck="false">' + esc(st.form.refreshToken || '') + '</textarea></label>' +
       '<p><button class="btn btn-honey" type="button" data-act="amazonConnect"' + (st.busy ? ' disabled' : '') + '>' + (st.busy ? T('Checking with Amazon…', 'Conferindo com a Amazon…') : T('Connect', 'Conectar')) + '</button></p>' +
       '</form></section>';
   }
@@ -61,9 +61,10 @@
   ACT.amazonConnect = function () {
     var f = document.getElementById('az-form'); if (!f) return;
     var v = { clientId: f.clientId.value, clientSecret: f.clientSecret.value, refreshToken: f.refreshToken.value };
+    st.form = v;   /* a refusal keeps what was pasted, to fix only the wrong box */
     st.busy = true; st.err = ''; h.route();
     h.call('adminAmazon', { action: 'connect', clientId: v.clientId, clientSecret: v.clientSecret, refreshToken: v.refreshToken })
-      .then(function (d) { st.data = d; h.toast(T('Amazon connected.', 'Amazon conectada.')); })
+      .then(function (d) { st.data = d; st.form = {}; h.toast(T('Amazon connected.', 'Amazon conectada.')); })
       .catch(function (e) { h.toast(errText(e), true); })
       .then(function () { st.busy = false; h.route(); });
   };

@@ -35,5 +35,9 @@ test("connect: wrong keys are refused and nothing is kept", async () => {
   await assert.rejects(M.adminAmazon({ action: "connect", ...KEYS }, ADMIN), /Client authentication failed/);
   assert.equal(db.get("amazon/auth"), undefined);
   await assert.rejects(M.adminAmazon({ action: "connect", ...KEYS, refreshToken: "nope" }, ADMIN), /refresh token/);
+  // copied on a phone: spaces and line breaks don't matter
+  const ok2 = setup((url) => (url.includes("auth/o2/token") ? ok({ access_token: "Atza|t" }) : ok({ payload: [] })));
+  await ok2.M.adminAmazon({ action: "connect", ...KEYS, refreshToken: " " + KEYS.refreshToken.slice(0, 20) + "\n" + KEYS.refreshToken.slice(20) + " \u200B" }, ADMIN);
+  assert.equal(ok2.db.get("amazon/auth").refreshToken, KEYS.refreshToken);
   await assert.rejects(M.adminAmazon({ action: "status" }, { uid: "x", token: {} }));
 });
