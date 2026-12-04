@@ -588,3 +588,37 @@ test("TikTok Promote: its month is daily x days, in runs of $3; logged ahead it 
   await assert.rejects(A.adminAds({ action: "tiktokPromote", days: 9, daily: 3 }, ADMIN), /1 to 7 days/);
   assert.ok(v.tiktok && v.tiktok.sales && v.tiktok.sales.orders === 0);
 });
+
+test("plan: rotation — the post longest on the air past rotateDays gives its place (owners' too), one a day, to another subject", () => {
+  const { A } = setup();
+  const now = Date.parse("2026-12-04T12:00:00Z"), d = (n) => new Date(now - n * 86400000).toISOString();
+  const R = { ...RULES, maxPosts: 3, rotateDays: 4 };
+  const boosts = [
+    { id: "pack", spend: 41, clicks: 324, carts: 2, revenue: 0, owner: true, startedAt: d(15), caption: "Packing this order with love" },
+    { id: "xmas", spend: 2, clicks: 9, revenue: 0, startedAt: d(5), caption: "Santa, but make it a fridge magnet. Christmas" },
+    { id: "new1", spend: 1, clicks: 3, revenue: 0, startedAt: d(1), caption: "Brasil collection heritage" },
+  ];
+  const posts = [{ id: "xmas2", caption: "Christmas collection is here" }, { id: "photos", caption: "From your camera roll to your fridge: your photo" }];
+  const p = A.plan({ boosts, allowed: 4, posts, rules: R, capReached: false, auto: true, now });
+  assert.deepEqual(p.pause, [{ id: "pack", why: "rotate" }], "only the oldest, one a day");
+  assert.deepEqual(p.start.map((s) => s.id), ["photos"], "a subject not on the air goes first");
+  // one that sold stays twice as long
+  const q = A.plan({ boosts: [{ ...boosts[1], revenue: 20 }], allowed: 4, posts, rules: R, capReached: false, auto: true, now });
+  assert.deepEqual(q.pause, []);
+  // the owners' "never" comes off at once
+  const n = A.plan({ boosts: [{ ...boosts[2], never: true }], allowed: 4, posts: [], rules: R, capReached: false, auto: true, now });
+  assert.deepEqual(n.pause, [{ id: "new1", why: "never" }]);
+  // with nothing else to show, nothing rotates
+  const z = A.plan({ boosts: [boosts[0]], allowed: 4, posts: [], rules: R, capReached: false, auto: true, now });
+  assert.deepEqual(z.pause, []);
+});
+
+test("stalePost: sales, holidays and deadlines stop two days after they came out; posts about the owners never", () => {
+  const { A } = setup();
+  const now = Date.parse("2026-12-04T12:00:00Z");
+  assert.equal(A.stalePost({ caption: "Black Friday is here 20% off", at: "2026-11-27T10:00:00Z" }, now), true);
+  assert.equal(A.stalePost({ caption: "Cyber Monday: last day of our sale", at: "2026-12-03T20:00:00Z" }, now), false);
+  assert.equal(A.stalePost({ caption: "Happy Thanksgiving from our hive", at: "2026-11-26T10:00:00Z" }, now), true);
+  assert.equal(A.stalePost({ caption: "Meet the makers behind Little Hive House", at: "2026-12-03T10:00:00Z" }, now), true);
+  assert.equal(A.stalePost({ caption: "Santa, but make it a fridge magnet", at: "2026-11-01T10:00:00Z" }, now), false);
+});

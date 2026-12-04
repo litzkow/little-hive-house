@@ -40,7 +40,7 @@ const DEFAULTS = {
   monthCap: 200,
   auto: true,
   channels: { meta: { on: true, daily: 4 }, etsy: { on: true, daily: 2 }, google: { on: false, daily: 0 }, tiktok: { on: false, daily: 0 }, amazon: { on: false, daily: 0 } },
-  rules: { perPost: 2, maxPosts: 3, maxPerPost: 5, stopAfter: 8, growRoas: 3, postDays: 90, holiday: true },
+  rules: { perPost: 2, maxPosts: 3, maxPerPost: 5, stopAfter: 8, growRoas: 3, postDays: 90, holiday: true, rotateDays: 4 },
 };
 /* Platform floors the app enforces (Meta and Etsy: $1 a day). TikTok's is an average ($1 a day = $30 a month), spent in
    Promote runs of at least PROMOTE_MIN a day. */
@@ -83,6 +83,8 @@ function cleanConfig(c) {
     growRoas: r2(clamp(num(x.growRoas != null ? x.growRoas : R.growRoas), 1, 50)),
     postDays: Math.round(clamp(num(x.postDays != null ? x.postDays : R.postDays), 7, 365)),
     holiday: x.holiday !== false,
+    // rotation (3 Dec 2026): each post stays this many days, then gives its place to another (twice as long if it sold)
+    rotateDays: Math.round(clamp(num(x.rotateDays != null ? x.rotateDays : R.rotateDays), 1, 30)),
   };
   if (out.rules.maxPerPost < out.rules.perPost) out.rules.maxPerPost = out.rules.perPost;
   ["capAt", "capBy"].forEach((k) => { if (c[k]) out[k] = String(c[k]); });
@@ -204,6 +206,16 @@ async function recentPosts(meta, rules, { insights = true } = {}) {
   return list.sort((a, b) => (b.type === "reel") - (a.type === "reel") || b.score - a.score || String(b.at).localeCompare(String(a.at)));
 }
 const MIN_AGE = DAY;          // a post is boosted after a day out: by then its likes show whether people like it
+const REST = 8 * DAY;         // a post that had its turn rests this long before it can come back
+/** A post whose date passed (a sale, a holiday, a deadline) or that is about the owners, not the magnets: never boosted
+   two days after it came out (a sale post runs only while the sale does). */
+const DATED = /black friday|cyber monday|today only|ends (?:at )?(?:midnight|tonight)|last day|thanksgiving|fall isn|halloween|spooky|national \w+ day/i;
+const NOT_PRODUCT = /meet the makers|who we are|hi, we.?re|thankful for every/i;
+function stalePost(p, now = Date.now()) {
+  const c = String((p && p.caption) || "");
+  if (NOT_PRODUCT.test(c)) return true;
+  return DATED.test(c) && now - Date.parse((p && p.at) || 0) >= 2 * DAY;
+}
 
 function landing(mediaId, page = "") {
   const q = new URLSearchParams({ utm_source: "instagram", utm_medium: "paid", utm_campaign: "hive-boost", utm_content: String(mediaId) });
@@ -587,10 +599,14 @@ function dailyAllowed(cfg, totals, today) {
  *   nextReel: the new Reel the owners asked to boost as soon as it is out (goes first, whatever its age)
  * Returns { budget, pause: [{id, why}], warn: [{id, why}], start: [{id, next}] }.
  */
-function plan({ boosts, allowed, posts, rules, capReached, auto, nextReel }) {
+function plan({ boosts, allowed, posts, rules, capReached, auto, nextReel, now = Date.now() }) {
   const out = { budget: 0, pause: [], warn: [], start: [] };
   if (!capReached && allowed >= 1) out.budget = r2(allowed);
-  let active = boosts.slice();
+  let active = boosts.filter((b) => {
+    if (!b.never) return true;
+    out.pause.push({ id: b.id, why: "never" });   // the owners said never (e.g. it doesn't show the magnets)
+    return false;
+  });
   // spent enough to know and nobody even put it in the cart (or bought); or the same people saw it 4+ times
   active = active.filter((b) => {
     const why = b.spend >= rules.stopAfter && !(b.revenue > 0) && !(b.carts > 0) ? "no-sales"
@@ -601,7 +617,29 @@ function plan({ boosts, allowed, posts, rules, capReached, auto, nextReel }) {
     return false;
   });
   if (!out.budget) return out;           // the cap or the calendar: the ad set rests, nothing new starts
-  const queue = nextReel ? [{ ...nextReel, next: true }, ...posts.filter((p) => p.id !== nextReel.id)] : posts.slice();
+  // rotation (3 Dec 2026, the owners' rule: a little of everything, in turns, never all the money on one post):
+  // the post longest on the air past rotateDays (twice that if it sold) gives its place, one a day, so they change
+  // in turns. Owners' choices rotate too.
+  const rot = num(rules.rotateDays) * DAY;
+  if (rot && auto && posts.length) {
+    const due = active.filter((b) => b.startedAt && now - Date.parse(b.startedAt) >= (b.revenue > 0 ? 2 : 1) * rot)
+      .sort((x, y) => Date.parse(x.startedAt) - Date.parse(y.startedAt))[0];
+    if (due) { out.pause.push({ id: due.id, why: "rotate" }); active = active.filter((b) => b !== due); }
+  }
+  // the next ones: a subject that isn't on the air yet first (photo magnets, Christmas, collections, businesses...)
+  // the post's main subject ("home" only when it's about nothing else: almost every caption says "fridge")
+  const subject = (c) => { const t = themesOf(c); return t.find((x) => x !== "home") || t[0]; };
+  const onAir = new Set(active.map((b) => subject(b.caption)));
+  const rest = posts.slice(), queue = [];
+  if (nextReel) queue.push({ ...nextReel, next: true });
+  while (rest.length) {
+    let i = rest.findIndex((p) => p.id !== (nextReel && nextReel.id) && !onAir.has(subject(p.caption)));
+    if (i < 0) i = rest.findIndex((p) => p.id !== (nextReel && nextReel.id));
+    if (i < 0) break;
+    const p = rest.splice(i, 1)[0];
+    onAir.add(subject(p.caption));
+    queue.push(p);
+  }
   let count = active.length;
   for (const p of queue) {
     if (!auto && !p.next) break;
@@ -615,7 +653,7 @@ function plan({ boosts, allowed, posts, rules, capReached, auto, nextReel }) {
       active = active.filter((b) => b !== out1);
       count -= 1;
     }
-    out.start.push({ id: p.id, next: !!p.next });
+    out.start.push({ id: p.id, next: !!p.next, ...(p.resume ? { resume: true } : {}) });
     count += 1;
   }
   return out;
@@ -734,12 +772,18 @@ async function run({ by = "robot", onlyNext = false } = {}) {
         try { st = await metaAdStats(meta, b); } catch (e) { errors.meta = errors.meta || e.message; }
         Object.assign(b, st, { revenue: num(byPost[id] && byPost[id].revenue), orders: num(byPost[id] && byPost[id].orders) });
         boosts.push({ id, spend: st.spend, clicks: st.clicks, impressions: num(st.impressions), frequency: num(st.frequency), carts: num(st.carts),
-          revenue: b.revenue, owner: !!b.by && b.by !== "robot", type: b.type || "" });
+          revenue: b.revenue, owner: !!b.by && b.by !== "robot", type: b.type || "", startedAt: b.startedAt || "", caption: b.caption || "", never: !!state.never[id] });
       }
       let posts = [];
       try { posts = await recentPosts(meta, cfg.rules); } catch (e) { errors.meta = errors.meta || e.message; }
       if (posts.length) state.posts = posts.slice(0, 24);
-      const candidates = posts.filter((p) => p.eligible && !state.never[p.id] && !state.boosts[p.id] && Date.now() - Date.parse(p.at || 0) >= MIN_AGE);
+      // never boosted first (best first), then the ones that had their turn and rested REST days (longest resting first);
+      // never a post whose date passed (a sale, a holiday) or that doesn't show the magnets (the owners' "never")
+      const fresh = posts.filter((p) => p.eligible && !state.never[p.id] && !state.boosts[p.id] && Date.now() - Date.parse(p.at || 0) >= MIN_AGE && !stalePost(p));
+      const again = posts.filter((p) => { const b = state.boosts[p.id]; return p.eligible && !state.never[p.id] && b && b.status === "paused" && b.why === "rotate" && b.shared
+        && Date.now() - Date.parse(b.pausedAt || 0) >= REST && !stalePost(p); })
+        .sort((x, y) => Date.parse(state.boosts[x.id].pausedAt) - Date.parse(state.boosts[y.id].pausedAt)).map((p) => ({ ...p, resume: true }));
+      const candidates = fresh.concat(again);
       boosts.forEach((b) => { const p = posts.find((x) => x.id === b.id); b.type = (p && p.type) || b.type; });
       // the new Reel the owners asked for, once it is out
       const nr = state.nextReel ? posts.find((p) => p.type === "reel" && p.eligible !== false && !state.boosts[p.id] && !state.never[p.id]
@@ -750,14 +794,18 @@ async function run({ by = "robot", onlyNext = false } = {}) {
         const b = state.boosts[p.id];
         try {
           await setStatus(meta, b, "PAUSED");
-          b.status = p.why === "no-sales" ? "stopped" : "paused"; b.why = p.why; b.pausedAt = nowIso();
+          b.status = p.why === "no-sales" || p.why === "never" ? "stopped" : "paused"; b.why = p.why; b.pausedAt = nowIso();
           const pt = p.why === "no-sales" ? `Pausei o post ${short(b)}: gastou ${money(b.spend)} e ninguém pôs no carrinho.`
             : p.why === "tired" ? `Pausei o post ${short(b)}: as mesmas pessoas já viram mais de 4 vezes.`
             : p.why === "reel" ? `Pausei o post ${short(b)} para passar o lugar para um Reel (Reels alcançam mais gente por menos).`
+            : p.why === "rotate" ? `Rodízio: o post ${short(b)} ficou ${num(cfg.rules.rotateDays)} dias no ar e deu a vez a outro. Ele volta mais tarde.`
+            : p.why === "never" ? `Tirei o post ${short(b)} dos anúncios: vocês pediram para nunca impulsionar.`
             : `Pausei o post ${short(b)} para abrir lugar para o Reel novo.`;
           const en = p.why === "no-sales" ? `Paused post ${short(b)}: spent ${money(b.spend)} and nobody added to cart.`
             : p.why === "tired" ? `Paused post ${short(b)}: the same people saw it more than 4 times.`
-            : p.why === "reel" ? `Paused post ${short(b)} to give its place to a Reel.` : `Paused post ${short(b)} to make room for the new Reel.`;
+            : p.why === "reel" ? `Paused post ${short(b)} to give its place to a Reel.`
+            : p.why === "rotate" ? `Rotation: post ${short(b)} was on for ${num(cfg.rules.rotateDays)} days and gave its turn to another. It comes back later.`
+            : p.why === "never" ? `Took post ${short(b)} out of the ads: you asked never to boost it.` : `Paused post ${short(b)} to make room for the new Reel.`;
           await log("meta", "pause", pt, en, { post: p.id }); did.push(pt);
         } catch (e) { errors.meta = e.message; await log("meta", "error", `Não consegui pausar o post ${short(b)}: ${e.message}`, `Couldn't pause post ${short(b)}: ${e.message}`); }
       }
@@ -776,6 +824,17 @@ async function run({ by = "robot", onlyNext = false } = {}) {
       state.planThemes = [...new Set([...boostedThemes(state), ...P.start.flatMap((x) => themesOf(((x.next ? nr : candidates.find((p) => p.id === x.id)) || {}).caption))])].sort();
       for (const s of P.start) {
         const post = s.next ? nr : candidates.find((p) => p.id === s.id);
+        if (s.resume) {
+          // its turn again: the same ad, back on
+          const b = state.boosts[post.id];
+          try {
+            await setStatus(meta, b, "ACTIVE");
+            Object.assign(b, { status: "active", why: "", startedAt: nowIso(), by: "robot", turns: num(b.turns) + 1 });
+            const pt = `Rodízio: o post ${short(b)} voltou para os anúncios.`;
+            await log("meta", "start", pt, `Rotation: post ${short(b)} is back in the ads.`, { post: post.id }); did.push(pt);
+          } catch (e) { errors.meta = e.message; }
+          continue;
+        }
         try {
           const made = await boost(meta, state, post, P.budget || allowed);
           state.boosts[post.id] = { id: post.id, ...made, type: post.type || "", status: "active", startedAt: nowIso(), by: s.next ? (state.nextReel.by || by) : by,
@@ -1076,5 +1135,5 @@ async function adminAds(data, auth) {
   }
 }
 
-module.exports = { adminAds, run, plan, season, dailyAllowed, capOf, extraOf, EXTRAS, boostNextReel, originOf, orderSales, monthTotals, etsyAdvice, tiktokPlan, PROMOTE_MIN, cleanConfig, plannedDaily, dayKey, dayStartSec, addDays, landing, minFromError, DEFAULTS,
+module.exports = { adminAds, run, plan, stalePost, season, dailyAllowed, capOf, extraOf, EXTRAS, boostNextReel, originOf, orderSales, monthTotals, etsyAdvice, tiktokPlan, PROMOTE_MIN, cleanConfig, plannedDaily, dayKey, dayStartSec, addDays, landing, minFromError, DEFAULTS,
   _internal: { graph, version: () => META_VERSION(), audience, themesOf, THEMES, AUDIENCE_V, withTargeting, pageFor, landing, boost, recentPosts, metaDays, etsyDays, siteDays, syncReports, setPause: (ms) => { PAUSE_MS = ms; } } };
