@@ -17,6 +17,7 @@ const KINDS = {
   admin_return: require("./kinds/admin_return"),
   admin_photo_swap: require("./kinds/admin_photo_swap"),
   welcome: require("./kinds/welcome"),
+  saved_cart: require("./kinds/saved_cart"),
   password_reset: require("./kinds/password_reset"),
   verify_email: require("./kinds/verify_email"),
   abandoned_checkout: require("./kinds/abandoned_checkout"),

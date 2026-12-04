@@ -36,5 +36,8 @@
  "We couldn't send the reset email right now. Please try again in a few minutes.": "Hindi namin maipadala ang reset email ngayon. Subukan ulit pagkalipas ng ilang minuto.",
  "You already reviewed this item. Thank you!": "Na-review mo na ang item na ito. Salamat!",
  "You can review items from paid orders.": "Puwede kang mag-review ng item mula sa bayad nang order.",
- "Your account has no email address.": "Walang email address ang account mo."
+ "Your account has no email address.": "Walang email address ang account mo.",
+ "There's nothing in your cart we can save yet.": "Wala pang laman ang cart mo na puwede naming i-save.",
+ "This saved cart has expired. Your designs are still in the shop.": "Nag-expire na ang naka-save na cart. Nasa shop pa rin ang mga disenyo mo.",
+ "That cart link doesn't look right.": "Mukhang mali ang link ng cart na iyan."
 }

@@ -36,5 +36,8 @@
  "We couldn't send the reset email right now. Please try again in a few minutes.": "지금은 재설정 이메일을 보낼 수 없어요. 몇 분 후에 다시 시도해 주세요.",
  "You already reviewed this item. Thank you!": "이미 이 상품의 리뷰를 남기셨어요. 감사합니다!",
  "You can review items from paid orders.": "결제된 주문의 상품만 리뷰할 수 있어요.",
- "Your account has no email address.": "계정에 이메일 주소가 없어요."
+ "Your account has no email address.": "계정에 이메일 주소가 없어요.",
+ "There's nothing in your cart we can save yet.": "장바구니에 아직 저장할 수 있는 것이 없어요.",
+ "This saved cart has expired. Your designs are still in the shop.": "저장한 장바구니가 만료됐어요. 디자인은 그대로 스토어에 있어요.",
+ "That cart link doesn't look right.": "장바구니 링크가 올바르지 않아요."
 }

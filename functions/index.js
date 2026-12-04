@@ -69,6 +69,10 @@ exports.addOnCheckout = callable("addOnCheckout", addon, null, { timeoutSeconds:
 exports.adminAllowAddOn = callable("adminAllowAddOn", addon);
 exports.orderBySession = callable("orderBySession", checkout, null, { timeoutSeconds: 120, memory: "1GiB" });
 exports.subscribe = callable("subscribe", pub);
+// "Email me this cart" (savedcart.js)
+const savedcart = lazy("./savedcart");
+exports.saveCart = callable("saveCart", savedcart);
+exports.loadCart = callable("loadCart", savedcart);
 exports.unsubscribe = callable("unsubscribe", pub);
 exports.setMarketing = callable("setMarketing", pub);
 exports.contact = callable("contact", pub);

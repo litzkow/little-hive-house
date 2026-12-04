@@ -36,5 +36,8 @@
  "We couldn't send the reset email right now. Please try again in a few minutes.": "Hiện không gửi được email đặt lại mật khẩu. Vui lòng thử lại sau vài phút.",
  "You already reviewed this item. Thank you!": "Bạn đã đánh giá món này rồi. Cảm ơn bạn!",
  "You can review items from paid orders.": "Bạn có thể đánh giá các món trong đơn đã thanh toán.",
- "Your account has no email address.": "Tài khoản của bạn không có email."
+ "Your account has no email address.": "Tài khoản của bạn không có email.",
+ "There's nothing in your cart we can save yet.": "Giỏ hàng của bạn chưa có gì để lưu.",
+ "This saved cart has expired. Your designs are still in the shop.": "Giỏ hàng đã lưu đã hết hạn. Các mẫu của bạn vẫn còn trong cửa hàng.",
+ "That cart link doesn't look right.": "Liên kết giỏ hàng này có vẻ không đúng."
 }

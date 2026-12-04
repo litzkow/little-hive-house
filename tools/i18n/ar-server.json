@@ -36,5 +36,8 @@
  "We couldn't send the reset email right now. Please try again in a few minutes.": "تعذّر إرسال بريد إعادة التعيين الآن. حاول مرة أخرى بعد بضع دقائق.",
  "You already reviewed this item. Thank you!": "لقد قيّمت هذا المنتج بالفعل. شكرًا!",
  "You can review items from paid orders.": "يمكنك تقييم المنتجات من الطلبات المدفوعة.",
- "Your account has no email address.": "حسابك ليس له عنوان بريد."
+ "Your account has no email address.": "حسابك ليس له عنوان بريد.",
+ "There's nothing in your cart we can save yet.": "لا يوجد في سلتك بعد ما يمكننا حفظه.",
+ "This saved cart has expired. Your designs are still in the shop.": "انتهت صلاحية هذه السلة المحفوظة. تصاميمك ما زالت في المتجر.",
+ "That cart link doesn't look right.": "يبدو أن رابط السلة غير صحيح."
 }

@@ -36,5 +36,8 @@
  "We couldn't send the reset email right now. Please try again in a few minutes.": "现在无法发送重设密码邮件。请过几分钟再试。",
  "You already reviewed this item. Thank you!": "你已经评价过这个商品了。谢谢！",
  "You can review items from paid orders.": "已付款订单里的商品才能评价。",
- "Your account has no email address.": "你的账户没有邮箱地址。"
+ "Your account has no email address.": "你的账户没有邮箱地址。",
+ "There's nothing in your cart we can save yet.": "你的购物车里还没有可以保存的内容。",
+ "This saved cart has expired. Your designs are still in the shop.": "这个保存的购物车已过期。你的设计仍在店里。",
+ "That cart link doesn't look right.": "这个购物车链接看起来不对。"
 }

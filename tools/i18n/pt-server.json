@@ -36,5 +36,8 @@
  "We couldn't send the reset email right now. Please try again in a few minutes.": "Não conseguimos mandar o e-mail de troca de senha agora. Tente de novo em alguns minutos.",
  "You already reviewed this item. Thank you!": "Você já avaliou este item. Obrigado!",
  "You can review items from paid orders.": "Você pode avaliar itens de pedidos pagos.",
- "Your account has no email address.": "A sua conta não tem e-mail."
+ "Your account has no email address.": "A sua conta não tem e-mail.",
+ "There's nothing in your cart we can save yet.": "Ainda não há nada no seu carrinho que dê para guardar.",
+ "This saved cart has expired. Your designs are still in the shop.": "Este carrinho salvo expirou. Os seus ímãs continuam na loja.",
+ "That cart link doesn't look right.": "Esse link de carrinho não parece certo."
 }

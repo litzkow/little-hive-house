@@ -36,5 +36,8 @@
  "We couldn't send the reset email right now. Please try again in a few minutes.": "Impossible d'envoyer l'e-mail de réinitialisation pour le moment. Réessayez dans quelques minutes.",
  "You already reviewed this item. Thank you!": "Vous avez déjà donné votre avis sur cet article. Merci !",
  "You can review items from paid orders.": "Vous pouvez donner votre avis sur les articles des commandes payées.",
- "Your account has no email address.": "Votre compte n'a pas d'adresse e-mail."
+ "Your account has no email address.": "Votre compte n'a pas d'adresse e-mail.",
+ "There's nothing in your cart we can save yet.": "Il n’y a encore rien dans votre panier que nous puissions garder.",
+ "This saved cart has expired. Your designs are still in the shop.": "Ce panier enregistré a expiré. Vos créations sont toujours dans la boutique.",
+ "That cart link doesn't look right.": "Ce lien de panier ne semble pas correct."
 }

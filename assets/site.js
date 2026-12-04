@@ -632,6 +632,54 @@ window.LHH_LOCALE = { en: 'en-US', es: 'es-US', pt: 'pt-BR', zh: 'zh-CN', fil: '
     })).then(function () { if (cart.indexOf(item) >= 0) save(); }, function () { if (cart.indexOf(item) >= 0) save(); });
   }
 
+  /* "Email me this cart" (4 Dec 2026): under the checkout button, for carts with designs or big-order packs; the email
+     has a link (?cart=<id>) that puts the same cart back on any phone or computer (functions/savedcart.js). Photo
+     magnets stay on this device: their photos upload only at checkout. */
+  function saveCartBox() {
+    var sec = $('co-secure'), co = $('checkout');
+    if (!co || !window.LHHStore || !window.LHHStore.configured) return;
+    var box = $('save-cart');
+    if (!box) {
+      box = document.createElement('details'); box.id = 'save-cart'; box.className = 'save-cart';
+      box.innerHTML = '<summary>Not ready yet? Email me this cart</summary>' +
+        '<form class="sc-form" novalidate><label class="sr-only" for="sc-email">Email</label>' +
+        '<input type="email" id="sc-email" autocomplete="email" placeholder="you@example.com" required>' +
+        '<button type="submit" class="btn btn-small">Send</button>' +
+        '<p class="sc-note" id="sc-photos" hidden>Photo magnets stay on this device.</p>' +
+        '<p class="sc-msg" id="sc-msg" role="status" hidden></p></form>';
+      (sec || co).parentNode.insertBefore(box, (sec || co).nextSibling);
+      box.querySelector('form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var em = $('sc-email').value.trim(), msg = $('sc-msg'), btn = box.querySelector('button');
+        var say = function (t, bad) { msg.textContent = t; msg.hidden = false; msg.classList.toggle('bad', !!bad); };
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) { say('Please enter your email.', true); return; }
+        btn.disabled = true;
+        var lines = cart.map(function (l) { return { kind: l.kind, id: l.id, qty: l.qty, style: l.style, design: l.design ? 1 : 0, qr: l.qr ? 1 : 0, file: l.file ? 1 : 0, photos: l.photos ? 1 : 0 }; });
+        window.LHHStore.call('saveCart', { email: em, lines: lines, news: !!($('co-mkt') && $('co-mkt').checked) })
+          .then(function () { say('Sent! Check your inbox for a link to this cart.'); track('save_cart'); })
+          .catch(function (err) { say(window.LHHStore.message ? window.LHHStore.message(err) : 'That didn’t work. Please try again.', true); })
+          .then(function () { btn.disabled = false; });
+      });
+    }
+    var keep = cart.some(function (l) { return l.kind === 'design' || (l.kind === 'package' && !l.design && !l.qr && !l.file); });
+    box.hidden = !keep;
+    var ph = $('sc-photos'); if (ph) ph.hidden = !cart.some(function (l) { return l.kind === 'custom' || l.photos || (l.kind === 'package' && (l.design || l.qr || l.file)); });
+  }
+  document.addEventListener('lhh:cart', function () { try { saveCartBox(); } catch (e) {} });
+  window.addEventListener('load', function () {
+    try { saveCartBox(); } catch (e) {}
+    var m = /[?&]cart=([A-Za-z0-9_-]+)/.exec(location.search); if (!m) return;
+    var clean = function () { try { history.replaceState(null, '', location.pathname + location.search.replace(/([?&])cart=[^&]*&?/, '$1').replace(/[?&]$/, '') + location.hash); } catch (e) {} };
+    if (m[1] === 'open' || !window.LHHStore || !window.LHHStore.configured) { clean(); openCart(); return; }
+    window.LHHStore.call('loadCart', { id: m[1] }).then(function (r) {
+      (r && r.lines || []).forEach(function (l) {
+        if (cart.some(function (c) { return c.kind === l.kind && c.id === l.id; })) return;   /* already in this cart */
+        if (l.kind === 'design') addLine({ id: l.id, kind: 'design', name: l.title + ' magnet', detail: '2 × 2 in · ' + l.collection, price: l.price, qty: l.qty }, true);
+        else addLine({ id: l.id, kind: 'package', name: l.title, count: l.size, price: l.price, qty: l.qty, style: l.style || undefined, detail: l.size + ' magnets · we plan the design with you by email after checkout' }, true);
+      });
+      clean(); openCart();
+    }, function (err) { clean(); toast(window.LHHStore.message ? window.LHHStore.message(err) : 'This saved cart has expired.'); openCart(); });
+  });
   window.LHH = {
     sale: saleInfo, priceHtml: priceHtml,
     /* a bulk-order pack built on the page (the QR magnet maker): one cart line, then the cart */

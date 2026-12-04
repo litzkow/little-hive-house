@@ -1516,3 +1516,14 @@ li.product.mlang-off{display:none !important}
 .pack label .each { font-style: normal; font-size: 12.5px; color: var(--muted); font-variant-numeric: tabular-nums; }
 .pack input:checked + label .each { color: var(--ink); }
 .deal.deal-each { background: transparent; padding: 8px 4px; font-weight: 500; color: var(--muted); }
+
+/* "Email me this cart" under the checkout button (4 Dec 2026) */
+.save-cart { margin-top: 12px; border-top: 1px dashed var(--line); padding-top: 10px; font-size: 14px; }
+.save-cart summary { cursor: pointer; color: var(--muted); list-style: none; text-align: center; text-decoration: underline; text-underline-offset: 3px; }
+.save-cart summary::-webkit-details-marker { display: none; }
+.save-cart .sc-form { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.save-cart input[type=email] { flex: 1 1 180px; min-width: 0; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; font: inherit; background: #fff; }
+.save-cart .btn { width: auto; flex: 0 0 auto; margin: 0; padding: 10px 18px; }
+.save-cart .sc-note, .save-cart .sc-msg { flex-basis: 100%; margin: 0; font-size: 13px; }
+.save-cart .sc-note { color: var(--muted); }
+.save-cart .sc-msg.bad { color: #a3341f; }

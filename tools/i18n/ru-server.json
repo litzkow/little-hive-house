@@ -36,5 +36,8 @@
  "We couldn't send the reset email right now. Please try again in a few minutes.": "Сейчас не удалось отправить письмо для сброса. Попробуйте через несколько минут.",
  "You already reviewed this item. Thank you!": "Вы уже оставили отзыв на этот товар. Спасибо!",
  "You can review items from paid orders.": "Отзыв можно оставить на товары из оплаченных заказов.",
- "Your account has no email address.": "У вашего аккаунта нет адреса почты."
+ "Your account has no email address.": "У вашего аккаунта нет адреса почты.",
+ "There's nothing in your cart we can save yet.": "В корзине пока нечего сохранить.",
+ "This saved cart has expired. Your designs are still in the shop.": "Срок сохранённой корзины истёк. Ваши дизайны по-прежнему в магазине.",
+ "That cart link doesn't look right.": "Ссылка на корзину выглядит неправильно."
 }
