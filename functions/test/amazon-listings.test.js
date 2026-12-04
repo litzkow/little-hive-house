@@ -140,7 +140,25 @@ test("listings: each collection with its designs, Amazon's price and where it is
   assert.equal(s.collections.find((c) => c.id === "faith-jewish").designs, 45);
 });
 
-test("main photo: the design alone on white, 2000 px; unknown or odd names get nothing", async () => {
+test("main photo: unknown or odd names get nothing, without even a download", async () => {
+  const I = require("../amazon-image");
+  let asked = 0;
+  I.setFetch(async () => { asked++; return null; });
+  assert.equal(await I.draw("../etc/passwd"), null);
+  assert.equal(await I.draw("places/not-a-design"), null);
+  assert.equal(await I.draw(""), null);
+  assert.equal(asked, 0);
+  const res = { s: 0, status(n) { this.s = n; return this; }, set() {}, send() {} };
+  await I.handle({ method: "POST", query: {} }, res);
+  assert.equal(res.s, 405);
+  await I.handle({ method: "GET", query: { d: "places/nope" } }, res);
+  assert.equal(res.s, 404);
+});
+
+let hasSharp = true;
+try { require.resolve("sharp"); } catch (e) { hasSharp = false; }
+// the deploy machine has no sharp (functions install it in the cloud): the drawing itself is checked where it exists
+test("main photo: the design alone on white, 2000 px", { skip: !hasSharp && "sharp isn't installed here" }, async () => {
   process.env.SITE_URL = "https://littlehivehouse.com";
   const sharp = require("sharp");
   const art = await sharp({ create: { width: 1200, height: 1200, channels: 3, background: "#1f6b3a" } }).jpeg().toBuffer();
@@ -156,8 +174,6 @@ test("main photo: the design alone on white, 2000 px; unknown or odd names get n
   assert.ok(data.every((v) => v >= 250), "corner is white");
   const mid = await sharp(buf).extract({ left: 1000, top: 1000, width: 1, height: 1 }).raw().toBuffer();
   assert.ok(mid[1] > mid[0] && mid[1] > mid[2], "the art is in the middle");
-  assert.equal(await I.draw("../etc/passwd"), null);
-  assert.equal(await I.draw("places/not-a-design"), null);
   const res = { s: 0, h: {}, status(n) { this.s = n; return this; }, set(k, v) { this.h[k] = v; }, send(b) { this.b = b; } };
   await I.handle({ method: "GET", query: { d: slug } }, res);
   assert.equal(res.s, 200); assert.equal(res.h["Content-Type"], "image/jpeg");

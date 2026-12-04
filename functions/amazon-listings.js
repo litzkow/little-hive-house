@@ -219,7 +219,7 @@ async function put(sellerId, sku, body, preview) {
 /** Amazon's issues, short and the same each time (the page shows them; errors stop the sale, warnings don't). */
 const shortIssues = (list) => (list || []).map((i) => ({
   severity: String(i.severity || "").toUpperCase(), code: String(i.code || ""),
-  message: String(i.message || "").replace(/\s+/g, " ").slice(0, 240), attrs: (i.attributeNames || []).slice(0, 4),
+  message: String(i.message || "").replace(/https?:\/\/\S+/g, "(link)").replace(/\s+/g, " ").slice(0, 240), attrs: (i.attributeNames || []).slice(0, 4),
 }));
 
 /** Sends a collection's listings to Amazon: preview (check) or for real (publish). The issues are grouped: the same
@@ -240,7 +240,7 @@ async function send(id, { preview }) {
     } catch (e) {
       if (/connected|resource-exhausted/i.test(`${e.code} ${e.message}`)) throw e;
       r = { status: "INVALID" };
-      list = [{ severity: "ERROR", code: "REQUEST", message: String(e.message || e).replace(/^Amazon: /, "").slice(0, 240), attrs: [] }];
+      list = shortIssues([{ severity: "ERROR", code: "REQUEST", message: String(e.message || e).replace(/^Amazon: /, "") }]);
     }
     sent++;
     if (String((r && r.status) || "").toUpperCase() === "INVALID" || list.some((x) => x.severity === "ERROR")) bad++;
