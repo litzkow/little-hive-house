@@ -304,6 +304,14 @@ jobs:
         run: |
           (cd functions && npm install --no-audit --no-fund --omit=dev >/dev/null)
           node tools/maint/etsy-check.js
+      - name: "Servidor: erros recentes de uma função (sem chaves nem dados de cliente)"
+        if: inputs.task == 'fn-logs'
+        env: { FN: "${{ inputs.value }}" }
+        run: |
+          [[ "$FN" =~ ^[A-Za-z0-9-]{2,60}$ ]] || { echo "::error::function name"; exit 1; }
+          gcloud logging read "resource.type=\"cloud_run_revision\" AND resource.labels.service_name=\"$(echo "$FN" | tr 'A-Z' 'a-z')\" AND severity>=WARNING AND timestamp>=\"$(date -u -d '-2 hours' +%Y-%m-%dT%H:%M:%SZ)\"" \
+            --project "$PROJECT" --limit 20 --format="value(timestamp,severity,textPayload,jsonPayload.message)" \
+            | sed -E 's/Atzr\|[A-Za-z0-9_|-]+/Atzr|***/g; s/amzn1\.oa2-cs\.[A-Za-z0-9._-]+/***/g; s/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[a-z]{2,}/***@***/g' | cut -c1-600
       - name: "Amazon: o que a Amazon pede para um anúncio de ímã (só leitura)"
         if: inputs.task == 'amazon-probe'
         env: { GCLOUD_PROJECT: "${{ vars.FIREBASE_PROJECT || 'little-hive-house' }}" }
@@ -404,7 +412,7 @@ jobs:
             ads-next-reel) node tools/maint/ads-next-reel.js ;;
             ads-check-ad) node tools/maint/ads-check-ad.js ;;
             check-ads) echo "(feito nos passos acima)" ;;
-            client-errors|fix-crops|autocrop-check|check-order|check-shippo|check-analytics|addon-allow|batch-check|reprint|ads-state|ads-tune|stripe-wallets|ads-relink|ads-run|market-probe|amazon-probe) echo "(done in its own steps above)" ;;
+            client-errors|fix-crops|autocrop-check|check-order|check-shippo|check-analytics|addon-allow|batch-check|reprint|ads-state|ads-tune|stripe-wallets|ads-relink|ads-run|market-probe|amazon-probe|fn-logs) echo "(done in its own steps above)" ;;
             *) echo "::error::Unknown task ${{ inputs.task }}"; exit 1 ;;
           esac
 
