@@ -216,6 +216,11 @@ async function fetchReport(days) {
   }
 }
 
+/** The other shops (Etsy, TikTok Shop, Amazon) for the period: never cached, never in the way of the site's report. */
+async function withMarkets(out, days) {
+  try { out.markets = await require("./marketstats").markets(days); } catch (e) { console.warn("[analytics] markets", e.message); out.markets = null; }
+  return out;
+}
 async function adminAnalytics(data, auth) {
   U.requireAdmin(auth);
   const range = RANGES[data.range] ? data.range : "28d";
@@ -223,12 +228,12 @@ async function adminAnalytics(data, auth) {
   if (!data.refresh) {
     const snap = await ref.get();
     const c = snap.exists ? snap.data() : null;
-    if (c && c.report && c.report.robots && Date.now() - Date.parse(c.at) < CACHE_MS) return { ...c.report, range, at: c.at, cached: true };
+    if (c && c.report && c.report.robots && Date.now() - Date.parse(c.at) < CACHE_MS) return withMarkets({ ...c.report, range, at: c.at, cached: true }, RANGES[range]);
   }
   const report = await fetchReport(RANGES[range]);
   const at = new Date().toISOString();
   await ref.set({ at, report }).catch((e) => console.warn("[analytics] cache", e.message));
-  return { ...report, range, at, cached: false };
+  return withMarkets({ ...report, range, at, cached: false }, RANGES[range]);
 }
 
 /* ---------- right now (GA realtime: the last 30 minutes) ---------- */

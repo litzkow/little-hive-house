@@ -289,8 +289,28 @@
     var funnelCard = card(T('From visit to sale', 'Da visita à venda'), esc(T('People at each step', 'Pessoas em cada passo')), funnel(d.funnel || []));
     var heatCard = card(T('Best days and hours', 'Melhores dias e horários'), esc(T('Visits', 'Visitas')), heatmap(d.heat || []));
 
+    /* the other shops (4 Dec 2026): Etsy views from the daily totals, orders from each shop */
+    var mk = d.markets, other = '';
+    if (mk) {
+      var e = mk.etsy, sinceTxt = function (day) { return new Date(day + 'T12:00:00').toLocaleDateString(loc(), { day: 'numeric', month: 'short' }); };
+      var otile = function (o) { return o.orders ? n0(o.orders) + ' · ' + h.money(o.revenue) : T('none', 'nenhum'); };
+      var body = '<div class="tiles">' +
+        h.tile(T('Etsy · views', 'Etsy · visualizações'), e && e.views != null ? n0(e.views) : '—',
+          e ? (e.views == null ? T('Starts counting today: ', 'Começa a contar hoje: ') + n0(e.totalViews) + T(' since the listings went up', ' desde que os anúncios entraram')
+            : (e.partial ? T('since ', 'desde ') + sinceTxt(e.since) + ' · ' : '') + n0(e.favorites) + T(' favorites in all', ' favoritos no total')) : T('Not connected', 'Não conectado')) +
+        h.tile(T('Etsy · orders', 'Etsy · pedidos'), e ? otile(e) : '—', '') +
+        h.tile(T('TikTok Shop · orders', 'TikTok Shop · pedidos'), otile(mk.tiktok), T('Visits need one more permission', 'Visitas precisam de mais uma permissão')) +
+        h.tile(T('Amazon · orders', 'Amazon · pedidos'), otile(mk.amazon), T('No products listed yet', 'Ainda sem produtos no ar')) +
+        '</div>';
+      if (e && e.top && e.top.length) body += '<p class="small gap-top"><strong>' + esc(T('Most viewed on Etsy', 'Mais vistos no Etsy')) + '</strong></p>' +
+        bars(e.top.map(function (x) { return { name: x.title, value: x.views }; }));
+      body += '<p class="tiny faint gap-top">' + esc(T('Etsy only tells each listing’s views since it went up, so the shop keeps the totals once a day and shows the difference. TikTok Shop’s visits show up once its app gets the “shop analytics” permission; Amazon’s once there are products there.',
+        'O Etsy só informa as visualizações de cada anúncio desde que ele entrou, então a loja guarda os totais uma vez por dia e mostra a diferença. As visitas do TikTok Shop aparecem quando o app dele tiver a permissão de “análise da loja”; as da Amazon, quando houver produtos lá.')) + '</p>';
+      other = '<div class="gap-top">' + card(T('Other shops', 'Outras lojas'), esc(T('Etsy, TikTok Shop and Amazon in this period', 'Etsy, TikTok Shop e Amazon neste período')), body) + '</div>';
+    }
+
     var updated = new Date(d.at);
-    return note + tiles + over + '<div class="two gap-top">' + funnelCard + heatCard + '</div>' + extra + where + who + how + look +
+    return note + tiles + over + '<div class="two gap-top">' + funnelCard + heatCard + '</div>' + extra + other + where + who + how + look +
       '<div class="two gap-top">' + pages + landing + '</div>' +
       '<p class="tiny faint gap-top">' + esc(T('From Google Analytics · updated ', 'Do Google Analytics · atualizado ') + updated.toLocaleString(loc(), { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' }) +
         T('. Visitors are people (each phone or computer counts once); a visit is one time on the site. Some people block measuring, so the real numbers are a little higher.',

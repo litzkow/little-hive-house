@@ -6,6 +6,8 @@ const { Firestore } = require("@google-cloud/firestore");
 require("../../functions/deps").set({ db: new Firestore({ projectId: process.env.PROJECT || "little-hive-house", ignoreUndefinedProperties: true }) });
 const say = (s) => console.log(`::warning title=market::${String(s).replace(/\n/g, " ").slice(0, 950)}`);
 (async () => {
+  try { const s = await require("../../functions/marketstats").etsySnapshot(); say(`etsy: totais de hoje guardados (${s && s.day}): ${s && s.etsy.total} visualizações`); }
+  catch (e) { say(`etsy snapshot: ERRO ${e.message}`); }
   try {
     const E = require("../../functions/etsy")._internal;
     const a = await E.readAuth();
