@@ -16,6 +16,9 @@ const get = (url) => new Promise((ok, no) => https.get(url, (r) => { let b = "";
   say(`tipo: ${d.productType} versão ${d.productTypeVersion && d.productTypeVersion.version} · propriedades: ${Object.keys(d.propertyGroups || {}).join(", ")}`);
   const schema = JSON.parse(await get(d.schema.link.resource));
   require("fs").writeFileSync("/tmp/amazon-schema.json", JSON.stringify(schema));
+  // the whole schema in the log, packed (the artifact can't be downloaded from where it's read): SCHEMA|<n>|<base64>
+  const packed = require("zlib").gzipSync(JSON.stringify(schema)).toString("base64");
+  for (let i = 0, n = 0; i < packed.length; i += 4000, n++) console.log(`SCHEMA|${n}|${packed.slice(i, i + 4000)}`);
   say(`obrigatórios: ${(schema.required || []).join(", ")}`);
   const props = schema.properties || {};
   for (const k of ["item_type_keyword", "handmade_classification", "variation_theme", "supplier_declared_has_product_identifier_exemption", "recommended_browse_nodes", "fulfillment_availability", "merchant_shipping_group"]) {
