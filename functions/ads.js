@@ -214,7 +214,25 @@ const NOT_PRODUCT = /meet the makers|who we are|hi, we.?re|thankful for every/i;
 function stalePost(p, now = Date.now()) {
   const c = String((p && p.caption) || "");
   if (NOT_PRODUCT.test(c)) return true;
-  return DATED.test(c) && now - Date.parse((p && p.at) || 0) >= 2 * DAY;
+  if (!DATED.test(c)) return false;
+  // a deadline the post names ("December 8 is the last day...") lasts until that day ends (4 Dec 2026)
+  const at = Date.parse((p && p.at) || 0), until = namedDay(c, at);
+  if (until) return now >= until;
+  return now - at >= 2 * DAY;
+}
+const MONTHS = ["january", "february", "march", "april", "may", "june", "july", "august", "september", "october", "november", "december"];
+/** The end (in Georgia) of the first date a caption names after it came out ("December 8", "Dec 8th"), or 0. */
+function namedDay(caption, at) {
+  const m = String(caption).match(/\b(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?\s+(\d{1,2})(?:st|nd|rd|th)?\b/i);
+  if (!m || !(at > 0)) return 0;
+  const mo = MONTHS.findIndex((x) => x.startsWith(m[1].toLowerCase())), day = +m[2];
+  if (mo < 0 || day < 1 || day > 31) return 0;
+  const y = new Date(at).getUTCFullYear();
+  for (const yy of [y, y + 1]) {
+    const end = Date.UTC(yy, mo, day + 1, 5);    // midnight in Georgia (EST) after that day
+    if (end > at) return end;
+  }
+  return 0;
 }
 
 function landing(mediaId, page = "") {
@@ -673,13 +691,29 @@ function plan({ boosts, allowed, posts, rules, capReached, auto, nextReel, now =
     onAir.add(subject(p.caption));
     queue.push(p);
   }
+  // buyers of many (4 Dec 2026, the owners: "put it to businesses too"): while one of their posts is fresh, one of them
+  // is always on the air, so the audience has business owners, couples and planners too. It goes first, and when there
+  // is no room it takes the place of the post longest on the air that sold nothing.
+  const BULK = ["business", "wedding", "graduation", "party"];
+  const isBulk = (c) => themesOf(c).some((t) => BULK.includes(t));
+  if (auto && rules.bulkSlot !== false && !active.some((b) => isBulk(b.caption))) {
+    const i = queue.findIndex((p) => !p.next && isBulk(p.caption));
+    if (i >= 0) {
+      const p = queue.splice(i, 1)[0];
+      if (active.length >= rules.maxPosts) {
+        const out1 = active.filter((b) => !b.owner && !(b.revenue > 0)).sort((x, y) => Date.parse(x.startedAt || 0) - Date.parse(y.startedAt || 0))[0];
+        if (out1) { out.pause.push({ id: out1.id, why: "bulk" }); active = active.filter((b) => b !== out1); }
+      }
+      if (active.length < rules.maxPosts) queue.splice(nextReel ? 1 : 0, 0, p);
+    }
+  }
   let count = active.length;
   for (const p of queue) {
     if (!auto && !p.next) break;
     if (count >= rules.maxPosts) {
       // a Reel waiting (or the one they asked for) takes the place of a photo, or of the weakest, that sold nothing
       const swap = p.next || p.type === "reel";
-      const out1 = swap && active.filter((b) => !b.owner && !(b.revenue > 0) && (p.next || b.type !== "reel"))
+      const out1 = swap && active.filter((b) => !b.owner && !(b.revenue > 0) && (p.next || b.type !== "reel") && !(rules.bulkSlot !== false && isBulk(b.caption)))
         .sort((x, y) => (x.carts || 0) - (y.carts || 0) || x.clicks - y.clicks)[0];
       if (!out1) break;
       out.pause.push({ id: out1.id, why: p.next ? "room" : "reel" });
@@ -813,7 +847,7 @@ async function run({ by = "robot", onlyNext = false } = {}) {
       // never boosted first (best first), then the ones that had their turn and rested REST days (longest resting first);
       // never a post whose date passed (a sale, a holiday) or that doesn't show the magnets (the owners' "never")
       const fresh = posts.filter((p) => p.eligible && !state.never[p.id] && !state.boosts[p.id] && Date.now() - Date.parse(p.at || 0) >= MIN_AGE && !stalePost(p));
-      const again = posts.filter((p) => { const b = state.boosts[p.id]; return p.eligible && !state.never[p.id] && b && b.status === "paused" && b.why === "rotate" && b.shared
+      const again = posts.filter((p) => { const b = state.boosts[p.id]; return p.eligible && !state.never[p.id] && b && b.status === "paused" && (b.why === "rotate" || b.why === "bulk") && b.shared
         && Date.now() - Date.parse(b.pausedAt || 0) >= REST && !stalePost(p); })
         .sort((x, y) => Date.parse(state.boosts[x.id].pausedAt) - Date.parse(state.boosts[y.id].pausedAt)).map((p) => ({ ...p, resume: true }));
       const candidates = fresh.concat(again);
@@ -833,12 +867,15 @@ async function run({ by = "robot", onlyNext = false } = {}) {
             : p.why === "reel" ? `Pausei o post ${short(b)} para passar o lugar para um Reel (Reels alcançam mais gente por menos).`
             : p.why === "rotate" ? `Rodízio: o post ${short(b)} ficou ${num(cfg.rules.rotateDays)} dias no ar e deu a vez a outro. Ele volta mais tarde.`
             : p.why === "never" ? `Tirei o post ${short(b)} dos anúncios: vocês pediram para nunca impulsionar.`
+            : p.why === "bulk" ? `Rodízio: o post ${short(b)} deu a vez a um post para empresas, casamentos ou festas, para o anúncio chegar a esse público também. Ele volta mais tarde.`
             : `Pausei o post ${short(b)} para abrir lugar para o Reel novo.`;
           const en = p.why === "no-sales" ? `Paused post ${short(b)}: spent ${money(b.spend)} and nobody added to cart.`
             : p.why === "tired" ? `Paused post ${short(b)}: the same people saw it more than 4 times.`
             : p.why === "reel" ? `Paused post ${short(b)} to give its place to a Reel.`
             : p.why === "rotate" ? `Rotation: post ${short(b)} was on for ${num(cfg.rules.rotateDays)} days and gave its turn to another. It comes back later.`
-            : p.why === "never" ? `Took post ${short(b)} out of the ads: you asked never to boost it.` : `Paused post ${short(b)} to make room for the new Reel.`;
+            : p.why === "never" ? `Took post ${short(b)} out of the ads: you asked never to boost it.`
+            : p.why === "bulk" ? `Rotation: post ${short(b)} gave its turn to a post for businesses, weddings or parties, so the ads reach them too. It comes back later.`
+            : `Paused post ${short(b)} to make room for the new Reel.`;
           await log("meta", "pause", pt, en, { post: p.id }); did.push(pt);
         } catch (e) { errors.meta = e.message; await log("meta", "error", `Não consegui pausar o post ${short(b)}: ${e.message}`, `Couldn't pause post ${short(b)}: ${e.message}`); }
       }

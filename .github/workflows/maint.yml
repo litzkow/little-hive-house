@@ -160,6 +160,12 @@ jobs:
         run: |
           (cd functions && npm install --no-audit --no-fund --omit=dev >/dev/null)
           node tools/maint/ads-tune.js
+      - name: "Anúncios: o robô roda agora"
+        if: inputs.task == 'ads-run'
+        env: { GCLOUD_PROJECT: "${{ vars.FIREBASE_PROJECT || 'little-hive-house' }}" }
+        run: |
+          (cd functions && npm install --no-audit --no-fund --omit=dev >/dev/null)
+          node tools/maint/ads-run.js
       - name: "Anúncios: os anúncios no ar passam a abrir a página do que mostram"
         if: inputs.task == 'ads-relink'
         env: { GCLOUD_PROJECT: "${{ vars.FIREBASE_PROJECT || 'little-hive-house' }}" }
@@ -386,7 +392,7 @@ jobs:
             ads-next-reel) node tools/maint/ads-next-reel.js ;;
             ads-check-ad) node tools/maint/ads-check-ad.js ;;
             check-ads) echo "(feito nos passos acima)" ;;
-            client-errors|fix-crops|autocrop-check|check-order|check-shippo|check-analytics|addon-allow|batch-check|reprint|ads-state|ads-tune|stripe-wallets|ads-relink) echo "(done in its own steps above)" ;;
+            client-errors|fix-crops|autocrop-check|check-order|check-shippo|check-analytics|addon-allow|batch-check|reprint|ads-state|ads-tune|stripe-wallets|ads-relink|ads-run) echo "(done in its own steps above)" ;;
             *) echo "::error::Unknown task ${{ inputs.task }}"; exit 1 ;;
           esac
 

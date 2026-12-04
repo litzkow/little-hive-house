@@ -632,3 +632,31 @@ test("each ad opens the page of what it shows (photo maker, a collection, busine
   assert.equal(pf("Logo magnets for your small business clients"), "business.html");
   assert.equal(pf("Every detail, made with care"), "");
 });
+
+test("stalePost: a deadline the post names lasts until that day ends", () => {
+  const { A } = setup();
+  const p = { caption: "December 8 is the last day to order business and party magnets and have them before Christmas.", at: "2026-12-02T15:00:00Z" };
+  assert.equal(A.stalePost(p, Date.parse("2026-12-06T12:00:00Z")), false, "4 days after, the deadline hasn't come");
+  assert.equal(A.stalePost(p, Date.parse("2026-12-09T06:00:00Z")), true, "the day after the deadline");
+});
+
+test("plan: buyers of many — while a business post is fresh one is always on the air, in the place of the oldest that sold nothing", () => {
+  const { A } = setup();
+  const now = Date.parse("2026-12-04T12:00:00Z"), d = (n) => new Date(now - n * 86400000).toISOString();
+  const R = { ...RULES, maxPosts: 3, rotateDays: 4 };
+  const boosts = [
+    { id: "care", type: "reel", spend: 0, clicks: 0, revenue: 0, startedAt: d(0.3), caption: "Every detail, made with care" },
+    { id: "xmas", type: "reel", spend: 0, clicks: 0, revenue: 0, startedAt: d(0.2), caption: "Santa, but make it a fridge magnet. Christmas" },
+    { id: "photo", type: "reel", spend: 0, clicks: 0, revenue: 0, startedAt: d(0.1), caption: "From your camera roll to your fridge" },
+  ];
+  const posts = [{ id: "gift", type: "reel", caption: "The gift that won't end up in a drawer. Personalized photo magnets" },
+    { id: "biz", type: "reel", caption: "December 8 is the last day to order business and party magnets. Logo magnets for your clients" }];
+  const p = A.plan({ boosts, allowed: 4, posts, rules: R, capReached: false, auto: true, now });
+  assert.deepEqual(p.pause, [{ id: "care", why: "bulk" }]);
+  assert.deepEqual(p.start.map((s) => s.id), ["biz"]);
+  // one already on the air: nothing changes; the owners can turn it off
+  const q = A.plan({ boosts: [...boosts.slice(1), { id: "biz", spend: 0, clicks: 0, startedAt: d(0.1), caption: posts[1].caption }], allowed: 4, posts: [posts[0]], rules: R, capReached: false, auto: true, now });
+  assert.deepEqual(q.pause, []); assert.deepEqual(q.start, []);
+  const r = A.plan({ boosts, allowed: 4, posts, rules: { ...R, bulkSlot: false }, capReached: false, auto: true, now });
+  assert.deepEqual(r.pause, []);
+});
