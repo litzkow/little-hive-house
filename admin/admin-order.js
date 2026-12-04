@@ -165,7 +165,11 @@
       var work = Object.assign({}, p, { w: wh[0], h: wh[1], crop: Object.assign({ x: 0.5, y: 0.5, z: 1 }, p.crop || {}) });
       h.dialog({ title: 'Adjust the photo', ok: 'Save my framing', cancel: 'Cancel',
         html: '<p class="small muted">Drag the photo to move it. Zoom with the slider or with two fingers. This is how it prints.</p>' +
-          '<div class="mag" id="adj-mag" style="width:min(320px,72vw);aspect-ratio:1/1;margin:8px auto;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none"></div>' +
+          '<div class="mag" id="adj-mag" style="position:relative;width:min(320px,72vw);aspect-ratio:1/1;margin:8px auto;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none">' +
+          '<div id="adj-art" style="width:100%;height:100%"></div><div id="adj-touch" style="position:absolute;inset:0;touch-action:none"></div></div>' +
+          '<div class="row" style="justify-content:center;gap:6px;margin-bottom:8px">' +
+          '<button type="button" class="btn btn-ghost btn-sm" data-nudge="0,-1" aria-label="Move up">↑</button><button type="button" class="btn btn-ghost btn-sm" data-nudge="0,1" aria-label="Move down">↓</button>' +
+          '<button type="button" class="btn btn-ghost btn-sm" data-nudge="-1,0" aria-label="Move left">←</button><button type="button" class="btn btn-ghost btn-sm" data-nudge="1,0" aria-label="Move right">→</button></div>' +
           '<label class="field"><span>Zoom</span><input type="range" id="adj-z" min="1" max="4" step="0.01" value="' + work.crop.z + '"></label>' +
           '<div class="row" style="gap:8px;margin-bottom:8px"><button type="button" class="btn btn-ghost btn-sm" id="adj-centre">Centre it</button></div>'
       }).then(function (ok) {
@@ -178,13 +182,15 @@
           framingSaved(o, m, box, ph, pack, j, 'manual');
         }).catch(function (e) { h.toast('Couldn’t save the framing: ' + h.friendlyError(e), true); });
       });
-      var el = document.getElementById('adj-mag'), zoom = document.getElementById('adj-z');
-      if (!el) return;
+      /* the photo is drawn in #adj-art; the fingers go on #adj-touch, which is never redrawn (iPhone stops a drag when
+         the element under the finger is replaced, 4 Dec 2026: only the zoom worked there) */
+      var el = document.getElementById('adj-mag'), art = document.getElementById('adj-art'), pad = document.getElementById('adj-touch'), zoom = document.getElementById('adj-z');
+      if (!el || !art || !pad) return;
       var tidy = function () {   /* keep the centre where the photo still covers the window (cropBox slides it back) */
         var b = cropBox(work, win);
         work.crop.x = (b[0] + b[2] / 2) / wh[0]; work.crop.y = (b[1] + b[3] / 2) / wh[1];
       };
-      var draw = function () { el.innerHTML = magnetSVG(url, f, p.caption, work); fitCaptions(el); };
+      var draw = function () { art.innerHTML = magnetSVG(url, f, p.caption, work); fitCaptions(art); };
       var move = function (dx, dy) {
         var b = cropBox(work, win), k = 600 / (el.clientWidth || 300);
         work.crop.x -= dx * k * (b[2] / win[2]) / wh[0];
@@ -194,20 +200,27 @@
       var setZoom = function (z) { work.crop.z = Math.min(4, Math.max(1, z)); zoom.value = work.crop.z; tidy(); draw(); };
       var pts = {}, last = null, pinch = null;
       var dist = function () { var k = Object.keys(pts); if (k.length < 2) return 0; var a = pts[k[0]], c = pts[k[1]]; return Math.hypot(a.x - c.x, a.y - c.y); };
-      el.addEventListener('pointerdown', function (e) {
-        e.preventDefault(); try { el.setPointerCapture(e.pointerId); } catch (x) { /* ignore */ }
+      pad.addEventListener('pointerdown', function (e) {
+        e.preventDefault(); try { pad.setPointerCapture(e.pointerId); } catch (x) { /* ignore */ }
         pts[e.pointerId] = { x: e.clientX, y: e.clientY };
         if (Object.keys(pts).length === 2) pinch = { d: dist(), z: work.crop.z };
         last = { x: e.clientX, y: e.clientY };
       });
-      el.addEventListener('pointermove', function (e) {
+      pad.addEventListener('pointermove', function (e) {
         if (!pts[e.pointerId]) return;
         pts[e.pointerId] = { x: e.clientX, y: e.clientY };
         if (pinch && Object.keys(pts).length >= 2) { var d = dist(); if (pinch.d > 0 && d > 0) setZoom(pinch.z * d / pinch.d); return; }
         if (last) { move(e.clientX - last.x, e.clientY - last.y); last = { x: e.clientX, y: e.clientY }; }
       });
       var up = function (e) { delete pts[e.pointerId]; if (Object.keys(pts).length < 2) pinch = null; var k = Object.keys(pts); last = k.length ? pts[k[0]] : null; };
-      el.addEventListener('pointerup', up); el.addEventListener('pointercancel', up);
+      pad.addEventListener('pointerup', up); pad.addEventListener('pointercancel', up);
+      /* the arrows: a small step (a 25th of the magnet) each tap, for fine tuning */
+      Array.prototype.forEach.call(el.parentNode.querySelectorAll('[data-nudge]'), function (b) {
+        b.addEventListener('click', function () {
+          var d = b.getAttribute('data-nudge').split(',').map(Number), step = (el.clientWidth || 300) / 25;
+          move(d[0] * step, d[1] * step);
+        });
+      });
       zoom.addEventListener('input', function () { setZoom(Number(zoom.value)); });
       document.getElementById('adj-centre').addEventListener('click', function () { work.crop = { x: 0.5, y: 0.5, z: 1 }; zoom.value = 1; draw(); });
       tidy(); draw();
