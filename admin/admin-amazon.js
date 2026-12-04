@@ -45,7 +45,22 @@
   function connected(d) {
     return '<section class="card"><div class="card-head"><h2>' + T('Connection', 'Conexão') + '</h2></div>' +
       '<p class="ok">' + icon('check') + ' ' + T('Connected to ', 'Conectado à loja ') + '<b>' + esc(d.store || 'Little Hive House') + '</b> (amazon.com)</p>' +
+      links(d) +
       '<p class="small muted">' + T('Seller ID ', 'ID de vendedor ') + esc(d.sellerId || '') + ' · <button class="linkish small" data-act="amazonDisconnect">' + T('Disconnect', 'Desconectar') + '</button></p></section>';
+  }
+  /* the shop's own places on Amazon: Seller Central (the same account as the Amazon Seller app) and the shop as buyers see it */
+  function links(d) {
+    var sc = 'https://sellercentral.amazon.com';
+    var a = function (href, en, pt) { return '<a class="btn btn-ghost btn-sm" href="' + href + '" target="_blank" rel="noopener">' + T(en, pt) + ' ' + icon('external') + '</a>'; };
+    return '<p class="tt-links">' +
+      a(sc + '/home', 'Open Seller Central', 'Abrir a Seller Central') +
+      a(sc + '/orders-v3', 'Orders', 'Pedidos') +
+      a(sc + '/myinventory/inventory', 'Listings', 'Anúncios') +
+      a(sc + '/sbr/ref=xx_shipset_dnav_xx#shipping_templates', 'Shipping rates', 'Frete') +
+      a(sc + '/payments/dashboard/index.html', 'Payments', 'Pagamentos') +
+      a('https://www.amazon.com/sp?seller=' + encodeURIComponent(d.sellerId || ''), 'See the shop on Amazon', 'Ver a loja na Amazon') + '</p>' +
+      '<p class="tiny muted">' + T('Seller Central opens with the shop’s Amazon account, the same as the Amazon Seller app (App Store / Google Play).',
+        'A Seller Central abre com a conta da loja na Amazon, a mesma do app Amazon Seller (App Store / Google Play).') + '</p>';
   }
 
   /* ---------- the collections on Amazon ---------- */
