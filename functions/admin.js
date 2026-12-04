@@ -42,39 +42,51 @@ async function mutate(ref, fn) {
   return after;
 }
 
-/* ---------- automatic framing: compare and undo (functions/autocrop.js) ---------- */
+/* ---------- framing: automatic, the customer's, or the owners' own (functions/autocrop.js, crop.js) ---------- */
 /**
- * adminPhotoFraming({orderId, pack, photo, use: "customer" | "auto"}) -> {ok, crop, undone}
+ * adminPhotoFraming({orderId, pack, photo, use: "customer" | "auto" | "manual", crop}) -> {ok, crop, undone, manual}
  * pack: which photo pack (counting only the photo packs, from 0); photo: which photo in it (from 0).
  * "customer" puts back what the customer had (autoCrop.from; null = centred) and keeps the automatic one in
- * autoCrop.auto, so "auto" can bring it back. Either way the print sheet is made again on the next download.
+ * autoCrop.auto, so "auto" can bring it back. "manual" (4 Dec 2026) is the owners moving and zooming the photo
+ * themselves: crop {x, y, z} (crop.js) is used as it is, and the customer's and the automatic framing stay kept, so
+ * either can come back. Either way the print sheet is made again on the next download.
  */
 async function adminPhotoFraming(data, auth) {
   U.requireAdmin(auth);
   const { ref, id } = await loadOrder(data && data.orderId);
   const use = data && data.use;
-  if (use !== "customer" && use !== "auto") fail("invalid-argument", "Choose the customer's framing or the automatic one.");
+  if (use !== "customer" && use !== "auto" && use !== "manual") fail("invalid-argument", "Choose the customer's framing, the automatic one or your own.");
   const pk = Number(data && data.pack), ph = Number(data && data.photo);
   if (!Number.isInteger(pk) || pk < 0 || !Number.isInteger(ph) || ph < 0) fail("invalid-argument", "That photo is not valid.");
+  const mine = use === "manual" ? require("./crop").clean(data && data.crop) : null;
   let result = null;
   await mutate(ref, (o) => {
     const items = JSON.parse(JSON.stringify(o.items || []));
     const packs = items.filter((it) => it && it.kind === "photos");
     const p = packs[pk] && Array.isArray(packs[pk].photos) ? packs[pk].photos[ph] : null;
     if (!p) fail("not-found", "We couldn't find that photo on the order.");
-    const ac = p.autoCrop;
-    if (!ac || typeof ac !== "object") fail("failed-precondition", "This photo was not framed automatically.");
-    if (use === "customer") {
-      if (ac.undone) { result = { crop: p.crop || null, undone: true }; return null; }
-      p.autoCrop = { ...ac, auto: p.crop || null, undone: true, by: U.who(auth), at: nowIso() };
-      if (ac.from) p.crop = ac.from; else delete p.crop;
+    const ac = p.autoCrop && typeof p.autoCrop === "object" ? p.autoCrop : null;
+    if (use === "manual") {
+      // what to keep: the customer's own framing and the automatic one (when there is one)
+      const from = ac ? (ac.from || null) : (p.crop || null);
+      const auto = ac ? (ac.undone ? (ac.auto || null) : (p.crop || null)) : null;
+      if (mine) p.crop = mine; else delete p.crop;
+      p.autoCrop = { from, auto, undone: true, manual: true, by: U.who(auth), at: nowIso() };
     } else {
-      if (!ac.undone) { result = { crop: p.crop || null, undone: false }; return null; }
-      if (!ac.auto) fail("failed-precondition", "The automatic framing was not kept for this photo.");
-      p.crop = ac.auto;
-      p.autoCrop = { from: ac.from || null, by: U.who(auth), at: nowIso() };
+      if (!ac) fail("failed-precondition", "This photo was not framed automatically.");
+      if (use === "customer") {
+        if (ac.undone && !ac.manual) { result = { crop: p.crop || null, undone: true, manual: false }; return null; }
+        const auto = ac.undone ? (ac.auto || null) : (p.crop || null);
+        p.autoCrop = { from: ac.from || null, auto, undone: true, by: U.who(auth), at: nowIso() };
+        if (ac.from) p.crop = ac.from; else delete p.crop;
+      } else {
+        if (!ac.undone) { result = { crop: p.crop || null, undone: false, manual: false }; return null; }
+        if (!ac.auto) fail("failed-precondition", "The automatic framing was not kept for this photo.");
+        p.crop = ac.auto;
+        p.autoCrop = { from: ac.from || null, by: U.who(auth), at: nowIso() };
+      }
     }
-    result = { crop: p.crop || null, undone: !!p.autoCrop.undone };
+    result = { crop: p.crop || null, undone: !!p.autoCrop.undone, manual: !!p.autoCrop.manual };
     const upd = { items };
     if (o.printSheet) upd.printSheet = { ...o.printSheet, v: 0, stale: "framing" };   // made again on the next download
     return upd;

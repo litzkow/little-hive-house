@@ -104,15 +104,32 @@
       }
     });
   }
-  /* automatic framing (functions/autocrop.js): what it changed, a look at the customer's own framing, and undo */
+  /* framing (functions/autocrop.js, admin.js adminPhotoFraming): the automatic one, the customer's own, or the owners'
+     own ("Adjust it myself", 4 Dec 2026: move and zoom the photo here); the other ones stay kept, so any can come back */
   function framingBox(ph, pack, j) {
-    var ac = ph && ph.autoCrop;
-    if (!ac || typeof ac !== 'object') return '';
-    var undone = !!ac.undone;
-    return '<span class="framing' + (undone ? ' undone' : '') + '" data-pack="' + pack + '" data-j="' + j + '">' +
-      '<span class="tag">' + (undone ? 'Customer’s framing' : 'Framed automatically') + '</span>' +
-      '<button type="button" class="linkish" data-framing="peek">' + (undone ? 'See automatic' : 'See customer’s') + '</button>' +
-      '<button type="button" class="linkish" data-framing="' + (undone ? 'auto' : 'customer') + '">' + (undone ? 'Use automatic' : 'Use customer’s') + '</button></span>';
+    var ac = ph && ph.autoCrop && typeof ph.autoCrop === 'object' ? ph.autoCrop : null;
+    var manual = !!(ac && ac.manual), undone = !!(ac && ac.undone);
+    var link = function (act, text) { return '<button type="button" class="linkish" data-framing="' + act + '">' + text + '</button>'; };
+    var out = '<span class="framing' + (undone ? ' undone' : '') + '" data-pack="' + pack + '" data-j="' + j + '">';
+    if (manual) {
+      out += '<span class="tag">Your framing</span>' + link('customer', 'Use customer’s') + (ac.auto ? link('auto', 'Use automatic') : '');
+    } else if (ac) {
+      out += '<span class="tag">' + (undone ? 'Customer’s framing' : 'Framed automatically') + '</span>' +
+        link('peek', undone ? 'See automatic' : 'See customer’s') + (undone && !ac.auto ? '' : link(undone ? 'auto' : 'customer', undone ? 'Use automatic' : 'Use customer’s'));
+    }
+    return out + link('adjust', 'Adjust it myself') + '</span>';
+  }
+  /* the same change adminPhotoFraming makes on the server, on the order already on screen */
+  function applyFraming(ph, use, crop) {
+    var ac = ph.autoCrop && typeof ph.autoCrop === 'object' ? ph.autoCrop : null;
+    var set = function (c) { if (c) ph.crop = c; else delete ph.crop; };
+    if (use === 'manual') {
+      ph.autoCrop = { from: ac ? (ac.from || null) : (ph.crop || null), auto: ac ? (ac.undone ? (ac.auto || null) : (ph.crop || null)) : null, undone: true, manual: true };
+      set(crop);
+    } else if (use === 'customer') {
+      ph.autoCrop = { from: ac.from || null, auto: ac.undone ? (ac.auto || null) : (ph.crop || null), undone: true };
+      set(ac.from);
+    } else { set(ac.auto); ph.autoCrop = { from: ac.from || null }; }
   }
   function photoAt(o, pack, j) { var it = photoItems(o)[pack]; return it && it.photos ? it.photos[j] : null; }
   function drawMag(m, p) {
@@ -120,6 +137,81 @@
     m.innerHTML = magnetSVG(m.__url || '', frameOf(p.frame), p.caption, p);
     if (badge) m.appendChild(badge);
     fitCaptions(m);
+  }
+  function framingSaved(o, m, box, ph, pack, j, use) {
+    if (o.printSheet) { o.printSheet.v = 0; o.printSheet.stale = 'framing'; }
+    m.classList.remove('peek'); drawMag(m, ph);
+    box.outerHTML = framingBox(ph, pack, j);
+    var st = document.getElementById('sheet-status'); if (st) st.innerHTML = sheetStatus(o);
+    h.toast(use === 'manual' ? 'Your framing is saved. The print sheet will be made again.'
+      : use === 'customer' ? 'Back to the customer’s framing. The print sheet will be made again.' : 'Automatic framing back. The print sheet will be made again.');
+  }
+  /* "Adjust it myself": drag to move, slider (or two fingers) to zoom, on the magnet as it prints */
+  function photoSize(p, url) {
+    if (R.num(p.w) > 0 && R.num(p.h) > 0) return Promise.resolve([R.num(p.w), R.num(p.h)]);
+    return new Promise(function (resolve, reject) {
+      var im = new Image();
+      im.onload = function () { resolve([im.naturalWidth, im.naturalHeight]); };
+      im.onerror = function () { reject(new Error('The photo didn’t load.')); };
+      im.src = url;
+    });
+  }
+  function adjustPhoto(o, pack, j, m, box) {
+    var p = photoAt(o, pack, j), url = m.__url;
+    if (!p) return;
+    if (!url) { h.toast('The photo is still loading. Try again in a moment.', true); return; }
+    photoSize(p, url).then(function (wh) {
+      var f = frameOf(p.frame), win = f.window;
+      var work = Object.assign({}, p, { w: wh[0], h: wh[1], crop: Object.assign({ x: 0.5, y: 0.5, z: 1 }, p.crop || {}) });
+      h.dialog({ title: 'Adjust the photo', ok: 'Save my framing', cancel: 'Cancel',
+        html: '<p class="small muted">Drag the photo to move it. Zoom with the slider or with two fingers. This is how it prints.</p>' +
+          '<div class="mag" id="adj-mag" style="width:min(320px,72vw);aspect-ratio:1/1;margin:8px auto;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none"></div>' +
+          '<label class="field"><span>Zoom</span><input type="range" id="adj-z" min="1" max="4" step="0.01" value="' + work.crop.z + '"></label>' +
+          '<div class="row" style="gap:8px;margin-bottom:8px"><button type="button" class="btn btn-ghost btn-sm" id="adj-centre">Centre it</button></div>'
+      }).then(function (ok) {
+        if (!ok) return;
+        var c = { x: work.crop.x, y: work.crop.y, z: work.crop.z };
+        h.call('adminPhotoFraming', { orderId: o.id, pack: pack, photo: j, use: 'manual', crop: c }).then(function (res) {
+          var ph = photoAt(o, pack, j);
+          applyFraming(ph, 'manual', res && 'crop' in res ? res.crop : c);
+          if (!(R.num(ph.w) > 0)) { ph.w = wh[0]; ph.h = wh[1]; }   /* only on screen, so the order page shows the framing */
+          framingSaved(o, m, box, ph, pack, j, 'manual');
+        }).catch(function (e) { h.toast('Couldn’t save the framing: ' + h.friendlyError(e), true); });
+      });
+      var el = document.getElementById('adj-mag'), zoom = document.getElementById('adj-z');
+      if (!el) return;
+      var tidy = function () {   /* keep the centre where the photo still covers the window (cropBox slides it back) */
+        var b = cropBox(work, win);
+        work.crop.x = (b[0] + b[2] / 2) / wh[0]; work.crop.y = (b[1] + b[3] / 2) / wh[1];
+      };
+      var draw = function () { el.innerHTML = magnetSVG(url, f, p.caption, work); fitCaptions(el); };
+      var move = function (dx, dy) {
+        var b = cropBox(work, win), k = 600 / (el.clientWidth || 300);
+        work.crop.x -= dx * k * (b[2] / win[2]) / wh[0];
+        work.crop.y -= dy * k * (b[3] / win[3]) / wh[1];
+        tidy(); draw();
+      };
+      var setZoom = function (z) { work.crop.z = Math.min(4, Math.max(1, z)); zoom.value = work.crop.z; tidy(); draw(); };
+      var pts = {}, last = null, pinch = null;
+      var dist = function () { var k = Object.keys(pts); if (k.length < 2) return 0; var a = pts[k[0]], c = pts[k[1]]; return Math.hypot(a.x - c.x, a.y - c.y); };
+      el.addEventListener('pointerdown', function (e) {
+        e.preventDefault(); try { el.setPointerCapture(e.pointerId); } catch (x) { /* ignore */ }
+        pts[e.pointerId] = { x: e.clientX, y: e.clientY };
+        if (Object.keys(pts).length === 2) pinch = { d: dist(), z: work.crop.z };
+        last = { x: e.clientX, y: e.clientY };
+      });
+      el.addEventListener('pointermove', function (e) {
+        if (!pts[e.pointerId]) return;
+        pts[e.pointerId] = { x: e.clientX, y: e.clientY };
+        if (pinch && Object.keys(pts).length >= 2) { var d = dist(); if (pinch.d > 0 && d > 0) setZoom(pinch.z * d / pinch.d); return; }
+        if (last) { move(e.clientX - last.x, e.clientY - last.y); last = { x: e.clientX, y: e.clientY }; }
+      });
+      var up = function (e) { delete pts[e.pointerId]; if (Object.keys(pts).length < 2) pinch = null; var k = Object.keys(pts); last = k.length ? pts[k[0]] : null; };
+      el.addEventListener('pointerup', up); el.addEventListener('pointercancel', up);
+      zoom.addEventListener('input', function () { setZoom(Number(zoom.value)); });
+      document.getElementById('adj-centre').addEventListener('click', function () { work.crop = { x: 0.5, y: 0.5, z: 1 }; zoom.value = 1; draw(); });
+      tidy(); draw();
+    }).catch(function (e) { h.toast(h.friendlyError(e), true); });
   }
   var framingBound = false;
   function bindFraming() {
@@ -129,8 +221,11 @@
       if (!btn || !current) return;
       var box = btn.closest('.framing'), o = current, pack = Number(box.getAttribute('data-pack')), j = Number(box.getAttribute('data-j'));
       var p = photoAt(o, pack, j), fig = box.closest('figure'), m = fig && fig.querySelector('.mag');
-      if (!p || !p.autoCrop || !m) return;
-      var ac = p.autoCrop, what = btn.getAttribute('data-framing');
+      if (!p || !m) return;
+      var what = btn.getAttribute('data-framing');
+      if (what === 'adjust') { adjustPhoto(o, pack, j, m, box); return; }
+      var ac = p.autoCrop;
+      if (!ac) return;
       if (what === 'peek') {
         var peeking = m.classList.toggle('peek');
         var other = ac.undone ? ac.auto : ac.from;
@@ -141,15 +236,10 @@
       }
       h.busy(btn, true, 'Saving…');
       h.call('adminPhotoFraming', { orderId: o.id, pack: pack, photo: j, use: what }).then(function (res) {
-        var it = photoItems(o)[pack], ph = it.photos[j];
-        if (what === 'customer') { ph.autoCrop = Object.assign({}, ac, { auto: ph.crop || null, undone: true }); if (ac.from) ph.crop = ac.from; else delete ph.crop; }
-        else { ph.crop = ac.auto; ph.autoCrop = { from: ac.from || null }; }
+        var ph = photoAt(o, pack, j);
+        applyFraming(ph, what);
         if (res && 'crop' in res) { if (res.crop) ph.crop = res.crop; else delete ph.crop; }
-        if (o.printSheet) { o.printSheet.v = 0; o.printSheet.stale = 'framing'; }
-        m.classList.remove('peek'); drawMag(m, ph);
-        box.outerHTML = framingBox(ph, pack, j);
-        var st = document.getElementById('sheet-status'); if (st) st.innerHTML = sheetStatus(o);
-        h.toast(what === 'customer' ? 'Back to the customer’s framing. The print sheet will be made again.' : 'Automatic framing back. The print sheet will be made again.');
+        framingSaved(o, m, box, ph, pack, j, what);
       }).catch(function (e) { h.busy(btn, false); h.toast('Couldn’t change the framing: ' + h.friendlyError(e), true); });
     });
   }
@@ -1255,5 +1345,5 @@
   };
 
   /* exported for tests */
-  A.order = { magnetSVG: magnetSVG, photoPlan: photoPlan, printCommand: printCommand, normUrls: normUrls, frameOf: frameOf };
+  A.order = { magnetSVG: magnetSVG, photoPlan: photoPlan, printCommand: printCommand, normUrls: normUrls, frameOf: frameOf, framingBox: framingBox, applyFraming: applyFraming, adjustPhoto: adjustPhoto, _setCurrent: function (o) { current = o; } };
 })();

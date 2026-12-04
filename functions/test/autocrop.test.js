@@ -115,3 +115,43 @@ test("adminPhotoFraming: the owners can put back the customer's framing and brin
   assert.deepEqual(p.crop, auto);
   assert.ok(!p.autoCrop.undone);
 });
+
+test("adminPhotoFraming manual: the owners frame the photo themselves; the customer's and the automatic framing stay", async () => {
+  const db = new FakeDB();
+  deps.set({ db });
+  const admin = require("../admin");
+  const ADMIN = { uid: "a1", token: { admin: true, email: "owner@lhh.com" } };
+  const auto = { x: 0.5, y: 0.31, z: 1 }, cust = { x: 0.4, y: 0.5, z: 1.2 }, mine = { x: 0.6, y: 0.45, z: 2 };
+  await db.collection("orders").doc("m1").set({
+    printSheet: { v: 7, path: "orders/m1/print-sheet.pdf" },
+    items: [{ kind: "photos", packSize: 4, photos: [{ path: "a.jpg", crop: cust }, { path: "b.jpg", crop: auto, autoCrop: { from: cust } }] }],
+  });
+  const get = async () => (await db.collection("orders").doc("m1").get()).data();
+  // a photo the site never touched: manual works too, and the customer's framing can come back
+  let r = await admin.adminPhotoFraming({ orderId: "m1", pack: 0, photo: 0, use: "manual", crop: mine }, ADMIN);
+  assert.deepEqual(r.crop, mine);
+  assert.equal(r.manual, true);
+  let o = await get(), p = o.items[0].photos[0];
+  assert.deepEqual(p.crop, mine);
+  assert.deepEqual(p.autoCrop.from, cust);
+  assert.equal(p.autoCrop.auto, null);
+  assert.equal(o.printSheet.v, 0, "the print sheet is made again");
+  await admin.adminPhotoFraming({ orderId: "m1", pack: 0, photo: 0, use: "customer" }, ADMIN);
+  assert.deepEqual((await get()).items[0].photos[0].crop, cust);
+  // a photo framed automatically: manual, then back to automatic, then manual and back to the customer's
+  await admin.adminPhotoFraming({ orderId: "m1", pack: 0, photo: 1, use: "manual", crop: mine }, ADMIN);
+  p = (await get()).items[0].photos[1];
+  assert.deepEqual(p.crop, mine);
+  assert.deepEqual(p.autoCrop.auto, auto);
+  assert.deepEqual(p.autoCrop.from, cust);
+  await admin.adminPhotoFraming({ orderId: "m1", pack: 0, photo: 1, use: "auto" }, ADMIN);
+  assert.deepEqual((await get()).items[0].photos[1].crop, auto);
+  await admin.adminPhotoFraming({ orderId: "m1", pack: 0, photo: 1, use: "manual", crop: { x: 9, y: -1, z: 99 } }, ADMIN);
+  assert.deepEqual((await get()).items[0].photos[1].crop, { x: 1, y: 0, z: 4 }, "kept inside the limits");
+  await admin.adminPhotoFraming({ orderId: "m1", pack: 0, photo: 1, use: "customer" }, ADMIN);
+  p = (await get()).items[0].photos[1];
+  assert.deepEqual(p.crop, cust);
+  assert.deepEqual(p.autoCrop.auto, auto, "the automatic framing is still there to bring back");
+  await admin.adminPhotoFraming({ orderId: "m1", pack: 0, photo: 1, use: "manual", crop: null }, ADMIN);
+  assert.equal((await get()).items[0].photos[1].crop, undefined, "centred");
+});
