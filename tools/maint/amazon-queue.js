@@ -7,7 +7,18 @@ require("../../functions/deps").set({ db: new Firestore({ projectId: process.env
 const say = (s) => console.log(`::warning title=amazon::${String(s).replace(/\n/g, " ").slice(0, 950)}`);
 (async () => {
   const [mode, ids] = String(process.env.VALUE || "check").trim().split(":");
-  if (mode !== "check") throw new Error("only check from here: publishing is the owners' tap on the Amazon page");
+  /* "update" (4 Dec 2026): sends again only collections already on sale, so a change to the listings (like each
+     design's own search terms) reaches Amazon. Nothing new goes on sale: that stays the owners' tap. Collections with
+     Amazon's review note are left alone, so the review isn't started again. */
+  if (mode === "update") {
+    const s = await require("../../functions/amazon-listings").status();
+    const live = s.collections.filter((c) => (c.state === "live" || c.state === "sent") && !(c.issues || []).some((x) => /reviewing this listing/i.test(x.message || "")))
+      .map((c) => c.id).filter((id) => !ids || ids.split(",").includes(id));
+    const q = await require("../../functions/amazon-listings").enqueue("publish", live, "maint-update");
+    say(`na fila para atualizar: ${q && q.total} coleções (${live.join(", ")})`);
+    return;
+  }
+  if (mode !== "check") throw new Error("only check or update from here: publishing is the owners' tap on the Amazon page");
   const q = await require("../../functions/amazon-listings").enqueue("check", ids ? ids.split(",") : null, "maint");
   say(`na fila: ${q && q.total} coleções para conferir`);
 })().catch((e) => { say(`ERRO ${e.message}`); process.exit(1); });
