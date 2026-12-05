@@ -28,9 +28,14 @@ const say = (s) => console.log(`::warning title=market::${String(s).replace(/\n/
     const end = new Date().toISOString().slice(0, 10), start = new Date(Date.now() - 27 * 86400000).toISOString().slice(0, 10);
     for (const [label, path, query] of [
       ["shop", "/analytics/202405/shop/performance", { start_date_ge: start, end_date_lt: end, granularity: "ALL", currency: "USD" }],
-      ["products", "/analytics/202405/shop_products/performance", { start_date_ge: start, end_date_lt: end, page_size: 10, currency: "USD" }],
+      ["products", "/analytics/202405/shop_products/performance", { start_date_ge: start, end_date_lt: end, page_size: 3, currency: "USD" }],
+      ["daily", "/analytics/202405/shop/performance", { start_date_ge: new Date(Date.now() - 4 * 86400000).toISOString().slice(0, 10), end_date_lt: end, granularity: "1D", currency: "USD" }],
     ]) {
-      try { const d = await T.call("GET", path, { query }); say(`tiktok ${label}: ${JSON.stringify(d).slice(0, 900)}`); }
+      try {
+        const d = await T.call("GET", path, { query });
+        const j = JSON.stringify(d);
+        for (let i = 0; i < Math.min(j.length, 9000); i += 900) say(`tiktok ${label} [${i / 900}]: ${j.slice(i, i + 900)}`);
+      }
       catch (e) { say(`tiktok ${label}: ERRO ${e.message.slice(0, 300)}`); }
     }
   } catch (e) { say(`tiktok: ERRO ${e.message}`); }
