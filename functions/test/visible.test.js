@@ -85,13 +85,19 @@ test("photos get a black border unless the order chooses one; designs keep the s
   assert.deepEqual(P.fillFor("auto"), { extendWith: "mirror" });
 });
 
-test("where the photo runs out over the edge: the photo mirrored, not stripes and not a band of colour", { skip: !sharp && "no sharp here" }, async () => {
-  const ph = await markedPhoto();
+test("a photo framed right on its top edge: no mirrored strip on the edge, the real photo slides in instead (5 Dec 2026)", { skip: !sharp && "no sharp here" }, async () => {
+  // a photo that gets brighter from top to bottom: mirrored, its first printed rows would be brighter again
+  const W = 2000, H = 2000;
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#000000"/><stop offset="1" stop-color="#FFFFFF"/></linearGradient></defs><rect width="${W}" height="${H}" fill="url(#g)"/></svg>`;
+  const buf = await sharp(Buffer.from(svg)).jpeg({ quality: 95 }).toBuffer();
   const geo = P.geometry(2.45, 2.02, 1.9);
-  const img = await P._renderOne({ path: "p/1.jpg", frame: "none", crop: { x: 0.5, y: 0, z: 1 }, border: "#000000" },
-    { geo, enhance: false, readPhoto: async () => ph.buf });
-  const top = await px(img, Math.round(geo.artPx / 2), 4);
-  assert.ok(isBlue(top), `the photo's own top edge, mirrored, got ${top}`);
+  const img = await P._renderOne({ path: "p/1.jpg", frame: "none", crop: { x: 0.5, y: 0, z: 1.5 }, border: "#000000" },
+    { geo, enhance: false, readPhoto: async () => buf });
+  const { data, info } = await sharp(img).raw().toBuffer({ resolveWithObject: true });
+  const lum = (y) => data[(y * info.width + Math.round(info.width / 2)) * info.channels];
+  const ring = Math.round((geo.artPx - geo.visPx) / 2);
+  assert.ok(lum(2) <= lum(ring) + 2 && lum(ring) <= lum(2 * ring) + 2, `top rows keep getting brighter downward: ${lum(2)}, ${lum(ring)}, ${lum(2 * ring)}`);
 });
 
 test("photos stay square: the same border on every side (16 Nov 2026: no photo running past the cut on two sides only)", () => {

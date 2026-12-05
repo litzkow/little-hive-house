@@ -50,7 +50,7 @@ const IMAGE_MIN = 1.9, IMAGE_MAX = 2.3;
    the photo carries on past it, onto the edge (15 Nov 2026: heads with headroom on screen came out touching the edge). */
 const VISIBLE_IN = 1.9;
 /* printSheet.v: sheets made with an older layout are made again when downloaded (4: photos fitted to the visible front). */
-const SHEET_V = 10;   // 10: corner marks lie on the fold (the face edges), Dec 2026
+const SHEET_V = 11;   // 11: photos on the edge slide in instead of a mirrored strip (5 Dec 2026)
 const VISIBLE_MIN = 1.7, VISIBLE_MAX = 2.02;
 const SIDE_IN = 0.3;                                 // smallest page margin left/right
 const PAGE_PT = { w: 8.5 * 72, h: 11 * 72 };         // 612 x 792
@@ -438,8 +438,14 @@ async function toPrintVisible(sharp, faceJpeg, geo) {
 async function fullPhotoPrint(sharp, buf, opts, W, H, crop, geo, enhance, warn, border) {
   const reg = Crop.regionPx(W, H, FACE_PX, FACE_PX, crop);
   const vis = geo.visPx && geo.visPx < geo.artPx ? geo.visPx : geo.artPx, art = geo.artPx;
-  const s = vis / reg.width;                                  // printed px per photo px
-  const half = art / (2 * s), cx = reg.left + reg.width / 2, cy = reg.top + reg.height / 2;
+  let s = vis / reg.width;                                    // printed px per photo px
+  /* The part that rolls over the edge needs real photo around the chosen square. When the square sits right on the
+     photo's edge (the sky at the very top) there is none, and mirroring it showed a doubled sky on the edge of the
+     front (5 Dec 2026). So the picture slides inward by that thin ring, or, when the photo is too small for it, zooms
+     in just enough: at most a few percent, and never a copied strip. */
+  if (art / s > Math.min(W, H)) s = art / Math.min(W, H);
+  const half = art / (2 * s);
+  const cx = Math.min(W - half, Math.max(half, reg.left + reg.width / 2)), cy = Math.min(H - half, Math.max(half, reg.top + reg.height / 2));
   const L = Math.max(0, Math.floor(cx - half)), T = Math.max(0, Math.floor(cy - half));
   const R = Math.min(W, Math.ceil(cx + half)), B = Math.min(H, Math.ceil(cy + half));
   const outW = Math.max(1, Math.min(art, Math.round((R - L) * s))), outH = Math.max(1, Math.min(art, Math.round((B - T) * s)));
@@ -449,8 +455,7 @@ async function fullPhotoPrint(sharp, buf, opts, W, H, crop, geo, enhance, warn, 
   if (enhance) { try { img = await enhancePhoto(sharp, img); } catch (err) { warn(err); } }
   const padL = Math.max(0, Math.min(art - outW, Math.round((L - (cx - half)) * s))), padT = Math.max(0, Math.min(art - outH, Math.round((T - (cy - half)) * s)));
   return sharp(img.data, { raw: { width: img.info.width, height: img.info.height, channels: img.info.channels } })
-    // where the photo has run out (a thin ring at most): mirrored, so the picture stays a full square of photo and the
-    // border around it is the same on every side (16 Nov 2026)
+    // rounding only (a pixel at most): mirrored, so the picture stays a full square of photo
     .extend({ left: padL, top: padT, right: art - outW - padL, bottom: art - outH - padT, extendWith: "mirror" }).jpeg(JPEG).toBuffer();
 }
 
