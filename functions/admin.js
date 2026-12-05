@@ -662,7 +662,7 @@ async function adminPrintBatch(data, auth) {
   for (const orderId of ids) {
     const { ref, id, order } = await loadOrder(orderId);
     if (order.status === "pending") fail("failed-precondition", `${order.number || id} hasn't been paid yet, so there is nothing to print.`);
-    entries.push({ ref, id, order });
+    entries.push({ ref, id, order: await require("./gifts").ensure(ref, id, order) });
   }
   let more = extras;
   if (entries.length === 1 && data && data.reprint && typeof data.reprint === "object") {
@@ -681,7 +681,7 @@ async function adminPrintBatch(data, auth) {
     });
     if (!items.length) fail("invalid-argument", "Pick at least one photo to print again.");
     const pb = e.order.printBorders || {};
-    e.order = { ...e.order, items, printExtras: [], printBorders: border ? { all: border, items: perItem, photos: {} } : { all: pb.all || null, items: {}, photos: {} } };
+    e.order = { ...e.order, items, printExtras: [], printGifts: [], printBorders: border ? { all: border, items: perItem, photos: {} } : { all: pb.all || null, items: {}, photos: {} } };
     more = [];
   } else if (entries.length === 1) {
     // one order ("Add magnets to the sheet" on its page): the extras are kept on the order, for printing only, so its own

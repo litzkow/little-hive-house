@@ -50,7 +50,7 @@ const IMAGE_MIN = 1.9, IMAGE_MAX = 2.3;
    the photo carries on past it, onto the edge (15 Nov 2026: heads with headroom on screen came out touching the edge). */
 const VISIBLE_IN = 1.9;
 /* printSheet.v: sheets made with an older layout are made again when downloaded (4: photos fitted to the visible front). */
-const SHEET_V = 11;   // 11: photos on the edge slide in instead of a mirrored strip (5 Dec 2026)
+const SHEET_V = 12;   // 12: the gift magnets on the sheet (5 Dec 2026); 11: photos on the edge slide in instead of a mirrored strip
 const VISIBLE_MIN = 1.7, VISIBLE_MAX = 2.02;
 const SIDE_IN = 0.3;                                 // smallest page margin left/right
 const PAGE_PT = { w: 8.5 * 72, h: 11 * 72 };         // 612 x 792
@@ -188,6 +188,8 @@ function planTiles(order, photoBorder = null) {
   });
   // extra shop designs the owners saved on this order for printing only (2 Dec 2026: gifts; nowhere else, not on the slip)
   extraTiles(order && order.printExtras, borderColour(order && order.printBorders && order.printBorders.all, null)).forEach((t) => tiles.push(t));
+  // the gift magnets chosen for this order (gifts.js, 5 Dec 2026), last: print sheet only, never the slip
+  require("./gifts").tilesOf(order).forEach((t) => tiles.push(t));
   const truncated = tiles.length > MAX_TILES;
   const list = truncated ? tiles.slice(0, MAX_TILES) : tiles;
   return { tiles: list, sheets: pageCount(list.length), skipped, truncated, total: tiles.length };
@@ -982,6 +984,8 @@ async function savePdf(bucket, p, buf, order, orderId, by, which) {
  */
 async function generateForOrder(ref, orderId, order, { by = "system" } = {}) {
   const t0 = Date.now();
+  // the gift magnets, chosen once and saved on the order (never blocks the sheet)
+  order = await require("./gifts").ensure(ref, orderId, order);
   const settings = await printSettings();
   const out = await builder(orderId, order, { cut: settings.cut, image: settings.image, visible: settings.visible, enhance: settings.enhance, border: settings.border, photoBorder: settings.photoBorder });
   const bucket = deps.bucket();

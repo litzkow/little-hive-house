@@ -76,10 +76,12 @@ function toAddress(order) {
     zip: a.postal_code, country: "US", phone: s.phone || order.phone || "", email: order.email || "" };
 }
 
-/** Suggested weight in ounces, rounded up to a tenth: the package plus every magnet in the order. */
+/** Suggested weight in ounces, rounded up to a tenth: the package plus every magnet in the order. The package weight
+ *  already has one gift magnet (it used to be the logo magnet); more gift magnets weigh like any magnet. */
 function suggestOz(order, s, pkg = "envelope") {
   const st = { ...DEFAULTS, ...(s || {}) };
-  const n = countMagnets(order);
+  const gifts = Array.isArray(order && order.printGifts) ? order.printGifts.length : 1;
+  const n = countMagnets(order) + Math.max(0, gifts - 1);
   return Math.ceil((Number(st.packageBaseOz) + n * Number(st.magnetOz) + (pkg === "box" ? Number(st.boxExtraOz) : 0)) * 10) / 10;
 }
 /** Magnets in the order, counted like the admin's reports (admin/reports.js itemMagnets). */

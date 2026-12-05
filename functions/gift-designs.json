@@ -1,0 +1,502 @@
+[
+{
+"slug": "thank-you-handmade",
+"title": "Thank you for supporting handmade",
+"bg": "#F2A81D"
+},
+{
+"slug": "thank-you-small-business",
+"title": "Thank you for supporting small business",
+"bg": "#FFF6E5"
+},
+{
+"slug": "thanks-for-shopping-small",
+"title": "Thanks for shopping small",
+"bg": "#B7C2A6"
+},
+{
+"slug": "thank-you-serif",
+"title": "Thank you",
+"bg": "#F3E7CF"
+},
+{
+"slug": "thanks-a-bunch",
+"title": "Thanks a bunch",
+"bg": "#C9D6DC"
+},
+{
+"slug": "thank-you-so-much",
+"title": "Thank you so much",
+"bg": "#F5DCD6"
+},
+{
+"slug": "thank-you-friend",
+"title": "Thank you, friend",
+"bg": "#D8E6D6"
+},
+{
+"slug": "thank-you-honey",
+"title": "Thank you, honey",
+"bg": "#F3CDB8"
+},
+{
+"slug": "thanks-a-latte",
+"title": "Thanks a latte",
+"bg": "#F3E7CF"
+},
+{
+"slug": "thanks-a-million",
+"title": "Thanks a million",
+"bg": "#2B2118"
+},
+{
+"slug": "thank-you-sweetly",
+"title": "Thank you sweetly",
+"bg": "#FFF6E5"
+},
+{
+"slug": "sweet-thanks",
+"title": "Sweet thanks",
+"bg": "#FFF6E5"
+},
+{
+"slug": "thank-you-languages",
+"title": "Thank you · Gracias · Obrigado",
+"bg": "#FBE9B0"
+},
+{
+"slug": "thank-you-for-your-order",
+"title": "Thank you for your order",
+"bg": "#E2DAEC"
+},
+{
+"slug": "thanks-for-your-order-friend",
+"title": "Thanks for your order, friend",
+"bg": "#FFF6E5"
+},
+{
+"slug": "thank-you-for-choosing-us",
+"title": "Thank you for choosing us",
+"bg": "#B7C2A6"
+},
+{
+"slug": "thanks-for-choosing-handmade",
+"title": "Thanks for choosing handmade",
+"bg": "#F3CDB8"
+},
+{
+"slug": "thank-you-for-the-love",
+"title": "Thanks for the love",
+"bg": "#FFF6E5"
+},
+{
+"slug": "thanks-for-all-the-love",
+"title": "Thanks for all the love",
+"bg": "#F5DCD6"
+},
+{
+"slug": "thanks-for-your-kindness",
+"title": "Thanks for your kindness",
+"bg": "#D8E6D6"
+},
+{
+"slug": "thank-you-for-being-so-sweet",
+"title": "Thank you for being so sweet",
+"bg": "#F5DCD6"
+},
+{
+"slug": "thank-you-for-being-you",
+"title": "Thank you for being you",
+"bg": "#E2DAEC"
+},
+{
+"slug": "from-our-hive-to-yours",
+"title": "From our hive to yours",
+"bg": "#FFF6E5"
+},
+{
+"slug": "from-our-hive-to-your-home",
+"title": "From our hive to your home",
+"bg": "#B7C2A6"
+},
+{
+"slug": "from-our-little-hive",
+"title": "From our little hive to you",
+"bg": "#C9D6DC"
+},
+{
+"slug": "gift-from-our-hive",
+"title": "A little gift from our hive",
+"bg": "#F3CDB8"
+},
+{
+"slug": "with-love-from-our-hive",
+"title": "With love from our hive",
+"bg": "#F3CDB8"
+},
+{
+"slug": "hugs-from-our-hive",
+"title": "Hugs from our hive",
+"bg": "#F5DCD6"
+},
+{
+"slug": "our-hive-thanks-you",
+"title": "Our hive thanks you",
+"bg": "#FBE9B0"
+},
+{
+"slug": "the-whole-hive-thanks-you",
+"title": "The whole hive thanks you",
+"bg": "#FFF6E5"
+},
+{
+"slug": "thank-you-bottom-of-our-hive",
+"title": "Thank you from the bottom of our hive",
+"bg": "#FFF6E5"
+},
+{
+"slug": "thank-you-bottom-of-our-hearts",
+"title": "Thank you from the bottom of our hearts",
+"bg": "#F3CDB8"
+},
+{
+"slug": "sending-sweet-thanks",
+"title": "Sending sweet thanks",
+"bg": "#F3CDB8"
+},
+{
+"slug": "sending-honey-hugs",
+"title": "Sending you honey hugs",
+"bg": "#E2DAEC"
+},
+{
+"slug": "buzzing-with-gratitude",
+"title": "We're buzzing with gratitude",
+"bg": "#FFF6E5"
+},
+{
+"slug": "buzzing-with-thanks",
+"title": "Buzzing with thanks",
+"bg": "#C9D6DC"
+},
+{
+"slug": "welcome-to-the-hive",
+"title": "Welcome to the hive",
+"bg": "#B7C2A6"
+},
+{
+"slug": "welcome-to-our-hive-family",
+"title": "Welcome to our hive family",
+"bg": "#FFF6E5"
+},
+{
+"slug": "part-of-our-hive",
+"title": "You're part of our hive now",
+"bg": "#D8E6D6"
+},
+{
+"slug": "hive-five-thanks",
+"title": "Hive five! Thanks!",
+"bg": "#C9D6DC"
+},
+{
+"slug": "see-you-at-the-hive",
+"title": "See you again at the hive",
+"bg": "#F3CDB8"
+},
+{
+"slug": "xo-the-hive",
+"title": "Until next time, xo the hive",
+"bg": "#FBE9B0"
+},
+{
+"slug": "grateful-for-you",
+"title": "Grateful for you",
+"bg": "#F3E7CF"
+},
+{
+"slug": "so-grateful-for-you",
+"title": "So grateful for you",
+"bg": "#C9D6DC"
+},
+{
+"slug": "we-appreciate-you",
+"title": "We appreciate you",
+"bg": "#FFF6E5"
+},
+{
+"slug": "we-appreciate-you-honey",
+"title": "We appreciate you, honey",
+"bg": "#B7C2A6"
+},
+{
+"slug": "your-support-means-the-world",
+"title": "Your support means the world",
+"bg": "#FBE9B0"
+},
+{
+"slug": "your-support-makes-our-hive-hum",
+"title": "Your support makes our hive hum",
+"bg": "#FFF6E5"
+},
+{
+"slug": "you-keep-our-hive-buzzing",
+"title": "You keep our hive buzzing",
+"bg": "#D8E6D6"
+},
+{
+"slug": "thanks-for-helping-our-hive-grow",
+"title": "Thanks for helping our hive grow",
+"bg": "#B7C2A6"
+},
+{
+"slug": "every-order-helps-our-hive-grow",
+"title": "Every order helps our little hive grow",
+"bg": "#FFF6E5"
+},
+{
+"slug": "you-helped-a-dream-grow",
+"title": "You helped a small dream grow",
+"bg": "#E2DAEC"
+},
+{
+"slug": "youre-supporting-a-dream",
+"title": "You're supporting a dream",
+"bg": "#C9D6DC"
+},
+{
+"slug": "thanks-for-supporting-a-family-business",
+"title": "Thanks for supporting our family business",
+"bg": "#F3CDB8"
+},
+{
+"slug": "with-love-karina-thiago",
+"title": "With love, Karina & Thiago",
+"bg": "#FFF6E5"
+},
+{
+"slug": "small-shop-big-thanks",
+"title": "Small shop, big thanks",
+"bg": "#FBE9B0"
+},
+{
+"slug": "customers-like-you",
+"title": "Customers like you make our day",
+"bg": "#F3CDB8"
+},
+{
+"slug": "you-made-our-day",
+"title": "You made our day",
+"bg": "#C9D6DC"
+},
+{
+"slug": "you-made-our-hive-happy",
+"title": "You made our hive happy",
+"bg": "#E2DAEC"
+},
+{
+"slug": "you-made-us-do-a-happy-dance",
+"title": "You just made us do a happy dance",
+"bg": "#F3CDB8"
+},
+{
+"slug": "you-made-a-maker-smile",
+"title": "You made a maker smile",
+"bg": "#B7C2A6"
+},
+{
+"slug": "you-made-a-small-business-happy",
+"title": "You made a small business very happy",
+"bg": "#FBE9B0"
+},
+{
+"slug": "reason-we-make",
+"title": "You're the reason we make",
+"bg": "#F5DCD6"
+},
+{
+"slug": "thanks-for-bee-ing-awesome",
+"title": "Thanks for bee-ing awesome",
+"bg": "#D8E6D6"
+},
+{
+"slug": "thanks-for-bee-ing-here",
+"title": "Thanks for bee-ing here",
+"bg": "#F3CDB8"
+},
+{
+"slug": "bees-knees-thank-you",
+"title": "Thank you, you're the bee's knees",
+"bg": "#F3CDB8"
+},
+{
+"slug": "bee-happy-thank-you",
+"title": "Thank you & bee happy",
+"bg": "#FFF6E5"
+},
+{
+"slug": "un-bee-lievably-grateful",
+"title": "Un-bee-lievably grateful",
+"bg": "#F5DCD6"
+},
+{
+"slug": "thanks-for-sticking-with-us",
+"title": "Thanks for sticking with us",
+"bg": "#FFF6E5"
+},
+{
+"slug": "stuck-on-you",
+"title": "We're stuck on you (thank you!)",
+"bg": "#D8E6D6"
+},
+{
+"slug": "magnetic-thanks",
+"title": "You're simply magnetic, thank you",
+"bg": "#E2DAEC"
+},
+{
+"slug": "little-sunshine-fridge",
+"title": "A little sunshine for your fridge, with thanks",
+"bg": "#FBE9B0"
+},
+{
+"slug": "little-honey-fridge",
+"title": "A little honey for your fridge, with thanks",
+"bg": "#FFF6E5"
+},
+{
+"slug": "something-sweet-fridge",
+"title": "Something sweet for your fridge",
+"bg": "#F5DCD6"
+},
+{
+"slug": "a-hug-for-your-fridge",
+"title": "A little hug for your fridge",
+"bg": "#D8E6D6"
+},
+{
+"slug": "this-ones-on-us",
+"title": "This one's on us",
+"bg": "#FBE9B0"
+},
+{
+"slug": "a-little-extra-for-you",
+"title": "A little extra, just for you",
+"bg": "#F3CDB8"
+},
+{
+"slug": "sweet-little-extra",
+"title": "A sweet little extra, with thanks",
+"bg": "#B7C2A6"
+},
+{
+"slug": "little-something-to-say-thanks",
+"title": "Just a little something to say thanks",
+"bg": "#C9D6DC"
+},
+{
+"slug": "a-gift-with-thanks",
+"title": "A gift for you, with thanks",
+"bg": "#F5DCD6"
+},
+{
+"slug": "happy-mail",
+"title": "Happy mail! Thank you",
+"bg": "#FBE9B0"
+},
+{
+"slug": "enjoy-your-happy-mail",
+"title": "Enjoy your happy mail",
+"bg": "#C9D6DC"
+},
+{
+"slug": "made-with-love-hive",
+"title": "Made with love in our little hive",
+"bg": "#FFF6E5"
+},
+{
+"slug": "made-just-for-you",
+"title": "Made just for you",
+"bg": "#B7C2A6"
+},
+{
+"slug": "handmade-with-love-for-you",
+"title": "Handmade with love, for you",
+"bg": "#FFF6E5"
+},
+{
+"slug": "made-by-hand-sent-with-love",
+"title": "Made by hand, sent with love",
+"bg": "#F3E7CF"
+},
+{
+"slug": "packed-with-love",
+"title": "Packed with love, thank you",
+"bg": "#F5DCD6"
+},
+{
+"slug": "handmade-in-our-little-hive",
+"title": "Handmade in our little hive, thank you",
+"bg": "#D8E6D6"
+},
+{
+"slug": "hope-it-makes-you-smile",
+"title": "Hope this makes you smile",
+"bg": "#FFF6E5"
+},
+{
+"slug": "hope-it-brings-a-smile",
+"title": "Hope it brings a smile, thank you",
+"bg": "#FBE9B0"
+},
+{
+"slug": "we-hope-you-love-it",
+"title": "We hope you love it",
+"bg": "#E2DAEC"
+},
+{
+"slug": "love-it-as-much",
+"title": "Hope you love it as much as we loved making it",
+"bg": "#FFF6E5"
+},
+{
+"slug": "so-glad-you-found-us",
+"title": "So glad you found us",
+"bg": "#C9D6DC"
+},
+{
+"slug": "thanks-for-stopping-by",
+"title": "Thanks for stopping by our hive",
+"bg": "#F3E7CF"
+},
+{
+"slug": "lucky-to-have-you",
+"title": "Lucky to have you, thank you",
+"bg": "#FFF6E5"
+},
+{
+"slug": "thank-you-sunshine",
+"title": "Thank you, sunshine",
+"bg": "#2B2118"
+},
+{
+"slug": "thank-you-pure-gold",
+"title": "You're pure gold, thank you",
+"bg": "#2B2118"
+},
+{
+"slug": "life-is-sweeter",
+"title": "Life is sweeter with you, thanks",
+"bg": "#F2A81D"
+},
+{
+"slug": "thanks-for-the-sweet-support",
+"title": "Thanks for the sweet support",
+"bg": "#D8E6D6"
+},
+{
+"slug": "thank-you-tea-and-honey",
+"title": "Thank you, from our kitchen table",
+"bg": "#FBE9B0"
+}
+]

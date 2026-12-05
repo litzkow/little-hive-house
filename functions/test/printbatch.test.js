@@ -42,6 +42,7 @@ test("planBatch: 4 + 5 magnets fit on one sheet; 4 + 6 take two and leave 8 empt
 test("adminPrintBatch saves both PDFs and returns links; paid orders only; admins only", async () => {
   process.env.ADMIN_EMAILS = "owner@lhh.com";
   const db = new FakeDB(), bucket = new FakeBucket();
+  db.docs.set("settings/supplies", { giftMax: 0 });   // gift magnets off here (gifts.test.js)
   deps.set({ db, auth: new FakeAuth(), bucket, getDownloadURL: async (f) => `https://dl.example/${f.name}` });
   db.docs.set("orders/a", { number: "LHH-1001", status: "paid", paidAt: "2026-11-05T10:00:00Z", items: [design(4)] });
   db.docs.set("orders/b", { number: "LHH-1002", status: "in_production", paidAt: "2026-11-04T10:00:00Z", items: [design(5)] });
@@ -76,6 +77,7 @@ test("adminPrintBatch saves both PDFs and returns links; paid orders only; admin
 test("one order: the extras are kept on the order for printing only, in its own sheet and in later batches (2 Dec 2026)", async () => {
   process.env.ADMIN_EMAILS = "owner@lhh.com";
   const db = new FakeDB(), bucket = new FakeBucket();
+  db.docs.set("settings/supplies", { giftMax: 0 });   // gift magnets off here (gifts.test.js)
   deps.set({ db, auth: new FakeAuth(), bucket, getDownloadURL: async (f) => `https://dl.example/${f.name}` });
   const photos = { kind: "photos", packSize: 4, qty: 1, photos: [1, 2, 3, 4].map((n) => ({ path: `uploads/u/${n}.jpg` })) };
   db.docs.set("orders/g", { number: "LHH-1006", status: "paid", paidAt: "2026-12-01T10:00:00Z", items: [photos, design(9)], printSheet: { v: P.SHEET_V, path: "orders/g/print-sheet.pdf" } });
@@ -116,6 +118,7 @@ test("one order: the extras are kept on the order for printing only, in its own 
 test("extras: each one can have its own border colour; without one they follow the order's colour for all", async () => {
   process.env.ADMIN_EMAILS = "owner@lhh.com";
   const db = new FakeDB(), bucket = new FakeBucket();
+  db.docs.set("settings/supplies", { giftMax: 0 });   // gift magnets off here (gifts.test.js)
   deps.set({ db, auth: new FakeAuth(), bucket, getDownloadURL: async (f) => `https://dl.example/${f.name}` });
   db.docs.set("orders/k", { number: "LHH-1008", status: "paid", items: [design(1)], printBorders: { all: "#F7F0E3" } });
   P.setBatchBuilder(async (entries, opts) => {

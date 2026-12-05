@@ -61,13 +61,16 @@ function made(o) {
   return !(o.payment && (o.payment.state === "released" || o.payment.state === "expired"));
 }
 
-/** Pure: what each order used, as {at, shippedAt, magnets, sheets, big} (the logo magnet gift counts as a magnet).
+/** Pure: what each order used, as {at, shippedAt, magnets, sheets, big}. The gift magnets count as magnets: the ones
+   saved on the order (gifts.js, from 5 Dec 2026), else the base number (older orders: the one logo magnet).
    big: the order has cfg.bigOrder magnets or more (it goes in a box, not an envelope); until the owners set that
    number, every order is small. */
 function usageList(orders, cfg = {}) {
-  const gift = num(cfg.giftMagnets == null ? 1 : cfg.giftMagnets), bigAt = num(cfg.bigOrder);
+  const bigAt = num(cfg.bigOrder);
+  const G = require("./gifts"), rule = G.ruleOf(cfg);
   return (orders || []).filter(made).map((o) => {
     const own = magnetsOf(o);
+    const gift = Array.isArray(o.printGifts) ? o.printGifts.length : rule.base;   // older orders: the one logo magnet
     return { at: Date.parse(o.paidAt || o.createdAt || ""), shippedAt: Date.parse((o.fulfillment || {}).shippedAt || ""), magnets: own + gift,
       sheets: Math.ceil(own / SHEET) + gift / SHEET, big: bigAt > 0 && own >= bigAt };
   }).sort((a, b) => a.at - b.at);
@@ -174,7 +177,7 @@ async function view() {
   const before = num((st.exists && st.data().startupInvestment) != null ? st.data().startupInvestment : 1112.92);
   const logged = r2(purchases.reduce((t, p) => t + num(p.cost), 0));
   return {
-    ok: true, cfg: { giftMagnets: num(cfg.giftMagnets == null ? 1 : cfg.giftMagnets), bigOrder: num(cfg.bigOrder) },
+    ok: true, cfg: { ...require("./gifts").ruleOf(cfg), giftMagnets: require("./gifts").ruleOf(cfg).base, bigOrder: num(cfg.bigOrder) },
     supplies: list.filter((s) => s.active !== false).map((s) => ({ ...s, ...estimateIn(s, list, uses) }))
       .sort((a, b) => (["out", "low", "unset", "ok"].indexOf(a.status) - ["out", "low", "unset", "ok"].indexOf(b.status)) || String(a.group).localeCompare(String(b.group)) || String(a.name).localeCompare(String(b.name))),
     purchases, invested: { before, logged, total: r2(before + logged) },
@@ -275,7 +278,9 @@ async function adminSupplies(data, auth) {
     case "removePurchase": await db.collection("purchases").doc(id).delete(); await syncTotal(); return view();
     case "config": {
       const upd = {};
-      if (data.giftMagnets !== undefined) upd.giftMagnets = Math.max(0, Math.min(5, num(data.giftMagnets)));
+      if (data.giftMagnets !== undefined) upd.giftMagnets = Math.max(0, Math.min(5, Math.round(num(data.giftMagnets))));
+      if (data.giftEvery !== undefined) upd.giftEvery = Math.max(0, Math.min(1000, Math.round(num(data.giftEvery))));
+      if (data.giftMax !== undefined) upd.giftMax = Math.max(0, Math.min(10, Math.round(num(data.giftMax))));
       if (data.bigOrder !== undefined) upd.bigOrder = Math.max(0, Math.min(10000, Math.round(num(data.bigOrder))));
       await db.collection("settings").doc("supplies").set(upd, { merge: true });
       return view();

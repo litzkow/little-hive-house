@@ -774,7 +774,7 @@
       (tiles ? ' ' + h.plural(tiles, 'magnet') + ' on ' + h.plural(sheets, 'sheet') + '.' : ' Nothing to print from this order: the artwork is made by hand.'));
     if (special.length) steps.push('<b>Design the custom artwork.</b> ' + special.map(function (it) { return esc(it.title || 'Custom order'); }).join(', ') +
       ' — made from the details the customer emails you. Print it with the Terminal tool under More (<code>--copies</code> prints one artwork per magnet).');
-    steps.push('<b>Pack it.</b> In the printed kraft envelope: the magnets, a logo magnet, a business card and a thank-you card; close it with the round sticker and put it in the bubble mailer (<a href="#testprint">Test print › Package extras</a>). No need to print a receipt: the customer already has it by email.');
+    steps.push('<b>Pack it.</b> In the printed kraft envelope: every magnet on the sheet (the gift magnets too), a business card and a thank-you card; close it with the round sticker and put it in the bubble mailer (<a href="#testprint">Test print › Package extras</a>). No need to print a receipt: the customer already has it by email.');
     if (o.giftMessage) steps.push('<b>Gift message.</b> Write it on the back of the thank-you card: <i translate="no">“' + esc(o.giftMessage) + '”</i>. Or print the packing slip, it has the message.');
     var more = '<details class="panel" id="print-more"><summary>More: the photos as a ZIP and the Terminal tool</summary><div class="stack">' +
       '<p class="small muted">The old way, if the PDF ever fails or you want to edit a photo first.</p>' +
@@ -791,7 +791,7 @@
       '<button class="btn btn-ghost btn-sm" data-act="printSheet" data-rebuild="1" title="Make the PDFs again from the photos and designs">' + icon('refresh') + 'Rebuild</button>' +
       (o.status !== 'pending' ? '<button class="btn btn-ghost btn-sm" data-act="printPlus" data-order="' + esc(o.id) + '" title="Put other designs or logo magnets on this order’s sheets">' + icon('plus') + 'Add magnets to the sheet</button>' : '') +
       (o.status !== 'pending' && photoItems(o).length ? '<button class="btn btn-ghost btn-sm" data-act="reprint" title="A PDF with only the photos you pick, to make them again">' + icon('refresh') + 'Print photos again</button>' : '') + '</div>' +
-      '<p class="sheet-status" id="sheet-status" style="margin:0 0 14px">' + sheetStatus(o) + '</p>' + extrasPanel(o) + (tiles ? bordersPanel(o) : '') +
+      '<p class="sheet-status" id="sheet-status" style="margin:0 0 14px">' + sheetStatus(o) + '</p>' + giftsPanel(o) + extrasPanel(o) + (tiles ? bordersPanel(o) : '') +
       '<ol class="steps-n">' + steps.map(function (s) { return '<li><div>' + s + '</div></li>'; }).join('') + '</ol>' + more + '</section>';
   }
   /* Opens the PDF in a new tab. The tab is opened right away (synchronously, in the tap) so iPhone Safari doesn't block it,
@@ -801,6 +801,17 @@
   function savedExtras(o) {
     return (Array.isArray(o.printExtras) ? o.printExtras : []).filter(function (x) { return x && x.id; })
       .map(function (x) { return { id: x.id, title: String(x.title || x.id), coll: String(x.coll || ''), qty: Math.max(1, R.num(x.qty) || 1), border: x.border === 'auto' ? 'auto' : h.normColour(x.border) }; });
+  }
+  /* the gift magnets (5 Dec 2026, functions/gifts.js): chosen when the sheet is first made, printed after the
+     order's magnets; a customer who comes back gets designs they haven't had */
+  function giftsPanel(o) {
+    var list = (Array.isArray(o.printGifts) ? o.printGifts : []).filter(function (g) { return g && g.id; });
+    if (!list.length) return '';
+    return '<div class="panel ex-panel"><div class="ex-head"><b>Gift magnets</b> <span class="small muted">' + h.plural(list.length, 'magnet') + ' · at the end of the sheet, only on the print sheets</span></div>' +
+      list.map(function (g) {
+        return '<div class="ex-item"><div class="pb-row"><img src="../assets/art/' + esc(g.id) + '.webp" alt="" width="44" height="44" loading="lazy">' +
+          '<span class="pb-name"><b>' + esc(String(g.title || g.id)) + '</b><span class="tiny muted">Gift</span></span></div></div>';
+      }).join('') + '</div>';
   }
   function extrasPanel(o) {
     var list = savedExtras(o);

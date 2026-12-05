@@ -67,7 +67,11 @@
     var lists = order.filter(function (g) { return groups[g]; }).map(function (g) {
       return '<h2 class="sp-h2">' + esc(g) + '</h2><div class="sp-grid">' + groups[g].map(card).join('') + '</div>';
     }).join('');
-    var gift = '<p class="small muted sp-gift">' + T('Logo magnet gift in each order: ', 'Ímã de logo de brinde em cada pedido: ') + '<b>' + d.cfg.giftMagnets + '</b> · ' +
+    var c = d.cfg, every = (Number(c.every) || 0), mx = (Number(c.max) || 0);
+    var giftRule = !mx || (!(Number(c.base) || 0) && !every) ? T('none', 'nenhum') :
+      T(c.base + ' per order' + (every ? ' + 1 every ' + every + ' magnets' : '') + ', at most ' + mx,
+        c.base + ' por pedido' + (every ? ' + 1 a cada ' + every + ' ímãs' : '') + ', no máximo ' + mx);
+    var gift = '<p class="small muted sp-gift">' + T('Gift magnets (printed on the sheet, a different design for customers who come back): ', 'Ímãs de presente (saem na folha, design diferente para quem volta): ') + '<b>' + giftRule + '</b> · ' +
       T('Big order (goes in a box): ', 'Pedido grande (vai em caixinha): ') + '<b>' + (d.cfg.bigOrder ? T(d.cfg.bigOrder + '+ magnets', 'a partir de ' + d.cfg.bigOrder + ' ímãs') : T('not set yet', 'ainda não definido')) + '</b> · ' +
       '<button class="linkish" data-act="spGift">' + T('change', 'mudar') + '</button></p>';
     var purchases = '<section class="card gap-top"><div class="card-head"><div><h2>' + T('Purchases', 'Compras') + '</h2><p class="sub">' + T('Machines, supplies, everything you buy for the shop', 'Máquinas, materiais, tudo o que comprarem para a loja') + '</p></div>' +
@@ -166,8 +170,11 @@
     h.dialog({ title: T('Remove this purchase?', 'Apagar esta compra?'), html: '', ok: T('Remove', 'Apagar'), danger: true }).then(function (ok) { if (ok) load('removePurchase', { id: id }); });
   };
   ACT.spGift = function () {
-    ask(T('Orders', 'Pedidos'), field('giftMagnets', T('Logo magnets given in each order', 'Ímãs de logo de brinde em cada pedido'), st.data.cfg.giftMagnets, 'number') +
+    var c = st.data.cfg;
+    ask(T('Orders', 'Pedidos'), field('giftMagnets', T('Gift magnets in every order', 'Ímãs de presente em todo pedido'), c.base, 'number') +
+      field('giftEvery', T('Plus one more gift every … magnets (0 = never)', 'Mais um presente a cada … ímãs (0 = nunca)'), c.every, 'number') +
+      field('giftMax', T('At most this many gifts in one order', 'No máximo quantos presentes por pedido'), c.max, 'number') +
       field('bigOrder', T('A big order (in a box) has at least this many magnets (0 = not set)', 'Pedido grande (em caixinha) a partir de quantos ímãs (0 = ainda não)'), st.data.cfg.bigOrder || '', 'number'), T('Save', 'Salvar'))
-      .then(function (v) { if (v) load('config', { giftMagnets: v.giftMagnets, bigOrder: v.bigOrder || 0 }); });
+      .then(function (v) { if (v) load('config', { giftMagnets: v.giftMagnets || 0, giftEvery: v.giftEvery || 0, giftMax: v.giftMax || 0, bigOrder: v.bigOrder || 0 }); });
   };
 })();

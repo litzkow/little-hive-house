@@ -303,7 +303,9 @@ test("a newly paid order gets its PDF in Storage, printSheet on the order and th
   const o = db.get("orders/ord1");
   assert.equal(o.status, "paid");
   assert.equal(o.printSheet.path, "orders/ord1/print-sheet.pdf");
-  assert.equal(o.printSheet.tiles, 13);
+  assert.equal(o.printSheet.tiles, 16, "13 on the sheet + 3 gift magnets (25 magnets with the package: 20 or more -> 3)");
+  assert.equal(o.printGifts.length, 3);
+  assert.equal(o.giftKey, "e:ana@example.com");
   assert.equal(o.printSheet.sheets, 2);
   assert.equal(o.printSheet.pages, 2);
   assert.equal(o.printSheet.slipPath, "orders/ord1/packing-slip.pdf");
@@ -317,7 +319,7 @@ test("a newly paid order gets its PDF in Storage, printSheet on the order and th
   const f = bucket.files.get("orders/ord1/print-sheet.pdf");
   assert.ok(f, "saved in the bucket");
   assert.equal(f.contentType, "application/pdf");
-  assert.equal(f.data.toString(), "%PDF-1.5 fake ord1 13 tiles");
+  assert.equal(f.data.toString(), "%PDF-1.5 fake ord1 16 tiles");
   assert.equal(f.metadata.orderId, "ord1");
   assert.deepEqual(net.emails.map((e) => e.to[0]), ["ana@example.com", "support@littlehivehouse.com"]);
   assert.equal(net.emails[0].attachments, undefined, "the customer never gets the print sheet");
