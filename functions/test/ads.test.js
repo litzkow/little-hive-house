@@ -116,18 +116,19 @@ test("the calendar: the month's money goes to the days people buy, nothing from 
   const big = A.cleanConfig({ monthCap: 1000, channels: { meta: { on: true, daily: 4 }, etsy: { on: false, daily: 2 } } });
   const t = { total: 0 };
   assert.equal(A.dailyAllowed(big, t, "2026-11-27"), 19.86);             // 4 x 4 + its share of the $40 extra (40 x 4/41.5)
-  assert.equal(A.dailyAllowed(big, t, "2026-12-05"), 9.93);              // 4 x 2 + 40 x 2/41.5
+  assert.equal(A.dailyAllowed(big, t, "2026-12-05"), 8);                 // 4 x 2: the extra ended with November (Dec 5)
   assert.equal(A.dailyAllowed(big, t, "2026-12-16"), 0);
   assert.equal(A.dailyAllowed(big, t, "2027-01-03"), 4);
   assert.equal(A.dailyAllowed(A.cleanConfig({ ...big, rules: { holiday: false } }), t, "2026-12-16"), 4);
   const cfg = A.cleanConfig({ monthCap: 60, channels: { meta: { on: true, daily: 20 }, etsy: { on: false, daily: 1 } } });
-  // the shop's $60 a month plus the $40 extra approved for Nov 27–Dec 14 (Nov gets $10.60 of it, Dec $29.40)
+  // the shop's $60 a month plus the $40 extra approved for Nov 27–Dec 14: Nov keeps its $10.60; on Dec 5 Thiago cut
+  // December back to $60, so the extra stops with November
   assert.equal(A.capOf(cfg, "2026-11"), 70.6);
-  assert.equal(A.capOf(cfg, "2026-12"), 89.4);
+  assert.equal(A.capOf(cfg, "2026-12"), 60);
   assert.equal(A.capOf(cfg, "2027-01"), 60);
-  // Dec 1: $89.40 x 1.5 / (1.5 + 10 x 2 + 3 x 3)
-  assert.equal(A.dailyAllowed(cfg, t, "2026-12-01"), 4.4);
-  assert.equal(A.dailyAllowed(cfg, { total: 40 }, "2026-12-12"), 16.47);  // $49.40 left for Dec 12–14
+  // Dec 1: $60 x 1.5 / (1.5 + 10 x 2 + 3 x 3)
+  assert.equal(A.dailyAllowed(cfg, t, "2026-12-01"), 2.95);
+  assert.equal(A.dailyAllowed(cfg, { total: 40 }, "2026-12-12"), 6.67);   // $20 left for Dec 12–14
   // Nov 21 with $30.60 left: weights 1+1+1+1.5+1.5+1+4+2+2+3 = 18
   assert.equal(A.dailyAllowed(cfg, { total: 40 }, "2026-11-21"), 1.7);
   assert.equal(A.dailyAllowed(cfg, { total: 40 }, "2026-11-27"), 11.13);  // on the day itself: $30.60 x 4 / (4+2+2+3)
@@ -136,7 +137,7 @@ test("the calendar: the month's money goes to the days people buy, nothing from 
   assert.equal(A.dailyAllowed(cfg, { total: 1000 }, "2027-01-05"), 0);    // no extra in January
   // the other channels' days come out first
   const both = A.cleanConfig({ ...cfg, channels: { meta: { on: true, daily: 20 }, etsy: { on: true, daily: 1 } } });
-  assert.equal(A.dailyAllowed(both, t, "2026-12-12"), 23.13);             // ($89.40 − Etsy $1 x the 20 days left) x 3/9
+  assert.equal(A.dailyAllowed(both, t, "2026-12-12"), 13.33);             // ($60 − Etsy $1 x the 20 days left) x 3/9
 });
 
 test("month totals and Etsy advice", () => {

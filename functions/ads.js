@@ -602,7 +602,9 @@ function season(day) {
 /** Extra money the owners approved above the monthly cap for a stretch of days (Thiago, Nov 20 2026: $40 more for
    Black Friday through the Christmas shipping deadline). It is split over the stretch by the calendar's weights, so
    each month gets its part and each day inside it may spend its share on top of the usual. Ends on its own. */
-const EXTRAS = [{ from: "2026-11-27", to: "2026-12-14", amount: 40, by: "Thiago", at: "2026-11-20" }];
+// Dec 5 2026, Thiago: "baixa para $60, não posso gastar mais": the extra ends with November (`until`); the days after it
+// keep their weight in the split, so November's part stays what it was and December gets nothing extra.
+const EXTRAS = [{ from: "2026-11-27", to: "2026-12-14", until: "2026-11-30", amount: 40, by: "Thiago", at: "2026-11-20" }];
 function weightOf(cfg, day) { return cfg.rules.holiday === false ? 1 : season(day).factor; }
 function extraWeights(cfg, x) {
   const out = [];
@@ -615,7 +617,7 @@ function extraOf(cfg, month, day) {
   EXTRAS.forEach((x) => {
     const ws = extraWeights(cfg, x), sum = ws.reduce((a, [, w]) => a + w, 0);
     if (!sum) return;
-    ws.forEach(([d, w]) => { if (day ? d === day : monthOf(d) === month) t += (x.amount * w) / sum; });
+    ws.forEach(([d, w]) => { if (x.until && d > x.until) return; if (day ? d === day : monthOf(d) === month) t += (x.amount * w) / sum; });
   });
   return r2(t);
 }
