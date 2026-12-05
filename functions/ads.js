@@ -73,6 +73,8 @@ function cleanConfig(c) {
     const d = DEFAULTS.channels[k], x = (c.channels && c.channels[k]) || {};
     const daily = r2(clamp(num(x.daily != null ? x.daily : d.daily), 0, 10000));
     out.channels[k] = { on: x.on != null ? !!x.on : d.on, daily };
+    // a last day for the channel (Dec 5 2026: Etsy Ads until the Christmas shipping deadline, then paused in the Etsy app)
+    if (/^\d{4}-\d{2}-\d{2}$/.test(String(x.until || ""))) out.channels[k].until = String(x.until);
   });
   const R = DEFAULTS.rules, x = c.rules || {};
   out.rules = {
@@ -631,8 +633,10 @@ function dailyAllowed(cfg, totals, today) {
   const month = monthOf(today), last = daysInMonth(month);
   const left = last - dayOfMonth(today) + 1;
   // TikTok keeps what's left of its month (its runs are logged ahead); the others keep their daily for the days left
+  // a channel with a last day (`until`) keeps its daily only up to that day
+  const daysOf = (c) => !c.until ? left : c.until < today ? 0 : Math.min(left, Math.round((Date.parse(`${c.until}T12:00:00Z`) - Date.parse(`${today}T12:00:00Z`)) / DAY) + 1);
   const others = CHANNELS.filter((k) => k !== "meta" && cfg.channels[k].on).reduce((t, k) => t + (k === "tiktok"
-    ? Math.max(0, cfg.channels.tiktok.daily * last - num(totals.spend && totals.spend.tiktok)) : cfg.channels[k].daily * left), 0);
+    ? Math.max(0, cfg.channels.tiktok.daily * last - num(totals.spend && totals.spend.tiktok)) : cfg.channels[k].daily * daysOf(cfg.channels[k])), 0);
   const room = Math.max(0, capOf(cfg, month) - totals.total - others);
   const w = (d) => weightOf(cfg, d);
   const f = w(today);
@@ -747,11 +751,15 @@ function monthTotals(daily, manual, month) {
   return t;
 }
 /** Etsy advice from the month so far (Etsy Ads can only be changed in Etsy's own app). */
-function etsyAdvice(cfg, t) {
+function etsyAdvice(cfg, t, today = dayKey()) {
   const c = cfg.channels.etsy, spend = t.spend.etsy, sales = t.sales.etsy;
+  const until = c.until ? new Date(`${c.until}T12:00:00Z`).toLocaleDateString("pt-BR", { day: "numeric", month: "numeric", timeZone: "UTC" }) : "";
+  const untilEn = c.until ? new Date(`${c.until}T12:00:00Z`).toLocaleDateString("en-US", { day: "numeric", month: "short", timeZone: "UTC" }) : "";
+  if (c.on && c.until && today > c.until) return { kind: "stop", pt: `O plano do Etsy Ads ia até ${until}. Pause no app do Etsy (Shop Manager › Marketing › Etsy Ads), para não passar do teto.`, en: `The Etsy Ads plan ran until ${untilEn}. Pause it in the Etsy app (Shop Manager › Marketing › Etsy Ads) so it stays within the cap.` };
   if (!c.on) return spend > 0 ? { kind: "off", pt: "Etsy Ads está desligado aqui, mas o Etsy ainda está cobrando anúncios. Desligue no app do Etsy.", en: "Etsy Ads is off here, but Etsy is still charging for ads. Turn it off in the Etsy app." } : { kind: "idle" };
   if (spend >= cfg.rules.stopAfter && sales <= 0) return { kind: "stop", pt: `O Etsy Ads gastou ${money(spend)} este mês e nenhuma venda no Etsy. Pause no app do Etsy ou baixe para $1 por dia.`, en: `Etsy Ads spent ${money(spend)} this month and there were no Etsy sales. Pause it in the Etsy app or lower it to $1 a day.` };
   if (spend >= 5 && sales / spend >= cfg.rules.growRoas) return { kind: "raise", pt: `O Etsy vendeu ${money(sales)} com ${money(spend)} de anúncio. Vale subir o Etsy Ads em $1 por dia, se couber no teto.`, en: `Etsy sold ${money(sales)} on ${money(spend)} of ads. Worth raising Etsy Ads by $1 a day if it fits the cap.` };
+  if (c.until) return { kind: "ok", pt: `Deixe o Etsy Ads em ${money(c.daily)} por dia até ${until} e pause no app do Etsy depois disso.`, en: `Keep Etsy Ads at ${money(c.daily)} a day until ${untilEn}, then pause it in the Etsy app.` };
   return { kind: "ok", pt: `Deixe o Etsy Ads em ${money(c.daily)} por dia no app do Etsy.`, en: `Keep Etsy Ads at ${money(c.daily)} a day in the Etsy app.` };
 }
 const money = (n) => `$${(Number(n) || 0).toFixed(2)}`;
@@ -966,7 +974,7 @@ async function run({ by = "robot", onlyNext = false } = {}) {
     await log("all", "cap", pt, `The month’s ad cap (${money(cap)}) was reached. Instagram/Facebook ads were paused${cfg.channels.etsy.on ? "; pause Etsy Ads in the Etsy app" : ""}.`);
     await notify(pt, "ads-cap");
   }
-  const advice = etsyAdvice(cfg, totals);
+  const advice = etsyAdvice(cfg, totals, today);
   if (advice.kind !== (state.etsyAdvice && state.etsyAdvice.kind) && ["stop", "raise", "off"].includes(advice.kind)) await notify(advice.pt, "ads-etsy");
   state.etsyAdvice = advice;
   if (did.length) await notify(did.length === 1 ? did[0] : `${did.length} mudanças nos anúncios. Veja em Anúncios.`, "ads-robot");

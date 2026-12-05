@@ -402,6 +402,12 @@ jobs:
         run: |
           (cd functions && npm install --no-audit --no-fund --omit=dev >/dev/null)
           node tools/maint/ads-pause-all.js
+      - name: "Anúncios: impulsionar um post escolhido pelos donos (value = id do post)"
+        if: inputs.task == 'ads-owner-boost'
+        env: { VALUE: "${{ inputs.value }}" }
+        run: |
+          (cd functions && npm install --no-audit --no-fund --omit=dev >/dev/null)
+          node tools/maint/ads-owner-boost.js
       - name: "Meta: Pixel (cria se não houver), permissões e métricas dos Reels"
         if: inputs.task == 'meta-pixel'
         env: { CREATE: "${{ inputs.value }}" }

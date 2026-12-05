@@ -661,3 +661,23 @@ test("plan: buyers of many — while a business post is fresh one is always on t
   const r = A.plan({ boosts, allowed: 4, posts, rules: { ...R, bulkSlot: false }, capReached: false, auto: true, now });
   assert.deepEqual(r.pause, []);
 });
+
+test("a channel with a last day keeps its money only up to that day (Dec 5 2026: Etsy Ads until Dec 15, Meta steady at $1)", () => {
+  const { A } = setup();
+  const cfg = A.cleanConfig({ monthCap: 60, channels: { meta: { on: true, daily: 1 }, etsy: { on: true, daily: 1, until: "2026-12-15" } }, rules: { holiday: false } });
+  assert.equal(cfg.channels.etsy.until, "2026-12-15");
+  // Dec 6, $19.66 spent: Etsy keeps $10 (Dec 6–15), Meta gets its steady $1 a day
+  assert.equal(A.dailyAllowed(cfg, { total: 19.66 }, "2026-12-06"), 1);
+  // without the last day, Etsy would keep $26 and Meta would get nothing (less than its $1 left a day)
+  const all = A.cleanConfig({ ...cfg, channels: { meta: { on: true, daily: 1 }, etsy: { on: true, daily: 1 } } });
+  assert.equal(A.dailyAllowed(all, { total: 19.66 }, "2026-12-06"), 1);
+  assert.equal(A.dailyAllowed(all, { total: 40 }, "2026-12-06"), 0);
+  assert.equal(A.dailyAllowed(cfg, { total: 40 }, "2026-12-06"), 1);
+  // after its last day Etsy keeps nothing, and the advice says to pause it in the Etsy app
+  assert.equal(A.dailyAllowed(cfg, { total: 58.5 }, "2026-12-20"), 1);
+  const t = { spend: { etsy: 5 }, sales: { etsy: 0 } };
+  assert.equal(A.etsyAdvice(cfg, t, "2026-12-10").kind, "ok");
+  assert.match(A.etsyAdvice(cfg, t, "2026-12-10").pt, /até 15\/12/);
+  assert.equal(A.etsyAdvice(cfg, t, "2026-12-16").kind, "stop");
+  assert.match(A.etsyAdvice(cfg, t, "2026-12-16").pt, /Pause no app do Etsy/);
+});
