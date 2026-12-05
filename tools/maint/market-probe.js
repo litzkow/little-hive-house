@@ -29,7 +29,7 @@ const say = (s) => console.log(`::warning title=market::${String(s).replace(/\n/
     for (const [label, path, query] of [
       ["shop", "/analytics/202405/shop/performance", { start_date_ge: start, end_date_lt: end, granularity: "ALL", currency: "USD" }],
       ["products", "/analytics/202405/shop_products/performance", { start_date_ge: start, end_date_lt: end, page_size: 3, currency: "USD" }],
-      ["daily", "/analytics/202405/shop/performance", { start_date_ge: new Date(Date.now() - 4 * 86400000).toISOString().slice(0, 10), end_date_lt: end, granularity: "1D", currency: "USD" }],
+      // ["daily", "/analytics/202405/shop/performance", { start_date_ge: new Date(Date.now() - 4 * 86400000).toISOString().slice(0, 10), end_date_lt: end, granularity: "1D", currency: "USD" }],
     ]) {
       try {
         const d = await T.call("GET", path, { query });
@@ -37,6 +37,17 @@ const say = (s) => console.log(`::warning title=market::${String(s).replace(/\n/
         for (let i = 0; i < Math.min(j.length, 9000); i += 900) say(`tiktok ${label} [${i / 900}]: ${j.slice(i, i + 900)}`);
       }
       catch (e) { say(`tiktok ${label}: ERRO ${e.message.slice(0, 300)}`); }
+    }
+    // one product in detail (its id as TikTok gave it when we published it: the analytics list rounds big ids)
+    const pr = ((await require("../../functions/deps").db().collection("tiktok").doc("products").get()).data()) || {};
+    const ids = Object.values(pr).map((r) => r && r.productId).filter(Boolean);
+    say(`tiktok produtos guardados: ${ids.length} · ex.: ${ids.slice(0, 2).join(", ")}`);
+    if (ids[0]) {
+      try {
+        const d = await T.call("GET", `/analytics/202405/shop_products/${ids[0]}/performance`, { query: { start_date_ge: start, end_date_lt: end, granularity: "ALL", currency: "USD" } });
+        const j = JSON.stringify(d);
+        for (let i = 0; i < Math.min(j.length, 4500); i += 900) say(`tiktok detail [${i / 900}]: ${j.slice(i, i + 900)}`);
+      } catch (e) { say(`tiktok detail: ERRO ${e.message.slice(0, 300)}`); }
     }
   } catch (e) { say(`tiktok: ERRO ${e.message}`); }
 })();
