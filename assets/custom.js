@@ -29,7 +29,7 @@
      room). Fewer photos than the pack: the photos repeat to fill it, or the customer keeps just theirs. "1 to 3" is
      PR.extra["0"] each. Same math as functions/pricing.js photoPrice(). */
   var PR = (function () { try { return JSON.parse(document.getElementById('builder').getAttribute('data-pricing')); } catch (e) { return null; } })()
-    || { packs: [[4, 14], [9, 25], [16, 40], [25, 65], [50, 120]], extra: { 0: 4, 4: 3, 9: 2.75, 16: 2.5, 25: 2.5, 50: 2.4 }, max: 100 };
+    || { packs: [[4, 14], [9, 25], [16, 40], [25, 62], [50, 120]], extra: { 0: 4, 4: 3, 9: 2.75, 16: 2.5, 25: 2.5, 50: 2.4 }, max: 100 };
   function baseFor(n) { var b = [0, 0]; PR.packs.forEach(function (p) { if (p[0] <= n) b = p; }); return b; }
   function rateFor(base) { var r = PR.extra[String(base[0])]; return r !== undefined ? Number(r) : (base[0] ? base[1] / base[0] : 4); }
   function photoPrice(n) {

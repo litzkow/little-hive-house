@@ -231,7 +231,7 @@ test('growth plan: each product priced like the cart (bundle, volume discount, f
   assert.equal(by.design1.total, 10.49);             // $5 + $5.49 shipping
   assert.equal(by.design3.price, 12);                // 3 for $12
   assert.equal(by.pack25.volPct, 10);
-  assert.equal(by.pack25.total, 58.5);               // 10% off, ships free
+  assert.equal(by.pack25.total, 55.8);               // $62 less 10%, ships free
   assert.equal(by.pack50.total, 96);                 // 20% off
   assert.equal(by.pack9.left, 18.85);
   assert.deepEqual(R.planProducts(s, null).map((p) => p.total), P.map((p) => p.total), 'fallback prices match catalog.json');

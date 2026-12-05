@@ -200,7 +200,7 @@ test("catalog.json matches the prices printed on the built pages", () => {
 
 /* Any number of photo magnets (15 Nov 2026): pack + extra photos at that pack's rate, never more than the next pack. */
 test("photoPrice: pack + extras, capped at the next pack, $4 each under 4", () => {
-  const want = { 1: 4, 3: 12, 4: 14, 5: 17, 8: 25, 9: 25, 10: 27.75, 12: 33.25, 15: 40, 16: 40, 18: 45, 20: 50, 24: 60, 25: 65, 30: 77.5, 47: 120, 50: 120, 51: 122.4, 100: 240 };
+  const want = { 1: 4, 3: 12, 4: 14, 5: 17, 8: 25, 9: 25, 10: 27.75, 12: 33.25, 15: 40, 16: 40, 18: 45, 20: 50, 24: 60, 25: 62, 30: 74.5, 47: 117, 50: 120, 51: 122.4, 100: 240 };
   for (const [n, p] of Object.entries(want)) assert.equal(P.photoPrice(Number(n), catalog), p, `${n} photos`);
   let last = 0;
   for (let n = 1; n <= 100; n++) { const p = P.photoPrice(n, catalog); assert.ok(p >= last, `price never goes down (${n})`); last = p; }

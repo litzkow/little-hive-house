@@ -1515,7 +1515,7 @@ def page_photo():
             <div class="pack"><input type="radio" name="pack" id="pack-4" value="4" data-price="14"><label for="pack-4"><strong>4 magnets</strong><span>$14</span></label></div>
             <div class="pack"><input type="radio" name="pack" id="pack-9" value="9" data-price="25" checked><label for="pack-9"><strong>9 magnets</strong><span>$25</span></label></div>
             <div class="pack"><input type="radio" name="pack" id="pack-16" value="16" data-price="40"><label for="pack-16"><strong>16 magnets</strong><span>$40</span></label></div>
-            <div class="pack"><input type="radio" name="pack" id="pack-25" value="25" data-price="65"><label for="pack-25"><strong>25 magnets</strong><span>$65</span></label></div>
+            <div class="pack"><input type="radio" name="pack" id="pack-25" value="25" data-price="62"><label for="pack-25"><strong>25 magnets</strong><span>$62</span></label></div>
             <div class="pack"><input type="radio" name="pack" id="pack-50" value="50" data-price="120"><label for="pack-50"><strong>50 magnets</strong><span>$120</span></label></div>
           </div>
         </fieldset>
@@ -2135,7 +2135,7 @@ def page_cart():
 
 
 # ---- store backend: functions/catalog.json (server-side prices; must match assets/site.js totals()) ----
-STORE_PHOTO_PACKS = [(4, 14), (9, 25), (16, 40), (25, 65), (50, 120)]   # same as the pack radios on photo-magnets.html
+STORE_PHOTO_PACKS = [(4, 14), (9, 25), (16, 40), (25, 62), (50, 120)]   # 25: $62 (was $65, dearer per magnet than the 16), 5 Dec 2026   # same as the pack radios on photo-magnets.html
 # Any number of photo magnets (15 Nov 2026, asked by a customer: "sometimes I want 10, not 9"): the price is the biggest
 # pack that fits plus each extra photo at that pack's rate, never more than the next pack. Under 4 photos, $4 each.
 # Same math in functions/pricing.js photoPrice() and assets/custom.js photoPrice().
