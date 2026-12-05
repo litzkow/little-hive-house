@@ -317,6 +317,15 @@ jobs:
         run: |
           (cd functions && npm install --no-audit --no-fund --omit=dev >/dev/null)
           node tools/maint/costs-probe.js
+      - name: "Folha de teste dos ímãs de presente"
+        if: inputs.task == 'gift-sheet-test'
+        run: |
+          (cd functions && npm install --no-audit --no-fund >/dev/null)
+          node tools/maint/gift-sheet-test.js
+      - name: "Folha de teste dos presentes: guardar (1 dia)"
+        if: inputs.task == 'gift-sheet-test'
+        uses: actions/upload-artifact@v4
+        with: { name: gift-test, path: /tmp/gift-test.pdf, retention-days: 1 }
       - name: "Amazon: puxar os pedidos agora"
         if: inputs.task == 'amazon-orders-now'
         env: { GCLOUD_PROJECT: "${{ vars.FIREBASE_PROJECT || 'little-hive-house' }}" }
@@ -451,7 +460,7 @@ jobs:
             ads-next-reel) node tools/maint/ads-next-reel.js ;;
             ads-check-ad) node tools/maint/ads-check-ad.js ;;
             check-ads) echo "(feito nos passos acima)" ;;
-            client-errors|fix-crops|autocrop-check|check-order|check-shippo|check-analytics|addon-allow|batch-check|reprint|ads-state|ads-tune|stripe-wallets|ads-relink|ads-run|market-probe|amazon-probe|amazon-check|amazon-queue|amazon-status|fn-logs|ads-owner-boost|ads-pause-all|set-ads|tiktok-probe|amazon-orders-now|costs-probe) echo "(done in its own steps above)" ;;
+            client-errors|fix-crops|autocrop-check|check-order|check-shippo|check-analytics|addon-allow|batch-check|reprint|ads-state|ads-tune|stripe-wallets|ads-relink|ads-run|market-probe|amazon-probe|amazon-check|amazon-queue|amazon-status|fn-logs|ads-owner-boost|ads-pause-all|set-ads|tiktok-probe|amazon-orders-now|costs-probe|gift-sheet-test) echo "(done in its own steps above)" ;;
             *) echo "::error::Unknown task ${{ inputs.task }}"; exit 1 ;;
           esac
 
