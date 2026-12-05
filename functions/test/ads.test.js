@@ -681,3 +681,13 @@ test("a channel with a last day keeps its money only up to that day (Dec 5 2026:
   assert.equal(A.etsyAdvice(cfg, t, "2026-12-16").kind, "stop");
   assert.match(A.etsyAdvice(cfg, t, "2026-12-16").pt, /Pause no app do Etsy/);
 });
+
+test("a channel with a first day keeps nothing before it (Dec 5 2026: Amazon from Jan 1)", () => {
+  const { A } = setup();
+  const cfg = A.cleanConfig({ monthCap: 60, channels: { meta: { on: true, daily: 1 }, etsy: { on: true, daily: 1, until: "2026-12-15" }, amazon: { on: true, daily: 1, from: "2027-01-01" } }, rules: { holiday: false } });
+  assert.equal(cfg.channels.amazon.from, "2027-01-01");
+  assert.equal(A.dailyAllowed(cfg, { total: 40 }, "2026-12-06"), 1);          // Amazon keeps nothing in December
+  // January: Amazon keeps its $1 a day; Meta still gets its $1 ($60 − $31 Amazon = $29 over 31 days ≥ $1 each... at least Meta's $1)
+  assert.equal(A.dailyAllowed(cfg, { total: 0 }, "2027-01-01"), 1);
+  assert.equal(A.dailyAllowed(cfg, { total: 31 }, "2027-01-03"), 0);         // $60 − 31 spent − Amazon's 29 days = $0 left
+});

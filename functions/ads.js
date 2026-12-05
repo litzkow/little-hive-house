@@ -75,6 +75,8 @@ function cleanConfig(c) {
     out.channels[k] = { on: x.on != null ? !!x.on : d.on, daily };
     // a last day for the channel (Dec 5 2026: Etsy Ads until the Christmas shipping deadline, then paused in the Etsy app)
     if (/^\d{4}-\d{2}-\d{2}$/.test(String(x.until || ""))) out.channels[k].until = String(x.until);
+    // and a first day (Dec 5 2026: Amazon Sponsored Products from Jan 1, so December's money stays with Meta)
+    if (/^\d{4}-\d{2}-\d{2}$/.test(String(x.from || ""))) out.channels[k].from = String(x.from);
   });
   const R = DEFAULTS.rules, x = c.rules || {};
   out.rules = {
@@ -634,7 +636,11 @@ function dailyAllowed(cfg, totals, today) {
   const left = last - dayOfMonth(today) + 1;
   // TikTok keeps what's left of its month (its runs are logged ahead); the others keep their daily for the days left
   // a channel with a last day (`until`) keeps its daily only up to that day
-  const daysOf = (c) => !c.until ? left : c.until < today ? 0 : Math.min(left, Math.round((Date.parse(`${c.until}T12:00:00Z`) - Date.parse(`${today}T12:00:00Z`)) / DAY) + 1);
+  const end = addDays(today, left - 1);
+  const daysOf = (c) => {
+    const a = c.from && c.from > today ? c.from : today, b = c.until && c.until < end ? c.until : end;
+    return b < a ? 0 : Math.round((Date.parse(`${b}T12:00:00Z`) - Date.parse(`${a}T12:00:00Z`)) / DAY) + 1;
+  };
   const others = CHANNELS.filter((k) => k !== "meta" && cfg.channels[k].on).reduce((t, k) => t + (k === "tiktok"
     ? Math.max(0, cfg.channels.tiktok.daily * last - num(totals.spend && totals.spend.tiktok)) : cfg.channels[k].daily * daysOf(cfg.channels[k])), 0);
   const room = Math.max(0, capOf(cfg, month) - totals.total - others);
