@@ -50,7 +50,7 @@ const IMAGE_MIN = 1.9, IMAGE_MAX = 2.3;
    the photo carries on past it, onto the edge (15 Nov 2026: heads with headroom on screen came out touching the edge). */
 const VISIBLE_IN = 1.9;
 /* printSheet.v: sheets made with an older layout are made again when downloaded (4: photos fitted to the visible front). */
-const SHEET_V = 8;   // 8: tiny marks on the 4 corners of each piece (Dec 2026)
+const SHEET_V = 9;   // 9: corner marks on the front face, only where border and picture look alike (Dec 2026)
 const VISIBLE_MIN = 1.7, VISIBLE_MAX = 2.02;
 const SIDE_IN = 0.3;                                 // smallest page margin left/right
 const PAGE_PT = { w: 8.5 * 72, h: 11 * 72 };         // 612 x 792
@@ -568,25 +568,34 @@ function borderRect(slot, geo, labels = false) {
   const w = r6(slot.size + 2 * extra), h = r6(slot.size + 2 * ey);
   return { x: r6(slot.x - extra), y: r6(slot.y - ey), size: w, w, h };
 }
-/* Where to cut when the colour runs past the cut (no edge to see): a tiny cross on each corner of the piece, where two
-   sides of the punch's square meet (4 Dec 2026). The punch's corners are cut off at an angle, so the crosses go with the
-   scrap and never end up on the magnet. */
-const MARK_ARM = 0.03 * 72;                          // each arm of the cross, from the corner (about 0.8 mm)
+/* Where the front of the magnet starts (5 Dec 2026, Thiago): a tiny corner mark on each corner of the 2 in face, the
+   line between what goes on the front and the paper that rolls over the edge to the back. Each mark is an "L" whose
+   point is the face's corner and whose two arms run outward along the edge lines, so nothing is drawn on the front.
+   Only where it's needed: when the border and the picture's edge look alike (a cream verse on cream paper); where they
+   differ (a photo in a black border) the edge already shows and the marks stay off. */
+const MARK_ARM = 0.05 * 72;                          // each arm, about 1.3 mm
 const MARK_W = 0.35;                                 // line width, pt
-/** Pure: the short lines of the 4 corner crosses of a piece, [x1, y1, x2, y2] in points. */
+const MARK_ALIKE = 60;                               // RGB distance under which border and picture edge look the same
+/** Pure: the short lines of the 4 corner marks of a piece's face, [x1, y1, x2, y2] in points. */
 function cornerMarks(slot) {
-  const out = [], a = MARK_ARM;
-  for (const x of [slot.x, slot.x + slot.size]) for (const y of [slot.y, slot.y + slot.size]) {
-    out.push([r6(x - a), r6(y), r6(x + a), r6(y)], [r6(x), r6(y - a), r6(x), r6(y + a)]);
+  const f = slot.face || slot, a = MARK_ARM, out = [];
+  for (const [x, sx] of [[f.x, -1], [f.x + f.size, 1]]) for (const [y, sy] of [[f.y, -1], [f.y + f.size, 1]]) {
+    out.push([r6(x), r6(y), r6(x + sx * a), r6(y)], [r6(x), r6(y), r6(x), r6(y + sy * a)]);
   }
   return out;
 }
-/** Pure: a colour for the corner crosses that shows on `bg` (white on dark colours, dark grey on light ones). */
+const rgbOf = (c) => { const m = /^#([0-9a-f]{6})$/i.exec(c || ""); if (!m) return null; const n = parseInt(m[1], 16); return [n >> 16 & 255, n >> 8 & 255, n & 255]; };
+/** Pure: whether a piece needs the marks: its border and its picture's edge look alike (or the edge isn't known). */
+function needsMarks(border, edge) {
+  const a = rgbOf(border), b = rgbOf(edge);
+  if (!a || !b) return true;
+  return Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]) < MARK_ALIKE;
+}
+/** Pure: a colour for the marks that shows on `bg` (white on dark colours, dark grey on light ones). */
 function markColour(bg) {
-  const m = /^#([0-9a-f]{6})$/i.exec(bg || "");
-  if (!m) return "#7A7A7A";
-  const n = parseInt(m[1], 16), lum = 0.299 * (n >> 16 & 255) + 0.587 * (n >> 8 & 255) + 0.114 * (n & 255);
-  return lum < 110 ? "#FFFFFF" : "#555555";
+  const c = rgbOf(bg);
+  if (!c) return "#7A7A7A";
+  return 0.299 * c[0] + 0.587 * c[1] + 0.114 * c[2] < 110 ? "#FFFFFF" : "#555555";
 }
 const LABEL_ROOM_PT = 8;   /* the white band kept for an order number (5.5 pt type plus a little air) */
 /* Border = the paper around each picture, which wraps over the edge of the magnet. Any colour: Settings › Printing has the
@@ -650,10 +659,11 @@ function drawSheet(doc, F, { order, page, sheets, placed, images, date, geo, bor
     const a = slots[t.slot].art;
     let c = t.border || base;
     used.add(c);
-    if (c === AUTO) c = (edges && edges.get(t.key)) || WHITE;
+    const edge = edges && edges.get(t.key);
+    if (c === AUTO) c = edge || WHITE;
     if (c !== WHITE) { const r = borderRect(slots[t.slot], geo, !!labels); doc.rect(r.x, r.y, r.w, r.h).fill(c); }
     if (img) doc.image(img, a.x, a.y, { width: a.size, height: a.size });
-    for (const m of cornerMarks(slots[t.slot])) doc.moveTo(m[0], m[1]).lineTo(m[2], m[3]).lineWidth(MARK_W).strokeColor(markColour(c)).stroke();
+    if (needsMarks(c, edge)) for (const m of cornerMarks(slots[t.slot])) doc.moveTo(m[0], m[1]).lineTo(m[2], m[3]).lineWidth(MARK_W).strokeColor(markColour(c)).stroke();
   }
   // "Print together": the order each piece belongs to, small, in the white space under the piece (outside the cut)
   if (labels) {
@@ -852,7 +862,7 @@ async function buildPrintSheetDetailed(orderId, order, opts = {}) {
   });
   // "auto" borders: the colour of each picture's own edge
   let edges = null;
-  if (ctx.border === AUTO || plan.tiles.some((t) => t.border === AUTO)) {
+  {   // every picture's edge colour: for the "auto" border, and to know where the corner marks are needed
     edges = new Map();
     const sharp = loadSharp();
     for (const [key, jpeg] of images) { try { edges.set(key, await edgeColour(sharp, jpeg)); } catch (e) { /* white */ } }
@@ -878,7 +888,7 @@ async function buildBatchDetailed(entries, opts = {}) {
     images.set(t.key, await renderTile(t, ctx));
   });
   let edges = null;
-  if (ctx.border === AUTO || plan.tiles.some((t) => t.border === AUTO)) {
+  {   // every picture's edge colour: for the "auto" border, and to know where the corner marks are needed
     edges = new Map();
     const sharp = loadSharp();
     for (const [key, jpeg] of images) { try { edges.set(key, await edgeColour(sharp, jpeg)); } catch (e) { /* white */ } }
@@ -1023,7 +1033,7 @@ function renderOneForTest(tile, o) {
 }
 
 module.exports = {
-  cornerMarks, markColour, MARK_ARM,
+  cornerMarks, markColour, needsMarks, MARK_ARM,
   _renderOne: renderOneForTest, _toPrintVisible: toPrintVisible,
   DPI, COLS, ROWS, PER_PAGE, FACE_IN, FACE_PX, VISIBLE_IN, VISIBLE_MIN, VISIBLE_MAX, visibleSize, SHEET_V, PHOTO_BORDER, fillFor, CUT_IN, CUT_MIN, CUT_MAX, IMAGE_IN, IMAGE_MIN, IMAGE_MAX, PAGE_PT, SCALE, MAX_TILES, ALIASES, ENHANCE,
   pageCount, geometry, cutSize, imageSize, tilePositions, borderRect, borderColour, itemBorder, colourName, ringMean, WHITE, AUTO, fillIndexes, windowPx, planTiles, placeTiles, frameId, fileName, storagePath, enhanceParams, printSettings,
