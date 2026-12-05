@@ -130,7 +130,8 @@
     var c = d.config, t = d.totals, cap = d.cap != null ? d.cap : c.monthCap, extra = d.extra || 0;
     var pct = cap > 0 ? Math.min(100, Math.round(t.total / cap * 100)) : 100;
     var left = Math.max(0, cap - t.total), daysLeft = d.daysInMonth - d.dayOfMonth + 1;
-    var over = d.planned * daysLeft + t.total > cap + 0.01;
+    var rest = d.plannedLeft != null ? d.plannedLeft : d.planned * daysLeft;
+    var over = rest + t.total > cap + 0.01;
     return '<section class="card ads-cap"><div class="card-head"><div><h2>' + T('Monthly cap', 'Teto do mês') + ': ' + dollars(c.monthCap) + '</h2>' +
       (extra > 0 ? '<p class="small"><b>' + T('+ ' + dollars(extra) + ' extra approved for Black Friday through Dec 14 (Thiago): ' + dollars(cap) + ' this month', '+ ' + dollars(extra) + ' extra aprovado para a Black Friday até 14/dez (Thiago): ' + dollars(cap) + ' neste mês') + '</b></p>' : '') +
       '<p class="sub">' + (c.capAt ? T('Approved by ' + esc(c.capBy || '') + ' on ' + esc(h.fmtDate(c.capAt)), 'Aprovado por ' + esc(c.capBy || '') + ' em ' + esc(h.fmtDate(c.capAt))) :
@@ -139,8 +140,8 @@
       '<div class="sp-bar ads-bar' + (pct >= 100 ? ' full' : pct >= 80 ? ' near' : '') + '"><i style="width:' + Math.max(2, pct) + '%"></i></div>' +
       '<p class="small">' + T('Spent <b>' + dollars(t.total) + '</b> so far this month · ' + dollars(left) + ' left for ' + daysLeft + ' days',
         'Gasto até agora no mês: <b>' + dollars(t.total) + '</b> · sobram ' + dollars(left) + ' para ' + daysLeft + ' dias') + '</p>' +
-      '<p class="small muted">' + T('Plan: ' + dollars(d.planned) + ' a day on the channels that are on (about ' + dollars(d.planned * d.daysInMonth) + ' a month).',
-        'Plano: ' + dollars(d.planned) + ' por dia nos canais ligados (uns ' + dollars(d.planned * d.daysInMonth) + ' por mês).') +
+      '<p class="small muted">' + T('Plan: ' + dollars(d.planned) + ' a day today on the channels that are on (about ' + dollars(t.total + rest) + ' this month, each channel only on its days).',
+        'Plano: ' + dollars(d.planned) + ' por dia hoje nos canais ligados (uns ' + dollars(t.total + rest) + ' neste mês, cada canal só nos seus dias).') +
       (over ? ' <b>' + T('That passes the cap: the robot spends less each day so it fits.', 'Isso passa do teto: o robô gasta menos por dia para caber.') + '</b>' : '') + '</p>' +
       '<label class="ads-auto"><input type="checkbox" data-act="adsAuto"' + (c.auto ? ' checked' : '') + (st.busy ? ' disabled' : '') + '> ' +
         T('The robot chooses and swaps by itself (every morning, inside the cap); you can change it whenever you want', 'O robô escolhe e troca sozinho (toda manhã, dentro do teto); vocês podem mudar quando quiserem') + '</label></section>';

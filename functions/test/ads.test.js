@@ -691,3 +691,12 @@ test("a channel with a first day keeps nothing before it (Dec 5 2026: Amazon fro
   assert.equal(A.dailyAllowed(cfg, { total: 0 }, "2027-01-01"), 1);
   assert.equal(A.dailyAllowed(cfg, { total: 31 }, "2027-01-03"), 0);         // $60 − 31 spent − Amazon's 29 days = $0 left
 });
+
+test("the plan on the Ads screen counts each channel only on its days", () => {
+  const { A } = setup();
+  const cfg = A.cleanConfig({ monthCap: 60, channels: { meta: { on: true, daily: 1 }, etsy: { on: true, daily: 1, until: "2026-12-15" }, amazon: { on: true, daily: 1, from: "2027-01-01" } }, rules: { holiday: false } });
+  assert.equal(A.plannedDaily(cfg, "2026-12-06"), 2);          // Meta + Etsy today; Amazon starts in January
+  assert.equal(A.plannedLeft(cfg, "2026-12-06"), 36);          // Meta 26 days + Etsy 10 days
+  assert.equal(A.plannedDaily(cfg, "2026-12-20"), 1);
+  assert.equal(A.plannedLeft(cfg, "2027-01-01"), 62);          // Meta 31 + Amazon 31 (the robot trims Meta to fit $60)
+});

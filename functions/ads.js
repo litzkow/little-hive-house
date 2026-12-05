@@ -96,8 +96,19 @@ function cleanConfig(c) {
 }
 async function config() { return cleanConfig(await read("config")); }
 /** The days of budget the plan uses in a month: what each channel that's on would spend every day. */
-function plannedDaily(cfg) {
-  return r2(CHANNELS.reduce((t, k) => t + (cfg.channels[k].on ? cfg.channels[k].daily : 0), 0));
+function plannedDaily(cfg, today) {
+  const live = (c) => c.on && (!today || ((!c.from || c.from <= today) && (!c.until || c.until >= today)));
+  return r2(CHANNELS.reduce((t, k) => t + (live(cfg.channels[k]) ? cfg.channels[k].daily : 0), 0));
+}
+/** What the plan still spends from `today` to the month's end, each channel only on its days (from/until). */
+function plannedLeft(cfg, today) {
+  const month = monthOf(today), end = `${month}-${String(daysInMonth(month)).padStart(2, "0")}`;
+  return r2(CHANNELS.reduce((t, k) => {
+    const c = cfg.channels[k];
+    if (!c.on) return t;
+    const a = c.from && c.from > today ? c.from : today, b = c.until && c.until < end ? c.until : end;
+    return b < a ? t : t + c.daily * (Math.round((Date.parse(`${b}T12:00:00Z`) - Date.parse(`${a}T12:00:00Z`)) / DAY) + 1);
+  }, 0));
 }
 
 /* ---------- Meta (Instagram + Facebook) ---------- */
@@ -1058,7 +1069,7 @@ async function view() {
   let etsyConnected = false;
   try { const a = await require("./etsy")._internal.readAuth(); etsyConnected = !!(a && a.shopId); } catch (e) { etsyConnected = false; }
   return {
-    config: cfg, cap: capOf(cfg, month), extra: extraOf(cfg, month), planned: plannedDaily(cfg), month, today, daysInMonth: daysInMonth(month), dayOfMonth: dayOfMonth(today),
+    config: cfg, cap: capOf(cfg, month), extra: extraOf(cfg, month), planned: plannedDaily(cfg, today), plannedLeft: plannedLeft(cfg, today), month, today, daysInMonth: daysInMonth(month), dayOfMonth: dayOfMonth(today),
     totals, meta: metaPublic(auth.meta), etsy: { connected: etsyConnected, advice: state.etsyAdvice || etsyAdvice(cfg, totals) },
     tiktok: { ...tiktokPlan(cfg, totals, today), sales: tiktokSales },
     boosts, posts: (state.posts || []).map((p) => ({ ...p, never: !!(state.never || {})[p.id], boosted: !!(state.boosts || {})[p.id] })),
@@ -1221,5 +1232,5 @@ async function adminAds(data, auth) {
   }
 }
 
-module.exports = { adminAds, run, plan, stalePost, season, dailyAllowed, capOf, extraOf, EXTRAS, boostNextReel, originOf, orderSales, monthTotals, etsyAdvice, tiktokPlan, PROMOTE_MIN, cleanConfig, plannedDaily, dayKey, dayStartSec, addDays, landing, minFromError, DEFAULTS,
+module.exports = { adminAds, run, plan, stalePost, season, dailyAllowed, capOf, extraOf, EXTRAS, boostNextReel, originOf, orderSales, monthTotals, etsyAdvice, tiktokPlan, PROMOTE_MIN, cleanConfig, plannedDaily, plannedLeft, dayKey, dayStartSec, addDays, landing, minFromError, DEFAULTS,
   _internal: { graph, version: () => META_VERSION(), audience, themesOf, THEMES, AUDIENCE_V, withTargeting, pageFor, landing, boost, setStatus, recentPosts, metaDays, etsyDays, siteDays, syncReports, setPause: (ms) => { PAUSE_MS = ms; } } };
