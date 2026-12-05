@@ -44,12 +44,23 @@
       '<button class="btn btn-honey" ' + (st.saving ? 'disabled' : '') + '>' + (st.saving ? T('Saving…', 'Guardando…') : T('Save', 'Guardar')) + '</button></form></li>';
   }
 
+  // the app got the "TikTok Shop Analytics" permission on 5 Dec 2026; the shop has to authorize again to grant it
+  function missingAnalytics(d) {
+    var sc = d.scopes || [];
+    return !!d.connected && !sc.some(function (x) { return /analytics/i.test(String(x)); });
+  }
+
   function connectStep(d) {
     if (d.connected) {
       var s = d.shop || {};
       return '<li class="tt-done">' + icon('check') + ' ' + T('Connected to ', 'Conectado à loja ') + '<b>' + esc(s.name || 'TikTok Shop') + '</b>' +
         (s.region ? ' <span class="muted small">(' + esc(s.region) + ')</span>' : '') +
-        ' · <button class="linkish small" data-act="ttDisconnect">' + T('Disconnect', 'Desconectar') + '</button></li>';
+        ' · <button class="linkish small" data-act="ttConnect">' + T('Reconnect', 'Reconectar') + '</button>' +
+        ' · <button class="linkish small" data-act="ttDisconnect">' + T('Disconnect', 'Desconectar') + '</button>' +
+        (missingAnalytics(d) ? '<p class="small tt-note">' + icon('info') + ' ' +
+          T('The visits and views permission (TikTok Shop Analytics) was added to the app. Tap <b>Reconnect</b>, sign in with the <b>Little Hive House shop</b> account and tap Authorize, so the Hive Admin can read them.',
+            'A permissão de visitas e visualizações (TikTok Shop Analytics) foi adicionada ao app. Toque em <b>Reconectar</b>, entre com a conta da <b>loja Little Hive House</b> e toque em Authorize, para o Hive Admin poder ler esses números.') + '</p>' : '') +
+        '</li>';
     }
     return '<li><b>' + T('Connect the shop', 'Conecte a loja') + '</b><p class="small">' +
       T('You go to TikTok, sign in with the <b>Little Hive House shop</b> account, tap Authorize and come back here.',
