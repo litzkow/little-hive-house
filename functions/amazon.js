@@ -50,18 +50,22 @@ async function accessToken() {
 }
 
 /** One SP-API request. `query` is added to the path; `json` is sent as the body. */
-async function call(method, path, { query, json } = {}) {
+async function call(method, path, { query, json, headers } = {}) {
   const token = await accessToken();
   const q = query ? `?${new URLSearchParams(Object.entries(query).filter(([, v]) => v !== undefined && v !== null).map(([k, v]) => [k, Array.isArray(v) ? v.join(",") : String(v)])).toString()}` : "";
   const res = await fetcher(`${API}${path}${q}`, {
-    method, headers: { "x-amz-access-token": token, Accept: "application/json", ...(json ? { "Content-Type": "application/json" } : {}) },
+    method, headers: { "x-amz-access-token": token, Accept: "application/json", ...(json ? { "Content-Type": "application/json" } : {}), ...(headers || {}) },
     body: json ? JSON.stringify(json) : undefined,
     // Amazon fetches the photos while it checks a listing: give it time, but never hang forever
     signal: AbortSignal.timeout(90000),
   });
   let out = null;
   try { out = await res.json(); } catch (e) { out = null; }
-  if (!res.ok) fail(res.status === 429 ? "resource-exhausted" : "failed-precondition", `Amazon: ${apiError(out, res)}`);
+  if (!res.ok) {
+    // 403 on a shipping call: the app doesn't have the "Direct to Consumer Shipping" role yet (Dec 2026)
+    if (res.status === 403 && /^\/shipping\//.test(path)) fail("permission-denied", "AMAZON_NO_SHIPPING_ROLE");
+    fail(res.status === 429 ? "resource-exhausted" : "failed-precondition", `Amazon: ${apiError(out, res)}`);
+  }
   return out;
 }
 

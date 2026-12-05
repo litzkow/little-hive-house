@@ -559,7 +559,8 @@
     var L = (o.fulfillment || {}).label;
     return '<div class="labelbuy">' +
       (L && L.test ? '<p class="small muted">Test label made ' + esc(h.ago(L.at)) + ' (a sample, it can’t be mailed). <a href="' + esc(L.url) + '" target="_blank" rel="noopener">Open it</a></p>' : '') +
-      '<div class="row between wrap"><div class="stack" style="gap:2px;min-width:0;flex:1"><b>USPS label</b><span class="small muted">Buy it and print it here. The tracking, the charge and the customer’s email happen by themselves.</span></div>' +
+      '<div class="row between wrap"><div class="stack" style="gap:2px;min-width:0;flex:1"><b>' + (o.source === 'amazon' ? 'Amazon label (USPS)' : 'USPS label') + '</b><span class="small muted">' +
+        (o.source === 'amazon' ? 'Buy it and print it here, like the other orders.' : 'Buy it and print it here. The tracking, the charge and the customer’s email happen by themselves.') + '</span></div>' +
       '<button class="btn btn-honey" type="button" data-act="labelQuote">' + icon('truck') + 'Buy label</button></div>' +
       '<div id="label-quote" hidden></div><p class="err" id="label-err" hidden></p></div>';
   }
@@ -571,12 +572,19 @@
   /* Amazon orders: the label is bought in Seller Central (Buy Shipping); Amazon gets the tracking and the order turns shipped here by itself */
   function amazonBox(o) {
     var az = o.amazon || {};
-    return '<div class="labelbuy"><div class="row between wrap"><div class="stack" style="gap:2px;min-width:0;flex:1"><b>Amazon label</b><span class="small muted">Buy the label in Seller Central (Buy shipping): Amazon pays it from the sale and tells the buyer. Ship by ' +
-      esc(az.shipBy ? h.fmtDate(az.shipBy) : 'the date in Seller Central') + '. It turns shipped here by itself within 15 minutes.</span></div>' +
-      (az.url ? '<a class="btn btn-honey" href="' + esc(az.url) + '" target="_blank" rel="noopener">' + icon('truck') + 'Open in Amazon</a>' : '') + '</div></div>';
+    return '<p class="small muted gap-top">Ship by ' + esc(az.shipBy ? h.fmtDate(az.shipBy) : 'the date in Seller Central') + '. The label is paid from the Amazon sales balance, and Amazon tells the buyer. ' +
+      (az.url ? 'Or buy it in the Amazon app: <a href="' + esc(az.url) + '" target="_blank" rel="noopener">Open in Amazon</a> (it turns shipped here by itself within 15 minutes).' : '') + '</p>';
   }
   function labelPrint(o) {
-    if (o.source === 'amazon') return '';
+    if (o.source === 'amazon') {
+      var AL = (o.fulfillment || {}).label;
+      if (!AL || AL.by !== 'amazon') return '';
+      if (!AL.path) return '<p class="tiny muted gap-top">The Amazon label was deleted 30 days after it was bought (Amazon’s rule). Reprint it in the Amazon app if needed.</p>';
+      return '<div class="row between wrap gap-top"><span class="small muted">Amazon label bought ' + esc(h.ago(AL.at)) + (AL.cost != null ? ' · ' + money(AL.cost) : '') + (AL.oz ? ' · ' + esc(String(AL.oz)) + ' oz' : '') + '</span>' +
+        '<div class="row wrap" style="gap:8px"><button class="btn btn-honey btn-sm" type="button" data-act="labelPdf" data-half="top">' + icon('print') + 'Print · top half</button>' +
+        '<button class="btn btn-ghost btn-sm" type="button" data-act="labelPdf" data-half="bottom">' + icon('print') + 'Print · bottom half</button></div></div>' +
+        '<p class="tiny muted">For the half-sheet labels (2 per sheet): pick the half that is still free. Paper type Plain paper, 100% (Actual size).</p>';
+    }
     if (o.source === 'tiktok') return '<div class="row between wrap gap-top"><span class="small muted">TikTok label</span><button class="btn btn-ghost btn-sm" type="button" data-act="ttLabel">' + icon('print') + 'Print the label again</button></div>';
     var L = (o.fulfillment || {}).label;
     if (!L || L.test || !L.url) return '';
@@ -623,13 +631,13 @@
     if (st === 'to_fulfil') {
       return '<section class="card tint"><div class="card-head"><div><h2>Make &amp; ship</h2><p class="sub">Paid ' + esc(h.ago(R.orderDate(o))) + ' · ' + h.plural(R.magnetsOf(o), 'magnet') + '</p></div>' +
         '<button class="btn btn-sm" data-act="startProd">Start production</button></div>' + holdBox(o) +
-        (o.source === 'tiktok' ? tiktokBox(o) + '</section>' : o.source === 'amazon' ? amazonBox(o) + '</section>' :
+        (o.source === 'tiktok' ? tiktokBox(o) + '</section>' : o.source === 'amazon' ? labelBox(o) + amazonBox(o) + '</section>' :
         labelBox(o) + '<details class="panel" open><summary>Bought the label somewhere else? Type the tracking</summary><div>' + pirateBox(o) + shipForm(o) + '</div></details></section>');
     }
     if (st === 'in_production') {
       var since = (o.timeline || []).filter(function (t) { return t.status === 'in_production'; }).pop();
       if (o.source === 'tiktok') return '<section class="card tint">' + head('Ship it', 'In production' + (since ? ' since ' + esc(h.fmtDate(since.at)) : '') + '. Close the parcel, then get the TikTok label.') + tiktokBox(o) + '</section>';
-      if (o.source === 'amazon') return '<section class="card tint">' + head('Ship it', 'In production' + (since ? ' since ' + esc(h.fmtDate(since.at)) : '') + '. Close the parcel, then buy the label in Amazon.') + amazonBox(o) + '</section>';
+      if (o.source === 'amazon') return '<section class="card tint">' + head('Ship it', 'In production' + (since ? ' since ' + esc(h.fmtDate(since.at)) : '') + '. Close the parcel, then buy the label.') + labelBox(o) + amazonBox(o) + '</section>';
       return '<section class="card tint">' + head('Ship it', 'In production' + (since ? ' since ' + esc(h.fmtDate(since.at)) : '') + '. Close the parcel, then buy the label.') + holdBox(o) + labelBox(o) +
         '<details class="panel" open><summary>Bought the label somewhere else? Type the tracking</summary><div>' + pirateBox(o) + shipForm(o) + '</div></details></section>';
     }
@@ -1269,10 +1277,15 @@
           '<b>The label goes out at ' + esc(String(q.oz)) + ' oz</b>, <span>the most it can say for this same price, with room for the label and the tape. Never underpaid.</span></p>' +
         '<div class="row between wrap gap-top"><div><b class="big">' + money(r.amount) + '</b> <span class="small muted">' + esc(r.service) + (r.days ? ' · <span>about ' + h.plural(r.days, 'day') + '</span>' : '') + '</span></div>' +
         '<button class="btn btn-honey" type="button" data-act="labelBuy" data-rate="' + esc(r.rateId) + '" data-amount="' + esc(String(r.amount)) + '" data-oz="' + esc(String(q.oz)) + '" data-pkg="' + esc(q.pkg || '') + '">' + icon('truck') + 'Buy and ship · ' + money(r.amount) + '</button></div>' +
-        '<p class="tiny muted">' + (held(o) ? 'Buying it charges their card ' + money(R.pricing(o).total) + ', marks the order shipped and emails them the tracking.' : 'Buying it marks the order shipped and emails them the tracking.') + '</p></div>';
+        '<p class="tiny muted">' + (q.amazon ? 'Paid from the Amazon sales balance. Amazon gets the tracking and tells the buyer; the order turns shipped here.' :
+          held(o) ? 'Buying it charges their card ' + money(R.pricing(o).total) + ', marks the order shipped and emails them the tracking.' : 'Buying it marks the order shipped and emails them the tracking.') + '</p></div>';
       box.hidden = false;
-    }).catch(function (e) { h.busy(el, false); err.textContent = h.friendlyError(e); err.hidden = false; });
+    }).catch(function (e) { h.busy(el, false); err.textContent = noRole(e) || h.friendlyError(e); err.hidden = false; });
   };
+  /* Amazon answers 403 until it gives the app the "Direct to Consumer Shipping" permission (asked for on Dec 5 2026) */
+  function noRole(e) {
+    return /AMAZON_NO_SHIPPING_ROLE/.test(String((e && e.message) || '')) ? 'Amazon hasn’t given the Hive Admin the permission to buy labels yet. Meanwhile, buy it in the Amazon app (Open in Amazon, below).' : '';
+  }
   ACT.labelBuy = function (el) {
     var o = current; if (!o) return;
     var err = document.getElementById('label-err');
@@ -1282,12 +1295,13 @@
       .then(function (res) { return h.refreshOrder(o.id).then(function () { return res; }); })
       .then(function (res) {
         h.updateBadges();
-        if (res.test) h.toast('Test label made. Open it from the order.');
+        if (res.amazon) h.toast('Amazon label bought and marked shipped. Print the label.');
+        else if (res.test) h.toast('Test label made. Open it from the order.');
         else if (res.shipped) h.toast(held(o) ? 'Label bought, card charged and marked shipped. Print the label.' : 'Label bought and marked shipped. Print the label.');
         else h.toast('Label bought, but marking it shipped failed: ' + (res.shipError || '') + ' Use the tracking form with ' + res.label.tracking + '.', true);
         rerender();
       })
-      .catch(function (e) { h.busy(el, false); err.textContent = h.friendlyError(e); err.hidden = false; });
+      .catch(function (e) { h.busy(el, false); err.textContent = noRole(e) || h.friendlyError(e); err.hidden = false; });
   };
   ACT.ttLabel = function (el) {
     var o = current; if (!o) return;

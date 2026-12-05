@@ -143,14 +143,19 @@ const SHIPPABLE = ["paid", "in_production", "partially_refunded"];
 /** The suggested weight and the price, before buying. {orderId, oz?} */
 async function adminLabelQuote(data, auth) {
   U.requireAdmin(auth);
-  key();
-  const { order } = await loadOrder(data && data.orderId);
+  const loaded = await loadOrder(data && data.orderId), { order } = loaded;
+  if (order.source !== "amazon") key();
   if (!SHIPPABLE.includes(order.status)) fail("failed-precondition", `An order that is "${O.STATUS_LABELS[order.status] || order.status}" can't get a label.`);
   const s = await settings();
   const pkg = await packageFor(order, data && data.pkg);
   const suggested = suggestOz(order, s, pkg);
   const scale = cleanOz(data && data.oz, null);          // what the scale showed (empty: the app's guess)
   const oz = prudentOz(scale == null ? suggested : scale);
+  if (order.source === "amazon") {
+    // Amazon orders: bought through Amazon (amazon-labels.js), paid from the Amazon balance; no buyer address here
+    const q = await require("./amazon-labels").quote(loaded, fromAddress(s), parcel(s, oz, pkg), oz, OZ_BANDS);
+    return { ok: true, oz: q.oz, bandOz: oz, pkg, scaleOz: scale, suggestedOz: suggested, test: false, amazon: true, rate: q.rate };
+  }
   const from = fromAddress(s), to = toAddress(order);
   const quote = (w) => shippo("/shipments/", { address_from: from, address_to: to, parcels: [parcel(s, w, pkg)], async: false });
   // the heavier bands too, at the same time: the label goes out at the heaviest one that still costs the same
@@ -185,10 +190,16 @@ async function packageFor(order, picked) {
 /** Buys the label for {orderId, rateId, oz} and marks the order shipped with its tracking. */
 async function adminBuyLabel(data, auth) {
   U.requireAdmin(auth);
-  key();
-  const rateId = U.text(data && data.rateId, 64, { required: true, field: "the price" });
+  const rateId = U.text(data && data.rateId, 200, { required: true, field: "the price" });
   const { ref, id, order } = await loadOrder(data && data.orderId);
+  if (order.source !== "amazon") key();
   if (!SHIPPABLE.includes(order.status)) fail("failed-precondition", `An order that is "${O.STATUS_LABELS[order.status] || order.status}" can't get a label.`);
+  if (order.source === "amazon") {
+    const prevA = (order.fulfillment && order.fulfillment.label) || null;
+    if (prevA && prevA.by === "amazon" && prevA.shipmentId && !(data && data.again)) fail("already-exists", "This order already has an Amazon label. Print it from the order.");
+    const r = await require("./amazon-labels").buy({ ref, id, order }, rateId, U.who(auth));
+    return { ok: true, test: false, amazon: true, label: r.label, shipped: true };
+  }
   const prev = (order.fulfillment && order.fulfillment.label) || null;
   if (prev && prev.tracking && !prev.test && !(data && data.again)) {
     fail("already-exists", "This order already has a label. Open it from the order, or buy a new one only if that one wasn't used.");
@@ -266,15 +277,19 @@ async function adminLabelPdf(data, auth) {
   const half = data && data.half === "bottom" ? "bottom" : "top";
   const { id, order } = await loadOrder(data && data.orderId);
   const L = order.fulfillment && order.fulfillment.label;
-  if (!L || !L.url) fail("not-found", "This order has no label from the app.");
+  if (!L || !(L.url || L.path)) fail("not-found", L && L.deletedAt ? "This Amazon label was deleted 30 days after it was bought (Amazon's rule). Reprint it in the Amazon app." : "This order has no label from the app.");
   const printsheet = require("./printsheet");
   const p = `labels/${id}-${half}-v2.pdf`   /* v2: halves swapped (4 Dec 2026), so older files are made again */, bucket = deps.bucket();
   let exists = false;
   try { [exists] = await bucket.file(p).exists(); } catch (e) { exists = false; }
   if (!exists || (L.builtFor && L.builtFor !== L.url)) {
-    const res = await globalThis.fetch(L.url);
-    if (!res.ok) fail("unavailable", `Couldn't get the label from Shippo (${res.status}). Try again in a minute.`);
-    const png = Buffer.from(await res.arrayBuffer());
+    let png;
+    if (L.path) [png] = await bucket.file(L.path).download();      // Amazon labels: the picture kept on the order
+    else {
+      const res = await globalThis.fetch(L.url);
+      if (!res.ok) fail("unavailable", `Couldn't get the label from Shippo (${res.status}). Try again in a minute.`);
+      png = Buffer.from(await res.arrayBuffer());
+    }
     const pdf = await makeHalf(png, half);
     await bucket.file(p).save(pdf, { contentType: "application/pdf", resumable: false,
       metadata: { cacheControl: "private, max-age=0", contentDisposition: `inline; filename="USPS-label-${order.number || id}.pdf"` } });

@@ -202,6 +202,8 @@ exports.deliveredFollowUp = onSchedule({ region: REGION, schedule: "every day 09
   await scheduled().deliveredFollowUp();
   await require("./marketstats").etsySnapshot().catch((err) => console.warn("[etsySnapshot] failed", err.message));
   await require("./marketstats").tiktokSnapshot().catch((err) => console.warn("[tiktokSnapshot] failed", err.message));
+  // Amazon labels: the picture (it shows the buyer's address) is deleted 30 days after it was bought (amazon-labels.js)
+  await require("./amazon-labels").cleanup().catch((err) => console.warn("[amazonLabels] cleanup failed", err.message));
   // customer photos older than 90 days (privacy page)
   await scheduled().deletePhotos().catch((err) => console.warn("[deletePhotos] failed", err.message));
   // materials that got low (supplies.js)
