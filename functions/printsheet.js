@@ -50,7 +50,7 @@ const IMAGE_MIN = 1.9, IMAGE_MAX = 2.3;
    the photo carries on past it, onto the edge (15 Nov 2026: heads with headroom on screen came out touching the edge). */
 const VISIBLE_IN = 1.9;
 /* printSheet.v: sheets made with an older layout are made again when downloaded (4: photos fitted to the visible front). */
-const SHEET_V = 9;   // 9: corner marks on the front face, only where border and picture look alike (Dec 2026)
+const SHEET_V = 10;   // 10: corner marks lie on the fold (the face edges), Dec 2026
 const VISIBLE_MIN = 1.7, VISIBLE_MAX = 2.02;
 const SIDE_IN = 0.3;                                 // smallest page margin left/right
 const PAGE_PT = { w: 8.5 * 72, h: 11 * 72 };         // 612 x 792
@@ -570,7 +570,8 @@ function borderRect(slot, geo, labels = false) {
 }
 /* Where the front of the magnet starts (5 Dec 2026, Thiago): a tiny corner mark on each corner of the 2 in face, the
    line between what goes on the front and the paper that rolls over the edge to the back. Each mark is an "L" whose
-   point is the face's corner and whose two arms run outward along the edge lines, so nothing is drawn on the front.
+   point is the face's corner and whose two arms lie right on the face's edges, on the fold itself (5 Dec 2026: arms
+   running outward would end up on the back of the magnet).
    Only where it's needed: when the border and the picture's edge look alike (a cream verse on cream paper); where they
    differ (a photo in a black border) the edge already shows and the marks stay off. */
 const MARK_ARM = 0.05 * 72;                          // each arm, about 1.3 mm
@@ -580,7 +581,7 @@ const MARK_ALIKE = 60;                               // RGB distance under which
 function cornerMarks(slot) {
   const f = slot.face || slot, a = MARK_ARM, out = [];
   for (const [x, sx] of [[f.x, -1], [f.x + f.size, 1]]) for (const [y, sy] of [[f.y, -1], [f.y + f.size, 1]]) {
-    out.push([r6(x), r6(y), r6(x + sx * a), r6(y)], [r6(x), r6(y), r6(x), r6(y + sy * a)]);
+    out.push([r6(x), r6(y), r6(x - sx * a), r6(y)], [r6(x), r6(y), r6(x), r6(y - sy * a)]);
   }
   return out;
 }

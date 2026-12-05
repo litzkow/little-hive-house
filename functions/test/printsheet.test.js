@@ -501,7 +501,7 @@ test("borderRect: on labelled sheets the colour stays out of the white band unde
   }
 });
 
-test("corner marks: a small L on each corner of the 2 in face, pointing out, only when border and picture look alike", () => {
+test("corner marks: a small L on each corner of the 2 in face, on the fold, only when border and picture look alike", () => {
   const slot = P.tilePositions(P.CUT_IN, P.IMAGE_IN)[0];
   const f = slot.face, m = P.cornerMarks(slot);
   assert.equal(m.length, 8);
@@ -510,10 +510,11 @@ test("corner marks: a small L on each corner of the 2 in face, pointing out, onl
     const at = m.filter((l) => l[0] === r(x) && l[1] === r(y));
     assert.equal(at.length, 2, "two arms start on each corner of the face");
   }
-  for (const l of m) {   // the arms run outside the face, never across the front
+  for (const l of m) {   // the arms lie on the face's edges (the fold), toward the middle of that edge
     const mx = (l[0] + l[2]) / 2, my = (l[1] + l[3]) / 2;
-    const inside = mx > f.x + 1e-6 && mx < f.x + f.size - 1e-6 && my > f.y + 1e-6 && my < f.y + f.size - 1e-6;
-    assert.ok(!inside);
+    const onEdge = Math.abs(mx - f.x) < 1e-6 || Math.abs(mx - (f.x + f.size)) < 1e-6 || Math.abs(my - f.y) < 1e-6 || Math.abs(my - (f.y + f.size)) < 1e-6;
+    const within = mx >= f.x - 1e-6 && mx <= f.x + f.size + 1e-6 && my >= f.y - 1e-6 && my <= f.y + f.size + 1e-6;
+    assert.ok(onEdge && within);
     assert.ok(Math.hypot(l[2] - l[0], l[3] - l[1]) <= P.MARK_ARM + 1e-6);
   }
   assert.equal(P.needsMarks("#F7F0E6", "#F5EEE2"), true, "cream verse on cream paper: marks");
