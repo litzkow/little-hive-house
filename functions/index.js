@@ -198,9 +198,10 @@ exports.salesTaxReminder = onSchedule({ region: REGION, schedule: "0 9 12 * *", 
 });
 
 /* ---------- daily ---------- */
-exports.deliveredFollowUp = onSchedule({ region: REGION, schedule: "every day 09:00", timeZone: "America/New_York" }, async () => {
+exports.deliveredFollowUp = onSchedule({ region: REGION, schedule: "every day 09:00", timeZone: "America/New_York", timeoutSeconds: 300 }, async () => {
   await scheduled().deliveredFollowUp();
   await require("./marketstats").etsySnapshot().catch((err) => console.warn("[etsySnapshot] failed", err.message));
+  await require("./marketstats").tiktokSnapshot().catch((err) => console.warn("[tiktokSnapshot] failed", err.message));
   // customer photos older than 90 days (privacy page)
   await scheduled().deletePhotos().catch((err) => console.warn("[deletePhotos] failed", err.message));
   // materials that got low (supplies.js)

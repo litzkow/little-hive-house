@@ -342,7 +342,7 @@ jobs:
           node tools/maint/amazon-status.js
       - name: "Etsy e TikTok Shop: o que dá para ler de visitas (só leitura)"
         if: inputs.task == 'market-probe'
-        env: { ETSY_KEYSTRING: "${{ secrets.ETSY_KEYSTRING }}", ETSY_SHARED_SECRET: "${{ secrets.ETSY_SHARED_SECRET }}" }
+        env: { ETSY_KEYSTRING: "${{ secrets.ETSY_KEYSTRING }}", ETSY_SHARED_SECRET: "${{ secrets.ETSY_SHARED_SECRET }}", VALUE: "${{ inputs.value }}" }
         run: |
           (cd functions && npm install --no-audit --no-fund --omit=dev >/dev/null)
           node tools/maint/market-probe.js

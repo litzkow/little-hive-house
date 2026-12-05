@@ -22,6 +22,16 @@ const say = (s) => console.log(`::warning title=market::${String(s).replace(/\n/
     say(`etsy: ${n} anúncios ativos · ${views} visualizações no total · ${favs} favoritos · mais vistos: ${top.slice(0, 5).map((t) => `${t[0]} ${t[1]}`).join(" | ")}`);
   } catch (e) { say(`etsy: ERRO ${e.message}`); }
   try {
+    const M = require("../../functions/marketstats");
+    const doc = await M.tiktokSnapshot();
+    if (!doc) say("tiktok snapshot: nada (sem conexão ou sem permissão)");
+    else {
+      const r = M.shapeTikTok(doc, M.dayKey(Date.now() - 27 * 86400000), Object.fromEntries(require("../../functions/etsy-listings.json").listings.map((l) => [l.id, l.name])));
+      say(`tiktok snapshot guardado: ${Object.keys(doc.days).length} dias até ${doc.latest} · 28 dias: ${r.impressions} vistos, ${r.pageViews} abertos, ${r.orders} pedidos · mais abertos: ${r.top.map((t) => `${t.name} ${t.pageViews}/${t.impressions}`).join(" | ")}`);
+    }
+  } catch (e) { say(`tiktok snapshot: ERRO ${e.message}`); }
+  if (process.env.VALUE !== "dump") return;
+  try {
     const T = require("../../functions/tiktok")._internal;
     const a = (await T.readAuth()) || {};
     say(`tiktok permissões: ${(a.scopes || []).join(", ")}`);
