@@ -311,7 +311,7 @@
       if (tt && tt.top && tt.top.length) {
         var byOpen = tt.top.some(function (x) { return x.pageViews > 0; });
         body += '<p class="small gap-top"><strong>' + esc(byOpen ? T('Most opened on TikTok Shop', 'Mais abertos no TikTok Shop') : T('Most seen on TikTok Shop', 'Mais vistos no TikTok Shop')) + '</strong></p>' +
-          bars(tt.top.map(function (x) { return { name: x.name, value: byOpen ? x.pageViews : x.impressions }; }));
+          bars(tt.top.filter(function (x) { return !byOpen || x.pageViews > 0; }).map(function (x) { return { name: x.name, value: byOpen ? x.pageViews : x.impressions }; }));
         if (tt.video || tt.live || tt.card) body += '<p class="tiny faint">' + esc(T('Product pages opened from: ', 'Produtos abertos a partir de: ') +
           [[T('product card', 'cartão do produto'), tt.card], [T('videos', 'vídeos'), tt.video], [T('LIVE', 'live'), tt.live]]
             .filter(function (x) { return x[1] > 0; }).map(function (x) { return x[0] + ' ' + n0(x[1]); }).join(' · ')) + '</p>';
