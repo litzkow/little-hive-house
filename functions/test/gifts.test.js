@@ -95,3 +95,31 @@ test("ensure: chooses once and saves; a returning customer gets other designs; s
     deps.reset();
   }
 });
+
+test("adminGiftSwap: the owner swaps one gift for another design; the sheet is made again; repeats and odd input are refused", async () => {
+  const A = require("../admin");
+  const ADMIN = { uid: "admin1", token: { admin: true, email: "owner@lhh.com" } };
+  const db = new FakeDB();
+  deps.set({ db });
+  try {
+    const gifts = G.pick(2, [], "s");
+    db.docs.set("orders/s", { number: "LHH-1009", status: "paid", items: [design(12)], printGifts: gifts, printSheet: { v: 12, path: "x" } });
+    const other = G.DESIGNS.find((d) => !gifts.some((g) => g.id === `_gift/${d.slug}`));
+    const r = await A.adminGiftSwap({ orderId: "s", index: 1, slug: other.slug }, ADMIN);
+    assert.deepEqual(r.printGifts[1], { id: `_gift/${other.slug}`, title: other.title, border: other.bg });
+    assert.deepEqual(r.printGifts[0], gifts[0], "the other one stays");
+    const saved = db.docs.get("orders/s");
+    assert.equal(saved.printSheet.v, 0, "the sheet is made again on the next download");
+    await assert.rejects(A.adminGiftSwap({ orderId: "s", index: 0, slug: other.slug }, ADMIN), /already has/);
+    await assert.rejects(A.adminGiftSwap({ orderId: "s", index: 5, slug: other.slug }, ADMIN), /isn't on this order/);
+    await assert.rejects(A.adminGiftSwap({ orderId: "s", index: 0, slug: "nope" }, ADMIN), /doesn't exist/);
+    await assert.rejects(A.adminGiftSwap({ orderId: "s", index: 0, slug: other.slug }, { uid: "x", token: {} }));
+  } finally {
+    deps.reset();
+  }
+});
+
+test("Hive Admin's copy of the gift list is the same as the server's", () => {
+  const root = path.join(__dirname, "..", "..");
+  assert.equal(fs.readFileSync(path.join(root, "admin", "gift-designs.json"), "utf8"), fs.readFileSync(path.join(root, "functions", "gift-designs.json"), "utf8"));
+});

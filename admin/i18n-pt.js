@@ -1313,6 +1313,7 @@ window.LHH_PT = {
 "* · at the end of the sheet, only on the print sheets": "* · no fim da folha, só nas folhas de impressão",
 "at the end of the sheet, only on the print sheets": "no fim da folha, só nas folhas de impressão",
 "Gift": "Presente",
+"Swap": "Trocar",
 "In the printed kraft envelope: every magnet on the sheet (the gift magnets too), a business card and a thank-you card; close it with the round sticker and put it in the bubble mailer (": "No envelope kraft impresso: todos os ímãs da folha (os de presente também), um cartão de visita e um cartão de agradecimento; feche com o adesivo redondo e coloque no envelope acolchoado (",
 "* · only on the print sheets": "* · só nas folhas de impressão",
 "only on the print sheets": "só nas folhas de impressão",

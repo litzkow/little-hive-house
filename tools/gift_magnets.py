@@ -5,6 +5,7 @@ they haven't had). Writes:
   assets/print/_gift/<slug>.jpg   1200 px print picture (what the magnet sheet prints)
   assets/art/_gift/<slug>.webp    600 px picture for Hive Admin
   functions/gift-designs.json     [{slug, title, bg}] (bg = the border colour around the printed piece)
+  admin/gift-designs.json         the same list, for Hive Admin's "Swap" picker
   and, with --preview DIR, contact sheets of 25 for checking by eye.
 Needs rsvg-convert and the fonts in functions/fonts (copied to ~/.fonts). Run: python3 tools/gift_magnets.py
 Everything important sits inside the visible front of the magnet (the outer ~3% rolls over the edge)."""
@@ -585,7 +586,9 @@ def main():
             im.resize((600, 600), Image.LANCZOS).save(ar / f"{d['s']}.webp", "WEBP", quality=82)
             meta.append({"slug": d["s"], "title": d["n"], "bg": PAL[d["pal"]]["bg"]})
             pics.append((d["n"], im))
-    (ROOT / "functions" / "gift-designs.json").write_text(json.dumps(meta, indent=0, ensure_ascii=False) + "\n")
+    txt = json.dumps(meta, indent=0, ensure_ascii=False) + "\n"
+    (ROOT / "functions" / "gift-designs.json").write_text(txt)
+    (ROOT / "admin" / "gift-designs.json").write_text(txt)   # Hive Admin's "Swap" picker reads this copy
     print(len(meta), "designs")
     if preview:
         out = pathlib.Path(preview)

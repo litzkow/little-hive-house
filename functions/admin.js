@@ -649,6 +649,30 @@ async function adminPrintExtras(data, auth) {
   return { ok: true, printExtras: keep };
 }
 
+/**
+ * adminGiftSwap({orderId, index, slug}) -> {printGifts}
+ * The order page's "Swap" on a gift magnet (6 Dec 2026): the owner picks another of the gift designs for that spot.
+ * The order's Magnets PDF is made again on the next download. A design already among the order's gifts is refused.
+ */
+async function adminGiftSwap(data, auth) {
+  U.requireAdmin(auth);
+  const G = require("./gifts");
+  const { ref, order } = await loadOrder(data && data.orderId);
+  const list = Array.isArray(order.printGifts) ? order.printGifts.slice() : [];
+  const i = Math.floor(Number(data && data.index));
+  if (!(i >= 0 && i < list.length)) fail("invalid-argument", "That gift magnet isn't on this order any more. Open the order again.");
+  const slug = String((data && data.slug) || "");
+  const d = G.DESIGNS.find((x) => x.slug === slug);
+  if (!d) fail("invalid-argument", "That gift design doesn't exist.");
+  const id = `_gift/${d.slug}`;
+  if (list.some((g, k) => k !== i && g && g.id === id)) fail("already-exists", "This order already has that gift magnet. Pick another one.");
+  list[i] = { id, title: d.title, border: d.bg };
+  const upd = { printGifts: list, updatedAt: nowIso() };
+  if (order.printSheet) upd.printSheet = { ...order.printSheet, v: 0, stale: "gifts" };   // made again on the next download
+  await ref.update(upd);
+  return { ok: true, printGifts: list };
+}
+
 async function adminPrintBatch(data, auth) {
   U.requireAdmin(auth);
   const printsheet = require("./printsheet");
@@ -917,6 +941,6 @@ module.exports = {
   refundOrder, _internal: { photoUrl, thumbUrl },
   adminDeleteOrder, adminTestSheet, adminLastTestSheet, deletable, adminPhotoFraming,
   adminPreviewEmail, claimAdmin, adminSetStatus, adminShip, adminCapture, adminMarkDelivered, adminRefund, adminAddNote, adminResendEmail,
-  adminCreatePaymentLink, adminCreatePromo, adminListPromos, adminSaveSettings, adminPhotoUrls, adminModerateReview, adminPrintSheet, adminPrintBatch, adminPrintExtras,
+  adminCreatePaymentLink, adminCreatePromo, adminListPromos, adminSaveSettings, adminPhotoUrls, adminModerateReview, adminPrintSheet, adminPrintBatch, adminPrintExtras, adminGiftSwap,
   DEFAULT_SETTINGS, promoView, deliverOrder,
 };
