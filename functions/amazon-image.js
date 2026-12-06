@@ -69,14 +69,15 @@ async function drawKit(collection, n) {
   const shadow = await sharp({ create: { width: cell + 80, height: cell + 80, channels: 4, background: { r: 255, g: 255, b: 255, alpha: 0 } } })
     .composite([{ input: await sharp({ create: { width: cell, height: cell, channels: 4, background: { r: 0, g: 0, b: 0, alpha: 0.26 } } }).png().toBuffer(), left: 40, top: 40 }])
     .blur(Math.max(4, Math.round(cell / 40))).png().toBuffer();
+  // all at once (Amazon gives up on a slow photo): the 600 px website art is plenty for tiles this size
+  const arts = await Promise.all(slugs.map(async (slug) => (await fetchBytes(`${siteUrl()}/assets/art/${slug}.webp`)) || (await fetchBytes(`${siteUrl()}/assets/print/${slug}.jpg`))));
   const layers = [];
   for (let i = 0; i < slugs.length; i++) {
     const r = Math.floor(i / cols), inRow = r === rows - 1 ? slugs.length - r * cols : cols;
     const left0 = Math.round((S - (inRow * cell + (inRow - 1) * gap)) / 2);
     const x = left0 + (i - r * cols) * (cell + gap), y = top + r * (cell + gap);
-    const art = (await fetchBytes(`${siteUrl()}/assets/print/${slugs[i]}.jpg`)) || (await fetchBytes(`${siteUrl()}/assets/art/${slugs[i]}.webp`));
-    if (!art) continue;
-    const face = await sharp(art).resize(cell, cell, { fit: "cover" }).flatten({ background: "#ffffff" }).png().toBuffer();
+    if (!arts[i]) continue;
+    const face = await sharp(arts[i]).resize(cell, cell, { fit: "cover" }).flatten({ background: "#ffffff" }).png().toBuffer();
     layers.push({ input: shadow, left: x - 40 + 3, top: y - 40 + Math.round(cell / 60) }, { input: face, left: x, top: y });
   }
   if (!layers.length) return null;
