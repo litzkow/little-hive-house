@@ -25,6 +25,10 @@ const AMAZON = {
   leadDays: 2,                // ships in 1 to 2 business days, like the site
   productType: "DECORATIVE_MAGNET",
   faithLanguages: ["English", "Spanish", "Portuguese"],
+  // 6 Dec 2026: the phrase collections also in Spanish and Portuguese (Thiago: "só as coleções de frases"). The English
+  // listing keeps its SKU (fall-1); the others are fall-1-es and fall-1-pt, beside it in the same family.
+  phraseCollections: ["fall", "halloween", "christmas", "holidays", "summer", "bee-kind", "furry-friends", "kitchen-words", "bumper-stickers", "home-notes"],
+  phraseLanguages: [["es", "Spanish", "Español"], ["pt", "Portuguese", "Português"]],
   titleMax: 75,
   // one magnet in its sleeve, in a kraft A7 envelope with the cards
   weightLb: 0.15,
@@ -50,11 +54,33 @@ const optionLabel = (o) => String(o).replace(/\s*·\s*$/, "").replace(/\s+/g, " 
 const styleSafe = (s) => String(s).replace(/moby[\s-]*dick/gi, "Moby, the White Whale");
 const BLOCKED_TAGS = /\bsatnam\b/i;
 
+/** "Calabaza y canela & TODO LO BUENO · Español" -> "Calabaza y canela & Todo Lo Bueno": a translated design's name
+    from the catalog, without the language and without words in capitals (Amazon titles refuse them). */
+function translatedName(title, langWord) {
+  return String(title || "").replace(new RegExp(`\\s*·\\s*${langWord}\\s*$`), "").replace(/\s+Classic$/i, "")
+    .replace(/\p{Lu}{2,}/gu, (w) => w[0] + w.slice(1).toLocaleLowerCase()).replace(/\s+/g, " ").trim();
+}
+
 /** The designs of a collection that go on Amazon, with their SKU number (the same as Etsy's and TikTok's). */
 function rows(l) {
   const v = l.variations[0], w = l.variations[1];
   const designs = l.designs || [];
-  if (!w) return v.options.map((o, i) => ({ n: i + 1, slug: designs[i], name: plain(o), style: styleSafe(optionLabel(o)) }));
+  if (!w) {
+    const base = v.options.map((o, i) => ({ n: i + 1, slug: designs[i], name: plain(o), style: styleSafe(optionLabel(o)) }));
+    if (!AMAZON.phraseCollections.includes(l.id)) return base;
+    const cat = CATALOG().designs;
+    const out = [];
+    base.forEach((r, i) => {
+      out.push(r);
+      for (const [code, langName, word] of AMAZON.phraseLanguages) {
+        const slug = r.slug && `${r.slug}-${code}`;
+        if (!slug || !cat[slug]) continue;
+        out.push({ n: `${i + 1}-${code}`, slug, name: translatedName(cat[slug].title, word) || r.name, en: r.name, lang: langName,
+          style: styleSafe(`${optionLabel(v.options[i])}, ${langName}`) });
+      }
+    });
+    return out;
+  }
   const out = [];
   v.options.forEach((o, i) => w.options.forEach((lang, j) => {
     if (!AMAZON.faithLanguages.includes(optionLabel(lang))) return;
@@ -108,7 +134,7 @@ const TRAVEL = new Set(["places", "world", "ink-cities", "city-sketches"]);
 function childKeywords(l, r) {
   const seen = new Set(), out = [];
   const add = (text) => {
-    for (const w of String(text || "").toLowerCase().replace(/[,.;:!?"()]/g, " ").split(/\s+/)) {
+    for (const w of String(text || "").toLowerCase().replace(/[,.;:!?¡¿&"()]/g, " ").split(/\s+/)) {
       if (!w || seen.has(w) || BLOCKED_TAGS.test(w)) continue;
       if (Buffer.byteLength([...out, w].join(" ")) > 249) return false;
       seen.add(w); out.push(w);
@@ -116,13 +142,14 @@ function childKeywords(l, r) {
     return true;
   };
   add(r.name);
-  add((KW().where || {})[r.name]);
+  if (r.en) add(r.en);
+  add((KW().where || {})[r.en || r.name]);
   if (r.lang) add(r.lang);
   if (TRAVEL.has(l.id) || /places|cities|travel/i.test(l.section || "")) add("souvenir travel gift");
   // the collection's tags, minus the ones about another design (a Grand Canyon magnet isn't "new york magnet") or
   // another language (a Portuguese verse isn't "spanish")
-  const mine = r.name.toLowerCase();
-  const others = [...new Set(rows(l).map((x) => x.name.toLowerCase()).filter((n) => n.length > 3 && !mine.includes(n) && !n.includes(mine)))];
+  const mine = (r.en || r.name).toLowerCase();
+  const others = [...new Set(rows(l).map((x) => (x.en || x.name).toLowerCase()).filter((n) => n.length > 3 && !mine.includes(n) && !n.includes(mine)))];
   const langs = ["english", "spanish", "portuguese"].filter((x) => !r.lang || x !== r.lang.toLowerCase());
   const fits = (t) => {
     const tt = t.toLowerCase();
@@ -394,4 +421,4 @@ async function status() {
   };
 }
 
-module.exports = { send, refresh, refreshPending, status, enqueue, work, setPause, _internal: { childKeywords, isReview, fixReview, price, rows, childTitle, parentTitle, description, bullets, keywords, bodies, childBody, parentBody, collectionImgs, AMAZON } };
+module.exports = { send, refresh, refreshPending, status, enqueue, work, setPause, _internal: { translatedName, childKeywords, isReview, fixReview, price, rows, childTitle, parentTitle, description, bullets, keywords, bodies, childBody, parentBody, collectionImgs, AMAZON } };

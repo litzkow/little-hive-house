@@ -22,7 +22,9 @@ const SLUG = /^[a-z0-9-]{1,60}\/[a-z0-9-]{1,80}$/;
 
 async function draw(slug) {
   if (!SLUG.test(String(slug || ""))) return null;
-  const known = new Set(require("./etsy-listings.json").listings.flatMap((l) => l.designs || []));
+  // every design on Amazon: the listings' own, plus the Spanish and Portuguese versions of the phrase collections
+  const { rows } = require("./amazon-listings")._internal;
+  const known = new Set(require("./etsy-listings.json").listings.filter((l) => l.kind === "design").flatMap((l) => [...(l.designs || []), ...rows(l).map((r) => r.slug)]));
   if (!known.has(slug)) return null;
   const art = (await fetchBytes(`${siteUrl()}/assets/print/${slug}.jpg`)) || (await fetchBytes(`${siteUrl()}/assets/art/${slug}.webp`));
   if (!art) return null;

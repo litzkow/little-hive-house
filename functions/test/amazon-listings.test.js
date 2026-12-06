@@ -203,3 +203,34 @@ test("queue: one tap lines up the collections; the job works through them in its
   await assert.rejects(M.adminAmazon({ action: "queue", mode: "nope" }, ADMIN), /Unknown mode/);
   n++;
 });
+
+test("phrase collections: Spanish and Portuguese beside each English design, English SKUs unchanged (6 Dec 2026)", () => {
+  const { rows, childTitle, childKeywords, AMAZON, translatedName } = require("../amazon-listings")._internal;
+  const cat = require("../catalog.json").designs;
+  assert.equal(translatedName("Calabaza y canela & TODO LO BUENO · Español", "Español"), "Calabaza y canela & Todo Lo Bueno");
+  let added = 0;
+  for (const id of AMAZON.phraseCollections) {
+    const l = byId(id);
+    const r = rows(l);
+    const en = r.filter((x) => !x.lang);
+    // the English listings keep their numbers and designs: fall-1 is still fall's first design
+    assert.deepEqual(en.map((x) => x.n), l.designs.map((_, i) => i + 1), id);
+    assert.deepEqual(en.map((x) => x.slug), l.designs, id);
+    for (const x of r.filter((y) => y.lang)) {
+      added++;
+      const [num, code] = String(x.n).split("-");
+      assert.ok(["es", "pt"].includes(code), x.n);
+      assert.equal(x.slug, `${l.designs[Number(num) - 1]}-${code}`);
+      assert.ok(cat[x.slug], x.slug);
+      assert.ok(/, (Spanish|Portuguese)$/.test(x.style), x.style);
+      assert.ok(!/\p{Lu}{2,}/u.test(x.name), x.name);
+      const t = childTitle(l, x);
+      assert.ok(t.length <= 75 && t.includes(x.lang), t);
+      const kw = childKeywords(l, x);
+      assert.ok(Buffer.byteLength(kw) <= 249 && kw.includes(x.lang.toLowerCase()), kw);
+    }
+  }
+  assert.ok(added > 600, `${added}`);
+  // other collections stay as they were
+  assert.equal(rows(byId("places")).length, 56);
+});

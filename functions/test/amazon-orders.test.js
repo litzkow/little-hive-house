@@ -69,3 +69,14 @@ test("not connected: nothing is asked", async () => {
   assert.equal(r.connected, false);
   assert.equal(calls.length, 0);
 });
+
+test("itemFor: a Spanish or Portuguese phrase SKU is that language's design (6 Dec 2026)", () => {
+  const { itemFor } = require("../amazon-orders");
+  const fall = require("../etsy-listings.json").listings.find((l) => l.id === "fall");
+  const es = itemFor({ SellerSKU: "fall-1-es", ASIN: "B1", OrderItemId: "x", QuantityOrdered: 1, ItemPrice: { Amount: "5.99" } });
+  assert.equal(es.kind, "design");
+  assert.equal(es.id, `${fall.designs[0]}-es`);
+  const en = itemFor({ SellerSKU: "fall-1", ASIN: "B1", OrderItemId: "x", QuantityOrdered: 1, ItemPrice: { Amount: "5.99" } });
+  assert.equal(en.id, fall.designs[0]);
+  assert.equal(itemFor({ SellerSKU: "fall-1-xx", QuantityOrdered: 1, ItemPrice: { Amount: "5.99" } }).kind, "custom");
+});

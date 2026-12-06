@@ -19,15 +19,17 @@ const amt = (m) => r2(m && m.Amount);
 const LISTINGS = () => require("./etsy-listings.json").listings;
 const sellerCentral = (id) => `https://sellercentral.amazon.com/orders-v3/order/${encodeURIComponent(id)}`;
 
-/** SellerSKU "brasil-12" -> the design item (or a custom item when it can't tell). */
+/** SellerSKU "brasil-12" (or "fall-1-es") -> the design item (or a custom item when it can't tell). */
 function itemFor(li) {
   const sku = String(li.SellerSKU || "");
   const qty = Math.max(1, Number(li.QuantityOrdered) || 1);
   const line = amt(li.ItemPrice);                 // Amazon's ItemPrice is for the whole line (price x quantity)
   const unit = r2(line / qty);
-  const m = /^(.+)-(\d{1,3})$/.exec(sku);
+  // "fall-1-es": the Spanish version of fall's first design (6 Dec 2026)
+  const m = /^(.+)-(\d{1,3})(?:-(es|pt))?$/.exec(sku);
   const l = m && LISTINGS().find((x) => x.id === m[1]);
-  const id = l && (l.designs || [])[Number(m[2]) - 1];
+  const base = l && (l.designs || [])[Number(m[2]) - 1];
+  const id = base && (m[3] ? `${base}-${m[3]}` : base);
   const amazon = { asin: String(li.ASIN || ""), sku, itemId: String(li.OrderItemId || "") };
   if (id) {
     const c = require("./catalog.json").designs[id] || {};
