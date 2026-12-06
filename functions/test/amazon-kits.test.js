@@ -69,3 +69,44 @@ test("kit photo: odd sizes or names get nothing; n magnets on white", { skip: !h
   await I.handle({ method: "GET", query: { kit: "fall", n: "7" } }, res);
   assert.equal(res.s, 200);
 });
+
+test("packs: photo, Personalize and business families with the approved sizes and prices, titles under 75, no Etsy words", () => {
+  const { SETS_LISTINGS, setBodies, familyOf, SETS, setImages } = K();
+  const fams = { photo: 0, personal: 0, business: 0 };
+  for (const l of SETS_LISTINGS()) {
+    const f = familyOf(l);
+    fams[f]++;
+    const b = setBodies(l);
+    assert.deepEqual(b.map((x) => x.sku), [`set-${l.id}`, ...SETS[f].sizes.map((n) => `set-${l.id}-${n}`)]);
+    for (const x of b) {
+      const a = x.body.attributes;
+      assert.ok(a.item_name[0].value.length <= 75, a.item_name[0].value);
+      const all = JSON.stringify(a).replace(/"media_location":"[^"]*"/g, "").toLowerCase();
+      assert.ok(!/etsy|free shipping|free us shipping/.test(all), `${x.sku}: no Etsy or shipping words`);
+      assert.ok(Buffer.byteLength(a.generic_keyword[0].value) <= 249);
+    }
+    for (const x of b.slice(1)) assert.equal(x.body.attributes.purchasable_offer[0].our_price[0].schedule[0].value_with_tax, SETS[f].prices[x.n]);
+    const imgs = setImages(l);
+    assert.ok(imgs.length >= 2 && imgs.length <= 8, `${l.id} ${imgs.length}`);
+    // never the last two Etsy photos of a Personalize or business listing (prices and shipping on them)
+    if (f !== "photo") assert.ok(!imgs.some((u) => new RegExp(`/${l.images - 1}\\.jpg|/${l.images}\\.jpg`).test(u)), l.id);
+  }
+  assert.deepEqual(Object.values(fams).map((n) => n > 0), [true, true, true]);
+  // the Etsy photo files exist for every one used
+  for (const l of SETS_LISTINGS()) for (const u of setImages(l)) {
+    const f = u.split("/etsy/img/")[1].split("?")[0];
+    assert.ok(fs.existsSync(path.join(__dirname, "../../etsy/img", f)), f);
+  }
+});
+
+test("packs: the main picture's tiles; nothing for sizes that aren't sold", () => {
+  const { setTiles } = K();
+  assert.equal(setTiles("photo-magnets", 4).length, 4);
+  assert.equal(setTiles("photo-magnets", 25).length, 25);
+  assert.equal(setTiles("biz-pizza", 250).length, 16);
+  assert.equal(setTiles("p-family", 3), null);
+  assert.equal(setTiles("fall", 3), null);
+  for (const l of K().SETS_LISTINGS()) for (const t of setTiles(l.id, K().SETS[K().familyOf(l)].sizes[0])) {
+    assert.ok(fs.existsSync(path.join(__dirname, "../..", t[0])), t[0]);
+  }
+});

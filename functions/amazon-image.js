@@ -55,25 +55,25 @@ async function backdrop() {
 /* A kit's main photo (6 Dec 2026): n magnets of the collection laid out on white, each with its soft shadow, so the
    set reads as n real magnets. The first n designs of the collection (English), in rows as square as they go. */
 const KIT_SIZES = new Set([3, 7, 10, 20]);
-async function drawKit(collection, n) {
-  n = Number(n);
-  if (!KIT_SIZES.has(n) || !/^[a-z0-9-]{1,60}$/.test(String(collection || ""))) return null;
-  const { kitDesigns } = require("./amazon-kits")._internal;
-  const slugs = kitDesigns(collection).slice(0, n);
-  if (slugs.length < Math.min(n, 3)) return null;
+/** Magnets laid out on white, each with its soft shadow, in rows as square as they go. `tiles`: for each magnet, the
+    site paths to try in order (the first that loads). Fetched all at once: Amazon gives up on a slow photo. */
+async function drawTiles(tiles) {
+  const n = tiles.length;
+  if (!n) return null;
   const sharp = require("sharp");
   const cols = Math.ceil(Math.sqrt(n)), rows = Math.ceil(n / cols);
   const margin = 150, gap = Math.round(1700 / cols * 0.1);
-  const cell = Math.floor(Math.min((S - 2 * margin - gap * (cols - 1)) / cols, (S - 2 * margin - gap * (rows - 1)) / rows));
+  const cell = Math.min(1100, Math.floor(Math.min((S - 2 * margin - gap * (cols - 1)) / cols, (S - 2 * margin - gap * (rows - 1)) / rows)));
   const top = Math.round((S - (rows * cell + (rows - 1) * gap)) / 2);
   const shadow = await sharp({ create: { width: cell + 80, height: cell + 80, channels: 4, background: { r: 255, g: 255, b: 255, alpha: 0 } } })
     .composite([{ input: await sharp({ create: { width: cell, height: cell, channels: 4, background: { r: 0, g: 0, b: 0, alpha: 0.26 } } }).png().toBuffer(), left: 40, top: 40 }])
     .blur(Math.max(4, Math.round(cell / 40))).png().toBuffer();
-  // all at once (Amazon gives up on a slow photo): the 600 px website art is plenty for tiles this size
-  const arts = await Promise.all(slugs.map(async (slug) => (await fetchBytes(`${siteUrl()}/assets/art/${slug}.webp`)) || (await fetchBytes(`${siteUrl()}/assets/print/${slug}.jpg`))));
+  const cache = new Map();
+  const get = (u) => { if (!cache.has(u)) cache.set(u, fetchBytes(`${siteUrl()}${u}`)); return cache.get(u); };
+  const arts = await Promise.all(tiles.map(async (urls) => { for (const u of urls) { const b = await get(u); if (b) return b; } return null; }));
   const layers = [];
-  for (let i = 0; i < slugs.length; i++) {
-    const r = Math.floor(i / cols), inRow = r === rows - 1 ? slugs.length - r * cols : cols;
+  for (let i = 0; i < n; i++) {
+    const r = Math.floor(i / cols), inRow = r === rows - 1 ? n - r * cols : cols;
     const left0 = Math.round((S - (inRow * cell + (inRow - 1) * gap)) / 2);
     const x = left0 + (i - r * cols) * (cell + gap), y = top + r * (cell + gap);
     if (!arts[i]) continue;
@@ -84,15 +84,35 @@ async function drawKit(collection, n) {
   return sharp({ create: { width: S, height: S, channels: 3, background: "#ffffff" } }).composite(layers).jpeg({ quality: 88 }).toBuffer();
 }
 
+/* A kit's main photo (6 Dec 2026): n magnets of the collection on white, the first n designs (English). */
+async function drawKit(collection, n) {
+  n = Number(n);
+  if (!KIT_SIZES.has(n) || !/^[a-z0-9-]{1,60}$/.test(String(collection || ""))) return null;
+  const { kitDesigns } = require("./amazon-kits")._internal;
+  const slugs = kitDesigns(collection).slice(0, n);
+  if (slugs.length < Math.min(n, 3)) return null;
+  // the 600 px website art is plenty for tiles this size
+  return drawTiles(slugs.map((s) => [`/assets/art/${s}.webp`, `/assets/print/${s}.jpg`]));
+}
+
+/* The main photo of a photo, Personalize or business pack (6 Dec 2026): the pack's magnets on white (photo packs:
+   sample photos; the others: the listing's first design, the same on every magnet, as the packs are). */
+async function drawSet(id, n) {
+  if (!/^[a-z0-9-]{1,60}$/.test(String(id || ""))) return null;
+  const { setTiles } = require("./amazon-kits")._internal;
+  const tiles = setTiles(String(id), Number(n));
+  return tiles ? drawTiles(tiles) : null;
+}
+
 /** GET ?d=<collection>/<design>: the JPEG, kept by caches for a year (a new art version changes ?v=). */
 async function handle(req, res) {
   if (req.method !== "GET" && req.method !== "HEAD") { res.status(405).send("GET only"); return; }
   const q = req.query || {};
-  const buf = q.kit ? await drawKit(String(q.kit), q.n) : await draw(String(q.d || ""));
+  const buf = q.kit ? await drawKit(String(q.kit), q.n) : q.set ? await drawSet(String(q.set), q.n) : await draw(String(q.d || ""));
   if (!buf) { res.status(404).send("Not found"); return; }
   res.set("Content-Type", "image/jpeg");
   res.set("Cache-Control", "public, max-age=31536000, immutable");
   res.status(200).send(buf);
 }
 
-module.exports = { draw, drawKit, handle, setFetch, _internal: { SLUG, S, SIDE } };
+module.exports = { draw, drawKit, drawSet, drawTiles, handle, setFetch, _internal: { SLUG, S, SIDE } };
