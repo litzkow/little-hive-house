@@ -18,6 +18,15 @@ const say = (s) => console.log(`::warning title=amazon::${String(s).replace(/\n/
     say(`na fila para atualizar: ${q && q.total} coleções (${live.join(", ")})`);
     return;
   }
+  /* "langs" (6 Dec 2026): sends the phrase collections again so their Spanish and Portuguese designs go on sale, which
+     Thiago asked for ("só as coleções de frases"). Only those collections. */
+  if (mode === "langs") {
+    const ok = require("../../functions/amazon-listings")._internal.AMAZON.phraseCollections;
+    const list = ids ? ids.split(",").filter((id) => ok.includes(id)) : ok;
+    const q = await require("../../functions/amazon-listings").enqueue("publish", list, "maint-langs");
+    say(`na fila para publicar as línguas: ${q && q.total} coleções (${list.join(", ")})`);
+    return;
+  }
   if (mode !== "check") throw new Error("only check or update from here: publishing is the owners' tap on the Amazon page");
   const q = await require("../../functions/amazon-listings").enqueue("check", ids ? ids.split(",") : null, "maint");
   say(`na fila: ${q && q.total} coleções para conferir`);

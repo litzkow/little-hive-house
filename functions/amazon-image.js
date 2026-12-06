@@ -52,14 +52,46 @@ async function backdrop() {
   return backdropBuf;
 }
 
+/* A kit's main photo (6 Dec 2026): n magnets of the collection laid out on white, each with its soft shadow, so the
+   set reads as n real magnets. The first n designs of the collection (English), in rows as square as they go. */
+const KIT_SIZES = new Set([3, 7, 10, 20]);
+async function drawKit(collection, n) {
+  n = Number(n);
+  if (!KIT_SIZES.has(n) || !/^[a-z0-9-]{1,60}$/.test(String(collection || ""))) return null;
+  const { kitDesigns } = require("./amazon-kits")._internal;
+  const slugs = kitDesigns(collection).slice(0, n);
+  if (slugs.length < Math.min(n, 3)) return null;
+  const sharp = require("sharp");
+  const cols = Math.ceil(Math.sqrt(n)), rows = Math.ceil(n / cols);
+  const margin = 150, gap = Math.round(1700 / cols * 0.1);
+  const cell = Math.floor(Math.min((S - 2 * margin - gap * (cols - 1)) / cols, (S - 2 * margin - gap * (rows - 1)) / rows));
+  const top = Math.round((S - (rows * cell + (rows - 1) * gap)) / 2);
+  const shadow = await sharp({ create: { width: cell + 80, height: cell + 80, channels: 4, background: { r: 255, g: 255, b: 255, alpha: 0 } } })
+    .composite([{ input: await sharp({ create: { width: cell, height: cell, channels: 4, background: { r: 0, g: 0, b: 0, alpha: 0.26 } } }).png().toBuffer(), left: 40, top: 40 }])
+    .blur(Math.max(4, Math.round(cell / 40))).png().toBuffer();
+  const layers = [];
+  for (let i = 0; i < slugs.length; i++) {
+    const r = Math.floor(i / cols), inRow = r === rows - 1 ? slugs.length - r * cols : cols;
+    const left0 = Math.round((S - (inRow * cell + (inRow - 1) * gap)) / 2);
+    const x = left0 + (i - r * cols) * (cell + gap), y = top + r * (cell + gap);
+    const art = (await fetchBytes(`${siteUrl()}/assets/print/${slugs[i]}.jpg`)) || (await fetchBytes(`${siteUrl()}/assets/art/${slugs[i]}.webp`));
+    if (!art) continue;
+    const face = await sharp(art).resize(cell, cell, { fit: "cover" }).flatten({ background: "#ffffff" }).png().toBuffer();
+    layers.push({ input: shadow, left: x - 40 + 3, top: y - 40 + Math.round(cell / 60) }, { input: face, left: x, top: y });
+  }
+  if (!layers.length) return null;
+  return sharp({ create: { width: S, height: S, channels: 3, background: "#ffffff" } }).composite(layers).jpeg({ quality: 88 }).toBuffer();
+}
+
 /** GET ?d=<collection>/<design>: the JPEG, kept by caches for a year (a new art version changes ?v=). */
 async function handle(req, res) {
   if (req.method !== "GET" && req.method !== "HEAD") { res.status(405).send("GET only"); return; }
-  const buf = await draw(String((req.query && req.query.d) || ""));
+  const q = req.query || {};
+  const buf = q.kit ? await drawKit(String(q.kit), q.n) : await draw(String(q.d || ""));
   if (!buf) { res.status(404).send("Not found"); return; }
   res.set("Content-Type", "image/jpeg");
   res.set("Cache-Control", "public, max-age=31536000, immutable");
   res.status(200).send(buf);
 }
 
-module.exports = { draw, handle, setFetch, _internal: { SLUG, S, SIDE } };
+module.exports = { draw, drawKit, handle, setFetch, _internal: { SLUG, S, SIDE } };

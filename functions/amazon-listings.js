@@ -421,4 +421,4 @@ async function status() {
   };
 }
 
-module.exports = { send, refresh, refreshPending, status, enqueue, work, setPause, _internal: { translatedName, childKeywords, isReview, fixReview, price, rows, childTitle, parentTitle, description, bullets, keywords, bodies, childBody, parentBody, collectionImgs, AMAZON } };
+module.exports = { send, refresh, refreshPending, status, enqueue, work, setPause, _internal: { fit, translatedName, childKeywords, isReview, fixReview, price, rows, childTitle, parentTitle, description, bullets, keywords, bodies, childBody, parentBody, collectionImgs, AMAZON } };
