@@ -80,3 +80,59 @@ test("itemFor: a Spanish or Portuguese phrase SKU is that language's design (6 D
   assert.equal(en.id, fall.designs[0]);
   assert.equal(itemFor({ SellerSKU: "fall-1-xx", QuantityOrdered: 1, ItemPrice: { Amount: "5.99" } }).kind, "custom");
 });
+
+test("tracking: a shipped Amazon order gets its USPS tracking from the packages, so Track opens USPS (6 Dec 2026)", async () => {
+  const { db } = setup(() => [{ AmazonOrderId: "113-0000000-0000001", OrderStatus: "Shipped", PurchaseDate: "2026-12-05T20:15:00Z", OrderTotal: { Amount: "12.98" } }]);
+  const M = require("../amazon");
+  const asked = [];
+  M._internal.setTransport(async (url) => {
+    const u = new URL(String(url));
+    asked.push(u.pathname + u.search);
+    const ok = (body) => ({ ok: true, status: 200, json: async () => body });
+    if (u.pathname === "/orders/v0/orders") return ok({ payload: { Orders: [{ AmazonOrderId: "113-0000000-0000001", OrderStatus: "Shipped", PurchaseDate: "2026-12-05T20:15:00Z", OrderTotal: { Amount: "12.98" } }] } });
+    if (/\/orderItems$/.test(u.pathname)) return ok({ payload: { OrderItems: ITEMS } });
+    if (u.pathname === "/orders/2026-01-01/orders/113-0000000-0000001") return ok({ order: { orderId: "113-0000000-0000001", packages: [{ carrier: "USPS", trackingNumber: "9300120787713706573736", shippingService: "USPS Ground Advantage" }] } });
+    return { ok: false, status: 404, json: async () => ({ errors: [{ message: "nope" }] }) };
+  }, () => 1e12);
+  const { importOrders } = require("../amazon-orders");
+  await importOrders();
+  const o = db.docs.get("orders/amazon-113-0000000-0000001");
+  assert.equal(o.status, "shipped");
+  assert.equal(o.fulfillment.carrier, "usps");
+  assert.equal(o.fulfillment.tracking, "9300120787713706573736");
+  assert.equal(o.fulfillment.url, "");
+  assert.ok(asked.some((p) => /includedData=PACKAGES$/.test(p)), "the packages are asked for");
+  assert.ok(!asked.some((p) => /RECIPIENT|ADDRESS/.test(p)), "never the address");
+  // an order shipped before the tracking existed gets it on a later run
+  db.docs.set("orders/amazon-113-0000000-0000001", { ...o, fulfillment: { ...o.fulfillment, tracking: "", carrier: "other", url: "https://sellercentral.amazon.com/x" } });
+  await importOrders();
+  const o2 = db.docs.get("orders/amazon-113-0000000-0000001");
+  assert.equal(o2.fulfillment.tracking, "9300120787713706573736");
+  assert.equal(o2.fulfillment.url, "");
+});
+
+test("buyer name: kept when Amazon gives it (shipping role), else 'Amazon customer' and asked again a day later", async () => {
+  const { db } = setup(() => []);
+  const M = require("../amazon");
+  let allowed = false;
+  M._internal.setTransport(async (url) => {
+    const u = new URL(String(url));
+    const ok = (body) => ({ ok: true, status: 200, json: async () => body });
+    if (u.pathname === "/orders/v0/orders") return ok({ payload: { Orders: [{ AmazonOrderId: "113-0000000-0000002", OrderStatus: "Unshipped", PurchaseDate: "2026-12-05T20:15:00Z", OrderTotal: { Amount: "5.99" } }] } });
+    if (/\/orderItems$/.test(u.pathname)) return ok({ payload: { OrderItems: ITEMS } });
+    if (/2026-01-01/.test(u.pathname) && u.searchParams.get("includedData") === "BUYER") return allowed ? ok({ order: { buyer: { buyerName: "Maria  Souza" } } }) : { ok: false, status: 403, json: async () => ({ errors: [{ message: "Access to requested resource is denied." }] }) };
+    return { ok: false, status: 404, json: async () => ({ errors: [{ message: "nope" }] }) };
+  }, () => 1e12);
+  const { importOrders } = require("../amazon-orders");
+  await importOrders();
+  let o = db.docs.get("orders/amazon-113-0000000-0000002");
+  assert.equal(o.name, "Amazon customer");
+  allowed = true;
+  await importOrders();                       // tried less than a day ago: not asked again yet
+  assert.equal(db.docs.get("orders/amazon-113-0000000-0000002").name, "Amazon customer");
+  db.docs.set("orders/amazon-113-0000000-0000002", { ...db.docs.get("orders/amazon-113-0000000-0000002"), nameTriedAt: "2026-12-01T00:00:00Z" });
+  await importOrders();
+  o = db.docs.get("orders/amazon-113-0000000-0000002");
+  assert.equal(o.name, "Maria Souza");
+  assert.equal(o.shipping.name, "Maria Souza");
+});

@@ -39,6 +39,37 @@ function itemFor(li) {
     notes: `Couldn't tell which design from Amazon (${sku || "no SKU"}).`, amazon };
 }
 
+/** The tracking of a shipped Amazon order (6 Dec 2026), from the new Orders API's packages (no buyer data asked):
+    {carrier, tracking} or null when Amazon has none yet. The labels bought in Seller Central or the Amazon app show
+    up here too, so "Track" opens USPS instead of Seller Central. */
+const CARRIER = { usps: "usps", ups: "ups", fedex: "fedex", dhl: "dhl" };
+async function trackingOf(orderId) {
+  try {
+    const r = await A().call("GET", `/orders/2026-01-01/orders/${encodeURIComponent(orderId)}`, { query: { includedData: "PACKAGES" } });
+    const p = (((r && r.order) || {}).packages || []).find((x) => x && x.trackingNumber);
+    if (!p) return null;
+    const c = String(p.carrier || "").toLowerCase().replace(/[^a-z]/g, "");
+    return { carrier: CARRIER[c] || "other", tracking: String(p.trackingNumber).slice(0, 60), service: String(p.shippingService || "").slice(0, 80) };
+  } catch (e) {
+    console.warn("[amazonOrders] tracking", orderId, e.message);
+    return null;
+  }
+}
+/** The buyer's name (6 Dec 2026, Thiago: the orders say "Amazon customer"). Amazon gives it only to apps with the
+    Direct-to-Consumer Shipping role (asked for, under review): until then the call is refused and the order keeps
+    "Amazon customer". Only the name is kept, nothing else about the buyer. */
+async function buyerNameOf(orderId) {
+  try {
+    const r = await A().call("GET", `/orders/2026-01-01/orders/${encodeURIComponent(orderId)}`, { query: { includedData: "BUYER" } });
+    const n = String((((r && r.order) || {}).buyer || {}).buyerName || "").replace(/\s+/g, " ").trim();
+    return n ? n.slice(0, 80) : null;
+  } catch (e) {
+    return null;
+  }
+}
+const shippedBy = (o, t, orderId, at) => ({ ...(o.fulfillment || {}), carrier: t ? t.carrier : "other", tracking: t ? t.tracking : "",
+  url: t ? "" : sellerCentral(orderId), shippedAt: (o.fulfillment && o.fulfillment.shippedAt) || at, label: (o.fulfillment && o.fulfillment.label) || { by: "amazon", at } });
+
 /** Builds the Hive Admin order from an Amazon order and its items (pure; the number is given). */
 function toOrder(a, lines, number, at = nowIso()) {
   const items = lines.map(itemFor);
@@ -92,16 +123,29 @@ async function importOrders({ days = 30 } = {}) {
       const have = await ref.get();
       if (have.exists) {
         const o = have.data();
+        if (o.name === "Amazon customer" && !(Date.parse(o.nameTriedAt || "") > Date.now() - 864e5)) {
+          // once a day while it's missing: the name, when Amazon gives it (after the shipping role is approved)
+          const who = await buyerNameOf(a.AmazonOrderId);
+          await ref.update(who ? { name: who, "shipping.name": who, nameTriedAt: nowIso() } : { nameTriedAt: nowIso() });
+          if (who) { o.name = who; sum.named = (sum.named || 0) + 1; }
+        }
         if (a.OrderStatus === "Shipped" && (o.status === "paid" || o.status === "in_production")) {
           const at = nowIso();
+          const t = await trackingOf(a.AmazonOrderId);
           await ref.update({ status: "shipped", "amazon.status": "Shipped", updatedAt: at,
-            fulfillment: { ...(o.fulfillment || {}), carrier: "other", tracking: "", url: sellerCentral(a.AmazonOrderId), shippedAt: at, label: { by: "amazon", at } },
+            fulfillment: shippedBy(o, t, a.AmazonOrderId, at),
             timeline: (o.timeline || []).concat([{ at, status: "shipped", text: O.TIMELINE_TEXT.shipped }]) });
           sum.shipped++;
+        } else if (a.OrderStatus === "Shipped" && o.status === "shipped" && !(o.fulfillment && o.fulfillment.tracking)) {
+          // shipped before the tracking could be read (or Amazon hadn't it yet): fill it in once it's there
+          const t = await trackingOf(a.AmazonOrderId);
+          if (t) { await ref.update({ fulfillment: shippedBy(o, t, a.AmazonOrderId, nowIso()), updatedAt: nowIso() }); sum.tracked = (sum.tracked || 0) + 1; }
         }
         continue;
       }
       const items = await A().call("GET", `/orders/v0/orders/${encodeURIComponent(a.AmazonOrderId)}/orderItems`);
+      const t0 = a.OrderStatus === "Shipped" ? await trackingOf(a.AmazonOrderId) : null;
+      const who = await buyerNameOf(a.AmazonOrderId);
       const lines = ((items && items.payload) || {}).OrderItems || [];
       if (!lines.length) continue;
       const order = await db.runTransaction(async (tx) => {
@@ -110,6 +154,9 @@ async function importOrders({ days = 30 } = {}) {
         if ((await tx.get(ref)).exists) return null;
         const n = O.nextOrderNumber(c.exists ? c.data().orderNumber : undefined);
         const o = toOrder(a, lines, n);
+        if (o.fulfillment && t0) o.fulfillment = shippedBy(o, t0, a.AmazonOrderId, o.fulfillment.shippedAt);
+        if (who) { o.name = who; o.shipping.name = who; }
+        o.nameTriedAt = nowIso();
         tx.set(cRef, { orderNumber: n }, { merge: true });
         tx.set(ref, o);
         return o;
@@ -125,4 +172,4 @@ async function importOrders({ days = 30 } = {}) {
   return sum;
 }
 
-module.exports = { importOrders, toOrder, itemFor };
+module.exports = { importOrders, toOrder, itemFor, trackingOf, buyerNameOf };
