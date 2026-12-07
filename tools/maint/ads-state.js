@@ -18,4 +18,16 @@ const db = new Firestore({ projectId: process.env.PROJECT || "little-hive-house"
   const logs = (await db.collection("adsLog").orderBy("at", "desc").limit(25).get()).docs.map((d) => d.data());
   console.log("== log"); logs.forEach((l) => console.log(`${String(l.at).slice(0, 16)} ${l.channel} ${l.kind}: ${String(l.pt || "").slice(0, 160)}`));
   console.log("== adset", st.adsetId, st.adsetStatus, st.adsetDaily, "nextReel", JSON.stringify(st.nextReel || null));
+  // the month as the Ads screen sees it: channels, spend and sales per channel, Etsy advice, what's allowed today
+  try {
+    const { Storage } = require("@google-cloud/storage");
+    const deps = require("../../functions/deps");
+    deps.set({ db: new Firestore({ projectId: process.env.PROJECT || "little-hive-house", ignoreUndefinedProperties: true }), bucket: new Storage({ projectId: process.env.PROJECT || "little-hive-house" }).bucket(`${process.env.PROJECT || "little-hive-house"}.firebasestorage.app`) });
+    const v = await require("../../functions/ads").adminAds({ action: "view" }, { uid: "chat", token: { admin: true, email: "chat" } });
+    console.log("== channels", JSON.stringify(v.config.channels));
+    console.log("== month", v.month, "cap", v.cap, "planned today", v.planned, "plannedLeft", v.plannedLeft, "allowed", v.allowed);
+    console.log("== totals", JSON.stringify(v.totals));
+    console.log("== etsy advice", JSON.stringify(v.etsy.advice));
+    console.log("== last30", JSON.stringify(v.last30));
+  } catch (e) { console.log("== view error", e.message); }
 })().catch((e) => { console.error(e.message); process.exit(1); });
