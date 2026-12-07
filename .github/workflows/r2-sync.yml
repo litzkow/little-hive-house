@@ -1,0 +1,98 @@
+# Imagens do site no Cloudflare R2 (depósito lhh-assets), fora do repositório (dez/2026).
+# O Worker lhh-assets serve do R2 tudo em assets/art, assets/print, assets/feed, assets/occasions, assets/email,
+# etsy e tiktok; o repositório não guarda mais essas pastas (.gitignore).
+#
+# Modos:
+#  - inbox (sozinho): as ferramentas empurram as imagens novas para o ramo r2-inbox (um commit só, nos mesmos
+#    caminhos do site). Este workflow manda tudo para o R2 e apaga o ramo, então nada fica guardado no GitHub.
+#  - main: copia para o R2 as pastas de imagens que ainda estiverem no main (usado uma vez, na mudança).
+#  - raw: copia os originais do ramo raw-assets para originals/ no R2 (não ficam públicos: o Worker não serve essa pasta).
+#  - backup: empacota uma pasta do R2 num anexo de release (r2-backup) para as ferramentas baixarem de volta,
+#    quando precisarem refazer alguma imagem; apague a release depois.
+name: "R2: enviar imagens"
+
+on:
+  push:
+    branches: [r2-inbox]
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "inbox, main, raw ou backup"
+        default: inbox
+      prefix:
+        description: "Para backup: pasta do R2 (ex.: originals/ ou assets/art/places/)"
+        default: ""
+
+concurrency:
+  group: r2-sync
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+env:
+  AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+  AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+  AWS_DEFAULT_REGION: auto
+  AWS_REQUEST_CHECKSUM_CALCULATION: WHEN_REQUIRED
+  AWS_RESPONSE_CHECKSUM_VALIDATION: WHEN_REQUIRED
+  R2: ${{ secrets.R2_ENDPOINT }}
+  BUCKET: s3://lhh-assets
+  MODE: ${{ github.event_name == 'push' && 'inbox' || inputs.mode }}
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - name: Confere as chaves
+        run: |
+          test -n "$AWS_ACCESS_KEY_ID" && test -n "$AWS_SECRET_ACCESS_KEY" && test -n "$R2" \
+            || { echo "Faltam os secrets R2_ACCESS_KEY_ID, R2_SECRET_ACCESS_KEY e R2_ENDPOINT"; exit 1; }
+          aws --version
+
+      - name: Pega as imagens
+        if: env.MODE != 'backup'
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ env.MODE == 'inbox' && 'r2-inbox' || (env.MODE == 'raw' && 'raw-assets' || 'main') }}
+          fetch-depth: 1
+          lfs: false
+
+      - name: Envia para o R2
+        if: env.MODE != 'backup'
+        run: |
+          set -e
+          up() {  # $1 = pasta local, $2 = destino no depósito
+            aws s3 sync "$1" "$BUCKET/$2" --endpoint-url "$R2" --size-only --no-progress \
+              --exclude ".git/*" --exclude ".github/*" --cache-control "public, max-age=3600"
+          }
+          case "$MODE" in
+            inbox|main)
+              for d in assets/art assets/print assets/feed assets/occasions assets/email etsy tiktok originals; do
+                [ -d "$d" ] && { echo "== $d ($(find "$d" -type f | wc -l) arquivos)"; up "$d" "$d"; }
+              done ;;
+            raw)
+              mkdir -p /tmp/orig && find . -maxdepth 1 -type f ! -name '.*' -exec mv {} /tmp/orig/ \;
+              echo "== originais ($(ls /tmp/orig | wc -l))"; up /tmp/orig originals ;;
+          esac
+          echo "R2 agora: $(aws s3 ls "$BUCKET" --recursive --summarize --endpoint-url "$R2" | tail -2 | tr '\n' ' ')"
+
+      - name: Apaga o ramo r2-inbox (nada fica no GitHub)
+        if: env.MODE == 'inbox'
+        run: |
+          git push origin --delete r2-inbox || true
+
+      - name: Backup de uma pasta do R2 num anexo de release
+        if: env.MODE == 'backup'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PREFIX: ${{ inputs.prefix }}
+        run: |
+          set -e
+          mkdir -p b && aws s3 sync "$BUCKET/$PREFIX" "b/$PREFIX" --endpoint-url "$R2" --no-progress
+          name="r2-$(echo "$PREFIX" | tr '/' '-' | sed 's/-$//').tar"
+          tar -cf "$name" -C b . && split -b 1900m -d "$name" "$name.part"
+          gh release view r2-backup --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1 \
+            || gh release create r2-backup --repo "$GITHUB_REPOSITORY" --title "Backup do R2 (temporário)" --notes "Apagar depois de baixar."
+          gh release upload r2-backup "$name".part* --clobber --repo "$GITHUB_REPOSITORY"
