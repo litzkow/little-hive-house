@@ -114,10 +114,11 @@ HERITAGE = ["americana", "mexico"]
 # Home page "A few of our favorites": the owners' 9 stars first, then picks to make 20.
 VITRINE = [
     # Dec 2026 (owners): the new painted places and world posters take the places of the older ones
-    ("places", "grand-canyon-poster"), ("places", "atlanta-poster"), ("world", "paris-poster"), ("world", "japan-poster"),
+    # the first three are the fan on the home page's "Our designs" card: the best known, most eye-catching places
+    ("places", "san-francisco-poster"), ("places", "new-york-poster"), ("world", "paris-poster"), ("world", "japan-poster"),
     ("world", "venice-poster"), ("ink-cities", "new-york"), ("brasil", "saudade-classic"),
     ("bee-kind", "bee-kind-classic"), ("night-sky", "to-the-moon-and-back"),
-    ("places", "new-york-poster"), ("places", "statue-of-liberty-poster"), ("world", "santorini-poster"),
+    ("places", "grand-canyon-poster"), ("places", "atlanta-poster"), ("places", "statue-of-liberty-poster"), ("world", "santorini-poster"),
     ("watercolor-cities", "london"), ("fall", "pumpkin-spice-classic"), ("great-masters", "the-starry-night"),
     ("great-masters", "the-great-wave"), ("kitchen-words", "but-first-coffee-classic"),
     ("furry-friends", "dog-mom-classic"), ("bee-kind", "queen-bee-classic"), ("brasil", "pao-de-queijo"),
