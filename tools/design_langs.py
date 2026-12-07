@@ -14,6 +14,8 @@ NATIVE = {"en": "English", "pt": "Português", "es": "Español", "fr": "Françai
 
 
 def _table(col):
+    # Watercolor Cities (Dec 2026) are the same cities as City Sketches: same words to translate
+    col = {"watercolor-cities": "city-sketches"}.get(col, col)
     sys.path.insert(0, str(ROOT / "tools" / "designs"))
     try:
         return importlib.import_module(f"design_i18n.{col.replace('-', '_')}")
@@ -112,7 +114,9 @@ def apply(cols, archive):
             out = []
             for s in lst:
                 out.append(s)
-                vs = [(l, f"{s}-{l}") for l in LANGS if (d / f"{s}-{l}.svg").exists()]
+                # the painted designs (tools/painted.py) are pictures, not SVGs: their versions are only the WebP
+                vs = [(l, f"{s}-{l}") for l in LANGS if (d / f"{s}-{l}.svg").exists()
+                      or (ROOT / "assets" / "art" / c["slug"] / f"{s}-{l}.webp").exists()]
                 if not vs:
                     continue
                 group = {"en": s, **{l: v for l, v in vs}}
@@ -122,7 +126,9 @@ def apply(cols, archive):
                 for l, v in vs:
                     out.append(v)
                     langs[v], alt[v] = l, group
-                    c["titles"][v] = _title(mod, s, l, eng.replace(" Classic", ""))
+                    base = s[: -len("-poster")] if s.endswith("-poster") else s   # a new poster: the words of the old one
+                    t = _title(mod, base, l, eng.replace(" Classic", "").replace(" Retro", ""))
+                    c["titles"][v] = t.replace(" · ", " Retro · ", 1) if eng.endswith(" Retro") else t
             return out
         order = grow(c["order"])
         more = grow(c.get("more", []))   # the designs behind "See more", in every language too
