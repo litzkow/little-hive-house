@@ -43,6 +43,7 @@ jobs:
           t = open("lista.html", encoding="utf8", errors="replace").read()
           it = re.findall(r'id="entry-([^"]+)".*?flip-entry-title">(.*?)</div>', t, re.S)
           json.dump([[i, html.unescape(n)] for i, n in it], open("lista.json", "w"))
+          json.dump([[i, html.unescape(n)] for i, n in it], open("out/_lista.json", "w"), ensure_ascii=False)
           print(len(it), "arquivos")
           EOF
           python3 - <<'EOF'
