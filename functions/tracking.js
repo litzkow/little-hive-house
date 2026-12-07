@@ -1,9 +1,10 @@
 "use strict";
-/* Automatic delivery tracking: trackShipments (every 2 hours).
+/* Automatic delivery tracking: trackShipments (every hour).
    Once the owner enters a tracking number (adminShip), this keeps the customer posted on its own:
      out for delivery -> one `out_for_delivery` email; delivered -> the order becomes delivered + one `delivered_review` email
      (the same path as adminMarkDelivered); a carrier problem, or 7+ days without a new scan -> one alert to the shop
-     (admin_delivery_check). It stops after delivery or 30 days after shipping.
+     (admin_delivery_check); every new scan on the way -> one phone notification to the owners (admin_tracking).
+     It stops after delivery or 30 days after shipping.
    Carriers: USPS through the free USPS APIs v3 (env USPS_CLIENT_ID / USPS_CLIENT_SECRET, OAuth2 client credentials);
    UPS / FedEx / DHL (and USPS without the USPS keys) through Shippo's tracking API when SHIPPO_API_KEY is set.
    Anything else stays manual (the daily deliveredFollowUp reminder covers it).
@@ -192,10 +193,11 @@ function plan(order, parsed, now = Date.now()) {
   const emails = order.emails || {};
   const at = new Date(now).toISOString();
   const shippedMs = ms(f.shippedAt);
-  const out = { fulfillment: null, outForDelivery: false, deliveredAt: null, alerts: [], stop: false };
+  const out = { fulfillment: null, outForDelivery: false, deliveredAt: null, alerts: [], stop: false, update: null };
   const alerts = { ...(f.alerts || {}) };
 
   if (parsed) {
+    const before = Array.isArray(f.events) && f.events[0] ? `${f.events[0].at || ""}|${String(f.events[0].text || "").toLowerCase()}` : "";
     const events = tidyEvents([...(parsed.events || []), ...(Array.isArray(f.events) ? f.events : [])]);
     const status = parsed.status || f.trackingStatus || null;
     const newest = events.find((e) => ms(e.at));
@@ -211,6 +213,14 @@ function plan(order, parsed, now = Date.now()) {
       out.deliveredAt = ms(d) && ms(d) <= now + DAY ? d : at;
     } else if (status === "out_for_delivery" && !emails.outForDelivery) {
       out.outForDelivery = true;
+    }
+    // a new scan on the way -> one phone notification to the owners (delivered and problems have their own)
+    const top = events[0];
+    const topKey = top ? `${top.at || ""}|${String(top.text || "").toLowerCase()}` : "";
+    const topStatus = (top && top.status) || status;
+    if (top && topKey !== before && status !== "delivered" && status !== "exception" && topStatus !== "pre_transit") {
+      out.update = { status: topStatus || "in_transit", text: top.text || "", location: top.location || "", at: top.at || null,
+        estimatedDelivery: f.estimatedDelivery || null };
     }
     if (status === "exception") {
       const top = events[0];
@@ -370,6 +380,12 @@ async function trackShipments({ now = Date.now(), fetchImpl } = {}) {
       } catch (err) {
         console.warn(`[trackShipments] ${data.number || id}: could not mark delivered`, err && err.message);
       }
+    }
+    if (p.update) {
+      sum.updates = (sum.updates || 0) + 1;
+      try {
+        await require("./push").notifyAdmins("admin_tracking", { order: { id, number: after.number || "", name: after.name || "" }, update: p.update });
+      } catch (e) { /* never blocks */ }
     }
     for (const a of p.alerts) {
       const f = after.fulfillment || {};

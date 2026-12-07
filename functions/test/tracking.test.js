@@ -199,7 +199,7 @@ test("plan: 7 days without a new scan alerts once; 30 days stops", () => {
   assert.equal(stop.alerts[0].kind, "stopped");
   // nothing understood and not 30 days yet: nothing changes
   const none = T.plan(shippedOrder(), null, NOW);
-  assert.deepEqual(none, { fulfillment: null, outForDelivery: false, deliveredAt: null, alerts: [], stop: false });
+  assert.deepEqual(none, { fulfillment: null, outForDelivery: false, deliveredAt: null, alerts: [], stop: false, update: null });
   // a delivered answer never alerts
   assert.equal(T.plan(shippedOrder(), T.parseUsps(USPS.delivered), Date.parse("2026-11-20T00:00:00Z")).alerts.length, 0);
 });
@@ -396,4 +396,29 @@ test("adminShip with a new tracking number restarts tracking; the daily reminder
   ];
   assert.deepEqual(lateShipments(docs, now).map((x) => x.id).sort(), ["m", "old", "s"]);
   assert.match(lateShipments(docs, now)[0].adminUrl, /\/admin\/#order\//);
+});
+
+test("plan + push: each new scan on the way gives one owner notification in Portuguese, with the estimate", () => {
+  const P = require("../push");
+  const p1 = T.plan(shippedOrder(), T.parseUsps(USPS.outForDelivery), NOW);
+  assert.ok(p1.update, "first scans -> one update");
+  assert.equal(p1.update.status, "out_for_delivery");
+  const again = T.plan(shippedOrder(p1.fulfillment), T.parseUsps(USPS.outForDelivery), NOW + 3600000);
+  assert.equal(again.update, null, "same newest scan -> nothing new");
+  const done = T.plan(shippedOrder(p1.fulfillment), T.parseUsps(USPS.delivered), NOW);
+  assert.equal(done.update, null, "delivered has its own notification");
+  const transit = { source: "shippo", status: "in_transit", detail: "", estimatedDelivery: "2026-10-17T16:00:00Z",
+    events: [{ at: "2026-10-14T03:00:00Z", text: "Departed USPS Regional Facility", status: "in_transit", location: "Atlanta GA, GA" }] };
+  const p2 = T.plan(shippedOrder(), transit, NOW);
+  const m = P.message("admin_tracking", { order: { id: "o9", number: "LHH-1042", name: "Maria Silva" }, update: p2.update });
+  assert.equal(m.title, "📦 LHH-1042 · Maria");
+  assert.match(m.body, /^Saiu de um centro de distribuição · Atlanta GA, GA · previsão: sáb, 17 de out/);
+  assert.equal(m.tag, "track-o9");
+  assert.match(m.url, /#order\/o9$/);
+  assert.equal(P.KIND_PREF.admin_tracking, "delivery");
+  const ofd = P.message("admin_tracking", { order: { id: "o9", number: "LHH-1042", name: "Maria" }, update: p1.update });
+  assert.match(ofd.body, /^Saiu para entrega hoje/);
+  assert.equal(ofd.urgency, "high");
+  const pre = T.plan(shippedOrder(), { source: "usps", status: "pre_transit", detail: "", events: [{ at: "2026-10-12T15:00:00Z", text: "Shipping Label Created, USPS Awaiting Item", status: "pre_transit", location: "" }] }, NOW);
+  assert.equal(pre.update, null, "label created is not news for the owners");
 });

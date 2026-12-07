@@ -26,7 +26,7 @@ const U = require("./util");
 /* email kind -> preference key the owner can switch off in Settings */
 const KIND_PREF = {
   admin_new_order: "orders", admin_contact: "messages", admin_suggestion: "messages", admin_quote: "quotes", admin_dispute: "disputes",
-  admin_delivery_check: "delivery", admin_delivered: "delivery", admin_site_problem: "orders", admin_payment_hold: "payments", admin_sales_tax: "taxes", admin_newsletter: "messages", admin_return: "orders", admin_supplies: "orders", admin_ads: "orders", admin_social: "messages", admin_photo_swap: "orders", admin_content: "messages", admin_amazon: "orders", admin_push_watch: null, push_test: null, push_check: null,
+  admin_delivery_check: "delivery", admin_delivered: "delivery", admin_tracking: "delivery", admin_site_problem: "orders", admin_payment_hold: "payments", admin_sales_tax: "taxes", admin_newsletter: "messages", admin_return: "orders", admin_supplies: "orders", admin_ads: "orders", admin_social: "messages", admin_photo_swap: "orders", admin_content: "messages", admin_amazon: "orders", admin_push_watch: null, push_test: null, push_check: null,
 };
 const PREFS = ["orders", "payments", "messages", "quotes", "disputes", "delivery", "taxes"];
 const COLL = "adminPush";
@@ -87,6 +87,20 @@ function magnetsOf(items) {
 }
 const orderUrl = (id) => (id ? `/admin/#order/${encodeURIComponent(id)}` : "/admin/");
 
+/** A carrier scan (English) in a few Portuguese words for the owners; falls back to the status. */
+function trackingPt(text, status) {
+  const t = String(text || "").toLowerCase();
+  if (/out for delivery|with delivery courier|on vehicle for delivery/.test(t) || status === "out_for_delivery") return "Saiu para entrega hoje";
+  if (/accept|picked up|in possession|drop(ped)? off|tendered/.test(t)) return "Postado: os Correios (USPS) receberam";
+  if (/late|delay/.test(t)) return "Está atrasado";
+  if (/arrived at (the )?(post office|unit|delivery)|available for pick ?up|at local post office/.test(t)) return "Chegou na agência que vai entregar";
+  if (/arriv/.test(t)) return "Chegou num centro de distribuição";
+  if (/depart|left /.test(t)) return "Saiu de um centro de distribuição";
+  if (/processed|processing|sort/.test(t)) return "Passou pela triagem";
+  if (/in transit|on its way|en route|moving/.test(t)) return "A caminho";
+  return status === "pre_transit" ? "Etiqueta criada" : "A caminho";
+}
+
 /** The notification text (Portuguese: it is for the owners) for an admin email kind, or null for kinds we don't push. */
 function message(kind, data) {
   const d = data || {};
@@ -144,6 +158,15 @@ function message(kind, data) {
       const m = magnetsOf(o.items);
       return { title: `✅ Entregue ${num}`.trim(), body: [clip(o.name, 40), m ? `${m} ${m === 1 ? "ímã" : "ímãs"}` : "", "o cliente recebeu o e-mail pedindo avaliação"].filter(Boolean).join(" · "),
         url: orderUrl(id), tag: `delivered-${id || num}`, urgency: "low" };
+    }
+    case "admin_tracking": {
+      const u = d.update || {};
+      const eta = u.estimatedDelivery && Number.isFinite(Date.parse(u.estimatedDelivery))
+        ? new Date(u.estimatedDelivery).toLocaleDateString("pt-BR", { weekday: "short", day: "numeric", month: "short", timeZone: "America/New_York" }).replace(/\./g, "")
+        : "";
+      const who = firstName(o.name);
+      return { title: `📦 ${num || "Pedido"}${who ? ` · ${who}` : ""}`, body: [trackingPt(u.text, u.status), clip(u.location, 40), eta ? `previsão: ${eta}` : ""].filter(Boolean).join(" · "),
+        url: orderUrl(id), tag: `track-${id || num}`, urgency: u.status === "out_for_delivery" ? "high" : "low" };
     }
     case "admin_delivery_check": {
       const n = (d.orders || []).length;

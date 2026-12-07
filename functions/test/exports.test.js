@@ -81,7 +81,7 @@ test("customer callables need a real (not anonymous) account", async () => {
     await assert.rejects(idx[n]({ data: {}, auth: { uid: "a1", token: { firebase: { sign_in_provider: "anonymous" } } } }),
       (e) => e instanceof HttpsError && e.code === "unauthenticated", `${n} anonymous`);
   }
-  assert.equal(idx.trackShipments.__opts.schedule, "every 2 hours");
+  assert.equal(idx.trackShipments.__opts.schedule, "every 1 hours");
 });
 
 test("the functions that render the print-ready PDF get 1 GiB and time to do it", () => {
