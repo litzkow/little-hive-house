@@ -1,0 +1,56 @@
+# Baixa uma pasta pública do Google Drive (entrega do ChatGPT) e deixa num anexo de release temporário,
+# para o Claude baixar e revisar. Nada entra no repositório (o anexo não conta no tamanho do repositório).
+# A pasta precisa estar compartilhada como "Qualquer pessoa com o link: leitor".
+# Depois de usar, apague a release (o Claude apaga sozinho).
+name: "Drive: buscar entrega"
+
+on:
+  workflow_dispatch:
+    inputs:
+      folder:
+        description: "ID da pasta do Google Drive"
+        required: true
+      name:
+        description: "Nome curto da entrega (ex.: ww-pt)"
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      GH_TOKEN: ${{ github.token }}
+      FOLDER: ${{ inputs.folder }}
+      NAME: ${{ inputs.name }}
+    steps:
+      - name: Lista e baixa os arquivos
+        run: |
+          set -e
+          mkdir -p out
+          curl -fsSL "https://drive.google.com/embeddedfolderview?id=$FOLDER" -o lista.html
+          python3 - <<'EOF'
+          import re, html, json
+          t = open("lista.html", encoding="utf8", errors="replace").read()
+          it = re.findall(r'id="entry-([^"]+)".*?flip-entry-title">(.*?)</div>', t, re.S)
+          json.dump([[i, html.unescape(n)] for i, n in it], open("lista.json", "w"))
+          print(len(it), "arquivos")
+          EOF
+          python3 - <<'EOF'
+          import json, subprocess, re
+          for i, n in json.load(open("lista.json")):
+              safe = re.sub(r"[^\w.\-]", "_", n)
+              url = f"https://drive.usercontent.google.com/download?id={i}&export=download&confirm=t"
+              subprocess.run(["curl", "-fsSL", "--retry", "3", url, "-o", f"out/{safe}"], check=True)
+          EOF
+          file out/* | head -50
+          if file out/* | grep -q HTML; then echo "Algum arquivo veio como página (pasta não é pública?)"; exit 1; fi
+      - name: Anexa numa release temporária
+        run: |
+          tag="entrega-$NAME"
+          tar -cf "$tag.tar" -C out .
+          gh release view "$tag" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1 \
+            || gh release create "$tag" --repo "$GITHUB_REPOSITORY" --title "Entrega $NAME (temporária)" --notes "Apagar depois de usar." --prerelease
+          gh release upload "$tag" "$tag.tar" --clobber --repo "$GITHUB_REPOSITORY"
