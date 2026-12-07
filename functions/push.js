@@ -540,4 +540,4 @@ async function watchPush({ now = Date.now() } = {}) {
   return out;
 }
 
-module.exports = { notifyAdmins, message, adminPush, watchPush, REASONS, setSender, generateVapidKeys, vapidKeys, resetCache, subId, KIND_PREF, PREFS, magnetsOf };
+module.exports = { notifyAdmins, message, trackingPt, adminPush, watchPush, REASONS, setSender, generateVapidKeys, vapidKeys, resetCache, subId, KIND_PREF, PREFS, magnetsOf };

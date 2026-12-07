@@ -422,3 +422,17 @@ test("plan + push: each new scan on the way gives one owner notification in Port
   const pre = T.plan(shippedOrder(), { source: "usps", status: "pre_transit", detail: "", events: [{ at: "2026-10-12T15:00:00Z", text: "Shipping Label Created, USPS Awaiting Item", status: "pre_transit", location: "" }] }, NOW);
   assert.equal(pre.update, null, "label created is not news for the owners");
 });
+
+test("plan: the same scan resent with another timestamp, or a near-identical scan at the same place, does not notify twice", () => {
+  const scan = (at, text) => ({ source: "usps", status: "in_transit", detail: "", estimatedDelivery: "2026-12-11T16:00:00Z",
+    events: [{ at, text, status: "in_transit", location: "Indianapolis In Distribution Center" }] });
+  const p1 = T.plan(shippedOrder(), scan("2026-12-07T13:10:00Z", "Departed USPS Regional Facility"), NOW);
+  assert.ok(p1.update, "first departure -> one notification");
+  const resent = T.plan(shippedOrder(p1.fulfillment), scan("2026-12-07T08:10:00Z", "Departed USPS Regional Facility"), NOW + 3600000);
+  assert.equal(resent.update, null, "same scan with a different time -> no second notification");
+  const twin = T.plan(shippedOrder((resent.fulfillment || p1.fulfillment)), scan("2026-12-07T14:20:00Z", "Departed USPS Facility"), NOW + 7200000);
+  assert.equal(twin.update, null, "same words and same place -> no second notification");
+  const next = T.plan(shippedOrder(twin.fulfillment), { ...scan("2026-12-08T09:00:00Z", "Arrived at USPS Regional Facility"),
+    events: [{ at: "2026-12-08T09:00:00Z", text: "Arrived at USPS Regional Facility", status: "in_transit", location: "Atlanta GA Distribution Center" }] }, NOW + 86400000);
+  assert.ok(next.update, "a real new step still notifies");
+});

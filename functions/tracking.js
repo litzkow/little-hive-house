@@ -163,6 +163,12 @@ function parseShippo(json) {
 }
 
 /* ---------------------------------------------------------------- planner (pure) */
+/** What the owner's phone notification would say for a scan (Portuguese status words + place), to send each message once. */
+function updateSig(text, status, location) {
+  const words = require("./push").trackingPt(text, status);
+  return `${words}|${String(location || "").replace(/\s+/g, " ").trim().toLowerCase()}`;
+}
+
 /** Which tracker can follow this carrier: "usps" | "shippo" | null (manual). */
 function trackerFor(carrier, e = env) {
   const c = String(carrier || "").toLowerCase();
@@ -219,8 +225,15 @@ function plan(order, parsed, now = Date.now()) {
     const topKey = top ? `${top.at || ""}|${String(top.text || "").toLowerCase()}` : "";
     const topStatus = (top && top.status) || status;
     if (top && topKey !== before && status !== "delivered" && status !== "exception" && topStatus !== "pre_transit") {
-      out.update = { status: topStatus || "in_transit", text: top.text || "", location: top.location || "", at: top.at || null,
-        estimatedDelivery: f.estimatedDelivery || null };
+      // the same message twice is not news: USPS sometimes resends a scan with another timestamp, or adds a near-identical
+      // scan at the same place. Only notify when what the owners would read (status words + place) changed.
+      const sig = updateSig(top.text, topStatus, top.location);
+      if (sig !== f.lastUpdateSig) {
+        f.lastUpdateSig = sig;
+        f.lastUpdateAt = at;
+        out.update = { status: topStatus || "in_transit", text: top.text || "", location: top.location || "", at: top.at || null,
+          estimatedDelivery: f.estimatedDelivery || null };
+      }
     }
     if (status === "exception") {
       const top = events[0];
@@ -407,6 +420,6 @@ async function trackShipments({ now = Date.now(), fetchImpl } = {}) {
 }
 
 module.exports = {
-  trackShipments, parseUsps, parseShippo, classify, plan, trackerFor, dueForCheck, check, fetchUsps, fetchShippo,
+  trackShipments, parseUsps, parseShippo, classify, plan, updateSig, trackerFor, dueForCheck, check, fetchUsps, fetchShippo,
   resetTokenCache, MAX_EVENTS, STALL_DAYS, STOP_DAYS, MAX_PER_RUN,
 };
