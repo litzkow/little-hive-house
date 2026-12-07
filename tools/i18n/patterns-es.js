@@ -3,7 +3,7 @@
    Neutral Latin American Spanish, "tú". Prices keep the US format ($5.49, 1,200). */
 var COL = {
   "USA Places": "Lugares de EE. UU.", "World Places": "Lugares del Mundo", "Ink Cities": "Ciudades en Tinta",
-  "City Sketches": "Ciudades en Trazo", "Fall": "Otoño", "Halloween": "Halloween", "Horror Classics": "Clásicos del Terror",
+  "City Sketches": "Ciudades en Trazo", "Watercolor Cities": "Ciudades en Acuarela", "Fall": "Otoño", "Halloween": "Halloween", "Horror Classics": "Clásicos del Terror",
   "Furry Friends": "Amigos Peludos", "Kitchen Words": "Frases de Cocina", "Americana": "Americana", "México": "México",
   "Ireland": "Irlanda", "Italia": "Italia", "Puerto Rico": "Puerto Rico", "Pilipinas": "Filipinas", "India": "India",
   "Korea": "Corea", "Japan": "Japón", "Brasil": "Brasil", "Greece": "Grecia", "France": "Francia",

@@ -3,7 +3,7 @@
    "vous"; prices keep the US format ($5.49) since the shop sells in dollars from the US. */
 var COL = {
   "USA Places": "Lieux des États-Unis", "World Places": "Lieux du monde", "Ink Cities": "Villes à l'encre",
-  "City Sketches": "Croquis de villes", "Fall": "Automne", "Halloween": "Halloween", "Horror Classics": "Classiques de l'horreur",
+  "City Sketches": "Croquis de villes", "Watercolor Cities": "Villes à l'Aquarelle", "Fall": "Automne", "Halloween": "Halloween", "Horror Classics": "Classiques de l'horreur",
   "Furry Friends": "Amis à poils", "Kitchen Words": "Mots de cuisine", "Americana": "Americana", "México": "Mexique",
   "Ireland": "Irlande", "Italia": "Italie", "Puerto Rico": "Porto Rico", "Pilipinas": "Philippines", "India": "Inde",
   "Korea": "Corée", "Japan": "Japon", "Brasil": "Brésil", "Greece": "Grèce", "France": "France",

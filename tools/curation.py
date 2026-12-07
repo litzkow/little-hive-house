@@ -100,6 +100,14 @@ SHOWN = {
                       "tiger-in-a-tropical-storm", "walk-on-the-beach", "spring-mucha"],
 }
 
+# Dec 2026 (owners): the new painted designs are what a visitor sees first; the older ones go behind "See more".
+import painted as _painted  # noqa: E402
+for _col in ("places", "world"):
+    SHOWN[_col] = [s for _, s, _ in _painted.NEW[_col]]
+SHOWN = {k: v for k, v in SHOWN.items()}
+_order = list(SHOWN)
+SHOWN = {k: SHOWN[k] for k in _order[:_order.index("world") + 1]} | {"watercolor-cities": [s for _, s, _ in _painted.NEW["watercolor-cities"]]} | {k: SHOWN[k] for k in _order[_order.index("world") + 1:]}
+
 # Heritage keeps only these countries (Brasil stands on its own).
 HERITAGE = ["americana", "mexico"]
 

@@ -2,7 +2,7 @@
    replacement string ($1…) or a function of the match. Checked in order, after the exact dictionary. */
 var COL = {
   "USA Places": "Lugares dos EUA", "World Places": "Lugares pelo Mundo", "Ink Cities": "Cidades a Nanquim",
-  "City Sketches": "Cidades em Traço", "Fall": "Outono", "Halloween": "Halloween", "Horror Classics": "Clássicos do Terror",
+  "City Sketches": "Cidades em Traço", "Watercolor Cities": "Cidades em Aquarela", "Fall": "Outono", "Halloween": "Halloween", "Horror Classics": "Clássicos do Terror",
   "Furry Friends": "Amigos Peludos", "Kitchen Words": "Frases de Cozinha", "Americana": "Americana", "México": "México",
   "Ireland": "Irlanda", "Italia": "Itália", "Puerto Rico": "Porto Rico", "Pilipinas": "Filipinas", "India": "Índia",
   "Korea": "Coreia", "Japan": "Japão", "Brasil": "Brasil", "Greece": "Grécia", "France": "França",

@@ -378,8 +378,13 @@ COLLECTIONS = [
     },
 ]
 
+# Dec 2026: the painted designs (tools/painted.py) go first in their collections; Watercolor Cities is new
+import painted as _painted  # noqa: E402
+COLLECTIONS.append(_painted.WATERCOLOR)
+_painted.apply(COLLECTIONS)
+
 DISPLAY = [  # most popular first; seasonal ones also move up/down by date on the site (SEASONAL below)
-    "places", "world", "ink-cities", "city-sketches",
+    "places", "world", "watercolor-cities", "ink-cities", "city-sketches",
     "fall", "halloween", "horror",
     "furry-friends", "kitchen-words",
     "americana", "mexico", "ireland", "italia", "puerto-rico", "philippines", "india", "korea", "japan", "brasil", "greece", "france",

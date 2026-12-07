@@ -3,7 +3,7 @@
    Everyday Filipino-American Tagalog (common English shop words kept: order, cart, shipping, magnet). */
 var COL = {
   "USA Places": "Mga Lugar sa USA", "World Places": "Mga Lugar sa Mundo", "Ink Cities": "Mga Lungsod sa Tinta",
-  "City Sketches": "Sketch ng mga Lungsod", "Fall": "Taglagas", "Halloween": "Halloween", "Horror Classics": "Klasikong Katatakutan",
+  "City Sketches": "Sketch ng mga Lungsod", "Watercolor Cities": "Mga Lungsod sa Watercolor", "Fall": "Taglagas", "Halloween": "Halloween", "Horror Classics": "Klasikong Katatakutan",
   "Furry Friends": "Mga Mabalahibong Kaibigan", "Kitchen Words": "Mga Salita sa Kusina", "Americana": "Americana", "México": "México",
   "Ireland": "Ireland", "Italia": "Italya", "Puerto Rico": "Puerto Rico", "Pilipinas": "Pilipinas", "India": "India",
   "Korea": "Korea", "Japan": "Japan", "Brasil": "Brasil", "Greece": "Greece", "France": "France",

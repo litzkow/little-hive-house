@@ -3,7 +3,7 @@
    Polite 해요체. Prices keep the US format ($5.49, 1,200). Names go before a colon so no particle (은/는, 을/를) is needed. */
 var COL = {
   "USA Places": "미국 명소", "World Places": "세계 명소", "Ink Cities": "잉크로 그린 도시",
-  "City Sketches": "도시 스케치", "Fall": "가을", "Halloween": "핼러윈", "Horror Classics": "고전 호러",
+  "City Sketches": "도시 스케치", "Watercolor Cities": "수채화 도시", "Fall": "가을", "Halloween": "핼러윈", "Horror Classics": "고전 호러",
   "Furry Friends": "털복숭이 친구들", "Kitchen Words": "주방 문구", "Americana": "아메리카나", "México": "멕시코",
   "Ireland": "아일랜드", "Italia": "이탈리아", "Puerto Rico": "푸에르토리코", "Pilipinas": "필리핀", "India": "인도",
   "Korea": "한국", "Japan": "일본", "Brasil": "브라질", "Greece": "그리스", "France": "프랑스",

@@ -3,7 +3,7 @@
    Modern Standard Arabic, Western digits, prices in US format ($5.49, 1,200). Counted words follow Arabic number agreement (cnt). */
 var COL = {
   "USA Places": "أماكن أمريكية", "World Places": "أماكن من العالم", "Ink Cities": "مدن بالحبر",
-  "City Sketches": "رسومات المدن", "Fall": "الخريف", "Halloween": "الهالوين", "Horror Classics": "كلاسيكيات الرعب",
+  "City Sketches": "رسومات المدن", "Watercolor Cities": "مدن بالألوان المائية", "Fall": "الخريف", "Halloween": "الهالوين", "Horror Classics": "كلاسيكيات الرعب",
   "Furry Friends": "أصدقاء بفرو", "Kitchen Words": "كلمات المطبخ", "Americana": "أمريكانا", "México": "المكسيك",
   "Ireland": "أيرلندا", "Italia": "إيطاليا", "Puerto Rico": "بورتوريكو", "Pilipinas": "الفلبين", "India": "الهند",
   "Korea": "كوريا", "Japan": "اليابان", "Brasil": "البرازيل", "Greece": "اليونان", "France": "فرنسا",

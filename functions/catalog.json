@@ -1,313 +1,649 @@
 {
  "designs": {
-  "places/new-york": {
+  "places/new-york-poster": {
    "title": "New York",
    "collection": "places",
    "collectionName": "USA Places",
    "price": 5
   },
-  "places/statue-of-liberty": {
+  "places/statue-of-liberty-poster": {
    "title": "Statue of Liberty",
    "collection": "places",
    "collectionName": "USA Places",
    "price": 5
   },
-  "places/san-francisco": {
+  "places/san-francisco-poster": {
    "title": "San Francisco",
    "collection": "places",
    "collectionName": "USA Places",
    "price": 5
   },
-  "places/nashville": {
+  "places/nashville-poster": {
    "title": "Nashville",
    "collection": "places",
    "collectionName": "USA Places",
    "price": 5
   },
-  "places/yellowstone": {
+  "places/yellowstone-poster": {
    "title": "Yellowstone",
    "collection": "places",
    "collectionName": "USA Places",
    "price": 5
   },
-  "places/las-vegas": {
+  "places/las-vegas-poster": {
    "title": "Las Vegas",
    "collection": "places",
    "collectionName": "USA Places",
    "price": 5
   },
-  "places/chicago": {
+  "places/chicago-poster": {
    "title": "Chicago",
    "collection": "places",
    "collectionName": "USA Places",
    "price": 5
   },
-  "places/grand-canyon": {
+  "places/grand-canyon-poster": {
    "title": "Grand Canyon",
    "collection": "places",
    "collectionName": "USA Places",
    "price": 5
   },
-  "places/washington-dc": {
+  "places/washington-dc-poster": {
    "title": "Washington, DC",
    "collection": "places",
    "collectionName": "USA Places",
    "price": 5
   },
-  "places/new-orleans": {
+  "places/new-orleans-poster": {
    "title": "New Orleans",
    "collection": "places",
    "collectionName": "USA Places",
    "price": 5
   },
-  "places/miami-beach": {
+  "places/miami-beach-poster": {
    "title": "Miami Beach",
    "collection": "places",
    "collectionName": "USA Places",
    "price": 5
   },
-  "places/savannah": {
+  "places/savannah-poster": {
    "title": "Savannah",
    "collection": "places",
    "collectionName": "USA Places",
    "price": 5
   },
-  "places/atlanta": {
+  "places/atlanta-poster": {
    "title": "Atlanta",
    "collection": "places",
    "collectionName": "USA Places",
    "price": 5
   },
-  "places/honolulu": {
+  "places/honolulu-poster": {
    "title": "Honolulu",
    "collection": "places",
    "collectionName": "USA Places",
    "price": 5
   },
-  "places/seattle": {
+  "places/seattle-poster": {
    "title": "Seattle",
    "collection": "places",
    "collectionName": "USA Places",
    "price": 5
   },
-  "places/boston": {
+  "places/boston-poster": {
    "title": "Boston",
    "collection": "places",
    "collectionName": "USA Places",
    "price": 5
   },
-  "places/charleston": {
+  "places/charleston-poster": {
    "title": "Charleston",
    "collection": "places",
    "collectionName": "USA Places",
    "price": 5
   },
-  "places/st-augustine": {
+  "places/st-augustine-poster": {
    "title": "St. Augustine",
    "collection": "places",
    "collectionName": "USA Places",
    "price": 5
   },
-  "places/philadelphia": {
+  "places/philadelphia-poster": {
    "title": "Philadelphia",
    "collection": "places",
    "collectionName": "USA Places",
    "price": 5
   },
-  "places/yosemite": {
+  "places/yosemite-poster": {
    "title": "Yosemite",
    "collection": "places",
    "collectionName": "USA Places",
    "price": 5
   },
-  "places/napa-valley": {
+  "places/napa-valley-poster": {
    "title": "Napa Valley",
    "collection": "places",
    "collectionName": "USA Places",
    "price": 5
   },
-  "places/rocky-mountains": {
-   "title": "Rocky Mountains",
+  "places/rocky-mountains-poster": {
+   "title": "Rocky Mountain National Park",
    "collection": "places",
    "collectionName": "USA Places",
    "price": 5
   },
-  "places/big-sur": {
+  "places/big-sur-poster": {
    "title": "Big Sur",
    "collection": "places",
    "collectionName": "USA Places",
    "price": 5
   },
-  "places/florida-keys": {
+  "places/florida-keys-poster": {
    "title": "Florida Keys",
    "collection": "places",
    "collectionName": "USA Places",
    "price": 5
   },
-  "places/key-west": {
+  "places/key-west-poster": {
    "title": "Key West",
    "collection": "places",
    "collectionName": "USA Places",
    "price": 5
   },
-  "places/outer-banks": {
+  "places/outer-banks-poster": {
    "title": "Outer Banks",
    "collection": "places",
    "collectionName": "USA Places",
    "price": 5
   },
-  "places/maine-coast": {
+  "places/maine-coast-poster": {
    "title": "Maine Coast",
    "collection": "places",
    "collectionName": "USA Places",
    "price": 5
   },
-  "places/tybee-island": {
+  "places/tybee-island-poster": {
    "title": "Tybee Island",
    "collection": "places",
    "collectionName": "USA Places",
    "price": 5
   },
-  "places/cape-cod": {
+  "places/cape-cod-poster": {
    "title": "Cape Cod",
    "collection": "places",
    "collectionName": "USA Places",
    "price": 5
   },
-  "places/niagara-falls": {
+  "places/niagara-falls-poster": {
    "title": "Niagara Falls",
    "collection": "places",
    "collectionName": "USA Places",
    "price": 5
   },
-  "places/cape-canaveral": {
+  "places/cape-canaveral-poster": {
    "title": "Cape Canaveral",
    "collection": "places",
    "collectionName": "USA Places",
    "price": 5
   },
-  "places/austin": {
+  "places/austin-poster": {
    "title": "Austin",
    "collection": "places",
    "collectionName": "USA Places",
    "price": 5
   },
-  "places/san-antonio": {
+  "places/san-antonio-poster": {
    "title": "San Antonio",
    "collection": "places",
    "collectionName": "USA Places",
    "price": 5
   },
-  "places/santa-fe": {
+  "places/santa-fe-poster": {
    "title": "Santa Fe",
    "collection": "places",
    "collectionName": "USA Places",
    "price": 5
   },
-  "places/sedona": {
+  "places/sedona-poster": {
    "title": "Sedona",
    "collection": "places",
    "collectionName": "USA Places",
    "price": 5
   },
-  "places/arches": {
+  "places/arches-poster": {
    "title": "Arches",
    "collection": "places",
    "collectionName": "USA Places",
    "price": 5
   },
-  "places/monument-valley": {
+  "places/monument-valley-poster": {
    "title": "Monument Valley",
    "collection": "places",
    "collectionName": "USA Places",
    "price": 5
   },
-  "places/memphis": {
+  "places/memphis-poster": {
    "title": "Memphis",
    "collection": "places",
    "collectionName": "USA Places",
    "price": 5
   },
-  "places/lake-tahoe": {
+  "places/lake-tahoe-poster": {
    "title": "Lake Tahoe",
    "collection": "places",
    "collectionName": "USA Places",
    "price": 5
   },
-  "places/glacier": {
+  "places/glacier-poster": {
    "title": "Glacier National Park",
    "collection": "places",
    "collectionName": "USA Places",
    "price": 5
   },
-  "places/grand-teton": {
+  "places/grand-teton-poster": {
    "title": "Grand Teton",
    "collection": "places",
    "collectionName": "USA Places",
    "price": 5
   },
-  "places/denali": {
+  "places/denali-poster": {
    "title": "Denali",
    "collection": "places",
    "collectionName": "USA Places",
    "price": 5
   },
-  "places/great-smoky-mountains": {
+  "places/great-smoky-mountains-poster": {
    "title": "Great Smoky Mountains",
    "collection": "places",
    "collectionName": "USA Places",
    "price": 5
   },
-  "places/blue-ridge": {
+  "places/blue-ridge-poster": {
    "title": "Blue Ridge Parkway",
    "collection": "places",
    "collectionName": "USA Places",
    "price": 5
   },
-  "places/los-angeles": {
+  "places/los-angeles-poster": {
    "title": "Los Angeles",
    "collection": "places",
    "collectionName": "USA Places",
    "price": 5
   },
-  "places/san-diego": {
+  "places/san-diego-poster": {
    "title": "San Diego",
    "collection": "places",
    "collectionName": "USA Places",
    "price": 5
   },
-  "places/portland": {
+  "places/portland-poster": {
    "title": "Portland",
    "collection": "places",
    "collectionName": "USA Places",
    "price": 5
   },
-  "places/maui": {
+  "places/maui-poster": {
    "title": "Maui",
    "collection": "places",
    "collectionName": "USA Places",
    "price": 5
   },
-  "places/st-louis": {
+  "places/st-louis-poster": {
    "title": "St. Louis",
    "collection": "places",
    "collectionName": "USA Places",
    "price": 5
   },
-  "places/brooklyn": {
+  "places/brooklyn-poster": {
    "title": "Brooklyn",
    "collection": "places",
    "collectionName": "USA Places",
    "price": 5
   },
-  "places/annapolis": {
+  "places/annapolis-poster": {
    "title": "Annapolis",
    "collection": "places",
    "collectionName": "USA Places",
    "price": 5
   },
-  "places/badlands": {
+  "places/badlands-poster": {
    "title": "Badlands",
+   "collection": "places",
+   "collectionName": "USA Places",
+   "price": 5
+  },
+  "places/zion-poster": {
+   "title": "Zion",
+   "collection": "places",
+   "collectionName": "USA Places",
+   "price": 5
+  },
+  "places/acadia-poster": {
+   "title": "Acadia",
+   "collection": "places",
+   "collectionName": "USA Places",
+   "price": 5
+  },
+  "places/crater-lake-poster": {
+   "title": "Crater Lake",
+   "collection": "places",
+   "collectionName": "USA Places",
+   "price": 5
+  },
+  "places/everglades-poster": {
+   "title": "Everglades",
+   "collection": "places",
+   "collectionName": "USA Places",
+   "price": 5
+  },
+  "places/new-york": {
+   "title": "New York Retro",
+   "collection": "places",
+   "collectionName": "USA Places",
+   "price": 5
+  },
+  "places/statue-of-liberty": {
+   "title": "Statue of Liberty Retro",
+   "collection": "places",
+   "collectionName": "USA Places",
+   "price": 5
+  },
+  "places/san-francisco": {
+   "title": "San Francisco Retro",
+   "collection": "places",
+   "collectionName": "USA Places",
+   "price": 5
+  },
+  "places/nashville": {
+   "title": "Nashville Retro",
+   "collection": "places",
+   "collectionName": "USA Places",
+   "price": 5
+  },
+  "places/yellowstone": {
+   "title": "Yellowstone Retro",
+   "collection": "places",
+   "collectionName": "USA Places",
+   "price": 5
+  },
+  "places/las-vegas": {
+   "title": "Las Vegas Retro",
+   "collection": "places",
+   "collectionName": "USA Places",
+   "price": 5
+  },
+  "places/chicago": {
+   "title": "Chicago Retro",
+   "collection": "places",
+   "collectionName": "USA Places",
+   "price": 5
+  },
+  "places/grand-canyon": {
+   "title": "Grand Canyon Retro",
+   "collection": "places",
+   "collectionName": "USA Places",
+   "price": 5
+  },
+  "places/washington-dc": {
+   "title": "Washington, DC Retro",
+   "collection": "places",
+   "collectionName": "USA Places",
+   "price": 5
+  },
+  "places/new-orleans": {
+   "title": "New Orleans Retro",
+   "collection": "places",
+   "collectionName": "USA Places",
+   "price": 5
+  },
+  "places/miami-beach": {
+   "title": "Miami Beach Retro",
+   "collection": "places",
+   "collectionName": "USA Places",
+   "price": 5
+  },
+  "places/savannah": {
+   "title": "Savannah Retro",
+   "collection": "places",
+   "collectionName": "USA Places",
+   "price": 5
+  },
+  "places/atlanta": {
+   "title": "Atlanta Retro",
+   "collection": "places",
+   "collectionName": "USA Places",
+   "price": 5
+  },
+  "places/honolulu": {
+   "title": "Honolulu Retro",
+   "collection": "places",
+   "collectionName": "USA Places",
+   "price": 5
+  },
+  "places/seattle": {
+   "title": "Seattle Retro",
+   "collection": "places",
+   "collectionName": "USA Places",
+   "price": 5
+  },
+  "places/boston": {
+   "title": "Boston Retro",
+   "collection": "places",
+   "collectionName": "USA Places",
+   "price": 5
+  },
+  "places/charleston": {
+   "title": "Charleston Retro",
+   "collection": "places",
+   "collectionName": "USA Places",
+   "price": 5
+  },
+  "places/st-augustine": {
+   "title": "St. Augustine Retro",
+   "collection": "places",
+   "collectionName": "USA Places",
+   "price": 5
+  },
+  "places/philadelphia": {
+   "title": "Philadelphia Retro",
+   "collection": "places",
+   "collectionName": "USA Places",
+   "price": 5
+  },
+  "places/yosemite": {
+   "title": "Yosemite Retro",
+   "collection": "places",
+   "collectionName": "USA Places",
+   "price": 5
+  },
+  "places/napa-valley": {
+   "title": "Napa Valley Retro",
+   "collection": "places",
+   "collectionName": "USA Places",
+   "price": 5
+  },
+  "places/rocky-mountains": {
+   "title": "Rocky Mountains Retro",
+   "collection": "places",
+   "collectionName": "USA Places",
+   "price": 5
+  },
+  "places/big-sur": {
+   "title": "Big Sur Retro",
+   "collection": "places",
+   "collectionName": "USA Places",
+   "price": 5
+  },
+  "places/florida-keys": {
+   "title": "Florida Keys Retro",
+   "collection": "places",
+   "collectionName": "USA Places",
+   "price": 5
+  },
+  "places/key-west": {
+   "title": "Key West Retro",
+   "collection": "places",
+   "collectionName": "USA Places",
+   "price": 5
+  },
+  "places/outer-banks": {
+   "title": "Outer Banks Retro",
+   "collection": "places",
+   "collectionName": "USA Places",
+   "price": 5
+  },
+  "places/maine-coast": {
+   "title": "Maine Coast Retro",
+   "collection": "places",
+   "collectionName": "USA Places",
+   "price": 5
+  },
+  "places/tybee-island": {
+   "title": "Tybee Island Retro",
+   "collection": "places",
+   "collectionName": "USA Places",
+   "price": 5
+  },
+  "places/cape-cod": {
+   "title": "Cape Cod Retro",
+   "collection": "places",
+   "collectionName": "USA Places",
+   "price": 5
+  },
+  "places/niagara-falls": {
+   "title": "Niagara Falls Retro",
+   "collection": "places",
+   "collectionName": "USA Places",
+   "price": 5
+  },
+  "places/cape-canaveral": {
+   "title": "Cape Canaveral Retro",
+   "collection": "places",
+   "collectionName": "USA Places",
+   "price": 5
+  },
+  "places/austin": {
+   "title": "Austin Retro",
+   "collection": "places",
+   "collectionName": "USA Places",
+   "price": 5
+  },
+  "places/san-antonio": {
+   "title": "San Antonio Retro",
+   "collection": "places",
+   "collectionName": "USA Places",
+   "price": 5
+  },
+  "places/santa-fe": {
+   "title": "Santa Fe Retro",
+   "collection": "places",
+   "collectionName": "USA Places",
+   "price": 5
+  },
+  "places/sedona": {
+   "title": "Sedona Retro",
+   "collection": "places",
+   "collectionName": "USA Places",
+   "price": 5
+  },
+  "places/arches": {
+   "title": "Arches Retro",
+   "collection": "places",
+   "collectionName": "USA Places",
+   "price": 5
+  },
+  "places/monument-valley": {
+   "title": "Monument Valley Retro",
+   "collection": "places",
+   "collectionName": "USA Places",
+   "price": 5
+  },
+  "places/memphis": {
+   "title": "Memphis Retro",
+   "collection": "places",
+   "collectionName": "USA Places",
+   "price": 5
+  },
+  "places/lake-tahoe": {
+   "title": "Lake Tahoe Retro",
+   "collection": "places",
+   "collectionName": "USA Places",
+   "price": 5
+  },
+  "places/glacier": {
+   "title": "Glacier National Park Retro",
+   "collection": "places",
+   "collectionName": "USA Places",
+   "price": 5
+  },
+  "places/grand-teton": {
+   "title": "Grand Teton Retro",
+   "collection": "places",
+   "collectionName": "USA Places",
+   "price": 5
+  },
+  "places/denali": {
+   "title": "Denali Retro",
+   "collection": "places",
+   "collectionName": "USA Places",
+   "price": 5
+  },
+  "places/great-smoky-mountains": {
+   "title": "Great Smoky Mountains Retro",
+   "collection": "places",
+   "collectionName": "USA Places",
+   "price": 5
+  },
+  "places/blue-ridge": {
+   "title": "Blue Ridge Parkway Retro",
+   "collection": "places",
+   "collectionName": "USA Places",
+   "price": 5
+  },
+  "places/los-angeles": {
+   "title": "Los Angeles Retro",
+   "collection": "places",
+   "collectionName": "USA Places",
+   "price": 5
+  },
+  "places/san-diego": {
+   "title": "San Diego Retro",
+   "collection": "places",
+   "collectionName": "USA Places",
+   "price": 5
+  },
+  "places/portland": {
+   "title": "Portland Retro",
+   "collection": "places",
+   "collectionName": "USA Places",
+   "price": 5
+  },
+  "places/maui": {
+   "title": "Maui Retro",
+   "collection": "places",
+   "collectionName": "USA Places",
+   "price": 5
+  },
+  "places/st-louis": {
+   "title": "St. Louis Retro",
+   "collection": "places",
+   "collectionName": "USA Places",
+   "price": 5
+  },
+  "places/brooklyn": {
+   "title": "Brooklyn Retro",
+   "collection": "places",
+   "collectionName": "USA Places",
+   "price": 5
+  },
+  "places/annapolis": {
+   "title": "Annapolis Retro",
+   "collection": "places",
+   "collectionName": "USA Places",
+   "price": 5
+  },
+  "places/badlands": {
+   "title": "Badlands Retro",
    "collection": "places",
    "collectionName": "USA Places",
    "price": 5
@@ -336,163 +672,55 @@
    "collectionName": "USA Places",
    "price": 5
   },
-  "places/grand-canyon-classic-pt": {
-   "title": "Grand canyon · Português",
-   "collection": "places",
-   "collectionName": "USA Places",
-   "price": 5
-  },
-  "places/grand-canyon-classic-es": {
-   "title": "Gran cañón · Español",
-   "collection": "places",
-   "collectionName": "USA Places",
-   "price": 5
-  },
-  "places/grand-canyon-classic-fr": {
-   "title": "Grand canyon · Français",
-   "collection": "places",
-   "collectionName": "USA Places",
-   "price": 5
-  },
-  "places/grand-canyon-classic-fil": {
-   "title": "Grand canyon · Tagalog",
-   "collection": "places",
-   "collectionName": "USA Places",
-   "price": 5
-  },
-  "places/grand-canyon-classic-vi": {
-   "title": "Grand canyon · Tiếng Việt",
-   "collection": "places",
-   "collectionName": "USA Places",
-   "price": 5
-  },
-  "places/grand-canyon-classic-zh": {
-   "title": "大峡谷 · 中文",
-   "collection": "places",
-   "collectionName": "USA Places",
-   "price": 5
-  },
-  "places/grand-canyon-classic-ko": {
-   "title": "그랜드캐니언 · 한국어",
-   "collection": "places",
-   "collectionName": "USA Places",
-   "price": 5
-  },
-  "places/grand-canyon-classic-ru": {
-   "title": "Гранд-каньон · Русский",
-   "collection": "places",
-   "collectionName": "USA Places",
-   "price": 5
-  },
-  "places/grand-canyon-classic-ar": {
-   "title": "الأخدود العظيم · العربية",
-   "collection": "places",
-   "collectionName": "USA Places",
-   "price": 5
-  },
-  "places/atlanta-pt": {
-   "title": "Atlanta · Português",
-   "collection": "places",
-   "collectionName": "USA Places",
-   "price": 5
-  },
-  "places/atlanta-es": {
-   "title": "Atlanta · Español",
-   "collection": "places",
-   "collectionName": "USA Places",
-   "price": 5
-  },
-  "places/atlanta-fr": {
-   "title": "Atlanta · Français",
-   "collection": "places",
-   "collectionName": "USA Places",
-   "price": 5
-  },
-  "places/atlanta-fil": {
-   "title": "Atlanta · Tagalog",
-   "collection": "places",
-   "collectionName": "USA Places",
-   "price": 5
-  },
-  "places/atlanta-vi": {
-   "title": "Atlanta · Tiếng Việt",
-   "collection": "places",
-   "collectionName": "USA Places",
-   "price": 5
-  },
-  "places/atlanta-zh": {
-   "title": "亚特兰大 · 中文",
-   "collection": "places",
-   "collectionName": "USA Places",
-   "price": 5
-  },
-  "places/atlanta-ko": {
-   "title": "애틀랜타 · 한국어",
-   "collection": "places",
-   "collectionName": "USA Places",
-   "price": 5
-  },
-  "places/atlanta-ru": {
-   "title": "Атланта · Русский",
-   "collection": "places",
-   "collectionName": "USA Places",
-   "price": 5
-  },
-  "places/atlanta-ar": {
-   "title": "أتلانتا · العربية",
-   "collection": "places",
-   "collectionName": "USA Places",
-   "price": 5
-  },
-  "places/new-york-classic-pt": {
+  "places/new-york-pt": {
    "title": "Nova york · Português",
    "collection": "places",
    "collectionName": "USA Places",
    "price": 5
   },
-  "places/new-york-classic-es": {
+  "places/new-york-es": {
    "title": "Nueva york · Español",
    "collection": "places",
    "collectionName": "USA Places",
    "price": 5
   },
-  "places/new-york-classic-fr": {
+  "places/new-york-fr": {
    "title": "New york · Français",
    "collection": "places",
    "collectionName": "USA Places",
    "price": 5
   },
-  "places/new-york-classic-fil": {
+  "places/new-york-fil": {
    "title": "New york · Tagalog",
    "collection": "places",
    "collectionName": "USA Places",
    "price": 5
   },
-  "places/new-york-classic-vi": {
+  "places/new-york-vi": {
    "title": "New york · Tiếng Việt",
    "collection": "places",
    "collectionName": "USA Places",
    "price": 5
   },
-  "places/new-york-classic-zh": {
+  "places/new-york-zh": {
    "title": "纽约 · 中文",
    "collection": "places",
    "collectionName": "USA Places",
    "price": 5
   },
-  "places/new-york-classic-ko": {
+  "places/new-york-ko": {
    "title": "뉴욕 · 한국어",
    "collection": "places",
    "collectionName": "USA Places",
    "price": 5
   },
-  "places/new-york-classic-ru": {
+  "places/new-york-ru": {
    "title": "Нью-йорк · Русский",
    "collection": "places",
    "collectionName": "USA Places",
    "price": 5
   },
-  "places/new-york-classic-ar": {
+  "places/new-york-ar": {
    "title": "نيويورك · العربية",
    "collection": "places",
    "collectionName": "USA Places",
@@ -552,276 +780,6 @@
    "collectionName": "USA Places",
    "price": 5
   },
-  "places/san-francisco-classic-pt": {
-   "title": "São francisco · Português",
-   "collection": "places",
-   "collectionName": "USA Places",
-   "price": 5
-  },
-  "places/san-francisco-classic-es": {
-   "title": "San francisco · Español",
-   "collection": "places",
-   "collectionName": "USA Places",
-   "price": 5
-  },
-  "places/san-francisco-classic-fr": {
-   "title": "San francisco · Français",
-   "collection": "places",
-   "collectionName": "USA Places",
-   "price": 5
-  },
-  "places/san-francisco-classic-fil": {
-   "title": "San francisco · Tagalog",
-   "collection": "places",
-   "collectionName": "USA Places",
-   "price": 5
-  },
-  "places/san-francisco-classic-vi": {
-   "title": "San francisco · Tiếng Việt",
-   "collection": "places",
-   "collectionName": "USA Places",
-   "price": 5
-  },
-  "places/san-francisco-classic-zh": {
-   "title": "旧金山 · 中文",
-   "collection": "places",
-   "collectionName": "USA Places",
-   "price": 5
-  },
-  "places/san-francisco-classic-ko": {
-   "title": "샌프란시스코 · 한국어",
-   "collection": "places",
-   "collectionName": "USA Places",
-   "price": 5
-  },
-  "places/san-francisco-classic-ru": {
-   "title": "Сан-франциско · Русский",
-   "collection": "places",
-   "collectionName": "USA Places",
-   "price": 5
-  },
-  "places/san-francisco-classic-ar": {
-   "title": "سان فرانسيسكو · العربية",
-   "collection": "places",
-   "collectionName": "USA Places",
-   "price": 5
-  },
-  "places/miami-beach-classic-pt": {
-   "title": "Miami beach · Português",
-   "collection": "places",
-   "collectionName": "USA Places",
-   "price": 5
-  },
-  "places/miami-beach-classic-es": {
-   "title": "Miami beach · Español",
-   "collection": "places",
-   "collectionName": "USA Places",
-   "price": 5
-  },
-  "places/miami-beach-classic-fr": {
-   "title": "Miami beach · Français",
-   "collection": "places",
-   "collectionName": "USA Places",
-   "price": 5
-  },
-  "places/miami-beach-classic-fil": {
-   "title": "Miami beach · Tagalog",
-   "collection": "places",
-   "collectionName": "USA Places",
-   "price": 5
-  },
-  "places/miami-beach-classic-vi": {
-   "title": "Miami beach · Tiếng Việt",
-   "collection": "places",
-   "collectionName": "USA Places",
-   "price": 5
-  },
-  "places/miami-beach-classic-zh": {
-   "title": "迈阿密海滩 · 中文",
-   "collection": "places",
-   "collectionName": "USA Places",
-   "price": 5
-  },
-  "places/miami-beach-classic-ko": {
-   "title": "마이애미 비치 · 한국어",
-   "collection": "places",
-   "collectionName": "USA Places",
-   "price": 5
-  },
-  "places/miami-beach-classic-ru": {
-   "title": "Майами-бич · Русский",
-   "collection": "places",
-   "collectionName": "USA Places",
-   "price": 5
-  },
-  "places/miami-beach-classic-ar": {
-   "title": "ميامي بيتش · العربية",
-   "collection": "places",
-   "collectionName": "USA Places",
-   "price": 5
-  },
-  "places/los-angeles-pt": {
-   "title": "Los angeles · Português",
-   "collection": "places",
-   "collectionName": "USA Places",
-   "price": 5
-  },
-  "places/los-angeles-es": {
-   "title": "Los ángeles · Español",
-   "collection": "places",
-   "collectionName": "USA Places",
-   "price": 5
-  },
-  "places/los-angeles-fr": {
-   "title": "Los angeles · Français",
-   "collection": "places",
-   "collectionName": "USA Places",
-   "price": 5
-  },
-  "places/los-angeles-fil": {
-   "title": "Los angeles · Tagalog",
-   "collection": "places",
-   "collectionName": "USA Places",
-   "price": 5
-  },
-  "places/los-angeles-vi": {
-   "title": "Los angeles · Tiếng Việt",
-   "collection": "places",
-   "collectionName": "USA Places",
-   "price": 5
-  },
-  "places/los-angeles-zh": {
-   "title": "洛杉矶 · 中文",
-   "collection": "places",
-   "collectionName": "USA Places",
-   "price": 5
-  },
-  "places/los-angeles-ko": {
-   "title": "로스앤젤레스 · 한국어",
-   "collection": "places",
-   "collectionName": "USA Places",
-   "price": 5
-  },
-  "places/los-angeles-ru": {
-   "title": "Лос-анджелес · Русский",
-   "collection": "places",
-   "collectionName": "USA Places",
-   "price": 5
-  },
-  "places/los-angeles-ar": {
-   "title": "لوس أنجلوس · العربية",
-   "collection": "places",
-   "collectionName": "USA Places",
-   "price": 5
-  },
-  "places/las-vegas-pt": {
-   "title": "Las Vegas · Português",
-   "collection": "places",
-   "collectionName": "USA Places",
-   "price": 5
-  },
-  "places/las-vegas-es": {
-   "title": "Las Vegas · Español",
-   "collection": "places",
-   "collectionName": "USA Places",
-   "price": 5
-  },
-  "places/las-vegas-fr": {
-   "title": "Las Vegas · Français",
-   "collection": "places",
-   "collectionName": "USA Places",
-   "price": 5
-  },
-  "places/las-vegas-fil": {
-   "title": "Las Vegas · Tagalog",
-   "collection": "places",
-   "collectionName": "USA Places",
-   "price": 5
-  },
-  "places/las-vegas-vi": {
-   "title": "Las Vegas · Tiếng Việt",
-   "collection": "places",
-   "collectionName": "USA Places",
-   "price": 5
-  },
-  "places/las-vegas-zh": {
-   "title": "Las Vegas · 中文",
-   "collection": "places",
-   "collectionName": "USA Places",
-   "price": 5
-  },
-  "places/las-vegas-ko": {
-   "title": "Las Vegas · 한국어",
-   "collection": "places",
-   "collectionName": "USA Places",
-   "price": 5
-  },
-  "places/las-vegas-ru": {
-   "title": "Las Vegas · Русский",
-   "collection": "places",
-   "collectionName": "USA Places",
-   "price": 5
-  },
-  "places/las-vegas-ar": {
-   "title": "Las Vegas · العربية",
-   "collection": "places",
-   "collectionName": "USA Places",
-   "price": 5
-  },
-  "places/new-york-pt": {
-   "title": "Nova york · Português",
-   "collection": "places",
-   "collectionName": "USA Places",
-   "price": 5
-  },
-  "places/new-york-es": {
-   "title": "Nueva york · Español",
-   "collection": "places",
-   "collectionName": "USA Places",
-   "price": 5
-  },
-  "places/new-york-fr": {
-   "title": "New york · Français",
-   "collection": "places",
-   "collectionName": "USA Places",
-   "price": 5
-  },
-  "places/new-york-fil": {
-   "title": "New york · Tagalog",
-   "collection": "places",
-   "collectionName": "USA Places",
-   "price": 5
-  },
-  "places/new-york-vi": {
-   "title": "New york · Tiếng Việt",
-   "collection": "places",
-   "collectionName": "USA Places",
-   "price": 5
-  },
-  "places/new-york-zh": {
-   "title": "纽约 · 中文",
-   "collection": "places",
-   "collectionName": "USA Places",
-   "price": 5
-  },
-  "places/new-york-ko": {
-   "title": "뉴욕 · 한국어",
-   "collection": "places",
-   "collectionName": "USA Places",
-   "price": 5
-  },
-  "places/new-york-ru": {
-   "title": "Нью-йорк · Русский",
-   "collection": "places",
-   "collectionName": "USA Places",
-   "price": 5
-  },
-  "places/new-york-ar": {
-   "title": "نيويورك · العربية",
-   "collection": "places",
-   "collectionName": "USA Places",
-   "price": 5
-  },
   "places/san-francisco-pt": {
    "title": "São francisco · Português",
    "collection": "places",
@@ -872,6 +830,60 @@
   },
   "places/san-francisco-ar": {
    "title": "سان فرانسيسكو · العربية",
+   "collection": "places",
+   "collectionName": "USA Places",
+   "price": 5
+  },
+  "places/nashville-pt": {
+   "title": "Nashville · Português",
+   "collection": "places",
+   "collectionName": "USA Places",
+   "price": 5
+  },
+  "places/nashville-es": {
+   "title": "Nashville · Español",
+   "collection": "places",
+   "collectionName": "USA Places",
+   "price": 5
+  },
+  "places/nashville-fr": {
+   "title": "Nashville · Français",
+   "collection": "places",
+   "collectionName": "USA Places",
+   "price": 5
+  },
+  "places/nashville-fil": {
+   "title": "Nashville · Tagalog",
+   "collection": "places",
+   "collectionName": "USA Places",
+   "price": 5
+  },
+  "places/nashville-vi": {
+   "title": "Nashville · Tiếng Việt",
+   "collection": "places",
+   "collectionName": "USA Places",
+   "price": 5
+  },
+  "places/nashville-zh": {
+   "title": "纳什维尔 · 中文",
+   "collection": "places",
+   "collectionName": "USA Places",
+   "price": 5
+  },
+  "places/nashville-ko": {
+   "title": "내슈빌 · 한국어",
+   "collection": "places",
+   "collectionName": "USA Places",
+   "price": 5
+  },
+  "places/nashville-ru": {
+   "title": "Нэшвилл · Русский",
+   "collection": "places",
+   "collectionName": "USA Places",
+   "price": 5
+  },
+  "places/nashville-ar": {
+   "title": "ناشفيل · العربية",
    "collection": "places",
    "collectionName": "USA Places",
    "price": 5
@@ -930,56 +942,56 @@
    "collectionName": "USA Places",
    "price": 5
   },
-  "places/grand-canyon-pt": {
-   "title": "Grand canyon · Português",
+  "places/las-vegas-pt": {
+   "title": "Las Vegas Retro · Português",
    "collection": "places",
    "collectionName": "USA Places",
    "price": 5
   },
-  "places/grand-canyon-es": {
-   "title": "Gran cañón · Español",
+  "places/las-vegas-es": {
+   "title": "Las Vegas Retro · Español",
    "collection": "places",
    "collectionName": "USA Places",
    "price": 5
   },
-  "places/grand-canyon-fr": {
-   "title": "Grand canyon · Français",
+  "places/las-vegas-fr": {
+   "title": "Las Vegas Retro · Français",
    "collection": "places",
    "collectionName": "USA Places",
    "price": 5
   },
-  "places/grand-canyon-fil": {
-   "title": "Grand canyon · Tagalog",
+  "places/las-vegas-fil": {
+   "title": "Las Vegas Retro · Tagalog",
    "collection": "places",
    "collectionName": "USA Places",
    "price": 5
   },
-  "places/grand-canyon-vi": {
-   "title": "Grand canyon · Tiếng Việt",
+  "places/las-vegas-vi": {
+   "title": "Las Vegas Retro · Tiếng Việt",
    "collection": "places",
    "collectionName": "USA Places",
    "price": 5
   },
-  "places/grand-canyon-zh": {
-   "title": "大峡谷 · 中文",
+  "places/las-vegas-zh": {
+   "title": "Las Vegas Retro · 中文",
    "collection": "places",
    "collectionName": "USA Places",
    "price": 5
   },
-  "places/grand-canyon-ko": {
-   "title": "그랜드캐니언 · 한국어",
+  "places/las-vegas-ko": {
+   "title": "Las Vegas Retro · 한국어",
    "collection": "places",
    "collectionName": "USA Places",
    "price": 5
   },
-  "places/grand-canyon-ru": {
-   "title": "Гранд-каньон · Русский",
+  "places/las-vegas-ru": {
+   "title": "Las Vegas Retro · Русский",
    "collection": "places",
    "collectionName": "USA Places",
    "price": 5
   },
-  "places/grand-canyon-ar": {
-   "title": "الأخدود العظيم · العربية",
+  "places/las-vegas-ar": {
+   "title": "Las Vegas Retro · العربية",
    "collection": "places",
    "collectionName": "USA Places",
    "price": 5
@@ -1038,6 +1050,60 @@
    "collectionName": "USA Places",
    "price": 5
   },
+  "places/grand-canyon-pt": {
+   "title": "Grand canyon · Português",
+   "collection": "places",
+   "collectionName": "USA Places",
+   "price": 5
+  },
+  "places/grand-canyon-es": {
+   "title": "Gran cañón · Español",
+   "collection": "places",
+   "collectionName": "USA Places",
+   "price": 5
+  },
+  "places/grand-canyon-fr": {
+   "title": "Grand canyon · Français",
+   "collection": "places",
+   "collectionName": "USA Places",
+   "price": 5
+  },
+  "places/grand-canyon-fil": {
+   "title": "Grand canyon · Tagalog",
+   "collection": "places",
+   "collectionName": "USA Places",
+   "price": 5
+  },
+  "places/grand-canyon-vi": {
+   "title": "Grand canyon · Tiếng Việt",
+   "collection": "places",
+   "collectionName": "USA Places",
+   "price": 5
+  },
+  "places/grand-canyon-zh": {
+   "title": "大峡谷 · 中文",
+   "collection": "places",
+   "collectionName": "USA Places",
+   "price": 5
+  },
+  "places/grand-canyon-ko": {
+   "title": "그랜드캐니언 · 한국어",
+   "collection": "places",
+   "collectionName": "USA Places",
+   "price": 5
+  },
+  "places/grand-canyon-ru": {
+   "title": "Гранд-каньон · Русский",
+   "collection": "places",
+   "collectionName": "USA Places",
+   "price": 5
+  },
+  "places/grand-canyon-ar": {
+   "title": "الأخدود العظيم · العربية",
+   "collection": "places",
+   "collectionName": "USA Places",
+   "price": 5
+  },
   "places/washington-dc-pt": {
    "title": "Washington, dc · Português",
    "collection": "places",
@@ -1088,6 +1154,114 @@
   },
   "places/washington-dc-ar": {
    "title": "واشنطن · العربية",
+   "collection": "places",
+   "collectionName": "USA Places",
+   "price": 5
+  },
+  "places/new-orleans-pt": {
+   "title": "Nova orleans · Português",
+   "collection": "places",
+   "collectionName": "USA Places",
+   "price": 5
+  },
+  "places/new-orleans-es": {
+   "title": "Nueva orleans · Español",
+   "collection": "places",
+   "collectionName": "USA Places",
+   "price": 5
+  },
+  "places/new-orleans-fr": {
+   "title": "La nouvelle-orléans · Français",
+   "collection": "places",
+   "collectionName": "USA Places",
+   "price": 5
+  },
+  "places/new-orleans-fil": {
+   "title": "New orleans · Tagalog",
+   "collection": "places",
+   "collectionName": "USA Places",
+   "price": 5
+  },
+  "places/new-orleans-vi": {
+   "title": "New orleans · Tiếng Việt",
+   "collection": "places",
+   "collectionName": "USA Places",
+   "price": 5
+  },
+  "places/new-orleans-zh": {
+   "title": "新奥尔良 · 中文",
+   "collection": "places",
+   "collectionName": "USA Places",
+   "price": 5
+  },
+  "places/new-orleans-ko": {
+   "title": "뉴올리언스 · 한국어",
+   "collection": "places",
+   "collectionName": "USA Places",
+   "price": 5
+  },
+  "places/new-orleans-ru": {
+   "title": "Новый орлеан · Русский",
+   "collection": "places",
+   "collectionName": "USA Places",
+   "price": 5
+  },
+  "places/new-orleans-ar": {
+   "title": "نيو أورلينز · العربية",
+   "collection": "places",
+   "collectionName": "USA Places",
+   "price": 5
+  },
+  "places/miami-beach-pt": {
+   "title": "Miami beach · Português",
+   "collection": "places",
+   "collectionName": "USA Places",
+   "price": 5
+  },
+  "places/miami-beach-es": {
+   "title": "Miami beach · Español",
+   "collection": "places",
+   "collectionName": "USA Places",
+   "price": 5
+  },
+  "places/miami-beach-fr": {
+   "title": "Miami beach · Français",
+   "collection": "places",
+   "collectionName": "USA Places",
+   "price": 5
+  },
+  "places/miami-beach-fil": {
+   "title": "Miami beach · Tagalog",
+   "collection": "places",
+   "collectionName": "USA Places",
+   "price": 5
+  },
+  "places/miami-beach-vi": {
+   "title": "Miami beach · Tiếng Việt",
+   "collection": "places",
+   "collectionName": "USA Places",
+   "price": 5
+  },
+  "places/miami-beach-zh": {
+   "title": "迈阿密海滩 · 中文",
+   "collection": "places",
+   "collectionName": "USA Places",
+   "price": 5
+  },
+  "places/miami-beach-ko": {
+   "title": "마이애미 비치 · 한국어",
+   "collection": "places",
+   "collectionName": "USA Places",
+   "price": 5
+  },
+  "places/miami-beach-ru": {
+   "title": "Майами-бич · Русский",
+   "collection": "places",
+   "collectionName": "USA Places",
+   "price": 5
+  },
+  "places/miami-beach-ar": {
+   "title": "ميامي بيتش · العربية",
    "collection": "places",
    "collectionName": "USA Places",
    "price": 5
@@ -1146,6 +1320,60 @@
    "collectionName": "USA Places",
    "price": 5
   },
+  "places/atlanta-pt": {
+   "title": "Atlanta · Português",
+   "collection": "places",
+   "collectionName": "USA Places",
+   "price": 5
+  },
+  "places/atlanta-es": {
+   "title": "Atlanta · Español",
+   "collection": "places",
+   "collectionName": "USA Places",
+   "price": 5
+  },
+  "places/atlanta-fr": {
+   "title": "Atlanta · Français",
+   "collection": "places",
+   "collectionName": "USA Places",
+   "price": 5
+  },
+  "places/atlanta-fil": {
+   "title": "Atlanta · Tagalog",
+   "collection": "places",
+   "collectionName": "USA Places",
+   "price": 5
+  },
+  "places/atlanta-vi": {
+   "title": "Atlanta · Tiếng Việt",
+   "collection": "places",
+   "collectionName": "USA Places",
+   "price": 5
+  },
+  "places/atlanta-zh": {
+   "title": "亚特兰大 · 中文",
+   "collection": "places",
+   "collectionName": "USA Places",
+   "price": 5
+  },
+  "places/atlanta-ko": {
+   "title": "애틀랜타 · 한국어",
+   "collection": "places",
+   "collectionName": "USA Places",
+   "price": 5
+  },
+  "places/atlanta-ru": {
+   "title": "Атланта · Русский",
+   "collection": "places",
+   "collectionName": "USA Places",
+   "price": 5
+  },
+  "places/atlanta-ar": {
+   "title": "أتلانتا · العربية",
+   "collection": "places",
+   "collectionName": "USA Places",
+   "price": 5
+  },
   "places/honolulu-pt": {
    "title": "Honolulu · Português",
    "collection": "places",
@@ -1200,6 +1428,60 @@
    "collectionName": "USA Places",
    "price": 5
   },
+  "places/seattle-pt": {
+   "title": "Seattle · Português",
+   "collection": "places",
+   "collectionName": "USA Places",
+   "price": 5
+  },
+  "places/seattle-es": {
+   "title": "Seattle · Español",
+   "collection": "places",
+   "collectionName": "USA Places",
+   "price": 5
+  },
+  "places/seattle-fr": {
+   "title": "Seattle · Français",
+   "collection": "places",
+   "collectionName": "USA Places",
+   "price": 5
+  },
+  "places/seattle-fil": {
+   "title": "Seattle · Tagalog",
+   "collection": "places",
+   "collectionName": "USA Places",
+   "price": 5
+  },
+  "places/seattle-vi": {
+   "title": "Seattle · Tiếng Việt",
+   "collection": "places",
+   "collectionName": "USA Places",
+   "price": 5
+  },
+  "places/seattle-zh": {
+   "title": "西雅图 · 中文",
+   "collection": "places",
+   "collectionName": "USA Places",
+   "price": 5
+  },
+  "places/seattle-ko": {
+   "title": "시애틀 · 한국어",
+   "collection": "places",
+   "collectionName": "USA Places",
+   "price": 5
+  },
+  "places/seattle-ru": {
+   "title": "Сиэтл · Русский",
+   "collection": "places",
+   "collectionName": "USA Places",
+   "price": 5
+  },
+  "places/seattle-ar": {
+   "title": "سياتل · العربية",
+   "collection": "places",
+   "collectionName": "USA Places",
+   "price": 5
+  },
   "places/boston-pt": {
    "title": "Boston · Português",
    "collection": "places",
@@ -1250,6 +1532,60 @@
   },
   "places/boston-ar": {
    "title": "بوسطن · العربية",
+   "collection": "places",
+   "collectionName": "USA Places",
+   "price": 5
+  },
+  "places/charleston-pt": {
+   "title": "Charleston · Português",
+   "collection": "places",
+   "collectionName": "USA Places",
+   "price": 5
+  },
+  "places/charleston-es": {
+   "title": "Charleston · Español",
+   "collection": "places",
+   "collectionName": "USA Places",
+   "price": 5
+  },
+  "places/charleston-fr": {
+   "title": "Charleston · Français",
+   "collection": "places",
+   "collectionName": "USA Places",
+   "price": 5
+  },
+  "places/charleston-fil": {
+   "title": "Charleston · Tagalog",
+   "collection": "places",
+   "collectionName": "USA Places",
+   "price": 5
+  },
+  "places/charleston-vi": {
+   "title": "Charleston · Tiếng Việt",
+   "collection": "places",
+   "collectionName": "USA Places",
+   "price": 5
+  },
+  "places/charleston-zh": {
+   "title": "查尔斯顿 · 中文",
+   "collection": "places",
+   "collectionName": "USA Places",
+   "price": 5
+  },
+  "places/charleston-ko": {
+   "title": "찰스턴 · 한국어",
+   "collection": "places",
+   "collectionName": "USA Places",
+   "price": 5
+  },
+  "places/charleston-ru": {
+   "title": "Чарлстон · Русский",
+   "collection": "places",
+   "collectionName": "USA Places",
+   "price": 5
+  },
+  "places/charleston-ar": {
+   "title": "تشارلستون · العربية",
    "collection": "places",
    "collectionName": "USA Places",
    "price": 5
@@ -1470,60 +1806,6 @@
    "collectionName": "USA Places",
    "price": 5
   },
-  "places/big-sur-pt": {
-   "title": "Big sur · Português",
-   "collection": "places",
-   "collectionName": "USA Places",
-   "price": 5
-  },
-  "places/big-sur-es": {
-   "title": "Big sur · Español",
-   "collection": "places",
-   "collectionName": "USA Places",
-   "price": 5
-  },
-  "places/big-sur-fr": {
-   "title": "Big sur · Français",
-   "collection": "places",
-   "collectionName": "USA Places",
-   "price": 5
-  },
-  "places/big-sur-fil": {
-   "title": "Big sur · Tagalog",
-   "collection": "places",
-   "collectionName": "USA Places",
-   "price": 5
-  },
-  "places/big-sur-vi": {
-   "title": "Big sur · Tiếng Việt",
-   "collection": "places",
-   "collectionName": "USA Places",
-   "price": 5
-  },
-  "places/big-sur-zh": {
-   "title": "大瑟尔 · 中文",
-   "collection": "places",
-   "collectionName": "USA Places",
-   "price": 5
-  },
-  "places/big-sur-ko": {
-   "title": "빅서 · 한국어",
-   "collection": "places",
-   "collectionName": "USA Places",
-   "price": 5
-  },
-  "places/big-sur-ru": {
-   "title": "Биг-сур · Русский",
-   "collection": "places",
-   "collectionName": "USA Places",
-   "price": 5
-  },
-  "places/big-sur-ar": {
-   "title": "بيغ سور · العربية",
-   "collection": "places",
-   "collectionName": "USA Places",
-   "price": 5
-  },
   "places/rocky-mountains-pt": {
    "title": "Montanhas rochosas · Português",
    "collection": "places",
@@ -1578,596 +1860,56 @@
    "collectionName": "USA Places",
    "price": 5
   },
-  "places/cape-cod-pt": {
-   "title": "Cape cod · Português",
+  "places/big-sur-pt": {
+   "title": "Big sur · Português",
    "collection": "places",
    "collectionName": "USA Places",
    "price": 5
   },
-  "places/cape-cod-es": {
-   "title": "Cabo cod · Español",
+  "places/big-sur-es": {
+   "title": "Big sur · Español",
    "collection": "places",
    "collectionName": "USA Places",
    "price": 5
   },
-  "places/cape-cod-fr": {
-   "title": "Cap cod · Français",
+  "places/big-sur-fr": {
+   "title": "Big sur · Français",
    "collection": "places",
    "collectionName": "USA Places",
    "price": 5
   },
-  "places/cape-cod-fil": {
-   "title": "Cape cod · Tagalog",
+  "places/big-sur-fil": {
+   "title": "Big sur · Tagalog",
    "collection": "places",
    "collectionName": "USA Places",
    "price": 5
   },
-  "places/cape-cod-vi": {
-   "title": "Cape cod · Tiếng Việt",
+  "places/big-sur-vi": {
+   "title": "Big sur · Tiếng Việt",
    "collection": "places",
    "collectionName": "USA Places",
    "price": 5
   },
-  "places/cape-cod-zh": {
-   "title": "科德角 · 中文",
+  "places/big-sur-zh": {
+   "title": "大瑟尔 · 中文",
    "collection": "places",
    "collectionName": "USA Places",
    "price": 5
   },
-  "places/cape-cod-ko": {
-   "title": "케이프코드 · 한국어",
+  "places/big-sur-ko": {
+   "title": "빅서 · 한국어",
    "collection": "places",
    "collectionName": "USA Places",
    "price": 5
   },
-  "places/cape-cod-ru": {
-   "title": "Кейп-код · Русский",
+  "places/big-sur-ru": {
+   "title": "Биг-сур · Русский",
    "collection": "places",
    "collectionName": "USA Places",
    "price": 5
   },
-  "places/cape-cod-ar": {
-   "title": "كيب كود · العربية",
-   "collection": "places",
-   "collectionName": "USA Places",
-   "price": 5
-  },
-  "places/san-antonio-pt": {
-   "title": "San antonio · Português",
-   "collection": "places",
-   "collectionName": "USA Places",
-   "price": 5
-  },
-  "places/san-antonio-es": {
-   "title": "San antonio · Español",
-   "collection": "places",
-   "collectionName": "USA Places",
-   "price": 5
-  },
-  "places/san-antonio-fr": {
-   "title": "San antonio · Français",
-   "collection": "places",
-   "collectionName": "USA Places",
-   "price": 5
-  },
-  "places/san-antonio-fil": {
-   "title": "San antonio · Tagalog",
-   "collection": "places",
-   "collectionName": "USA Places",
-   "price": 5
-  },
-  "places/san-antonio-vi": {
-   "title": "San antonio · Tiếng Việt",
-   "collection": "places",
-   "collectionName": "USA Places",
-   "price": 5
-  },
-  "places/san-antonio-zh": {
-   "title": "圣安东尼奥 · 中文",
-   "collection": "places",
-   "collectionName": "USA Places",
-   "price": 5
-  },
-  "places/san-antonio-ko": {
-   "title": "샌안토니오 · 한국어",
-   "collection": "places",
-   "collectionName": "USA Places",
-   "price": 5
-  },
-  "places/san-antonio-ru": {
-   "title": "Сан-антонио · Русский",
-   "collection": "places",
-   "collectionName": "USA Places",
-   "price": 5
-  },
-  "places/san-antonio-ar": {
-   "title": "سان أنطونيو · العربية",
-   "collection": "places",
-   "collectionName": "USA Places",
-   "price": 5
-  },
-  "places/sedona-pt": {
-   "title": "Sedona · Português",
-   "collection": "places",
-   "collectionName": "USA Places",
-   "price": 5
-  },
-  "places/sedona-es": {
-   "title": "Sedona · Español",
-   "collection": "places",
-   "collectionName": "USA Places",
-   "price": 5
-  },
-  "places/sedona-fr": {
-   "title": "Sedona · Français",
-   "collection": "places",
-   "collectionName": "USA Places",
-   "price": 5
-  },
-  "places/sedona-fil": {
-   "title": "Sedona · Tagalog",
-   "collection": "places",
-   "collectionName": "USA Places",
-   "price": 5
-  },
-  "places/sedona-vi": {
-   "title": "Sedona · Tiếng Việt",
-   "collection": "places",
-   "collectionName": "USA Places",
-   "price": 5
-  },
-  "places/sedona-zh": {
-   "title": "塞多纳 · 中文",
-   "collection": "places",
-   "collectionName": "USA Places",
-   "price": 5
-  },
-  "places/sedona-ko": {
-   "title": "세도나 · 한국어",
-   "collection": "places",
-   "collectionName": "USA Places",
-   "price": 5
-  },
-  "places/sedona-ru": {
-   "title": "Седона · Русский",
-   "collection": "places",
-   "collectionName": "USA Places",
-   "price": 5
-  },
-  "places/sedona-ar": {
-   "title": "سيدونا · العربية",
-   "collection": "places",
-   "collectionName": "USA Places",
-   "price": 5
-  },
-  "places/monument-valley-pt": {
-   "title": "Monument valley · Português",
-   "collection": "places",
-   "collectionName": "USA Places",
-   "price": 5
-  },
-  "places/monument-valley-es": {
-   "title": "Monument valley · Español",
-   "collection": "places",
-   "collectionName": "USA Places",
-   "price": 5
-  },
-  "places/monument-valley-fr": {
-   "title": "Monument valley · Français",
-   "collection": "places",
-   "collectionName": "USA Places",
-   "price": 5
-  },
-  "places/monument-valley-fil": {
-   "title": "Monument valley · Tagalog",
-   "collection": "places",
-   "collectionName": "USA Places",
-   "price": 5
-  },
-  "places/monument-valley-vi": {
-   "title": "Monument valley · Tiếng Việt",
-   "collection": "places",
-   "collectionName": "USA Places",
-   "price": 5
-  },
-  "places/monument-valley-zh": {
-   "title": "纪念碑谷 · 中文",
-   "collection": "places",
-   "collectionName": "USA Places",
-   "price": 5
-  },
-  "places/monument-valley-ko": {
-   "title": "모뉴먼트 밸리 · 한국어",
-   "collection": "places",
-   "collectionName": "USA Places",
-   "price": 5
-  },
-  "places/monument-valley-ru": {
-   "title": "Долина монументов · Русский",
-   "collection": "places",
-   "collectionName": "USA Places",
-   "price": 5
-  },
-  "places/monument-valley-ar": {
-   "title": "وادي النصب · العربية",
-   "collection": "places",
-   "collectionName": "USA Places",
-   "price": 5
-  },
-  "places/cape-canaveral-pt": {
-   "title": "Cabo canaveral · Português",
-   "collection": "places",
-   "collectionName": "USA Places",
-   "price": 5
-  },
-  "places/cape-canaveral-es": {
-   "title": "Cabo cañaveral · Español",
-   "collection": "places",
-   "collectionName": "USA Places",
-   "price": 5
-  },
-  "places/cape-canaveral-fr": {
-   "title": "Cap canaveral · Français",
-   "collection": "places",
-   "collectionName": "USA Places",
-   "price": 5
-  },
-  "places/cape-canaveral-fil": {
-   "title": "Cape canaveral · Tagalog",
-   "collection": "places",
-   "collectionName": "USA Places",
-   "price": 5
-  },
-  "places/cape-canaveral-vi": {
-   "title": "Mũi canaveral · Tiếng Việt",
-   "collection": "places",
-   "collectionName": "USA Places",
-   "price": 5
-  },
-  "places/cape-canaveral-zh": {
-   "title": "卡纳维拉尔角 · 中文",
-   "collection": "places",
-   "collectionName": "USA Places",
-   "price": 5
-  },
-  "places/cape-canaveral-ko": {
-   "title": "케이프커내버럴 · 한국어",
-   "collection": "places",
-   "collectionName": "USA Places",
-   "price": 5
-  },
-  "places/cape-canaveral-ru": {
-   "title": "Мыс канаверал · Русский",
-   "collection": "places",
-   "collectionName": "USA Places",
-   "price": 5
-  },
-  "places/cape-canaveral-ar": {
-   "title": "كيب كانافيرال · العربية",
-   "collection": "places",
-   "collectionName": "USA Places",
-   "price": 5
-  },
-  "places/san-diego-pt": {
-   "title": "San diego · Português",
-   "collection": "places",
-   "collectionName": "USA Places",
-   "price": 5
-  },
-  "places/san-diego-es": {
-   "title": "San diego · Español",
-   "collection": "places",
-   "collectionName": "USA Places",
-   "price": 5
-  },
-  "places/san-diego-fr": {
-   "title": "San diego · Français",
-   "collection": "places",
-   "collectionName": "USA Places",
-   "price": 5
-  },
-  "places/san-diego-fil": {
-   "title": "San diego · Tagalog",
-   "collection": "places",
-   "collectionName": "USA Places",
-   "price": 5
-  },
-  "places/san-diego-vi": {
-   "title": "San diego · Tiếng Việt",
-   "collection": "places",
-   "collectionName": "USA Places",
-   "price": 5
-  },
-  "places/san-diego-zh": {
-   "title": "圣地亚哥 · 中文",
-   "collection": "places",
-   "collectionName": "USA Places",
-   "price": 5
-  },
-  "places/san-diego-ko": {
-   "title": "샌디에이고 · 한국어",
-   "collection": "places",
-   "collectionName": "USA Places",
-   "price": 5
-  },
-  "places/san-diego-ru": {
-   "title": "Сан-диего · Русский",
-   "collection": "places",
-   "collectionName": "USA Places",
-   "price": 5
-  },
-  "places/san-diego-ar": {
-   "title": "سان دييغو · العربية",
-   "collection": "places",
-   "collectionName": "USA Places",
-   "price": 5
-  },
-  "places/nashville-pt": {
-   "title": "Nashville · Português",
-   "collection": "places",
-   "collectionName": "USA Places",
-   "price": 5
-  },
-  "places/nashville-es": {
-   "title": "Nashville · Español",
-   "collection": "places",
-   "collectionName": "USA Places",
-   "price": 5
-  },
-  "places/nashville-fr": {
-   "title": "Nashville · Français",
-   "collection": "places",
-   "collectionName": "USA Places",
-   "price": 5
-  },
-  "places/nashville-fil": {
-   "title": "Nashville · Tagalog",
-   "collection": "places",
-   "collectionName": "USA Places",
-   "price": 5
-  },
-  "places/nashville-vi": {
-   "title": "Nashville · Tiếng Việt",
-   "collection": "places",
-   "collectionName": "USA Places",
-   "price": 5
-  },
-  "places/nashville-zh": {
-   "title": "纳什维尔 · 中文",
-   "collection": "places",
-   "collectionName": "USA Places",
-   "price": 5
-  },
-  "places/nashville-ko": {
-   "title": "내슈빌 · 한국어",
-   "collection": "places",
-   "collectionName": "USA Places",
-   "price": 5
-  },
-  "places/nashville-ru": {
-   "title": "Нэшвилл · Русский",
-   "collection": "places",
-   "collectionName": "USA Places",
-   "price": 5
-  },
-  "places/nashville-ar": {
-   "title": "ناشفيل · العربية",
-   "collection": "places",
-   "collectionName": "USA Places",
-   "price": 5
-  },
-  "places/new-orleans-pt": {
-   "title": "Nova orleans · Português",
-   "collection": "places",
-   "collectionName": "USA Places",
-   "price": 5
-  },
-  "places/new-orleans-es": {
-   "title": "Nueva orleans · Español",
-   "collection": "places",
-   "collectionName": "USA Places",
-   "price": 5
-  },
-  "places/new-orleans-fr": {
-   "title": "La nouvelle-orléans · Français",
-   "collection": "places",
-   "collectionName": "USA Places",
-   "price": 5
-  },
-  "places/new-orleans-fil": {
-   "title": "New orleans · Tagalog",
-   "collection": "places",
-   "collectionName": "USA Places",
-   "price": 5
-  },
-  "places/new-orleans-vi": {
-   "title": "New orleans · Tiếng Việt",
-   "collection": "places",
-   "collectionName": "USA Places",
-   "price": 5
-  },
-  "places/new-orleans-zh": {
-   "title": "新奥尔良 · 中文",
-   "collection": "places",
-   "collectionName": "USA Places",
-   "price": 5
-  },
-  "places/new-orleans-ko": {
-   "title": "뉴올리언스 · 한국어",
-   "collection": "places",
-   "collectionName": "USA Places",
-   "price": 5
-  },
-  "places/new-orleans-ru": {
-   "title": "Новый орлеан · Русский",
-   "collection": "places",
-   "collectionName": "USA Places",
-   "price": 5
-  },
-  "places/new-orleans-ar": {
-   "title": "نيو أورلينز · العربية",
-   "collection": "places",
-   "collectionName": "USA Places",
-   "price": 5
-  },
-  "places/miami-beach-pt": {
-   "title": "Miami Beach · Português",
-   "collection": "places",
-   "collectionName": "USA Places",
-   "price": 5
-  },
-  "places/miami-beach-es": {
-   "title": "Miami Beach · Español",
-   "collection": "places",
-   "collectionName": "USA Places",
-   "price": 5
-  },
-  "places/miami-beach-fr": {
-   "title": "Miami Beach · Français",
-   "collection": "places",
-   "collectionName": "USA Places",
-   "price": 5
-  },
-  "places/miami-beach-fil": {
-   "title": "Miami Beach · Tagalog",
-   "collection": "places",
-   "collectionName": "USA Places",
-   "price": 5
-  },
-  "places/miami-beach-vi": {
-   "title": "Miami Beach · Tiếng Việt",
-   "collection": "places",
-   "collectionName": "USA Places",
-   "price": 5
-  },
-  "places/miami-beach-zh": {
-   "title": "迈阿密海滩 · 中文",
-   "collection": "places",
-   "collectionName": "USA Places",
-   "price": 5
-  },
-  "places/miami-beach-ko": {
-   "title": "마이애미 비치 · 한국어",
-   "collection": "places",
-   "collectionName": "USA Places",
-   "price": 5
-  },
-  "places/miami-beach-ru": {
-   "title": "Майами-Бич · Русский",
-   "collection": "places",
-   "collectionName": "USA Places",
-   "price": 5
-  },
-  "places/miami-beach-ar": {
-   "title": "ميامي بيتش · العربية",
-   "collection": "places",
-   "collectionName": "USA Places",
-   "price": 5
-  },
-  "places/seattle-pt": {
-   "title": "Seattle · Português",
-   "collection": "places",
-   "collectionName": "USA Places",
-   "price": 5
-  },
-  "places/seattle-es": {
-   "title": "Seattle · Español",
-   "collection": "places",
-   "collectionName": "USA Places",
-   "price": 5
-  },
-  "places/seattle-fr": {
-   "title": "Seattle · Français",
-   "collection": "places",
-   "collectionName": "USA Places",
-   "price": 5
-  },
-  "places/seattle-fil": {
-   "title": "Seattle · Tagalog",
-   "collection": "places",
-   "collectionName": "USA Places",
-   "price": 5
-  },
-  "places/seattle-vi": {
-   "title": "Seattle · Tiếng Việt",
-   "collection": "places",
-   "collectionName": "USA Places",
-   "price": 5
-  },
-  "places/seattle-zh": {
-   "title": "西雅图 · 中文",
-   "collection": "places",
-   "collectionName": "USA Places",
-   "price": 5
-  },
-  "places/seattle-ko": {
-   "title": "시애틀 · 한국어",
-   "collection": "places",
-   "collectionName": "USA Places",
-   "price": 5
-  },
-  "places/seattle-ru": {
-   "title": "Сиэтл · Русский",
-   "collection": "places",
-   "collectionName": "USA Places",
-   "price": 5
-  },
-  "places/seattle-ar": {
-   "title": "سياتل · العربية",
-   "collection": "places",
-   "collectionName": "USA Places",
-   "price": 5
-  },
-  "places/charleston-pt": {
-   "title": "Charleston · Português",
-   "collection": "places",
-   "collectionName": "USA Places",
-   "price": 5
-  },
-  "places/charleston-es": {
-   "title": "Charleston · Español",
-   "collection": "places",
-   "collectionName": "USA Places",
-   "price": 5
-  },
-  "places/charleston-fr": {
-   "title": "Charleston · Français",
-   "collection": "places",
-   "collectionName": "USA Places",
-   "price": 5
-  },
-  "places/charleston-fil": {
-   "title": "Charleston · Tagalog",
-   "collection": "places",
-   "collectionName": "USA Places",
-   "price": 5
-  },
-  "places/charleston-vi": {
-   "title": "Charleston · Tiếng Việt",
-   "collection": "places",
-   "collectionName": "USA Places",
-   "price": 5
-  },
-  "places/charleston-zh": {
-   "title": "查尔斯顿 · 中文",
-   "collection": "places",
-   "collectionName": "USA Places",
-   "price": 5
-  },
-  "places/charleston-ko": {
-   "title": "찰스턴 · 한국어",
-   "collection": "places",
-   "collectionName": "USA Places",
-   "price": 5
-  },
-  "places/charleston-ru": {
-   "title": "Чарлстон · Русский",
-   "collection": "places",
-   "collectionName": "USA Places",
-   "price": 5
-  },
-  "places/charleston-ar": {
-   "title": "تشارلستون · العربية",
+  "places/big-sur-ar": {
+   "title": "بيغ سور · العربية",
    "collection": "places",
    "collectionName": "USA Places",
    "price": 5
@@ -2442,6 +2184,60 @@
    "collectionName": "USA Places",
    "price": 5
   },
+  "places/cape-cod-pt": {
+   "title": "Cape cod · Português",
+   "collection": "places",
+   "collectionName": "USA Places",
+   "price": 5
+  },
+  "places/cape-cod-es": {
+   "title": "Cabo cod · Español",
+   "collection": "places",
+   "collectionName": "USA Places",
+   "price": 5
+  },
+  "places/cape-cod-fr": {
+   "title": "Cap cod · Français",
+   "collection": "places",
+   "collectionName": "USA Places",
+   "price": 5
+  },
+  "places/cape-cod-fil": {
+   "title": "Cape cod · Tagalog",
+   "collection": "places",
+   "collectionName": "USA Places",
+   "price": 5
+  },
+  "places/cape-cod-vi": {
+   "title": "Cape cod · Tiếng Việt",
+   "collection": "places",
+   "collectionName": "USA Places",
+   "price": 5
+  },
+  "places/cape-cod-zh": {
+   "title": "科德角 · 中文",
+   "collection": "places",
+   "collectionName": "USA Places",
+   "price": 5
+  },
+  "places/cape-cod-ko": {
+   "title": "케이프코드 · 한국어",
+   "collection": "places",
+   "collectionName": "USA Places",
+   "price": 5
+  },
+  "places/cape-cod-ru": {
+   "title": "Кейп-код · Русский",
+   "collection": "places",
+   "collectionName": "USA Places",
+   "price": 5
+  },
+  "places/cape-cod-ar": {
+   "title": "كيب كود · العربية",
+   "collection": "places",
+   "collectionName": "USA Places",
+   "price": 5
+  },
   "places/niagara-falls-pt": {
    "title": "Cataratas do niágara · Português",
    "collection": "places",
@@ -2492,6 +2288,60 @@
   },
   "places/niagara-falls-ar": {
    "title": "شلالات نياغارا · العربية",
+   "collection": "places",
+   "collectionName": "USA Places",
+   "price": 5
+  },
+  "places/cape-canaveral-pt": {
+   "title": "Cabo canaveral · Português",
+   "collection": "places",
+   "collectionName": "USA Places",
+   "price": 5
+  },
+  "places/cape-canaveral-es": {
+   "title": "Cabo cañaveral · Español",
+   "collection": "places",
+   "collectionName": "USA Places",
+   "price": 5
+  },
+  "places/cape-canaveral-fr": {
+   "title": "Cap canaveral · Français",
+   "collection": "places",
+   "collectionName": "USA Places",
+   "price": 5
+  },
+  "places/cape-canaveral-fil": {
+   "title": "Cape canaveral · Tagalog",
+   "collection": "places",
+   "collectionName": "USA Places",
+   "price": 5
+  },
+  "places/cape-canaveral-vi": {
+   "title": "Mũi canaveral · Tiếng Việt",
+   "collection": "places",
+   "collectionName": "USA Places",
+   "price": 5
+  },
+  "places/cape-canaveral-zh": {
+   "title": "卡纳维拉尔角 · 中文",
+   "collection": "places",
+   "collectionName": "USA Places",
+   "price": 5
+  },
+  "places/cape-canaveral-ko": {
+   "title": "케이프커내버럴 · 한국어",
+   "collection": "places",
+   "collectionName": "USA Places",
+   "price": 5
+  },
+  "places/cape-canaveral-ru": {
+   "title": "Мыс канаверал · Русский",
+   "collection": "places",
+   "collectionName": "USA Places",
+   "price": 5
+  },
+  "places/cape-canaveral-ar": {
+   "title": "كيب كانافيرال · العربية",
    "collection": "places",
    "collectionName": "USA Places",
    "price": 5
@@ -2550,6 +2400,60 @@
    "collectionName": "USA Places",
    "price": 5
   },
+  "places/san-antonio-pt": {
+   "title": "San antonio · Português",
+   "collection": "places",
+   "collectionName": "USA Places",
+   "price": 5
+  },
+  "places/san-antonio-es": {
+   "title": "San antonio · Español",
+   "collection": "places",
+   "collectionName": "USA Places",
+   "price": 5
+  },
+  "places/san-antonio-fr": {
+   "title": "San antonio · Français",
+   "collection": "places",
+   "collectionName": "USA Places",
+   "price": 5
+  },
+  "places/san-antonio-fil": {
+   "title": "San antonio · Tagalog",
+   "collection": "places",
+   "collectionName": "USA Places",
+   "price": 5
+  },
+  "places/san-antonio-vi": {
+   "title": "San antonio · Tiếng Việt",
+   "collection": "places",
+   "collectionName": "USA Places",
+   "price": 5
+  },
+  "places/san-antonio-zh": {
+   "title": "圣安东尼奥 · 中文",
+   "collection": "places",
+   "collectionName": "USA Places",
+   "price": 5
+  },
+  "places/san-antonio-ko": {
+   "title": "샌안토니오 · 한국어",
+   "collection": "places",
+   "collectionName": "USA Places",
+   "price": 5
+  },
+  "places/san-antonio-ru": {
+   "title": "Сан-антонио · Русский",
+   "collection": "places",
+   "collectionName": "USA Places",
+   "price": 5
+  },
+  "places/san-antonio-ar": {
+   "title": "سان أنطونيو · العربية",
+   "collection": "places",
+   "collectionName": "USA Places",
+   "price": 5
+  },
   "places/santa-fe-pt": {
    "title": "Santa fé · Português",
    "collection": "places",
@@ -2604,6 +2508,60 @@
    "collectionName": "USA Places",
    "price": 5
   },
+  "places/sedona-pt": {
+   "title": "Sedona · Português",
+   "collection": "places",
+   "collectionName": "USA Places",
+   "price": 5
+  },
+  "places/sedona-es": {
+   "title": "Sedona · Español",
+   "collection": "places",
+   "collectionName": "USA Places",
+   "price": 5
+  },
+  "places/sedona-fr": {
+   "title": "Sedona · Français",
+   "collection": "places",
+   "collectionName": "USA Places",
+   "price": 5
+  },
+  "places/sedona-fil": {
+   "title": "Sedona · Tagalog",
+   "collection": "places",
+   "collectionName": "USA Places",
+   "price": 5
+  },
+  "places/sedona-vi": {
+   "title": "Sedona · Tiếng Việt",
+   "collection": "places",
+   "collectionName": "USA Places",
+   "price": 5
+  },
+  "places/sedona-zh": {
+   "title": "塞多纳 · 中文",
+   "collection": "places",
+   "collectionName": "USA Places",
+   "price": 5
+  },
+  "places/sedona-ko": {
+   "title": "세도나 · 한국어",
+   "collection": "places",
+   "collectionName": "USA Places",
+   "price": 5
+  },
+  "places/sedona-ru": {
+   "title": "Седона · Русский",
+   "collection": "places",
+   "collectionName": "USA Places",
+   "price": 5
+  },
+  "places/sedona-ar": {
+   "title": "سيدونا · العربية",
+   "collection": "places",
+   "collectionName": "USA Places",
+   "price": 5
+  },
   "places/arches-pt": {
    "title": "Arches · Português",
    "collection": "places",
@@ -2654,6 +2612,60 @@
   },
   "places/arches-ar": {
    "title": "آرتشز · العربية",
+   "collection": "places",
+   "collectionName": "USA Places",
+   "price": 5
+  },
+  "places/monument-valley-pt": {
+   "title": "Monument valley · Português",
+   "collection": "places",
+   "collectionName": "USA Places",
+   "price": 5
+  },
+  "places/monument-valley-es": {
+   "title": "Monument valley · Español",
+   "collection": "places",
+   "collectionName": "USA Places",
+   "price": 5
+  },
+  "places/monument-valley-fr": {
+   "title": "Monument valley · Français",
+   "collection": "places",
+   "collectionName": "USA Places",
+   "price": 5
+  },
+  "places/monument-valley-fil": {
+   "title": "Monument valley · Tagalog",
+   "collection": "places",
+   "collectionName": "USA Places",
+   "price": 5
+  },
+  "places/monument-valley-vi": {
+   "title": "Monument valley · Tiếng Việt",
+   "collection": "places",
+   "collectionName": "USA Places",
+   "price": 5
+  },
+  "places/monument-valley-zh": {
+   "title": "纪念碑谷 · 中文",
+   "collection": "places",
+   "collectionName": "USA Places",
+   "price": 5
+  },
+  "places/monument-valley-ko": {
+   "title": "모뉴먼트 밸리 · 한국어",
+   "collection": "places",
+   "collectionName": "USA Places",
+   "price": 5
+  },
+  "places/monument-valley-ru": {
+   "title": "Долина монументов · Русский",
+   "collection": "places",
+   "collectionName": "USA Places",
+   "price": 5
+  },
+  "places/monument-valley-ar": {
+   "title": "وادي النصب · العربية",
    "collection": "places",
    "collectionName": "USA Places",
    "price": 5
@@ -3036,6 +3048,114 @@
    "collectionName": "USA Places",
    "price": 5
   },
+  "places/los-angeles-pt": {
+   "title": "Los angeles · Português",
+   "collection": "places",
+   "collectionName": "USA Places",
+   "price": 5
+  },
+  "places/los-angeles-es": {
+   "title": "Los ángeles · Español",
+   "collection": "places",
+   "collectionName": "USA Places",
+   "price": 5
+  },
+  "places/los-angeles-fr": {
+   "title": "Los angeles · Français",
+   "collection": "places",
+   "collectionName": "USA Places",
+   "price": 5
+  },
+  "places/los-angeles-fil": {
+   "title": "Los angeles · Tagalog",
+   "collection": "places",
+   "collectionName": "USA Places",
+   "price": 5
+  },
+  "places/los-angeles-vi": {
+   "title": "Los angeles · Tiếng Việt",
+   "collection": "places",
+   "collectionName": "USA Places",
+   "price": 5
+  },
+  "places/los-angeles-zh": {
+   "title": "洛杉矶 · 中文",
+   "collection": "places",
+   "collectionName": "USA Places",
+   "price": 5
+  },
+  "places/los-angeles-ko": {
+   "title": "로스앤젤레스 · 한국어",
+   "collection": "places",
+   "collectionName": "USA Places",
+   "price": 5
+  },
+  "places/los-angeles-ru": {
+   "title": "Лос-анджелес · Русский",
+   "collection": "places",
+   "collectionName": "USA Places",
+   "price": 5
+  },
+  "places/los-angeles-ar": {
+   "title": "لوس أنجلوس · العربية",
+   "collection": "places",
+   "collectionName": "USA Places",
+   "price": 5
+  },
+  "places/san-diego-pt": {
+   "title": "San diego · Português",
+   "collection": "places",
+   "collectionName": "USA Places",
+   "price": 5
+  },
+  "places/san-diego-es": {
+   "title": "San diego · Español",
+   "collection": "places",
+   "collectionName": "USA Places",
+   "price": 5
+  },
+  "places/san-diego-fr": {
+   "title": "San diego · Français",
+   "collection": "places",
+   "collectionName": "USA Places",
+   "price": 5
+  },
+  "places/san-diego-fil": {
+   "title": "San diego · Tagalog",
+   "collection": "places",
+   "collectionName": "USA Places",
+   "price": 5
+  },
+  "places/san-diego-vi": {
+   "title": "San diego · Tiếng Việt",
+   "collection": "places",
+   "collectionName": "USA Places",
+   "price": 5
+  },
+  "places/san-diego-zh": {
+   "title": "圣地亚哥 · 中文",
+   "collection": "places",
+   "collectionName": "USA Places",
+   "price": 5
+  },
+  "places/san-diego-ko": {
+   "title": "샌디에이고 · 한국어",
+   "collection": "places",
+   "collectionName": "USA Places",
+   "price": 5
+  },
+  "places/san-diego-ru": {
+   "title": "Сан-диего · Русский",
+   "collection": "places",
+   "collectionName": "USA Places",
+   "price": 5
+  },
+  "places/san-diego-ar": {
+   "title": "سان دييغو · العربية",
+   "collection": "places",
+   "collectionName": "USA Places",
+   "price": 5
+  },
   "places/portland-pt": {
    "title": "Portland · Português",
    "collection": "places",
@@ -3360,332 +3480,884 @@
    "collectionName": "USA Places",
    "price": 5
   },
-  "world/paris": {
+  "places/grand-canyon-classic-pt": {
+   "title": "Grand canyon · Português",
+   "collection": "places",
+   "collectionName": "USA Places",
+   "price": 5
+  },
+  "places/grand-canyon-classic-es": {
+   "title": "Gran cañón · Español",
+   "collection": "places",
+   "collectionName": "USA Places",
+   "price": 5
+  },
+  "places/grand-canyon-classic-fr": {
+   "title": "Grand canyon · Français",
+   "collection": "places",
+   "collectionName": "USA Places",
+   "price": 5
+  },
+  "places/grand-canyon-classic-fil": {
+   "title": "Grand canyon · Tagalog",
+   "collection": "places",
+   "collectionName": "USA Places",
+   "price": 5
+  },
+  "places/grand-canyon-classic-vi": {
+   "title": "Grand canyon · Tiếng Việt",
+   "collection": "places",
+   "collectionName": "USA Places",
+   "price": 5
+  },
+  "places/grand-canyon-classic-zh": {
+   "title": "大峡谷 · 中文",
+   "collection": "places",
+   "collectionName": "USA Places",
+   "price": 5
+  },
+  "places/grand-canyon-classic-ko": {
+   "title": "그랜드캐니언 · 한국어",
+   "collection": "places",
+   "collectionName": "USA Places",
+   "price": 5
+  },
+  "places/grand-canyon-classic-ru": {
+   "title": "Гранд-каньон · Русский",
+   "collection": "places",
+   "collectionName": "USA Places",
+   "price": 5
+  },
+  "places/grand-canyon-classic-ar": {
+   "title": "الأخدود العظيم · العربية",
+   "collection": "places",
+   "collectionName": "USA Places",
+   "price": 5
+  },
+  "places/new-york-classic-pt": {
+   "title": "Nova york · Português",
+   "collection": "places",
+   "collectionName": "USA Places",
+   "price": 5
+  },
+  "places/new-york-classic-es": {
+   "title": "Nueva york · Español",
+   "collection": "places",
+   "collectionName": "USA Places",
+   "price": 5
+  },
+  "places/new-york-classic-fr": {
+   "title": "New york · Français",
+   "collection": "places",
+   "collectionName": "USA Places",
+   "price": 5
+  },
+  "places/new-york-classic-fil": {
+   "title": "New york · Tagalog",
+   "collection": "places",
+   "collectionName": "USA Places",
+   "price": 5
+  },
+  "places/new-york-classic-vi": {
+   "title": "New york · Tiếng Việt",
+   "collection": "places",
+   "collectionName": "USA Places",
+   "price": 5
+  },
+  "places/new-york-classic-zh": {
+   "title": "纽约 · 中文",
+   "collection": "places",
+   "collectionName": "USA Places",
+   "price": 5
+  },
+  "places/new-york-classic-ko": {
+   "title": "뉴욕 · 한국어",
+   "collection": "places",
+   "collectionName": "USA Places",
+   "price": 5
+  },
+  "places/new-york-classic-ru": {
+   "title": "Нью-йорк · Русский",
+   "collection": "places",
+   "collectionName": "USA Places",
+   "price": 5
+  },
+  "places/new-york-classic-ar": {
+   "title": "نيويورك · العربية",
+   "collection": "places",
+   "collectionName": "USA Places",
+   "price": 5
+  },
+  "places/san-francisco-classic-pt": {
+   "title": "São francisco · Português",
+   "collection": "places",
+   "collectionName": "USA Places",
+   "price": 5
+  },
+  "places/san-francisco-classic-es": {
+   "title": "San francisco · Español",
+   "collection": "places",
+   "collectionName": "USA Places",
+   "price": 5
+  },
+  "places/san-francisco-classic-fr": {
+   "title": "San francisco · Français",
+   "collection": "places",
+   "collectionName": "USA Places",
+   "price": 5
+  },
+  "places/san-francisco-classic-fil": {
+   "title": "San francisco · Tagalog",
+   "collection": "places",
+   "collectionName": "USA Places",
+   "price": 5
+  },
+  "places/san-francisco-classic-vi": {
+   "title": "San francisco · Tiếng Việt",
+   "collection": "places",
+   "collectionName": "USA Places",
+   "price": 5
+  },
+  "places/san-francisco-classic-zh": {
+   "title": "旧金山 · 中文",
+   "collection": "places",
+   "collectionName": "USA Places",
+   "price": 5
+  },
+  "places/san-francisco-classic-ko": {
+   "title": "샌프란시스코 · 한국어",
+   "collection": "places",
+   "collectionName": "USA Places",
+   "price": 5
+  },
+  "places/san-francisco-classic-ru": {
+   "title": "Сан-франциско · Русский",
+   "collection": "places",
+   "collectionName": "USA Places",
+   "price": 5
+  },
+  "places/san-francisco-classic-ar": {
+   "title": "سان فرانسيسكو · العربية",
+   "collection": "places",
+   "collectionName": "USA Places",
+   "price": 5
+  },
+  "places/miami-beach-classic-pt": {
+   "title": "Miami beach · Português",
+   "collection": "places",
+   "collectionName": "USA Places",
+   "price": 5
+  },
+  "places/miami-beach-classic-es": {
+   "title": "Miami beach · Español",
+   "collection": "places",
+   "collectionName": "USA Places",
+   "price": 5
+  },
+  "places/miami-beach-classic-fr": {
+   "title": "Miami beach · Français",
+   "collection": "places",
+   "collectionName": "USA Places",
+   "price": 5
+  },
+  "places/miami-beach-classic-fil": {
+   "title": "Miami beach · Tagalog",
+   "collection": "places",
+   "collectionName": "USA Places",
+   "price": 5
+  },
+  "places/miami-beach-classic-vi": {
+   "title": "Miami beach · Tiếng Việt",
+   "collection": "places",
+   "collectionName": "USA Places",
+   "price": 5
+  },
+  "places/miami-beach-classic-zh": {
+   "title": "迈阿密海滩 · 中文",
+   "collection": "places",
+   "collectionName": "USA Places",
+   "price": 5
+  },
+  "places/miami-beach-classic-ko": {
+   "title": "마이애미 비치 · 한국어",
+   "collection": "places",
+   "collectionName": "USA Places",
+   "price": 5
+  },
+  "places/miami-beach-classic-ru": {
+   "title": "Майами-бич · Русский",
+   "collection": "places",
+   "collectionName": "USA Places",
+   "price": 5
+  },
+  "places/miami-beach-classic-ar": {
+   "title": "ميامي بيتش · العربية",
+   "collection": "places",
+   "collectionName": "USA Places",
+   "price": 5
+  },
+  "world/paris-poster": {
    "title": "Paris",
    "collection": "world",
    "collectionName": "World Places",
    "price": 5
   },
-  "world/santorini": {
+  "world/santorini-poster": {
    "title": "Santorini",
    "collection": "world",
    "collectionName": "World Places",
    "price": 5
   },
-  "world/japan": {
+  "world/japan-poster": {
    "title": "Japan",
    "collection": "world",
    "collectionName": "World Places",
    "price": 5
   },
-  "world/kyoto": {
+  "world/kyoto-poster": {
    "title": "Kyoto",
    "collection": "world",
    "collectionName": "World Places",
    "price": 5
   },
-  "world/rio-de-janeiro": {
+  "world/rio-de-janeiro-poster": {
    "title": "Rio de Janeiro",
    "collection": "world",
    "collectionName": "World Places",
    "price": 5
   },
-  "world/iceland": {
+  "world/iceland-poster": {
    "title": "Iceland",
    "collection": "world",
    "collectionName": "World Places",
    "price": 5
   },
-  "world/florence": {
+  "world/florence-poster": {
    "title": "Florence",
    "collection": "world",
    "collectionName": "World Places",
    "price": 5
   },
-  "world/petra": {
+  "world/petra-poster": {
    "title": "Petra",
    "collection": "world",
    "collectionName": "World Places",
    "price": 5
   },
-  "world/budapest": {
+  "world/budapest-poster": {
    "title": "Budapest",
    "collection": "world",
    "collectionName": "World Places",
    "price": 5
   },
-  "world/london": {
+  "world/london-poster": {
    "title": "London",
    "collection": "world",
    "collectionName": "World Places",
    "price": 5
   },
-  "world/machu-picchu": {
+  "world/machu-picchu-poster": {
    "title": "Machu Picchu",
    "collection": "world",
    "collectionName": "World Places",
    "price": 5
   },
-  "world/venice": {
+  "world/venice-poster": {
    "title": "Venice",
    "collection": "world",
    "collectionName": "World Places",
    "price": 5
   },
-  "world/amsterdam": {
+  "world/amsterdam-poster": {
    "title": "Amsterdam",
    "collection": "world",
    "collectionName": "World Places",
    "price": 5
   },
-  "world/quebec-city": {
+  "world/quebec-city-poster": {
    "title": "Québec City",
    "collection": "world",
    "collectionName": "World Places",
    "price": 5
   },
-  "world/edinburgh": {
+  "world/edinburgh-poster": {
    "title": "Edinburgh",
    "collection": "world",
    "collectionName": "World Places",
    "price": 5
   },
-  "world/ha-long-bay": {
+  "world/ha-long-bay-poster": {
    "title": "Ha Long Bay",
    "collection": "world",
    "collectionName": "World Places",
    "price": 5
   },
-  "world/rome": {
+  "world/rome-poster": {
    "title": "Rome",
    "collection": "world",
    "collectionName": "World Places",
    "price": 5
   },
-  "world/marrakech": {
+  "world/marrakech-poster": {
    "title": "Marrakech",
    "collection": "world",
    "collectionName": "World Places",
    "price": 5
   },
-  "world/swiss-alps": {
+  "world/swiss-alps-poster": {
    "title": "Swiss Alps",
    "collection": "world",
    "collectionName": "World Places",
    "price": 5
   },
-  "world/bora-bora": {
+  "world/bora-bora-poster": {
    "title": "Bora Bora",
    "collection": "world",
    "collectionName": "World Places",
    "price": 5
   },
-  "world/sydney": {
+  "world/sydney-poster": {
    "title": "Sydney",
    "collection": "world",
    "collectionName": "World Places",
    "price": 5
   },
-  "world/cartagena": {
+  "world/cartagena-poster": {
    "title": "Cartagena",
    "collection": "world",
    "collectionName": "World Places",
    "price": 5
   },
-  "world/cinque-terre": {
+  "world/cinque-terre-poster": {
    "title": "Cinque Terre",
    "collection": "world",
    "collectionName": "World Places",
    "price": 5
   },
-  "world/hong-kong": {
+  "world/hong-kong-poster": {
    "title": "Hong Kong",
    "collection": "world",
    "collectionName": "World Places",
    "price": 5
   },
-  "world/berlin": {
+  "world/berlin-poster": {
    "title": "Berlin",
    "collection": "world",
    "collectionName": "World Places",
    "price": 5
   },
-  "world/chichen-itza": {
+  "world/chichen-itza-poster": {
    "title": "Chichén Itzá",
    "collection": "world",
    "collectionName": "World Places",
    "price": 5
   },
-  "world/lisbon": {
+  "world/lisbon-poster": {
    "title": "Lisbon",
    "collection": "world",
    "collectionName": "World Places",
    "price": 5
   },
-  "world/istanbul": {
+  "world/istanbul-poster": {
    "title": "Istanbul",
    "collection": "world",
    "collectionName": "World Places",
    "price": 5
   },
-  "world/patagonia": {
+  "world/patagonia-poster": {
    "title": "Patagonia",
    "collection": "world",
    "collectionName": "World Places",
    "price": 5
   },
-  "world/prague": {
+  "world/prague-poster": {
    "title": "Prague",
    "collection": "world",
    "collectionName": "World Places",
    "price": 5
   },
-  "world/bangkok": {
+  "world/bangkok-poster": {
    "title": "Bangkok",
    "collection": "world",
    "collectionName": "World Places",
    "price": 5
   },
-  "world/amalfi-coast": {
+  "world/amalfi-coast-poster": {
    "title": "Amalfi Coast",
    "collection": "world",
    "collectionName": "World Places",
    "price": 5
   },
-  "world/havana": {
+  "world/havana-poster": {
    "title": "Havana",
    "collection": "world",
    "collectionName": "World Places",
    "price": 5
   },
-  "world/provence": {
+  "world/provence-poster": {
    "title": "Provence",
    "collection": "world",
    "collectionName": "World Places",
    "price": 5
   },
-  "world/seoul": {
+  "world/seoul-poster": {
    "title": "Seoul",
    "collection": "world",
    "collectionName": "World Places",
    "price": 5
   },
-  "world/cairo": {
+  "world/cairo-poster": {
    "title": "Cairo",
    "collection": "world",
    "collectionName": "World Places",
    "price": 5
   },
-  "world/milford-sound": {
+  "world/milford-sound-poster": {
    "title": "Milford Sound",
    "collection": "world",
    "collectionName": "World Places",
    "price": 5
   },
-  "world/dublin": {
+  "world/dublin-poster": {
    "title": "Dublin",
    "collection": "world",
    "collectionName": "World Places",
    "price": 5
   },
-  "world/taj-mahal": {
+  "world/taj-mahal-poster": {
    "title": "Taj Mahal",
    "collection": "world",
    "collectionName": "World Places",
    "price": 5
   },
-  "world/athens": {
+  "world/athens-poster": {
    "title": "Athens",
    "collection": "world",
    "collectionName": "World Places",
    "price": 5
   },
-  "world/buenos-aires": {
+  "world/buenos-aires-poster": {
    "title": "Buenos Aires",
    "collection": "world",
    "collectionName": "World Places",
    "price": 5
   },
-  "world/norway": {
+  "world/norway-poster": {
    "title": "Norway",
    "collection": "world",
    "collectionName": "World Places",
    "price": 5
   },
-  "world/cape-town": {
+  "world/cape-town-poster": {
    "title": "Cape Town",
    "collection": "world",
    "collectionName": "World Places",
    "price": 5
   },
-  "world/porto": {
+  "world/porto-poster": {
    "title": "Porto",
    "collection": "world",
    "collectionName": "World Places",
    "price": 5
   },
-  "world/banff": {
+  "world/banff-poster": {
    "title": "Banff",
    "collection": "world",
    "collectionName": "World Places",
    "price": 5
   },
-  "world/barcelona": {
+  "world/barcelona-poster": {
    "title": "Barcelona",
    "collection": "world",
    "collectionName": "World Places",
    "price": 5
   },
-  "world/great-wall": {
+  "world/great-wall-poster": {
    "title": "Great Wall",
    "collection": "world",
    "collectionName": "World Places",
    "price": 5
   },
-  "world/mykonos": {
+  "world/mykonos-poster": {
    "title": "Mykonos",
    "collection": "world",
    "collectionName": "World Places",
    "price": 5
   },
-  "world/pisa": {
+  "world/pisa-poster": {
    "title": "Pisa",
    "collection": "world",
    "collectionName": "World Places",
    "price": 5
   },
-  "world/tokyo": {
+  "world/tokyo-poster": {
    "title": "Tokyo",
    "collection": "world",
    "collectionName": "World Places",
    "price": 5
   },
-  "world/dubrovnik": {
+  "world/dubrovnik-poster": {
    "title": "Dubrovnik",
    "collection": "world",
    "collectionName": "World Places",
    "price": 5
   },
-  "world/cancun": {
+  "world/cancun-poster": {
    "title": "Cancún",
    "collection": "world",
    "collectionName": "World Places",
    "price": 5
   },
-  "world/vienna": {
+  "world/vienna-poster": {
    "title": "Vienna",
    "collection": "world",
    "collectionName": "World Places",
    "price": 5
   },
-  "world/bali": {
+  "world/bali-poster": {
    "title": "Bali",
    "collection": "world",
    "collectionName": "World Places",
    "price": 5
   },
-  "world/dubai": {
+  "world/dubai-poster": {
    "title": "Dubai",
+   "collection": "world",
+   "collectionName": "World Places",
+   "price": 5
+  },
+  "world/singapore-poster": {
+   "title": "Singapore",
+   "collection": "world",
+   "collectionName": "World Places",
+   "price": 5
+  },
+  "world/paris": {
+   "title": "Paris Retro",
+   "collection": "world",
+   "collectionName": "World Places",
+   "price": 5
+  },
+  "world/santorini": {
+   "title": "Santorini Retro",
+   "collection": "world",
+   "collectionName": "World Places",
+   "price": 5
+  },
+  "world/japan": {
+   "title": "Japan Retro",
+   "collection": "world",
+   "collectionName": "World Places",
+   "price": 5
+  },
+  "world/kyoto": {
+   "title": "Kyoto Retro",
+   "collection": "world",
+   "collectionName": "World Places",
+   "price": 5
+  },
+  "world/rio-de-janeiro": {
+   "title": "Rio de Janeiro Retro",
+   "collection": "world",
+   "collectionName": "World Places",
+   "price": 5
+  },
+  "world/iceland": {
+   "title": "Iceland Retro",
+   "collection": "world",
+   "collectionName": "World Places",
+   "price": 5
+  },
+  "world/florence": {
+   "title": "Florence Retro",
+   "collection": "world",
+   "collectionName": "World Places",
+   "price": 5
+  },
+  "world/petra": {
+   "title": "Petra Retro",
+   "collection": "world",
+   "collectionName": "World Places",
+   "price": 5
+  },
+  "world/budapest": {
+   "title": "Budapest Retro",
+   "collection": "world",
+   "collectionName": "World Places",
+   "price": 5
+  },
+  "world/london": {
+   "title": "London Retro",
+   "collection": "world",
+   "collectionName": "World Places",
+   "price": 5
+  },
+  "world/machu-picchu": {
+   "title": "Machu Picchu Retro",
+   "collection": "world",
+   "collectionName": "World Places",
+   "price": 5
+  },
+  "world/venice": {
+   "title": "Venice Retro",
+   "collection": "world",
+   "collectionName": "World Places",
+   "price": 5
+  },
+  "world/amsterdam": {
+   "title": "Amsterdam Retro",
+   "collection": "world",
+   "collectionName": "World Places",
+   "price": 5
+  },
+  "world/quebec-city": {
+   "title": "Québec City Retro",
+   "collection": "world",
+   "collectionName": "World Places",
+   "price": 5
+  },
+  "world/edinburgh": {
+   "title": "Edinburgh Retro",
+   "collection": "world",
+   "collectionName": "World Places",
+   "price": 5
+  },
+  "world/ha-long-bay": {
+   "title": "Ha Long Bay Retro",
+   "collection": "world",
+   "collectionName": "World Places",
+   "price": 5
+  },
+  "world/rome": {
+   "title": "Rome Retro",
+   "collection": "world",
+   "collectionName": "World Places",
+   "price": 5
+  },
+  "world/marrakech": {
+   "title": "Marrakech Retro",
+   "collection": "world",
+   "collectionName": "World Places",
+   "price": 5
+  },
+  "world/swiss-alps": {
+   "title": "Swiss Alps Retro",
+   "collection": "world",
+   "collectionName": "World Places",
+   "price": 5
+  },
+  "world/bora-bora": {
+   "title": "Bora Bora Retro",
+   "collection": "world",
+   "collectionName": "World Places",
+   "price": 5
+  },
+  "world/sydney": {
+   "title": "Sydney Retro",
+   "collection": "world",
+   "collectionName": "World Places",
+   "price": 5
+  },
+  "world/cartagena": {
+   "title": "Cartagena Retro",
+   "collection": "world",
+   "collectionName": "World Places",
+   "price": 5
+  },
+  "world/cinque-terre": {
+   "title": "Cinque Terre Retro",
+   "collection": "world",
+   "collectionName": "World Places",
+   "price": 5
+  },
+  "world/hong-kong": {
+   "title": "Hong Kong Retro",
+   "collection": "world",
+   "collectionName": "World Places",
+   "price": 5
+  },
+  "world/berlin": {
+   "title": "Berlin Retro",
+   "collection": "world",
+   "collectionName": "World Places",
+   "price": 5
+  },
+  "world/chichen-itza": {
+   "title": "Chichén Itzá Retro",
+   "collection": "world",
+   "collectionName": "World Places",
+   "price": 5
+  },
+  "world/lisbon": {
+   "title": "Lisbon Retro",
+   "collection": "world",
+   "collectionName": "World Places",
+   "price": 5
+  },
+  "world/istanbul": {
+   "title": "Istanbul Retro",
+   "collection": "world",
+   "collectionName": "World Places",
+   "price": 5
+  },
+  "world/patagonia": {
+   "title": "Patagonia Retro",
+   "collection": "world",
+   "collectionName": "World Places",
+   "price": 5
+  },
+  "world/prague": {
+   "title": "Prague Retro",
+   "collection": "world",
+   "collectionName": "World Places",
+   "price": 5
+  },
+  "world/bangkok": {
+   "title": "Bangkok Retro",
+   "collection": "world",
+   "collectionName": "World Places",
+   "price": 5
+  },
+  "world/amalfi-coast": {
+   "title": "Amalfi Coast Retro",
+   "collection": "world",
+   "collectionName": "World Places",
+   "price": 5
+  },
+  "world/havana": {
+   "title": "Havana Retro",
+   "collection": "world",
+   "collectionName": "World Places",
+   "price": 5
+  },
+  "world/provence": {
+   "title": "Provence Retro",
+   "collection": "world",
+   "collectionName": "World Places",
+   "price": 5
+  },
+  "world/seoul": {
+   "title": "Seoul Retro",
+   "collection": "world",
+   "collectionName": "World Places",
+   "price": 5
+  },
+  "world/cairo": {
+   "title": "Cairo Retro",
+   "collection": "world",
+   "collectionName": "World Places",
+   "price": 5
+  },
+  "world/milford-sound": {
+   "title": "Milford Sound Retro",
+   "collection": "world",
+   "collectionName": "World Places",
+   "price": 5
+  },
+  "world/dublin": {
+   "title": "Dublin Retro",
+   "collection": "world",
+   "collectionName": "World Places",
+   "price": 5
+  },
+  "world/taj-mahal": {
+   "title": "Taj Mahal Retro",
+   "collection": "world",
+   "collectionName": "World Places",
+   "price": 5
+  },
+  "world/athens": {
+   "title": "Athens Retro",
+   "collection": "world",
+   "collectionName": "World Places",
+   "price": 5
+  },
+  "world/buenos-aires": {
+   "title": "Buenos Aires Retro",
+   "collection": "world",
+   "collectionName": "World Places",
+   "price": 5
+  },
+  "world/norway": {
+   "title": "Norway Retro",
+   "collection": "world",
+   "collectionName": "World Places",
+   "price": 5
+  },
+  "world/cape-town": {
+   "title": "Cape Town Retro",
+   "collection": "world",
+   "collectionName": "World Places",
+   "price": 5
+  },
+  "world/porto": {
+   "title": "Porto Retro",
+   "collection": "world",
+   "collectionName": "World Places",
+   "price": 5
+  },
+  "world/banff": {
+   "title": "Banff Retro",
+   "collection": "world",
+   "collectionName": "World Places",
+   "price": 5
+  },
+  "world/barcelona": {
+   "title": "Barcelona Retro",
+   "collection": "world",
+   "collectionName": "World Places",
+   "price": 5
+  },
+  "world/great-wall": {
+   "title": "Great Wall Retro",
+   "collection": "world",
+   "collectionName": "World Places",
+   "price": 5
+  },
+  "world/mykonos": {
+   "title": "Mykonos Retro",
+   "collection": "world",
+   "collectionName": "World Places",
+   "price": 5
+  },
+  "world/pisa": {
+   "title": "Pisa Retro",
+   "collection": "world",
+   "collectionName": "World Places",
+   "price": 5
+  },
+  "world/tokyo": {
+   "title": "Tokyo Retro",
+   "collection": "world",
+   "collectionName": "World Places",
+   "price": 5
+  },
+  "world/dubrovnik": {
+   "title": "Dubrovnik Retro",
+   "collection": "world",
+   "collectionName": "World Places",
+   "price": 5
+  },
+  "world/cancun": {
+   "title": "Cancún Retro",
+   "collection": "world",
+   "collectionName": "World Places",
+   "price": 5
+  },
+  "world/vienna": {
+   "title": "Vienna Retro",
+   "collection": "world",
+   "collectionName": "World Places",
+   "price": 5
+  },
+  "world/bali": {
+   "title": "Bali Retro",
+   "collection": "world",
+   "collectionName": "World Places",
+   "price": 5
+  },
+  "world/dubai": {
+   "title": "Dubai Retro",
    "collection": "world",
    "collectionName": "World Places",
    "price": 5
@@ -3750,114 +4422,6 @@
    "collectionName": "World Places",
    "price": 5
   },
-  "world/japan-pt": {
-   "title": "Japão · Português",
-   "collection": "world",
-   "collectionName": "World Places",
-   "price": 5
-  },
-  "world/japan-es": {
-   "title": "Japón · Español",
-   "collection": "world",
-   "collectionName": "World Places",
-   "price": 5
-  },
-  "world/japan-fr": {
-   "title": "Japon · Français",
-   "collection": "world",
-   "collectionName": "World Places",
-   "price": 5
-  },
-  "world/japan-fil": {
-   "title": "Hapon · Tagalog",
-   "collection": "world",
-   "collectionName": "World Places",
-   "price": 5
-  },
-  "world/japan-vi": {
-   "title": "Nhật bản · Tiếng Việt",
-   "collection": "world",
-   "collectionName": "World Places",
-   "price": 5
-  },
-  "world/japan-zh": {
-   "title": "日本 · 中文",
-   "collection": "world",
-   "collectionName": "World Places",
-   "price": 5
-  },
-  "world/japan-ko": {
-   "title": "일본 · 한국어",
-   "collection": "world",
-   "collectionName": "World Places",
-   "price": 5
-  },
-  "world/japan-ru": {
-   "title": "Япония · Русский",
-   "collection": "world",
-   "collectionName": "World Places",
-   "price": 5
-  },
-  "world/japan-ar": {
-   "title": "اليابان · العربية",
-   "collection": "world",
-   "collectionName": "World Places",
-   "price": 5
-  },
-  "world/rio-de-janeiro-pt": {
-   "title": "Rio de janeiro · Português",
-   "collection": "world",
-   "collectionName": "World Places",
-   "price": 5
-  },
-  "world/rio-de-janeiro-es": {
-   "title": "Río de janeiro · Español",
-   "collection": "world",
-   "collectionName": "World Places",
-   "price": 5
-  },
-  "world/rio-de-janeiro-fr": {
-   "title": "Rio de janeiro · Français",
-   "collection": "world",
-   "collectionName": "World Places",
-   "price": 5
-  },
-  "world/rio-de-janeiro-fil": {
-   "title": "Rio de janeiro · Tagalog",
-   "collection": "world",
-   "collectionName": "World Places",
-   "price": 5
-  },
-  "world/rio-de-janeiro-vi": {
-   "title": "Rio de janeiro · Tiếng Việt",
-   "collection": "world",
-   "collectionName": "World Places",
-   "price": 5
-  },
-  "world/rio-de-janeiro-zh": {
-   "title": "里约热内卢 · 中文",
-   "collection": "world",
-   "collectionName": "World Places",
-   "price": 5
-  },
-  "world/rio-de-janeiro-ko": {
-   "title": "리우데자네이루 · 한국어",
-   "collection": "world",
-   "collectionName": "World Places",
-   "price": 5
-  },
-  "world/rio-de-janeiro-ru": {
-   "title": "Рио-де-жанейро · Русский",
-   "collection": "world",
-   "collectionName": "World Places",
-   "price": 5
-  },
-  "world/rio-de-janeiro-ar": {
-   "title": "ريو دي جانيرو · العربية",
-   "collection": "world",
-   "collectionName": "World Places",
-   "price": 5
-  },
   "world/santorini-pt": {
    "title": "Santorini · Português",
    "collection": "world",
@@ -3908,6 +4472,60 @@
   },
   "world/santorini-ar": {
    "title": "سانتوريني · العربية",
+   "collection": "world",
+   "collectionName": "World Places",
+   "price": 5
+  },
+  "world/japan-pt": {
+   "title": "Japão · Português",
+   "collection": "world",
+   "collectionName": "World Places",
+   "price": 5
+  },
+  "world/japan-es": {
+   "title": "Japón · Español",
+   "collection": "world",
+   "collectionName": "World Places",
+   "price": 5
+  },
+  "world/japan-fr": {
+   "title": "Japon · Français",
+   "collection": "world",
+   "collectionName": "World Places",
+   "price": 5
+  },
+  "world/japan-fil": {
+   "title": "Hapon · Tagalog",
+   "collection": "world",
+   "collectionName": "World Places",
+   "price": 5
+  },
+  "world/japan-vi": {
+   "title": "Nhật bản · Tiếng Việt",
+   "collection": "world",
+   "collectionName": "World Places",
+   "price": 5
+  },
+  "world/japan-zh": {
+   "title": "日本 · 中文",
+   "collection": "world",
+   "collectionName": "World Places",
+   "price": 5
+  },
+  "world/japan-ko": {
+   "title": "일본 · 한국어",
+   "collection": "world",
+   "collectionName": "World Places",
+   "price": 5
+  },
+  "world/japan-ru": {
+   "title": "Япония · Русский",
+   "collection": "world",
+   "collectionName": "World Places",
+   "price": 5
+  },
+  "world/japan-ar": {
+   "title": "اليابان · العربية",
    "collection": "world",
    "collectionName": "World Places",
    "price": 5
@@ -3966,110 +4584,110 @@
    "collectionName": "World Places",
    "price": 5
   },
-  "world/venice-pt": {
-   "title": "Veneza · Português",
+  "world/rio-de-janeiro-pt": {
+   "title": "Rio de janeiro · Português",
    "collection": "world",
    "collectionName": "World Places",
    "price": 5
   },
-  "world/venice-es": {
-   "title": "Venecia · Español",
+  "world/rio-de-janeiro-es": {
+   "title": "Río de janeiro · Español",
    "collection": "world",
    "collectionName": "World Places",
    "price": 5
   },
-  "world/venice-fr": {
-   "title": "Venise · Français",
+  "world/rio-de-janeiro-fr": {
+   "title": "Rio de janeiro · Français",
    "collection": "world",
    "collectionName": "World Places",
    "price": 5
   },
-  "world/venice-fil": {
-   "title": "Venice · Tagalog",
+  "world/rio-de-janeiro-fil": {
+   "title": "Rio de janeiro · Tagalog",
    "collection": "world",
    "collectionName": "World Places",
    "price": 5
   },
-  "world/venice-vi": {
-   "title": "Venice · Tiếng Việt",
+  "world/rio-de-janeiro-vi": {
+   "title": "Rio de janeiro · Tiếng Việt",
    "collection": "world",
    "collectionName": "World Places",
    "price": 5
   },
-  "world/venice-zh": {
-   "title": "威尼斯 · 中文",
+  "world/rio-de-janeiro-zh": {
+   "title": "里约热内卢 · 中文",
    "collection": "world",
    "collectionName": "World Places",
    "price": 5
   },
-  "world/venice-ko": {
-   "title": "베네치아 · 한국어",
+  "world/rio-de-janeiro-ko": {
+   "title": "리우데자네이루 · 한국어",
    "collection": "world",
    "collectionName": "World Places",
    "price": 5
   },
-  "world/venice-ru": {
-   "title": "Венеция · Русский",
+  "world/rio-de-janeiro-ru": {
+   "title": "Рио-де-жанейро · Русский",
    "collection": "world",
    "collectionName": "World Places",
    "price": 5
   },
-  "world/venice-ar": {
-   "title": "البندقية · العربية",
+  "world/rio-de-janeiro-ar": {
+   "title": "ريو دي جانيرو · العربية",
    "collection": "world",
    "collectionName": "World Places",
    "price": 5
   },
-  "world/machu-picchu-pt": {
-   "title": "Machu picchu · Português",
+  "world/iceland-pt": {
+   "title": "Islândia · Português",
    "collection": "world",
    "collectionName": "World Places",
    "price": 5
   },
-  "world/machu-picchu-es": {
-   "title": "Machu picchu · Español",
+  "world/iceland-es": {
+   "title": "Islandia · Español",
    "collection": "world",
    "collectionName": "World Places",
    "price": 5
   },
-  "world/machu-picchu-fr": {
-   "title": "Machu picchu · Français",
+  "world/iceland-fr": {
+   "title": "Islande · Français",
    "collection": "world",
    "collectionName": "World Places",
    "price": 5
   },
-  "world/machu-picchu-fil": {
-   "title": "Machu picchu · Tagalog",
+  "world/iceland-fil": {
+   "title": "Iceland · Tagalog",
    "collection": "world",
    "collectionName": "World Places",
    "price": 5
   },
-  "world/machu-picchu-vi": {
-   "title": "Machu picchu · Tiếng Việt",
+  "world/iceland-vi": {
+   "title": "Iceland · Tiếng Việt",
    "collection": "world",
    "collectionName": "World Places",
    "price": 5
   },
-  "world/machu-picchu-zh": {
-   "title": "马丘比丘 · 中文",
+  "world/iceland-zh": {
+   "title": "冰岛 · 中文",
    "collection": "world",
    "collectionName": "World Places",
    "price": 5
   },
-  "world/machu-picchu-ko": {
-   "title": "마추픽추 · 한국어",
+  "world/iceland-ko": {
+   "title": "아이슬란드 · 한국어",
    "collection": "world",
    "collectionName": "World Places",
    "price": 5
   },
-  "world/machu-picchu-ru": {
-   "title": "Мачу-пикчу · Русский",
+  "world/iceland-ru": {
+   "title": "Исландия · Русский",
    "collection": "world",
    "collectionName": "World Places",
    "price": 5
   },
-  "world/machu-picchu-ar": {
-   "title": "ماتشو بيتشو · العربية",
+  "world/iceland-ar": {
+   "title": "آيسلندا · العربية",
    "collection": "world",
    "collectionName": "World Places",
    "price": 5
@@ -4124,222 +4742,6 @@
   },
   "world/florence-ar": {
    "title": "فلورنسا · العربية",
-   "collection": "world",
-   "collectionName": "World Places",
-   "price": 5
-  },
-  "world/rio-classic-pt": {
-   "title": "Rio de janeiro · Português",
-   "collection": "world",
-   "collectionName": "World Places",
-   "price": 5
-  },
-  "world/rio-classic-es": {
-   "title": "Río de janeiro · Español",
-   "collection": "world",
-   "collectionName": "World Places",
-   "price": 5
-  },
-  "world/rio-classic-fr": {
-   "title": "Rio de janeiro · Français",
-   "collection": "world",
-   "collectionName": "World Places",
-   "price": 5
-  },
-  "world/rio-classic-fil": {
-   "title": "Rio de janeiro · Tagalog",
-   "collection": "world",
-   "collectionName": "World Places",
-   "price": 5
-  },
-  "world/rio-classic-vi": {
-   "title": "Rio de janeiro · Tiếng Việt",
-   "collection": "world",
-   "collectionName": "World Places",
-   "price": 5
-  },
-  "world/rio-classic-zh": {
-   "title": "里约热内卢 · 中文",
-   "collection": "world",
-   "collectionName": "World Places",
-   "price": 5
-  },
-  "world/rio-classic-ko": {
-   "title": "리우데자네이루 · 한국어",
-   "collection": "world",
-   "collectionName": "World Places",
-   "price": 5
-  },
-  "world/rio-classic-ru": {
-   "title": "Рио-де-жанейро · Русский",
-   "collection": "world",
-   "collectionName": "World Places",
-   "price": 5
-  },
-  "world/rio-classic-ar": {
-   "title": "ريو دي جانيرو · العربية",
-   "collection": "world",
-   "collectionName": "World Places",
-   "price": 5
-  },
-  "world/amsterdam-pt": {
-   "title": "Amsterdã · Português",
-   "collection": "world",
-   "collectionName": "World Places",
-   "price": 5
-  },
-  "world/amsterdam-es": {
-   "title": "Ámsterdam · Español",
-   "collection": "world",
-   "collectionName": "World Places",
-   "price": 5
-  },
-  "world/amsterdam-fr": {
-   "title": "Amsterdam · Français",
-   "collection": "world",
-   "collectionName": "World Places",
-   "price": 5
-  },
-  "world/amsterdam-fil": {
-   "title": "Amsterdam · Tagalog",
-   "collection": "world",
-   "collectionName": "World Places",
-   "price": 5
-  },
-  "world/amsterdam-vi": {
-   "title": "Amsterdam · Tiếng Việt",
-   "collection": "world",
-   "collectionName": "World Places",
-   "price": 5
-  },
-  "world/amsterdam-zh": {
-   "title": "阿姆斯特丹 · 中文",
-   "collection": "world",
-   "collectionName": "World Places",
-   "price": 5
-  },
-  "world/amsterdam-ko": {
-   "title": "암스테르담 · 한국어",
-   "collection": "world",
-   "collectionName": "World Places",
-   "price": 5
-  },
-  "world/amsterdam-ru": {
-   "title": "Амстердам · Русский",
-   "collection": "world",
-   "collectionName": "World Places",
-   "price": 5
-  },
-  "world/amsterdam-ar": {
-   "title": "أمستردام · العربية",
-   "collection": "world",
-   "collectionName": "World Places",
-   "price": 5
-  },
-  "world/lisbon-pt": {
-   "title": "Lisboa · Português",
-   "collection": "world",
-   "collectionName": "World Places",
-   "price": 5
-  },
-  "world/lisbon-es": {
-   "title": "Lisboa · Español",
-   "collection": "world",
-   "collectionName": "World Places",
-   "price": 5
-  },
-  "world/lisbon-fr": {
-   "title": "Lisbonne · Français",
-   "collection": "world",
-   "collectionName": "World Places",
-   "price": 5
-  },
-  "world/lisbon-fil": {
-   "title": "Lisbon · Tagalog",
-   "collection": "world",
-   "collectionName": "World Places",
-   "price": 5
-  },
-  "world/lisbon-vi": {
-   "title": "Lisbon · Tiếng Việt",
-   "collection": "world",
-   "collectionName": "World Places",
-   "price": 5
-  },
-  "world/lisbon-zh": {
-   "title": "里斯本 · 中文",
-   "collection": "world",
-   "collectionName": "World Places",
-   "price": 5
-  },
-  "world/lisbon-ko": {
-   "title": "리스본 · 한국어",
-   "collection": "world",
-   "collectionName": "World Places",
-   "price": 5
-  },
-  "world/lisbon-ru": {
-   "title": "Лиссабон · Русский",
-   "collection": "world",
-   "collectionName": "World Places",
-   "price": 5
-  },
-  "world/lisbon-ar": {
-   "title": "لشبونة · العربية",
-   "collection": "world",
-   "collectionName": "World Places",
-   "price": 5
-  },
-  "world/barcelona-pt": {
-   "title": "Barcelona · Português",
-   "collection": "world",
-   "collectionName": "World Places",
-   "price": 5
-  },
-  "world/barcelona-es": {
-   "title": "Barcelona · Español",
-   "collection": "world",
-   "collectionName": "World Places",
-   "price": 5
-  },
-  "world/barcelona-fr": {
-   "title": "Barcelone · Français",
-   "collection": "world",
-   "collectionName": "World Places",
-   "price": 5
-  },
-  "world/barcelona-fil": {
-   "title": "Barcelona · Tagalog",
-   "collection": "world",
-   "collectionName": "World Places",
-   "price": 5
-  },
-  "world/barcelona-vi": {
-   "title": "Barcelona · Tiếng Việt",
-   "collection": "world",
-   "collectionName": "World Places",
-   "price": 5
-  },
-  "world/barcelona-zh": {
-   "title": "巴塞罗那 · 中文",
-   "collection": "world",
-   "collectionName": "World Places",
-   "price": 5
-  },
-  "world/barcelona-ko": {
-   "title": "바르셀로나 · 한국어",
-   "collection": "world",
-   "collectionName": "World Places",
-   "price": 5
-  },
-  "world/barcelona-ru": {
-   "title": "Барселона · Русский",
-   "collection": "world",
-   "collectionName": "World Places",
-   "price": 5
-  },
-  "world/barcelona-ar": {
-   "title": "برشلونة · العربية",
    "collection": "world",
    "collectionName": "World Places",
    "price": 5
@@ -4452,492 +4854,6 @@
    "collectionName": "World Places",
    "price": 5
   },
-  "world/marrakech-pt": {
-   "title": "Marrakech · Português",
-   "collection": "world",
-   "collectionName": "World Places",
-   "price": 5
-  },
-  "world/marrakech-es": {
-   "title": "Marrakech · Español",
-   "collection": "world",
-   "collectionName": "World Places",
-   "price": 5
-  },
-  "world/marrakech-fr": {
-   "title": "Marrakech · Français",
-   "collection": "world",
-   "collectionName": "World Places",
-   "price": 5
-  },
-  "world/marrakech-fil": {
-   "title": "Marrakech · Tagalog",
-   "collection": "world",
-   "collectionName": "World Places",
-   "price": 5
-  },
-  "world/marrakech-vi": {
-   "title": "Marrakech · Tiếng Việt",
-   "collection": "world",
-   "collectionName": "World Places",
-   "price": 5
-  },
-  "world/marrakech-zh": {
-   "title": "马拉喀什 · 中文",
-   "collection": "world",
-   "collectionName": "World Places",
-   "price": 5
-  },
-  "world/marrakech-ko": {
-   "title": "마라케시 · 한국어",
-   "collection": "world",
-   "collectionName": "World Places",
-   "price": 5
-  },
-  "world/marrakech-ru": {
-   "title": "Марракеш · Русский",
-   "collection": "world",
-   "collectionName": "World Places",
-   "price": 5
-  },
-  "world/marrakech-ar": {
-   "title": "مراكش · العربية",
-   "collection": "world",
-   "collectionName": "World Places",
-   "price": 5
-  },
-  "world/sydney-pt": {
-   "title": "Sydney · Português",
-   "collection": "world",
-   "collectionName": "World Places",
-   "price": 5
-  },
-  "world/sydney-es": {
-   "title": "Sídney · Español",
-   "collection": "world",
-   "collectionName": "World Places",
-   "price": 5
-  },
-  "world/sydney-fr": {
-   "title": "Sydney · Français",
-   "collection": "world",
-   "collectionName": "World Places",
-   "price": 5
-  },
-  "world/sydney-fil": {
-   "title": "Sydney · Tagalog",
-   "collection": "world",
-   "collectionName": "World Places",
-   "price": 5
-  },
-  "world/sydney-vi": {
-   "title": "Sydney · Tiếng Việt",
-   "collection": "world",
-   "collectionName": "World Places",
-   "price": 5
-  },
-  "world/sydney-zh": {
-   "title": "悉尼 · 中文",
-   "collection": "world",
-   "collectionName": "World Places",
-   "price": 5
-  },
-  "world/sydney-ko": {
-   "title": "시드니 · 한국어",
-   "collection": "world",
-   "collectionName": "World Places",
-   "price": 5
-  },
-  "world/sydney-ru": {
-   "title": "Сидней · Русский",
-   "collection": "world",
-   "collectionName": "World Places",
-   "price": 5
-  },
-  "world/sydney-ar": {
-   "title": "سيدني · العربية",
-   "collection": "world",
-   "collectionName": "World Places",
-   "price": 5
-  },
-  "world/berlin-pt": {
-   "title": "Berlim · Português",
-   "collection": "world",
-   "collectionName": "World Places",
-   "price": 5
-  },
-  "world/berlin-es": {
-   "title": "Berlín · Español",
-   "collection": "world",
-   "collectionName": "World Places",
-   "price": 5
-  },
-  "world/berlin-fr": {
-   "title": "Berlin · Français",
-   "collection": "world",
-   "collectionName": "World Places",
-   "price": 5
-  },
-  "world/berlin-fil": {
-   "title": "Berlin · Tagalog",
-   "collection": "world",
-   "collectionName": "World Places",
-   "price": 5
-  },
-  "world/berlin-vi": {
-   "title": "Berlin · Tiếng Việt",
-   "collection": "world",
-   "collectionName": "World Places",
-   "price": 5
-  },
-  "world/berlin-zh": {
-   "title": "柏林 · 中文",
-   "collection": "world",
-   "collectionName": "World Places",
-   "price": 5
-  },
-  "world/berlin-ko": {
-   "title": "베를린 · 한국어",
-   "collection": "world",
-   "collectionName": "World Places",
-   "price": 5
-  },
-  "world/berlin-ru": {
-   "title": "Берлин · Русский",
-   "collection": "world",
-   "collectionName": "World Places",
-   "price": 5
-  },
-  "world/berlin-ar": {
-   "title": "برلين · العربية",
-   "collection": "world",
-   "collectionName": "World Places",
-   "price": 5
-  },
-  "world/chichen-itza-pt": {
-   "title": "Chichén itzá · Português",
-   "collection": "world",
-   "collectionName": "World Places",
-   "price": 5
-  },
-  "world/chichen-itza-es": {
-   "title": "Chichén itzá · Español",
-   "collection": "world",
-   "collectionName": "World Places",
-   "price": 5
-  },
-  "world/chichen-itza-fr": {
-   "title": "Chichén itzá · Français",
-   "collection": "world",
-   "collectionName": "World Places",
-   "price": 5
-  },
-  "world/chichen-itza-fil": {
-   "title": "Chichén itzá · Tagalog",
-   "collection": "world",
-   "collectionName": "World Places",
-   "price": 5
-  },
-  "world/chichen-itza-vi": {
-   "title": "Chichén itzá · Tiếng Việt",
-   "collection": "world",
-   "collectionName": "World Places",
-   "price": 5
-  },
-  "world/chichen-itza-zh": {
-   "title": "奇琴伊察 · 中文",
-   "collection": "world",
-   "collectionName": "World Places",
-   "price": 5
-  },
-  "world/chichen-itza-ko": {
-   "title": "치첸이트사 · 한국어",
-   "collection": "world",
-   "collectionName": "World Places",
-   "price": 5
-  },
-  "world/chichen-itza-ru": {
-   "title": "Чичен-ица · Русский",
-   "collection": "world",
-   "collectionName": "World Places",
-   "price": 5
-  },
-  "world/chichen-itza-ar": {
-   "title": "تشيتشن إيتزا · العربية",
-   "collection": "world",
-   "collectionName": "World Places",
-   "price": 5
-  },
-  "world/cairo-pt": {
-   "title": "Cairo · Português",
-   "collection": "world",
-   "collectionName": "World Places",
-   "price": 5
-  },
-  "world/cairo-es": {
-   "title": "El cairo · Español",
-   "collection": "world",
-   "collectionName": "World Places",
-   "price": 5
-  },
-  "world/cairo-fr": {
-   "title": "Le caire · Français",
-   "collection": "world",
-   "collectionName": "World Places",
-   "price": 5
-  },
-  "world/cairo-fil": {
-   "title": "Cairo · Tagalog",
-   "collection": "world",
-   "collectionName": "World Places",
-   "price": 5
-  },
-  "world/cairo-vi": {
-   "title": "Cairo · Tiếng Việt",
-   "collection": "world",
-   "collectionName": "World Places",
-   "price": 5
-  },
-  "world/cairo-zh": {
-   "title": "开罗 · 中文",
-   "collection": "world",
-   "collectionName": "World Places",
-   "price": 5
-  },
-  "world/cairo-ko": {
-   "title": "카이로 · 한국어",
-   "collection": "world",
-   "collectionName": "World Places",
-   "price": 5
-  },
-  "world/cairo-ru": {
-   "title": "Каир · Русский",
-   "collection": "world",
-   "collectionName": "World Places",
-   "price": 5
-  },
-  "world/cairo-ar": {
-   "title": "القاهرة · العربية",
-   "collection": "world",
-   "collectionName": "World Places",
-   "price": 5
-  },
-  "world/norway-pt": {
-   "title": "Noruega · Português",
-   "collection": "world",
-   "collectionName": "World Places",
-   "price": 5
-  },
-  "world/norway-es": {
-   "title": "Noruega · Español",
-   "collection": "world",
-   "collectionName": "World Places",
-   "price": 5
-  },
-  "world/norway-fr": {
-   "title": "Norvège · Français",
-   "collection": "world",
-   "collectionName": "World Places",
-   "price": 5
-  },
-  "world/norway-fil": {
-   "title": "Noruwega · Tagalog",
-   "collection": "world",
-   "collectionName": "World Places",
-   "price": 5
-  },
-  "world/norway-vi": {
-   "title": "Na uy · Tiếng Việt",
-   "collection": "world",
-   "collectionName": "World Places",
-   "price": 5
-  },
-  "world/norway-zh": {
-   "title": "挪威 · 中文",
-   "collection": "world",
-   "collectionName": "World Places",
-   "price": 5
-  },
-  "world/norway-ko": {
-   "title": "노르웨이 · 한국어",
-   "collection": "world",
-   "collectionName": "World Places",
-   "price": 5
-  },
-  "world/norway-ru": {
-   "title": "Норвегия · Русский",
-   "collection": "world",
-   "collectionName": "World Places",
-   "price": 5
-  },
-  "world/norway-ar": {
-   "title": "النرويج · العربية",
-   "collection": "world",
-   "collectionName": "World Places",
-   "price": 5
-  },
-  "world/cape-town-pt": {
-   "title": "Cidade do cabo · Português",
-   "collection": "world",
-   "collectionName": "World Places",
-   "price": 5
-  },
-  "world/cape-town-es": {
-   "title": "Ciudad del cabo · Español",
-   "collection": "world",
-   "collectionName": "World Places",
-   "price": 5
-  },
-  "world/cape-town-fr": {
-   "title": "Le cap · Français",
-   "collection": "world",
-   "collectionName": "World Places",
-   "price": 5
-  },
-  "world/cape-town-fil": {
-   "title": "Cape town · Tagalog",
-   "collection": "world",
-   "collectionName": "World Places",
-   "price": 5
-  },
-  "world/cape-town-vi": {
-   "title": "Cape town · Tiếng Việt",
-   "collection": "world",
-   "collectionName": "World Places",
-   "price": 5
-  },
-  "world/cape-town-zh": {
-   "title": "开普敦 · 中文",
-   "collection": "world",
-   "collectionName": "World Places",
-   "price": 5
-  },
-  "world/cape-town-ko": {
-   "title": "케이프타운 · 한국어",
-   "collection": "world",
-   "collectionName": "World Places",
-   "price": 5
-  },
-  "world/cape-town-ru": {
-   "title": "Кейптаун · Русский",
-   "collection": "world",
-   "collectionName": "World Places",
-   "price": 5
-  },
-  "world/cape-town-ar": {
-   "title": "كيب تاون · العربية",
-   "collection": "world",
-   "collectionName": "World Places",
-   "price": 5
-  },
-  "world/great-wall-pt": {
-   "title": "Grande muralha · Português",
-   "collection": "world",
-   "collectionName": "World Places",
-   "price": 5
-  },
-  "world/great-wall-es": {
-   "title": "Gran muralla · Español",
-   "collection": "world",
-   "collectionName": "World Places",
-   "price": 5
-  },
-  "world/great-wall-fr": {
-   "title": "Grande muraille · Français",
-   "collection": "world",
-   "collectionName": "World Places",
-   "price": 5
-  },
-  "world/great-wall-fil": {
-   "title": "Great wall · Tagalog",
-   "collection": "world",
-   "collectionName": "World Places",
-   "price": 5
-  },
-  "world/great-wall-vi": {
-   "title": "Vạn lý trường thành · Tiếng Việt",
-   "collection": "world",
-   "collectionName": "World Places",
-   "price": 5
-  },
-  "world/great-wall-zh": {
-   "title": "长城 · 中文",
-   "collection": "world",
-   "collectionName": "World Places",
-   "price": 5
-  },
-  "world/great-wall-ko": {
-   "title": "만리장성 · 한국어",
-   "collection": "world",
-   "collectionName": "World Places",
-   "price": 5
-  },
-  "world/great-wall-ru": {
-   "title": "Великая стена · Русский",
-   "collection": "world",
-   "collectionName": "World Places",
-   "price": 5
-  },
-  "world/great-wall-ar": {
-   "title": "سور الصين العظيم · العربية",
-   "collection": "world",
-   "collectionName": "World Places",
-   "price": 5
-  },
-  "world/iceland-pt": {
-   "title": "Islândia · Português",
-   "collection": "world",
-   "collectionName": "World Places",
-   "price": 5
-  },
-  "world/iceland-es": {
-   "title": "Islandia · Español",
-   "collection": "world",
-   "collectionName": "World Places",
-   "price": 5
-  },
-  "world/iceland-fr": {
-   "title": "Islande · Français",
-   "collection": "world",
-   "collectionName": "World Places",
-   "price": 5
-  },
-  "world/iceland-fil": {
-   "title": "Iceland · Tagalog",
-   "collection": "world",
-   "collectionName": "World Places",
-   "price": 5
-  },
-  "world/iceland-vi": {
-   "title": "Iceland · Tiếng Việt",
-   "collection": "world",
-   "collectionName": "World Places",
-   "price": 5
-  },
-  "world/iceland-zh": {
-   "title": "冰岛 · 中文",
-   "collection": "world",
-   "collectionName": "World Places",
-   "price": 5
-  },
-  "world/iceland-ko": {
-   "title": "아이슬란드 · 한국어",
-   "collection": "world",
-   "collectionName": "World Places",
-   "price": 5
-  },
-  "world/iceland-ru": {
-   "title": "Исландия · Русский",
-   "collection": "world",
-   "collectionName": "World Places",
-   "price": 5
-  },
-  "world/iceland-ar": {
-   "title": "آيسلندا · العربية",
-   "collection": "world",
-   "collectionName": "World Places",
-   "price": 5
-  },
   "world/london-pt": {
    "title": "Londres · Português",
    "collection": "world",
@@ -4988,6 +4904,168 @@
   },
   "world/london-ar": {
    "title": "لندن · العربية",
+   "collection": "world",
+   "collectionName": "World Places",
+   "price": 5
+  },
+  "world/machu-picchu-pt": {
+   "title": "Machu picchu · Português",
+   "collection": "world",
+   "collectionName": "World Places",
+   "price": 5
+  },
+  "world/machu-picchu-es": {
+   "title": "Machu picchu · Español",
+   "collection": "world",
+   "collectionName": "World Places",
+   "price": 5
+  },
+  "world/machu-picchu-fr": {
+   "title": "Machu picchu · Français",
+   "collection": "world",
+   "collectionName": "World Places",
+   "price": 5
+  },
+  "world/machu-picchu-fil": {
+   "title": "Machu picchu · Tagalog",
+   "collection": "world",
+   "collectionName": "World Places",
+   "price": 5
+  },
+  "world/machu-picchu-vi": {
+   "title": "Machu picchu · Tiếng Việt",
+   "collection": "world",
+   "collectionName": "World Places",
+   "price": 5
+  },
+  "world/machu-picchu-zh": {
+   "title": "马丘比丘 · 中文",
+   "collection": "world",
+   "collectionName": "World Places",
+   "price": 5
+  },
+  "world/machu-picchu-ko": {
+   "title": "마추픽추 · 한국어",
+   "collection": "world",
+   "collectionName": "World Places",
+   "price": 5
+  },
+  "world/machu-picchu-ru": {
+   "title": "Мачу-пикчу · Русский",
+   "collection": "world",
+   "collectionName": "World Places",
+   "price": 5
+  },
+  "world/machu-picchu-ar": {
+   "title": "ماتشو بيتشو · العربية",
+   "collection": "world",
+   "collectionName": "World Places",
+   "price": 5
+  },
+  "world/venice-pt": {
+   "title": "Veneza · Português",
+   "collection": "world",
+   "collectionName": "World Places",
+   "price": 5
+  },
+  "world/venice-es": {
+   "title": "Venecia · Español",
+   "collection": "world",
+   "collectionName": "World Places",
+   "price": 5
+  },
+  "world/venice-fr": {
+   "title": "Venise · Français",
+   "collection": "world",
+   "collectionName": "World Places",
+   "price": 5
+  },
+  "world/venice-fil": {
+   "title": "Venice · Tagalog",
+   "collection": "world",
+   "collectionName": "World Places",
+   "price": 5
+  },
+  "world/venice-vi": {
+   "title": "Venice · Tiếng Việt",
+   "collection": "world",
+   "collectionName": "World Places",
+   "price": 5
+  },
+  "world/venice-zh": {
+   "title": "威尼斯 · 中文",
+   "collection": "world",
+   "collectionName": "World Places",
+   "price": 5
+  },
+  "world/venice-ko": {
+   "title": "베네치아 · 한국어",
+   "collection": "world",
+   "collectionName": "World Places",
+   "price": 5
+  },
+  "world/venice-ru": {
+   "title": "Венеция · Русский",
+   "collection": "world",
+   "collectionName": "World Places",
+   "price": 5
+  },
+  "world/venice-ar": {
+   "title": "البندقية · العربية",
+   "collection": "world",
+   "collectionName": "World Places",
+   "price": 5
+  },
+  "world/amsterdam-pt": {
+   "title": "Amsterdã · Português",
+   "collection": "world",
+   "collectionName": "World Places",
+   "price": 5
+  },
+  "world/amsterdam-es": {
+   "title": "Ámsterdam · Español",
+   "collection": "world",
+   "collectionName": "World Places",
+   "price": 5
+  },
+  "world/amsterdam-fr": {
+   "title": "Amsterdam · Français",
+   "collection": "world",
+   "collectionName": "World Places",
+   "price": 5
+  },
+  "world/amsterdam-fil": {
+   "title": "Amsterdam · Tagalog",
+   "collection": "world",
+   "collectionName": "World Places",
+   "price": 5
+  },
+  "world/amsterdam-vi": {
+   "title": "Amsterdam · Tiếng Việt",
+   "collection": "world",
+   "collectionName": "World Places",
+   "price": 5
+  },
+  "world/amsterdam-zh": {
+   "title": "阿姆斯特丹 · 中文",
+   "collection": "world",
+   "collectionName": "World Places",
+   "price": 5
+  },
+  "world/amsterdam-ko": {
+   "title": "암스테르담 · 한국어",
+   "collection": "world",
+   "collectionName": "World Places",
+   "price": 5
+  },
+  "world/amsterdam-ru": {
+   "title": "Амстердам · Русский",
+   "collection": "world",
+   "collectionName": "World Places",
+   "price": 5
+  },
+  "world/amsterdam-ar": {
+   "title": "أمستردام · العربية",
    "collection": "world",
    "collectionName": "World Places",
    "price": 5
@@ -5208,6 +5286,60 @@
    "collectionName": "World Places",
    "price": 5
   },
+  "world/marrakech-pt": {
+   "title": "Marrakech · Português",
+   "collection": "world",
+   "collectionName": "World Places",
+   "price": 5
+  },
+  "world/marrakech-es": {
+   "title": "Marrakech · Español",
+   "collection": "world",
+   "collectionName": "World Places",
+   "price": 5
+  },
+  "world/marrakech-fr": {
+   "title": "Marrakech · Français",
+   "collection": "world",
+   "collectionName": "World Places",
+   "price": 5
+  },
+  "world/marrakech-fil": {
+   "title": "Marrakech · Tagalog",
+   "collection": "world",
+   "collectionName": "World Places",
+   "price": 5
+  },
+  "world/marrakech-vi": {
+   "title": "Marrakech · Tiếng Việt",
+   "collection": "world",
+   "collectionName": "World Places",
+   "price": 5
+  },
+  "world/marrakech-zh": {
+   "title": "马拉喀什 · 中文",
+   "collection": "world",
+   "collectionName": "World Places",
+   "price": 5
+  },
+  "world/marrakech-ko": {
+   "title": "마라케시 · 한국어",
+   "collection": "world",
+   "collectionName": "World Places",
+   "price": 5
+  },
+  "world/marrakech-ru": {
+   "title": "Марракеш · Русский",
+   "collection": "world",
+   "collectionName": "World Places",
+   "price": 5
+  },
+  "world/marrakech-ar": {
+   "title": "مراكش · العربية",
+   "collection": "world",
+   "collectionName": "World Places",
+   "price": 5
+  },
   "world/swiss-alps-pt": {
    "title": "Alpes suíços · Português",
    "collection": "world",
@@ -5312,6 +5444,60 @@
   },
   "world/bora-bora-ar": {
    "title": "بورا بورا · العربية",
+   "collection": "world",
+   "collectionName": "World Places",
+   "price": 5
+  },
+  "world/sydney-pt": {
+   "title": "Sydney · Português",
+   "collection": "world",
+   "collectionName": "World Places",
+   "price": 5
+  },
+  "world/sydney-es": {
+   "title": "Sídney · Español",
+   "collection": "world",
+   "collectionName": "World Places",
+   "price": 5
+  },
+  "world/sydney-fr": {
+   "title": "Sydney · Français",
+   "collection": "world",
+   "collectionName": "World Places",
+   "price": 5
+  },
+  "world/sydney-fil": {
+   "title": "Sydney · Tagalog",
+   "collection": "world",
+   "collectionName": "World Places",
+   "price": 5
+  },
+  "world/sydney-vi": {
+   "title": "Sydney · Tiếng Việt",
+   "collection": "world",
+   "collectionName": "World Places",
+   "price": 5
+  },
+  "world/sydney-zh": {
+   "title": "悉尼 · 中文",
+   "collection": "world",
+   "collectionName": "World Places",
+   "price": 5
+  },
+  "world/sydney-ko": {
+   "title": "시드니 · 한국어",
+   "collection": "world",
+   "collectionName": "World Places",
+   "price": 5
+  },
+  "world/sydney-ru": {
+   "title": "Сидней · Русский",
+   "collection": "world",
+   "collectionName": "World Places",
+   "price": 5
+  },
+  "world/sydney-ar": {
+   "title": "سيدني · العربية",
    "collection": "world",
    "collectionName": "World Places",
    "price": 5
@@ -5474,6 +5660,168 @@
   },
   "world/hong-kong-ar": {
    "title": "هونغ كونغ · العربية",
+   "collection": "world",
+   "collectionName": "World Places",
+   "price": 5
+  },
+  "world/berlin-pt": {
+   "title": "Berlim · Português",
+   "collection": "world",
+   "collectionName": "World Places",
+   "price": 5
+  },
+  "world/berlin-es": {
+   "title": "Berlín · Español",
+   "collection": "world",
+   "collectionName": "World Places",
+   "price": 5
+  },
+  "world/berlin-fr": {
+   "title": "Berlin · Français",
+   "collection": "world",
+   "collectionName": "World Places",
+   "price": 5
+  },
+  "world/berlin-fil": {
+   "title": "Berlin · Tagalog",
+   "collection": "world",
+   "collectionName": "World Places",
+   "price": 5
+  },
+  "world/berlin-vi": {
+   "title": "Berlin · Tiếng Việt",
+   "collection": "world",
+   "collectionName": "World Places",
+   "price": 5
+  },
+  "world/berlin-zh": {
+   "title": "柏林 · 中文",
+   "collection": "world",
+   "collectionName": "World Places",
+   "price": 5
+  },
+  "world/berlin-ko": {
+   "title": "베를린 · 한국어",
+   "collection": "world",
+   "collectionName": "World Places",
+   "price": 5
+  },
+  "world/berlin-ru": {
+   "title": "Берлин · Русский",
+   "collection": "world",
+   "collectionName": "World Places",
+   "price": 5
+  },
+  "world/berlin-ar": {
+   "title": "برلين · العربية",
+   "collection": "world",
+   "collectionName": "World Places",
+   "price": 5
+  },
+  "world/chichen-itza-pt": {
+   "title": "Chichén itzá · Português",
+   "collection": "world",
+   "collectionName": "World Places",
+   "price": 5
+  },
+  "world/chichen-itza-es": {
+   "title": "Chichén itzá · Español",
+   "collection": "world",
+   "collectionName": "World Places",
+   "price": 5
+  },
+  "world/chichen-itza-fr": {
+   "title": "Chichén itzá · Français",
+   "collection": "world",
+   "collectionName": "World Places",
+   "price": 5
+  },
+  "world/chichen-itza-fil": {
+   "title": "Chichén itzá · Tagalog",
+   "collection": "world",
+   "collectionName": "World Places",
+   "price": 5
+  },
+  "world/chichen-itza-vi": {
+   "title": "Chichén itzá · Tiếng Việt",
+   "collection": "world",
+   "collectionName": "World Places",
+   "price": 5
+  },
+  "world/chichen-itza-zh": {
+   "title": "奇琴伊察 · 中文",
+   "collection": "world",
+   "collectionName": "World Places",
+   "price": 5
+  },
+  "world/chichen-itza-ko": {
+   "title": "치첸이트사 · 한국어",
+   "collection": "world",
+   "collectionName": "World Places",
+   "price": 5
+  },
+  "world/chichen-itza-ru": {
+   "title": "Чичен-ица · Русский",
+   "collection": "world",
+   "collectionName": "World Places",
+   "price": 5
+  },
+  "world/chichen-itza-ar": {
+   "title": "تشيتشن إيتزا · العربية",
+   "collection": "world",
+   "collectionName": "World Places",
+   "price": 5
+  },
+  "world/lisbon-pt": {
+   "title": "Lisboa · Português",
+   "collection": "world",
+   "collectionName": "World Places",
+   "price": 5
+  },
+  "world/lisbon-es": {
+   "title": "Lisboa · Español",
+   "collection": "world",
+   "collectionName": "World Places",
+   "price": 5
+  },
+  "world/lisbon-fr": {
+   "title": "Lisbonne · Français",
+   "collection": "world",
+   "collectionName": "World Places",
+   "price": 5
+  },
+  "world/lisbon-fil": {
+   "title": "Lisbon · Tagalog",
+   "collection": "world",
+   "collectionName": "World Places",
+   "price": 5
+  },
+  "world/lisbon-vi": {
+   "title": "Lisbon · Tiếng Việt",
+   "collection": "world",
+   "collectionName": "World Places",
+   "price": 5
+  },
+  "world/lisbon-zh": {
+   "title": "里斯本 · 中文",
+   "collection": "world",
+   "collectionName": "World Places",
+   "price": 5
+  },
+  "world/lisbon-ko": {
+   "title": "리스본 · 한국어",
+   "collection": "world",
+   "collectionName": "World Places",
+   "price": 5
+  },
+  "world/lisbon-ru": {
+   "title": "Лиссабон · Русский",
+   "collection": "world",
+   "collectionName": "World Places",
+   "price": 5
+  },
+  "world/lisbon-ar": {
+   "title": "لشبونة · العربية",
    "collection": "world",
    "collectionName": "World Places",
    "price": 5
@@ -5910,6 +6258,60 @@
    "collectionName": "World Places",
    "price": 5
   },
+  "world/cairo-pt": {
+   "title": "Cairo · Português",
+   "collection": "world",
+   "collectionName": "World Places",
+   "price": 5
+  },
+  "world/cairo-es": {
+   "title": "El cairo · Español",
+   "collection": "world",
+   "collectionName": "World Places",
+   "price": 5
+  },
+  "world/cairo-fr": {
+   "title": "Le caire · Français",
+   "collection": "world",
+   "collectionName": "World Places",
+   "price": 5
+  },
+  "world/cairo-fil": {
+   "title": "Cairo · Tagalog",
+   "collection": "world",
+   "collectionName": "World Places",
+   "price": 5
+  },
+  "world/cairo-vi": {
+   "title": "Cairo · Tiếng Việt",
+   "collection": "world",
+   "collectionName": "World Places",
+   "price": 5
+  },
+  "world/cairo-zh": {
+   "title": "开罗 · 中文",
+   "collection": "world",
+   "collectionName": "World Places",
+   "price": 5
+  },
+  "world/cairo-ko": {
+   "title": "카이로 · 한국어",
+   "collection": "world",
+   "collectionName": "World Places",
+   "price": 5
+  },
+  "world/cairo-ru": {
+   "title": "Каир · Русский",
+   "collection": "world",
+   "collectionName": "World Places",
+   "price": 5
+  },
+  "world/cairo-ar": {
+   "title": "القاهرة · العربية",
+   "collection": "world",
+   "collectionName": "World Places",
+   "price": 5
+  },
   "world/milford-sound-pt": {
    "title": "Milford sound · Português",
    "collection": "world",
@@ -6180,6 +6582,114 @@
    "collectionName": "World Places",
    "price": 5
   },
+  "world/norway-pt": {
+   "title": "Noruega · Português",
+   "collection": "world",
+   "collectionName": "World Places",
+   "price": 5
+  },
+  "world/norway-es": {
+   "title": "Noruega · Español",
+   "collection": "world",
+   "collectionName": "World Places",
+   "price": 5
+  },
+  "world/norway-fr": {
+   "title": "Norvège · Français",
+   "collection": "world",
+   "collectionName": "World Places",
+   "price": 5
+  },
+  "world/norway-fil": {
+   "title": "Noruwega · Tagalog",
+   "collection": "world",
+   "collectionName": "World Places",
+   "price": 5
+  },
+  "world/norway-vi": {
+   "title": "Na uy · Tiếng Việt",
+   "collection": "world",
+   "collectionName": "World Places",
+   "price": 5
+  },
+  "world/norway-zh": {
+   "title": "挪威 · 中文",
+   "collection": "world",
+   "collectionName": "World Places",
+   "price": 5
+  },
+  "world/norway-ko": {
+   "title": "노르웨이 · 한국어",
+   "collection": "world",
+   "collectionName": "World Places",
+   "price": 5
+  },
+  "world/norway-ru": {
+   "title": "Норвегия · Русский",
+   "collection": "world",
+   "collectionName": "World Places",
+   "price": 5
+  },
+  "world/norway-ar": {
+   "title": "النرويج · العربية",
+   "collection": "world",
+   "collectionName": "World Places",
+   "price": 5
+  },
+  "world/cape-town-pt": {
+   "title": "Cidade do cabo · Português",
+   "collection": "world",
+   "collectionName": "World Places",
+   "price": 5
+  },
+  "world/cape-town-es": {
+   "title": "Ciudad del cabo · Español",
+   "collection": "world",
+   "collectionName": "World Places",
+   "price": 5
+  },
+  "world/cape-town-fr": {
+   "title": "Le cap · Français",
+   "collection": "world",
+   "collectionName": "World Places",
+   "price": 5
+  },
+  "world/cape-town-fil": {
+   "title": "Cape town · Tagalog",
+   "collection": "world",
+   "collectionName": "World Places",
+   "price": 5
+  },
+  "world/cape-town-vi": {
+   "title": "Cape town · Tiếng Việt",
+   "collection": "world",
+   "collectionName": "World Places",
+   "price": 5
+  },
+  "world/cape-town-zh": {
+   "title": "开普敦 · 中文",
+   "collection": "world",
+   "collectionName": "World Places",
+   "price": 5
+  },
+  "world/cape-town-ko": {
+   "title": "케이프타운 · 한국어",
+   "collection": "world",
+   "collectionName": "World Places",
+   "price": 5
+  },
+  "world/cape-town-ru": {
+   "title": "Кейптаун · Русский",
+   "collection": "world",
+   "collectionName": "World Places",
+   "price": 5
+  },
+  "world/cape-town-ar": {
+   "title": "كيب تاون · العربية",
+   "collection": "world",
+   "collectionName": "World Places",
+   "price": 5
+  },
   "world/porto-pt": {
    "title": "Porto · Português",
    "collection": "world",
@@ -6284,6 +6794,114 @@
   },
   "world/banff-ar": {
    "title": "بانف · العربية",
+   "collection": "world",
+   "collectionName": "World Places",
+   "price": 5
+  },
+  "world/barcelona-pt": {
+   "title": "Barcelona · Português",
+   "collection": "world",
+   "collectionName": "World Places",
+   "price": 5
+  },
+  "world/barcelona-es": {
+   "title": "Barcelona · Español",
+   "collection": "world",
+   "collectionName": "World Places",
+   "price": 5
+  },
+  "world/barcelona-fr": {
+   "title": "Barcelone · Français",
+   "collection": "world",
+   "collectionName": "World Places",
+   "price": 5
+  },
+  "world/barcelona-fil": {
+   "title": "Barcelona · Tagalog",
+   "collection": "world",
+   "collectionName": "World Places",
+   "price": 5
+  },
+  "world/barcelona-vi": {
+   "title": "Barcelona · Tiếng Việt",
+   "collection": "world",
+   "collectionName": "World Places",
+   "price": 5
+  },
+  "world/barcelona-zh": {
+   "title": "巴塞罗那 · 中文",
+   "collection": "world",
+   "collectionName": "World Places",
+   "price": 5
+  },
+  "world/barcelona-ko": {
+   "title": "바르셀로나 · 한국어",
+   "collection": "world",
+   "collectionName": "World Places",
+   "price": 5
+  },
+  "world/barcelona-ru": {
+   "title": "Барселона · Русский",
+   "collection": "world",
+   "collectionName": "World Places",
+   "price": 5
+  },
+  "world/barcelona-ar": {
+   "title": "برشلونة · العربية",
+   "collection": "world",
+   "collectionName": "World Places",
+   "price": 5
+  },
+  "world/great-wall-pt": {
+   "title": "Grande muralha · Português",
+   "collection": "world",
+   "collectionName": "World Places",
+   "price": 5
+  },
+  "world/great-wall-es": {
+   "title": "Gran muralla · Español",
+   "collection": "world",
+   "collectionName": "World Places",
+   "price": 5
+  },
+  "world/great-wall-fr": {
+   "title": "Grande muraille · Français",
+   "collection": "world",
+   "collectionName": "World Places",
+   "price": 5
+  },
+  "world/great-wall-fil": {
+   "title": "Great wall · Tagalog",
+   "collection": "world",
+   "collectionName": "World Places",
+   "price": 5
+  },
+  "world/great-wall-vi": {
+   "title": "Vạn lý trường thành · Tiếng Việt",
+   "collection": "world",
+   "collectionName": "World Places",
+   "price": 5
+  },
+  "world/great-wall-zh": {
+   "title": "长城 · 中文",
+   "collection": "world",
+   "collectionName": "World Places",
+   "price": 5
+  },
+  "world/great-wall-ko": {
+   "title": "만리장성 · 한국어",
+   "collection": "world",
+   "collectionName": "World Places",
+   "price": 5
+  },
+  "world/great-wall-ru": {
+   "title": "Великая стена · Русский",
+   "collection": "world",
+   "collectionName": "World Places",
+   "price": 5
+  },
+  "world/great-wall-ar": {
+   "title": "سور الصين العظيم · العربية",
    "collection": "world",
    "collectionName": "World Places",
    "price": 5
@@ -6718,6 +7336,240 @@
    "title": "دبي · العربية",
    "collection": "world",
    "collectionName": "World Places",
+   "price": 5
+  },
+  "world/rio-classic-pt": {
+   "title": "Rio de janeiro · Português",
+   "collection": "world",
+   "collectionName": "World Places",
+   "price": 5
+  },
+  "world/rio-classic-es": {
+   "title": "Río de janeiro · Español",
+   "collection": "world",
+   "collectionName": "World Places",
+   "price": 5
+  },
+  "world/rio-classic-fr": {
+   "title": "Rio de janeiro · Français",
+   "collection": "world",
+   "collectionName": "World Places",
+   "price": 5
+  },
+  "world/rio-classic-fil": {
+   "title": "Rio de janeiro · Tagalog",
+   "collection": "world",
+   "collectionName": "World Places",
+   "price": 5
+  },
+  "world/rio-classic-vi": {
+   "title": "Rio de janeiro · Tiếng Việt",
+   "collection": "world",
+   "collectionName": "World Places",
+   "price": 5
+  },
+  "world/rio-classic-zh": {
+   "title": "里约热内卢 · 中文",
+   "collection": "world",
+   "collectionName": "World Places",
+   "price": 5
+  },
+  "world/rio-classic-ko": {
+   "title": "리우데자네이루 · 한국어",
+   "collection": "world",
+   "collectionName": "World Places",
+   "price": 5
+  },
+  "world/rio-classic-ru": {
+   "title": "Рио-де-жанейро · Русский",
+   "collection": "world",
+   "collectionName": "World Places",
+   "price": 5
+  },
+  "world/rio-classic-ar": {
+   "title": "ريو دي جانيرو · العربية",
+   "collection": "world",
+   "collectionName": "World Places",
+   "price": 5
+  },
+  "watercolor-cities/london": {
+   "title": "London",
+   "collection": "watercolor-cities",
+   "collectionName": "Watercolor Cities",
+   "price": 5
+  },
+  "watercolor-cities/new-york": {
+   "title": "New York",
+   "collection": "watercolor-cities",
+   "collectionName": "Watercolor Cities",
+   "price": 5
+  },
+  "watercolor-cities/lisbon": {
+   "title": "Lisbon",
+   "collection": "watercolor-cities",
+   "collectionName": "Watercolor Cities",
+   "price": 5
+  },
+  "watercolor-cities/kyoto": {
+   "title": "Kyoto",
+   "collection": "watercolor-cities",
+   "collectionName": "Watercolor Cities",
+   "price": 5
+  },
+  "watercolor-cities/prague": {
+   "title": "Prague",
+   "collection": "watercolor-cities",
+   "collectionName": "Watercolor Cities",
+   "price": 5
+  },
+  "watercolor-cities/chicago": {
+   "title": "Chicago",
+   "collection": "watercolor-cities",
+   "collectionName": "Watercolor Cities",
+   "price": 5
+  },
+  "watercolor-cities/rome": {
+   "title": "Rome",
+   "collection": "watercolor-cities",
+   "collectionName": "Watercolor Cities",
+   "price": 5
+  },
+  "watercolor-cities/washington-dc": {
+   "title": "Washington, DC",
+   "collection": "watercolor-cities",
+   "collectionName": "Watercolor Cities",
+   "price": 5
+  },
+  "watercolor-cities/new-orleans": {
+   "title": "New Orleans",
+   "collection": "watercolor-cities",
+   "collectionName": "Watercolor Cities",
+   "price": 5
+  },
+  "watercolor-cities/san-francisco": {
+   "title": "San Francisco",
+   "collection": "watercolor-cities",
+   "collectionName": "Watercolor Cities",
+   "price": 5
+  },
+  "watercolor-cities/austin": {
+   "title": "Austin",
+   "collection": "watercolor-cities",
+   "collectionName": "Watercolor Cities",
+   "price": 5
+  },
+  "watercolor-cities/savannah": {
+   "title": "Savannah",
+   "collection": "watercolor-cities",
+   "collectionName": "Watercolor Cities",
+   "price": 5
+  },
+  "watercolor-cities/istanbul": {
+   "title": "Istanbul",
+   "collection": "watercolor-cities",
+   "collectionName": "Watercolor Cities",
+   "price": 5
+  },
+  "watercolor-cities/nashville": {
+   "title": "Nashville",
+   "collection": "watercolor-cities",
+   "collectionName": "Watercolor Cities",
+   "price": 5
+  },
+  "watercolor-cities/miami": {
+   "title": "Miami",
+   "collection": "watercolor-cities",
+   "collectionName": "Watercolor Cities",
+   "price": 5
+  },
+  "watercolor-cities/philadelphia": {
+   "title": "Philadelphia",
+   "collection": "watercolor-cities",
+   "collectionName": "Watercolor Cities",
+   "price": 5
+  },
+  "watercolor-cities/charleston": {
+   "title": "Charleston",
+   "collection": "watercolor-cities",
+   "collectionName": "Watercolor Cities",
+   "price": 5
+  },
+  "watercolor-cities/boston": {
+   "title": "Boston",
+   "collection": "watercolor-cities",
+   "collectionName": "Watercolor Cities",
+   "price": 5
+  },
+  "watercolor-cities/sydney": {
+   "title": "Sydney",
+   "collection": "watercolor-cities",
+   "collectionName": "Watercolor Cities",
+   "price": 5
+  },
+  "watercolor-cities/venice": {
+   "title": "Venice",
+   "collection": "watercolor-cities",
+   "collectionName": "Watercolor Cities",
+   "price": 5
+  },
+  "watercolor-cities/rio-de-janeiro": {
+   "title": "Rio de Janeiro",
+   "collection": "watercolor-cities",
+   "collectionName": "Watercolor Cities",
+   "price": 5
+  },
+  "watercolor-cities/havana": {
+   "title": "Havana",
+   "collection": "watercolor-cities",
+   "collectionName": "Watercolor Cities",
+   "price": 5
+  },
+  "watercolor-cities/atlanta": {
+   "title": "Atlanta",
+   "collection": "watercolor-cities",
+   "collectionName": "Watercolor Cities",
+   "price": 5
+  },
+  "watercolor-cities/denver": {
+   "title": "Denver",
+   "collection": "watercolor-cities",
+   "collectionName": "Watercolor Cities",
+   "price": 5
+  },
+  "watercolor-cities/seattle": {
+   "title": "Seattle",
+   "collection": "watercolor-cities",
+   "collectionName": "Watercolor Cities",
+   "price": 5
+  },
+  "watercolor-cities/edinburgh": {
+   "title": "Edinburgh",
+   "collection": "watercolor-cities",
+   "collectionName": "Watercolor Cities",
+   "price": 5
+  },
+  "watercolor-cities/amsterdam": {
+   "title": "Amsterdam",
+   "collection": "watercolor-cities",
+   "collectionName": "Watercolor Cities",
+   "price": 5
+  },
+  "watercolor-cities/barcelona": {
+   "title": "Barcelona",
+   "collection": "watercolor-cities",
+   "collectionName": "Watercolor Cities",
+   "price": 5
+  },
+  "watercolor-cities/los-angeles": {
+   "title": "Los Angeles",
+   "collection": "watercolor-cities",
+   "collectionName": "Watercolor Cities",
+   "price": 5
+  },
+  "watercolor-cities/paris": {
+   "title": "Paris",
+   "collection": "watercolor-cities",
+   "collectionName": "Watercolor Cities",
    "price": 5
   },
   "ink-cities/paris": {
@@ -64431,12 +65283,7 @@
    "label": "Late winter",
    "blurb": "Beat the last cold weeks with a little sunshine on the fridge.",
    "collection": "world",
-   "picks": [
-    "world/santorini",
-    "places/honolulu",
-    "world/rio-de-janeiro",
-    "places/san-diego"
-   ]
+   "picks": []
   },
   {
    "start": "03-18",
@@ -64503,8 +65350,6 @@
    "collection": "holidays",
    "picks": [
     "americana/land-of-the-free",
-    "places/statue-of-liberty",
-    "places/washington-dc",
     "americana/small-town-big-heart"
    ]
   },

@@ -3,7 +3,7 @@
    Prices keep the US format ($5.49, 1,200); discounts read as 折 (20% off → 8 折). */
 var COL = {
   "USA Places": "美国风景", "World Places": "世界风景", "Ink Cities": "水墨城市",
-  "City Sketches": "城市速写", "Fall": "秋天", "Halloween": "万圣节", "Horror Classics": "经典恐怖",
+  "City Sketches": "城市速写", "Watercolor Cities": "水彩城市", "Fall": "秋天", "Halloween": "万圣节", "Horror Classics": "经典恐怖",
   "Furry Friends": "毛茸茸的朋友", "Kitchen Words": "厨房小语", "Americana": "美国风情", "México": "墨西哥",
   "Ireland": "爱尔兰", "Italia": "意大利", "Puerto Rico": "波多黎各", "Pilipinas": "菲律宾", "India": "印度",
   "Korea": "韩国", "Japan": "日本", "Brasil": "巴西", "Greece": "希腊", "France": "法国",

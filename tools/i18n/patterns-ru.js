@@ -3,7 +3,7 @@
    Formal «вы». Prices keep the US format ($5.49, 1,200). Counted words follow Russian plural rules (pl). */
 var COL = {
   "USA Places": "Места США", "World Places": "Места мира", "Ink Cities": "Города тушью",
-  "City Sketches": "Городские скетчи", "Fall": "Осень", "Halloween": "Хэллоуин", "Horror Classics": "Классика ужасов",
+  "City Sketches": "Городские скетчи", "Watercolor Cities": "Города Акварелью", "Fall": "Осень", "Halloween": "Хэллоуин", "Horror Classics": "Классика ужасов",
   "Furry Friends": "Пушистые друзья", "Kitchen Words": "Кухонные слова", "Americana": "Американа", "México": "Мексика",
   "Ireland": "Ирландия", "Italia": "Италия", "Puerto Rico": "Пуэрто-Рико", "Pilipinas": "Филиппины", "India": "Индия",
   "Korea": "Корея", "Japan": "Япония", "Brasil": "Бразилия", "Greece": "Греция", "France": "Франция",

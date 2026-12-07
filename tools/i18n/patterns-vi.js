@@ -3,7 +3,7 @@
    Prices keep the US format ($5.49, 1,200). */
 var COL = {
   "USA Places": "Địa danh nước Mỹ", "World Places": "Địa danh thế giới", "Ink Cities": "Thành phố bút mực",
-  "City Sketches": "Ký họa thành phố", "Fall": "Mùa thu", "Halloween": "Halloween", "Horror Classics": "Kinh dị cổ điển",
+  "City Sketches": "Ký họa thành phố", "Watercolor Cities": "Thành Phố Màu Nước", "Fall": "Mùa thu", "Halloween": "Halloween", "Horror Classics": "Kinh dị cổ điển",
   "Furry Friends": "Bạn bốn chân", "Kitchen Words": "Lời nhắn nhà bếp", "Americana": "Phong cách Mỹ", "México": "Mexico",
   "Ireland": "Ireland", "Italia": "Ý", "Puerto Rico": "Puerto Rico", "Pilipinas": "Philippines", "India": "Ấn Độ",
   "Korea": "Hàn Quốc", "Japan": "Nhật Bản", "Brasil": "Brazil", "Greece": "Hy Lạp", "France": "Pháp",
