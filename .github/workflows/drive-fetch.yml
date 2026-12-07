@@ -8,8 +8,11 @@ on:
   workflow_dispatch:
     inputs:
       folder:
-        description: "ID da pasta do Google Drive"
-        required: true
+        description: "ID da pasta do Google Drive (vazio para só apagar)"
+        default: ""
+      apagar:
+        description: "sim = só apaga a release entrega-<nome> (depois de usar)"
+        default: "nao"
       name:
         description: "Nome curto da entrega (ex.: ww-pt)"
         required: true
@@ -26,7 +29,11 @@ jobs:
       FOLDER: ${{ inputs.folder }}
       NAME: ${{ inputs.name }}
     steps:
+      - name: Apaga a release temporária
+        if: inputs.apagar == 'sim'
+        run: gh release delete "entrega-$NAME" --yes --cleanup-tag --repo "$GITHUB_REPOSITORY"
       - name: Lista e baixa os arquivos
+        if: inputs.apagar != 'sim'
         run: |
           set -e
           mkdir -p out
@@ -48,6 +55,7 @@ jobs:
           file out/* | head -50
           if file out/* | grep -q HTML; then echo "Algum arquivo veio como página (pasta não é pública?)"; exit 1; fi
       - name: Anexa numa release temporária
+        if: inputs.apagar != 'sim'
         run: |
           tag="entrega-$NAME"
           tar -cf "$tag.tar" -C out .
