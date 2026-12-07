@@ -186,8 +186,8 @@ def idea_strip(pg, lead="Don’t see your favorite?", text="Tell us the place, t
       </div>"""
 
 
-IDEA_ART = (("places", "savannah"), ("furry-friends", "dog-mom"), ("kitchen-words", "but-first-coffee"),
-            ("bee-kind", "bee-kind"), ("world", "santorini"))
+IDEA_ART = (("places", "savannah-poster"), ("furry-friends", "dog-mom"), ("kitchen-words", "but-first-coffee"),
+            ("bee-kind", "bee-kind"), ("world", "santorini-poster"))
 
 
 
@@ -865,7 +865,7 @@ def page_home():
       <div>{sale_home()}<div class="hero-main">
         <p class="eyebrow">Handmade magnets &amp; photo gifts</p>
         <h1>Our designs or your photos, <em>made by hand.</em></h1>
-        <div class="hero-peek" aria-hidden="true">{"".join(f'<img src="{pg.p}assets/showcase/{o}.webp" width="480" height="480" alt="" decoding="async">' for o in ("family-1", "pets-1", "wedding-1"))}<img src="{pg.p}assets/art/places/atlanta.webp" width="600" height="600" alt="" decoding="async"></div>
+        <div class="hero-peek" aria-hidden="true">{"".join(f'<img src="{pg.p}assets/showcase/{o}.webp" width="480" height="480" alt="" decoding="async">' for o in ("family-1", "pets-1", "wedding-1"))}<img src="{pg.p}assets/art/places/atlanta-poster.webp" width="600" height="600" alt="" decoding="async"></div>
         <p class="hero-facts">Real 2 × 2 in magnets, square corners · From $4 · Free US shipping over $35</p>
         <p class="lede">{TOTAL_TEXT} original magnet designs, and custom magnets made from your own pictures: weddings, grandkids, pets, trips. Each one is printed, pressed and packed in our little house.</p>
         <div class="hero-actions">

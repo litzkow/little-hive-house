@@ -65283,7 +65283,12 @@
    "label": "Late winter",
    "blurb": "Beat the last cold weeks with a little sunshine on the fridge.",
    "collection": "world",
-   "picks": []
+   "picks": [
+    "world/santorini-poster",
+    "places/honolulu-poster",
+    "world/bora-bora-poster",
+    "places/san-diego-poster"
+   ]
   },
   {
    "start": "03-18",
@@ -65350,6 +65355,8 @@
    "collection": "holidays",
    "picks": [
     "americana/land-of-the-free",
+    "places/statue-of-liberty-poster",
+    "places/washington-dc-poster",
     "americana/small-town-big-heart"
    ]
   },
