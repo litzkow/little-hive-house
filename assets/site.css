@@ -259,6 +259,8 @@ footer { padding-block: 48px 64px; }
 .tab:hover { border-color: var(--ink); }
 .tab[aria-current="page"], .tab[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--bg); }
 .tab[aria-current="page"] small, .tab[aria-pressed="true"] small { color: var(--bg); opacity: .75; }
+.filter-now { margin: 0 0 14px; }
+.filter-now .btn { gap: 6px; }
 
 /* page heads */
 .page-head { padding-block: 40px 8px; }
@@ -1532,3 +1534,6 @@ li.product.mlang-off{display:none !important}
 .save-cart .sc-note, .save-cart .sc-msg { flex-basis: 100%; margin: 0; font-size: 13px; }
 .save-cart .sc-note { color: var(--muted); }
 .save-cart .sc-msg.bad { color: #a3341f; }
+
+/* shop: the collection chips stay visible under the header while scrolling (7 Dec 2026) */
+.tabs-bar.stick { position: sticky; top: var(--hdr, 64px); z-index: 15; }

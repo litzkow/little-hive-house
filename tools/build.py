@@ -32,7 +32,7 @@ def group_kids(g):
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 DESIGNS = ROOT / "designs"
-VERSION = "74"
+VERSION = "75"
 E = html.escape
 
 FONTS = ("https://fonts.googleapis.com/css2?family=Anton&family=Bebas+Neue&family=Cinzel:wght@500;600"
@@ -1043,7 +1043,7 @@ def page_shop():
 <main id="main">
   <div class="wrap page-head">
     <ol class="crumbs"><li><a href="index.html">Home</a></li><li aria-current="page">Shop all</li></ol>
-    <h1>All designs</h1>
+    <h1 id="shop-title">All designs</h1>
     <p class="lede">Every magnet in the shop, {TOTAL_TEXT} designs in {len(COLLECTIONS)} collections. Pick a collection or search for a city, a sign or a saying.</p>
     <div class="head-row">
       <label class="search"><span class="visually-hidden">Search designs</span>
@@ -1058,6 +1058,7 @@ def page_shop():
 {tabs_filters()}
   <section class="tight">
     <div class="wrap">
+      <p class="filter-now" id="filter-now" hidden><button type="button" class="btn btn-ghost btn-sm" data-filter-all><span aria-hidden="true">←</span> <span>All designs</span></button></p>
       <div class="fridge">
         <ul class="products four" id="all-products">
 {items}

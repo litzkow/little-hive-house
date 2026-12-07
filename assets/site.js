@@ -502,12 +502,49 @@ window.LHH_LOCALE = { en: 'en-US', es: 'es-US', pt: 'pt-BR', zh: 'zh-CN', fil: '
         it.hidden = !ok; if (match && !it.classList.contains('mlang-off')) shown++;
       });
       tabs.forEach(function (t) { t.setAttribute('aria-pressed', String(t.getAttribute('data-filter') === current)); });
+      showCurrent();
       countEl.textContent = current === 'all' && !term && countEl.getAttribute('data-all') ? countEl.getAttribute('data-all') : shown + (shown === 1 ? ' design' : ' designs');
       none.hidden = shown !== 0;
       if (moreBtn && !expanded) moreBtn.parentNode.hidden = !!term || current !== 'all';
       var ask = $('no-results-idea');
       if (ask) ask.href = 'suggestions.html?kind=place' + (term ? '&idea=' + encodeURIComponent(q.value.trim()) : '');
     }
+    /* which collection is showing, said plainly (7 Dec 2026, owners: with the chip off screen it was easy to get lost):
+       the page title says its name, a button goes back to every design, and the chip scrolls into view */
+    var titleEl = $('shop-title'), nowEl = $('filter-now');
+    /* the collection chips stay under the header while scrolling the shop, so it is always clear what is showing */
+    var tbar = document.querySelector('.tabs-bar'), hdr = document.querySelector('.site-header, header');
+    if (tbar) {
+      tbar.classList.add('stick');
+      var setH = function () { if (hdr) document.documentElement.style.setProperty('--hdr', hdr.getBoundingClientRect().height + 'px'); };
+      setH(); window.addEventListener('resize', setH);
+    }
+    function chipName(t) {
+      var c = t.cloneNode(true); Array.prototype.forEach.call(c.querySelectorAll('small'), function (x) { x.remove(); });
+      return c.textContent.trim();
+    }
+    function showCurrent() {
+      var t = tabs.find(function (x) { return x.getAttribute('data-filter') === current; });
+      if (titleEl) titleEl.textContent = current === 'all' || !t ? 'All designs' : chipName(t);
+      if (nowEl) nowEl.hidden = current === 'all';
+      var row = t && t.parentNode;
+      if (row && row.scrollWidth > row.clientWidth) {
+        var left = t.offsetLeft - row.offsetLeft - (row.clientWidth - t.offsetWidth) / 2;
+        row.scrollTo({ left: Math.max(0, left), behavior: 'smooth' });
+      }
+    }
+    function pick(f) {
+      current = f;
+      var u = new URL(location.href);
+      if (current === 'all') u.searchParams.delete('c'); else u.searchParams.set('c', current);
+      history.replaceState(null, '', u);
+      apply();
+    }
+    var back = document.querySelector('[data-filter-all]');
+    if (back) back.addEventListener('click', function () {
+      pick('all');
+      var bar = document.querySelector('.tabs-bar'); if (bar) bar.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
     tabs.forEach(function (t) {
       t.addEventListener('click', function () {
         current = t.getAttribute('data-filter');
