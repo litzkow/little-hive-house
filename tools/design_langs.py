@@ -13,6 +13,36 @@ NATIVE = {"en": "English", "pt": "Português", "es": "Español", "fr": "Françai
           "zh": "中文", "ko": "한국어", "ru": "Русский", "ar": "العربية"}
 
 
+import json as _json
+import re as _re
+# Dec 2026: the poster names in every language, with the right capitals (Nova York, not Nova york)
+_PAINTED = _json.loads((ROOT / "tools" / "painted_titles.json").read_text())
+_LOW = {"pt": {"de", "da", "do", "das", "dos", "e"}, "es": {"de", "del", "la", "los", "las", "y"},
+        "fr": {"de", "du", "des", "la", "le", "les", "et"}, "fil": {"ng", "sa", "at", "de"}, "vi": {"de"}, "ru": {"де", "водопад", "горы", "побережье", "стена", "долина", "озеро"}}
+
+
+def _caps(t, lang):
+    """An all-capitals name written the way a name is written: every word capitalised but the little ones."""
+    if lang in ("zh", "ko", "ar") or not all(c.isupper() for c in t if c.isalpha()):
+        return t
+    out = []
+    for i, w in enumerate(t.split(" ")):
+        parts = _re.split(r"([-'’])", w)
+        ws = []
+        for k, p in enumerate(parts):
+            lo = p.lower()
+            if p in ("-", "'", "’") or not p:
+                ws.append(p)
+            elif (i or k) and lo in _LOW.get(lang, ()):
+                ws.append(lo)
+            elif len(p) <= 3 and p.isupper() and p in ("DC", "USA", "NYC", "UK"):
+                ws.append(p)
+            else:
+                ws.append(lo[:1].upper() + lo[1:])
+        out.append("".join(ws))
+    return " ".join(out)
+
+
 def _table(col):
     # Watercolor Cities (Dec 2026) are the same cities as City Sketches: same words to translate
     col = {"watercolor-cities": "city-sketches"}.get(col, col)
@@ -31,10 +61,7 @@ def _title(mod, slug, lang, english):
         parts = [S.translate(T, l, lang) or l for l in lines]
         t = ("" if lang == "zh" else " ").join(p.strip() for p in parts).strip(" ,.:;，。、：“”«»\"")
         t = t[:1].upper() + t[1:] if lang not in ("zh", "ko", "ar") else t
-        letters = [c for c in t if c.isalpha()]
-        if letters and all(c.isupper() for c in letters) and lang not in ("zh", "ko", "ar"):
-            t = t.lower()
-            t = t[:1].upper() + t[1:]
+        t = _caps(t, lang)
         return f"{t} · {NATIVE[lang]}"
     import svg_i18n as S
     T = S.table(mod.__name__.split(".")[-1].replace("_", "-"), slug)
@@ -43,8 +70,7 @@ def _title(mod, slug, lang, english):
         if t:
             t = t.strip(" ,.:;，。、：“”«»\"")
             if lang not in ("zh", "ko", "ar"):
-                if all(c.isupper() for c in t if c.isalpha()):
-                    t = t.lower()
+                t = _caps(t, lang)
                 t = t[:1].upper() + t[1:]
             return f"{t} · {NATIVE[lang]}"
     lines = _big_lines(mod.__name__.split(".")[-1].replace("_", "-"), slug)
@@ -53,8 +79,7 @@ def _title(mod, slug, lang, english):
         parts = [l if p is None else p for l, p in zip(lines, parts)]
         t = ("" if lang == "zh" else " ").join(p.strip() for p in parts if p).strip(" ,.:;，。、：“”«»\"")
         if lang not in ("zh", "ko", "ar"):
-            if all(c.isupper() for c in t if c.isalpha()):
-                t = t.lower()
+            t = _caps(t, lang)
             t = t[:1].upper() + t[1:]
         return f"{t} · {NATIVE[lang]}"
     return f"{english} · {NATIVE[lang]}"
@@ -127,7 +152,8 @@ def apply(cols, archive):
                     out.append(v)
                     langs[v], alt[v] = l, group
                     base = s[: -len("-poster")] if s.endswith("-poster") else s   # a new poster: the words of the old one
-                    t = _title(mod, base, l, eng.replace(" Classic", "").replace(" Retro", ""))
+                    pt = _PAINTED.get(f"{c['slug']}/{base}", {}).get(l) if v.endswith(f"-poster-{l}") or c["slug"] == "watercolor-cities" else None
+                    t = f"{pt} · {NATIVE[l]}" if pt else _title(mod, base, l, eng.replace(" Classic", "").replace(" Retro", ""))
                     c["titles"][v] = t.replace(" · ", " Retro · ", 1) if eng.endswith(" Retro") else t
             return out
         order = grow(c["order"])
