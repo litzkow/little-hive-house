@@ -5,17 +5,7 @@
 name: "R2: encher"
 
 on:
-  workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - "assets/print/**"
-      - "assets/art/**"
-      - "assets/feed/**"
-      - "assets/occasions/**"
-      - "assets/email/**"
-      - "etsy/**"
-      - "tiktok/**"
+  workflow_dispatch:   # by hand only: since 8 Dec 2026 the images aren't in the repo (tools/r2_push.py sends them)
 
 concurrency:
   group: r2-warm

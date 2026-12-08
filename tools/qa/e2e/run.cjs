@@ -19,6 +19,8 @@ function serve() {
       if (req.method === 'POST' && p === '/__log') { let b = ''; req.on('data', (c) => (b += c)); req.on('end', () => { LOGS.push(JSON.parse(b || '{}')); rsp.writeHead(204); rsp.end(); }); return; }
       if (p.endsWith('/')) p += 'index.html';
       const f = path.join(ROOT, p);
+      // the heavy image folders live in Cloudflare R2, not in the repo (8 Dec 2026): ask the live site for them
+      if (!fs.existsSync(f) && /^\/(assets\/(art|print|feed|occasions|email)|etsy|tiktok)\//.test(p)) { rsp.writeHead(302, { Location: 'https://littlehivehouse.com' + p }); rsp.end(); return; }
       if (!f.startsWith(ROOT) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { rsp.writeHead(404); rsp.end('404'); return; }
       rsp.writeHead(200, { 'Content-Type': TYPES[path.extname(f)] || 'application/octet-stream', 'Cache-Control': 'no-store' });
       fs.createReadStream(f).pipe(rsp);

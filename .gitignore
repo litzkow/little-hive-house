@@ -1,3 +1,12 @@
 __pycache__/
 tools/qa/e2e/node_modules/
 tools/qa/e2e/package*.json
+
+# imagens do site: ficam no Cloudflare R2, não no repositório (8 dez 2026; tools/r2_push.py manda as novas)
+/assets/art/
+/assets/print/
+/assets/feed/
+/assets/occasions/
+/assets/email/
+/etsy/
+/tiktok/

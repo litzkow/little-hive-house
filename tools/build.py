@@ -2281,3 +2281,8 @@ if __name__ == "__main__":
     import admin_icons       # admin/icons/*.png for the installable admin (only drawn when missing)
     admin_icons.main()
     print(f"built {TOTAL} designs in {len(COLLECTIONS)} collections")
+    # the images don't live in the repo any more (8 Dec 2026): the new or changed ones go straight to Cloudflare R2
+    import os
+    if os.environ.get("LHH_NO_R2") != "1":
+        import r2_push
+        r2_push.main()

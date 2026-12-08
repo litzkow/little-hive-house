@@ -69,7 +69,8 @@ jobs:
         run: |
           set -e
           up() {  # $1 = pasta local, $2 = destino no depósito
-            aws s3 sync "$1" "$BUCKET/$2" --endpoint-url "$R2" --size-only --no-progress \
+            # inbox has only new or changed files: copy them all (a redrawn image can keep its size); main: size only
+            aws s3 sync "$1" "$BUCKET/$2" --endpoint-url "$R2" $([ "$MODE" = main ] && echo --size-only) --no-progress \
               --exclude ".git/*" --exclude ".github/*" --cache-control "public, max-age=3600"
           }
           case "$MODE" in
