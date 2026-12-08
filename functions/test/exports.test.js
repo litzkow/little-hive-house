@@ -15,7 +15,7 @@ const CALLABLES = [
   "adminPrintSheet", "adminPrintBatch", "adminPrintExtras", "adminGiftSwap", "adminEtsy", "adminTikTok", "adminAmazon", "adminLabelQuote", "adminBuyLabel", "adminLabelPdf", "adminPreviewEmail", "adminAnalytics", "adminAnalyticsLive", "returnLookup", "returnQuote", "returnStart", "adminReturnDecide", "adminReturnPhotos", "adminSupplies", "adminAds", "adminContent", "adminSocial",
 ];
 const HTTP = ["clientLog", "stripeWebhook", "amazonImage"];
-const SCHEDULED = ["deliveredFollowUp", "trackShipments", "salesTaxReminder", "autoNewsletter", "analyticsWarm", "adsDaily", "contentPublish", "socialSync", "etsyOrders", "pushWatch", "amazonQueue"];
+const SCHEDULED = ["deliveredFollowUp", "trackShipments", "salesTaxReminder", "autoNewsletter", "analyticsWarm", "adsDaily", "contentPublish", "socialSync", "etsyOrders", "pushWatch", "amazonQueue", "amazonWatch"];
 
 class HttpsError extends Error { constructor(code, message, details) { super(message); this.code = code; this.details = details; } }
 const stubs = {

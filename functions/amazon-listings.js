@@ -363,6 +363,17 @@ async function cleanTrademarks() {
   }
   return { skus, removed, at: nowIso() };
 }
+/** The same cleanup by itself (amazonWatch, every 3 hours), only when the list of trademarked SKUs changed since the last
+    time (8 Dec 2026, Thiago: "tira da Amazon os preventivos"). */
+async function cleanTrademarksIfNew() {
+  const all = LISTINGS().flatMap((l) => trademarkSkus(l)).sort().join(",");
+  const ref = col().doc("setup");
+  const snap = await ref.get();
+  if (snap.exists && snap.data() && snap.data().trademarksCleaned === all) return { skipped: true };
+  const r = await cleanTrademarks();
+  await ref.set({ trademarksCleaned: all, trademarksCleanedAt: nowIso() }, { merge: true });
+  return r;
+}
 async function send(id, { preview }) {
   const l = LISTINGS().find((x) => x.id === id);
   if (!l) fail("invalid-argument", "Unknown collection.");
@@ -498,4 +509,4 @@ async function status() {
   };
 }
 
-module.exports = { cleanTrademarks, send, refresh, refreshPending, status, enqueue, work, setPause, _internal: { TRADEMARKS, trademarkSkus, untrademarked, fit, translatedName, childKeywords, isReview, fixReview, price, rows, childTitle, parentTitle, description, bullets, keywords, bodies, childBody, parentBody, collectionImgs, AMAZON } };
+module.exports = { cleanTrademarks, cleanTrademarksIfNew, send, refresh, refreshPending, status, enqueue, work, setPause, _internal: { TRADEMARKS, trademarkSkus, untrademarked, fit, translatedName, childKeywords, isReview, fixReview, price, rows, childTitle, parentTitle, description, bullets, keywords, bodies, childBody, parentBody, collectionImgs, AMAZON } };

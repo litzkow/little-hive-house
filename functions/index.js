@@ -236,6 +236,12 @@ exports.amazonQueue = onSchedule({ region: REGION, schedule: "every 10 minutes",
   try { await require("./amazon-listings").work(); } catch (e) { console.warn("[amazonQueue]", e.message); }
 });
 
+/* ---------- every 3 hours: the Amazon watch (amazon-watch.js): a listing Amazon removed or blocked reaches the phone ---------- */
+exports.amazonWatch = onSchedule({ region: REGION, schedule: "every 3 hours", timeZone: "America/New_York", timeoutSeconds: 300, memory: "256MiB" }, async () => {
+  try { await require("./amazon-listings").cleanTrademarksIfNew(); } catch (e) { console.warn("[amazonTrademarks]", e.message); }
+  try { await require("./amazon-watch").scan(); } catch (e) { console.warn("[amazonWatch]", e.message); }
+});
+
 /* ---------- every 10 minutes: Instagram & Facebook looked after (social.js): products tagged on the posts, comments and Direct ---------- */
 exports.socialSync = onSchedule({ region: REGION, schedule: "every 10 minutes", timeZone: "America/New_York", timeoutSeconds: 300, memory: "512MiB" }, async () => {
   await social().socialSync();
