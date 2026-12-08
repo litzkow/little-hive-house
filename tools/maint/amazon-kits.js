@@ -15,7 +15,23 @@ const say = (s) => console.log(`::warning title=amazon-kits::${String(s).replace
     ...K._internal.SETS_LISTINGS().map((l) => l.id)];
   const list = ids === "all" ? all() : ids ? ids.split(",") : ["fall", "places"];
   let bad = 0;
+  // every main picture drawn and kept first: drawn on Amazon's request it took too long (8 Dec 2026)
+  const warm = async (id) => {
+    const l = require("../../functions/etsy-listings.json").listings.find((x) => x.id === id);
+    const bodies = K._internal.familyOf(l) ? K._internal.setBodies(l) : K._internal.bodies(l);
+    for (const it of bodies) {
+      const imgs = JSON.stringify(it.body).match(/https:[^"]*amazonImage\?[^"]*/g) || [];
+      for (const u of new Set(imgs)) {
+        for (let t = 0; t < 3; t++) {
+          const r = await fetch(u.replace(/\\u0026/g, "&"), { signal: AbortSignal.timeout(90000) }).catch((e) => ({ ok: false, status: e.message }));
+          if (r.ok) break;
+          if (t === 2) say(`${id}: foto não ficou pronta (${r.status}) ${u}`);
+        }
+      }
+    }
+  };
   for (const id of list) {
+    if (mode !== "check") await warm(id);
     const r = await K.send(id, { preview: mode === "check", hidden: mode === "publish-hidden" });
     if (r.issues.some((x) => x.severity === "ERROR")) bad++;
     say(`${id}: ${r.issues.length ? r.issues.map((x) => `${x.severity} ${x.count}× ${x.message}`).join(" | ") : "sem problemas"}`);

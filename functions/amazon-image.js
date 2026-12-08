@@ -107,11 +107,28 @@ async function drawSet(id, n) {
   return tiles ? drawTiles(tiles) : null;
 }
 
+/* A kit's or pack's picture takes up to 20 magnets fetched from the site: Amazon gave up waiting for the first one
+   ("Media Download Timed Out", 8 Dec 2026). So each is kept in Storage once drawn (amazon-image/<kit|set>-<id>-<n>-v<v>.jpg)
+   and the publishing script asks for every picture first, so Amazon only ever gets the kept one. */
+async function kept(q) {
+  const kind = q.kit ? "kit" : "set", id = String(q.kit || q.set), n = Number(q.n);
+  if (!/^[a-z0-9-]{1,60}$/.test(id) || !(n > 0 && n < 1000)) return null;
+  const v = String(q.v || "1").replace(/[^0-9a-z]/gi, "").slice(0, 10) || "1";
+  let file = null;
+  try { file = require("./deps").bucket().file(`amazon-image/${kind}-${id}-${n}-v${v}.jpg`); } catch (e) { file = null; }
+  if (file) {
+    try { const [there] = await file.exists(); if (there) return (await file.download())[0]; } catch (e) { /* draw it */ }
+  }
+  const buf = kind === "kit" ? await drawKit(id, n) : await drawSet(id, n);
+  if (buf && file) await file.save(buf, { contentType: "image/jpeg", resumable: false }).catch((e) => console.warn("[amazonImage] keep", e.message));
+  return buf;
+}
+
 /** GET ?d=<collection>/<design>: the JPEG, kept by caches for a year (a new art version changes ?v=). */
 async function handle(req, res) {
   if (req.method !== "GET" && req.method !== "HEAD") { res.status(405).send("GET only"); return; }
   const q = req.query || {};
-  const buf = q.kit ? await drawKit(String(q.kit), q.n) : q.set ? await drawSet(String(q.set), q.n) : await draw(String(q.d || ""));
+  const buf = (q.kit || q.set) ? await kept(q) : await draw(String(q.d || ""));
   if (!buf) { res.status(404).send("Not found"); return; }
   res.set("Content-Type", "image/jpeg");
   res.set("Cache-Control", "public, max-age=31536000, immutable");
