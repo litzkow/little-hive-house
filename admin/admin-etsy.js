@@ -125,7 +125,9 @@
       if (i >= todo.length) {
         st.publishing = false;
         h.toast(failed ? T(failed + ' didn’t publish. See the note next to them.', failed + (failed === 1 ? ' não publicou' : ' não publicaram') + '. Veja o aviso ao lado.') : T('All published on Etsy.', 'Tudo publicado no Etsy.'), !!failed);
-        st.data = null; load(); return;
+        // then the shop in the site's order: sections and the 4 featured listings (8 Dec 2026: the painted places first)
+        h.call('adminEtsy', { action: 'arrange' }).catch(function () {}).then(function () { st.data = null; load(); });
+        return;
       }
       st.at = i + 1; st.current = todo[i].name; h.route();
       var row = (st.data.listings || []).find(function (l) { return l.id === todo[i].id; });

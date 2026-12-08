@@ -193,7 +193,7 @@ def build(l):
     # the numbered guides keep the menu's order (option n = designs[n-1] for every order already sold)
     import painted as _painted
     new = [x for x in l["designs"] if x.endswith(("-painted", "-poster")) or x.startswith("watercolor-cities/")]
-    shown = _painted.mix(new, [x for x in l["designs"] if x not in new]) if new else l["designs"]
+    shown = [new[0]] + _painted.mix(new[1:], [x for x in l["designs"] if x not in new]) if new else l["designs"]
     photos = [hero(shown[0]), cover(l["name"], shown, len(l["designs"]))] + guides(l["name"], designs)
     photos += [actual_size(shown[0]), good_to_know()]
     photos = photos[:9]
@@ -217,8 +217,12 @@ def main(only):
     meta = ROOT / "functions" / "tiktok-photos.json"
     m = json.loads(meta.read_text()) if meta.exists() else {"imagesVersion": 0, "photos": {}}
     m["photos"].update(counts)
-    if os.environ.get("BUMP", "1") == "1":   # BUMP=0: only new collections, the ones already on TikTok stay as they are
+    if os.environ.get("BUMP", "1") == "1":   # BUMP=0: only these products get a newer photo version (the others stay)
         m["imagesVersion"] = int(m.get("imagesVersion", 0)) + 1
+    else:
+        v = m.setdefault("versions", {})
+        for k in counts:
+            v[k] = max(int(m.get("imagesVersion", 0)), int(v.get(k, 0))) + 1
     meta.write_text(json.dumps(m, indent=1) + "\n")
 
 

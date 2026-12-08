@@ -90,7 +90,7 @@ function stripeLineItems(priced, base = siteUrl(), tax = false, lang = "en") {
 /** How long a checkout stays open before it counts as left (3 Dec 2026): an hour, so the "your cart is waiting" email
    goes out while the customer still remembers (Stripe's minimum is 30 minutes, its default 24 hours). */
 const CHECKOUT_OPEN_MIN = 60;
-function sessionParams({ orderId, priced, email, tax = false, lang = "en", marketing = false, now = Date.now(), recovery = true }) {
+function sessionParams({ orderId, priced, email, tax = false, lang = "en", marketing = false, now = Date.now(), recovery = true, customer = null }) {
   const pt = lang === "pt";
   const base = siteUrl();
   const ship = priced.totals.ship;
@@ -131,9 +131,30 @@ function sessionParams({ orderId, priced, email, tax = false, lang = "en", marke
     } : {}),
   };
   if (tax) p.automatic_tax = { enabled: true };
-  if (email) p.customer_email = email;
+  if (customer) {
+    // a signed-in customer (8 Dec 2026, Thiago: "it has to stay saved, she just signs in and pays"): their own Stripe
+    // customer, so Stripe fills in the name and address they used last time, saves what they type now and offers to
+    // keep the card. Guests stay as they were: an address is never filled in from a typed email.
+    p.customer = customer;
+    p.customer_update = { name: "auto", address: "auto", ...(digital ? {} : { shipping: "auto" }) };
+    p.saved_payment_method_options = { payment_method_save: "enabled" };
+  } else if (email) p.customer_email = email;
   if (digital) { delete p.shipping_address_collection; delete p.shipping_options; }
   return p;
+}
+
+/** The signed-in customer's Stripe customer (users/{uid}.stripeCustomer), made the first time; null for guests. */
+async function stripeCustomer(auth, email) {
+  if (!auth || !auth.uid || U.isAnonymous(auth)) return null;
+  const ref = deps.db().collection("users").doc(auth.uid);
+  const snap = await ref.get();
+  const have = snap.exists && snap.data() && snap.data().stripeCustomer;
+  if (have) return have;
+  const c = await stripe.request("POST", "/customers", { ...(email ? { email } : {}), metadata: { uid: auth.uid } },
+    { idempotencyKey: `customer-${auth.uid}` });
+  if (!c || !c.id) return null;
+  await ref.set({ stripeCustomer: c.id }, { merge: true });
+  return c.id;
 }
 
 async function checkPhotos(items, auth) {
@@ -212,12 +233,20 @@ async function createCheckout(data, auth, rawRequest) {
   await ref.set(order);
   let session;
   let taxOn = taxWanted();
+  // the customer's saved details never stop a sale: without them the checkout opens as for a guest
+  let customer = null;
+  try { customer = await stripeCustomer(auth, email); } catch (err) { console.warn("[checkout] no Stripe customer:", err.message); }
   // the cart-recovery settings never stop a sale: if Stripe ever refuses them, the checkout opens without them
   const open = async (tax) => {
-    const base = { orderId: ref.id, priced, email, tax, lang: order.lang, marketing: order.marketing === true };
+    const base = { orderId: ref.id, priced, email, tax, lang: order.lang, marketing: order.marketing === true, customer };
     try {
-      return await stripe.request("POST", "/checkout/sessions", sessionParams(base), { idempotencyKey: `checkout-${ref.id}${tax ? "" : "-notax"}` });
+      return await stripe.request("POST", "/checkout/sessions", sessionParams(base), { idempotencyKey: `checkout-${ref.id}${tax ? "" : "-notax"}${customer ? "-c" : ""}` });
     } catch (err) {
+      if (customer && /customer|saved_payment|payment_method_save/i.test(String(err && err.message))) {
+        console.warn("[checkout] saved details refused, opening as a guest:", err.message);
+        customer = null;
+        return open(tax);
+      }
       if (!/consent_collection|after_expiration|expires_at|recovery|promotions/i.test(String(err && err.message))) throw err;
       console.warn("[checkout] cart recovery refused, opening without it:", err.message);
       return stripe.request("POST", "/checkout/sessions", sessionParams({ ...base, recovery: false }), { idempotencyKey: `checkout-${ref.id}${tax ? "" : "-notax"}-plain` });

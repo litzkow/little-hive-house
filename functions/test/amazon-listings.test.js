@@ -108,12 +108,13 @@ test("check: every listing in VALIDATION_PREVIEW, parent first; the same issue o
     return ok({ sku, status: sku === "birth-flowers" ? "VALID" : "INVALID", issues: sku === "birth-flowers" ? [] : [{ code: "90220", message: "Brand not approved", severity: "ERROR", attributeNames: ["brand"] }] });
   });
   const r = await M.adminAmazon({ action: "check", id: "birth-flowers" }, ADMIN);
-  assert.equal(calls.length, 13);
+  const n = byId("birth-flowers").designs.length;   // 12 until the painted ones came (8 Dec 2026)
+  assert.equal(calls.length, n + 1);
   assert.match(calls[0].url, /\/listings\/2021-08-01\/items\/AOOYLNV4NSVZU\/birth-flowers\?/);
   assert.match(calls[0].url, /mode=VALIDATION_PREVIEW/);
   assert.equal(calls[0].init.method, "PUT");
   assert.equal(r.issues.length, 1);
-  assert.equal(r.issues[0].count, 12);
+  assert.equal(r.issues[0].count, n);
   assert.equal(r.checked, "issues");
   const row = db.get("amazon/listings")["birth-flowers"];
   assert.equal(row.checked, "issues"); assert.equal(row.state, undefined);
@@ -125,7 +126,7 @@ test("check: every listing in VALIDATION_PREVIEW, parent first; the same issue o
   // an Amazon error on one listing is an issue, not the end of the collection
   const e = setup((url, init, n) => (n === 2 ? ok({ errors: [{ code: "InvalidInput", message: "bad style" }] }, 400) : ok({ status: "VALID", issues: [] })));
   const er = await e.M.adminAmazon({ action: "check", id: "birth-flowers" }, ADMIN);
-  assert.equal(e.calls.length, 13);
+  assert.equal(e.calls.length, n + 1);
   assert.equal(er.issues[0].message, "bad style");
   await assert.rejects(M.adminAmazon({ action: "check", id: "nope" }, ADMIN), /Unknown collection/);
 });

@@ -74,13 +74,14 @@
   var STATE = {
     live: ['On sale', 'À venda', 'ok'],
     sent: ['Amazon is setting it up', 'Em preparo na Amazon', 'warn'],
+    update: ['New designs to send', 'Designs novos para enviar', 'warn'],
     issues: ['Needs a fix', 'Precisa de ajuste', 'err'],
     checkedOk: ['Ready to publish', 'Pronto para publicar', 'ok'],
     checkedBad: ['Needs a fix', 'Precisa de ajuste', 'err'],
     '': ['Not checked', 'Não conferido', '']
   };
   function stateOf(c) {
-    if (c.state === 'live' || c.state === 'sent' || c.state === 'issues') return c.state;
+    if (c.state === 'live' || c.state === 'sent' || c.state === 'issues' || c.state === 'update') return c.state;
     if (c.checked === 'ok') return 'checkedOk';
     if (c.checked === 'issues') return 'checkedBad';
     return '';

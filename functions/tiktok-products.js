@@ -93,8 +93,10 @@ async function upload(buf, name, useCase) {
 
 const PHOTOS = () => require("./tiktok-photos.json");
 const photoCount = (l) => Math.min(9, Number(PHOTOS().photos[l.id]) || 0);
-const photoV = () => Number(PHOTOS().imagesVersion) || 1;
-const tiktokImg = (l, n) => `${siteUrl()}/tiktok/img/${l.id}/${n}.jpg?v=${photoV()}`;
+// the photo version: the whole shop's, or a newer one for one product (versions[<id>], 8 Dec 2026), so new photos of a
+// few products don't send all of them again
+const photoV = (l) => Math.max(Number(PHOTOS().imagesVersion) || 1, Number(((PHOTOS().versions || {})[l && l.id])) || 0);
+const tiktokImg = (l, n) => `${siteUrl()}/tiktok/img/${l.id}/${n}.jpg?v=${photoV(l)}`;
 /** The site's way of naming a collection's product ("USA Places Fridge Magnets, Handmade 2x2 in…"). */
 const title = (l) => `${l.name} Fridge Magnets, Handmade 2x2 Inch Square Magnet Collection`.slice(0, 255);
 const artImg = (slug) => `${siteUrl()}/assets/art/${slug}.webp`;
@@ -149,7 +151,7 @@ async function publish(id, { draft = false, force = false } = {}) {
   if (!l) fail("invalid-argument", "Unknown collection.");
   if (!photoCount(l)) fail("failed-precondition", `The TikTok photos of ${l.name} aren't made yet (tools/tiktok_photos.py).`);
   const done = ((await col().doc("products").get()).data() || {})[l.id];
-  if (done && done.productId && !force && Number(done.photosV) >= photoV()) return { product: { id: l.id, ...done }, skipped: true };
+  if (done && done.productId && !force && Number(done.photosV) >= photoV(l)) return { product: { id: l.id, ...done }, skipped: true };
   const wh = await warehouseId();
   const main = [];
   for (let n = 1; n <= photoCount(l); n++) main.push(await upload(await shape(await fetchBytes(tiktokImg(l, n)), false), `${l.id}-${n}.jpg`, "MAIN_IMAGE"));
@@ -165,7 +167,7 @@ async function publish(id, { draft = false, force = false } = {}) {
     : await T().call("POST", "/product/202309/products", { json });
   const skus = { ...((done && done.skus) || {}) };
   (d.skus || []).forEach((s) => { if (s.seller_sku) skus[s.seller_sku] = String(s.id); });
-  const row = { productId: String(d.product_id || (done && done.productId)), skus, state: draft ? "draft" : "pending", price: TIKTOK.price, photosV: photoV(), at: nowIso(), error: "" };
+  const row = { productId: String(d.product_id || (done && done.productId)), skus, state: draft ? "draft" : "pending", price: TIKTOK.price, photosV: photoV(l), at: nowIso(), error: "" };
   await col().doc("products").set({ [l.id]: row }, { merge: true });
   return { product: { id: l.id, ...row } };
 }

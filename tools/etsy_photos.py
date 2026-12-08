@@ -56,7 +56,7 @@ SCENE["retro"]["area"] = (0.15, 0.24, 0.82, 0.9)
 # the fridge door: the window and the plant stay in; the door is wide, so the magnets get more help to read
 SCENE["fridge"] = {"file": "bg-fridge.jpg", "crop": (0, 40, 1100, 659), "inch": 50, "light": (1, 0.35)}
 COLLECTION_SCENE = {
-    "places": "places", "world": "world", "ink-cities": "ink", "city-sketches": "sketch", "fall": "fall",
+    "places": "places", "world": "world", "places-painted": "places", "world-painted": "world", "watercolor-cities": "europe", "ink-cities": "ink", "city-sketches": "sketch", "fall": "fall",
     "halloween": "halloween", "christmas": "christmas", "holidays": "holidays", "summer": "summer",
     "americana": "americana", "mexico": "mexico", "ireland": "ireland", "italia": "italia", "puerto-rico": "puerto-rico",
     "philippines": "philippines", "india": "india", "korea": "korea", "japan": "japan", "brasil": "brasil",
@@ -610,7 +610,7 @@ def build(listing, keep_last):
         # and the guide keep their numbers
         import painted as _painted
         new = [im for (x, _), im in zip(designs, imgs) if x.endswith(("-painted", "-poster")) or x.startswith("watercolor-cities/")]
-        imgs = _painted.mix(new, [im for im in imgs if all(im is not n for n in new)]) if new else imgs
+        imgs = [new[0]] + _painted.mix(new[1:], [im for im in imgs if all(im is not n for n in new)]) if new else imgs   # a painted one always leads
         first = imgs[:6]
         spots, k = free_layout(sc, len(first), 7)
         photos.append(lifestyle(sc, [(im, x, y, a) for im, (x, y, a) in zip(first, spots)], seed=3, scale=k))

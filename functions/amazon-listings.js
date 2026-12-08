@@ -170,15 +170,15 @@ function keywords(l) {
 /* ---------- photos ---------- */
 const imageFn = () => `https://${REGION}-${process.env.GCLOUD_PROJECT || "little-hive-house"}.cloudfunctions.net/amazonImage`;
 const PHOTOS = () => require("./tiktok-photos.json");
-const photoV = () => Number(PHOTOS().imagesVersion) || 1;
+const photoV = (l) => Math.max(Number(PHOTOS().imagesVersion) || 1, Number(((PHOTOS().versions || {})[l && l.id])) || 0);   // per product too (tiktok-products.js)
 /** The design alone on white (amazonImage draws it). */
-const designImg = (slug) => `${imageFn()}?d=${encodeURIComponent(slug)}&v=${photoV()}`;
+const designImg = (slug) => `${imageFn()}?d=${encodeURIComponent(slug)}&v=${photoV()}`;   // the design's own art: one version for all
 /** The collection's square photos: 2 = the collection, then the last two (actual size, good to know). */
 function collectionImgs(l) {
   const n = Math.min(9, Number(PHOTOS().photos[l.id]) || 0);
   if (!n) return [];
   const pick = [...new Set([2, n - 1, n].filter((k) => k >= 1 && k <= n))];
-  return pick.map((k) => `${siteUrl()}/tiktok/img/${l.id}/${k}.jpg?v=${photoV()}`);
+  return pick.map((k) => `${siteUrl()}/tiktok/img/${l.id}/${k}.jpg?v=${photoV(l)}`);
 }
 
 /* ---------- the listing ---------- */
@@ -371,7 +371,7 @@ async function enqueue(mode, ids, by) {
   const done = (await col().doc("listings").get()).data() || {};
   const all = LISTINGS().map((l) => l.id);
   let list = Array.isArray(ids) && ids.length ? all.filter((id) => ids.includes(id)) : all;
-  if (mode === "publish" && !(Array.isArray(ids) && ids.length)) list = list.filter((id) => !done[id] || !["sent", "live"].includes(done[id].state));
+  if (mode === "publish" && !(Array.isArray(ids) && ids.length)) list = list.filter((id) => !done[id] || !["sent", "live"].includes(done[id].state) || grown(id, done[id]));
   await col().doc("queue").set({ mode, ids: list, total: list.length, done: 0, bad: 0, startedAt: nowIso(), by: by || "" });
   return queueStatus();
 }
@@ -412,12 +412,19 @@ function fixReview(row) {
   const issues = row.issues.map(asNote);
   return issues.some((x) => x.severity === "ERROR") ? row : { ...row, issues, state: "sent" };
 }
+/** A collection already on Amazon whose listing got new designs since (8 Dec 2026: the painted ones go at the end of
+   the collections): it has to be sent again; the designs already there keep their SKUs. */
+function grown(id, row) {
+  const l = LISTINGS().find((x) => x.id === id);
+  return !!(l && row && ["sent", "live"].includes(row.state) && Number(row.listings) > 0 && Number(row.listings) < bodies(l).length);
+}
 async function status() {
   const done = (await col().doc("listings").get()).data() || {};
   const p = price(sitePrice());
   return {
     price: p, sitePrice: sitePrice(), queue: await queueStatus(),
-    collections: LISTINGS().map((l) => ({ id: l.id, name: l.name, section: l.section, designs: rows(l).length, ...fixReview(done[l.id] || { state: "" }) })),
+    collections: LISTINGS().map((l) => ({ id: l.id, name: l.name, section: l.section, designs: rows(l).length, ...fixReview(done[l.id] || { state: "" }),
+      ...(grown(l.id, done[l.id]) ? { state: "update" } : {}) })),
   };
 }
 
