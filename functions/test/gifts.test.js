@@ -1,4 +1,5 @@
 "use strict";
+const { have } = require("./_have");
 /* The gift magnets (5 Dec 2026): how many each order gets, which ones (new ones for a customer who comes back), saved
    once on the order, and printed at the end of its sheet only. */
 const test = require("node:test");
@@ -19,8 +20,8 @@ test("there are 100 gift designs, each with its print and admin pictures", () =>
   for (const d of G.DESIGNS) {
     assert.match(d.slug, /^[a-z0-9-]+$/);
     assert.match(d.bg, /^#[0-9A-F]{6}$/i);
-    assert.ok(fs.existsSync(path.join(root, "assets", "print", "_gift", `${d.slug}.jpg`)), d.slug);
-    assert.ok(fs.existsSync(path.join(root, "assets", "art", "_gift", `${d.slug}.webp`)), d.slug);
+    assert.ok(have(path.join(root, "assets", "print", "_gift", `${d.slug}.jpg`)), d.slug);
+    assert.ok(have(path.join(root, "assets", "art", "_gift", `${d.slug}.webp`)), d.slug);
   }
 });
 

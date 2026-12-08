@@ -1,4 +1,5 @@
 "use strict";
+const { have } = require("./_have");
 /* Amazon kits (amazon-kits.js, 6 Dec 2026): one family per collection, kit-<collection> and kit-<collection>-<n> for
    3, 7, 10 and 20 magnets; the designs picked by their numbers on the collection's charts (English one of each Faith
    phrase); nothing goes on sale before the owners approve the prices; the main photo is n magnets on white. */
@@ -37,7 +38,7 @@ test("kits: a family per collection, every title under 75 characters, the size i
       assert.equal(x.body.attributes.child_parent_sku_relationship[0].parent_sku, `kit-${l.id}`);
       assert.match(x.body.attributes.main_product_image_locator[0].media_location, new RegExp(`kit=${l.id}&n=${x.n}`));
     }
-    for (let p = 1; p <= charts(l.id); p++) assert.ok(fs.existsSync(path.join(__dirname, `../../assets/feed/amazon-kits/${l.id}-${p}.jpg`)), `${l.id}-${p}`);
+    for (let p = 1; p <= charts(l.id); p++) assert.ok(have(path.join(__dirname, `../../assets/feed/amazon-kits/${l.id}-${p}.jpg`)), `${l.id}-${p}`);
   }
 });
 
@@ -95,7 +96,7 @@ test("packs: photo, Personalize and business families with the approved sizes an
   // the Etsy photo files exist for every one used
   for (const l of SETS_LISTINGS()) for (const u of setImages(l)) {
     const f = u.split("/etsy/img/")[1].split("?")[0];
-    assert.ok(fs.existsSync(path.join(__dirname, "../../etsy/img", f)), f);
+    assert.ok(have(path.join(__dirname, "../../etsy/img", f)), f);
   }
 });
 
@@ -107,6 +108,6 @@ test("packs: the main picture's tiles; nothing for sizes that aren't sold", () =
   assert.equal(setTiles("p-family", 3), null);
   assert.equal(setTiles("fall", 3), null);
   for (const l of K().SETS_LISTINGS()) for (const t of setTiles(l.id, K().SETS[K().familyOf(l)].sizes[0])) {
-    assert.ok(fs.existsSync(path.join(__dirname, "../..", t[0])), t[0]);
+    assert.ok(have(path.join(__dirname, "../..", t[0])), t[0]);
   }
 });

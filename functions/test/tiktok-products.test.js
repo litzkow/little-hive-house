@@ -1,4 +1,5 @@
 "use strict";
+const { have } = require("./_have");
 /* TikTok Shop products (tiktok-products.js): the product body (site price, one SKU per design in the site's order,
    the category's fixed attributes, square site-look photos), the description without Etsy words, and publishing:
    photos uploaded, product made once, then updated in place (same SKU ids) when the photo version changes. */
@@ -173,6 +174,6 @@ test("publish a Personalize product: the listed site-look photos, pack SKUs, no 
   const lists = require("../tiktok-photos.json").lists;
   for (const l of L) {
     assert.ok(lists[l.id] && lists[l.id].length >= 5 && lists[l.id].length <= 9, l.id);
-    for (const f of lists[l.id]) assert.ok(fs.existsSync(path.join(__dirname, "..", "..", f)), f);
+    for (const f of lists[l.id]) assert.ok(have(path.join(__dirname, "..", "..", f)), f);
   }
 });
