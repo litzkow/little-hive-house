@@ -139,7 +139,7 @@ function childBody(l, n) {
       fulfillment_availability: [{ fulfillment_channel_code: "DEFAULT", quantity: L().AMAZON.stock, lead_time_to_ship_max_days: 3 }],
       merchant_shipping_group: val(KIT.shippingGroup),
       main_product_image_locator: [{ media_location: mainUrl(l.id, n), marketplace_id: MP() }],
-      ...Object.fromEntries([howUrl(n), ...chartImgs(l)].map((u, i) => [`other_product_image_locator_${i + 1}`, [{ media_location: u, marketplace_id: MP() }]])),
+      ...Object.fromEntries([howUrl(n), ...chartImgs(l), L().chooseImg()].slice(0, 8).map((u, i) => [`other_product_image_locator_${i + 1}`, [{ media_location: u, marketplace_id: MP() }]])),
     },
   };
 }
@@ -241,7 +241,7 @@ function setImages(l) {
   const idx = familyOf(l) === "photo" ? [1, 2, 3, 5, ...Array.from({ length: Math.max(0, n - 6) }, (_, i) => 7 + i)] : Array.from({ length: Math.max(0, n - 2) }, (_, i) => i + 1);
   // pictures Amazon refused (8 Dec 2026: "abusive word(s)" read in the first design chart of these two)
   const skip = AMAZON_SKIP_IMG[l.id] || [];
-  return idx.filter((k) => !skip.includes(k)).slice(0, 8).map((k) => `${siteUrl()}/etsy/img/${l.id}/${k}.jpg?v=${v}`);
+  return [...idx.filter((k) => !skip.includes(k)).slice(0, 7).map((k) => `${siteUrl()}/etsy/img/${l.id}/${k}.jpg?v=${v}`), L().chooseImg()];
 }
 const setMain = (id, n) => `${imageFn()}?set=${encodeURIComponent(id)}&n=${n}&v=${KIT.chartsVersion}`;
 

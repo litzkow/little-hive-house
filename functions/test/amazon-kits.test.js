@@ -95,6 +95,8 @@ test("packs: photo, Personalize and business families with the approved sizes an
   assert.deepEqual(Object.values(fams).map((n) => n > 0), [true, true, true]);
   // the Etsy photo files exist for every one used
   for (const l of SETS_LISTINGS()) for (const u of setImages(l)) {
+    // the last one is the shop's "Choose your magnets" photo, the same on every listing (8 Dec 2026)
+    if (/choose-your-magnets\.jpg/.test(u)) continue;
     const f = u.split("/etsy/img/")[1].split("?")[0];
     assert.ok(have(path.join(__dirname, "../../etsy/img", f)), f);
   }
@@ -110,4 +112,16 @@ test("packs: the main picture's tiles; nothing for sizes that aren't sold", () =
   for (const l of K().SETS_LISTINGS()) for (const t of setTiles(l.id, K().SETS[K().familyOf(l)].sizes[0])) {
     assert.ok(have(path.join(__dirname, "../..", t[0])), t[0]);
   }
+});
+
+test("every kit and pack ends with the \"Choose your magnets\" photo, never more than 8 other photos", () => {
+  const { bodies, setBodies, SETS_LISTINGS } = K();
+  const ls = require("../etsy-listings.json").listings;
+  const check = (it) => {
+    const others = Object.keys(it.body.attributes).filter((k) => /^other_product_image_locator_/.test(k)).sort((a, b) => Number(a.split("_").pop()) - Number(b.split("_").pop()));
+    assert.ok(others.length >= 1 && others.length <= 8, `${it.sku} ${others.length}`);
+    assert.match(it.body.attributes[others[others.length - 1]][0].media_location, /choose-your-magnets\.jpg/, it.sku);
+  };
+  for (const l of ls.filter((x) => x.kind === "design").slice(0, 5)) bodies(l).filter((x) => !x.parent).forEach(check);
+  for (const l of SETS_LISTINGS()) setBodies(l).filter((x) => !x.parent).forEach(check);
 });

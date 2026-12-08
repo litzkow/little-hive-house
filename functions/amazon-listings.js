@@ -192,11 +192,15 @@ const photoV = (l) => Math.max(Number(PHOTOS().imagesVersion) || 1, Number(((PHO
 /** The design alone on white (amazonImage draws it). */
 const designImg = (slug) => `${imageFn()}?d=${encodeURIComponent(slug)}&v=${photoV()}`;   // the design's own art: one version for all
 /** The collection's square photos: 2 = the collection, then the last two (actual size, good to know). */
+/* 8 Dec 2026 (Thiago: "fácil de entender, das pessoas acharem as coisas"): one last photo on every listing, kits and
+   packs too, showing the shop's five kinds of magnets (tools/amazon_choose.py; no Brand Store without Brand Registry) */
+const CHOOSE_V = 1;
+const chooseImg = () => `${siteUrl()}/assets/feed/amazon/choose-your-magnets.jpg?v=${CHOOSE_V}`;
 function collectionImgs(l) {
   const n = Math.min(9, Number(PHOTOS().photos[l.id]) || 0);
-  if (!n) return [];
+  if (!n) return [chooseImg()];
   const pick = [...new Set([2, n - 1, n].filter((k) => k >= 1 && k <= n))];
-  return pick.map((k) => `${siteUrl()}/tiktok/img/${l.id}/${k}.jpg?v=${photoV(l)}`);
+  return [...pick.map((k) => `${siteUrl()}/tiktok/img/${l.id}/${k}.jpg?v=${photoV(l)}`), chooseImg()];
 }
 
 /* ---------- the listing ---------- */
@@ -523,4 +527,4 @@ async function status() {
   };
 }
 
-module.exports = { cleanTrademarks, cleanTrademarksIfNew, send, refresh, refreshPending, status, enqueue, work, setPause, _internal: { TRADEMARKS, trademarkSkus, untrademarked, fit, translatedName, childKeywords, isReview, fixReview, price, rows, childTitle, parentTitle, description, bullets, keywords, bodies, childBody, parentBody, collectionImgs, AMAZON } };
+module.exports = { cleanTrademarks, cleanTrademarksIfNew, send, refresh, refreshPending, status, enqueue, work, setPause, _internal: { chooseImg, TRADEMARKS, trademarkSkus, untrademarked, fit, translatedName, childKeywords, isReview, fixReview, price, rows, childTitle, parentTitle, description, bullets, keywords, bodies, childBody, parentBody, collectionImgs, AMAZON } };
