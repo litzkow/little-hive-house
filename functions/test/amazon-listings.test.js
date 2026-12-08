@@ -235,3 +235,23 @@ test("phrase collections: Spanish and Portuguese beside each English design, Eng
   // other collections stay as they were
   assert.equal(rows(byId("places")).length, 56);
 });
+
+test("trademarks: no design, title, text or search word with a trademarked name goes to Amazon (8 Dec 2026)", () => {
+  const { rows, childTitle, childKeywords, TRADEMARKS, trademarkSkus, description, bullets, keywords, untrademarked } = require("../amazon-listings")._internal;
+  let blocked = 0;
+  for (const l of LISTINGS) {
+    for (const r of rows(l)) {
+      assert.ok(!TRADEMARKS.test(childTitle(l, r)), childTitle(l, r));
+      assert.ok(!TRADEMARKS.test(childKeywords(l, r)), childKeywords(l, r));
+    }
+    assert.ok(!TRADEMARKS.test(description(l)), l.id);
+    assert.ok(!bullets(l).some((b) => TRADEMARKS.test(b)), l.id);
+    assert.ok(!TRADEMARKS.test(keywords(l)), l.id);
+    blocked += trademarkSkus(l).length;
+  }
+  // Winnie-the-Pooh is design 26 of Storybook Classics: its SKU is deleted, the others keep their numbers
+  assert.ok(trademarkSkus(byId("storybook-classics")).includes("storybook-classics-26"));
+  assert.ok(rows(byId("storybook-classics")).some((r) => r.n === 27 || r.n === 28));
+  assert.ok(blocked > 10);
+  assert.equal(untrademarked("Painted classics from Alice to Dracula. Each one handmade.", "Lead."), "Each one handmade.");
+});

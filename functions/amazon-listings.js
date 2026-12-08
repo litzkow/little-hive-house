@@ -52,7 +52,20 @@ const optionLabel = (o) => String(o).replace(/\s*·\s*$/, "").replace(/\s+/g, " 
 /* Words Amazon turns down (4 Dec 2026): "Moby-Dick" as a Style ("'dick' is not a valid value"), and "Satnam" in the
    search terms (a trademark there). The Style gets a name Amazon accepts; the tag is left out of the search terms. */
 const styleSafe = (s) => String(s).replace(/moby[\s-]*dick/gi, "Moby, the White Whale");
-const BLOCKED_TAGS = /\bsatnam\b/i;
+/* 8 Dec 2026: Amazon took down the Winnie-the-Pooh magnet ("trademarked term in the item name") and the account's health
+   fell to 194 of 1000 (it must stay at 200 or more). The old stories are free to tell, but these names are also
+   companies' trademarks (Disney's films, the Conan Doyle estate, Warner's Oz...) and Amazon matches them in the text.
+   Designs with one of them are never sent to Amazon (they stay on the site, Etsy and TikTok) and the words leave the
+   texts and search terms. */
+const TRADEMARKS = /winnie|\bpooh\b|tigger|cinderella|snow white|sleeping beauty|little mermaid|beauty and the beast|rapunzel|aladdin|peter pan|tinker ?bell|pinocchio|jungle book|\balice\b|wonderland|puss in boots|sherlock|wizard of oz|\boz\b|anne of green gables|dracula|frankenstein|gatsby|disney/i;
+const BLOCKED_TAGS = new RegExp(`\\bsatnam\\b|${TRADEMARKS.source}`, "i");
+/** The text without its sentences that name a trademark. */
+function untrademarked(text, fallback) {
+  const paras = String(text || "").split(/\n{2,}/).map((p) => p.split(/(?<=[.!?])\s+/).filter((x) => !TRADEMARKS.test(x)).join(" ").trim());
+  const out = paras.filter(Boolean).join("\n\n");
+  return paras[0] ? out : `${fallback}${out ? `\n\n${out}` : ""}`;
+}
+const FALLBACK_LEAD = "Little painted scenes from the old stories we love, for book lovers and dreamers.";
 
 /** "Calabaza y canela & TODO LO BUENO · Español" -> "Calabaza y canela & Todo Lo Bueno": a translated design's name
     from the catalog, without the language and without words in capitals (Amazon titles refuse them). */
@@ -66,7 +79,8 @@ function rows(l) {
   const v = l.variations[0], w = l.variations[1];
   const designs = l.designs || [];
   if (!w) {
-    const base = v.options.map((o, i) => ({ n: i + 1, slug: designs[i], name: plain(o), style: styleSafe(optionLabel(o)) }));
+    const base = v.options.map((o, i) => ({ n: i + 1, slug: designs[i], name: plain(o), style: styleSafe(optionLabel(o)) }))
+      .filter((r) => !TRADEMARKS.test(r.name));   // never on Amazon (see TRADEMARKS); the others keep their numbers
     if (!AMAZON.phraseCollections.includes(l.id)) return base;
     const cat = CATALOG().designs;
     const out = [];
@@ -104,7 +118,7 @@ const parentTitle = (l) => fit([`${l.name} Fridge Magnets`, "2x2 Inch Square", "
 /** The Etsy text, for Amazon: no Etsy menus or messages, no shipping promise (Amazon shows its own and refuses
     them, code 99300), nothing Amazon could take for a claim. */
 function description(l) {
-  let t = String(l.description || "");
+  let t = untrademarked(l.description, FALLBACK_LEAD);
   t = t.replace(/ Pick your design in the menu\.[^\n]*/g, "");
   t = t.replace(/ Pick (a|your) phrase[^\n]*/g, "");
   t = t.replace(/ in the two menus\./g, ".");
@@ -116,7 +130,7 @@ function description(l) {
   t = t.replace(/,? and some listing photos are digital mockups of the real magnet/, "");
   return t.replace(/\n{3,}/g, "\n\n").trim().slice(0, 2000);
 }
-const firstPara = (l) => String(l.description || "").split(/\n{2,}/)[0].replace(/\s+/g, " ").trim();
+const firstPara = (l) => untrademarked(l.description, FALLBACK_LEAD).split(/\n{2,}/)[0].replace(/\s+/g, " ").trim();
 function bullets(l) {
   return [
     firstPara(l),
@@ -297,6 +311,31 @@ const isReview = (x) => /reviewing this listing|allow up to 48 hours/i.test(Stri
 const asNote = (x) => (isReview(x) ? { ...x, severity: "INFO" } : x);
 /** Sends a collection's listings to Amazon: preview (check) or for real (publish). The issues are grouped: the same
     problem on 56 designs is shown once, with how many. */
+/** The SKUs of a collection's designs that name a trademark (with their Spanish and Portuguese ones). */
+function trademarkSkus(l) {
+  const v = l.variations[0];
+  if (l.variations[1]) return [];
+  const out = [];
+  v.options.forEach((o, i) => {
+    if (!TRADEMARKS.test(plain(o))) return;
+    out.push(`${l.id}-${i + 1}`);
+    if (AMAZON.phraseCollections.includes(l.id)) for (const [code] of AMAZON.phraseLanguages) out.push(`${l.id}-${i + 1}-${code}`);
+  });
+  return out;
+}
+async function removeTrademarked(sellerId, l) {
+  let gone = 0;
+  for (const sku of trademarkSkus(l)) {
+    try {
+      await A().call("DELETE", `/listings/2021-08-01/items/${encodeURIComponent(sellerId)}/${encodeURIComponent(sku)}`, { query: { marketplaceIds: MP() } });
+      gone++;
+    } catch (e) {
+      if (/connected|resource-exhausted/i.test(`${e.code} ${e.message}`)) throw e;   // a SKU that was never there: nothing to do
+    }
+    await pause(220);
+  }
+  return gone;
+}
 async function send(id, { preview }) {
   const l = LISTINGS().find((x) => x.id === id);
   if (!l) fail("invalid-argument", "Unknown collection.");
@@ -324,12 +363,13 @@ async function send(id, { preview }) {
     }
     await pause(220);   // under Amazon's 5 a second
   }
+  const removed = preview ? 0 : await removeTrademarked(st.sellerId, l);
   const errors = [...issues.values()].filter((x) => x.severity === "ERROR");
   const row = {
     name: l.name, listings: all.length, price: price(sitePrice()), at: nowIso(),
     issues: [...issues.values()].sort((a, b) => (a.severity === "ERROR" ? 0 : 1) - (b.severity === "ERROR" ? 0 : 1) || b.count - a.count).slice(0, 12),
     ...(preview ? { checked: errors.length ? "issues" : "ok", checkedAt: nowIso(), bad }
-      : { state: errors.length ? "issues" : "sent", sentAt: nowIso(), bad }),
+      : { state: errors.length ? "issues" : "sent", sentAt: nowIso(), bad, trademarksRemoved: trademarkSkus(l).length, removed }),
   };
   await col().doc("listings").set({ [l.id]: row }, { merge: true });
   return { id: l.id, sent, ...row };
@@ -416,7 +456,10 @@ function fixReview(row) {
    the collections): it has to be sent again; the designs already there keep their SKUs. */
 function grown(id, row) {
   const l = LISTINGS().find((x) => x.id === id);
-  return !!(l && row && ["sent", "live"].includes(row.state) && Number(row.listings) > 0 && Number(row.listings) < bodies(l).length);
+  if (!l || !row || !["sent", "live"].includes(row.state)) return false;
+  // trademarked designs still on Amazon from before 8 Dec 2026: sending again deletes them
+  if (trademarkSkus(l).length && Number(row.trademarksRemoved || 0) !== trademarkSkus(l).length) return true;
+  return Number(row.listings) > 0 && Number(row.listings) < bodies(l).length;
 }
 async function status() {
   const done = (await col().doc("listings").get()).data() || {};
@@ -428,4 +471,4 @@ async function status() {
   };
 }
 
-module.exports = { send, refresh, refreshPending, status, enqueue, work, setPause, _internal: { fit, translatedName, childKeywords, isReview, fixReview, price, rows, childTitle, parentTitle, description, bullets, keywords, bodies, childBody, parentBody, collectionImgs, AMAZON } };
+module.exports = { send, refresh, refreshPending, status, enqueue, work, setPause, _internal: { TRADEMARKS, trademarkSkus, untrademarked, fit, translatedName, childKeywords, isReview, fixReview, price, rows, childTitle, parentTitle, description, bullets, keywords, bodies, childBody, parentBody, collectionImgs, AMAZON } };
