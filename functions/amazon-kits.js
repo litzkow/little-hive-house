@@ -22,7 +22,8 @@ const KIT = {
   // the free-shipping template the owners create in Seller Central ("Kits"); until then the shop's only template
   shippingGroup: "legacy-template-id",
   perChart: 30,
-  chartsVersion: 2,   // 2: no trademarked designs in the photos (8 Dec 2026)
+  chartsVersion: 3,   // 3: photo packs' main photo without captions, wide margin (8 Dec 2026)
+  // 2:   // 2: no trademarked designs in the photos (8 Dec 2026)
 };
 
 const LISTINGS = () => require("./etsy-listings.json").listings.filter((l) => l.kind === "design");
@@ -154,10 +155,11 @@ const SETS = {
   business: { sizes: [50, 100, 250], prices: { 50: 129.99, 100: 229.99, 250: 499.99 }, shown: 16 },
 };
 // the sample photos of each photo listing's main picture (tools/etsy_photos.py PHOTO_SETS, the fridge set)
+// only samples with no caption or lettering: Amazon's main photo can't have text (8 Dec 2026)
 const PHOTO_SAMPLES = {
-  "photo-magnets": ["family-1", "travel-1", "wedding-1", "baby-1", "graduation-1"],
-  "pet-photo-magnets": ["pets-1", "pets-2", "pets-3"],
-  "family-photo-magnets": ["family-1", "family-2", "family-3", "baby-2"],
+  "photo-magnets": ["baby-1", "graduation-2", "wedding-2", "family-3", "pets-1"],
+  "pet-photo-magnets": ["pets-1", "pets-3"],
+  "family-photo-magnets": ["family-3", "baby-1", "graduation-2", "wedding-2"],
 };
 const ALL = () => require("./etsy-listings.json");
 const familyOf = (l) => (!l ? null : l.kind === "photo" ? "photo" : l.kind === "custom" && /^p-/.test(l.id) ? "personal" : l.kind === "custom" && /^biz-/.test(l.id) ? "business" : null);

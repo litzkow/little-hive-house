@@ -36,7 +36,8 @@ async function scan({ now = () => Date.now() } = {}) {
   let token = null, pages = 0, items = 0;
   do {
     const r = await A().call("GET", `/listings/2021-08-01/items/${encodeURIComponent(st.sellerId)}`, {
-      query: { marketplaceIds: A().US, includedData: "summaries,issues", pageSize: PAGE, issueLocale: "en_US", ...(token ? { pageToken: token } : {}) },
+      // only the listings with an error: Amazon's search stops at 1000 results and the shop has more (8 Dec 2026)
+      query: { marketplaceIds: A().US, includedData: "summaries,issues", pageSize: PAGE, issueLocale: "en_US", withIssueSeverity: "ERROR", ...(token ? { pageToken: token } : {}) },
     });
     for (const it of (r && r.items) || []) {
       items++;

@@ -57,12 +57,12 @@ async function backdrop() {
 const KIT_SIZES = new Set([3, 7, 10, 20]);
 /** Magnets laid out on white, each with its soft shadow, in rows as square as they go. `tiles`: for each magnet, the
     site paths to try in order (the first that loads). Fetched all at once: Amazon gives up on a slow photo. */
-async function drawTiles(tiles) {
+async function drawTiles(tiles, { margin = 150 } = {}) {
   const n = tiles.length;
   if (!n) return null;
   const sharp = require("sharp");
   const cols = Math.ceil(Math.sqrt(n)), rows = Math.ceil(n / cols);
-  const margin = 150, gap = Math.round(1700 / cols * 0.1);
+  const gap = Math.round(1700 / cols * 0.1);
   const cell = Math.min(1100, Math.floor(Math.min((S - 2 * margin - gap * (cols - 1)) / cols, (S - 2 * margin - gap * (rows - 1)) / rows)));
   const top = Math.round((S - (rows * cell + (rows - 1) * gap)) / 2);
   const shadow = await sharp({ create: { width: cell + 80, height: cell + 80, channels: 4, background: { r: 255, g: 255, b: 255, alpha: 0 } } })
@@ -104,7 +104,11 @@ async function drawSet(id, n) {
   if (!/^[a-z0-9-]{1,60}$/.test(String(id || ""))) return null;
   const { setTiles } = require("./amazon-kits")._internal;
   const tiles = setTiles(String(id), Number(n));
-  return tiles ? drawTiles(tiles) : null;
+  if (!tiles) return null;
+  // photo packs: Amazon refused photos that fill the picture ("non-pure white background") and captions ("text"),
+  // 8 Dec 2026: at most 9 caption-free photos (setTiles), with a wide white margin
+  const { familyOf, setListing } = require("./amazon-kits")._internal;
+  return familyOf(setListing(String(id))) === "photo" ? drawTiles(tiles.slice(0, 9), { margin: 340 }) : drawTiles(tiles);
 }
 
 /* A kit's or pack's picture takes up to 20 magnets fetched from the site: Amazon gave up waiting for the first one
