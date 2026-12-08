@@ -25,6 +25,15 @@ const fetchImpl = async (url) => {
     <stop offset="0" stop-color="#f6e7d0"/><stop offset="1" stop-color="#cfe3ee"/></linearGradient></defs>
     <rect width="3000" height="2000" fill="url(#g)"/><circle cx="1500" cy="1000" r="600" fill="#e9b98f"/></svg>`;
   const photo = await sharp(Buffer.from(svg)).jpeg().withMetadata({ orientation: 6 }).toBuffer();
+  // the site's images live in Cloudflare R2, not in the repo (8 Dec 2026): fetch the three from the site when missing
+  for (const id of ["places/grand-canyon", "places/las-vegas", "places/yosemite"]) {
+    for (const rel of [`assets/art/${id}.webp`, `assets/print/${id}.jpg`]) {
+      const f = path.join(ROOT, rel);
+      if (fs.existsSync(f)) continue;
+      const r = await fetch(`https://littlehivehouse.com/${rel}`).catch(() => null);
+      if (r && r.ok) { fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, Buffer.from(await r.arrayBuffer())); }
+    }
+  }
   const designs = ["places/grand-canyon", "places/las-vegas", "places/yosemite"].filter((id) => fs.existsSync(path.join(ROOT, "assets/art", id + ".webp")));
   const order = { number: "LHH-SMOKE", name: "Smoke Test", paidAt: new Date().toISOString(),
     shipping: { name: "Smoke Test", address: { line1: "1 Main St", city: "Atlanta", state: "GA", postal_code: "30301", country: "US" } },
