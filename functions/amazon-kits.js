@@ -282,11 +282,39 @@ function setBodies(l) {
   return [parent, ...kids];
 }
 
+/** The free-shipping template for kits and sets: the one the owners named "Kits" in Seller Central (8 Dec 2026), found
+    by its name in the seller's own product type definition, so nobody copies an id; remembered in amazon/setup. */
+let schemaFetch = (...a) => globalThis.fetch(...a);
+async function kitShippingGroup() {
+  if (KIT.shippingGroup !== "legacy-template-id") return KIT.shippingGroup;
+  const ref = deps.db().collection("amazon").doc("setup");
+  const snap = await ref.get();
+  const have = snap.exists && snap.data() && snap.data().kitShippingGroup;
+  if (have) return have;
+  const st = await A().status();
+  const d = await A().call("GET", `/definitions/2020-09-01/productTypes/${L().AMAZON.productType}`,
+    { query: { marketplaceIds: MP(), sellerId: st.sellerId, requirements: "LISTING", locale: "en_US" } });
+  const link = d && d.schema && d.schema.link && d.schema.link.resource;
+  if (!link) return null;
+  const schema = await (await schemaFetch(link)).json();
+  const v = (((schema.properties || {}).merchant_shipping_group || {}).items || {}).properties;
+  const field = v && v.value;
+  const ids = (field && field.enum) || [], names = (field && field.enumNames) || [];
+  const i = names.findIndex((n) => /^\s*kits?\s*$/i.test(String(n)));
+  if (i < 0) return null;
+  await ref.set({ kitShippingGroup: ids[i], kitShippingName: names[i], at: nowIso() }, { merge: true });
+  return ids[i];
+}
+
 /** Sends one collection's kits: preview (Amazon's check, nothing created) or, once approved, for real. */
 async function send(id, { preview = true } = {}) {
   if (!preview && !KIT.approved) throw new Error("kits: prices not approved yet");
   // the price carries the shipping: never on the shop's paid template
-  if (!preview && KIT.shippingGroup === "legacy-template-id") throw new Error("kits: the free-shipping template isn't set yet");
+  if (!preview) {
+    const g = await kitShippingGroup();
+    if (!g) throw new Error("kits: create the free-shipping template named \"Kits\" in Seller Central first");
+    KIT.shippingGroup = g;
+  }
   const l = LISTINGS().find((x) => x.id === id) || setListing(id);
   if (!l) throw new Error(`kits: unknown collection or pack ${id}`);
   const st = await A().status();
@@ -308,5 +336,5 @@ async function send(id, { preview = true } = {}) {
   return { id, ...row };
 }
 
-module.exports = { send, _internal: { KIT, SETS, kitDesigns, hasLanguages, charts, bodies, kitTitle, parentTitle, bullets, description,
+module.exports = { kitShippingGroup, _setSchemaFetch: (fn) => { schemaFetch = fn || ((...a) => globalThis.fetch(...a)); }, send, _internal: { KIT, SETS, kitDesigns, hasLanguages, charts, bodies, kitTitle, parentTitle, bullets, description,
   familyOf, setListing, SETS_LISTINGS, setTiles, setBodies, setTitle, setParentTitle, setImages, setKeywords } };
