@@ -608,9 +608,41 @@
       '<div class="row between"><span class="small muted">' + (again ? 'Saving sends the shipped email again with the new tracking.' : (held(o) ? 'Their card is charged ' + money(R.pricing(o).total) + ' and they get the “Your order shipped” email with tracking.' : 'The customer gets the “Your order shipped” email with tracking.')) + '</span>' +
       '<button class="btn btn-honey" type="submit">' + icon('truck') + (again ? 'Update tracking' : 'Mark as shipped') + '</button></div></form>';
   }
+  /* TikTok packs waiting for the customer's photos or words (functions/tiktok-custom.js, 8 Dec 2026): TikTok can't take
+     them with the order, so the customer sends them on littlehivehouse.com/tiktok. The owners paste the customer's link
+     in TikTok's chat: it opens their order straight away (its key stands in for the ZIP code). */
+  function waitingItems(o) { return (o.items || []).filter(function (it) { return it && it.waiting; }); }
+  function customerLink(o) {
+    var tc = o.tiktokCustom || {}, tk = o.tiktok || {};
+    return tc.key && tk.orderId ? 'https://littlehivehouse.com/tiktok.html?o=' + encodeURIComponent(tk.orderId) + '&k=' + encodeURIComponent(tc.key) : 'https://littlehivehouse.com/tiktok';
+  }
+  function waitCard(o) {
+    var list = waitingItems(o), link = customerLink(o);
+    var photos = list.some(function (it) { return it.waiting === 'photos'; }), words = list.some(function (it) { return it.waiting !== 'photos'; });
+    var what = photos && words ? 'your photos, and pick your design and words' : photos ? 'your photos' : 'your design and words';
+    // the message for the customer is in English, like everything the customers see
+    var msg = 'Hi! Thank you for your order from Little Hive House. To make your magnets, please open this link and send us ' + what + ': ' + link + ' We make and ship them right after.';
+    var li = list.map(function (it) {
+      var n = (it.kind === 'photos' ? R.num(it.packSize) : R.num(it.size)) * Math.max(1, R.num(it.qty) || 1);
+      return '<li><b>' + esc(it.title || '') + '</b> · ' + T(n + ' magnets', n + ' ímãs') + ' · ' +
+        (it.waiting === 'photos' ? T('their photos', 'as fotos dele') : T('their design and words', 'o design e os textos dele')) + '</li>';
+    }).join('');
+    return '<section class="card tint"><div class="card-head"><div><h2>⏳ ' + T('Waiting for the customer', 'Esperando o cliente') + '</h2><p class="sub">' +
+      T('Paid on TikTok. TikTok can’t take photos or words, so the customer sends them on littlehivehouse.com/tiktok. Nothing to print until they do.',
+        'Pago no TikTok. O TikTok não aceita fotos nem textos, então o cliente manda pelo littlehivehouse.com/tiktok. Nada para imprimir até ele mandar.') + '</p></div></div>' +
+      '<p class="small">' + T('Still to come:', 'Ainda falta:') + '</p><ul class="small">' + li + '</ul>' +
+      '<p class="small gap-top">' + T('Send the customer this link in the TikTok chat. It opens their order without asking for the ZIP code:', 'Mande este link ao cliente no chat do TikTok. Ele abre o pedido sem pedir o ZIP code:') + '</p>' +
+      '<code class="code" translate="no">' + esc(link) + '<button class="icon-btn" type="button" data-act="copy" data-copy="' + esc(link) + '" aria-label="' + esc(T('Copy the link', 'Copiar o link')) + '">' + icon('copy') + '</button></code>' +
+      '<div class="row wrap gap-top" style="gap:8px"><button class="btn btn-honey" type="button" data-act="copy" data-copy="' + esc(link) + '">' + icon('copy') + T('Copy the customer’s link', 'Copiar o link do cliente') + '</button>' +
+      '<button class="btn btn-ghost btn-sm" type="button" data-act="copy" data-copy="' + esc(msg) + '">' + icon('copy') + T('Copy a message with the link (English)', 'Copiar uma mensagem com o link (em inglês)') + '</button>' +
+      (o.tiktok && o.tiktok.url ? '<a class="btn btn-ghost btn-sm" href="' + esc(o.tiktok.url) + '" target="_blank" rel="noopener">TikTok ' + icon('external') + '</a>' : '') + '</div>' +
+      '<p class="tiny muted gap-top">' + T('Your phones get a notification as soon as they send it. Then this order looks like a normal photo or personalized order, ready to make.',
+        'O celular de vocês recebe uma notificação assim que o cliente mandar. Aí este pedido fica igual a um pedido normal com foto ou personalizado, pronto para fazer.') + '</p></section>';
+  }
   function fulfilCard(o) {
     var st = R.stage(o), f = o.fulfillment || {};
     var head = function (t, sub) { return '<div class="card-head"><div><h2>' + t + '</h2>' + (sub ? '<p class="sub">' + sub + '</p>' : '') + '</div></div>'; };
+    if (waitingItems(o).length && (st === 'to_fulfil' || st === 'in_production')) return waitCard(o);
     if (st === 'pending' && R.isPaymentLink(o)) {
       var pl = o.stripe && o.stripe.paymentLinkUrl;
       return '<section class="card tint">' + head('Waiting for payment', 'Payment link created ' + esc(h.ago(o.createdAt)) + (o.email ? ' and emailed to ' + esc(o.email) : '') + '.') +
@@ -671,7 +703,8 @@
             '<figcaption><b>' + esc(f.name) + '</b>' + (c ? '“' + esc(c) + '”' : (f.caption ? '<span class="faint">No caption</span>' : '')) + framingBox(ph, pi, j) + '</figcaption></figure>';
           return html;
         }).join('');
-        var fillNote = photos.length && size > photos.length ? h.plural(photos.length, 'photo') + ' for ' + size + ' magnets: they repeat in order to fill the pack.' : h.plural(photos.length, 'photo') + '.';
+        var fillNote = it.waiting ? '⏳ ' + T('Waiting for the customer’s photos (TikTok).', 'Esperando as fotos do cliente (TikTok).')
+          : photos.length && size > photos.length ? h.plural(photos.length, 'photo') + ' for ' + size + ' magnets: they repeat in order to fill the pack.' : h.plural(photos.length, 'photo') + '.';
         return '<li>' + thumb(it) + '<div><h3>Photo magnets · ' + R.num(it.packSize) + '-pack' + (qty > 1 ? ' × ' + qty : '') + '</h3><p class="d">' + esc(fillNote) + '</p></div>' +
           '<div class="p"><b>' + money(R.itemPrice(it)) + '</b></div>' +
           '<div class="pack"><div class="pack-head"><span class="small muted">' + (packs.length > 1 ? 'Pack ' + (pi + 1) + ' · ' : '') + 'Each photo with the frame the customer picked</span>' +
@@ -715,6 +748,7 @@
           pd = it.digital ? T('Design file only (digital, no magnet) · already emailed to the customer', 'Só o arquivo do design (digital, sem ímã) · já foi por e-mail para o cliente')
             : T('Design studio · ' + R.num(it.size) + ' magnets', 'Estúdio de designs · ' + R.num(it.size) + ' ímãs') + (it.file ? T(' · the digital file went free by email', ' · o arquivo digital foi de brinde por e-mail') : '');
         }
+        if (it.waiting) pd = '⏳ ' + T('Waiting for the customer to pick the design and write the words (TikTok) · ' + R.num(it.size) + ' magnets', 'Esperando o cliente escolher o design e escrever os textos (TikTok) · ' + R.num(it.size) + ' ímãs');
         return '<li>' + (styleImg && it.style !== 'qr' ? '<span class="thumb"><img src="' + styleImg + '" alt="" width="56" height="56" style="width:100%;height:100%;object-fit:cover;border-radius:inherit"></span>' : thumb(it)) +
           '<div><h3>' + esc(it.title || it.id) + '</h3><p class="d">' + pd + '</p>' + qrBox + dzBox + '</div>' +
           '<div class="p"><b>' + qty + ' × ' + money(it.price) + '</b><span>' + money(R.itemPrice(it)) + '</span></div></li>';

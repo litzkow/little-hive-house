@@ -145,8 +145,14 @@
     return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"' +
       (cls ? ' class="' + cls + '"' : '') + '>' + (ICON[name] || '') + '</svg>';
   }
+  /* a TikTok order whose photos or words the customer hasn't sent yet (functions/tiktok-custom.js): nothing to make yet */
+  function waitingCustomer(o) {
+    var st = R.stage(o);
+    return !!(o.tiktokCustom && R.num(o.tiktokCustom.waiting) > 0 && (st === 'to_fulfil' || st === 'in_production'));
+  }
   function chip(o, mainOnly) {
     var st = R.stage(o);
+    if (waitingCustomer(o)) return '<span class="chip">' + esc(LANG() === 'pt' ? 'Esperando o cliente' : 'Waiting for the customer') + '</span>';
     var label = STAGE_LABEL[st];
     if (st === 'pending' && R.isAbandoned(o)) label = 'Abandoned';
     var cls = st;
@@ -931,6 +937,7 @@
   function fulfilNote(o) {
     var f = o.fulfillment || {}, st = R.stage(o);
     if (st === 'shipped' || st === 'delivered') return esc(carrierName(f.carrier)) + (f.tracking ? ' · ' + esc(f.tracking) : '');
+    if (waitingCustomer(o)) return esc(LANG() === 'pt' ? 'O cliente ainda não mandou as fotos ou os textos' : 'The customer hasn’t sent the photos or words yet');
     if (st === 'to_fulfil' || st === 'in_production') { var d = days(R.orderDate(o)); return d ? 'Waiting ' + plural(d, 'day') : 'Today'; }
     return '';
   }

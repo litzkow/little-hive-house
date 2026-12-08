@@ -102,14 +102,18 @@
       : left ? '<p><button class="btn btn-honey" data-act="ttPublish">' + icon('shop') + T('Publish the ' + left + ' that are missing', 'Publicar os ' + left + ' que faltam') + '</button></p>' : '';
     var list = rows.map(function (p) {
       var s = PSTATE[p.state] || PSTATE[''];
-      return '<li class="et-row"><div><b>' + esc(p.name) + '</b><span class="small muted"> · ' + p.designs + T(' designs', ' designs') + '</span>' +
+      // photo, Personalize and business products sell by pack; the customer sends the photos / words on the site afterwards
+      var what = p.kind === 'photo' ? T('photo magnets · ' + p.packs + ' pack sizes', 'ímãs com foto · ' + p.packs + ' tamanhos de pacote')
+        : p.kind === 'custom' ? T((/^biz-/.test(p.id) ? 'business · ' : 'personalized · ') + p.designs + ' designs · ' + p.packs + ' pack sizes', (/^biz-/.test(p.id) ? 'empresas · ' : 'personalizado · ') + p.designs + ' designs · ' + p.packs + ' tamanhos de pacote')
+        : p.designs + T(' designs', ' designs');
+      return '<li class="et-row"><div><b>' + esc(p.name) + '</b><span class="small muted"> · ' + what + '</span>' +
         (p.error ? '<div class="small err">' + esc(errText({ message: p.error })) + '</div>' : '') + '</div>' +
         (p.state === 'active' && p.productId ? '<a class="pill ok" href="https://www.tiktok.com/view/product/' + esc(p.productId) + '" target="_blank" rel="noopener">' + esc(T(s[0], s[1])) + ' ' + icon('external') + '</a>'
           : '<span class="pill ' + s[2] + '">' + esc(T(s[0], s[1])) + '</span>') + '</li>';
     }).join('');
     return '<section class="card"><div class="card-head"><div><h2>' + T('Products', 'Produtos') + '</h2><p class="sub">' +
-      T('The site’s design collections, in the site’s order, with photos in the site’s look and the site’s price ($5 a magnet).',
-        'As coleções de design do site, na ordem do site, com fotos no visual do site e o preço do site ($5 o ímã).') + '</p></div></div>' +
+      T('The site’s design collections ($5 a magnet), and the photo, personalized and business magnets by pack at the site’s prices (after buying, the customer sends the photos or words on littlehivehouse.com/tiktok). Painted Places in front, then a mix of everything; photos in the site’s look.',
+        'As coleções de design do site ($5 o ímã) e os ímãs com foto, personalizados e de empresas por pacote, com os preços do site (depois de comprar, o cliente manda as fotos ou os textos pelo littlehivehouse.com/tiktok). Os Lugares pintados na frente, depois tudo misturado; fotos no visual do site.') + '</p></div></div>' +
       btn + '<ul class="et-list">' + list + '</ul></section>';
   }
 
