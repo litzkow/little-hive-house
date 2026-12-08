@@ -12948,7 +12948,10 @@
     "storybook-classics/the-velveteen-rabbit-painted",
     "storybook-classics/the-adventures-of-pinocchio-painted"
    ],
-   "imagesVersion": 11
+   "imagesVersion": 12,
+   "retired": [
+    26
+   ]
   },
   {
    "id": "fairy-tales",

@@ -63,6 +63,9 @@ def cover(name, slugs, n, sub=None):
     return im
 
 
+SKIP = set()
+
+
 def guides(name, designs, title="Pick your design"):
     pages = [designs[i:i + PER] for i in range(0, len(designs), PER)]
     out = []
@@ -76,6 +79,8 @@ def guides(name, designs, title="Pick your design"):
         top = 290 + (4 - rows) * gy / 2
         for i, (slug, dname) in enumerate(page):
             n = p * PER + i + 1
+            if slug in SKIP:   # taken off the store: its place stays empty, the others keep their numbers
+                continue
             r, c = divmod(i, cols)
             in_row = min(cols, len(page) - r * cols)
             x = S / 2 + (c - (in_row - 1) / 2) * gx
@@ -192,9 +197,12 @@ def build(l):
     # the main photo and the cover lead with the new painted designs, mixed with the older ones (owners, 8 Dec 2026);
     # the numbered guides keep the menu's order (option n = designs[n-1] for every order already sold)
     import painted as _painted
-    new = [x for x in l["designs"] if x.endswith(("-painted", "-poster")) or x.startswith("watercolor-cities/")]
-    shown = [new[0]] + _painted.mix(new[1:], [x for x in l["designs"] if x not in new]) if new else l["designs"]
-    photos = [hero(shown[0]), cover(l["name"], shown, len(l["designs"]))] + guides(l["name"], designs)
+    SKIP.clear()
+    SKIP.update(l["designs"][n - 1] for n in l.get("retired", []))
+    live = [x for x in l["designs"] if x not in SKIP]
+    new = [x for x in live if x.endswith(("-painted", "-poster")) or x.startswith("watercolor-cities/")]
+    shown = [new[0]] + _painted.mix(new[1:], [x for x in live if x not in new]) if new else live
+    photos = [hero(shown[0]), cover(l["name"], shown, len(live))] + guides(l["name"], designs)
     photos += [actual_size(shown[0]), good_to_know()]
     photos = photos[:9]
     out = OUT / l["id"]

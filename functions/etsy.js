@@ -159,11 +159,13 @@ function inventory(l, readinessStateId) {
     })));
     return { products, price_on_property: [], quantity_on_property: [], sku_on_property: [CUSTOM_PROPERTY, CUSTOM_PROPERTY_2], readiness_state_on_property: [] };
   }
+  // "retired": design numbers taken off the store (8 Dec 2026: Winnie-the-Pooh); the others keep their numbers
+  const gone = new Set(l.retired || []);
   const products = v.options.map((o, i) => ({
     sku: `${l.id}-${i + 1}`.slice(0, 32),
     property_values: [{ property_id: CUSTOM_PROPERTY, property_name: v.name, value_ids: [], values: [o] }],
     offerings: offer(i),
-  }));
+  })).filter((_, i) => !gone.has(i + 1));
   return { products, price_on_property: v.prices ? [CUSTOM_PROPERTY] : [], quantity_on_property: [], sku_on_property: [CUSTOM_PROPERTY], readiness_state_on_property: [] };
 }
 

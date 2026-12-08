@@ -80,7 +80,7 @@ function rows(l) {
   const designs = l.designs || [];
   if (!w) {
     const base = v.options.map((o, i) => ({ n: i + 1, slug: designs[i], name: plain(o), style: styleSafe(optionLabel(o)) }))
-      .filter((r) => !TRADEMARKS.test(r.name));   // never on Amazon (see TRADEMARKS); the others keep their numbers
+      .filter((r) => !TRADEMARKS.test(r.name) && !(l.retired || []).includes(r.n));   // never on Amazon (see TRADEMARKS); the others keep their numbers
     if (!AMAZON.phraseCollections.includes(l.id)) return base;
     const cat = CATALOG().designs;
     const out = [];

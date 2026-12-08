@@ -548,3 +548,18 @@ GROUPS[0]["children"] = list(HERITAGE_ALL)
 # Nov 2026: the designs with words, in every site language (tools/design_langs.py)
 import design_langs as _dl  # noqa: E402
 _dl.apply(COLLECTIONS, ALL_COLLECTIONS)
+
+# 8 Dec 2026: designs taken off the shop (Amazon took Winnie-the-Pooh down as a Disney trademark; Thiago: off
+# everywhere). They stay in ALL_COLLECTIONS, so old orders still find them; the stores skip them too
+# (functions/etsy-listings.json "retired").
+RETIRED = {"storybook-classics": {"winnie-the-pooh"}}
+for _col in COLLECTIONS:
+    _gone = RETIRED.get(_col["slug"])
+    if not _gone:
+        continue
+    _keep = lambda s: not any(s == g or s.startswith(g + "-") for g in _gone)  # noqa: E731 (its language versions too)
+    _col["order"] = [s for s in _col["order"] if _keep(s)]
+    _col["more"] = [s for s in _col.get("more", []) if _keep(s)]
+    if _col.get("alt"):
+        _col["alt"] = {k: v for k, v in _col["alt"].items() if _keep(k)}
+FEATURED = [f for f in FEATURED if f[1] not in RETIRED.get(f[0], set())]

@@ -116,7 +116,8 @@ async function warehouseId() {
     same way as Etsy's (phrase * languages + language + 1). img = which SKU picture goes with it (one per first-menu value). */
 function skuRows(l) {
   const v = l.variations[0], w = l.variations[1];
-  if (!w) return v.options.map((o, i) => ({ n: i + 1, img: i, attrs: [{ name: "Design", value_name: optionName(o) }] }));
+  const gone = new Set(l.retired || []);   // designs taken off the store; the others keep their numbers
+  if (!w) return v.options.map((o, i) => ({ n: i + 1, img: i, attrs: [{ name: "Design", value_name: optionName(o) }] })).filter((r) => !gone.has(r.n));
   const out = [];
   v.options.forEach((o, i) => w.options.forEach((lang, j) => out.push({ n: i * w.options.length + j + 1, img: i,
     attrs: [{ name: v.name, value_name: optionName(o) }, { name: w.name, value_name: optionName(lang) }] })));

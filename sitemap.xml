@@ -11601,16 +11601,6 @@
     <image:image><image:loc>https://littlehivehouse.com/assets/art/storybook-classics/pride-and-prejudice-ko.webp</image:loc><image:title>오만과 편견 누구나 인정하는 진리가 있다… · 한국어 magnet</image:title></image:image>
     <image:image><image:loc>https://littlehivehouse.com/assets/art/storybook-classics/pride-and-prejudice-ru.webp</image:loc><image:title>Гордость и предубеждение Это общепризнанная истина… · Русский magnet</image:title></image:image>
     <image:image><image:loc>https://littlehivehouse.com/assets/art/storybook-classics/pride-and-prejudice-ar.webp</image:loc><image:title>كبرياء وتحامل إنها حقيقة معترف بها عالميًا · العربية magnet</image:title></image:image>
-    <image:image><image:loc>https://littlehivehouse.com/assets/art/storybook-classics/winnie-the-pooh.webp</image:loc><image:title>Winnie-the-Pooh magnet</image:title></image:image>
-    <image:image><image:loc>https://littlehivehouse.com/assets/art/storybook-classics/winnie-the-pooh-pt.webp</image:loc><image:title>Ursinho Pooh · Português magnet</image:title></image:image>
-    <image:image><image:loc>https://littlehivehouse.com/assets/art/storybook-classics/winnie-the-pooh-es.webp</image:loc><image:title>Winnie the Pooh · Español magnet</image:title></image:image>
-    <image:image><image:loc>https://littlehivehouse.com/assets/art/storybook-classics/winnie-the-pooh-fr.webp</image:loc><image:title>Winnie l&#x27;ourson · Français magnet</image:title></image:image>
-    <image:image><image:loc>https://littlehivehouse.com/assets/art/storybook-classics/winnie-the-pooh-fil.webp</image:loc><image:title>Winnie-the-Pooh · Tagalog magnet</image:title></image:image>
-    <image:image><image:loc>https://littlehivehouse.com/assets/art/storybook-classics/winnie-the-pooh-vi.webp</image:loc><image:title>Gấu Pooh · Tiếng Việt magnet</image:title></image:image>
-    <image:image><image:loc>https://littlehivehouse.com/assets/art/storybook-classics/winnie-the-pooh-zh.webp</image:loc><image:title>小熊维尼 · 中文 magnet</image:title></image:image>
-    <image:image><image:loc>https://littlehivehouse.com/assets/art/storybook-classics/winnie-the-pooh-ko.webp</image:loc><image:title>곰돌이 푸 · 한국어 magnet</image:title></image:image>
-    <image:image><image:loc>https://littlehivehouse.com/assets/art/storybook-classics/winnie-the-pooh-ru.webp</image:loc><image:title>Винни-Пух · Русский magnet</image:title></image:image>
-    <image:image><image:loc>https://littlehivehouse.com/assets/art/storybook-classics/winnie-the-pooh-ar.webp</image:loc><image:title>ويني الدبدوب · العربية magnet</image:title></image:image>
     <image:image><image:loc>https://littlehivehouse.com/assets/art/storybook-classics/the-jungle-book.webp</image:loc><image:title>The Jungle Book Classic magnet</image:title></image:image>
     <image:image><image:loc>https://littlehivehouse.com/assets/art/storybook-classics/the-jungle-book-pt.webp</image:loc><image:title>O Livro da Selva · Português magnet</image:title></image:image>
     <image:image><image:loc>https://littlehivehouse.com/assets/art/storybook-classics/the-jungle-book-es.webp</image:loc><image:title>El libro de la selva · Español magnet</image:title></image:image>
@@ -74446,56 +74436,6 @@
     <loc>https://littlehivehouse.com/m/storybook-classics/pride-and-prejudice-ar.html</loc>
     <priority>0.6</priority>
     <image:image><image:loc>https://littlehivehouse.com/assets/art/storybook-classics/pride-and-prejudice-ar.webp</image:loc><image:title>كبرياء وتحامل إنها حقيقة معترف بها عالميًا · العربية magnet</image:title></image:image>
-  </url>
-  <url>
-    <loc>https://littlehivehouse.com/m/storybook-classics/winnie-the-pooh.html</loc>
-    <priority>0.6</priority>
-    <image:image><image:loc>https://littlehivehouse.com/assets/art/storybook-classics/winnie-the-pooh.webp</image:loc><image:title>Winnie-the-Pooh magnet</image:title></image:image>
-  </url>
-  <url>
-    <loc>https://littlehivehouse.com/m/storybook-classics/winnie-the-pooh-pt.html</loc>
-    <priority>0.6</priority>
-    <image:image><image:loc>https://littlehivehouse.com/assets/art/storybook-classics/winnie-the-pooh-pt.webp</image:loc><image:title>Ursinho Pooh · Português magnet</image:title></image:image>
-  </url>
-  <url>
-    <loc>https://littlehivehouse.com/m/storybook-classics/winnie-the-pooh-es.html</loc>
-    <priority>0.6</priority>
-    <image:image><image:loc>https://littlehivehouse.com/assets/art/storybook-classics/winnie-the-pooh-es.webp</image:loc><image:title>Winnie the Pooh · Español magnet</image:title></image:image>
-  </url>
-  <url>
-    <loc>https://littlehivehouse.com/m/storybook-classics/winnie-the-pooh-fr.html</loc>
-    <priority>0.6</priority>
-    <image:image><image:loc>https://littlehivehouse.com/assets/art/storybook-classics/winnie-the-pooh-fr.webp</image:loc><image:title>Winnie l&#x27;ourson · Français magnet</image:title></image:image>
-  </url>
-  <url>
-    <loc>https://littlehivehouse.com/m/storybook-classics/winnie-the-pooh-fil.html</loc>
-    <priority>0.6</priority>
-    <image:image><image:loc>https://littlehivehouse.com/assets/art/storybook-classics/winnie-the-pooh-fil.webp</image:loc><image:title>Winnie-the-Pooh · Tagalog magnet</image:title></image:image>
-  </url>
-  <url>
-    <loc>https://littlehivehouse.com/m/storybook-classics/winnie-the-pooh-vi.html</loc>
-    <priority>0.6</priority>
-    <image:image><image:loc>https://littlehivehouse.com/assets/art/storybook-classics/winnie-the-pooh-vi.webp</image:loc><image:title>Gấu Pooh · Tiếng Việt magnet</image:title></image:image>
-  </url>
-  <url>
-    <loc>https://littlehivehouse.com/m/storybook-classics/winnie-the-pooh-zh.html</loc>
-    <priority>0.6</priority>
-    <image:image><image:loc>https://littlehivehouse.com/assets/art/storybook-classics/winnie-the-pooh-zh.webp</image:loc><image:title>小熊维尼 · 中文 magnet</image:title></image:image>
-  </url>
-  <url>
-    <loc>https://littlehivehouse.com/m/storybook-classics/winnie-the-pooh-ko.html</loc>
-    <priority>0.6</priority>
-    <image:image><image:loc>https://littlehivehouse.com/assets/art/storybook-classics/winnie-the-pooh-ko.webp</image:loc><image:title>곰돌이 푸 · 한국어 magnet</image:title></image:image>
-  </url>
-  <url>
-    <loc>https://littlehivehouse.com/m/storybook-classics/winnie-the-pooh-ru.html</loc>
-    <priority>0.6</priority>
-    <image:image><image:loc>https://littlehivehouse.com/assets/art/storybook-classics/winnie-the-pooh-ru.webp</image:loc><image:title>Винни-Пух · Русский magnet</image:title></image:image>
-  </url>
-  <url>
-    <loc>https://littlehivehouse.com/m/storybook-classics/winnie-the-pooh-ar.html</loc>
-    <priority>0.6</priority>
-    <image:image><image:loc>https://littlehivehouse.com/assets/art/storybook-classics/winnie-the-pooh-ar.webp</image:loc><image:title>ويني الدبدوب · العربية magnet</image:title></image:image>
   </url>
   <url>
     <loc>https://littlehivehouse.com/m/storybook-classics/the-jungle-book.html</loc>

@@ -427,6 +427,9 @@ def header(d, kicker, title, y=170):
     text_center(d, (W / 2, y + 125), title, font("josefin", 112, 700), BROWN)
 
 
+SKIP = set()   # designs taken off the store (a listing's "retired" numbers): their place in the guide stays empty
+
+
 def design_charts(name, designs, arts, title="Pick your design"):
     """"Pick your design" guides: every design, numbered in the site's order, 6 x 4 per photo."""
     per = 24
@@ -441,6 +444,8 @@ def design_charts(name, designs, arts, title="Pick your design"):
         left = (W - (cols - 1) * gx) / 2
         for i, (slug, dname) in enumerate(page):
             n = p * per + i + 1
+            if slug in SKIP:
+                continue
             r, c = divmod(i, cols)
             x, y = left + c * gx, top + r * gy + size / 2
             im = drop_tile(im, Image.open(arts[slug]), x, y, size, 0, shadow=0.18)
@@ -604,12 +609,14 @@ def build(listing, keep_last):
         for col in dict.fromkeys(x.split("/", 1)[0] for x, _ in designs):
             got = render_art(col, [x.split("/", 1)[1] for x, _ in designs if x.startswith(col + "/")])
             arts.update({f"{col}/{s}": p for s, p in got.items()})
-        imgs = [Image.open(arts[x]) for x, _ in designs]
+        SKIP.clear()
+        SKIP.update(listing["designs"][n - 1] for n in listing.get("retired", []))
+        imgs = [Image.open(arts[x]) for x, _ in designs if x not in SKIP]
         sc = COLLECTION_SCENE[lid]
         # the cover photos lead with the new painted designs, mixed with the older ones (owners, 8 Dec 2026); the menu
         # and the guide keep their numbers
         import painted as _painted
-        new = [im for (x, _), im in zip(designs, imgs) if x.endswith(("-painted", "-poster")) or x.startswith("watercolor-cities/")]
+        new = [im for (x, _), im in zip([d for d in designs if d[0] not in SKIP], imgs) if x.endswith(("-painted", "-poster")) or x.startswith("watercolor-cities/")]
         imgs = [new[0]] + _painted.mix(new[1:], [im for im in imgs if all(im is not n for n in new)]) if new else imgs   # a painted one always leads
         first = imgs[:6]
         spots, k = free_layout(sc, len(first), 7)
