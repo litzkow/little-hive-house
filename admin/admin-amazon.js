@@ -119,6 +119,7 @@
       : '<div class="az-acts">' +
         '<button class="btn" data-act="amazonQueue" data-mode="check"' + (st.queuing ? ' disabled' : '') + '>' + icon('check') + T('Check everything with Amazon', 'Conferir tudo com a Amazon') + '</button>' +
         (toPublish ? '<button class="btn btn-honey" data-act="amazonQueue" data-mode="publish"' + (st.queuing ? ' disabled' : '') + '>' + icon('shop') + T('Publish the ' + toPublish + ' collections', 'Publicar as ' + toPublish + ' coleções') + '</button>' : '') +
+        '<button class="btn" data-act="amazonCleanTm"' + (st.cleaning ? ' disabled' : '') + '>' + icon('trash') + (st.cleaning ? T('Removing…', 'Tirando…') : T('Remove trademarked names from Amazon', 'Tirar da Amazon os nomes de marca')) + '</button>' +
         '</div><p class="tiny muted">' + T('Checking is a test: Amazon reads every listing and says what it would refuse, nothing is created. Publishing puts them on sale.',
           'Conferir é um teste: a Amazon lê cada anúncio e diz o que recusaria, nada é criado. Publicar põe à venda.') + '</p>';
     var list = cols.map(function (c) {
@@ -164,6 +165,14 @@
   };
   ACT.amazonReload = function () { loadList(true); h.route(); };
   ACT.amazonIssues = function (el) { var id = el.getAttribute('data-id'); st.open[id] = !st.open[id]; h.route(); };
+  // 8 Dec 2026: deletes at once every Amazon listing whose name is also a trademark (Winnie-the-Pooh, Contigo...)
+  ACT.amazonCleanTm = function () {
+    st.cleaning = true; h.route();
+    h.call('adminAmazon', { action: 'cleanTrademarks' }).then(function (r) {
+      h.toast(T(r.removed + ' removed from Amazon (' + r.skus + ' checked).', r.removed + ' tirados da Amazon (' + r.skus + ' conferidos).'));
+    }).catch(function (e) { h.toast(errText(e), true); })
+      .then(function () { st.cleaning = false; h.route(); });
+  };
   ACT.amazonQueue = function (el) {
     var mode = el.getAttribute('data-mode');
     var go = function () {

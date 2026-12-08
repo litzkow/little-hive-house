@@ -119,6 +119,7 @@ async function adminAmazon(data, auth) {
     return L.status();
   }
   if (action === "queue") return require("./amazon-listings").enqueue(String(data.mode || ""), data.ids, U.who(auth));
+  if (action === "cleanTrademarks") return require("./amazon-listings").cleanTrademarks();
   if (action === "check" || action === "publish") {
     const id = U.text(data.id, 80, { required: true, field: "the collection" });
     return require("./amazon-listings").send(id, { preview: action === "check" });

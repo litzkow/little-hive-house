@@ -57,7 +57,7 @@ const styleSafe = (s) => String(s).replace(/moby[\s-]*dick/gi, "Moby, the White 
    companies' trademarks (Disney's films, the Conan Doyle estate, Warner's Oz...) and Amazon matches them in the text.
    Designs with one of them are never sent to Amazon (they stay on the site, Etsy and TikTok) and the words leave the
    texts and search terms. */
-const TRADEMARKS = /winnie|\bpooh\b|tigger|cinderella|snow white|sleeping beauty|little mermaid|beauty and the beast|rapunzel|aladdin|peter pan|tinker ?bell|pinocchio|jungle book|\balice\b|wonderland|puss in boots|sherlock|wizard of oz|\boz\b|anne of green gables|dracula|frankenstein|gatsby|disney/i;
+const TRADEMARKS = /endless summer|happy camper|good vibes|wicked good|taco tuesday|contigo|kraken|winnie|\bpooh\b|tigger|cinderella|snow white|sleeping beauty|little mermaid|beauty and the beast|rapunzel|aladdin|peter pan|tinker ?bell|pinocchio|jungle book|\balice\b|wonderland|puss in boots|sherlock|wizard of oz|\boz\b|anne of green gables|dracula|frankenstein|gatsby|disney/i;
 const BLOCKED_TAGS = new RegExp(`\\bsatnam\\b|${TRADEMARKS.source}`, "i");
 /** The text without its sentences that name a trademark. */
 function untrademarked(text, fallback) {
@@ -79,18 +79,22 @@ function rows(l) {
   const v = l.variations[0], w = l.variations[1];
   const designs = l.designs || [];
   if (!w) {
+    // never on Amazon: a name that is also a trademark (TRADEMARKS) or a design taken off the shop ("retired");
+    // every other design, and each of its translations, keeps its own number (r.n), whatever is left out before it
     const base = v.options.map((o, i) => ({ n: i + 1, slug: designs[i], name: plain(o), style: styleSafe(optionLabel(o)) }))
-      .filter((r) => !TRADEMARKS.test(r.name) && !(l.retired || []).includes(r.n));   // never on Amazon (see TRADEMARKS); the others keep their numbers
+      .filter((r) => !TRADEMARKS.test(r.name) && !(l.retired || []).includes(r.n));
     if (!AMAZON.phraseCollections.includes(l.id)) return base;
     const cat = CATALOG().designs;
     const out = [];
-    base.forEach((r, i) => {
+    base.forEach((r) => {
       out.push(r);
       for (const [code, langName, word] of AMAZON.phraseLanguages) {
         const slug = r.slug && `${r.slug}-${code}`;
         if (!slug || !cat[slug]) continue;
-        out.push({ n: `${i + 1}-${code}`, slug, name: translatedName(cat[slug].title, word) || r.name, en: r.name, lang: langName,
-          style: styleSafe(`${optionLabel(v.options[i])}, ${langName}`) });
+        const name = translatedName(cat[slug].title, word) || r.name;
+        if (TRADEMARKS.test(name)) continue;   // a translation can hit a brand too ("Contigo me derrito", 8 Dec 2026)
+        out.push({ n: `${r.n}-${code}`, slug, name, en: r.name, lang: langName,
+          style: styleSafe(`${optionLabel(v.options[r.n - 1])}, ${langName}`) });
       }
     });
     return out;
@@ -315,11 +319,18 @@ const asNote = (x) => (isReview(x) ? { ...x, severity: "INFO" } : x);
 function trademarkSkus(l) {
   const v = l.variations[0];
   if (l.variations[1]) return [];
+  const cat = CATALOG().designs;
   const out = [];
   v.options.forEach((o, i) => {
-    if (!TRADEMARKS.test(plain(o))) return;
-    out.push(`${l.id}-${i + 1}`);
-    if (AMAZON.phraseCollections.includes(l.id)) for (const [code] of AMAZON.phraseLanguages) out.push(`${l.id}-${i + 1}-${code}`);
+    const n = i + 1, slug = (l.designs || [])[i];
+    const gone = TRADEMARKS.test(plain(o)) || (l.retired || []).includes(n);
+    if (gone) out.push(`${l.id}-${n}`);
+    if (!AMAZON.phraseCollections.includes(l.id)) return;
+    for (const [code, , word] of AMAZON.phraseLanguages) {
+      const c = slug && cat[`${slug}-${code}`];
+      if (!c) continue;
+      if (gone || TRADEMARKS.test(translatedName(c.title, word) || "")) out.push(`${l.id}-${n}-${code}`);
+    }
   });
   return out;
 }
@@ -335,6 +346,22 @@ async function removeTrademarked(sellerId, l) {
     await pause(220);
   }
   return gone;
+}
+/** Deletes from Amazon every listing with a trademarked name, in all collections, and nothing else (8 Dec 2026: the
+    owners' "tirar o mais rápido possível" button). */
+async function cleanTrademarks() {
+  const st = await A().status();
+  if (!st.connected) fail("failed-precondition", "Amazon isn't connected yet.");
+  const done = (await col().doc("listings").get()).data() || {};
+  let removed = 0, skus = 0;
+  for (const l of LISTINGS()) {
+    const list = trademarkSkus(l);
+    if (!list.length) continue;
+    skus += list.length;
+    removed += await removeTrademarked(st.sellerId, l);
+    if (done[l.id]) await col().doc("listings").set({ [l.id]: { ...done[l.id], trademarksRemoved: list.length } }, { merge: true });
+  }
+  return { skus, removed, at: nowIso() };
 }
 async function send(id, { preview }) {
   const l = LISTINGS().find((x) => x.id === id);
@@ -471,4 +498,4 @@ async function status() {
   };
 }
 
-module.exports = { send, refresh, refreshPending, status, enqueue, work, setPause, _internal: { TRADEMARKS, trademarkSkus, untrademarked, fit, translatedName, childKeywords, isReview, fixReview, price, rows, childTitle, parentTitle, description, bullets, keywords, bodies, childBody, parentBody, collectionImgs, AMAZON } };
+module.exports = { cleanTrademarks, send, refresh, refreshPending, status, enqueue, work, setPause, _internal: { TRADEMARKS, trademarkSkus, untrademarked, fit, translatedName, childKeywords, isReview, fixReview, price, rows, childTitle, parentTitle, description, bullets, keywords, bodies, childBody, parentBody, collectionImgs, AMAZON } };

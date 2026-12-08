@@ -215,8 +215,11 @@ test("phrase collections: Spanish and Portuguese beside each English design, Eng
     const r = rows(l);
     const en = r.filter((x) => !x.lang);
     // the English listings keep their numbers and designs: fall-1 is still fall's first design
-    assert.deepEqual(en.map((x) => x.n), l.designs.map((_, i) => i + 1), id);
-    assert.deepEqual(en.map((x) => x.slug), l.designs, id);
+    // (minus the trademarked ones, 8 Dec 2026: they never go to Amazon, and the others keep their numbers)
+    const out = new Set(require("../amazon-listings")._internal.trademarkSkus(l));
+    const keep = l.designs.map((_, i) => i + 1).filter((n) => !out.has(`${id}-${n}`));
+    assert.deepEqual(en.map((x) => x.n), keep, id);
+    assert.deepEqual(en.map((x) => x.slug), keep.map((n) => l.designs[n - 1]), id);
     for (const x of r.filter((y) => y.lang)) {
       added++;
       const [num, code] = String(x.n).split("-");
@@ -253,5 +256,10 @@ test("trademarks: no design, title, text or search word with a trademarked name 
   assert.ok(trademarkSkus(byId("storybook-classics")).includes("storybook-classics-26"));
   assert.ok(rows(byId("storybook-classics")).some((r) => r.n === 27 || r.n === 28));
   assert.ok(blocked > 10);
+  // 8 Dec 2026: a translation can hit a brand ("Contigo me derrito"); the English one stays, numbers never shift
+  const kw = trademarkSkus(byId("kitchen-words"));
+  assert.ok(kw.includes("kitchen-words-39-es") && !kw.includes("kitchen-words-39"), kw.join(" "));
+  assert.ok(rows(byId("kitchen-words")).some((r) => r.n === 39) && !rows(byId("kitchen-words")).some((r) => r.n === "39-es"));
+  assert.ok(trademarkSkus(byId("summer")).includes("summer-34"));
   assert.equal(untrademarked("Painted classics from Alice to Dracula. Each one handmade.", "Lead."), "Each one handmade.");
 });
