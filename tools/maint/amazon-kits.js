@@ -9,8 +9,25 @@ const say = (s) => console.log(`::warning title=amazon-kits::${String(s).replace
   // 8 Dec 2026: "publish-hidden" creates them for real with no stock (the Amazon Custom boxes are set up next in
   // Seller Central), "open" sends them again with stock. ids "all" = every kit and every photo/Personalize/business set.
   const [mode, ids] = String(process.env.VALUE || "check").trim().split(":");
-  if (!["check", "publish-hidden", "open"].includes(mode)) throw new Error("check, publish-hidden or open");
+  if (!["check", "publish-hidden", "open", "stock"].includes(mode)) throw new Error("check, publish-hidden, open or stock");
   const K = require("../../functions/amazon-kits");
+  // "stock:<sku,…>" (8 Dec 2026): stock for single SKUs only, the ones Amazon Custom's models are made on (Amazon won't
+  // add a personalization box to an offer that can't be bought)
+  if (mode === "stock") {
+    const A = require("../../functions/amazon")._internal, L = require("../../functions/amazon-listings")._internal;
+    const st = await A.status();
+    for (const sku of String(ids || "").split(",").map((x) => x.trim()).filter(Boolean)) {
+      const r = await A.call("PATCH", `/listings/2021-08-01/items/${encodeURIComponent(st.sellerId)}/${encodeURIComponent(sku)}`, {
+        query: { marketplaceIds: A.US, includedData: "issues" },
+        json: { productType: L.AMAZON.productType, patches: [{ op: "replace", path: "/attributes/fulfillment_availability",
+          value: [{ fulfillment_channel_code: "DEFAULT", quantity: L.AMAZON.stock, lead_time_to_ship_max_days: /^set-biz-/.test(sku) ? 5 : 3 }] }] },
+      });
+      const errs = ((r && r.issues) || []).filter((x) => x.severity === "ERROR");
+      say(`${sku}: ${r && r.status} ${errs.length ? errs.map((x) => x.message).join(" | ") : "estoque liberado"}`);
+      await new Promise((res) => setTimeout(res, 300));
+    }
+    return;
+  }
   const all = () => [...require("../../functions/etsy-listings.json").listings.filter((l) => l.kind === "design").map((l) => l.id),
     ...K._internal.SETS_LISTINGS().map((l) => l.id)];
   const list = ids === "all" ? all() : ids ? ids.split(",") : ["fall", "places"];
