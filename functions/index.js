@@ -140,6 +140,8 @@ exports.adminReturnPhotos = callable("adminReturnPhotos", returns);
 // Materiais (supplies.js): what the shop has, what orders used, purchases
 exports.adminSupplies = callable("adminSupplies", supplies, null, { timeoutSeconds: 60 });
 exports.adminContent = callable("adminContent", content, null, { timeoutSeconds: 120 });
+// TikTok automático (tiktok-post.js): the Content Posting API app, the line of videos; "Post now" sends a whole video
+exports.adminTikTokPost = callable("adminTikTokPost", () => require("./tiktok-post"), null, { timeoutSeconds: 540, memory: "1GiB" });
 // Instagram & Facebook: comments, Direct, product tags (social.js)
 exports.adminSocial = callable("adminSocial", social, null, { timeoutSeconds: 300, memory: "512MiB" });
 exports.adminAds = callable("adminAds", ads, null, { timeoutSeconds: 300, memory: "512MiB" });
@@ -260,6 +262,14 @@ exports.contentPublish = onSchedule({ region: REGION, schedule: "every 5 minutes
   // the Reel the owners asked to boost as soon as it's out
   try { const n = await ads().boostNextReel(); if (n.boosted) console.log("[contentPublish] next reel", JSON.stringify(n)); } catch (e) { console.log("[contentPublish] next reel", e.message); }
   if (r.done || r.processing || r.error) console.log("[contentPublish]", JSON.stringify(r));
+});
+
+/* ---------- every 30 minutes: the Instagram / Facebook videos go to TikTok, one at a time, at most a few a day (tiktok-post.js) ---------- */
+exports.tiktokPostQueue = onSchedule({ region: REGION, schedule: "every 30 minutes", timeZone: "America/New_York", timeoutSeconds: 540, memory: "1GiB" }, async () => {
+  try {
+    const r = await require("./tiktok-post").run();
+    if (r.sent || r.polled) console.log("[tiktokPostQueue]", JSON.stringify(r));
+  } catch (e) { console.warn("[tiktokPostQueue]", e.message); }
 });
 
 exports.adsDaily = onSchedule({ region: REGION, schedule: "every day 07:40", timeZone: "America/New_York", timeoutSeconds: 300, memory: "512MiB" }, async () => {

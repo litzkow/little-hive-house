@@ -190,7 +190,10 @@ async function syncMeta({ force = false } = {}) {
     if (id) await col().doc(id).set(data, { merge: true }); else await col().add(data);
   }
   for (const id of gone) await col().doc(id).delete();
-  for (const it of remind) {
+  // with TikTok automático on (tiktok-post.js, 8 Dec 2026) the video goes by itself: a reminder to post it by hand
+  // would only invite a second copy
+  const ttAuto = remind.length ? !!(((await db().collection("tiktokpost").doc("settings").get()).data() || {}).on) : false;
+  for (const it of ttAuto ? [] : remind) {
     try { await require("./push").notifyAdmins("admin_content", { text: `🎵 Falta o TikTok: “${it.title || "o vídeo novo"}” saiu no Instagram. Toque aqui e em Postar no TikTok: a legenda já vai copiada.`, tag: `tiktok-${it.igId}` }); } catch (e) { /* never blocks */ }
   }
   const out = { at: nowIso(), connected: true, counts, errors, ig: meta.igUsername || "" };
@@ -485,7 +488,9 @@ async function list(opts) {
   const q = await col().get();
   const items = q.docs.map((d) => ({ id: d.id, ...d.data() }));
   items.sort((a, b) => (a.date || "9999").localeCompare(b.date || "9999") || String(a.time).localeCompare(String(b.time)) || String(a.at).localeCompare(String(b.at)));
-  return { items, today: today(), sync };
+  // the cards say "goes to TikTok by itself" instead of "Post on TikTok" when TikTok automático is on
+  const tiktokAuto = !!(((await db().collection("tiktokpost").doc("settings").get()).data() || {}).on);
+  return { items, today: today(), sync, tiktokAuto };
 }
 
 /** The first name of who did it: "Thiago", "Karina". */

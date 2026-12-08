@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Connecting TikTok · Hive Admin</title>
+<style>body{margin:0;font:16px/1.5 system-ui,sans-serif;background:#FFF6E5;color:#2B2118;display:grid;place-items:center;min-height:100vh;padding:16px}</style>
+</head>
+<body>
+<p>Connecting TikTok…</p>
+<script>
+/* TikTok sends the owner back here after authorizing (the Redirect URI of the "Hive Admin Posts" app on
+   developers.tiktok.com, Login Kit); the Hive Admin's TikTok auto-posting page finishes it (functions/tiktok-post.js,
+   action "finish"). 8 Dec 2026. */
+(function () {
+  var q = new URLSearchParams(location.search), out = new URLSearchParams();
+  ['code', 'state', 'error', 'error_description'].forEach(function (k) { var v = q.get(k); if (v && v !== 'null') out.set(k, v); });
+  location.replace('./index.html#ttpost?' + out.toString());
+})();
+</script>
+</body>
+</html>

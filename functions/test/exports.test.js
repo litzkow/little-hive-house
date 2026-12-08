@@ -12,10 +12,10 @@ const CALLABLES = [
   "submitReview", "unsubscribe", "setMarketing", "myOrders", "myOrder", "sendVerifyEmail",
   "claimAdmin", "adminSetStatus", "adminShip", "adminCapture", "adminPush", "adminMarkDelivered", "adminRefund", "adminAddNote", "adminPhotoFraming", "adminResendEmail",
   "adminCreatePaymentLink", "adminCreatePromo", "adminListPromos", "adminSaveSettings", "adminPhotoUrls", "adminModerateReview", "adminNewsletter", "adminTestSheet", "adminLastTestSheet", "adminDeleteOrder",
-  "adminPrintSheet", "adminPrintBatch", "adminPrintExtras", "adminGiftSwap", "adminEtsy", "adminTikTok", "adminAmazon", "adminLabelQuote", "adminBuyLabel", "adminLabelPdf", "adminPreviewEmail", "adminAnalytics", "adminAnalyticsLive", "returnLookup", "returnQuote", "returnStart", "adminReturnDecide", "adminReturnPhotos", "adminSupplies", "adminAds", "adminContent", "adminSocial",
+  "adminPrintSheet", "adminPrintBatch", "adminPrintExtras", "adminGiftSwap", "adminEtsy", "adminTikTok", "adminAmazon", "adminLabelQuote", "adminBuyLabel", "adminLabelPdf", "adminPreviewEmail", "adminAnalytics", "adminAnalyticsLive", "returnLookup", "returnQuote", "returnStart", "adminReturnDecide", "adminReturnPhotos", "adminSupplies", "adminAds", "adminContent", "adminTikTokPost", "adminSocial",
 ];
 const HTTP = ["clientLog", "stripeWebhook", "amazonImage"];
-const SCHEDULED = ["deliveredFollowUp", "trackShipments", "salesTaxReminder", "autoNewsletter", "analyticsWarm", "adsDaily", "contentPublish", "socialSync", "etsyOrders", "pushWatch", "amazonQueue", "amazonWatch"];
+const SCHEDULED = ["deliveredFollowUp", "trackShipments", "salesTaxReminder", "autoNewsletter", "analyticsWarm", "adsDaily", "contentPublish", "socialSync", "etsyOrders", "pushWatch", "amazonQueue", "amazonWatch", "tiktokPostQueue"];
 
 class HttpsError extends Error { constructor(code, message, details) { super(message); this.code = code; this.details = details; } }
 const stubs = {

@@ -271,7 +271,14 @@
     if (sc && sc.state !== 'processing') acts.push(btn('ctUnschedule', it, T('Cancel schedule', 'Cancelar agendamento')));
     if (pending) acts.push(btn('ctWhen', it, h.icon('calendar') + (it.date ? T('Change day and time', 'Mudar dia e hora') : T('Note day and time', 'Informar dia e hora')), !it.date));
     if (!out && !sc && !pending) acts.push(btn('ctPosted', it, T('Already out', 'Já saiu')));
-    if (out && it.nets && it.nets.tiktok && !(it.posted && it.posted.tiktok)) {
+    var ta = it.tiktokAuto && it.tiktokAuto.state;
+    if (out && it.kind === 'video' && !(it.posted && it.posted.tiktok) && (ta || (st.data && st.data.tiktokAuto))) {
+      // TikTok automático is on (admin-tiktok-post.js, 8 Dec 2026): the video goes by itself, so no "post it by hand"
+      // here (that would make a second copy); the card says where it is and opens the line
+      acts.push('<a class="btn btn-ghost btn-sm" href="#ttpost">🎵 ' + (ta === 'inbox' ? T('Draft in TikTok: post it', 'Rascunho no TikTok: poste')
+        : ta === 'failed' ? T('TikTok: didn’t go', 'TikTok: não foi') : ta === 'skipped' ? T('TikTok: skipped', 'TikTok: pulado')
+        : ta === 'review' ? T('TikTok: already there?', 'TikTok: já está lá?') : T('Goes to TikTok by itself', 'Vai sozinho para o TikTok')) + '</a>');
+    } else if (out && it.nets && it.nets.tiktok && !(it.posted && it.posted.tiktok)) {
       if (it.kind === 'video' && (videoFile(it) || /^https:\/\//.test(it.mediaUrl || ''))) acts.push(btn('ctTiktokPost', it, '🎵 ' + T('Post on TikTok', 'Postar no TikTok'), true));
       acts.push(btn('ctTiktok', it, T('Posted on TikTok', 'Postei no TikTok')));
     }
@@ -295,7 +302,8 @@
     var head = '<div class="page-head"><div><p class="eyebrow">Marketing</p><h1>' + T('Content', 'Conteúdo') + '</h1>' +
       '<p class="sub">' + T('Pass videos and photos to each other in full quality, and see what is on Instagram and Facebook.',
         'Troquem vídeos e fotos na qualidade original e vejam o que já está no Instagram e no Facebook.') + '</p></div></div>' +
-      '<div class="ct-actions">' + send + '<button class="btn btn-ghost" data-act="ctIdea">' + T('+ Idea', '+ Ideia') + '</button></div>';
+      '<div class="ct-actions">' + send + '<button class="btn btn-ghost" data-act="ctIdea">' + T('+ Idea', '+ Ideia') + '</button>' +
+      '<a class="btn btn-ghost" href="#ttpost">🎵 ' + T('TikTok auto-posting', 'TikTok automático') + '</a></div>';
     if (!d) { setTimeout(hydrate, 0); return { title: T('Content', 'Conteúdo'), html: '<div translate="no" class="ct">' + head + (st.err ? '<p class="err">' + esc(st.err) + '</p>' : '<div class="loading"><span>' + T('Loading…', 'Carregando…') + '</span></div>') + '</div>' }; }
     var all = d.items, t = d.today;
     var newest = function (a, b) { return String(sentAt(b)).localeCompare(String(sentAt(a))); };
