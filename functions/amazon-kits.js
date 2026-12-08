@@ -307,7 +307,7 @@ async function kitShippingGroup() {
 }
 
 /** Sends one collection's kits: preview (Amazon's check, nothing created) or, once approved, for real. */
-async function send(id, { preview = true } = {}) {
+async function send(id, { preview = true, hidden = false } = {}) {
   if (!preview && !KIT.approved) throw new Error("kits: prices not approved yet");
   // the price carries the shipping: never on the shop's paid template
   if (!preview) {
@@ -321,6 +321,9 @@ async function send(id, { preview = true } = {}) {
   if (!st.connected) throw new Error("Amazon isn't connected yet.");
   const issues = new Map();
   for (const it of (familyOf(l) ? setBodies(l) : bodies(l))) {
+    // hidden (8 Dec 2026): created with no stock, so nobody buys one before its Amazon Custom box exists in Seller Central
+    const fa = it.body && it.body.attributes && it.body.attributes.fulfillment_availability;
+    if (hidden && fa) it.body.attributes.fulfillment_availability = fa.map((x) => ({ ...x, quantity: 0 }));
     const r = await A().call("PUT", `/listings/2021-08-01/items/${encodeURIComponent(st.sellerId)}/${encodeURIComponent(it.sku)}`, {
       query: { marketplaceIds: MP(), includedData: "issues", ...(preview ? { mode: "VALIDATION_PREVIEW" } : {}) }, json: it.body,
     });
@@ -331,7 +334,7 @@ async function send(id, { preview = true } = {}) {
     }
     await new Promise((res) => setTimeout(res, 220));
   }
-  const row = { at: nowIso(), mode: preview ? "check" : "publish", issues: [...issues.values()].slice(0, 12) };
+  const row = { at: nowIso(), mode: preview ? "check" : hidden ? "publish-hidden" : "publish", issues: [...issues.values()].slice(0, 12) };
   await deps.db().collection("amazon").doc("kits").set({ [id]: row }, { merge: true });
   return { id, ...row };
 }

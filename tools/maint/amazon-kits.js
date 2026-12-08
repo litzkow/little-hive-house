@@ -1,16 +1,24 @@
 "use strict";
 /* 6 Dec 2026: Amazon's check of the kit listings (VALIDATION_PREVIEW: nothing is created). VALUE = "check" (fall and
-   places) or "check:<ids,…>". Publishing waits for the owners' OK of the prices (amazon-kits.js KIT.approved).
+   places), "check:<ids,…>", "publish-hidden:<ids|all>" or "open:<ids|all>" (8 Dec 2026).
    Nothing about customers. maint.yml task amazon-kits. */
 const { Firestore } = require("@google-cloud/firestore");
 require("../../functions/deps").set({ db: new Firestore({ projectId: process.env.PROJECT || "little-hive-house", ignoreUndefinedProperties: true }) });
 const say = (s) => console.log(`::warning title=amazon-kits::${String(s).replace(/\n/g, " ").slice(0, 950)}`);
 (async () => {
+  // 8 Dec 2026: "publish-hidden" creates them for real with no stock (the Amazon Custom boxes are set up next in
+  // Seller Central), "open" sends them again with stock. ids "all" = every kit and every photo/Personalize/business set.
   const [mode, ids] = String(process.env.VALUE || "check").trim().split(":");
-  if (mode !== "check") throw new Error("only check from here");
-  const list = ids ? ids.split(",") : ["fall", "places"];
+  if (!["check", "publish-hidden", "open"].includes(mode)) throw new Error("check, publish-hidden or open");
+  const K = require("../../functions/amazon-kits");
+  const all = () => [...require("../../functions/etsy-listings.json").listings.filter((l) => l.kind === "design").map((l) => l.id),
+    ...K._internal.SETS_LISTINGS().map((l) => l.id)];
+  const list = ids === "all" ? all() : ids ? ids.split(",") : ["fall", "places"];
+  let bad = 0;
   for (const id of list) {
-    const r = await require("../../functions/amazon-kits").send(id, { preview: true });
+    const r = await K.send(id, { preview: mode === "check", hidden: mode === "publish-hidden" });
+    if (r.issues.some((x) => x.severity === "ERROR")) bad++;
     say(`${id}: ${r.issues.length ? r.issues.map((x) => `${x.severity} ${x.count}× ${x.message}`).join(" | ") : "sem problemas"}`);
   }
+  say(`${mode}: ${list.length} famílias, ${bad} com erro`);
 })().catch((e) => { say(`ERRO ${e.message}`); process.exit(1); });
