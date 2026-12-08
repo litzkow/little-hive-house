@@ -466,7 +466,7 @@ def title_for(col, slug):
 # ---- curation: the site shows only the owners' selection (tools/curation.py); everything else stays archived ----
 import copy as _copy  # noqa: E402
 
-from curation import CLASSICS, HERITAGE, SHOWN, VITRINE  # noqa: E402
+from curation import BEFORE, CLASSICS, HERITAGE, SHOWN, VITRINE  # noqa: E402
 
 ALL_COLLECTIONS = _copy.deepcopy(COLLECTIONS)   # the full archive (also first-version "classic" designs), for old orders
 for (_c, _s), (_oc, _os, _t) in CLASSICS.items():
@@ -506,6 +506,8 @@ MORE_FIRST = 9
 for _col in COLLECTIONS:
     _arch = next(c for c in ALL_COLLECTIONS if c["slug"] == _col["slug"])
     _col["more"] = [s for s in _arch["order"] if s not in _col["order"]]
+    _first = [s for s in BEFORE.get(_col["slug"], []) if s in _col["more"]]   # the owners' earlier picks lead "See more"
+    _col["more"] = _first + [s for s in _col["more"] if s not in _first]
 
 # Since "See more", the newer version of most classics is on the site too (behind the button), so both pages, cart lines
 # and order lines had the same name ("Cat Mom" twice). Per the rule in curation.py, a classic says "Classic" whenever its

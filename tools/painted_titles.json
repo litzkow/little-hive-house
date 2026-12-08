@@ -1560,5 +1560,1274 @@
 "ko": "싱가포르",
 "ru": "Сингапур",
 "ar": "سنغافورة"
+},
+"birth-flowers/january-carnation-painted": {
+"es": "Enero",
+"fil": "Enero",
+"fr": "Janvier",
+"pt": "Janeiro",
+"vi": "Tháng Một"
+},
+"birth-flowers/february-violet-painted": {
+"es": "Febrero",
+"fil": "Pebrero",
+"fr": "Février",
+"pt": "Fevereiro",
+"vi": "Tháng Hai"
+},
+"birth-flowers/march-daffodil-painted": {
+"es": "Marzo",
+"fil": "Marso",
+"fr": "Mars",
+"pt": "Março",
+"vi": "Tháng Ba"
+},
+"birth-flowers/april-daisy-painted": {
+"es": "Abril",
+"fil": "Abril",
+"fr": "Avril",
+"pt": "Abril",
+"vi": "Tháng Tư"
+},
+"birth-flowers/may-lily-of-the-valley-painted": {
+"es": "Mayo",
+"fil": "Mayo",
+"fr": "Mai",
+"pt": "Maio",
+"vi": "Tháng Năm"
+},
+"birth-flowers/june-rose-painted": {
+"es": "Junio",
+"fil": "Hunyo",
+"fr": "Juin",
+"pt": "Junho",
+"vi": "Tháng Sáu"
+},
+"birth-flowers/july-larkspur-painted": {
+"es": "Julio",
+"fil": "Hulyo",
+"fr": "Juillet",
+"pt": "Julho",
+"vi": "Tháng Bảy"
+},
+"birth-flowers/august-poppy-painted": {
+"es": "Agosto",
+"fil": "Agosto",
+"fr": "Août",
+"pt": "Agosto",
+"vi": "Tháng Tám"
+},
+"birth-flowers/september-aster-painted": {
+"es": "Septiembre",
+"fil": "Setyembre",
+"fr": "Septembre",
+"pt": "Setembro",
+"vi": "Tháng Chín"
+},
+"birth-flowers/october-cosmos-painted": {
+"es": "Octubre",
+"fil": "Oktubre",
+"fr": "Octobre",
+"pt": "Outubro",
+"vi": "Tháng Mười"
+},
+"birth-flowers/november-chrysanthemum-painted": {
+"es": "Noviembre",
+"fil": "Nobyembre",
+"fr": "Novembre",
+"pt": "Novembro",
+"vi": "Tháng Mười Một"
+},
+"birth-flowers/december-holly-painted": {
+"es": "Diciembre",
+"fil": "Disyembre",
+"fr": "Décembre",
+"pt": "Dezembro",
+"vi": "Tháng Mười Hai"
+},
+"bumper-stickers/take-the-scenic-route-painted": {
+"es": "Toma la ruta más bonita",
+"fil": "Doon tayo sa magandang daan",
+"fr": "Prends la route panoramique",
+"pt": "Vá pelo caminho mais bonito",
+"vi": "Chọn đường có cảnh đẹp"
+},
+"bumper-stickers/running-on-coffee-painted": {
+"es": "Funciono a base de café",
+"fil": "Kape ang gasolina ko",
+"fr": "Je roule au café",
+"pt": "Movido a café",
+"vi": "Chạy bằng cà phê"
+},
+"bumper-stickers/keep-it-weird-painted": {
+"es": "¡Que viva lo raro!",
+"fil": "Mabuhay ang kakaiba!",
+"fr": "Vive la bizarrerie !",
+"pt": "Viva o diferente!",
+"vi": "Cứ khác người đi!",
+"zh": "就要与众不同"
+},
+"bumper-stickers/adventure-awaits-painted": {
+"es": "La aventura te espera",
+"fil": "Naghihintay ang pakikipagsapalaran",
+"fr": "L’aventure t’attend",
+"pt": "A aventura te espera",
+"vi": "Phiêu lưu đang chờ bạn"
+},
+"bumper-stickers/go-with-the-flow-painted": {
+"es": "Déjate llevar",
+"fil": "Sumabay sa agos",
+"fr": "Suis le courant",
+"pt": "Deixa a vida te levar",
+"vi": "Cứ xuôi theo dòng",
+"zh": "顺流而行"
+},
+"fall/hello-fall-painted": {
+"es": "¡Hola, otoño!",
+"fil": "Kumusta, taglagas!",
+"fr": "Bonjour, l’automne !",
+"pt": "Olá, outono!",
+"vi": "Chào mùa thu!",
+"zh": "你好，秋天！"
+},
+"fall/pumpkin-season-painted": {
+"es": "Temporada de calabazas",
+"fil": "Panahon ng kalabasa",
+"fr": "La saison des citrouilles",
+"pt": "Época de abóbora",
+"vi": "Mùa bí ngô"
+},
+"fall/sweater-weather-painted": {
+"es": "Clima de suéter",
+"fil": "Panahon na ng pangginaw",
+"fr": "La saison des pulls",
+"pt": "Tempo de suéter",
+"vi": "Trời se lạnh, mặc áo len thôi"
+},
+"fall/apple-picking-painted": {
+"es": "A recoger manzanas",
+"fil": "Pamimitas ng mansanas",
+"fr": "Cueillette de pommes",
+"pt": "Colheita de maçãs",
+"vi": "Đi hái táo",
+"zh": "摘苹果"
+},
+"fall/autumn-leaves-painted": {
+"es": "Hojas de otoño",
+"fil": "Mga dahon ng taglagas",
+"fr": "Feuilles d’automne",
+"pt": "Folhas de outono",
+"vi": "Lá thu"
+},
+"fall/cozy-days-painted": {
+"es": "Días acogedores",
+"fil": "Mga araw na kay gaan",
+"fr": "Journées douillettes",
+"pt": "Dias de aconchego",
+"vi": "Những ngày ấm áp",
+"zh": "暖洋洋的日子"
+},
+"fall/cider-time-painted": {
+"es": "Hora del ponche de manzana",
+"fil": "Mainit na katas ng mansanas",
+"fr": "Jus de pomme chaud",
+"pt": "Hora do ponche de maçã",
+"vi": "Nước táo nóng"
+},
+"fall/harvest-moon-painted": {
+"es": "Luna de cosecha",
+"fil": "Buwan ng anihan",
+"fr": "Lune des moissons",
+"pt": "Lua da colheita",
+"vi": "Trăng mùa gặt",
+"zh": "丰收月"
+},
+"fall/fall-in-love-painted": {
+"es": "Amor de otoño",
+"fil": "Pag-ibig sa taglagas",
+"fr": "Coup de foudre en automne",
+"pt": "Amor de outono",
+"vi": "Tình thu"
+},
+"fall/pumpkin-spice-painted": {
+"es": "Especias de otoño",
+"fil": "Pampalasa ng taglagas",
+"fr": "Épices d’automne",
+"pt": "Especiarias de outono",
+"vi": "Vị bí ngô và quế",
+"zh": "南瓜香料"
+},
+"fall/into-the-woods-painted": {
+"es": "Rumbo al bosque",
+"fil": "Sa loob ng gubat",
+"fr": "Dans les bois",
+"pt": "Pela floresta",
+"vi": "Vào rừng",
+"zh": "走进森林"
+},
+"fall/hayride-painted": {
+"es": "Paseo en carreta",
+"fil": "Sakay sa kariton",
+"fr": "Balade en charrette",
+"pt": "Passeio de carroça",
+"vi": "Đi xe chở cỏ khô"
+},
+"fall/thankful-painted": {
+"es": "Gratitud",
+"fil": "Pasasalamat",
+"fr": "Gratitude",
+"pt": "Gratidão",
+"vi": "Biết ơn",
+"zh": "感恩"
+},
+"fall/bonfire-nights-painted": {
+"es": "Noches de fogata",
+"fil": "Mga gabi sa tabi ng siga",
+"fr": "Soirées au coin du feu",
+"pt": "Noites de fogueira",
+"vi": "Đêm lửa trại"
+},
+"fall/autumn-skies-painted": {
+"es": "Cielos de otoño",
+"fil": "Langit ng taglagas",
+"fr": "Ciel d’automne",
+"pt": "Céu de outono",
+"vi": "Trời thu",
+"zh": "秋日晴空"
+},
+"fall/a-crisp-morning-painted": {
+"es": "Mañana fresca",
+"fil": "Preskong umaga",
+"fr": "Matin frais",
+"pt": "Manhã fresquinha",
+"vi": "Sớm mai se lạnh",
+"zh": "清爽的早晨"
+},
+"fall/falling-for-books-painted": {
+"es": "Otoño entre libros",
+"fil": "Taglagas na puno ng libro",
+"fr": "Un automne à dévorer des livres",
+"pt": "Outono entre livros",
+"vi": "Mùa thu mê sách",
+"zh": "爱上秋日阅读"
+},
+"fall/leaf-peeper-painted": {
+"es": "Ojo a las hojas",
+"fil": "Silip sa mga dahon",
+"fr": "À l’affût des feuilles",
+"pt": "De olho nas folhas",
+"vi": "Ngắm lá thu"
+},
+"fall/farm-fresh-painted": {
+"es": "Del campo a tu mesa",
+"fil": "Sariwa mula sa bukid",
+"fr": "Tout frais de la ferme",
+"pt": "Direto da fazenda",
+"vi": "Tươi ngon từ nông trại"
+},
+"fall/pie-season-painted": {
+"es": "Temporada de pays",
+"fil": "Panahon ng pie",
+"fr": "La saison des tartes",
+"pt": "Temporada de tortas",
+"vi": "Mùa bánh nướng",
+"zh": "馅饼季"
+},
+"fall/woodland-walks-painted": {
+"es": "Paseos por el bosque",
+"fil": "Paglalakad sa gubat",
+"fr": "Balades en forêt",
+"pt": "Passeios pelo bosque",
+"vi": "Dạo bước trong rừng",
+"zh": "林间漫步"
+},
+"fall/golden-hour-painted": {
+"es": "Hora dorada",
+"fil": "Ginintuang oras",
+"fr": "L’heure dorée",
+"pt": "Hora dourada",
+"vi": "Giờ vàng",
+"zh": "黄金时刻"
+},
+"fall/gather-together-painted": {
+"es": "Todos a la mesa",
+"fil": "Sabay-sabay tayong kumain",
+"fr": "Tous à table",
+"pt": "Todos à mesa",
+"vi": "Cả nhà quây quần",
+"zh": "欢聚一桌"
+},
+"fall/pick-of-the-patch-painted": {
+"es": "La reina del huerto",
+"fil": "Ang bida sa taniman",
+"fr": "La reine du potager",
+"pt": "A melhor da horta",
+"vi": "Bí ngon nhất vườn"
+},
+"fall/acorn-season-painted": {
+"es": "Temporada de bellotas",
+"fil": "Panahon ng bunga ng ensina",
+"fr": "La saison des glands",
+"pt": "Época de bolotas",
+"vi": "Mùa quả sồi",
+"zh": "橡果季"
+},
+"fall/fall-road-trip-painted": {
+"es": "Otoño en carretera",
+"fil": "Biyahe sa taglagas",
+"fr": "Sur les routes de l’automne",
+"pt": "Outono na estrada",
+"vi": "Vi vu mùa thu",
+"zh": "秋日自驾游"
+},
+"fall/rainy-days-painted": {
+"es": "Días de lluvia",
+"fil": "Mga araw ng ulan",
+"fr": "Jours de pluie",
+"pt": "Dias de chuva",
+"vi": "Những ngày mưa",
+"zh": "下雨天"
+},
+"fall/home-for-fall-painted": {
+"es": "Otoño en casa",
+"fil": "Taglagas sa bahay",
+"fr": "L’automne à la maison",
+"pt": "Outono em casa",
+"vi": "Mùa thu ở nhà",
+"zh": "在家过秋天"
+},
+"fall/wild-mushrooms-painted": {
+"es": "Hongos silvestres",
+"fil": "Mga ligaw na kabute",
+"fr": "Champignons sauvages",
+"pt": "Cogumelos silvestres",
+"vi": "Nấm rừng",
+"zh": "野蘑菇"
+},
+"fall/rustle-and-crunch-painted": {
+"es": "Crujen las hojas",
+"fil": "Kaluskos ng mga dahon",
+"fr": "Cric, crac sous les pattes",
+"pt": "Crec, crec nas folhas",
+"vi": "Lá khô xào xạc"
+},
+"fall/grateful-hearts-painted": {
+"es": "Corazones agradecidos",
+"fil": "Mga pusong mapagpasalamat",
+"fr": "Cœurs reconnaissants",
+"pt": "Corações gratos",
+"vi": "Những trái tim biết ơn",
+"zh": "感恩的心"
+},
+"fall/autumn-glow-painted": {
+"es": "Brillo de otoño",
+"fil": "Ningning ng taglagas",
+"fr": "Lueur d’automne",
+"pt": "Brilho de outono",
+"vi": "Ánh thu"
+},
+"furry-friends/personal-space-painted": {
+"es": "¿Espacio personal?",
+"fil": "Sariling espasyo?",
+"fr": "Mon espace perso ?",
+"pt": "Espaço pessoal?",
+"vi": "Không gian riêng à?"
+},
+"furry-friends/walk-time-painted": {
+"es": "¿Vamos de paseo?",
+"fil": "Tara, lakad tayo?",
+"fr": "On va se balader ?",
+"pt": "Bora passear?",
+"vi": "Đi dạo nhé?"
+},
+"furry-friends/purr-more-painted": {
+"es": "Ronronea más",
+"fil": "Muning, isa pang rrrr!",
+"fr": "Ronronne encore",
+"pt": "Ronrone mais",
+"vi": "Rừ rừ nhiều hơn nhé"
+},
+"furry-friends/fetch-expert-painted": {
+"es": "Campeón de la pelota",
+"fil": "Bihasa sa pagkuha ng bola",
+"fr": "As du jeu de balle",
+"pt": "Craque da bolinha",
+"vi": "Cao thủ nhặt bóng"
+},
+"furry-friends/nap-buddies-painted": {
+"es": "Compañeros de siesta",
+"fil": "Magkasama sa idlip",
+"fr": "Copains de sieste",
+"pt": "Dupla da soneca",
+"vi": "Đôi bạn ngủ trưa"
+},
+"holidays/happy-new-year-painted": {
+"es": "¡Feliz Año Nuevo!",
+"fil": "Manigong Bagong Taon!",
+"fr": "Bonne année !",
+"pt": "Feliz Ano-Novo!",
+"vi": "Chúc mừng năm mới!",
+"zh": "新年快乐！"
+},
+"holidays/be-mine-painted": {
+"es": "¿Quieres ser mi amor?",
+"fil": "Tayo na lang kaya?",
+"fr": "Tu veux être mon amour ?",
+"pt": "Quer namorar comigo?",
+"vi": "Làm người yêu mình nhé?"
+},
+"holidays/happy-easter-painted": {
+"es": "¡Feliz Pascua!",
+"fil": "Maligayang Pasko ng Pagkabuhay!",
+"fr": "Joyeuses Pâques !",
+"pt": "Feliz Páscoa!",
+"vi": "Chúc mừng lễ Phục sinh!"
+},
+"holidays/give-thanks-painted": {
+"es": "Demos gracias",
+"fil": "Magpasalamat tayo",
+"fr": "Rendons grâce",
+"pt": "Vamos dar graças",
+"vi": "Hãy cùng biết ơn"
+},
+"holidays/happy-fourth-painted": {
+"es": "¡Feliz 4 de Julio!",
+"fil": "Maligayang Ikaapat ng Hulyo!",
+"fr": "Joyeux 4 juillet !",
+"pt": "Feliz 4 de Julho!",
+"vi": "Mừng ngày 4 tháng 7!",
+"zh": "七月四日快乐！"
+},
+"home-notes/home-sweet-home-painted": {
+"es": "Hogar, dulce hogar",
+"fr": "On est si bien chez soi",
+"pt": "Lar, doce lar",
+"vi": "Không đâu bằng nhà",
+"zh": "还是家里好"
+},
+"home-notes/welcome-home-painted": {
+"es": "Bienvenido a casa",
+"fr": "Bienvenue à la maison",
+"pt": "Bem-vindo ao lar",
+"vi": "Chào mừng bạn về nhà",
+"zh": "欢迎回家"
+},
+"home-notes/shoes-off-please-painted": {
+"es": "Quítate los zapatos, por favor",
+"fr": "Merci de vous déchausser",
+"pt": "Tire os sapatos, por favor",
+"vi": "Vui lòng bỏ giày dép bên ngoài",
+"zh": "请脱鞋"
+},
+"home-notes/come-on-in-painted": {
+"es": "¡Pásale!",
+"fr": "Entrez donc !",
+"pt": "Pode entrar!",
+"vi": "Mời vào!",
+"zh": "快请进！"
+},
+"home-notes/cozy-corner-painted": {
+"es": "Rincón acogedor",
+"fr": "Petit coin douillet",
+"pt": "Cantinho aconchegante",
+"vi": "Góc ấm cúng",
+"zh": "温馨一角"
+},
+"home-notes/home-is-us-painted": {
+"es": "El hogar somos nosotros",
+"fr": "Chez nous, c’est nous",
+"pt": "Nosso lar somos nós",
+"vi": "Có nhau là nhà",
+"zh": "有我们就有家"
+},
+"home-notes/stay-awhile-painted": {
+"es": "Quédate un ratito más",
+"fr": "Reste encore un peu",
+"pt": "Fique mais um pouco",
+"vi": "Ở lại chút nữa nhé",
+"zh": "再坐一会儿吧"
+},
+"home-notes/make-yourself-at-home-painted": {
+"es": "Estás en tu casa",
+"fr": "Faites comme chez vous",
+"pt": "Fique à vontade",
+"vi": "Cứ tự nhiên như ở nhà",
+"zh": "就当自己家一样"
+},
+"home-notes/love-lives-here-painted": {
+"es": "Aquí vive el amor",
+"fr": "Ici vit l’amour",
+"pt": "Aqui mora o amor",
+"vi": "Nơi tình yêu trú ngụ",
+"zh": "爱住在这里"
+},
+"home-notes/gather-here-painted": {
+"es": "Aquí nos reunimos",
+"fr": "Ici, on se retrouve",
+"pt": "É aqui que a gente se reúne",
+"vi": "Cùng sum họp nơi đây",
+"zh": "在这里相聚"
+},
+"home-notes/sweet-dreams-painted": {
+"es": "Dulces sueños",
+"fr": "Fais de beaux rêves",
+"pt": "Bons sonhos",
+"vi": "Chúc ngủ ngon",
+"zh": "做个好梦"
+},
+"home-notes/our-happy-place-painted": {
+"es": "Nuestro rincón feliz",
+"fr": "Notre petit coin de bonheur",
+"pt": "Nosso cantinho feliz",
+"vi": "Góc nhỏ hạnh phúc của ta",
+"zh": "我们的快乐小天地"
+},
+"home-notes/good-to-be-home-painted": {
+"es": "Qué gusto estar en casa",
+"fr": "Qu’on est bien chez soi !",
+"pt": "Que bom estar em casa",
+"vi": "Về nhà thật thích",
+"zh": "回家真好"
+},
+"home-notes/wash-your-hands-painted": {
+"es": "Lávate las manos",
+"fr": "Lavez-vous les mains",
+"pt": "Lave as mãos",
+"vi": "Nhớ rửa tay nhé",
+"zh": "记得洗手"
+},
+"home-notes/hugs-are-free-painted": {
+"es": "Abrazos gratis",
+"fr": "Câlins gratuits",
+"pt": "Abraços grátis",
+"vi": "Ôm miễn phí",
+"zh": "免费拥抱"
+},
+"home-notes/just-one-more-chapter-painted": {
+"es": "Solo un capítulo más",
+"fr": "Encore un chapitre",
+"pt": "Só mais um capítulo",
+"vi": "Chỉ một chương nữa thôi",
+"zh": "再读一章就好"
+},
+"home-notes/welcome-back-painted": {
+"es": "¡Qué bueno que volviste!",
+"fr": "Ça fait plaisir de te revoir !",
+"pt": "Que bom que voltou!",
+"vi": "Mừng bạn trở về!",
+"zh": "欢迎回来！"
+},
+"home-notes/laundry-day-painted": {
+"es": "Día de lavar ropa",
+"fr": "Jour de lessive",
+"pt": "Dia de lavar roupa",
+"vi": "Ngày giặt giũ",
+"zh": "洗衣日"
+},
+"home-notes/sweet-home-painted": {
+"es": "Dulce hogar",
+"fr": "Notre petit chez-nous",
+"pt": "Doce lar",
+"vi": "Mái ấm thân thương",
+"zh": "温馨的家"
+},
+"home-notes/tea-for-two-painted": {
+"es": "Té para dos",
+"fr": "Thé pour deux",
+"pt": "Chá a dois",
+"vi": "Trà cho đôi mình",
+"zh": "双人下午茶"
+},
+"home-notes/quiet-time-painted": {
+"es": "Un rato de calma",
+"fr": "Moment de calme",
+"pt": "Hora do sossego",
+"vi": "Phút bình yên",
+"zh": "安静时光"
+},
+"home-notes/fresh-sheets-painted": {
+"es": "Sábanas recién lavadas",
+"fr": "Draps tout propres",
+"pt": "Lençóis limpinhos",
+"vi": "Ga giường thơm tho",
+"zh": "刚洗好的床单"
+},
+"home-notes/this-is-our-nest-painted": {
+"es": "Este es nuestro nido",
+"fr": "C’est notre nid",
+"pt": "Aqui é o nosso ninho",
+"vi": "Đây là tổ ấm của mình",
+"zh": "这是我们的小窝"
+},
+"home-notes/you-belong-here-painted": {
+"es": "Tu lugar está aquí",
+"fr": "Ici, tu es chez toi",
+"pt": "Seu lugar é aqui",
+"vi": "Đây là nơi bạn thuộc về",
+"zh": "这里就是你的家"
+},
+"home-notes/slow-mornings-painted": {
+"es": "Mañanas sin prisa",
+"fr": "Matins sans hâte",
+"pt": "Manhãs sem pressa",
+"vi": "Những sáng thong thả",
+"zh": "悠闲的早晨"
+},
+"home-notes/keys-go-here-painted": {
+"es": "Aquí van las llaves",
+"fr": "Les clés, c’est ici",
+"pt": "Chaves aqui",
+"vi": "Để chìa khóa ở đây",
+"zh": "钥匙放这里"
+},
+"home-notes/a-little-messy-painted": {
+"es": "Un poquito de desorden",
+"fr": "Un petit bazar",
+"pt": "Um pouquinho de bagunça",
+"vi": "Hơi bừa một chút",
+"zh": "有点乱"
+},
+"home-notes/dinner-is-ready-painted": {
+"es": "¡Ya está la cena!",
+"fr": "À table !",
+"pt": "A janta tá pronta!",
+"vi": "Cơm tối xong rồi!",
+"zh": "开饭啦！"
+},
+"home-notes/light-the-candles-painted": {
+"es": "Enciende las velas",
+"fr": "Allume les bougies",
+"pt": "Acenda as velas",
+"vi": "Thắp nến lên",
+"zh": "点上蜡烛"
+},
+"home-notes/see-you-soon-painted": {
+"es": "¡Hasta pronto!",
+"fr": "À bientôt !",
+"pt": "Até logo!",
+"vi": "Hẹn sớm gặp lại!",
+"zh": "回头见！"
+},
+"horror/lights-out-painted": {
+"es": "Luces apagadas",
+"fil": "Patay ang ilaw",
+"fr": "Extinction des feux",
+"pt": "Luzes apagadas",
+"vi": "Tắt đèn",
+"zh": "熄灯"
+},
+"horror/behind-you-painted": {
+"es": "Detrás de ti",
+"fil": "Sa likod mo",
+"fr": "Derrière toi",
+"pt": "Atrás de você",
+"vi": "Sau lưng bạn",
+"zh": "在你身后"
+},
+"horror/midnight-painted": {
+"es": "Medianoche",
+"fil": "Hatinggabi",
+"fr": "Minuit",
+"pt": "Meia-noite",
+"vi": "Nửa đêm",
+"zh": "午夜"
+},
+"horror/do-not-enter-painted": {
+"es": "No entres",
+"fil": "Bawal pumasok",
+"fr": "Défense d’entrer",
+"pt": "Não entre",
+"vi": "Cấm vào",
+"zh": "禁止入内"
+},
+"horror/stay-awake-painted": {
+"es": "No te duermas",
+"fil": "Huwag kang matulog",
+"fr": "Ne t’endors pas",
+"pt": "Não durma",
+"vi": "Đừng ngủ"
+},
+"halloween/trick-or-treat-painted": {
+"es": "¿Dulce o truco?",
+"fil": "Pahingi ng kendi, kung hindi, lagot!",
+"fr": "Des bonbons ou un sort ?",
+"pt": "Doçuras ou travessuras?",
+"vi": "Cho kẹo hay bị ghẹo?"
+},
+"halloween/happy-halloween-painted": {
+"es": "¡Feliz Halloween!",
+"fil": "Maligayang Halloween!",
+"fr": "Joyeuse Halloween !",
+"pt": "Feliz Dia das Bruxas!",
+"vi": "Halloween vui vẻ!"
+},
+"halloween/boo-crew-painted": {
+"es": "¡Pandilla del bu!",
+"fil": "Tropa ng multo",
+"fr": "La bande des bouh !",
+"pt": "Turma do bu!",
+"vi": "Hội ma nhí",
+"zh": "小鬼捣蛋团"
+},
+"halloween/witching-hour-painted": {
+"es": "La hora de las brujas",
+"fil": "Oras ng mga mangkukulam",
+"fr": "L’heure des sorcières",
+"pt": "Hora das bruxas",
+"vi": "Giờ phù thủy",
+"zh": "女巫出没时"
+},
+"halloween/candy-inspector-painted": {
+"es": "Inspector de dulces",
+"fil": "Tagasuri ng kendi",
+"fr": "Inspecteur des bonbons",
+"pt": "Fiscal de doces",
+"vi": "Thanh tra bánh kẹo"
+},
+"kitchen-words/made-from-scratch-painted": {
+"es": "Hecho en casa",
+"fil": "Gawa mula sa simula",
+"fr": "Fait maison",
+"pt": "Feito em casa",
+"vi": "Tự tay làm từ đầu"
+},
+"kitchen-words/just-a-pinch-painted": {
+"es": "Solo una pizquita",
+"fil": "Isang kurot lang",
+"fr": "Juste une pincée",
+"pt": "Só uma pitadinha",
+"vi": "Chỉ một nhúm thôi",
+"zh": "只要一小撮"
+},
+"kitchen-words/rise-and-shine-painted": {
+"es": "¡Arriba, solecito!",
+"fil": "Gising na, araw!",
+"fr": "Debout, petit soleil !",
+"pt": "Bom dia, solzinho!",
+"vi": "Dậy thôi, mặt trời ơi!"
+},
+"kitchen-words/squeeze-the-day-painted": {
+"es": "¡Exprime el día!",
+"fil": "Sulitin bawat patak!",
+"fr": "Du peps à chaque zeste !",
+"pt": "Aproveite cada gota!",
+"vi": "Tận hưởng từng giọt!"
+},
+"kitchen-words/butter-together-painted": {
+"es": "Contigo me derrito",
+"fil": "Sa iyo ako natutunaw",
+"fr": "Avec toi, je fonds",
+"pt": "Com você eu derreto",
+"vi": "Bên bạn, mình tan chảy"
+},
+"summer/endless-summer-painted": {
+"es": "Verano sin fin",
+"fil": "Tag-init na walang hanggan",
+"fr": "Un été sans fin",
+"pt": "Verão sem fim",
+"vi": "Mùa hè bất tận"
+},
+"summer/pool-day-painted": {
+"es": "Día de alberca",
+"fil": "Araw ng paglangoy",
+"fr": "Journée piscine",
+"pt": "Dia de piscina",
+"vi": "Một ngày bên hồ bơi"
+},
+"summer/slice-of-summer-painted": {
+"es": "Un pedacito de verano",
+"fil": "Isang hiwa ng tag-init",
+"fr": "Une tranche d’été",
+"pt": "Uma fatia de verão",
+"vi": "Một lát mùa hè",
+"zh": "一片夏天"
+},
+"summer/beach-please-painted": {
+"es": "¡Playa, por favor!",
+"fil": "Dagat naman!",
+"fr": "La plage, s’il vous plaît !",
+"pt": "Praia, por favor!",
+"vi": "Cho tôi đi biển!",
+"zh": "拜托，我要去海边！"
+},
+"summer/sunshine-state-of-mind-painted": {
+"es": "Sol en el alma",
+"fil": "Maaraw ang isip ko",
+"fr": "Du soleil plein la tête",
+"pt": "Sol na alma",
+"vi": "Nắng trong tâm hồn",
+"zh": "心里有阳光"
+},
+"wise-words/grow-at-your-own-pace-painted": {
+"es": "Crece a tu ritmo",
+"fil": "Lumago sa sarili mong bilis",
+"fr": "Grandis à ton rythme",
+"pt": "Cresça no seu ritmo",
+"vi": "Cứ lớn lên theo nhịp của mình",
+"zh": "按自己的节奏成长"
+},
+"wise-words/small-steps-count-painted": {
+"es": "Cada pasito cuenta",
+"fil": "Mahalaga ang bawat munting hakbang",
+"fr": "Chaque petit pas compte",
+"pt": "Cada passinho conta",
+"vi": "Từng bước nhỏ đều đáng quý",
+"zh": "每一小步都算数"
+},
+"wise-words/choose-joy-painted": {
+"es": "Elige la alegría",
+"fil": "Piliin ang saya",
+"fr": "Choisis la joie",
+"pt": "Escolha a alegria",
+"vi": "Hãy chọn niềm vui",
+"zh": "选择快乐"
+},
+"wise-words/let-it-be-painted": {
+"es": "Deja que fluya",
+"fil": "Hayaan mo na",
+"fr": "Laisse faire",
+"pt": "Deixa rolar",
+"vi": "Cứ để tự nhiên",
+"zh": "顺其自然"
+},
+"wise-words/bloom-where-you-are-painted": {
+"es": "Florece donde estés",
+"fil": "Mamukadkad saan ka man naroon",
+"fr": "Fleuris là où tu es",
+"pt": "Floresça onde estiver",
+"vi": "Ở đâu cũng cứ nở hoa",
+"zh": "身在何处，都能绽放"
+},
+"wise-words/one-day-at-a-time-painted": {
+"es": "Un día a la vez",
+"fil": "Isa-isahin ang mga araw",
+"fr": "Un jour à la fois",
+"pt": "Um dia de cada vez",
+"vi": "Cứ từng ngày một",
+"zh": "一天一天来"
+},
+"wise-words/progress-over-perfection-painted": {
+"es": "Progreso, no perfección",
+"fil": "Pag-unlad, hindi pagiging perpekto",
+"fr": "Le progrès, pas la perfection",
+"pt": "Progresso, não perfeição",
+"vi": "Tiến bộ hơn là hoàn hảo"
+},
+"wise-words/stay-curious-painted": {
+"es": "Sigue explorando",
+"fil": "Huwag magsawang magtanong",
+"fr": "Garde ta curiosité",
+"pt": "Nunca perca a curiosidade",
+"vi": "Cứ tò mò nhé",
+"zh": "保持好奇心"
+},
+"wise-words/be-here-now-painted": {
+"es": "Vive el presente",
+"fil": "Sulitin ang sandali",
+"fr": "Vis l’instant présent",
+"pt": "Viva o agora",
+"vi": "Sống trọn hiện tại",
+"zh": "活在当下"
+},
+"wise-words/make-room-for-joy-painted": {
+"es": "Hazle espacio a la alegría",
+"fil": "Bigyang-daan ang saya",
+"fr": "Fais place à la joie",
+"pt": "Abra espaço para a alegria",
+"vi": "Dành chỗ cho niềm vui",
+"zh": "给快乐留点空间"
+},
+"wise-words/trust-the-timing-painted": {
+"es": "Todo a su tiempo",
+"fil": "May tamang oras para sa lahat",
+"fr": "Chaque chose en son temps",
+"pt": "Tudo a seu tempo",
+"vi": "Việc gì cũng có lúc",
+"zh": "一切自有时机"
+},
+"wise-words/begin-again-painted": {
+"es": "Vuelve a empezar",
+"fil": "Magsimulang muli",
+"fr": "Recommence",
+"pt": "Recomece",
+"vi": "Bắt đầu lại",
+"zh": "重新开始"
+},
+"wise-words/keep-going-painted": {
+"es": "Sigue adelante",
+"fil": "Tuloy lang",
+"fr": "Continue d’avancer",
+"pt": "Siga em frente",
+"vi": "Cứ bước tiếp",
+"zh": "继续前行"
+},
+"wise-words/give-yourself-grace-painted": {
+"es": "No te exijas tanto",
+"fil": "Huwag masyadong mahigpit sa sarili",
+"fr": "Prends soin de toi",
+"pt": "Seja gentil com você",
+"vi": "Nhẹ nhàng với mình thôi"
+},
+"wise-words/find-the-good-painted": {
+"es": "Mira el lado bueno",
+"fil": "Hanapin ang mabuti",
+"fr": "Vois le bon côté",
+"pt": "Veja o lado bom",
+"vi": "Tìm điều tốt đẹp"
+},
+"wise-words/less-rush-more-life-painted": {
+"es": "Menos prisa, más vida",
+"fil": "Bawas sa pagmamadali, dagdag sa buhay",
+"fr": "Moins de hâte, plus de vie",
+"pt": "Menos pressa, mais vida",
+"vi": "Bớt vội, sống nhiều hơn"
+},
+"wise-words/you-are-enough-painted": {
+"es": "Ya eres suficiente",
+"fil": "Sapat ka na",
+"fr": "Tu as déjà tout ce qu’il faut",
+"pt": "Você é suficiente",
+"vi": "Bạn như vậy là đủ rồi",
+"zh": "这样的你就很好"
+},
+"wise-words/be-a-little-kinder-painted": {
+"es": "Un poquito más de amabilidad",
+"fil": "Dagdagan pa ang kabaitan",
+"fr": "Un peu plus de gentillesse",
+"pt": "Um pouco mais de gentileza",
+"vi": "Tử tế hơn một chút",
+"zh": "再友善一点"
+},
+"wise-words/slow-is-still-forward-painted": {
+"es": "Despacio también se avanza",
+"fil": "Kahit mabagal, umuusad pa rin",
+"fr": "Même à petits pas, on avance",
+"pt": "Devagar também se avança",
+"vi": "Chậm vẫn là tiến"
+},
+"wise-words/good-things-take-time-painted": {
+"es": "Lo bueno se hace esperar",
+"fil": "Ang maganda’y hindi minamadali",
+"fr": "Les bonnes choses prennent du temps",
+"pt": "Coisa boa leva tempo",
+"vi": "Điều tốt đẹp cần thời gian",
+"zh": "美好值得等待"
+},
+"wise-words/look-for-the-light-painted": {
+"es": "Busca la luz",
+"fil": "Hanapin ang liwanag",
+"fr": "Cherche la lumière",
+"pt": "Procure a luz",
+"vi": "Hãy tìm ánh sáng",
+"zh": "寻找光亮"
+},
+"wise-words/take-a-breath-painted": {
+"es": "Respira hondo",
+"fil": "Huminga nang malalim",
+"fr": "Respire un bon coup",
+"pt": "Respire fundo",
+"vi": "Hít thở sâu nào",
+"zh": "深呼吸"
+},
+"wise-words/there-is-still-time-painted": {
+"es": "Aún estás a tiempo",
+"fil": "May oras pa",
+"fr": "Il est encore temps",
+"pt": "Ainda dá tempo",
+"vi": "Vẫn còn kịp",
+"zh": "还来得及"
+},
+"wise-words/let-yourself-grow-painted": {
+"es": "Date permiso de crecer",
+"fil": "Hayaan mong lumago ka",
+"fr": "Laisse-toi grandir",
+"pt": "Permita-se crescer",
+"vi": "Cho mình cơ hội lớn lên",
+"zh": "给自己成长的空间"
+},
+"wise-words/joy-lives-here-painted": {
+"es": "Aquí vive la alegría",
+"fil": "Dito nakatira ang saya",
+"fr": "Ici vit la joie",
+"pt": "Aqui mora a alegria",
+"vi": "Niềm vui ở ngay đây"
+},
+"wise-words/start-where-you-are-painted": {
+"es": "Empieza donde estás",
+"fil": "Magsimula kung nasaan ka",
+"fr": "Commence là où tu es",
+"pt": "Comece de onde está",
+"vi": "Bắt đầu từ nơi bạn đang đứng",
+"zh": "从脚下开始"
+},
+"wise-words/better-together-painted": {
+"es": "Juntos es mejor",
+"fil": "Mas masaya kapag magkasama",
+"fr": "Ensemble, c’est mieux",
+"pt": "Juntos é melhor",
+"vi": "Có nhau vui hơn"
+},
+"wise-words/this-too-shall-pass-painted": {
+"es": "Esto también pasará",
+"fil": "Lilipas din ito",
+"fr": "Ça aussi, ça passera",
+"pt": "Isso também vai passar",
+"vi": "Rồi chuyện này cũng sẽ qua",
+"zh": "这也会过去的"
+},
+"wise-words/rest-is-productive-painted": {
+"es": "Descansar también rinde",
+"fil": "May saysay din ang pahinga",
+"fr": "Se reposer, c’est aussi avancer",
+"pt": "Descansar também rende",
+"vi": "Nghỉ ngơi cũng có ích",
+"zh": "休息也是进步"
+},
+"wise-words/hope-takes-root-painted": {
+"es": "La esperanza echa raíces",
+"fil": "Nag-uugat ang pag-asa",
+"fr": "L’espoir prend racine",
+"pt": "A esperança cria raízes",
+"vi": "Hy vọng bén rễ",
+"zh": "希望生根了"
+},
+"christmas/merry-christmas-painted": {
+"es": "Feliz Navidad",
+"fil": "Maligayang Pasko",
+"fr": "Joyeux Noël",
+"pt": "Feliz Natal",
+"vi": "Giáng sinh vui vẻ"
+},
+"christmas/santas-workshop-painted": {
+"es": "Taller de Santa",
+"fil": "Pagawaan ni Santa",
+"fr": "L’atelier du Père Noël",
+"pt": "Oficina do Papai Noel",
+"vi": "Xưởng của ông già Noel"
+},
+"christmas/joy-to-the-world-painted": {
+"es": "Al mundo paz",
+"fil": "Magalak ang mundo",
+"fr": "Joie dans le monde",
+"pt": "Alegria ao mundo",
+"vi": "Thế giới vui lên",
+"zh": "普世欢腾"
+},
+"christmas/silent-night-painted": {
+"es": "Noche de paz",
+"fil": "Gabing Tahimik",
+"fr": "Douce nuit",
+"pt": "Noite Feliz",
+"vi": "Đêm Thánh Vô Cùng",
+"zh": "平安夜"
+},
+"christmas/let-it-snow-painted": {
+"es": "¡Que nieve!",
+"fil": "Sana umulan ng niyebe!",
+"fr": "Vive la neige !",
+"pt": "Deixa nevar!",
+"vi": "Tuyết ơi, rơi đi!"
+},
+"christmas/holly-jolly-painted": {
+"es": "¡Qué alegre Navidad!",
+"fil": "Paskong kay saya!",
+"fr": "Noël en fête",
+"pt": "Natal, pura alegria!",
+"vi": "Giáng sinh rộn ràng"
+},
+"christmas/noel-painted": {
+"es": "Navidad",
+"fil": "Pasko",
+"fr": "Noël",
+"pt": "Natal",
+"vi": "Giáng sinh"
+},
+"christmas/jingle-bells-painted": {
+"es": "Cascabel",
+"fil": "Tugtog ng mga kampana",
+"fr": "Vive le vent",
+"pt": "Bate o sino",
+"vi": "Tiếng chuông ngân"
+},
+"christmas/christmas-magic-painted": {
+"es": "Magia navideña",
+"fil": "Hiwaga ng Pasko",
+"fr": "La magie de Noël",
+"pt": "Magia do Natal",
+"vi": "Phép màu Giáng sinh",
+"zh": "圣诞魔法"
+},
+"christmas/peace-on-earth-painted": {
+"es": "Paz en la Tierra",
+"fil": "Kapayapaan sa lupa",
+"fr": "Paix sur terre",
+"pt": "Paz na Terra",
+"vi": "Bình an dưới thế",
+"zh": "愿人间和平"
+},
+"christmas/dear-santa-painted": {
+"es": "Querido Santa",
+"fil": "Mahal kong Santa",
+"fr": "Cher Père Noël",
+"pt": "Querido Papai Noel",
+"vi": "Ông già Noel kính mến",
+"zh": "亲爱的圣诞老人"
+},
+"christmas/all-is-bright-painted": {
+"es": "Todo brilla",
+"fil": "Lahat ay nagniningning",
+"fr": "Tout brille",
+"pt": "Tudo brilha",
+"vi": "Vạn vật bừng sáng"
+},
+"christmas/seasons-greetings-painted": {
+"es": "¡Felices fiestas!",
+"fil": "Maligayang kapaskuhan!",
+"fr": "Joyeuses fêtes !",
+"pt": "Boas festas!",
+"vi": "Mùa lễ an lành!",
+"zh": "节日快乐！"
+},
+"christmas/meet-me-under-the-mistletoe-painted": {
+"es": "¿Un beso bajo el muérdago?",
+"fil": "Halik sa ilalim ng sanga?",
+"fr": "On s’embrasse sous le gui ?",
+"pt": "Um beijo sob o visco?",
+"vi": "Một nụ hôn dưới nhành tầm gửi nhé?",
+"zh": "槲寄生下见"
+},
+"christmas/believe-painted": {
+"es": "Cree",
+"fil": "Maniwala ka",
+"fr": "Crois en la magie",
+"pt": "Acredite",
+"vi": "Hãy tin",
+"zh": "相信奇迹"
+},
+"christmas/christmas-eve-painted": {
+"es": "Nochebuena",
+"fil": "Bisperas ng Pasko",
+"fr": "Réveillon de Noël",
+"pt": "Véspera de Natal",
+"vi": "Đêm Giáng sinh"
+},
+"christmas/nice-list-painted": {
+"es": "Lista de niños buenos",
+"fil": "Listahan ng mababait",
+"fr": "La liste des enfants sages",
+"pt": "Lista dos bonzinhos",
+"vi": "Danh sách bé ngoan"
+},
+"christmas/naughty-list-painted": {
+"es": "Lista de los traviesos",
+"fil": "Listahan ng makukulit",
+"fr": "La liste des petits coquins",
+"pt": "Lista dos travessos",
+"vi": "Danh sách bé nghịch"
+},
+"christmas/tree-farm-painted": {
+"es": "Granja de pinos",
+"fil": "Taniman ng mga pino",
+"fr": "La ferme aux sapins",
+"pt": "Fazenda de pinheiros",
+"vi": "Nông trại thông"
+},
+"christmas/fa-la-la-painted": {
+"es": "Fa la la",
+"fil": "Fa la la",
+"fr": "Fa la la",
+"pt": "Fá lá lá",
+"vi": "Fa la la"
+},
+"christmas/merry-and-bright-painted": {
+"es": "Alegría y luz",
+"fil": "Saya at liwanag",
+"fr": "Joie et lumière",
+"pt": "Alegria e luz",
+"vi": "Niềm vui và ánh sáng",
+"zh": "欢乐与光芒"
+},
+"christmas/north-pole-painted": {
+"es": "Polo Norte",
+"fil": "Hilagang Polo",
+"fr": "Pôle Nord",
+"pt": "Polo Norte",
+"vi": "Bắc Cực",
+"zh": "北极"
+},
+"christmas/warm-wishes-painted": {
+"es": "Con mucho cariño",
+"fil": "Taos-pusong pagbati",
+"fr": "Meilleurs vœux",
+"pt": "Com carinho",
+"vi": "Lời chúc ấm áp"
+},
+"christmas/the-nutcracker-painted": {
+"es": "El Cascanueces",
+"fil": "The Nutcracker",
+"fr": "Casse-Noisette",
+"pt": "O Quebra-Nozes",
+"vi": "Kẹp Hạt Dẻ",
+"zh": "胡桃夹子"
+},
+"christmas/christmas-cookies-painted": {
+"es": "Galletas navideñas",
+"fil": "Biskwit na pamasko",
+"fr": "Biscuits de Noël",
+"pt": "Biscoitos de Natal",
+"vi": "Bánh quy Giáng sinh",
+"zh": "圣诞饼干"
+},
+"christmas/oh-christmas-tree-painted": {
+"es": "Oh, árbol de Navidad",
+"fil": "O punong pamasko",
+"fr": "Mon beau sapin",
+"pt": "Pinheirinho de Natal",
+"vi": "Ôi cây thông Noel",
+"zh": "哦，圣诞树"
+},
+"christmas/home-for-christmas-painted": {
+"es": "Navidad en casa",
+"fil": "Pasko sa bahay",
+"fr": "Noël à la maison",
+"pt": "Natal em casa",
+"vi": "Giáng sinh ở nhà"
+},
+"christmas/reindeer-games-painted": {
+"es": "Juegos de renos",
+"fil": "Laro ng mga reno",
+"fr": "Jeux de rennes",
+"pt": "Brincadeiras das renas",
+"vi": "Trò vui của tuần lộc",
+"zh": "驯鹿游戏"
+},
+"christmas/sweet-christmas-painted": {
+"es": "Dulce Navidad",
+"fil": "Matamis na Pasko",
+"fr": "Noël gourmand",
+"pt": "Doce Natal",
+"vi": "Giáng sinh ngọt ngào"
+},
+"christmas/comfort-and-joy-painted": {
+"es": "Consuelo y alegría",
+"fil": "Ginhawa at saya",
+"fr": "Réconfort et joie",
+"pt": "Aconchego e alegria",
+"vi": "Bình an và niềm vui"
+},
+"christmas/a-child-is-born-painted": {
+"es": "Ha nacido un niño",
+"fil": "Isinilang ang isang sanggol",
+"fr": "Un enfant est né",
+"pt": "Um menino nos nasceu",
+"vi": "Một Hài Nhi chào đời",
+"zh": "有一婴孩诞生了"
+},
+"christmas/christmas-morning-painted": {
+"es": "Mañana de Navidad",
+"fil": "Umaga ng Pasko",
+"fr": "Matin de Noël",
+"pt": "Manhã de Natal",
+"vi": "Sáng Giáng sinh"
 }
 }

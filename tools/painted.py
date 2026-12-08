@@ -187,11 +187,215 @@ NEW = {
     ],
 }
 
+
+# 8 Dec 2026: the painted phrase designs (ChatGPT artwork with the words painted in, picked by the owners). The codes
+# are the ones in the translation sheet (171 designs x 9 languages); each language version is its own picture,
+# assets/art/<collection>/<slug>-<lang>.webp, added as it is approved. They go first in their collections and an older
+# design with the same words gets " Classic" in its name.
+PHRASES = {
+    "wise-words": [
+        ("WW-01", "grow-at-your-own-pace-painted", "Grow at Your Own Pace"),
+        ("WW-02", "small-steps-count-painted", "Small Steps Count"),
+        ("WW-03", "choose-joy-painted", "Choose Joy"),
+        ("WW-04", "let-it-be-painted", "Let It Be"),
+        ("WW-05", "bloom-where-you-are-painted", "Bloom Where You Are"),
+        ("WW-06", "one-day-at-a-time-painted", "One Day at a Time"),
+        ("WW-07", "progress-over-perfection-painted", "Progress Over Perfection"),
+        ("WW-08", "stay-curious-painted", "Stay Curious"),
+        ("WW-09", "be-here-now-painted", "Be Here Now"),
+        ("WW-10", "make-room-for-joy-painted", "Make Room for Joy"),
+        ("WW-11", "trust-the-timing-painted", "Trust the Timing"),
+        ("WW-12", "begin-again-painted", "Begin Again"),
+        ("WW-13", "keep-going-painted", "Keep Going"),
+        ("WW-14", "give-yourself-grace-painted", "Give Yourself Grace"),
+        ("WW-15", "find-the-good-painted", "Find the Good"),
+        ("WW-16", "less-rush-more-life-painted", "Less Rush, More Life"),
+        ("WW-17", "you-are-enough-painted", "You Are Enough"),
+        ("WW-18", "be-a-little-kinder-painted", "Be a Little Kinder"),
+        ("WW-19", "slow-is-still-forward-painted", "Slow Is Still Forward"),
+        ("WW-20", "good-things-take-time-painted", "Good Things Take Time"),
+        ("WW-21", "look-for-the-light-painted", "Look for the Light"),
+        ("WW-22", "take-a-breath-painted", "Take a Breath"),
+        ("WW-23", "there-is-still-time-painted", "There Is Still Time"),
+        ("WW-24", "let-yourself-grow-painted", "Let Yourself Grow"),
+        ("WW-25", "joy-lives-here-painted", "Joy Lives Here"),
+        ("WW-26", "start-where-you-are-painted", "Start Where You Are"),
+        ("WW-27", "better-together-painted", "Better Together"),
+        ("WW-28", "this-too-shall-pass-painted", "This Too Shall Pass"),
+        ("WW-29", "rest-is-productive-painted", "Rest Is Productive"),
+        ("WW-30", "hope-takes-root-painted", "Hope Takes Root"),
+    ],
+    "home-notes": [
+        ("HN-01", "home-sweet-home-painted", "Home Sweet Home"),
+        ("HN-02", "welcome-home-painted", "Welcome Home"),
+        ("HN-03", "shoes-off-please-painted", "Shoes Off, Please"),
+        ("HN-04", "come-on-in-painted", "Come on In"),
+        ("HN-05", "cozy-corner-painted", "Cozy Corner"),
+        ("HN-06", "home-is-us-painted", "Home Is Us"),
+        ("HN-07", "stay-awhile-painted", "Stay Awhile"),
+        ("HN-08", "make-yourself-at-home-painted", "Make Yourself at Home"),
+        ("HN-09", "love-lives-here-painted", "Love Lives Here"),
+        ("HN-10", "gather-here-painted", "Gather Here"),
+        ("HN-11", "sweet-dreams-painted", "Sweet Dreams"),
+        ("HN-12", "our-happy-place-painted", "Our Happy Place"),
+        ("HN-13", "good-to-be-home-painted", "Good to Be Home"),
+        ("HN-14", "wash-your-hands-painted", "Wash Your Hands"),
+        ("HN-15", "hugs-are-free-painted", "Hugs Are Free"),
+        ("HN-16", "just-one-more-chapter-painted", "Just One More Chapter"),
+        ("HN-17", "welcome-back-painted", "Welcome Back"),
+        ("HN-18", "laundry-day-painted", "Laundry Day"),
+        ("HN-19", "sweet-home-painted", "Sweet Home"),
+        ("HN-20", "tea-for-two-painted", "Tea for Two"),
+        ("HN-21", "quiet-time-painted", "Quiet Time"),
+        ("HN-22", "fresh-sheets-painted", "Fresh Sheets"),
+        ("HN-23", "this-is-our-nest-painted", "This Is Our Nest"),
+        ("HN-24", "you-belong-here-painted", "You Belong Here"),
+        ("HN-25", "slow-mornings-painted", "Slow Mornings"),
+        ("HN-26", "keys-go-here-painted", "Keys Go Here"),
+        ("HN-27", "a-little-messy-painted", "A Little Messy"),
+        ("HN-28", "dinner-is-ready-painted", "Dinner Is Ready"),
+        ("HN-29", "light-the-candles-painted", "Light the Candles"),
+        ("HN-30", "see-you-soon-painted", "See You Soon"),
+    ],
+    "christmas": [
+        ("XM-01", "merry-christmas-painted", "Merry Christmas"),
+        ("XM-02", "santas-workshop-painted", "Santa's Workshop"),
+        ("XM-03", "joy-to-the-world-painted", "Joy to the World"),
+        ("XM-04", "silent-night-painted", "Silent Night"),
+        ("XM-05", "let-it-snow-painted", "Let It Snow"),
+        ("XM-06", "holly-jolly-painted", "Holly Jolly"),
+        ("XM-07", "noel-painted", "Noel"),
+        ("XM-08", "jingle-bells-painted", "Jingle Bells"),
+        ("XM-09", "christmas-magic-painted", "Christmas Magic"),
+        ("XM-10", "peace-on-earth-painted", "Peace on Earth"),
+        ("XM-11", "dear-santa-painted", "Dear Santa"),
+        ("XM-12", "all-is-bright-painted", "All Is Bright"),
+        ("XM-13", "seasons-greetings-painted", "Season's Greetings"),
+        ("XM-14", "meet-me-under-the-mistletoe-painted", "Meet Me Under the Mistletoe"),
+        ("XM-15", "believe-painted", "Believe"),
+        ("XM-16", "christmas-eve-painted", "Christmas Eve"),
+        ("XM-17", "nice-list-painted", "Nice List"),
+        ("XM-18", "naughty-list-painted", "Naughty List"),
+        ("XM-19", "tree-farm-painted", "Tree Farm"),
+        ("XM-20", "fa-la-la-painted", "Fa La La"),
+        ("XM-21", "merry-and-bright-painted", "Merry and Bright"),
+        ("XM-22", "north-pole-painted", "North Pole"),
+        ("XM-23", "warm-wishes-painted", "Warm Wishes"),
+        ("XM-24", "the-nutcracker-painted", "The Nutcracker"),
+        ("XM-25", "christmas-cookies-painted", "Christmas Cookies"),
+        ("XM-26", "oh-christmas-tree-painted", "Oh Christmas Tree"),
+        ("XM-27", "home-for-christmas-painted", "Home for Christmas"),
+        ("XM-28", "reindeer-games-painted", "Reindeer Games"),
+        ("XM-29", "sweet-christmas-painted", "Sweet Christmas"),
+        ("XM-30", "comfort-and-joy-painted", "Comfort and Joy"),
+        ("XM-31", "a-child-is-born-painted", "A Child Is Born"),
+        ("XM-32", "christmas-morning-painted", "Christmas Morning"),
+    ],
+    "fall": [
+        ("FA-01", "hello-fall-painted", "Hello Fall"),
+        ("FA-02", "pumpkin-season-painted", "Pumpkin Season"),
+        ("FA-03", "sweater-weather-painted", "Sweater Weather"),
+        ("FA-04", "apple-picking-painted", "Apple Picking"),
+        ("FA-05", "autumn-leaves-painted", "Autumn Leaves"),
+        ("FA-06", "cozy-days-painted", "Cozy Days"),
+        ("FA-07", "cider-time-painted", "Cider Time"),
+        ("FA-08", "harvest-moon-painted", "Harvest Moon"),
+        ("FA-09", "fall-in-love-painted", "Fall in Love"),
+        ("FA-10", "pumpkin-spice-painted", "Pumpkin Spice"),
+        ("FA-11", "into-the-woods-painted", "Into the Woods"),
+        ("FA-12", "hayride-painted", "Hayride"),
+        ("FA-13", "thankful-painted", "Thankful"),
+        ("FA-14", "bonfire-nights-painted", "Bonfire Nights"),
+        ("FA-15", "autumn-skies-painted", "Autumn Skies"),
+        ("FA-16", "a-crisp-morning-painted", "A Crisp Morning"),
+        ("FA-17", "falling-for-books-painted", "Falling for Books"),
+        ("FA-18", "leaf-peeper-painted", "Leaf Peeper"),
+        ("FA-19", "farm-fresh-painted", "Farm Fresh"),
+        ("FA-20", "pie-season-painted", "Pie Season"),
+        ("FA-21", "woodland-walks-painted", "Woodland Walks"),
+        ("FA-22", "golden-hour-painted", "Golden Hour"),
+        ("FA-23", "gather-together-painted", "Gather Together"),
+        ("FA-24", "pick-of-the-patch-painted", "Pick of the Patch"),
+        ("FA-25", "acorn-season-painted", "Acorn Season"),
+        ("FA-26", "fall-road-trip-painted", "Fall Road Trip"),
+        ("FA-27", "rainy-days-painted", "Rainy Days"),
+        ("FA-28", "home-for-fall-painted", "Home for Fall"),
+        ("FA-29", "wild-mushrooms-painted", "Wild Mushrooms"),
+        ("FA-30", "rustle-and-crunch-painted", "Rustle and Crunch"),
+        ("FA-31", "grateful-hearts-painted", "Grateful Hearts"),
+        ("FA-32", "autumn-glow-painted", "Autumn Glow"),
+    ],
+    "kitchen-words": [
+        ("KW-01", "made-from-scratch-painted", "Made from Scratch"),
+        ("KW-02", "just-a-pinch-painted", "Just a Pinch"),
+        ("KW-03", "rise-and-shine-painted", "Rise and Shine"),
+        ("KW-04", "squeeze-the-day-painted", "Squeeze the Day"),
+        ("KW-05", "butter-together-painted", "Butter Together"),
+    ],
+    "furry-friends": [
+        ("FF-01", "personal-space-painted", "Personal Space?"),
+        ("FF-02", "walk-time-painted", "Walk Time"),
+        ("FF-03", "purr-more-painted", "Purr More"),
+        ("FF-04", "fetch-expert-painted", "Fetch Expert"),
+        ("FF-05", "nap-buddies-painted", "Nap Buddies"),
+    ],
+    "bumper-stickers": [
+        ("BS-01", "take-the-scenic-route-painted", "Take the Scenic Route"),
+        ("BS-02", "running-on-coffee-painted", "Running on Coffee"),
+        ("BS-03", "keep-it-weird-painted", "Keep It Weird"),
+        ("BS-04", "adventure-awaits-painted", "Adventure Awaits"),
+        ("BS-05", "go-with-the-flow-painted", "Go with the Flow"),
+    ],
+    "summer": [
+        ("SU-01", "endless-summer-painted", "Endless Summer"),
+        ("SU-02", "pool-day-painted", "Pool Day"),
+        ("SU-03", "slice-of-summer-painted", "Slice of Summer"),
+        ("SU-04", "beach-please-painted", "Beach Please"),
+        ("SU-05", "sunshine-state-of-mind-painted", "Sunshine State of Mind"),
+    ],
+    "halloween": [
+        ("HW-01", "trick-or-treat-painted", "Trick or Treat"),
+        ("HW-02", "happy-halloween-painted", "Happy Halloween"),
+        ("HW-03", "boo-crew-painted", "Boo Crew"),
+        ("HW-04", "witching-hour-painted", "Witching Hour"),
+        ("HW-05", "candy-inspector-painted", "Candy Inspector"),
+    ],
+    "holidays": [
+        ("HD-01", "happy-new-year-painted", "Happy New Year"),
+        ("HD-02", "be-mine-painted", "Be Mine"),
+        ("HD-03", "happy-easter-painted", "Happy Easter"),
+        ("HD-04", "give-thanks-painted", "Give Thanks"),
+        ("HD-05", "happy-fourth-painted", "Happy Fourth"),
+    ],
+    "horror": [
+        ("HR-01", "lights-out-painted", "Lights Out"),
+        ("HR-02", "behind-you-painted", "Behind You"),
+        ("HR-03", "midnight-painted", "Midnight"),
+        ("HR-04", "do-not-enter-painted", "Do Not Enter"),
+        ("HR-05", "stay-awake-painted", "Stay Awake"),
+    ],
+    "birth-flowers": [
+        ("BF-01", "january-carnation-painted", "January Carnation"),
+        ("BF-02", "february-violet-painted", "February Violet"),
+        ("BF-03", "march-daffodil-painted", "March Daffodil"),
+        ("BF-04", "april-daisy-painted", "April Daisy"),
+        ("BF-05", "may-lily-of-the-valley-painted", "May Lily of the Valley"),
+        ("BF-06", "june-rose-painted", "June Rose"),
+        ("BF-07", "july-larkspur-painted", "July Larkspur"),
+        ("BF-08", "august-poppy-painted", "August Poppy"),
+        ("BF-09", "september-aster-painted", "September Aster"),
+        ("BF-10", "october-cosmos-painted", "October Cosmos"),
+        ("BF-11", "november-chrysanthemum-painted", "November Chrysanthemum"),
+        ("BF-12", "december-holly-painted", "December Holly"),
+    ],
+}
+NEW.update(PHRASES)
+
 # on the site now (owners, 6 Dec 2026: Heritage waits, they are changing it); the others are ready but not shown
-ON_SITE = ("places", "world", "watercolor-cities")
+ON_SITE = ("places", "world", "watercolor-cities") + tuple(PHRASES)
 
 # the older design of the same place keeps its page, behind "See more", with this word after its name
-OLD_SUFFIX = {"places": " Retro", "world": " Retro", "americana": " Classic"}
+OLD_SUFFIX = {"places": " Retro", "world": " Retro", "americana": " Classic", **{c: " Classic" for c in PHRASES}}
 
 WATERCOLOR = {
     "slug": "watercolor-cities", "name": "Watercolor Cities", "tag": "Soft watercolor sketches of favorite cities",
@@ -209,11 +413,18 @@ def apply(collections):
         if col not in ON_SITE or col == "watercolor-cities":
             continue
         c = by[col]
-        suf = {"places": "-poster", "world": "-poster", "americana": "-painted"}[col]
+        suf = {"places": "-poster", "world": "-poster"}.get(col, "-painted")
         for _, s, t in items:
             base = s[: -len(suf)]
             if base in c["order"]:
                 old = c["titles"].get(base) or base.replace("-", " ").title()
                 c["titles"][base] = old + OLD_SUFFIX[col]
+        if col in PHRASES:   # an older design with the same words, under another slug, is " Classic" too
+            words = {t.lower() for _, _, t in items}
+            for o in c["order"]:
+                ot = c["titles"].get(o) or o.replace("-", " ").title()
+                if ot.lower() in words:
+                    c["titles"][o] = ot + OLD_SUFFIX[col]
+        for _, s, t in items:
             c["titles"][s] = t
         c["order"] = [s for _, s, _ in items] + [s for s in c["order"] if s not in {x[1] for x in items}]

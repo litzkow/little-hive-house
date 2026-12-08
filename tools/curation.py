@@ -104,6 +104,11 @@ SHOWN = {
 import painted as _painted  # noqa: E402
 for _col in ("places", "world"):
     SHOWN[_col] = [s for _, s, _ in _painted.NEW[_col]]
+# 8 Dec 2026: the same for the painted phrase designs; the owners' earlier picks come first behind "See more"
+BEFORE = {}
+for _col in _painted.PHRASES:
+    BEFORE[_col] = SHOWN.get(_col, [])
+    SHOWN[_col] = [s for _, s, _ in _painted.NEW[_col]]
 SHOWN = {k: v for k, v in SHOWN.items()}
 _order = list(SHOWN)
 SHOWN = {k: SHOWN[k] for k in _order[:_order.index("world") + 1]} | {"watercolor-cities": [s for _, s, _ in _painted.NEW["watercolor-cities"]]} | {k: SHOWN[k] for k in _order[_order.index("world") + 1:]}

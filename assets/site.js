@@ -890,7 +890,9 @@ document.addEventListener("click", function (e) {
   function apply() {
     var items = document.querySelectorAll('li.product[data-mlang]');
     for (var i = 0; i < items.length; i++) {
-      items[i].classList.toggle('mlang-off', cur !== 'all' && items[i].getAttribute('data-mlang') !== cur);
+      /* a design not drawn in this language yet (data-mlang-fb lists those) shows its English version there */
+      var fb = ' ' + (items[i].getAttribute('data-mlang-fb') || '') + ' ';
+      items[i].classList.toggle('mlang-off', cur !== 'all' && items[i].getAttribute('data-mlang') !== cur && fb.indexOf(' ' + cur + ' ') < 0);
     }
     var sels = document.querySelectorAll('[data-mlang-select]');
     for (var j = 0; j < sels.length; j++) sels[j].value = cur;

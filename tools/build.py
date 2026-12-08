@@ -32,7 +32,7 @@ def group_kids(g):
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 DESIGNS = ROOT / "designs"
-VERSION = "75"
+VERSION = "76"
 E = html.escape
 
 FONTS = ("https://fonts.googleapis.com/css2?family=Anton&family=Bebas+Neue&family=Cinzel:wght@500;600"
@@ -405,6 +405,11 @@ def product(pg, col, slug, show_col=True, more=False):
     if col.get("langs"):
         if slug in col["langs"]:   # designs without words are the same in every language: always shown
             extra += f' data-mlang="{col["langs"][slug]}"'
+            grp = (col.get("alt") or {}).get(slug) or {}
+            if col["langs"][slug] == "en" and grp:   # languages this design isn't drawn in yet: the English one shows there
+                fb = [k for k, _ in MLANGS if k not in grp]
+                if fb:
+                    extra += f' data-mlang-fb="{" ".join(fb)}"'
     return f"""<li class="product" data-collection="{col["slug"]}" data-search="{search}"{extra}>
   <button type="button" class="product-art" data-view aria-label="See {E(t)} larger">{pg.svg(col["slug"], slug)}</button>
   <div class="product-info">

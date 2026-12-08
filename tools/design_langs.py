@@ -152,7 +152,7 @@ def apply(cols, archive):
                     out.append(v)
                     langs[v], alt[v] = l, group
                     base = s[: -len("-poster")] if s.endswith("-poster") else s   # a new poster: the words of the old one
-                    pt = _PAINTED.get(f"{c['slug']}/{base}", {}).get(l) if v.endswith(f"-poster-{l}") or c["slug"] == "watercolor-cities" else None
+                    pt = _PAINTED.get(f"{c['slug']}/{base}", {}).get(l) if v.endswith(f"-poster-{l}") or c["slug"] == "watercolor-cities" or base.endswith("-painted") else None
                     t = f"{pt} · {NATIVE[l]}" if pt else _title(mod, base, l, eng.replace(" Classic", "").replace(" Retro", ""))
                     c["titles"][v] = t.replace(" · ", " Retro · ", 1) if eng.endswith(" Retro") else t
             return out
