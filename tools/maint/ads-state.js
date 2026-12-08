@@ -17,5 +17,11 @@ const db = new Firestore({ projectId: process.env.PROJECT || "little-hive-house"
   console.log("== eligible", (st.posts || []).map((p) => `${p.id}:${p.eligible === false ? "NO " + (p.why || "") : "ok"}`).join(" "));
   const logs = (await db.collection("adsLog").orderBy("at", "desc").limit(25).get()).docs.map((d) => d.data());
   console.log("== log"); logs.forEach((l) => console.log(`${String(l.at).slice(0, 16)} ${l.channel} ${l.kind}: ${String(l.pt || "").slice(0, 160)}`));
+  // 8 Dec 2026: this month's spend per channel, as the Ads page counts it (for the owners' total)
+  const month = new Date().toISOString().slice(0, 7), daily = {};
+  (await db.collection("adsDaily").get()).docs.forEach((d) => { if (d.id.slice(0, 7) === month) daily[d.id] = d.data(); });
+  const manual = (await db.collection("adsManual").get()).docs.map((d) => ({ id: d.id, ...d.data() }));
+  const t = require("../../functions/ads").monthTotals(daily, manual, month);
+  console.log("== month", month, JSON.stringify(t.spend), "total", t.total, "manual", JSON.stringify(manual.filter((m) => String(m.day || m.at || m.id).slice(0, 7) === month)));
   console.log("== adset", st.adsetId, st.adsetStatus, st.adsetDaily, "nextReel", JSON.stringify(st.nextReel || null));
 })().catch((e) => { console.error(e.message); process.exit(1); });

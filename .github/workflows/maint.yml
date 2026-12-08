@@ -174,7 +174,9 @@ jobs:
           node tools/maint/ads-relink.js
       - name: "Anúncios: o que o robô está impulsionando (só posts da loja)"
         if: inputs.task == 'ads-state'
-        run: node tools/maint/ads-state.js
+        run: |
+          (cd functions && npm install --no-audit --no-fund --omit=dev >/dev/null)
+          node tools/maint/ads-state.js
       - name: "Imprimir juntos: o que saiu nas últimas folhas (sem dados de clientes; value = quantas)"
         if: always() && inputs.task == 'batch-check'
         env: { N: "${{ inputs.value }}" }
