@@ -34,7 +34,7 @@ async function context(browser, o = {}) {
   const ctx = await browser.newContext({ viewport: { width: o.w || 390, height: o.h || 844 }, ...(ENGINE === 'webkit' ? {} : { deviceScaleFactor: 3, isMobile: true }), hasTouch: true,
     userAgent: 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1' });
   await ctx.route(/gstatic\.com\/firebasejs\//, (r) => r.fulfill({ body: FAKE, contentType: 'application/javascript' }));
-  await ctx.route(/googletagmanager|google-analytics|fonts\.googleapis|fonts\.gstatic|facebook|tiktok|instagram|cloudfunctions\.net/, (r) => r.abort());
+  await ctx.route(/googletagmanager|google-analytics|fonts\.googleapis|fonts\.gstatic|facebook|tiktok\.com|instagram|cloudfunctions\.net/, (r) => r.abort());
   await ctx.route(/checkout\.stripe\.com/, (r) => r.fulfill({ body: '<html><body>STRIPE TEST PAGE</body></html>', contentType: 'text/html' }));
   await ctx.addInitScript(({ lang, fake, base }) => {
     try { localStorage.setItem('lhh-lang', lang); } catch (e) {}
