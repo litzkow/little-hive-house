@@ -161,7 +161,9 @@ exports.clientLog = onRequest({ region: REGION, timeoutSeconds: 30, memory: "256
 });
 
 /* ---------- Amazon: a design's main photo, the magnet alone on white (amazon-image.js), downloaded by Amazon ---------- */
-exports.amazonImage = onRequest({ region: REGION, timeoutSeconds: 60, memory: "1GiB", maxInstances: 10, concurrency: 4 }, async (req, res) => {
+// 8 Dec 2026: Amazon fetches a collection's pictures all at once and gave up on some ("couldn't be downloaded due to a
+// timeout") even with every picture already kept in Storage: more room for those bursts (billed only when used)
+exports.amazonImage = onRequest({ region: REGION, timeoutSeconds: 60, memory: "1GiB", maxInstances: 40, concurrency: 8 }, async (req, res) => {
   try { await require("./amazon-image").handle(req, res); } catch (err) {
     console.error("[amazonImage]", err.message);
     res.status(500).send("error");
