@@ -189,11 +189,12 @@ test("queue: one tap lines up the collections; the job works through them in its
   const q = await M.adminAmazon({ action: "queue", mode: "publish" }, ADMIN);
   assert.equal(q.total, LISTINGS.length - 1);   // places is already on sale
   const L = require("../amazon-listings");
-  // a short budget: only the first collection
+  // a short budget: the first collection is cut in the middle, and the queue keeps where it stopped (8 Dec 2026)
   let t = 0;
-  const r1 = await L.work({ budgetMs: 6, now: () => (t += 5) });
-  assert.equal(r1.left, LISTINGS.length - 2);
-  assert.equal((await L.status()).queue.left, LISTINGS.length - 2);
+  const r1 = await L.work({ budgetMs: 30, now: () => (t += 5) });
+  assert.equal(r1.left, LISTINGS.length - 1);
+  const q1 = db.get("amazon/queue");
+  assert.ok(q1.pos > 0 && q1.carry && q1.carry.sent === q1.pos, JSON.stringify({ pos: q1.pos, sent: q1.carry && q1.carry.sent }));
   const r2 = await L.work({ budgetMs: 1e9 });
   assert.equal(r2.left, 0);
   assert.equal(db.get("amazon/queue"), undefined);

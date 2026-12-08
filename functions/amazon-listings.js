@@ -374,15 +374,20 @@ async function cleanTrademarksIfNew() {
   await ref.set({ trademarksCleaned: all, trademarksCleanedAt: nowIso() }, { merge: true });
   return r;
 }
-async function send(id, { preview }) {
+/* 8 Dec 2026: a big collection (Christmas with Spanish and Portuguese: ~190 listings) can take longer than one run of
+   the server (9 minutes): it was cut in the middle and started over every time. Now send() can stop at a deadline and
+   say where it stopped ({ partial, next, carry }); the queue keeps that and the next run goes on from there. */
+async function send(id, { preview, from = 0, deadline = Infinity, carry = null, now = () => Date.now() }) {
   const l = LISTINGS().find((x) => x.id === id);
   if (!l) fail("invalid-argument", "Unknown collection.");
   const st = await A().status();
   if (!st.connected) fail("failed-precondition", "Amazon isn't connected yet.");
   const all = bodies(l);
-  const issues = new Map();
-  let bad = 0, sent = 0;
-  for (const it of all) {
+  const issues = new Map(((carry && carry.issues) || []).map((x) => [`${x.severity}|${x.code}|${x.message}`, { ...x }]));
+  let bad = (carry && carry.bad) || 0, sent = (carry && carry.sent) || 0;
+  for (let k = from; k < all.length; k++) {
+    if (now() >= deadline) return { partial: true, id: l.id, next: k, carry: { issues: [...issues.values()], bad, sent } };
+    const it = all[k];
     let r, list;
     try {
       r = await put(st.sellerId, it.sku, it.body, preview);
@@ -459,17 +464,26 @@ async function queueStatus() {
 }
 /** The scheduled job (index.js, every 10 minutes): works through the line for up to `budgetMs`, then stops; the next
     run goes on. When the line is empty, a notification says how it went. */
-async function work({ budgetMs = 7.5 * 60000, now = () => Date.now() } = {}) {
+async function work({ budgetMs = 7 * 60000, now = () => Date.now() } = {}) {
   const t0 = now();
   let q = (await col().doc("queue").get()).data();
   if (!q || !(q.ids || []).length) return { idle: true };
   while ((q.ids || []).length && now() - t0 < budgetMs) {
     const id = q.ids[0];
     let r = null;
-    try { r = await send(id, { preview: q.mode === "check" }); } catch (e) {
+    try {
+      // stop a little before the server's 9 minutes; the rest of this collection goes on in the next run
+      r = await send(id, { preview: q.mode === "check", from: q.pos || 0, carry: q.carry || null, deadline: t0 + budgetMs, now });
+      if (r && r.partial) {
+        q = { ...q, pos: r.next, carry: r.carry };
+        await col().doc("queue").set(q);
+        break;
+      }
+    } catch (e) {
       if (/connected|resource-exhausted/i.test(`${e.code} ${e.message}`)) { console.warn("[amazonQueue] stopped", e.message); break; }
       await col().doc("listings").set({ [id]: { error: String(e.message || e).slice(0, 300), at: nowIso() } }, { merge: true });
     }
+    delete q.pos; delete q.carry;
     q = { ...q, ids: q.ids.slice(1), done: (q.done || 0) + 1, bad: (q.bad || 0) + (r && r.issues.some((x) => x.severity === "ERROR") ? 1 : r ? 0 : 1) };
     await col().doc("queue").set(q);
   }
