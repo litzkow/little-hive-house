@@ -47,7 +47,89 @@
   "faith-taoist": 6,
   "places-painted": 8,
   "world-painted": 8,
-  "watercolor-cities": 6
+  "watercolor-cities": 6,
+  "photo-magnets": 7,
+  "p-family": 6,
+  "biz-general": 6,
+  "p-photo": 6,
+  "pet-photo-magnets": 7,
+  "family-photo-magnets": 7,
+  "biz-pizza": 6,
+  "biz-mexican": 6,
+  "biz-burger": 6,
+  "biz-cafe": 6,
+  "biz-bakery": 6,
+  "biz-sushi": 6,
+  "biz-bbq": 6,
+  "biz-icecream": 6,
+  "biz-restaurant": 6,
+  "biz-catering": 6,
+  "biz-dentist": 6,
+  "biz-ortho": 6,
+  "biz-doctor": 6,
+  "biz-pediatrics": 6,
+  "biz-chiro": 6,
+  "biz-pt": 6,
+  "biz-eyes": 6,
+  "biz-pharmacy": 6,
+  "biz-cleaning": 6,
+  "biz-hvac": 6,
+  "biz-plumber": 6,
+  "biz-electric": 6,
+  "biz-roofing": 6,
+  "biz-lawn": 6,
+  "biz-pest": 6,
+  "biz-pool": 6,
+  "biz-moving": 6,
+  "biz-handyman": 6,
+  "biz-painter": 6,
+  "biz-locksmith": 6,
+  "biz-realtor": 6,
+  "biz-mortgage": 6,
+  "biz-insurance": 6,
+  "biz-tax": 6,
+  "biz-lawyer": 6,
+  "biz-financial": 6,
+  "biz-salon": 6,
+  "biz-barber": 6,
+  "biz-nails": 6,
+  "biz-medspa": 6,
+  "biz-massage": 6,
+  "biz-gym": 6,
+  "biz-yoga": 6,
+  "biz-trainer": 6,
+  "biz-tattoo": 6,
+  "biz-vet": 6,
+  "biz-groomer": 6,
+  "biz-petsitter": 6,
+  "biz-dogtrainer": 6,
+  "biz-autorepair": 6,
+  "biz-tires": 6,
+  "biz-detailing": 6,
+  "biz-towing": 6,
+  "biz-church": 6,
+  "biz-nonprofit": 6,
+  "biz-school": 6,
+  "biz-tutor": 6,
+  "biz-team": 6,
+  "biz-dance": 6,
+  "biz-florist": 6,
+  "biz-photographer": 6,
+  "biz-boutique": 6,
+  "biz-eventvenue": 6,
+  "biz-dj": 6,
+  "biz-startup": 6,
+  "p-home": 6,
+  "p-pets": 6,
+  "p-baby": 6,
+  "p-grandparents": 6,
+  "p-kitchen": 6,
+  "p-love": 6,
+  "p-faith": 6,
+  "p-teacher": 6,
+  "p-sports": 6,
+  "p-holidays": 6,
+  "p-travel": 6
  },
  "versions": {
   "places-painted": 4,
@@ -79,6 +161,749 @@
   "birth-flowers": 4,
   "storybook-classics": 6,
   "fairy-tales": 4,
-  "wise-words": 4
+  "wise-words": 4,
+  "photo-magnets": 4,
+  "p-family": 4,
+  "biz-general": 4,
+  "p-photo": 4,
+  "pet-photo-magnets": 4,
+  "family-photo-magnets": 4,
+  "biz-pizza": 4,
+  "biz-mexican": 4,
+  "biz-burger": 4,
+  "biz-cafe": 4,
+  "biz-bakery": 4,
+  "biz-sushi": 4,
+  "biz-bbq": 4,
+  "biz-icecream": 4,
+  "biz-restaurant": 4,
+  "biz-catering": 4,
+  "biz-dentist": 4,
+  "biz-ortho": 4,
+  "biz-doctor": 4,
+  "biz-pediatrics": 4,
+  "biz-chiro": 4,
+  "biz-pt": 4,
+  "biz-eyes": 4,
+  "biz-pharmacy": 4,
+  "biz-cleaning": 4,
+  "biz-hvac": 4,
+  "biz-plumber": 4,
+  "biz-electric": 4,
+  "biz-roofing": 4,
+  "biz-lawn": 4,
+  "biz-pest": 4,
+  "biz-pool": 4,
+  "biz-moving": 4,
+  "biz-handyman": 4,
+  "biz-painter": 4,
+  "biz-locksmith": 4,
+  "biz-realtor": 4,
+  "biz-mortgage": 4,
+  "biz-insurance": 4,
+  "biz-tax": 4,
+  "biz-lawyer": 4,
+  "biz-financial": 4,
+  "biz-salon": 4,
+  "biz-barber": 4,
+  "biz-nails": 4,
+  "biz-medspa": 4,
+  "biz-massage": 4,
+  "biz-gym": 4,
+  "biz-yoga": 4,
+  "biz-trainer": 4,
+  "biz-tattoo": 4,
+  "biz-vet": 4,
+  "biz-groomer": 4,
+  "biz-petsitter": 4,
+  "biz-dogtrainer": 4,
+  "biz-autorepair": 4,
+  "biz-tires": 4,
+  "biz-detailing": 4,
+  "biz-towing": 4,
+  "biz-church": 4,
+  "biz-nonprofit": 4,
+  "biz-school": 4,
+  "biz-tutor": 4,
+  "biz-team": 4,
+  "biz-dance": 4,
+  "biz-florist": 4,
+  "biz-photographer": 4,
+  "biz-boutique": 4,
+  "biz-eventvenue": 4,
+  "biz-dj": 4,
+  "biz-startup": 4,
+  "p-home": 4,
+  "p-pets": 4,
+  "p-baby": 4,
+  "p-grandparents": 4,
+  "p-kitchen": 4,
+  "p-love": 4,
+  "p-faith": 4,
+  "p-teacher": 4,
+  "p-sports": 4,
+  "p-holidays": 4,
+  "p-travel": 4
+ },
+ "lists": {
+  "photo-magnets": [
+   "tiktok/img/photo-magnets/1.jpg",
+   "assets/feed/photo-pack-9.jpg",
+   "tiktok/img/_packs/how-photo.jpg",
+   "tiktok/img/_packs/prices-photo.jpg",
+   "tiktok/img/_packs/frames.jpg",
+   "tiktok/img/_packs/size-photo.jpg",
+   "tiktok/img/_packs/good.jpg"
+  ],
+  "p-family": [
+   "assets/feed/custom/pz-family.jpg",
+   "tiktok/img/p-family/1.jpg",
+   "tiktok/img/_packs/how-personal.jpg",
+   "tiktok/img/_packs/prices-personal.jpg",
+   "tiktok/img/_packs/size-personal.jpg",
+   "tiktok/img/_packs/good.jpg"
+  ],
+  "biz-general": [
+   "assets/feed/custom/biz-general.jpg",
+   "tiktok/img/biz-general/1.jpg",
+   "tiktok/img/_packs/how-business.jpg",
+   "tiktok/img/_packs/prices-business.jpg",
+   "tiktok/img/_packs/size-business.jpg",
+   "tiktok/img/_packs/good.jpg"
+  ],
+  "p-photo": [
+   "assets/feed/custom/pz-photo.jpg",
+   "tiktok/img/p-photo/1.jpg",
+   "tiktok/img/_packs/how-personal.jpg",
+   "tiktok/img/_packs/prices-personal.jpg",
+   "tiktok/img/_packs/size-personal.jpg",
+   "tiktok/img/_packs/good.jpg"
+  ],
+  "pet-photo-magnets": [
+   "tiktok/img/pet-photo-magnets/1.jpg",
+   "assets/feed/photo-pack-9.jpg",
+   "tiktok/img/_packs/how-photo.jpg",
+   "tiktok/img/_packs/prices-photo.jpg",
+   "tiktok/img/_packs/frames.jpg",
+   "tiktok/img/_packs/size-photo.jpg",
+   "tiktok/img/_packs/good.jpg"
+  ],
+  "family-photo-magnets": [
+   "tiktok/img/family-photo-magnets/1.jpg",
+   "assets/feed/photo-pack-9.jpg",
+   "tiktok/img/_packs/how-photo.jpg",
+   "tiktok/img/_packs/prices-photo.jpg",
+   "tiktok/img/_packs/frames.jpg",
+   "tiktok/img/_packs/size-photo.jpg",
+   "tiktok/img/_packs/good.jpg"
+  ],
+  "biz-pizza": [
+   "assets/feed/custom/biz-pizza.jpg",
+   "tiktok/img/biz-pizza/1.jpg",
+   "tiktok/img/_packs/how-business.jpg",
+   "tiktok/img/_packs/prices-business.jpg",
+   "tiktok/img/_packs/size-business.jpg",
+   "tiktok/img/_packs/good.jpg"
+  ],
+  "biz-mexican": [
+   "assets/feed/custom/biz-mexican.jpg",
+   "tiktok/img/biz-mexican/1.jpg",
+   "tiktok/img/_packs/how-business.jpg",
+   "tiktok/img/_packs/prices-business.jpg",
+   "tiktok/img/_packs/size-business.jpg",
+   "tiktok/img/_packs/good.jpg"
+  ],
+  "biz-burger": [
+   "assets/feed/custom/biz-burger.jpg",
+   "tiktok/img/biz-burger/1.jpg",
+   "tiktok/img/_packs/how-business.jpg",
+   "tiktok/img/_packs/prices-business.jpg",
+   "tiktok/img/_packs/size-business.jpg",
+   "tiktok/img/_packs/good.jpg"
+  ],
+  "biz-cafe": [
+   "assets/feed/custom/biz-cafe.jpg",
+   "tiktok/img/biz-cafe/1.jpg",
+   "tiktok/img/_packs/how-business.jpg",
+   "tiktok/img/_packs/prices-business.jpg",
+   "tiktok/img/_packs/size-business.jpg",
+   "tiktok/img/_packs/good.jpg"
+  ],
+  "biz-bakery": [
+   "assets/feed/custom/biz-bakery.jpg",
+   "tiktok/img/biz-bakery/1.jpg",
+   "tiktok/img/_packs/how-business.jpg",
+   "tiktok/img/_packs/prices-business.jpg",
+   "tiktok/img/_packs/size-business.jpg",
+   "tiktok/img/_packs/good.jpg"
+  ],
+  "biz-sushi": [
+   "assets/feed/custom/biz-sushi.jpg",
+   "tiktok/img/biz-sushi/1.jpg",
+   "tiktok/img/_packs/how-business.jpg",
+   "tiktok/img/_packs/prices-business.jpg",
+   "tiktok/img/_packs/size-business.jpg",
+   "tiktok/img/_packs/good.jpg"
+  ],
+  "biz-bbq": [
+   "assets/feed/custom/biz-bbq.jpg",
+   "tiktok/img/biz-bbq/1.jpg",
+   "tiktok/img/_packs/how-business.jpg",
+   "tiktok/img/_packs/prices-business.jpg",
+   "tiktok/img/_packs/size-business.jpg",
+   "tiktok/img/_packs/good.jpg"
+  ],
+  "biz-icecream": [
+   "assets/feed/custom/biz-icecream.jpg",
+   "tiktok/img/biz-icecream/1.jpg",
+   "tiktok/img/_packs/how-business.jpg",
+   "tiktok/img/_packs/prices-business.jpg",
+   "tiktok/img/_packs/size-business.jpg",
+   "tiktok/img/_packs/good.jpg"
+  ],
+  "biz-restaurant": [
+   "assets/feed/custom/biz-restaurant.jpg",
+   "tiktok/img/biz-restaurant/1.jpg",
+   "tiktok/img/_packs/how-business.jpg",
+   "tiktok/img/_packs/prices-business.jpg",
+   "tiktok/img/_packs/size-business.jpg",
+   "tiktok/img/_packs/good.jpg"
+  ],
+  "biz-catering": [
+   "assets/feed/custom/biz-catering.jpg",
+   "tiktok/img/biz-catering/1.jpg",
+   "tiktok/img/_packs/how-business.jpg",
+   "tiktok/img/_packs/prices-business.jpg",
+   "tiktok/img/_packs/size-business.jpg",
+   "tiktok/img/_packs/good.jpg"
+  ],
+  "biz-dentist": [
+   "assets/feed/custom/biz-dentist.jpg",
+   "tiktok/img/biz-dentist/1.jpg",
+   "tiktok/img/_packs/how-business.jpg",
+   "tiktok/img/_packs/prices-business.jpg",
+   "tiktok/img/_packs/size-business.jpg",
+   "tiktok/img/_packs/good.jpg"
+  ],
+  "biz-ortho": [
+   "assets/feed/custom/biz-ortho.jpg",
+   "tiktok/img/biz-ortho/1.jpg",
+   "tiktok/img/_packs/how-business.jpg",
+   "tiktok/img/_packs/prices-business.jpg",
+   "tiktok/img/_packs/size-business.jpg",
+   "tiktok/img/_packs/good.jpg"
+  ],
+  "biz-doctor": [
+   "assets/feed/custom/biz-doctor.jpg",
+   "tiktok/img/biz-doctor/1.jpg",
+   "tiktok/img/_packs/how-business.jpg",
+   "tiktok/img/_packs/prices-business.jpg",
+   "tiktok/img/_packs/size-business.jpg",
+   "tiktok/img/_packs/good.jpg"
+  ],
+  "biz-pediatrics": [
+   "assets/feed/custom/biz-pediatrics.jpg",
+   "tiktok/img/biz-pediatrics/1.jpg",
+   "tiktok/img/_packs/how-business.jpg",
+   "tiktok/img/_packs/prices-business.jpg",
+   "tiktok/img/_packs/size-business.jpg",
+   "tiktok/img/_packs/good.jpg"
+  ],
+  "biz-chiro": [
+   "assets/feed/custom/biz-chiro.jpg",
+   "tiktok/img/biz-chiro/1.jpg",
+   "tiktok/img/_packs/how-business.jpg",
+   "tiktok/img/_packs/prices-business.jpg",
+   "tiktok/img/_packs/size-business.jpg",
+   "tiktok/img/_packs/good.jpg"
+  ],
+  "biz-pt": [
+   "assets/feed/custom/biz-pt.jpg",
+   "tiktok/img/biz-pt/1.jpg",
+   "tiktok/img/_packs/how-business.jpg",
+   "tiktok/img/_packs/prices-business.jpg",
+   "tiktok/img/_packs/size-business.jpg",
+   "tiktok/img/_packs/good.jpg"
+  ],
+  "biz-eyes": [
+   "assets/feed/custom/biz-eyes.jpg",
+   "tiktok/img/biz-eyes/1.jpg",
+   "tiktok/img/_packs/how-business.jpg",
+   "tiktok/img/_packs/prices-business.jpg",
+   "tiktok/img/_packs/size-business.jpg",
+   "tiktok/img/_packs/good.jpg"
+  ],
+  "biz-pharmacy": [
+   "assets/feed/custom/biz-pharmacy.jpg",
+   "tiktok/img/biz-pharmacy/1.jpg",
+   "tiktok/img/_packs/how-business.jpg",
+   "tiktok/img/_packs/prices-business.jpg",
+   "tiktok/img/_packs/size-business.jpg",
+   "tiktok/img/_packs/good.jpg"
+  ],
+  "biz-cleaning": [
+   "assets/feed/custom/biz-cleaning.jpg",
+   "tiktok/img/biz-cleaning/1.jpg",
+   "tiktok/img/_packs/how-business.jpg",
+   "tiktok/img/_packs/prices-business.jpg",
+   "tiktok/img/_packs/size-business.jpg",
+   "tiktok/img/_packs/good.jpg"
+  ],
+  "biz-hvac": [
+   "assets/feed/custom/biz-hvac.jpg",
+   "tiktok/img/biz-hvac/1.jpg",
+   "tiktok/img/_packs/how-business.jpg",
+   "tiktok/img/_packs/prices-business.jpg",
+   "tiktok/img/_packs/size-business.jpg",
+   "tiktok/img/_packs/good.jpg"
+  ],
+  "biz-plumber": [
+   "assets/feed/custom/biz-plumber.jpg",
+   "tiktok/img/biz-plumber/1.jpg",
+   "tiktok/img/_packs/how-business.jpg",
+   "tiktok/img/_packs/prices-business.jpg",
+   "tiktok/img/_packs/size-business.jpg",
+   "tiktok/img/_packs/good.jpg"
+  ],
+  "biz-electric": [
+   "assets/feed/custom/biz-electric.jpg",
+   "tiktok/img/biz-electric/1.jpg",
+   "tiktok/img/_packs/how-business.jpg",
+   "tiktok/img/_packs/prices-business.jpg",
+   "tiktok/img/_packs/size-business.jpg",
+   "tiktok/img/_packs/good.jpg"
+  ],
+  "biz-roofing": [
+   "assets/feed/custom/biz-roofing.jpg",
+   "tiktok/img/biz-roofing/1.jpg",
+   "tiktok/img/_packs/how-business.jpg",
+   "tiktok/img/_packs/prices-business.jpg",
+   "tiktok/img/_packs/size-business.jpg",
+   "tiktok/img/_packs/good.jpg"
+  ],
+  "biz-lawn": [
+   "assets/feed/custom/biz-lawn.jpg",
+   "tiktok/img/biz-lawn/1.jpg",
+   "tiktok/img/_packs/how-business.jpg",
+   "tiktok/img/_packs/prices-business.jpg",
+   "tiktok/img/_packs/size-business.jpg",
+   "tiktok/img/_packs/good.jpg"
+  ],
+  "biz-pest": [
+   "assets/feed/custom/biz-pest.jpg",
+   "tiktok/img/biz-pest/1.jpg",
+   "tiktok/img/_packs/how-business.jpg",
+   "tiktok/img/_packs/prices-business.jpg",
+   "tiktok/img/_packs/size-business.jpg",
+   "tiktok/img/_packs/good.jpg"
+  ],
+  "biz-pool": [
+   "assets/feed/custom/biz-pool.jpg",
+   "tiktok/img/biz-pool/1.jpg",
+   "tiktok/img/_packs/how-business.jpg",
+   "tiktok/img/_packs/prices-business.jpg",
+   "tiktok/img/_packs/size-business.jpg",
+   "tiktok/img/_packs/good.jpg"
+  ],
+  "biz-moving": [
+   "assets/feed/custom/biz-moving.jpg",
+   "tiktok/img/biz-moving/1.jpg",
+   "tiktok/img/_packs/how-business.jpg",
+   "tiktok/img/_packs/prices-business.jpg",
+   "tiktok/img/_packs/size-business.jpg",
+   "tiktok/img/_packs/good.jpg"
+  ],
+  "biz-handyman": [
+   "assets/feed/custom/biz-handyman.jpg",
+   "tiktok/img/biz-handyman/1.jpg",
+   "tiktok/img/_packs/how-business.jpg",
+   "tiktok/img/_packs/prices-business.jpg",
+   "tiktok/img/_packs/size-business.jpg",
+   "tiktok/img/_packs/good.jpg"
+  ],
+  "biz-painter": [
+   "assets/feed/custom/biz-painter.jpg",
+   "tiktok/img/biz-painter/1.jpg",
+   "tiktok/img/_packs/how-business.jpg",
+   "tiktok/img/_packs/prices-business.jpg",
+   "tiktok/img/_packs/size-business.jpg",
+   "tiktok/img/_packs/good.jpg"
+  ],
+  "biz-locksmith": [
+   "assets/feed/custom/biz-locksmith.jpg",
+   "tiktok/img/biz-locksmith/1.jpg",
+   "tiktok/img/_packs/how-business.jpg",
+   "tiktok/img/_packs/prices-business.jpg",
+   "tiktok/img/_packs/size-business.jpg",
+   "tiktok/img/_packs/good.jpg"
+  ],
+  "biz-realtor": [
+   "assets/feed/custom/biz-realtor.jpg",
+   "tiktok/img/biz-realtor/1.jpg",
+   "tiktok/img/_packs/how-business.jpg",
+   "tiktok/img/_packs/prices-business.jpg",
+   "tiktok/img/_packs/size-business.jpg",
+   "tiktok/img/_packs/good.jpg"
+  ],
+  "biz-mortgage": [
+   "assets/feed/custom/biz-mortgage.jpg",
+   "tiktok/img/biz-mortgage/1.jpg",
+   "tiktok/img/_packs/how-business.jpg",
+   "tiktok/img/_packs/prices-business.jpg",
+   "tiktok/img/_packs/size-business.jpg",
+   "tiktok/img/_packs/good.jpg"
+  ],
+  "biz-insurance": [
+   "assets/feed/custom/biz-insurance.jpg",
+   "tiktok/img/biz-insurance/1.jpg",
+   "tiktok/img/_packs/how-business.jpg",
+   "tiktok/img/_packs/prices-business.jpg",
+   "tiktok/img/_packs/size-business.jpg",
+   "tiktok/img/_packs/good.jpg"
+  ],
+  "biz-tax": [
+   "assets/feed/custom/biz-tax.jpg",
+   "tiktok/img/biz-tax/1.jpg",
+   "tiktok/img/_packs/how-business.jpg",
+   "tiktok/img/_packs/prices-business.jpg",
+   "tiktok/img/_packs/size-business.jpg",
+   "tiktok/img/_packs/good.jpg"
+  ],
+  "biz-lawyer": [
+   "assets/feed/custom/biz-lawyer.jpg",
+   "tiktok/img/biz-lawyer/1.jpg",
+   "tiktok/img/_packs/how-business.jpg",
+   "tiktok/img/_packs/prices-business.jpg",
+   "tiktok/img/_packs/size-business.jpg",
+   "tiktok/img/_packs/good.jpg"
+  ],
+  "biz-financial": [
+   "assets/feed/custom/biz-financial.jpg",
+   "tiktok/img/biz-financial/1.jpg",
+   "tiktok/img/_packs/how-business.jpg",
+   "tiktok/img/_packs/prices-business.jpg",
+   "tiktok/img/_packs/size-business.jpg",
+   "tiktok/img/_packs/good.jpg"
+  ],
+  "biz-salon": [
+   "assets/feed/custom/biz-salon.jpg",
+   "tiktok/img/biz-salon/1.jpg",
+   "tiktok/img/_packs/how-business.jpg",
+   "tiktok/img/_packs/prices-business.jpg",
+   "tiktok/img/_packs/size-business.jpg",
+   "tiktok/img/_packs/good.jpg"
+  ],
+  "biz-barber": [
+   "assets/feed/custom/biz-barber.jpg",
+   "tiktok/img/biz-barber/1.jpg",
+   "tiktok/img/_packs/how-business.jpg",
+   "tiktok/img/_packs/prices-business.jpg",
+   "tiktok/img/_packs/size-business.jpg",
+   "tiktok/img/_packs/good.jpg"
+  ],
+  "biz-nails": [
+   "assets/feed/custom/biz-nails.jpg",
+   "tiktok/img/biz-nails/1.jpg",
+   "tiktok/img/_packs/how-business.jpg",
+   "tiktok/img/_packs/prices-business.jpg",
+   "tiktok/img/_packs/size-business.jpg",
+   "tiktok/img/_packs/good.jpg"
+  ],
+  "biz-medspa": [
+   "assets/feed/custom/biz-medspa.jpg",
+   "tiktok/img/biz-medspa/1.jpg",
+   "tiktok/img/_packs/how-business.jpg",
+   "tiktok/img/_packs/prices-business.jpg",
+   "tiktok/img/_packs/size-business.jpg",
+   "tiktok/img/_packs/good.jpg"
+  ],
+  "biz-massage": [
+   "assets/feed/custom/biz-massage.jpg",
+   "tiktok/img/biz-massage/1.jpg",
+   "tiktok/img/_packs/how-business.jpg",
+   "tiktok/img/_packs/prices-business.jpg",
+   "tiktok/img/_packs/size-business.jpg",
+   "tiktok/img/_packs/good.jpg"
+  ],
+  "biz-gym": [
+   "assets/feed/custom/biz-gym.jpg",
+   "tiktok/img/biz-gym/1.jpg",
+   "tiktok/img/_packs/how-business.jpg",
+   "tiktok/img/_packs/prices-business.jpg",
+   "tiktok/img/_packs/size-business.jpg",
+   "tiktok/img/_packs/good.jpg"
+  ],
+  "biz-yoga": [
+   "assets/feed/custom/biz-yoga.jpg",
+   "tiktok/img/biz-yoga/1.jpg",
+   "tiktok/img/_packs/how-business.jpg",
+   "tiktok/img/_packs/prices-business.jpg",
+   "tiktok/img/_packs/size-business.jpg",
+   "tiktok/img/_packs/good.jpg"
+  ],
+  "biz-trainer": [
+   "assets/feed/custom/biz-trainer.jpg",
+   "tiktok/img/biz-trainer/1.jpg",
+   "tiktok/img/_packs/how-business.jpg",
+   "tiktok/img/_packs/prices-business.jpg",
+   "tiktok/img/_packs/size-business.jpg",
+   "tiktok/img/_packs/good.jpg"
+  ],
+  "biz-tattoo": [
+   "assets/feed/custom/biz-tattoo.jpg",
+   "tiktok/img/biz-tattoo/1.jpg",
+   "tiktok/img/_packs/how-business.jpg",
+   "tiktok/img/_packs/prices-business.jpg",
+   "tiktok/img/_packs/size-business.jpg",
+   "tiktok/img/_packs/good.jpg"
+  ],
+  "biz-vet": [
+   "assets/feed/custom/biz-vet.jpg",
+   "tiktok/img/biz-vet/1.jpg",
+   "tiktok/img/_packs/how-business.jpg",
+   "tiktok/img/_packs/prices-business.jpg",
+   "tiktok/img/_packs/size-business.jpg",
+   "tiktok/img/_packs/good.jpg"
+  ],
+  "biz-groomer": [
+   "assets/feed/custom/biz-groomer.jpg",
+   "tiktok/img/biz-groomer/1.jpg",
+   "tiktok/img/_packs/how-business.jpg",
+   "tiktok/img/_packs/prices-business.jpg",
+   "tiktok/img/_packs/size-business.jpg",
+   "tiktok/img/_packs/good.jpg"
+  ],
+  "biz-petsitter": [
+   "assets/feed/custom/biz-petsitter.jpg",
+   "tiktok/img/biz-petsitter/1.jpg",
+   "tiktok/img/_packs/how-business.jpg",
+   "tiktok/img/_packs/prices-business.jpg",
+   "tiktok/img/_packs/size-business.jpg",
+   "tiktok/img/_packs/good.jpg"
+  ],
+  "biz-dogtrainer": [
+   "assets/feed/custom/biz-dogtrainer.jpg",
+   "tiktok/img/biz-dogtrainer/1.jpg",
+   "tiktok/img/_packs/how-business.jpg",
+   "tiktok/img/_packs/prices-business.jpg",
+   "tiktok/img/_packs/size-business.jpg",
+   "tiktok/img/_packs/good.jpg"
+  ],
+  "biz-autorepair": [
+   "assets/feed/custom/biz-autorepair.jpg",
+   "tiktok/img/biz-autorepair/1.jpg",
+   "tiktok/img/_packs/how-business.jpg",
+   "tiktok/img/_packs/prices-business.jpg",
+   "tiktok/img/_packs/size-business.jpg",
+   "tiktok/img/_packs/good.jpg"
+  ],
+  "biz-tires": [
+   "assets/feed/custom/biz-tires.jpg",
+   "tiktok/img/biz-tires/1.jpg",
+   "tiktok/img/_packs/how-business.jpg",
+   "tiktok/img/_packs/prices-business.jpg",
+   "tiktok/img/_packs/size-business.jpg",
+   "tiktok/img/_packs/good.jpg"
+  ],
+  "biz-detailing": [
+   "assets/feed/custom/biz-detailing.jpg",
+   "tiktok/img/biz-detailing/1.jpg",
+   "tiktok/img/_packs/how-business.jpg",
+   "tiktok/img/_packs/prices-business.jpg",
+   "tiktok/img/_packs/size-business.jpg",
+   "tiktok/img/_packs/good.jpg"
+  ],
+  "biz-towing": [
+   "assets/feed/custom/biz-towing.jpg",
+   "tiktok/img/biz-towing/1.jpg",
+   "tiktok/img/_packs/how-business.jpg",
+   "tiktok/img/_packs/prices-business.jpg",
+   "tiktok/img/_packs/size-business.jpg",
+   "tiktok/img/_packs/good.jpg"
+  ],
+  "biz-church": [
+   "assets/feed/custom/biz-church.jpg",
+   "tiktok/img/biz-church/1.jpg",
+   "tiktok/img/_packs/how-business.jpg",
+   "tiktok/img/_packs/prices-business.jpg",
+   "tiktok/img/_packs/size-business.jpg",
+   "tiktok/img/_packs/good.jpg"
+  ],
+  "biz-nonprofit": [
+   "assets/feed/custom/biz-nonprofit.jpg",
+   "tiktok/img/biz-nonprofit/1.jpg",
+   "tiktok/img/_packs/how-business.jpg",
+   "tiktok/img/_packs/prices-business.jpg",
+   "tiktok/img/_packs/size-business.jpg",
+   "tiktok/img/_packs/good.jpg"
+  ],
+  "biz-school": [
+   "assets/feed/custom/biz-school.jpg",
+   "tiktok/img/biz-school/1.jpg",
+   "tiktok/img/_packs/how-business.jpg",
+   "tiktok/img/_packs/prices-business.jpg",
+   "tiktok/img/_packs/size-business.jpg",
+   "tiktok/img/_packs/good.jpg"
+  ],
+  "biz-tutor": [
+   "assets/feed/custom/biz-tutor.jpg",
+   "tiktok/img/biz-tutor/1.jpg",
+   "tiktok/img/_packs/how-business.jpg",
+   "tiktok/img/_packs/prices-business.jpg",
+   "tiktok/img/_packs/size-business.jpg",
+   "tiktok/img/_packs/good.jpg"
+  ],
+  "biz-team": [
+   "assets/feed/custom/biz-team.jpg",
+   "tiktok/img/biz-team/1.jpg",
+   "tiktok/img/_packs/how-business.jpg",
+   "tiktok/img/_packs/prices-business.jpg",
+   "tiktok/img/_packs/size-business.jpg",
+   "tiktok/img/_packs/good.jpg"
+  ],
+  "biz-dance": [
+   "assets/feed/custom/biz-dance.jpg",
+   "tiktok/img/biz-dance/1.jpg",
+   "tiktok/img/_packs/how-business.jpg",
+   "tiktok/img/_packs/prices-business.jpg",
+   "tiktok/img/_packs/size-business.jpg",
+   "tiktok/img/_packs/good.jpg"
+  ],
+  "biz-florist": [
+   "assets/feed/custom/biz-florist.jpg",
+   "tiktok/img/biz-florist/1.jpg",
+   "tiktok/img/_packs/how-business.jpg",
+   "tiktok/img/_packs/prices-business.jpg",
+   "tiktok/img/_packs/size-business.jpg",
+   "tiktok/img/_packs/good.jpg"
+  ],
+  "biz-photographer": [
+   "assets/feed/custom/biz-photographer.jpg",
+   "tiktok/img/biz-photographer/1.jpg",
+   "tiktok/img/_packs/how-business.jpg",
+   "tiktok/img/_packs/prices-business.jpg",
+   "tiktok/img/_packs/size-business.jpg",
+   "tiktok/img/_packs/good.jpg"
+  ],
+  "biz-boutique": [
+   "assets/feed/custom/biz-boutique.jpg",
+   "tiktok/img/biz-boutique/1.jpg",
+   "tiktok/img/_packs/how-business.jpg",
+   "tiktok/img/_packs/prices-business.jpg",
+   "tiktok/img/_packs/size-business.jpg",
+   "tiktok/img/_packs/good.jpg"
+  ],
+  "biz-eventvenue": [
+   "assets/feed/custom/biz-eventvenue.jpg",
+   "tiktok/img/biz-eventvenue/1.jpg",
+   "tiktok/img/_packs/how-business.jpg",
+   "tiktok/img/_packs/prices-business.jpg",
+   "tiktok/img/_packs/size-business.jpg",
+   "tiktok/img/_packs/good.jpg"
+  ],
+  "biz-dj": [
+   "assets/feed/custom/biz-dj.jpg",
+   "tiktok/img/biz-dj/1.jpg",
+   "tiktok/img/_packs/how-business.jpg",
+   "tiktok/img/_packs/prices-business.jpg",
+   "tiktok/img/_packs/size-business.jpg",
+   "tiktok/img/_packs/good.jpg"
+  ],
+  "biz-startup": [
+   "assets/feed/custom/biz-startup.jpg",
+   "tiktok/img/biz-startup/1.jpg",
+   "tiktok/img/_packs/how-business.jpg",
+   "tiktok/img/_packs/prices-business.jpg",
+   "tiktok/img/_packs/size-business.jpg",
+   "tiktok/img/_packs/good.jpg"
+  ],
+  "p-home": [
+   "assets/feed/custom/pz-home.jpg",
+   "tiktok/img/p-home/1.jpg",
+   "tiktok/img/_packs/how-personal.jpg",
+   "tiktok/img/_packs/prices-personal.jpg",
+   "tiktok/img/_packs/size-personal.jpg",
+   "tiktok/img/_packs/good.jpg"
+  ],
+  "p-pets": [
+   "assets/feed/custom/pz-pets.jpg",
+   "tiktok/img/p-pets/1.jpg",
+   "tiktok/img/_packs/how-personal.jpg",
+   "tiktok/img/_packs/prices-personal.jpg",
+   "tiktok/img/_packs/size-personal.jpg",
+   "tiktok/img/_packs/good.jpg"
+  ],
+  "p-baby": [
+   "assets/feed/custom/pz-baby.jpg",
+   "tiktok/img/p-baby/1.jpg",
+   "tiktok/img/_packs/how-personal.jpg",
+   "tiktok/img/_packs/prices-personal.jpg",
+   "tiktok/img/_packs/size-personal.jpg",
+   "tiktok/img/_packs/good.jpg"
+  ],
+  "p-grandparents": [
+   "assets/feed/custom/pz-grandparents.jpg",
+   "tiktok/img/p-grandparents/1.jpg",
+   "tiktok/img/_packs/how-personal.jpg",
+   "tiktok/img/_packs/prices-personal.jpg",
+   "tiktok/img/_packs/size-personal.jpg",
+   "tiktok/img/_packs/good.jpg"
+  ],
+  "p-kitchen": [
+   "assets/feed/custom/pz-kitchen.jpg",
+   "tiktok/img/p-kitchen/1.jpg",
+   "tiktok/img/_packs/how-personal.jpg",
+   "tiktok/img/_packs/prices-personal.jpg",
+   "tiktok/img/_packs/size-personal.jpg",
+   "tiktok/img/_packs/good.jpg"
+  ],
+  "p-love": [
+   "assets/feed/custom/pz-love.jpg",
+   "tiktok/img/p-love/1.jpg",
+   "tiktok/img/_packs/how-personal.jpg",
+   "tiktok/img/_packs/prices-personal.jpg",
+   "tiktok/img/_packs/size-personal.jpg",
+   "tiktok/img/_packs/good.jpg"
+  ],
+  "p-faith": [
+   "assets/feed/custom/pz-faith.jpg",
+   "tiktok/img/p-faith/1.jpg",
+   "tiktok/img/_packs/how-personal.jpg",
+   "tiktok/img/_packs/prices-personal.jpg",
+   "tiktok/img/_packs/size-personal.jpg",
+   "tiktok/img/_packs/good.jpg"
+  ],
+  "p-teacher": [
+   "assets/feed/custom/pz-teacher.jpg",
+   "tiktok/img/p-teacher/1.jpg",
+   "tiktok/img/_packs/how-personal.jpg",
+   "tiktok/img/_packs/prices-personal.jpg",
+   "tiktok/img/_packs/size-personal.jpg",
+   "tiktok/img/_packs/good.jpg"
+  ],
+  "p-sports": [
+   "assets/feed/custom/pz-sports.jpg",
+   "tiktok/img/p-sports/1.jpg",
+   "tiktok/img/_packs/how-personal.jpg",
+   "tiktok/img/_packs/prices-personal.jpg",
+   "tiktok/img/_packs/size-personal.jpg",
+   "tiktok/img/_packs/good.jpg"
+  ],
+  "p-holidays": [
+   "assets/feed/custom/pz-holidays.jpg",
+   "tiktok/img/p-holidays/1.jpg",
+   "tiktok/img/_packs/how-personal.jpg",
+   "tiktok/img/_packs/prices-personal.jpg",
+   "tiktok/img/_packs/size-personal.jpg",
+   "tiktok/img/_packs/good.jpg"
+  ],
+  "p-travel": [
+   "assets/feed/custom/pz-travel.jpg",
+   "tiktok/img/p-travel/1.jpg",
+   "tiktok/img/_packs/how-personal.jpg",
+   "tiktok/img/_packs/prices-personal.jpg",
+   "tiktok/img/_packs/size-personal.jpg",
+   "tiktok/img/_packs/good.jpg"
+  ]
  }
 }

@@ -90,3 +90,23 @@ test("TikTok label: ships the package (drop-off), returns the PDF, marks the ord
   await O.label("tiktok-5770001");
   assert.equal(calls.some((c) => /\/ship$/.test(c.p)), false);
 });
+
+test("pack SKUs: a photo pack or a Personalize / business package, waiting for the customer; design SKUs unchanged", () => {
+  const O = require("../tiktok-orders");
+  const line = (sku, price) => ({ seller_sku: sku, sale_price: price, product_id: "P", sku_id: "K", product_name: "x" });
+  const ph = O.itemFor("pet-photo-magnets-pack16", [line("pet-photo-magnets-pack16", "40.00")]);
+  assert.deepEqual([ph.kind, ph.packSize, ph.qty, ph.price, ph.waiting, ph.tiktok.listing, ph.tiktok.sku], ["photos", 16, 1, 40, "photos", "pet-photo-magnets", "pet-photo-magnets-pack16"]);
+  assert.deepEqual(ph.photos, []);
+  const biz = O.itemFor("biz-church-pack100", [line("biz-church-pack100", "160"), line("biz-church-pack100", "160")]);
+  assert.deepEqual([biz.kind, biz.id, biz.size, biz.qty, biz.price, biz.waiting, biz.title], ["package", "business-100", 100, 2, 160, "design", "Business magnets, Church"]);
+  const pz = O.itemFor("p-baby-pack1", [line("p-baby-pack1", "6")]);
+  assert.deepEqual([pz.id, pz.size, pz.waiting], ["personal-1", 1, "design"]);
+  // a design keeps working, and a pack of a listing that isn't a pack one is not taken for one
+  assert.equal(O.itemFor("places-3", [line("places-3", "5")]).kind, "design");
+  assert.equal(O.packOf("places-pack3"), null);
+  assert.equal(O.packOf("nope-pack3"), null);
+  assert.equal(O.itemFor("nope-pack3", [line("nope-pack3", "5")]).kind, "custom");
+  // an order with only designs has nothing to wait for
+  const o = O.toOrder(ORDER("AWAITING_SHIPMENT"), 1050, "S1");
+  assert.equal(o.tiktokCustom, undefined);
+});

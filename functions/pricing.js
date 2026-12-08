@@ -117,6 +117,25 @@ function photoPrice(n, catalog = loadCatalog()) {
   return Math.round(price * 100) / 100;
 }
 
+/** One photo of a pack as the photo builder sends it (assets/custom.js) -> what the order keeps: its path, frame,
+    caption and lettering, where the customer moved / zoomed it, and its size. Also used for the photos a TikTok buyer
+    sends (tiktok-custom.js), so both orders look the same. */
+function cleanPhoto(p, n, frames = loadCatalog().frames || {}) {
+  const frame = str(p && p.frame, 40) || "none";
+  const f = frames[frame];
+  if (Object.keys(frames).length && !f) throw bad(`Photo ${n + 1}: unknown frame "${frame}".`);
+  const max = f && f.captionMax ? f.captionMax : 0;
+  const caption = max ? str(p && p.caption, max) : "";
+  const out = { path: str(p && p.path, 300), frame, caption };
+  const styles = (f && Array.isArray(f.captionStyles)) ? f.captionStyles : [];
+  if (caption && p && typeof p.capStyle === "string" && styles.includes(p.capStyle)) out.capStyle = p.capStyle;   // the lettering picked
+  const crop = Crop.clean(p && p.crop);                 // where the customer moved / zoomed the photo
+  if (crop) out.crop = crop;
+  const w = Math.round(Number(p && p.w)), h = Math.round(Number(p && p.h));
+  if (w > 0 && h > 0 && w < 100000 && h < 100000) { out.w = w; out.h = h; }   // the photo's size, for the admin preview
+  return out;
+}
+
 /**
  * Validates a cart from the site and prices it.
  * Accepted lines (prices sent by the client are ignored):
@@ -163,21 +182,7 @@ function priceCart(cart, catalog = loadCatalog(), now = Date.now()) {
         throw bad(max ? `Photo magnets come in any number from 1 to ${max}.` : `Photo packs come in ${Object.keys(catalog.packs).join(", ")} magnets.`);
       }
       if (photos.length > size) throw bad(`This pack holds ${size} photos, but ${photos.length} were added.`);
-      const clean = photos.map((p, n) => {
-        const frame = str(p && p.frame, 40) || "none";
-        const f = frames[frame];
-        if (Object.keys(frames).length && !f) throw bad(`Photo ${n + 1}: unknown frame "${frame}".`);
-        const max = f && f.captionMax ? f.captionMax : 0;
-        const caption = max ? str(p && p.caption, max) : "";
-        const out = { path: str(p && p.path, 300), frame, caption };
-        const styles = (f && Array.isArray(f.captionStyles)) ? f.captionStyles : [];
-        if (caption && p && typeof p.capStyle === "string" && styles.includes(p.capStyle)) out.capStyle = p.capStyle;   // the lettering picked
-        const crop = Crop.clean(p && p.crop);                 // where the customer moved / zoomed the photo
-        if (crop) out.crop = crop;
-        const w = Math.round(Number(p && p.w)), h = Math.round(Number(p && p.h));
-        if (w > 0 && h > 0 && w < 100000 && h < 100000) { out.w = w; out.h = h; }   // the photo's size, for the admin preview
-        return out;
-      });
+      const clean = photos.map((p, n) => cleanPhoto(p, n, frames));
       const unit = cents(pack ? pack.price : photoPrice(size, catalog));
       const title = pack ? pack.title : `Custom photo magnets (${size})`;
       items.push({ kind: "photos", title, packSize: size, price: dollars(unit), qty, photos: clean, notes: str(raw.notes, 1000) });
@@ -286,4 +291,4 @@ function allocate(lines, totals) {
 }
 
 module.exports = {
-  photoPrice, priceCart, computeTotals, allocate, rulesOf, loadCatalog, cents, dollars, MAX_LINES, cleanDesign, saleNow, freeOf };
+  photoPrice, priceCart, computeTotals, allocate, rulesOf, loadCatalog, cents, dollars, MAX_LINES, cleanDesign, cleanPhoto, UPLOAD, saleNow, freeOf };
