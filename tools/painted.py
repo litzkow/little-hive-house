@@ -390,11 +390,102 @@ PHRASES = {
 }
 NEW.update(PHRASES)
 
-# on the site now (owners, 6 Dec 2026: Heritage waits, they are changing it); the others are ready but not shown
-ON_SITE = ("places", "world", "watercolor-cities") + tuple(PHRASES)
+
+def _slug(title):
+    import re
+    import unicodedata
+    s = unicodedata.normalize("NFKD", title.replace("&", " and ")).encode("ascii", "ignore").decode().lower()
+    return re.sub(r"[^a-z0-9]+", "-", s.replace("'", "").replace("’", "")).strip("-") + "-painted"
+
+
+def _items(prefix, rows):
+    """'001 Title; 002 Title' -> [(code, slug, title)]"""
+    out = []
+    for row in rows.split(";"):
+        n, t = row.strip().split(" ", 1)
+        out.append((f"{prefix}-{n}", _slug(t), t))
+    return out
+
+
+# 8 Dec 2026: the painted art collections (originals lhh-GM/MY/FT/SC-<n>.png in raw-assets, titles from lhh2-art.csv)
+ART = {
+    "great-masters": _items("GM", "001 Water Lilies; 002 The Great Wave; 003 Almond Blossom; 004 Red Fuji; 005 Sunflowers; "
+        "006 The Goldfinch; 007 Snow Storm; 008 Irises; 009 The Japanese Footbridge; 010 The Sleeping Gypsy; 011 Strawberry Thief; "
+        "012 Haystacks; 013 Blue Horse I; 014 The Tree of Life; 015 The Fighting Temeraire; 016 The Magpie; 017 The Starry Night; "
+        "018 Café Terrace at Night; 019 The Little Street; 020 Plum Garden in Kameido; 021 Wheat Field with Cypresses; "
+        "022 Impression, Sunrise; 023 The Bedroom; 024 View of Delft; 025 Birch Forest; 026 Several Circles; "
+        "027 Wanderer above the Sea of Fog; 028 Poppy Field; 029 Sudden Shower; 030 Tiger in a Tropical Storm"),
+    "mythology": _items("MY", "001 Pegasus; 002 The Phoenix; 003 Yggdrasil; 004 The Minotaur; 005 The Golden Fleece; "
+        "006 Athena's Owl; 007 The Kraken; 008 The World Serpent; 009 The Labyrinth; 010 The Golden Apples; 011 Icarus; "
+        "012 The Hydra; 013 The Selkie; 014 Anubis; 015 The Sun Boat; 016 The Sphinx; 017 The Jade Rabbit; 018 The Qilin; "
+        "019 Kitsune; 020 Bifrost; 021 The Firebird; 022 The Griffin; 023 The Unicorn; 024 The Basilisk; 025 The Chimera; "
+        "026 Cerberus; 027 The Lyre of Orpheus; 028 Pandora's Box; 029 Poseidon's Realm; 030 Mount Olympus"),
+    "fairy-tales": _items("FT", "001 Cinderella; 002 Sleeping Beauty; 003 Snow White; 004 Rapunzel; 005 Little Red Riding Hood; "
+        "006 Hansel and Gretel; 007 The Little Mermaid; 008 The Frog Prince; 009 The Ugly Duckling; 010 Beauty and the Beast; "
+        "011 The Snow Queen; 012 The Princess and the Pea; 013 The Wild Swans; 014 Thumbelina; 015 The Nightingale; "
+        "016 The Red Shoes; 017 The Twelve Dancing Princesses; 018 The Juniper Tree; 019 The Fisherman and His Wife; "
+        "020 Rumpelstiltskin; 021 Puss in Boots; 022 The Golden Goose; 023 The Bremen Musicians; 024 The Seven Ravens; "
+        "025 The Goose Girl; 026 The Elves and the Shoemaker; 027 The Magic Porridge Pot; 028 Jack and the Beanstalk; "
+        "029 The Three Little Pigs; 030 The Emperor's New Clothes"),
+    "storybook-classics": _items("SC", "001 Alice in Wonderland; 002 Through the Looking-Glass; 003 The Secret Garden; "
+        "004 Treasure Island; 005 The Wonderful Wizard of Oz; 006 The Wind in the Willows; 007 Peter Pan; 008 The Jungle Book; "
+        "009 Moby-Dick; 010 Little Women; 011 Pride and Prejudice; 012 Jane Eyre; 013 Wuthering Heights; "
+        "014 Anne of Green Gables; 015 Black Beauty; 016 Heidi; 017 The Railway Children; 018 Twenty Thousand Leagues; "
+        "019 Around the World in 80 Days; 020 The Time Machine; 021 Dracula; 022 Frankenstein; 023 Sherlock Holmes; "
+        "024 The Call of the Wild; 025 White Fang; 026 The Odyssey; 027 Don Quixote; 028 A Little Princess; "
+        "029 The Velveteen Rabbit; 030 The Adventures of Pinocchio"),
+}
+
+# 8 Dec 2026 (Thiago, option 1): the Heritage designs whose words read right go on now; the ones with an expression
+# translated word for word into English wait for ChatGPT to paint them in the original language (tools/heritage_redo.md)
+HERITAGE = {
+    "mexico": _items("MX", "001 Día de Muertos; 002 ¡Viva México!; 003 La Chancla; 005 Talavera; 006 Tacos al Pastor; "
+        "008 Sugar Skull; 009 Pan Dulce; 010 Café de Olla; 011 Salsa de Molcajete; 012 Jacarandas; 013 Monarch Butterfly; "
+        "014 Avocado; 019 Guanajuato; 024 Jalisco; 026 Xochimilco; 027 Hummingbird"),
+    "italia": _items("IT", "001 Limoncello; 002 Moka Pot; 003 Venice; 005 Burano; 006 Sunday Sauce; 007 Cannoli; 010 Caprese; "
+        "011 Rome; 012 Pizza Margherita; 013 Tuscany; 016 Tiramisu; 017 Italian Herbs; 018 Gelato; 023 Sicily; 024 Basil; "
+        "027 Naples; 028 Espresso"),
+    "brasil": _items("BR", "001 Saudade; 002 Cafuné; 003 Copacabana; 004 Pão de Queijo; 005 Brigadeiro; 006 Coxinha; "
+        "007 Bonfim; 008 Açaí Bowl; 012 Guaraná; 013 Festa Junina; 022 Mandacaru; 025 Jabuticaba"),
+    "japan": _items("JP", "001 Kyoto; 002 Miyajima; 004 Ramen; 006 Onsen; 009 Mount Fuji; 010 Red-Crowned Crane; 012 Osechi; "
+        "013 Koi; 015 Sento; 016 Japanese White-Eye; 017 Kotatsu; 020 Onigiri; 021 Matcha; 022 Daruma; 023 Wabi-sabi; "
+        "025 Kawaii; 028 Ocean Waves; 029 Mochi"),
+    "korea": _items("KR", "002 Bibimbap; 005 Jeong; 006 Tteokbokki; 007 Tiger & Magpie; 008 Hanbok; 009 Gyeongbokgung; "
+        "010 Chuseok; 011 Haenyeo; 012 Kimchi Jjigae; 014 Hotteok; 015 Jangdokdae; 016 Rose of Sharon; 017 Tteokguk; "
+        "019 Namsan; 020 Bungeoppang; 021 Pojangmacha; 022 Samgyeopsal; 023 Ramyeon; 024 Kimchi; 025 Jeju Tangerines; "
+        "027 Boseong; 029 Jjimjilbang; 030 Yut Nori"),
+    "ireland": _items("IE", "003 May the Road Rise to Meet You; 004 The Kettle's On; 005 The Claddagh; 006 Mammy; "
+        "007 It'll Be Grand; 008 Cliffs of Moher; 009 Brown Bread & Tea; 010 Granny's Kitchen; 011 Irish Traffic Jam; "
+        "012 It's Baltic!; 013 Ireland; 014 Galway; 015 St. Patrick's Day; 016 Irish Robin; 017 Shamrock; 018 The Full Irish; "
+        "019 Music & Merriment; 020 Irish Harp; 023 Samhain; 024 Connemara; 025 Giant's Causeway; 026 Glendalough; "
+        "027 Atlantic Puffin; 028 Aran Islands; 029 A Grand Drying Day; 030 The Bog Road"),
+    "puerto-rico": _items("PR", "001 Coquí; 002 Old San Juan; 004 Wepa!; 005 El Morro; 006 Boricua; 007 Flamboyán; "
+        "008 Arroz con Gandules; 009 Pasteles; 010 Coquito; 012 Mofongo; 013 Vejigante; 014 Café Colao; 017 Parranda; "
+        "018 Capicú!; 019 El Yunque; 020 Bioluminescent Bay; 024 Piraguas; 025 Tostones; 027 Piñones; 029 Quesitos; "
+        "030 Tembleque"),
+    "philippines": _items("PH", "002 Adobo; 003 Halo-Halo; 005 Balikbayan Box; 008 Sinigang; 009 Lumpia; 010 Pancit; "
+        "011 Lechon; 014 Butterflies; 021 Taho!; 022 Ube; 023 Simbang Gabi; 024 Sari-Sari Store; 026 Gigil!; 027 Banaue; "
+        "028 El Nido; 029 Philippine Tarsier; 030 Mabuhay!"),
+    "india": _items("IN", "001 Happy Diwali; 002 Masala Dabba; 004 Chai?; 007 Taj Mahal; 008 Kerala; 009 Three Whistles; "
+        "011 Indian Peacock; 014 Jalebi; 015 Filter Kaapi; 016 Dosa; 018 Happy Holi!; 021 Jugaad; 022 Samosa; 023 Biryani; "
+        "024 Rakhi; 025 Mango Season; 026 Monsoon; 027 Namaste; 028 Howzat!; 029 Jaipur; 030 Nani's Kitchen"),
+    "greece": _items("GR", "001 Ftou, Ftou!; 003 Santorini; 004 Philotimo; 005 Spanakopita; 008 Greek Coffee; 012 Athens; "
+        "014 Kefi; 015 Loukoumades; 016 Greek Salad; 019 Opa!; 021 Mykonos; 025 Frappé; 026 Summer; 027 Meteora; "
+        "028 Avgolemono; 030 Souvlaki"),
+    "france": _items("FR", "001 Baguette; 002 Café Crème; 006 Oh Là Là!; 009 Cocorico!; 011 Mont-Saint-Michel; "
+        "014 Galette des Rois; 018 Macarons; 020 Bastille Day; 021 Madeleine; 024 Loire Valley; 025 Crêpes"),
+}
+NEW.update(ART)
+NEW.update(HERITAGE)
+
+# on the site now (owners, 6 Dec 2026: Heritage waited while they changed it; 8 Dec: Heritage and the art collections in)
+ON_SITE = ("places", "world", "watercolor-cities", "americana") + tuple(PHRASES) + tuple(ART) + tuple(HERITAGE)
+
+# where new and older designs mix ("a little of each", Thiago 8 Dec 2026); Places and World keep the new ones first
+MIXED = tuple(PHRASES) + tuple(ART) + tuple(HERITAGE) + ("americana",)
 
 # the older design of the same place keeps its page, behind "See more", with this word after its name
-OLD_SUFFIX = {"places": " Retro", "world": " Retro", "americana": " Classic", **{c: " Classic" for c in PHRASES}}
+OLD_SUFFIX = {"places": " Retro", "world": " Retro", **{c: " Classic" for c in MIXED}}
 
 WATERCOLOR = {
     "slug": "watercolor-cities", "name": "Watercolor Cities", "tag": "Soft watercolor sketches of favorite cities",
@@ -433,7 +524,7 @@ def apply(collections):
             if base in c["order"]:
                 old = c["titles"].get(base) or base.replace("-", " ").title()
                 c["titles"][base] = old + OLD_SUFFIX[col]
-        if col in PHRASES:   # an older design with the same words, under another slug, is " Classic" too
+        if col in MIXED:   # an older design with the same words, under another slug, is " Classic" too
             words = {t.lower() for _, _, t in items}
             for o in c["order"]:
                 ot = c["titles"].get(o) or o.replace("-", " ").title()
@@ -441,4 +532,7 @@ def apply(collections):
                     c["titles"][o] = ot + OLD_SUFFIX[col]
         for _, s, t in items:
             c["titles"][s] = t
-        c["order"] = [s for _, s, _ in items] + [s for s in c["order"] if s not in {x[1] for x in items}]
+        new = [s for _, s, _ in items]
+        old = [s for s in c["order"] if s not in set(new)]
+        # collections the owners never curated show their first designs, then "See more": those mix too (8 Dec 2026)
+        c["order"] = mix(new, old) if col in MIXED else new + old

@@ -18846,8 +18846,20 @@
    "collectionName": "Fall",
    "price": 5
   },
+  "fall/cozy-season": {
+   "title": "Cozy Season",
+   "collection": "fall",
+   "collectionName": "Fall",
+   "price": 5
+  },
   "fall/pumpkin-season-painted": {
    "title": "Pumpkin Season",
+   "collection": "fall",
+   "collectionName": "Fall",
+   "price": 5
+  },
+  "fall/pumpkin-patch": {
+   "title": "Pumpkin Patch",
    "collection": "fall",
    "collectionName": "Fall",
    "price": 5
@@ -18858,8 +18870,20 @@
    "collectionName": "Fall",
    "price": 5
   },
+  "fall/whooo-loves-fall": {
+   "title": "Whooo Loves Fall?",
+   "collection": "fall",
+   "collectionName": "Fall",
+   "price": 5
+  },
   "fall/apple-picking-painted": {
    "title": "Apple Picking",
+   "collection": "fall",
+   "collectionName": "Fall",
+   "price": 5
+  },
+  "fall/cat-nap-season": {
+   "title": "Cat Nap Season",
    "collection": "fall",
    "collectionName": "Fall",
    "price": 5
@@ -18870,8 +18894,20 @@
    "collectionName": "Fall",
    "price": 5
   },
+  "fall/gather-together": {
+   "title": "Gather Together Classic",
+   "collection": "fall",
+   "collectionName": "Fall",
+   "price": 5
+  },
   "fall/cozy-days-painted": {
    "title": "Cozy Days",
+   "collection": "fall",
+   "collectionName": "Fall",
+   "price": 5
+  },
+  "fall/harvest": {
+   "title": "Harvest",
    "collection": "fall",
    "collectionName": "Fall",
    "price": 5
@@ -18882,8 +18918,20 @@
    "collectionName": "Fall",
    "price": 5
   },
+  "fall/hello-fall": {
+   "title": "Hello Fall Classic",
+   "collection": "fall",
+   "collectionName": "Fall",
+   "price": 5
+  },
   "fall/harvest-moon-painted": {
    "title": "Harvest Moon",
+   "collection": "fall",
+   "collectionName": "Fall",
+   "price": 5
+  },
+  "fall/save-room-for-pie": {
+   "title": "Save Room for Pie",
    "collection": "fall",
    "collectionName": "Fall",
    "price": 5
@@ -18894,8 +18942,20 @@
    "collectionName": "Fall",
    "price": 5
   },
+  "fall/harvest-moon": {
+   "title": "Harvest Moon Classic",
+   "collection": "fall",
+   "collectionName": "Fall",
+   "price": 5
+  },
   "fall/pumpkin-spice-painted": {
    "title": "Pumpkin Spice",
+   "collection": "fall",
+   "collectionName": "Fall",
+   "price": 5
+  },
+  "fall/autumn-leaves-pumpkins-please": {
+   "title": "Autumn Leaves & Pumpkins Please",
    "collection": "fall",
    "collectionName": "Fall",
    "price": 5
@@ -18906,8 +18966,20 @@
    "collectionName": "Fall",
    "price": 5
   },
+  "fall/cider-mill": {
+   "title": "Cider Mill",
+   "collection": "fall",
+   "collectionName": "Fall",
+   "price": 5
+  },
   "fall/hayride-painted": {
    "title": "Hayride",
+   "collection": "fall",
+   "collectionName": "Fall",
+   "price": 5
+  },
+  "fall/scarf-season": {
+   "title": "Scarf Season",
    "collection": "fall",
    "collectionName": "Fall",
    "price": 5
@@ -18918,14 +18990,32 @@
    "collectionName": "Fall",
    "price": 5
   },
+  "fall/forage": {
+   "title": "Forage",
+   "collection": "fall",
+   "collectionName": "Fall",
+   "price": 5
+  },
   "fall/bonfire-nights-painted": {
    "title": "Bonfire Nights",
    "collection": "fall",
    "collectionName": "Fall",
    "price": 5
   },
+  "fall/stick-with-me": {
+   "title": "Stick With Me",
+   "collection": "fall",
+   "collectionName": "Fall",
+   "price": 5
+  },
   "fall/autumn-skies-painted": {
    "title": "Autumn Skies",
+   "collection": "fall",
+   "collectionName": "Fall",
+   "price": 5
+  },
+  "fall/farmers-market": {
+   "title": "Farmers Market",
    "collection": "fall",
    "collectionName": "Fall",
    "price": 5
@@ -18942,188 +19032,14 @@
    "collectionName": "Fall",
    "price": 5
   },
-  "fall/leaf-peeper-painted": {
-   "title": "Leaf Peeper",
-   "collection": "fall",
-   "collectionName": "Fall",
-   "price": 5
-  },
-  "fall/farm-fresh-painted": {
-   "title": "Farm Fresh",
-   "collection": "fall",
-   "collectionName": "Fall",
-   "price": 5
-  },
-  "fall/pie-season-painted": {
-   "title": "Pie Season",
-   "collection": "fall",
-   "collectionName": "Fall",
-   "price": 5
-  },
-  "fall/woodland-walks-painted": {
-   "title": "Woodland Walks",
-   "collection": "fall",
-   "collectionName": "Fall",
-   "price": 5
-  },
-  "fall/golden-hour-painted": {
-   "title": "Golden Hour",
-   "collection": "fall",
-   "collectionName": "Fall",
-   "price": 5
-  },
-  "fall/gather-together-painted": {
-   "title": "Gather Together",
-   "collection": "fall",
-   "collectionName": "Fall",
-   "price": 5
-  },
-  "fall/pick-of-the-patch-painted": {
-   "title": "Pick of the Patch",
-   "collection": "fall",
-   "collectionName": "Fall",
-   "price": 5
-  },
-  "fall/acorn-season-painted": {
-   "title": "Acorn Season",
-   "collection": "fall",
-   "collectionName": "Fall",
-   "price": 5
-  },
-  "fall/fall-road-trip-painted": {
-   "title": "Fall Road Trip",
-   "collection": "fall",
-   "collectionName": "Fall",
-   "price": 5
-  },
-  "fall/rainy-days-painted": {
-   "title": "Rainy Days",
-   "collection": "fall",
-   "collectionName": "Fall",
-   "price": 5
-  },
-  "fall/home-for-fall-painted": {
-   "title": "Home for Fall",
-   "collection": "fall",
-   "collectionName": "Fall",
-   "price": 5
-  },
-  "fall/wild-mushrooms-painted": {
-   "title": "Wild Mushrooms",
-   "collection": "fall",
-   "collectionName": "Fall",
-   "price": 5
-  },
-  "fall/rustle-and-crunch-painted": {
-   "title": "Rustle and Crunch",
-   "collection": "fall",
-   "collectionName": "Fall",
-   "price": 5
-  },
-  "fall/grateful-hearts-painted": {
-   "title": "Grateful Hearts",
-   "collection": "fall",
-   "collectionName": "Fall",
-   "price": 5
-  },
-  "fall/autumn-glow-painted": {
-   "title": "Autumn Glow",
-   "collection": "fall",
-   "collectionName": "Fall",
-   "price": 5
-  },
-  "fall/cozy-season": {
-   "title": "Cozy Season",
-   "collection": "fall",
-   "collectionName": "Fall",
-   "price": 5
-  },
-  "fall/pumpkin-patch": {
-   "title": "Pumpkin Patch",
-   "collection": "fall",
-   "collectionName": "Fall",
-   "price": 5
-  },
-  "fall/whooo-loves-fall": {
-   "title": "Whooo Loves Fall?",
-   "collection": "fall",
-   "collectionName": "Fall",
-   "price": 5
-  },
-  "fall/cat-nap-season": {
-   "title": "Cat Nap Season",
-   "collection": "fall",
-   "collectionName": "Fall",
-   "price": 5
-  },
-  "fall/gather-together": {
-   "title": "Gather Together Classic",
-   "collection": "fall",
-   "collectionName": "Fall",
-   "price": 5
-  },
-  "fall/harvest": {
-   "title": "Harvest",
-   "collection": "fall",
-   "collectionName": "Fall",
-   "price": 5
-  },
-  "fall/hello-fall": {
-   "title": "Hello Fall Classic",
-   "collection": "fall",
-   "collectionName": "Fall",
-   "price": 5
-  },
-  "fall/save-room-for-pie": {
-   "title": "Save Room for Pie",
-   "collection": "fall",
-   "collectionName": "Fall",
-   "price": 5
-  },
-  "fall/harvest-moon": {
-   "title": "Harvest Moon Classic",
-   "collection": "fall",
-   "collectionName": "Fall",
-   "price": 5
-  },
-  "fall/autumn-leaves-pumpkins-please": {
-   "title": "Autumn Leaves & Pumpkins Please",
-   "collection": "fall",
-   "collectionName": "Fall",
-   "price": 5
-  },
-  "fall/cider-mill": {
-   "title": "Cider Mill",
-   "collection": "fall",
-   "collectionName": "Fall",
-   "price": 5
-  },
-  "fall/scarf-season": {
-   "title": "Scarf Season",
-   "collection": "fall",
-   "collectionName": "Fall",
-   "price": 5
-  },
-  "fall/forage": {
-   "title": "Forage",
-   "collection": "fall",
-   "collectionName": "Fall",
-   "price": 5
-  },
-  "fall/stick-with-me": {
-   "title": "Stick With Me",
-   "collection": "fall",
-   "collectionName": "Fall",
-   "price": 5
-  },
-  "fall/farmers-market": {
-   "title": "Farmers Market",
-   "collection": "fall",
-   "collectionName": "Fall",
-   "price": 5
-  },
   "fall/oh-my-gourd": {
    "title": "Oh My Gourd!",
+   "collection": "fall",
+   "collectionName": "Fall",
+   "price": 5
+  },
+  "fall/leaf-peeper-painted": {
+   "title": "Leaf Peeper",
    "collection": "fall",
    "collectionName": "Fall",
    "price": 5
@@ -19134,8 +19050,20 @@
    "collectionName": "Fall",
    "price": 5
   },
+  "fall/farm-fresh-painted": {
+   "title": "Farm Fresh",
+   "collection": "fall",
+   "collectionName": "Fall",
+   "price": 5
+  },
   "fall/apple-picking": {
    "title": "Apple Picking Classic",
+   "collection": "fall",
+   "collectionName": "Fall",
+   "price": 5
+  },
+  "fall/pie-season-painted": {
+   "title": "Pie Season",
    "collection": "fall",
    "collectionName": "Fall",
    "price": 5
@@ -19146,8 +19074,20 @@
    "collectionName": "Fall",
    "price": 5
   },
+  "fall/woodland-walks-painted": {
+   "title": "Woodland Walks",
+   "collection": "fall",
+   "collectionName": "Fall",
+   "price": 5
+  },
   "fall/autumn-is-calling": {
    "title": "Autumn Is Calling",
+   "collection": "fall",
+   "collectionName": "Fall",
+   "price": 5
+  },
+  "fall/golden-hour-painted": {
+   "title": "Golden Hour",
    "collection": "fall",
    "collectionName": "Fall",
    "price": 5
@@ -19158,8 +19098,20 @@
    "collectionName": "Fall",
    "price": 5
   },
+  "fall/gather-together-painted": {
+   "title": "Gather Together",
+   "collection": "fall",
+   "collectionName": "Fall",
+   "price": 5
+  },
   "fall/falling-for-you": {
    "title": "Falling For You",
+   "collection": "fall",
+   "collectionName": "Fall",
+   "price": 5
+  },
+  "fall/pick-of-the-patch-painted": {
+   "title": "Pick of the Patch",
    "collection": "fall",
    "collectionName": "Fall",
    "price": 5
@@ -19170,8 +19122,20 @@
    "collectionName": "Fall",
    "price": 5
   },
+  "fall/acorn-season-painted": {
+   "title": "Acorn Season",
+   "collection": "fall",
+   "collectionName": "Fall",
+   "price": 5
+  },
   "fall/pumpkin-spice": {
    "title": "Pumpkin Spice & Everything Nice Classic",
+   "collection": "fall",
+   "collectionName": "Fall",
+   "price": 5
+  },
+  "fall/fall-road-trip-painted": {
+   "title": "Fall Road Trip",
    "collection": "fall",
    "collectionName": "Fall",
    "price": 5
@@ -19182,8 +19146,20 @@
    "collectionName": "Fall",
    "price": 5
   },
+  "fall/rainy-days-painted": {
+   "title": "Rainy Days",
+   "collection": "fall",
+   "collectionName": "Fall",
+   "price": 5
+  },
   "fall/misty-mornings": {
    "title": "Misty Mornings",
+   "collection": "fall",
+   "collectionName": "Fall",
+   "price": 5
+  },
+  "fall/home-for-fall-painted": {
+   "title": "Home for Fall",
    "collection": "fall",
    "collectionName": "Fall",
    "price": 5
@@ -19194,8 +19170,20 @@
    "collectionName": "Fall",
    "price": 5
   },
+  "fall/wild-mushrooms-painted": {
+   "title": "Wild Mushrooms",
+   "collection": "fall",
+   "collectionName": "Fall",
+   "price": 5
+  },
   "fall/sweater-weather": {
    "title": "Sweater Weather Classic",
+   "collection": "fall",
+   "collectionName": "Fall",
+   "price": 5
+  },
+  "fall/rustle-and-crunch-painted": {
+   "title": "Rustle and Crunch",
    "collection": "fall",
    "collectionName": "Fall",
    "price": 5
@@ -19206,8 +19194,20 @@
    "collectionName": "Fall",
    "price": 5
   },
+  "fall/grateful-hearts-painted": {
+   "title": "Grateful Hearts",
+   "collection": "fall",
+   "collectionName": "Fall",
+   "price": 5
+  },
   "fall/boots-and-blankets": {
    "title": "Boots & Blankets",
+   "collection": "fall",
+   "collectionName": "Fall",
+   "price": 5
+  },
+  "fall/autumn-glow-painted": {
+   "title": "Autumn Glow",
    "collection": "fall",
    "collectionName": "Fall",
    "price": 5
@@ -22032,68 +22032,14 @@
    "collectionName": "Fall",
    "price": 5
   },
-  "halloween/trick-or-treat-painted": {
-   "title": "Trick or Treat",
-   "collection": "halloween",
-   "collectionName": "Halloween",
-   "price": 5
-  },
-  "halloween/happy-halloween-painted": {
-   "title": "Happy Halloween",
-   "collection": "halloween",
-   "collectionName": "Halloween",
-   "price": 5
-  },
-  "halloween/boo-crew-painted": {
-   "title": "Boo Crew",
-   "collection": "halloween",
-   "collectionName": "Halloween",
-   "price": 5
-  },
-  "halloween/witching-hour-painted": {
-   "title": "Witching Hour",
-   "collection": "halloween",
-   "collectionName": "Halloween",
-   "price": 5
-  },
-  "halloween/candy-inspector-painted": {
-   "title": "Candy Inspector",
-   "collection": "halloween",
-   "collectionName": "Halloween",
-   "price": 5
-  },
-  "halloween/lights-out-painted": {
-   "title": "Lights Out",
-   "collection": "halloween",
-   "collectionName": "Halloween",
-   "price": 5
-  },
-  "halloween/behind-you-painted": {
-   "title": "Behind You",
-   "collection": "halloween",
-   "collectionName": "Halloween",
-   "price": 5
-  },
-  "halloween/midnight-painted": {
-   "title": "Midnight",
-   "collection": "halloween",
-   "collectionName": "Halloween",
-   "price": 5
-  },
-  "halloween/do-not-enter-painted": {
-   "title": "Do Not Enter",
-   "collection": "halloween",
-   "collectionName": "Halloween",
-   "price": 5
-  },
-  "halloween/stay-awake-painted": {
-   "title": "Stay Awake",
-   "collection": "halloween",
-   "collectionName": "Halloween",
-   "price": 5
-  },
   "halloween/purrfectly-spooky": {
    "title": "Purrfectly Spooky",
+   "collection": "halloween",
+   "collectionName": "Halloween",
+   "price": 5
+  },
+  "halloween/trick-or-treat-painted": {
+   "title": "Trick or Treat",
    "collection": "halloween",
    "collectionName": "Halloween",
    "price": 5
@@ -22116,6 +22062,12 @@
    "collectionName": "Halloween",
    "price": 5
   },
+  "halloween/happy-halloween-painted": {
+   "title": "Happy Halloween",
+   "collection": "halloween",
+   "collectionName": "Halloween",
+   "price": 5
+  },
   "halloween/enter-if-you-dare": {
    "title": "Enter If You Dare",
    "collection": "halloween",
@@ -22130,6 +22082,12 @@
   },
   "halloween/witches-brew": {
    "title": "Witches' Brew",
+   "collection": "halloween",
+   "collectionName": "Halloween",
+   "price": 5
+  },
+  "halloween/boo-crew-painted": {
+   "title": "Boo Crew",
    "collection": "halloween",
    "collectionName": "Halloween",
    "price": 5
@@ -22152,6 +22110,12 @@
    "collectionName": "Halloween",
    "price": 5
   },
+  "halloween/witching-hour-painted": {
+   "title": "Witching Hour",
+   "collection": "halloween",
+   "collectionName": "Halloween",
+   "price": 5
+  },
   "halloween/happy-haunting": {
    "title": "Happy Haunting",
    "collection": "halloween",
@@ -22166,6 +22130,12 @@
   },
   "halloween/haunted-hotel": {
    "title": "Haunted Hotel",
+   "collection": "halloween",
+   "collectionName": "Halloween",
+   "price": 5
+  },
+  "halloween/candy-inspector-painted": {
+   "title": "Candy Inspector",
    "collection": "halloween",
    "collectionName": "Halloween",
    "price": 5
@@ -22188,6 +22158,12 @@
    "collectionName": "Halloween",
    "price": 5
   },
+  "halloween/lights-out-painted": {
+   "title": "Lights Out",
+   "collection": "halloween",
+   "collectionName": "Halloween",
+   "price": 5
+  },
   "halloween/too-cute-to-spook": {
    "title": "Too Cute To Spook",
    "collection": "halloween",
@@ -22202,6 +22178,12 @@
   },
   "halloween/happy-halloween": {
    "title": "Happy Halloween Classic",
+   "collection": "halloween",
+   "collectionName": "Halloween",
+   "price": 5
+  },
+  "halloween/behind-you-painted": {
+   "title": "Behind You",
    "collection": "halloween",
    "collectionName": "Halloween",
    "price": 5
@@ -22224,6 +22206,12 @@
    "collectionName": "Halloween",
    "price": 5
   },
+  "halloween/midnight-painted": {
+   "title": "Midnight",
+   "collection": "halloween",
+   "collectionName": "Halloween",
+   "price": 5
+  },
   "halloween/eye-of-newt": {
    "title": "Eye of Newt",
    "collection": "halloween",
@@ -22242,6 +22230,12 @@
    "collectionName": "Halloween",
    "price": 5
   },
+  "halloween/do-not-enter-painted": {
+   "title": "Do Not Enter",
+   "collection": "halloween",
+   "collectionName": "Halloween",
+   "price": 5
+  },
   "halloween/stay-spooky": {
    "title": "Stay Spooky",
    "collection": "halloween",
@@ -22256,6 +22250,12 @@
   },
   "halloween/creep-it-real": {
    "title": "Creep It Real",
+   "collection": "halloween",
+   "collectionName": "Halloween",
+   "price": 5
+  },
+  "halloween/stay-awake-painted": {
+   "title": "Stay Awake",
    "collection": "halloween",
    "collectionName": "Halloween",
    "price": 5
@@ -26094,36 +26094,6 @@
    "collectionName": "Horror Classics",
    "price": 5
   },
-  "furry-friends/personal-space-painted": {
-   "title": "Personal Space?",
-   "collection": "furry-friends",
-   "collectionName": "Furry Friends",
-   "price": 5
-  },
-  "furry-friends/walk-time-painted": {
-   "title": "Walk Time",
-   "collection": "furry-friends",
-   "collectionName": "Furry Friends",
-   "price": 5
-  },
-  "furry-friends/purr-more-painted": {
-   "title": "Purr More",
-   "collection": "furry-friends",
-   "collectionName": "Furry Friends",
-   "price": 5
-  },
-  "furry-friends/fetch-expert-painted": {
-   "title": "Fetch Expert",
-   "collection": "furry-friends",
-   "collectionName": "Furry Friends",
-   "price": 5
-  },
-  "furry-friends/nap-buddies-painted": {
-   "title": "Nap Buddies",
-   "collection": "furry-friends",
-   "collectionName": "Furry Friends",
-   "price": 5
-  },
   "furry-friends/cat-mom": {
    "title": "Cat Mom",
    "collection": "furry-friends",
@@ -26138,6 +26108,12 @@
   },
   "furry-friends/who-rescued-who": {
    "title": "Who Rescued Who?",
+   "collection": "furry-friends",
+   "collectionName": "Furry Friends",
+   "price": 5
+  },
+  "furry-friends/personal-space-painted": {
+   "title": "Personal Space?",
    "collection": "furry-friends",
    "collectionName": "Furry Friends",
    "price": 5
@@ -26178,6 +26154,12 @@
    "collectionName": "Furry Friends",
    "price": 5
   },
+  "furry-friends/walk-time-painted": {
+   "title": "Walk Time",
+   "collection": "furry-friends",
+   "collectionName": "Furry Friends",
+   "price": 5
+  },
   "furry-friends/dog-mom": {
    "title": "Dog Mom",
    "collection": "furry-friends",
@@ -26210,6 +26192,12 @@
   },
   "furry-friends/paws-and-relax": {
    "title": "Paws & Relax",
+   "collection": "furry-friends",
+   "collectionName": "Furry Friends",
+   "price": 5
+  },
+  "furry-friends/purr-more-painted": {
+   "title": "Purr More",
    "collection": "furry-friends",
    "collectionName": "Furry Friends",
    "price": 5
@@ -26250,6 +26238,12 @@
    "collectionName": "Furry Friends",
    "price": 5
   },
+  "furry-friends/fetch-expert-painted": {
+   "title": "Fetch Expert",
+   "collection": "furry-friends",
+   "collectionName": "Furry Friends",
+   "price": 5
+  },
   "furry-friends/life-is-ruff": {
    "title": "Life Is Ruff",
    "collection": "furry-friends",
@@ -26282,6 +26276,12 @@
   },
   "furry-friends/bark-less-wag-more": {
    "title": "Bark Less, Wag More",
+   "collection": "furry-friends",
+   "collectionName": "Furry Friends",
+   "price": 5
+  },
+  "furry-friends/nap-buddies-painted": {
+   "title": "Nap Buddies",
    "collection": "furry-friends",
    "collectionName": "Furry Friends",
    "price": 5
@@ -28374,36 +28374,6 @@
    "collectionName": "Furry Friends",
    "price": 5
   },
-  "kitchen-words/made-from-scratch-painted": {
-   "title": "Made from Scratch",
-   "collection": "kitchen-words",
-   "collectionName": "Kitchen Words",
-   "price": 5
-  },
-  "kitchen-words/just-a-pinch-painted": {
-   "title": "Just a Pinch",
-   "collection": "kitchen-words",
-   "collectionName": "Kitchen Words",
-   "price": 5
-  },
-  "kitchen-words/rise-and-shine-painted": {
-   "title": "Rise and Shine",
-   "collection": "kitchen-words",
-   "collectionName": "Kitchen Words",
-   "price": 5
-  },
-  "kitchen-words/squeeze-the-day-painted": {
-   "title": "Squeeze the Day",
-   "collection": "kitchen-words",
-   "collectionName": "Kitchen Words",
-   "price": 5
-  },
-  "kitchen-words/butter-together-painted": {
-   "title": "Butter Together",
-   "collection": "kitchen-words",
-   "collectionName": "Kitchen Words",
-   "price": 5
-  },
   "kitchen-words/kitchen-closed": {
    "title": "Kitchen Closed, This Chick Has Had It",
    "collection": "kitchen-words",
@@ -28418,6 +28388,12 @@
   },
   "kitchen-words/rise-and-shine": {
    "title": "Rise & Shine Classic",
+   "collection": "kitchen-words",
+   "collectionName": "Kitchen Words",
+   "price": 5
+  },
+  "kitchen-words/made-from-scratch-painted": {
+   "title": "Made from Scratch",
    "collection": "kitchen-words",
    "collectionName": "Kitchen Words",
    "price": 5
@@ -28458,6 +28434,12 @@
    "collectionName": "Kitchen Words",
    "price": 5
   },
+  "kitchen-words/just-a-pinch-painted": {
+   "title": "Just a Pinch",
+   "collection": "kitchen-words",
+   "collectionName": "Kitchen Words",
+   "price": 5
+  },
   "kitchen-words/kiss-the-cook": {
    "title": "Kiss The Cook",
    "collection": "kitchen-words",
@@ -28490,6 +28472,12 @@
   },
   "kitchen-words/farmhouse-kitchen": {
    "title": "Farmhouse Kitchen",
+   "collection": "kitchen-words",
+   "collectionName": "Kitchen Words",
+   "price": 5
+  },
+  "kitchen-words/rise-and-shine-painted": {
+   "title": "Rise and Shine",
    "collection": "kitchen-words",
    "collectionName": "Kitchen Words",
    "price": 5
@@ -28530,6 +28518,12 @@
    "collectionName": "Kitchen Words",
    "price": 5
   },
+  "kitchen-words/squeeze-the-day-painted": {
+   "title": "Squeeze the Day",
+   "collection": "kitchen-words",
+   "collectionName": "Kitchen Words",
+   "price": 5
+  },
   "kitchen-words/best-thing-since-sliced-bread": {
    "title": "Best Thing Since Sliced Bread",
    "collection": "kitchen-words",
@@ -28562,6 +28556,12 @@
   },
   "kitchen-words/eat-drink-and-be-cozy": {
    "title": "Eat, Drink & Be Cozy",
+   "collection": "kitchen-words",
+   "collectionName": "Kitchen Words",
+   "price": 5
+  },
+  "kitchen-words/butter-together-painted": {
+   "title": "Butter Together",
    "collection": "kitchen-words",
    "collectionName": "Kitchen Words",
    "price": 5
@@ -30600,182 +30600,362 @@
    "collectionName": "Kitchen Words",
    "price": 5
   },
-  "americana/county-fair": {
+  "americana/county-fair-painted": {
    "title": "County Fair",
    "collection": "americana",
    "collectionName": "Americana",
    "price": 5
   },
-  "americana/small-town-big-heart": {
+  "americana/county-fair": {
+   "title": "County Fair Classic",
+   "collection": "americana",
+   "collectionName": "Americana",
+   "price": 5
+  },
+  "americana/small-town-big-heart-painted": {
    "title": "Small Town, Big Heart",
    "collection": "americana",
    "collectionName": "Americana",
    "price": 5
   },
-  "americana/drive-in-tonight": {
+  "americana/small-town-big-heart": {
+   "title": "Small Town, Big Heart Classic",
+   "collection": "americana",
+   "collectionName": "Americana",
+   "price": 5
+  },
+  "americana/drive-in-tonight-painted": {
    "title": "Drive-In Tonight",
    "collection": "americana",
    "collectionName": "Americana",
    "price": 5
   },
-  "americana/land-of-the-free": {
+  "americana/drive-in-tonight": {
+   "title": "Drive-In Tonight Classic",
+   "collection": "americana",
+   "collectionName": "Americana",
+   "price": 5
+  },
+  "americana/land-of-the-free-painted": {
    "title": "Land of the Free",
    "collection": "americana",
    "collectionName": "Americana",
    "price": 5
   },
-  "americana/down-on-the-farm": {
+  "americana/land-of-the-free": {
+   "title": "Land of the Free Classic",
+   "collection": "americana",
+   "collectionName": "Americana",
+   "price": 5
+  },
+  "americana/down-on-the-farm-painted": {
    "title": "Down on the Farm",
    "collection": "americana",
    "collectionName": "Americana",
    "price": 5
   },
-  "americana/root-beer-float": {
+  "americana/down-on-the-farm": {
+   "title": "Down on the Farm Classic",
+   "collection": "americana",
+   "collectionName": "Americana",
+   "price": 5
+  },
+  "americana/root-beer-float-painted": {
    "title": "Root Beer Float",
    "collection": "americana",
    "collectionName": "Americana",
    "price": 5
   },
-  "americana/pie-and-coffee": {
+  "americana/root-beer-float": {
+   "title": "Root Beer Float Classic",
+   "collection": "americana",
+   "collectionName": "Americana",
+   "price": 5
+  },
+  "americana/pie-and-coffee-painted": {
    "title": "Pie & Coffee",
    "collection": "americana",
    "collectionName": "Americana",
    "price": 5
   },
-  "americana/american-as-apple-pie": {
+  "americana/pie-and-coffee": {
+   "title": "Pie & Coffee Classic",
+   "collection": "americana",
+   "collectionName": "Americana",
+   "price": 5
+  },
+  "americana/american-as-apple-pie-painted": {
    "title": "American as Apple Pie",
    "collection": "americana",
    "collectionName": "Americana",
    "price": 5
   },
-  "americana/home-sweet-home": {
+  "americana/american-as-apple-pie": {
+   "title": "American as Apple Pie Classic",
+   "collection": "americana",
+   "collectionName": "Americana",
+   "price": 5
+  },
+  "americana/home-sweet-home-painted": {
    "title": "Home Sweet Home",
    "collection": "americana",
    "collectionName": "Americana",
    "price": 5
   },
-  "americana/school-days": {
+  "americana/home-sweet-home": {
+   "title": "Home Sweet Home Classic",
+   "collection": "americana",
+   "collectionName": "Americana",
+   "price": 5
+  },
+  "americana/school-days-painted": {
    "title": "School Days",
    "collection": "americana",
    "collectionName": "Americana",
    "price": 5
   },
-  "americana/take-me-out-to-the-ball-game": {
+  "americana/school-days": {
+   "title": "School Days Classic",
+   "collection": "americana",
+   "collectionName": "Americana",
+   "price": 5
+  },
+  "americana/take-me-out-to-the-ball-game-painted": {
    "title": "Take Me Out to the Ball Game",
    "collection": "americana",
    "collectionName": "Americana",
    "price": 5
   },
-  "americana/the-mother-road": {
+  "americana/take-me-out-to-the-ball-game": {
+   "title": "Take Me Out to the Ball Game Classic",
+   "collection": "americana",
+   "collectionName": "Americana",
+   "price": 5
+  },
+  "americana/the-mother-road-painted": {
    "title": "The Mother Road",
    "collection": "americana",
    "collectionName": "Americana",
    "price": 5
   },
-  "americana/fourth-of-july": {
-   "title": "Fourth Of July",
+  "americana/the-mother-road": {
+   "title": "The Mother Road Classic",
    "collection": "americana",
    "collectionName": "Americana",
    "price": 5
   },
-  "americana/deep-dish": {
+  "americana/fourth-of-july-painted": {
+   "title": "Fourth of July",
+   "collection": "americana",
+   "collectionName": "Americana",
+   "price": 5
+  },
+  "americana/fourth-of-july": {
+   "title": "Fourth Of July Classic",
+   "collection": "americana",
+   "collectionName": "Americana",
+   "price": 5
+  },
+  "americana/deep-dish-painted": {
    "title": "Deep Dish",
    "collection": "americana",
    "collectionName": "Americana",
    "price": 5
   },
-  "americana/short-stack": {
+  "americana/deep-dish": {
+   "title": "Deep Dish Classic",
+   "collection": "americana",
+   "collectionName": "Americana",
+   "price": 5
+  },
+  "americana/short-stack-painted": {
    "title": "Short Stack",
    "collection": "americana",
    "collectionName": "Americana",
    "price": 5
   },
-  "americana/home-for-the-holidays": {
+  "americana/short-stack": {
+   "title": "Short Stack Classic",
+   "collection": "americana",
+   "collectionName": "Americana",
+   "price": 5
+  },
+  "americana/home-for-the-holidays-painted": {
    "title": "Home for the Holidays",
    "collection": "americana",
    "collectionName": "Americana",
    "price": 5
   },
-  "americana/yall-come-back-now": {
+  "americana/home-for-the-holidays": {
+   "title": "Home for the Holidays Classic",
+   "collection": "americana",
+   "collectionName": "Americana",
+   "price": 5
+  },
+  "americana/yall-come-back-now-painted": {
    "title": "Y'all Come Back Now",
    "collection": "americana",
    "collectionName": "Americana",
    "price": 5
   },
-  "americana/smores": {
+  "americana/yall-come-back-now": {
+   "title": "Y'all Come Back Now Classic",
+   "collection": "americana",
+   "collectionName": "Americana",
+   "price": 5
+  },
+  "americana/smores-painted": {
    "title": "S'mores",
    "collection": "americana",
    "collectionName": "Americana",
    "price": 5
   },
-  "americana/lemonade-stand": {
+  "americana/smores": {
+   "title": "S'mores Classic",
+   "collection": "americana",
+   "collectionName": "Americana",
+   "price": 5
+  },
+  "americana/lemonade-stand-painted": {
    "title": "Lemonade Stand",
    "collection": "americana",
    "collectionName": "Americana",
    "price": 5
   },
-  "americana/heartland": {
+  "americana/lemonade-stand": {
+   "title": "Lemonade Stand Classic",
+   "collection": "americana",
+   "collectionName": "Americana",
+   "price": 5
+  },
+  "americana/heartland-painted": {
    "title": "Heartland",
    "collection": "americana",
    "collectionName": "Americana",
    "price": 5
   },
-  "americana/bald-eagle": {
+  "americana/heartland": {
+   "title": "Heartland Classic",
+   "collection": "americana",
+   "collectionName": "Americana",
+   "price": 5
+  },
+  "americana/bald-eagle-painted": {
    "title": "Bald Eagle",
    "collection": "americana",
    "collectionName": "Americana",
    "price": 5
   },
-  "americana/friday-night-football": {
+  "americana/bald-eagle": {
+   "title": "Bald Eagle Classic",
+   "collection": "americana",
+   "collectionName": "Americana",
+   "price": 5
+  },
+  "americana/friday-night-football-painted": {
    "title": "Friday Night Football",
    "collection": "americana",
    "collectionName": "Americana",
    "price": 5
   },
-  "americana/pass-the-gravy": {
+  "americana/friday-night-football": {
+   "title": "Friday Night Football Classic",
+   "collection": "americana",
+   "collectionName": "Americana",
+   "price": 5
+  },
+  "americana/pass-the-gravy-painted": {
    "title": "Pass the Gravy",
    "collection": "americana",
    "collectionName": "Americana",
    "price": 5
   },
-  "americana/wicked-good": {
+  "americana/pass-the-gravy": {
+   "title": "Pass the Gravy Classic",
+   "collection": "americana",
+   "collectionName": "Americana",
+   "price": 5
+  },
+  "americana/wicked-good-painted": {
    "title": "Wicked Good",
    "collection": "americana",
    "collectionName": "Americana",
    "price": 5
   },
-  "americana/sweet-tea": {
+  "americana/wicked-good": {
+   "title": "Wicked Good Classic",
+   "collection": "americana",
+   "collectionName": "Americana",
+   "price": 5
+  },
+  "americana/sweet-tea-painted": {
    "title": "Sweet Tea",
    "collection": "americana",
    "collectionName": "Americana",
    "price": 5
   },
-  "americana/hot-dog": {
+  "americana/sweet-tea": {
+   "title": "Sweet Tea Classic",
+   "collection": "americana",
+   "collectionName": "Americana",
+   "price": 5
+  },
+  "americana/hot-dog-painted": {
    "title": "Hot Dog!",
    "collection": "americana",
    "collectionName": "Americana",
    "price": 5
   },
-  "americana/letters-from-home": {
+  "americana/hot-dog": {
+   "title": "Hot Dog! Classic",
+   "collection": "americana",
+   "collectionName": "Americana",
+   "price": 5
+  },
+  "americana/letters-from-home-painted": {
    "title": "Letters from Home",
    "collection": "americana",
    "collectionName": "Americana",
    "price": 5
   },
-  "americana/bless-your-heart": {
+  "americana/letters-from-home": {
+   "title": "Letters from Home Classic",
+   "collection": "americana",
+   "collectionName": "Americana",
+   "price": 5
+  },
+  "americana/bless-your-heart-painted": {
    "title": "Bless Your Heart",
    "collection": "americana",
    "collectionName": "Americana",
    "price": 5
   },
-  "americana/low-and-slow": {
+  "americana/bless-your-heart": {
+   "title": "Bless Your Heart Classic",
+   "collection": "americana",
+   "collectionName": "Americana",
+   "price": 5
+  },
+  "americana/low-and-slow-painted": {
    "title": "Low & Slow",
    "collection": "americana",
    "collectionName": "Americana",
    "price": 5
   },
-  "americana/howdy-partner": {
+  "americana/low-and-slow": {
+   "title": "Low & Slow Classic",
+   "collection": "americana",
+   "collectionName": "Americana",
+   "price": 5
+  },
+  "americana/howdy-partner-painted": {
    "title": "Howdy, Partner",
+   "collection": "americana",
+   "collectionName": "Americana",
+   "price": 5
+  },
+  "americana/howdy-partner": {
+   "title": "Howdy, Partner Classic",
    "collection": "americana",
    "collectionName": "Americana",
    "price": 5
@@ -32347,25 +32527,37 @@
    "price": 5
   },
   "mexico/viva-mexico": {
-   "title": "¡Viva México!",
+   "title": "¡Viva México! Classic",
    "collection": "mexico",
    "collectionName": "México",
    "price": 5
   },
-  "mexico/dia-de-muertos": {
+  "mexico/dia-de-muertos-painted": {
    "title": "Día de Muertos",
    "collection": "mexico",
    "collectionName": "México",
    "price": 5
   },
+  "mexico/dia-de-muertos": {
+   "title": "Día de Muertos Classic",
+   "collection": "mexico",
+   "collectionName": "México",
+   "price": 5
+  },
   "mexico/talavera": {
-   "title": "Talavera",
+   "title": "Talavera Classic",
+   "collection": "mexico",
+   "collectionName": "México",
+   "price": 5
+  },
+  "mexico/viva-mexico-painted": {
+   "title": "¡Viva México!",
    "collection": "mexico",
    "collectionName": "México",
    "price": 5
   },
   "mexico/tacos-al-pastor": {
-   "title": "Tacos al Pastor",
+   "title": "Tacos al Pastor Classic",
    "collection": "mexico",
    "collectionName": "México",
    "price": 5
@@ -32376,8 +32568,14 @@
    "collectionName": "México",
    "price": 5
   },
-  "mexico/la-chancla": {
+  "mexico/la-chancla-painted": {
    "title": "La Chancla",
+   "collection": "mexico",
+   "collectionName": "México",
+   "price": 5
+  },
+  "mexico/la-chancla": {
+   "title": "La Chancla Classic",
    "collection": "mexico",
    "collectionName": "México",
    "price": 5
@@ -32388,32 +32586,56 @@
    "collectionName": "México",
    "price": 5
   },
+  "mexico/talavera-painted": {
+   "title": "Talavera",
+   "collection": "mexico",
+   "collectionName": "México",
+   "price": 5
+  },
   "mexico/mi-casa-es-su-casa": {
    "title": "Mi Casa Es Su Casa",
    "collection": "mexico",
    "collectionName": "México",
    "price": 5
   },
+  "mexico/tacos-al-pastor-painted": {
+   "title": "Tacos al Pastor",
+   "collection": "mexico",
+   "collectionName": "México",
+   "price": 5
+  },
   "mexico/pan-dulce": {
-   "title": "Pan Dulce",
+   "title": "Pan Dulce Classic",
    "collection": "mexico",
    "collectionName": "México",
    "price": 5
   },
   "mexico/cafe-de-olla": {
-   "title": "Café de Olla",
+   "title": "Café de Olla Classic",
+   "collection": "mexico",
+   "collectionName": "México",
+   "price": 5
+  },
+  "mexico/sugar-skull-painted": {
+   "title": "Sugar Skull",
    "collection": "mexico",
    "collectionName": "México",
    "price": 5
   },
   "mexico/salsa-de-molcajete": {
-   "title": "Salsa de Molcajete",
+   "title": "Salsa de Molcajete Classic",
    "collection": "mexico",
    "collectionName": "México",
    "price": 5
   },
   "mexico/jacarandas": {
-   "title": "Jacarandas",
+   "title": "Jacarandas Classic",
+   "collection": "mexico",
+   "collectionName": "México",
+   "price": 5
+  },
+  "mexico/pan-dulce-painted": {
+   "title": "Pan Dulce",
    "collection": "mexico",
    "collectionName": "México",
    "price": 5
@@ -32430,6 +32652,12 @@
    "collectionName": "México",
    "price": 5
   },
+  "mexico/cafe-de-olla-painted": {
+   "title": "Café de Olla",
+   "collection": "mexico",
+   "collectionName": "México",
+   "price": 5
+  },
   "mexico/el-mercado": {
    "title": "El Mercado",
    "collection": "mexico",
@@ -32438,6 +32666,12 @@
   },
   "mexico/echale-ganas": {
    "title": "¡Échale Ganas!",
+   "collection": "mexico",
+   "collectionName": "México",
+   "price": 5
+  },
+  "mexico/salsa-de-molcajete-painted": {
+   "title": "Salsa de Molcajete",
    "collection": "mexico",
    "collectionName": "México",
    "price": 5
@@ -32454,14 +32688,26 @@
    "collectionName": "México",
    "price": 5
   },
+  "mexico/jacarandas-painted": {
+   "title": "Jacarandas",
+   "collection": "mexico",
+   "collectionName": "México",
+   "price": 5
+  },
   "mexico/guanajuato": {
-   "title": "Guanajuato",
+   "title": "Guanajuato Classic",
    "collection": "mexico",
    "collectionName": "México",
    "price": 5
   },
   "mexico/con-carino": {
    "title": "Con Cariño",
+   "collection": "mexico",
+   "collectionName": "México",
+   "price": 5
+  },
+  "mexico/monarch-butterfly-painted": {
+   "title": "Monarch Butterfly",
    "collection": "mexico",
    "collectionName": "México",
    "price": 5
@@ -32478,14 +32724,26 @@
    "collectionName": "México",
    "price": 5
   },
+  "mexico/avocado-painted": {
+   "title": "Avocado",
+   "collection": "mexico",
+   "collectionName": "México",
+   "price": 5
+  },
   "mexico/noche-de-tamales": {
    "title": "Noche de Tamales",
    "collection": "mexico",
    "collectionName": "México",
    "price": 5
   },
+  "mexico/guanajuato-painted": {
+   "title": "Guanajuato",
+   "collection": "mexico",
+   "collectionName": "México",
+   "price": 5
+  },
   "mexico/jalisco": {
-   "title": "Jalisco",
+   "title": "Jalisco Classic",
    "collection": "mexico",
    "collectionName": "México",
    "price": 5
@@ -32496,14 +32754,26 @@
    "collectionName": "México",
    "price": 5
   },
+  "mexico/jalisco-painted": {
+   "title": "Jalisco",
+   "collection": "mexico",
+   "collectionName": "México",
+   "price": 5
+  },
   "mexico/xochimilco": {
-   "title": "Xochimilco",
+   "title": "Xochimilco Classic",
    "collection": "mexico",
    "collectionName": "México",
    "price": 5
   },
   "mexico/colibri": {
    "title": "Colibrí",
+   "collection": "mexico",
+   "collectionName": "México",
+   "price": 5
+  },
+  "mexico/xochimilco-painted": {
+   "title": "Xochimilco",
    "collection": "mexico",
    "collectionName": "México",
    "price": 5
@@ -32520,6 +32790,12 @@
    "collectionName": "México",
    "price": 5
   },
+  "mexico/hummingbird-painted": {
+   "title": "Hummingbird",
+   "collection": "mexico",
+   "collectionName": "México",
+   "price": 5
+  },
   "mexico/tortillas-hechas-a-mano": {
    "title": "Tortillas Hechas a Mano",
    "collection": "mexico",
@@ -32532,68 +32808,134 @@
    "collectionName": "Ireland",
    "price": 5
   },
+  "ireland/may-the-road-rise-to-meet-you-painted": {
+   "title": "May the Road Rise to Meet You",
+   "collection": "ireland",
+   "collectionName": "Ireland",
+   "price": 5
+  },
   "ireland/slainte": {
    "title": "Sláinte",
    "collection": "ireland",
    "collectionName": "Ireland",
    "price": 5
   },
-  "ireland/may-the-road-rise": {
-   "title": "May the Road Rise to Meet You",
-   "collection": "ireland",
-   "collectionName": "Ireland",
-   "price": 5
-  },
-  "ireland/the-kettles-on": {
+  "ireland/the-kettles-on-painted": {
    "title": "The Kettle's On",
    "collection": "ireland",
    "collectionName": "Ireland",
    "price": 5
   },
-  "ireland/claddagh": {
+  "ireland/may-the-road-rise": {
+   "title": "May the Road Rise to Meet You Classic",
+   "collection": "ireland",
+   "collectionName": "Ireland",
+   "price": 5
+  },
+  "ireland/the-claddagh-painted": {
    "title": "The Claddagh",
    "collection": "ireland",
    "collectionName": "Ireland",
    "price": 5
   },
-  "ireland/mammy": {
+  "ireland/the-kettles-on": {
+   "title": "The Kettle's On Classic",
+   "collection": "ireland",
+   "collectionName": "Ireland",
+   "price": 5
+  },
+  "ireland/mammy-painted": {
    "title": "Mammy",
    "collection": "ireland",
    "collectionName": "Ireland",
    "price": 5
   },
-  "ireland/itll-be-grand": {
+  "ireland/claddagh": {
+   "title": "The Claddagh Classic",
+   "collection": "ireland",
+   "collectionName": "Ireland",
+   "price": 5
+  },
+  "ireland/itll-be-grand-painted": {
    "title": "It'll Be Grand",
    "collection": "ireland",
    "collectionName": "Ireland",
    "price": 5
   },
-  "ireland/cliffs-of-moher": {
+  "ireland/mammy": {
+   "title": "Mammy Classic",
+   "collection": "ireland",
+   "collectionName": "Ireland",
+   "price": 5
+  },
+  "ireland/cliffs-of-moher-painted": {
    "title": "Cliffs of Moher",
    "collection": "ireland",
    "collectionName": "Ireland",
    "price": 5
   },
-  "ireland/brown-bread-and-tea": {
+  "ireland/itll-be-grand": {
+   "title": "It'll Be Grand Classic",
+   "collection": "ireland",
+   "collectionName": "Ireland",
+   "price": 5
+  },
+  "ireland/brown-bread-and-tea-painted": {
    "title": "Brown Bread & Tea",
    "collection": "ireland",
    "collectionName": "Ireland",
    "price": 5
   },
-  "ireland/grannys-kitchen": {
+  "ireland/cliffs-of-moher": {
+   "title": "Cliffs of Moher Classic",
+   "collection": "ireland",
+   "collectionName": "Ireland",
+   "price": 5
+  },
+  "ireland/brown-bread-and-tea": {
+   "title": "Brown Bread & Tea Classic",
+   "collection": "ireland",
+   "collectionName": "Ireland",
+   "price": 5
+  },
+  "ireland/grannys-kitchen-painted": {
    "title": "Granny's Kitchen",
    "collection": "ireland",
    "collectionName": "Ireland",
    "price": 5
   },
-  "ireland/irish-traffic-jam": {
+  "ireland/grannys-kitchen": {
+   "title": "Granny's Kitchen Classic",
+   "collection": "ireland",
+   "collectionName": "Ireland",
+   "price": 5
+  },
+  "ireland/irish-traffic-jam-painted": {
    "title": "Irish Traffic Jam",
    "collection": "ireland",
    "collectionName": "Ireland",
    "price": 5
   },
-  "ireland/its-baltic": {
+  "ireland/irish-traffic-jam": {
+   "title": "Irish Traffic Jam Classic",
+   "collection": "ireland",
+   "collectionName": "Ireland",
+   "price": 5
+  },
+  "ireland/its-baltic-painted": {
    "title": "It's Baltic!",
+   "collection": "ireland",
+   "collectionName": "Ireland",
+   "price": 5
+  },
+  "ireland/its-baltic": {
+   "title": "It's Baltic! Classic",
+   "collection": "ireland",
+   "collectionName": "Ireland",
+   "price": 5
+  },
+  "ireland/ireland-painted": {
+   "title": "Ireland",
    "collection": "ireland",
    "collectionName": "Ireland",
    "price": 5
@@ -32604,8 +32946,20 @@
    "collectionName": "Ireland",
    "price": 5
   },
-  "ireland/galway": {
+  "ireland/galway-painted": {
    "title": "Galway",
+   "collection": "ireland",
+   "collectionName": "Ireland",
+   "price": 5
+  },
+  "ireland/galway": {
+   "title": "Galway Classic",
+   "collection": "ireland",
+   "collectionName": "Ireland",
+   "price": 5
+  },
+  "ireland/st-patricks-day-painted": {
+   "title": "St. Patrick's Day",
    "collection": "ireland",
    "collectionName": "Ireland",
    "price": 5
@@ -32622,13 +32976,31 @@
    "collectionName": "Ireland",
    "price": 5
   },
+  "ireland/irish-robin-painted": {
+   "title": "Irish Robin",
+   "collection": "ireland",
+   "collectionName": "Ireland",
+   "price": 5
+  },
   "ireland/seamrog": {
    "title": "Seamróg",
    "collection": "ireland",
    "collectionName": "Ireland",
    "price": 5
   },
+  "ireland/shamrock-painted": {
+   "title": "Shamrock",
+   "collection": "ireland",
+   "collectionName": "Ireland",
+   "price": 5
+  },
   "ireland/the-full-irish": {
+   "title": "The Full Irish Classic",
+   "collection": "ireland",
+   "collectionName": "Ireland",
+   "price": 5
+  },
+  "ireland/the-full-irish-painted": {
    "title": "The Full Irish",
    "collection": "ireland",
    "collectionName": "Ireland",
@@ -32640,8 +33012,20 @@
    "collectionName": "Ireland",
    "price": 5
   },
+  "ireland/music-and-merriment-painted": {
+   "title": "Music & Merriment",
+   "collection": "ireland",
+   "collectionName": "Ireland",
+   "price": 5
+  },
   "ireland/irish-harp": {
-   "title": "Cláirseach",
+   "title": "Cláirseach Classic",
+   "collection": "ireland",
+   "collectionName": "Ireland",
+   "price": 5
+  },
+  "ireland/irish-harp-painted": {
+   "title": "Irish Harp",
    "collection": "ireland",
    "collectionName": "Ireland",
    "price": 5
@@ -32652,32 +33036,62 @@
    "collectionName": "Ireland",
    "price": 5
   },
+  "ireland/samhain-painted": {
+   "title": "Samhain",
+   "collection": "ireland",
+   "collectionName": "Ireland",
+   "price": 5
+  },
   "ireland/nollaig-shona": {
    "title": "Nollaig Shona",
    "collection": "ireland",
    "collectionName": "Ireland",
    "price": 5
   },
-  "ireland/samhain": {
-   "title": "Samhain",
-   "collection": "ireland",
-   "collectionName": "Ireland",
-   "price": 5
-  },
-  "ireland/connemara": {
+  "ireland/connemara-painted": {
    "title": "Connemara",
    "collection": "ireland",
    "collectionName": "Ireland",
    "price": 5
   },
-  "ireland/giants-causeway": {
+  "ireland/samhain": {
+   "title": "Samhain Classic",
+   "collection": "ireland",
+   "collectionName": "Ireland",
+   "price": 5
+  },
+  "ireland/connemara": {
+   "title": "Connemara Classic",
+   "collection": "ireland",
+   "collectionName": "Ireland",
+   "price": 5
+  },
+  "ireland/giants-causeway-painted": {
    "title": "Giant's Causeway",
    "collection": "ireland",
    "collectionName": "Ireland",
    "price": 5
   },
-  "ireland/glendalough": {
+  "ireland/giants-causeway": {
+   "title": "Giant's Causeway Classic",
+   "collection": "ireland",
+   "collectionName": "Ireland",
+   "price": 5
+  },
+  "ireland/glendalough-painted": {
    "title": "Glendalough",
+   "collection": "ireland",
+   "collectionName": "Ireland",
+   "price": 5
+  },
+  "ireland/glendalough": {
+   "title": "Glendalough Classic",
+   "collection": "ireland",
+   "collectionName": "Ireland",
+   "price": 5
+  },
+  "ireland/atlantic-puffin-painted": {
+   "title": "Atlantic Puffin",
    "collection": "ireland",
    "collectionName": "Ireland",
    "price": 5
@@ -32688,20 +33102,38 @@
    "collectionName": "Ireland",
    "price": 5
   },
-  "ireland/aran-islands": {
+  "ireland/aran-islands-painted": {
    "title": "Aran Islands",
    "collection": "ireland",
    "collectionName": "Ireland",
    "price": 5
   },
-  "ireland/grand-drying-day": {
+  "ireland/aran-islands": {
+   "title": "Aran Islands Classic",
+   "collection": "ireland",
+   "collectionName": "Ireland",
+   "price": 5
+  },
+  "ireland/a-grand-drying-day-painted": {
    "title": "A Grand Drying Day",
    "collection": "ireland",
    "collectionName": "Ireland",
    "price": 5
   },
-  "ireland/the-bog-road": {
+  "ireland/grand-drying-day": {
+   "title": "A Grand Drying Day Classic",
+   "collection": "ireland",
+   "collectionName": "Ireland",
+   "price": 5
+  },
+  "ireland/the-bog-road-painted": {
    "title": "The Bog Road",
+   "collection": "ireland",
+   "collectionName": "Ireland",
+   "price": 5
+  },
+  "ireland/the-bog-road": {
+   "title": "The Bog Road Classic",
    "collection": "ireland",
    "collectionName": "Ireland",
    "price": 5
@@ -34111,6 +34543,12 @@
    "price": 5
   },
   "italia/limoncello": {
+   "title": "Limoncello Classic",
+   "collection": "italia",
+   "collectionName": "Italia",
+   "price": 5
+  },
+  "italia/limoncello-painted": {
    "title": "Limoncello",
    "collection": "italia",
    "collectionName": "Italia",
@@ -34128,14 +34566,26 @@
    "collectionName": "Italia",
    "price": 5
   },
+  "italia/moka-pot-painted": {
+   "title": "Moka Pot",
+   "collection": "italia",
+   "collectionName": "Italia",
+   "price": 5
+  },
   "italia/ti-voglio-bene": {
    "title": "Ti Voglio Bene",
    "collection": "italia",
    "collectionName": "Italia",
    "price": 5
   },
+  "italia/venice-painted": {
+   "title": "Venice",
+   "collection": "italia",
+   "collectionName": "Italia",
+   "price": 5
+  },
   "italia/burano": {
-   "title": "Burano",
+   "title": "Burano Classic",
    "collection": "italia",
    "collectionName": "Italia",
    "price": 5
@@ -34146,14 +34596,26 @@
    "collectionName": "Italia",
    "price": 5
   },
+  "italia/burano-painted": {
+   "title": "Burano",
+   "collection": "italia",
+   "collectionName": "Italia",
+   "price": 5
+  },
   "italia/cannoli": {
-   "title": "Cannoli",
+   "title": "Cannoli Classic",
    "collection": "italia",
    "collectionName": "Italia",
    "price": 5
   },
   "italia/che-bello": {
    "title": "Che Bello!",
+   "collection": "italia",
+   "collectionName": "Italia",
+   "price": 5
+  },
+  "italia/sunday-sauce-painted": {
+   "title": "Sunday Sauce",
    "collection": "italia",
    "collectionName": "Italia",
    "price": 5
@@ -34165,7 +34627,13 @@
    "price": 5
   },
   "italia/caprese": {
-   "title": "Caprese",
+   "title": "Caprese Classic",
+   "collection": "italia",
+   "collectionName": "Italia",
+   "price": 5
+  },
+  "italia/cannoli-painted": {
+   "title": "Cannoli",
    "collection": "italia",
    "collectionName": "Italia",
    "price": 5
@@ -34176,14 +34644,26 @@
    "collectionName": "Italia",
    "price": 5
   },
+  "italia/caprese-painted": {
+   "title": "Caprese",
+   "collection": "italia",
+   "collectionName": "Italia",
+   "price": 5
+  },
   "italia/pizza-margherita": {
-   "title": "Pizza Margherita",
+   "title": "Pizza Margherita Classic",
    "collection": "italia",
    "collectionName": "Italia",
    "price": 5
   },
   "italia/toscana": {
    "title": "Toscana",
+   "collection": "italia",
+   "collectionName": "Italia",
+   "price": 5
+  },
+  "italia/rome-painted": {
+   "title": "Rome",
    "collection": "italia",
    "collectionName": "Italia",
    "price": 5
@@ -34200,8 +34680,14 @@
    "collectionName": "Italia",
    "price": 5
   },
+  "italia/pizza-margherita-painted": {
+   "title": "Pizza Margherita",
+   "collection": "italia",
+   "collectionName": "Italia",
+   "price": 5
+  },
   "italia/tiramisu": {
-   "title": "Tiramisù",
+   "title": "Tiramisù Classic",
    "collection": "italia",
    "collectionName": "Italia",
    "price": 5
@@ -34212,8 +34698,14 @@
    "collectionName": "Italia",
    "price": 5
   },
+  "italia/tuscany-painted": {
+   "title": "Tuscany",
+   "collection": "italia",
+   "collectionName": "Italia",
+   "price": 5
+  },
   "italia/gelato": {
-   "title": "Gelato",
+   "title": "Gelato Classic",
    "collection": "italia",
    "collectionName": "Italia",
    "price": 5
@@ -34224,8 +34716,20 @@
    "collectionName": "Italia",
    "price": 5
   },
+  "italia/tiramisu-painted": {
+   "title": "Tiramisu",
+   "collection": "italia",
+   "collectionName": "Italia",
+   "price": 5
+  },
   "italia/a-tavola": {
    "title": "A Tavola!",
+   "collection": "italia",
+   "collectionName": "Italia",
+   "price": 5
+  },
+  "italia/italian-herbs-painted": {
+   "title": "Italian Herbs",
    "collection": "italia",
    "collectionName": "Italia",
    "price": 5
@@ -34242,6 +34746,12 @@
    "collectionName": "Italia",
    "price": 5
   },
+  "italia/gelato-painted": {
+   "title": "Gelato",
+   "collection": "italia",
+   "collectionName": "Italia",
+   "price": 5
+  },
   "italia/sicilia": {
    "title": "Sicilia",
    "collection": "italia",
@@ -34250,6 +34760,12 @@
   },
   "italia/basilico": {
    "title": "Basilico",
+   "collection": "italia",
+   "collectionName": "Italia",
+   "price": 5
+  },
+  "italia/sicily-painted": {
+   "title": "Sicily",
    "collection": "italia",
    "collectionName": "Italia",
    "price": 5
@@ -34266,8 +34782,20 @@
    "collectionName": "Italia",
    "price": 5
   },
+  "italia/basil-painted": {
+   "title": "Basil",
+   "collection": "italia",
+   "collectionName": "Italia",
+   "price": 5
+  },
   "italia/napoli": {
    "title": "Napoli",
+   "collection": "italia",
+   "collectionName": "Italia",
+   "price": 5
+  },
+  "italia/naples-painted": {
+   "title": "Naples",
    "collection": "italia",
    "collectionName": "Italia",
    "price": 5
@@ -34284,6 +34812,12 @@
    "collectionName": "Italia",
    "price": 5
   },
+  "italia/espresso-painted": {
+   "title": "Espresso",
+   "collection": "italia",
+   "collectionName": "Italia",
+   "price": 5
+  },
   "italia/la-vendemmia": {
    "title": "La Vendemmia",
    "collection": "italia",
@@ -34291,6 +34825,12 @@
    "price": 5
   },
   "puerto-rico/coqui": {
+   "title": "Coquí Classic",
+   "collection": "puerto-rico",
+   "collectionName": "Puerto Rico",
+   "price": 5
+  },
+  "puerto-rico/coqui-painted": {
    "title": "Coquí",
    "collection": "puerto-rico",
    "collectionName": "Puerto Rico",
@@ -34302,6 +34842,12 @@
    "collectionName": "Puerto Rico",
    "price": 5
   },
+  "puerto-rico/old-san-juan-painted": {
+   "title": "Old San Juan",
+   "collection": "puerto-rico",
+   "collectionName": "Puerto Rico",
+   "price": 5
+  },
   "puerto-rico/bendicion": {
    "title": "Bendición, Abuela",
    "collection": "puerto-rico",
@@ -34309,43 +34855,73 @@
    "price": 5
   },
   "puerto-rico/wepa": {
-   "title": "¡Wepa!",
+   "title": "¡Wepa! Classic",
+   "collection": "puerto-rico",
+   "collectionName": "Puerto Rico",
+   "price": 5
+  },
+  "puerto-rico/wepa-painted": {
+   "title": "Wepa!",
    "collection": "puerto-rico",
    "collectionName": "Puerto Rico",
    "price": 5
   },
   "puerto-rico/el-morro": {
+   "title": "El Morro Classic",
+   "collection": "puerto-rico",
+   "collectionName": "Puerto Rico",
+   "price": 5
+  },
+  "puerto-rico/el-morro-painted": {
    "title": "El Morro",
    "collection": "puerto-rico",
    "collectionName": "Puerto Rico",
    "price": 5
   },
   "puerto-rico/boricua": {
+   "title": "Boricua Classic",
+   "collection": "puerto-rico",
+   "collectionName": "Puerto Rico",
+   "price": 5
+  },
+  "puerto-rico/boricua-painted": {
    "title": "Boricua",
    "collection": "puerto-rico",
    "collectionName": "Puerto Rico",
    "price": 5
   },
   "puerto-rico/flamboyan": {
-   "title": "Flamboyán",
+   "title": "Flamboyán Classic",
    "collection": "puerto-rico",
    "collectionName": "Puerto Rico",
    "price": 5
   },
   "puerto-rico/arroz-con-gandules": {
-   "title": "Arroz con Gandules",
+   "title": "Arroz con Gandules Classic",
+   "collection": "puerto-rico",
+   "collectionName": "Puerto Rico",
+   "price": 5
+  },
+  "puerto-rico/flamboyan-painted": {
+   "title": "Flamboyán",
    "collection": "puerto-rico",
    "collectionName": "Puerto Rico",
    "price": 5
   },
   "puerto-rico/pasteles": {
-   "title": "Pasteles",
+   "title": "Pasteles Classic",
+   "collection": "puerto-rico",
+   "collectionName": "Puerto Rico",
+   "price": 5
+  },
+  "puerto-rico/arroz-con-gandules-painted": {
+   "title": "Arroz con Gandules",
    "collection": "puerto-rico",
    "collectionName": "Puerto Rico",
    "price": 5
   },
   "puerto-rico/coquito": {
-   "title": "Coquito",
+   "title": "Coquito Classic",
    "collection": "puerto-rico",
    "collectionName": "Puerto Rico",
    "price": 5
@@ -34356,20 +34932,38 @@
    "collectionName": "Puerto Rico",
    "price": 5
   },
+  "puerto-rico/pasteles-painted": {
+   "title": "Pasteles",
+   "collection": "puerto-rico",
+   "collectionName": "Puerto Rico",
+   "price": 5
+  },
   "puerto-rico/mofongo": {
-   "title": "Mofongo",
+   "title": "Mofongo Classic",
+   "collection": "puerto-rico",
+   "collectionName": "Puerto Rico",
+   "price": 5
+  },
+  "puerto-rico/coquito-painted": {
+   "title": "Coquito",
    "collection": "puerto-rico",
    "collectionName": "Puerto Rico",
    "price": 5
   },
   "puerto-rico/vejigante": {
-   "title": "Vejigante",
+   "title": "Vejigante Classic",
    "collection": "puerto-rico",
    "collectionName": "Puerto Rico",
    "price": 5
   },
   "puerto-rico/cafe-colao": {
-   "title": "Café Colao",
+   "title": "Café Colao Classic",
+   "collection": "puerto-rico",
+   "collectionName": "Puerto Rico",
+   "price": 5
+  },
+  "puerto-rico/mofongo-painted": {
+   "title": "Mofongo",
    "collection": "puerto-rico",
    "collectionName": "Puerto Rico",
    "price": 5
@@ -34380,26 +34974,50 @@
    "collectionName": "Puerto Rico",
    "price": 5
   },
+  "puerto-rico/vejigante-painted": {
+   "title": "Vejigante",
+   "collection": "puerto-rico",
+   "collectionName": "Puerto Rico",
+   "price": 5
+  },
   "puerto-rico/pa-lante": {
    "title": "Pa’lante",
    "collection": "puerto-rico",
    "collectionName": "Puerto Rico",
    "price": 5
   },
+  "puerto-rico/cafe-colao-painted": {
+   "title": "Café Colao",
+   "collection": "puerto-rico",
+   "collectionName": "Puerto Rico",
+   "price": 5
+  },
   "puerto-rico/parranda": {
-   "title": "Parranda",
+   "title": "Parranda Classic",
    "collection": "puerto-rico",
    "collectionName": "Puerto Rico",
    "price": 5
   },
   "puerto-rico/capicu": {
-   "title": "¡Capicú!",
+   "title": "¡Capicú! Classic",
+   "collection": "puerto-rico",
+   "collectionName": "Puerto Rico",
+   "price": 5
+  },
+  "puerto-rico/parranda-painted": {
+   "title": "Parranda",
    "collection": "puerto-rico",
    "collectionName": "Puerto Rico",
    "price": 5
   },
   "puerto-rico/el-yunque": {
-   "title": "El Yunque",
+   "title": "El Yunque Classic",
+   "collection": "puerto-rico",
+   "collectionName": "Puerto Rico",
+   "price": 5
+  },
+  "puerto-rico/capicu-painted": {
+   "title": "Capicú!",
    "collection": "puerto-rico",
    "collectionName": "Puerto Rico",
    "price": 5
@@ -34416,8 +35034,20 @@
    "collectionName": "Puerto Rico",
    "price": 5
   },
+  "puerto-rico/el-yunque-painted": {
+   "title": "El Yunque",
+   "collection": "puerto-rico",
+   "collectionName": "Puerto Rico",
+   "price": 5
+  },
   "puerto-rico/llegamos": {
    "title": "¡Llegamos!",
+   "collection": "puerto-rico",
+   "collectionName": "Puerto Rico",
+   "price": 5
+  },
+  "puerto-rico/bioluminescent-bay-painted": {
+   "title": "Bioluminescent Bay",
    "collection": "puerto-rico",
    "collectionName": "Puerto Rico",
    "price": 5
@@ -34429,12 +35059,24 @@
    "price": 5
   },
   "puerto-rico/piraguas": {
+   "title": "Piraguas Classic",
+   "collection": "puerto-rico",
+   "collectionName": "Puerto Rico",
+   "price": 5
+  },
+  "puerto-rico/piraguas-painted": {
    "title": "Piraguas",
    "collection": "puerto-rico",
    "collectionName": "Puerto Rico",
    "price": 5
   },
   "puerto-rico/tostones": {
+   "title": "Tostones Classic",
+   "collection": "puerto-rico",
+   "collectionName": "Puerto Rico",
+   "price": 5
+  },
+  "puerto-rico/tostones-painted": {
    "title": "Tostones",
    "collection": "puerto-rico",
    "collectionName": "Puerto Rico",
@@ -34446,8 +35088,14 @@
    "collectionName": "Puerto Rico",
    "price": 5
   },
-  "puerto-rico/pinones": {
+  "puerto-rico/pinones-painted": {
    "title": "Piñones",
+   "collection": "puerto-rico",
+   "collectionName": "Puerto Rico",
+   "price": 5
+  },
+  "puerto-rico/pinones": {
+   "title": "Piñones Classic",
    "collection": "puerto-rico",
    "collectionName": "Puerto Rico",
    "price": 5
@@ -34458,14 +35106,26 @@
    "collectionName": "Puerto Rico",
    "price": 5
   },
-  "puerto-rico/quesitos": {
+  "puerto-rico/quesitos-painted": {
    "title": "Quesitos",
    "collection": "puerto-rico",
    "collectionName": "Puerto Rico",
    "price": 5
   },
-  "puerto-rico/tembleque": {
+  "puerto-rico/quesitos": {
+   "title": "Quesitos Classic",
+   "collection": "puerto-rico",
+   "collectionName": "Puerto Rico",
+   "price": 5
+  },
+  "puerto-rico/tembleque-painted": {
    "title": "Tembleque",
+   "collection": "puerto-rico",
+   "collectionName": "Puerto Rico",
+   "price": 5
+  },
+  "puerto-rico/tembleque": {
+   "title": "Tembleque Classic",
    "collection": "puerto-rico",
    "collectionName": "Puerto Rico",
    "price": 5
@@ -34476,13 +35136,25 @@
    "collectionName": "Pilipinas",
    "price": 5
   },
-  "philippines/adobo": {
+  "philippines/adobo-painted": {
    "title": "Adobo",
    "collection": "philippines",
    "collectionName": "Pilipinas",
    "price": 5
   },
+  "philippines/adobo": {
+   "title": "Adobo Classic",
+   "collection": "philippines",
+   "collectionName": "Pilipinas",
+   "price": 5
+  },
   "philippines/halo-halo": {
+   "title": "Halo-Halo Classic",
+   "collection": "philippines",
+   "collectionName": "Pilipinas",
+   "price": 5
+  },
+  "philippines/halo-halo-painted": {
    "title": "Halo-Halo",
    "collection": "philippines",
    "collectionName": "Pilipinas",
@@ -34494,14 +35166,26 @@
    "collectionName": "Pilipinas",
    "price": 5
   },
-  "philippines/balikbayan-box": {
+  "philippines/balikbayan-box-painted": {
    "title": "Balikbayan Box",
+   "collection": "philippines",
+   "collectionName": "Pilipinas",
+   "price": 5
+  },
+  "philippines/balikbayan-box": {
+   "title": "Balikbayan Box Classic",
    "collection": "philippines",
    "collectionName": "Pilipinas",
    "price": 5
   },
   "philippines/maligayang-pasko": {
    "title": "Maligayang Pasko",
+   "collection": "philippines",
+   "collectionName": "Pilipinas",
+   "price": 5
+  },
+  "philippines/sinigang-painted": {
+   "title": "Sinigang",
    "collection": "philippines",
    "collectionName": "Pilipinas",
    "price": 5
@@ -34513,24 +35197,42 @@
    "price": 5
   },
   "philippines/sinigang": {
-   "title": "Sinigang",
+   "title": "Sinigang Classic",
    "collection": "philippines",
    "collectionName": "Pilipinas",
    "price": 5
   },
-  "philippines/lumpia": {
+  "philippines/lumpia-painted": {
    "title": "Lumpia",
    "collection": "philippines",
    "collectionName": "Pilipinas",
    "price": 5
   },
+  "philippines/lumpia": {
+   "title": "Lumpia Classic",
+   "collection": "philippines",
+   "collectionName": "Pilipinas",
+   "price": 5
+  },
   "philippines/pancit": {
+   "title": "Pancit Classic",
+   "collection": "philippines",
+   "collectionName": "Pilipinas",
+   "price": 5
+  },
+  "philippines/pancit-painted": {
    "title": "Pancit",
    "collection": "philippines",
    "collectionName": "Pilipinas",
    "price": 5
   },
   "philippines/lechon": {
+   "title": "Lechon Classic",
+   "collection": "philippines",
+   "collectionName": "Pilipinas",
+   "price": 5
+  },
+  "philippines/lechon-painted": {
    "title": "Lechon",
    "collection": "philippines",
    "collectionName": "Pilipinas",
@@ -34548,6 +35250,12 @@
    "collectionName": "Pilipinas",
    "price": 5
   },
+  "philippines/butterflies-painted": {
+   "title": "Butterflies",
+   "collection": "philippines",
+   "collectionName": "Pilipinas",
+   "price": 5
+  },
   "philippines/kilig": {
    "title": "Kilig",
    "collection": "philippines",
@@ -34556,6 +35264,12 @@
   },
   "philippines/hay-naku": {
    "title": "Hay Naku!",
+   "collection": "philippines",
+   "collectionName": "Pilipinas",
+   "price": 5
+  },
+  "philippines/taho-painted": {
+   "title": "Taho!",
    "collection": "philippines",
    "collectionName": "Pilipinas",
    "price": 5
@@ -34572,6 +35286,12 @@
    "collectionName": "Pilipinas",
    "price": 5
   },
+  "philippines/ube-painted": {
+   "title": "Ube",
+   "collection": "philippines",
+   "collectionName": "Pilipinas",
+   "price": 5
+  },
   "philippines/tatay": {
    "title": "Tatay",
    "collection": "philippines",
@@ -34584,32 +35304,56 @@
    "collectionName": "Pilipinas",
    "price": 5
   },
+  "philippines/simbang-gabi-painted": {
+   "title": "Simbang Gabi",
+   "collection": "philippines",
+   "collectionName": "Pilipinas",
+   "price": 5
+  },
   "philippines/magandang-umaga": {
    "title": "Magandang Umaga",
    "collection": "philippines",
    "collectionName": "Pilipinas",
    "price": 5
   },
+  "philippines/sari-sari-store-painted": {
+   "title": "Sari-Sari Store",
+   "collection": "philippines",
+   "collectionName": "Pilipinas",
+   "price": 5
+  },
   "philippines/taho": {
-   "title": "Tahooo!",
+   "title": "Tahooo! Classic",
    "collection": "philippines",
    "collectionName": "Pilipinas",
    "price": 5
   },
   "philippines/ube": {
-   "title": "Ube",
+   "title": "Ube Classic",
+   "collection": "philippines",
+   "collectionName": "Pilipinas",
+   "price": 5
+  },
+  "philippines/gigil-painted": {
+   "title": "Gigil!",
    "collection": "philippines",
    "collectionName": "Pilipinas",
    "price": 5
   },
   "philippines/simbang-gabi": {
-   "title": "Simbang Gabi",
+   "title": "Simbang Gabi Classic",
    "collection": "philippines",
    "collectionName": "Pilipinas",
    "price": 5
   },
   "philippines/sari-sari-store": {
-   "title": "Sari-Sari Store",
+   "title": "Sari-Sari Store Classic",
+   "collection": "philippines",
+   "collectionName": "Pilipinas",
+   "price": 5
+  },
+  "philippines/banaue-painted": {
+   "title": "Banaue",
    "collection": "philippines",
    "collectionName": "Pilipinas",
    "price": 5
@@ -34621,19 +35365,31 @@
    "price": 5
   },
   "philippines/gigil": {
-   "title": "Gigil!",
+   "title": "Gigil! Classic",
+   "collection": "philippines",
+   "collectionName": "Pilipinas",
+   "price": 5
+  },
+  "philippines/el-nido-painted": {
+   "title": "El Nido",
    "collection": "philippines",
    "collectionName": "Pilipinas",
    "price": 5
   },
   "philippines/banaue": {
-   "title": "Banaue",
+   "title": "Banaue Classic",
+   "collection": "philippines",
+   "collectionName": "Pilipinas",
+   "price": 5
+  },
+  "philippines/philippine-tarsier-painted": {
+   "title": "Philippine Tarsier",
    "collection": "philippines",
    "collectionName": "Pilipinas",
    "price": 5
   },
   "philippines/el-nido": {
-   "title": "El Nido",
+   "title": "El Nido Classic",
    "collection": "philippines",
    "collectionName": "Pilipinas",
    "price": 5
@@ -34644,8 +35400,14 @@
    "collectionName": "Pilipinas",
    "price": 5
   },
-  "philippines/mabuhay": {
+  "philippines/mabuhay-painted": {
    "title": "Mabuhay!",
+   "collection": "philippines",
+   "collectionName": "Pilipinas",
+   "price": 5
+  },
+  "philippines/mabuhay": {
+   "title": "Mabuhay! Classic",
    "collection": "philippines",
    "collectionName": "Pilipinas",
    "price": 5
@@ -35034,7 +35796,19 @@
    "collectionName": "India",
    "price": 5
   },
+  "india/happy-diwali-painted": {
+   "title": "Happy Diwali",
+   "collection": "india",
+   "collectionName": "India",
+   "price": 5
+  },
   "india/masala-dabba": {
+   "title": "Masala Dabba Classic",
+   "collection": "india",
+   "collectionName": "India",
+   "price": 5
+  },
+  "india/masala-dabba-painted": {
    "title": "Masala Dabba",
    "collection": "india",
    "collectionName": "India",
@@ -35047,6 +35821,12 @@
    "price": 5
   },
   "india/chai": {
+   "title": "Chai? Classic",
+   "collection": "india",
+   "collectionName": "India",
+   "price": 5
+  },
+  "india/chai-painted": {
    "title": "Chai?",
    "collection": "india",
    "collectionName": "India",
@@ -35058,26 +35838,50 @@
    "collectionName": "India",
    "price": 5
   },
+  "india/taj-mahal-painted": {
+   "title": "Taj Mahal",
+   "collection": "india",
+   "collectionName": "India",
+   "price": 5
+  },
   "india/ekdum-filmy": {
    "title": "Ekdum Filmy!",
    "collection": "india",
    "collectionName": "India",
    "price": 5
   },
+  "india/kerala-painted": {
+   "title": "Kerala",
+   "collection": "india",
+   "collectionName": "India",
+   "price": 5
+  },
   "india/taj-mahal": {
-   "title": "Taj Mahal",
+   "title": "Taj Mahal Classic",
    "collection": "india",
    "collectionName": "India",
    "price": 5
   },
   "india/kerala": {
-   "title": "Kerala",
+   "title": "Kerala Classic",
+   "collection": "india",
+   "collectionName": "India",
+   "price": 5
+  },
+  "india/three-whistles-painted": {
+   "title": "Three Whistles",
    "collection": "india",
    "collectionName": "India",
    "price": 5
   },
   "india/teen-seeti": {
    "title": "Teen Seeti",
+   "collection": "india",
+   "collectionName": "India",
+   "price": 5
+  },
+  "india/indian-peacock-painted": {
+   "title": "Indian Peacock",
    "collection": "india",
    "collectionName": "India",
    "price": 5
@@ -35094,8 +35898,20 @@
    "collectionName": "India",
    "price": 5
   },
+  "india/jalebi-painted": {
+   "title": "Jalebi",
+   "collection": "india",
+   "collectionName": "India",
+   "price": 5
+  },
   "india/thoda-adjust-karo": {
    "title": "Thoda Adjust Karo",
+   "collection": "india",
+   "collectionName": "India",
+   "price": 5
+  },
+  "india/filter-kaapi-painted": {
+   "title": "Filter Kaapi",
    "collection": "india",
    "collectionName": "India",
    "price": 5
@@ -35107,19 +35923,37 @@
    "price": 5
   },
   "india/jalebi": {
-   "title": "Jalebi",
+   "title": "Jalebi Classic",
+   "collection": "india",
+   "collectionName": "India",
+   "price": 5
+  },
+  "india/dosa-painted": {
+   "title": "Dosa",
    "collection": "india",
    "collectionName": "India",
    "price": 5
   },
   "india/filter-kaapi": {
-   "title": "Filter Kaapi",
+   "title": "Filter Kaapi Classic",
+   "collection": "india",
+   "collectionName": "India",
+   "price": 5
+  },
+  "india/happy-holi-painted": {
+   "title": "Happy Holi!",
    "collection": "india",
    "collectionName": "India",
    "price": 5
   },
   "india/dosa": {
-   "title": "Dosa",
+   "title": "Dosa Classic",
+   "collection": "india",
+   "collectionName": "India",
+   "price": 5
+  },
+  "india/jugaad-painted": {
+   "title": "Jugaad",
    "collection": "india",
    "collectionName": "India",
    "price": 5
@@ -35136,8 +35970,20 @@
    "collectionName": "India",
    "price": 5
   },
+  "india/samosa-painted": {
+   "title": "Samosa",
+   "collection": "india",
+   "collectionName": "India",
+   "price": 5
+  },
   "india/kai-po-che": {
    "title": "Kai Po Che!",
+   "collection": "india",
+   "collectionName": "India",
+   "price": 5
+  },
+  "india/biryani-painted": {
+   "title": "Biryani",
    "collection": "india",
    "collectionName": "India",
    "price": 5
@@ -35149,31 +35995,55 @@
    "price": 5
   },
   "india/jugaad": {
-   "title": "Jugaad",
+   "title": "Jugaad Classic",
    "collection": "india",
    "collectionName": "India",
    "price": 5
   },
-  "india/samosa": {
-   "title": "Samosa",
-   "collection": "india",
-   "collectionName": "India",
-   "price": 5
-  },
-  "india/biryani": {
-   "title": "Biryani",
-   "collection": "india",
-   "collectionName": "India",
-   "price": 5
-  },
-  "india/rakhi": {
+  "india/rakhi-painted": {
    "title": "Rakhi",
    "collection": "india",
    "collectionName": "India",
    "price": 5
   },
-  "india/mango-season": {
+  "india/samosa": {
+   "title": "Samosa Classic",
+   "collection": "india",
+   "collectionName": "India",
+   "price": 5
+  },
+  "india/mango-season-painted": {
    "title": "Mango Season",
+   "collection": "india",
+   "collectionName": "India",
+   "price": 5
+  },
+  "india/biryani": {
+   "title": "Biryani Classic",
+   "collection": "india",
+   "collectionName": "India",
+   "price": 5
+  },
+  "india/rakhi": {
+   "title": "Rakhi Classic",
+   "collection": "india",
+   "collectionName": "India",
+   "price": 5
+  },
+  "india/monsoon-painted": {
+   "title": "Monsoon",
+   "collection": "india",
+   "collectionName": "India",
+   "price": 5
+  },
+  "india/mango-season": {
+   "title": "Mango Season Classic",
+   "collection": "india",
+   "collectionName": "India",
+   "price": 5
+  },
+  "india/namaste-painted": {
+   "title": "Namaste",
    "collection": "india",
    "collectionName": "India",
    "price": 5
@@ -35184,26 +36054,44 @@
    "collectionName": "India",
    "price": 5
   },
-  "india/namaste": {
-   "title": "Namaste",
-   "collection": "india",
-   "collectionName": "India",
-   "price": 5
-  },
-  "india/howzat": {
+  "india/howzat-painted": {
    "title": "Howzat!",
    "collection": "india",
    "collectionName": "India",
    "price": 5
   },
-  "india/jaipur": {
+  "india/namaste": {
+   "title": "Namaste Classic",
+   "collection": "india",
+   "collectionName": "India",
+   "price": 5
+  },
+  "india/howzat": {
+   "title": "Howzat! Classic",
+   "collection": "india",
+   "collectionName": "India",
+   "price": 5
+  },
+  "india/jaipur-painted": {
    "title": "Jaipur",
    "collection": "india",
    "collectionName": "India",
    "price": 5
   },
-  "india/nanis-kitchen": {
+  "india/jaipur": {
+   "title": "Jaipur Classic",
+   "collection": "india",
+   "collectionName": "India",
+   "price": 5
+  },
+  "india/nanis-kitchen-painted": {
    "title": "Nani's Kitchen",
+   "collection": "india",
+   "collectionName": "India",
+   "price": 5
+  },
+  "india/nanis-kitchen": {
+   "title": "Nani's Kitchen Classic",
    "collection": "india",
    "collectionName": "India",
    "price": 5
@@ -36726,14 +37614,32 @@
    "collectionName": "Korea",
    "price": 5
   },
-  "korea/bibimbap": {
+  "korea/bibimbap-painted": {
    "title": "Bibimbap",
+   "collection": "korea",
+   "collectionName": "Korea",
+   "price": 5
+  },
+  "korea/bibimbap": {
+   "title": "Bibimbap Classic",
+   "collection": "korea",
+   "collectionName": "Korea",
+   "price": 5
+  },
+  "korea/jeong-painted": {
+   "title": "Jeong",
    "collection": "korea",
    "collectionName": "Korea",
    "price": 5
   },
   "korea/halmeoni": {
    "title": "Halmeoni",
+   "collection": "korea",
+   "collectionName": "Korea",
+   "price": 5
+  },
+  "korea/tteokbokki-painted": {
+   "title": "Tteokbokki",
    "collection": "korea",
    "collectionName": "Korea",
    "price": 5
@@ -36745,13 +37651,25 @@
    "price": 5
   },
   "korea/jeong": {
-   "title": "Jeong",
+   "title": "Jeong Classic",
+   "collection": "korea",
+   "collectionName": "Korea",
+   "price": 5
+  },
+  "korea/tiger-and-magpie-painted": {
+   "title": "Tiger & Magpie",
    "collection": "korea",
    "collectionName": "Korea",
    "price": 5
   },
   "korea/tteokbokki": {
-   "title": "Tteokbokki",
+   "title": "Tteokbokki Classic",
+   "collection": "korea",
+   "collectionName": "Korea",
+   "price": 5
+  },
+  "korea/hanbok-painted": {
+   "title": "Hanbok",
    "collection": "korea",
    "collectionName": "Korea",
    "price": 5
@@ -36762,32 +37680,62 @@
    "collectionName": "Korea",
    "price": 5
   },
-  "korea/hanbok": {
-   "title": "Hanbok",
-   "collection": "korea",
-   "collectionName": "Korea",
-   "price": 5
-  },
-  "korea/gyeongbokgung": {
+  "korea/gyeongbokgung-painted": {
    "title": "Gyeongbokgung",
    "collection": "korea",
    "collectionName": "Korea",
    "price": 5
   },
-  "korea/chuseok": {
+  "korea/hanbok": {
+   "title": "Hanbok Classic",
+   "collection": "korea",
+   "collectionName": "Korea",
+   "price": 5
+  },
+  "korea/chuseok-painted": {
    "title": "Chuseok",
    "collection": "korea",
    "collectionName": "Korea",
    "price": 5
   },
-  "korea/haenyeo": {
+  "korea/gyeongbokgung": {
+   "title": "Gyeongbokgung Classic",
+   "collection": "korea",
+   "collectionName": "Korea",
+   "price": 5
+  },
+  "korea/chuseok": {
+   "title": "Chuseok Classic",
+   "collection": "korea",
+   "collectionName": "Korea",
+   "price": 5
+  },
+  "korea/haenyeo-painted": {
    "title": "Haenyeo",
    "collection": "korea",
    "collectionName": "Korea",
    "price": 5
   },
-  "korea/kimchi-jjigae": {
+  "korea/haenyeo": {
+   "title": "Haenyeo Classic",
+   "collection": "korea",
+   "collectionName": "Korea",
+   "price": 5
+  },
+  "korea/kimchi-jjigae-painted": {
    "title": "Kimchi Jjigae",
+   "collection": "korea",
+   "collectionName": "Korea",
+   "price": 5
+  },
+  "korea/kimchi-jjigae": {
+   "title": "Kimchi Jjigae Classic",
+   "collection": "korea",
+   "collectionName": "Korea",
+   "price": 5
+  },
+  "korea/hotteok-painted": {
+   "title": "Hotteok",
    "collection": "korea",
    "collectionName": "Korea",
    "price": 5
@@ -36799,13 +37747,25 @@
    "price": 5
   },
   "korea/hotteok": {
-   "title": "Hotteok",
+   "title": "Hotteok Classic",
+   "collection": "korea",
+   "collectionName": "Korea",
+   "price": 5
+  },
+  "korea/jangdokdae-painted": {
+   "title": "Jangdokdae",
    "collection": "korea",
    "collectionName": "Korea",
    "price": 5
   },
   "korea/jangdokdae": {
-   "title": "Jangdokdae",
+   "title": "Jangdokdae Classic",
+   "collection": "korea",
+   "collectionName": "Korea",
+   "price": 5
+  },
+  "korea/rose-of-sharon-painted": {
+   "title": "Rose of Sharon",
    "collection": "korea",
    "collectionName": "Korea",
    "price": 5
@@ -36816,8 +37776,14 @@
    "collectionName": "Korea",
    "price": 5
   },
-  "korea/tteokguk": {
+  "korea/tteokguk-painted": {
    "title": "Tteokguk",
+   "collection": "korea",
+   "collectionName": "Korea",
+   "price": 5
+  },
+  "korea/tteokguk": {
+   "title": "Tteokguk Classic",
    "collection": "korea",
    "collectionName": "Korea",
    "price": 5
@@ -36828,37 +37794,73 @@
    "collectionName": "Korea",
    "price": 5
   },
-  "korea/namsan": {
+  "korea/namsan-painted": {
    "title": "Namsan",
    "collection": "korea",
    "collectionName": "Korea",
    "price": 5
   },
-  "korea/bungeoppang": {
+  "korea/namsan": {
+   "title": "Namsan Classic",
+   "collection": "korea",
+   "collectionName": "Korea",
+   "price": 5
+  },
+  "korea/bungeoppang-painted": {
    "title": "Bungeoppang",
    "collection": "korea",
    "collectionName": "Korea",
    "price": 5
   },
-  "korea/pojangmacha": {
+  "korea/bungeoppang": {
+   "title": "Bungeoppang Classic",
+   "collection": "korea",
+   "collectionName": "Korea",
+   "price": 5
+  },
+  "korea/pojangmacha-painted": {
    "title": "Pojangmacha",
    "collection": "korea",
    "collectionName": "Korea",
    "price": 5
   },
+  "korea/pojangmacha": {
+   "title": "Pojangmacha Classic",
+   "collection": "korea",
+   "collectionName": "Korea",
+   "price": 5
+  },
   "korea/samgyeopsal": {
+   "title": "Samgyeopsal Classic",
+   "collection": "korea",
+   "collectionName": "Korea",
+   "price": 5
+  },
+  "korea/samgyeopsal-painted": {
    "title": "Samgyeopsal",
    "collection": "korea",
    "collectionName": "Korea",
    "price": 5
   },
   "korea/ramyeon": {
+   "title": "Ramyeon Classic",
+   "collection": "korea",
+   "collectionName": "Korea",
+   "price": 5
+  },
+  "korea/ramyeon-painted": {
    "title": "Ramyeon",
    "collection": "korea",
    "collectionName": "Korea",
    "price": 5
   },
   "korea/kimchi": {
+   "title": "Kimchi Classic",
+   "collection": "korea",
+   "collectionName": "Korea",
+   "price": 5
+  },
+  "korea/kimchi-painted": {
    "title": "Kimchi",
    "collection": "korea",
    "collectionName": "Korea",
@@ -36870,6 +37872,12 @@
    "collectionName": "Korea",
    "price": 5
   },
+  "korea/jeju-tangerines-painted": {
+   "title": "Jeju Tangerines",
+   "collection": "korea",
+   "collectionName": "Korea",
+   "price": 5
+  },
   "korea/dol-hareubang": {
    "title": "Dol Hareubang",
    "collection": "korea",
@@ -36877,6 +37885,12 @@
    "price": 5
   },
   "korea/boseong": {
+   "title": "Boseong Classic",
+   "collection": "korea",
+   "collectionName": "Korea",
+   "price": 5
+  },
+  "korea/boseong-painted": {
    "title": "Boseong",
    "collection": "korea",
    "collectionName": "Korea",
@@ -36888,14 +37902,26 @@
    "collectionName": "Korea",
    "price": 5
   },
-  "korea/jjimjilbang": {
+  "korea/jjimjilbang-painted": {
    "title": "Jjimjilbang",
    "collection": "korea",
    "collectionName": "Korea",
    "price": 5
   },
-  "korea/yut-nori": {
+  "korea/jjimjilbang": {
+   "title": "Jjimjilbang Classic",
+   "collection": "korea",
+   "collectionName": "Korea",
+   "price": 5
+  },
+  "korea/yut-nori-painted": {
    "title": "Yut Nori",
+   "collection": "korea",
+   "collectionName": "Korea",
+   "price": 5
+  },
+  "korea/yut-nori": {
+   "title": "Yut Nori Classic",
    "collection": "korea",
    "collectionName": "Korea",
    "price": 5
@@ -38521,12 +39547,24 @@
    "price": 5
   },
   "japan/kyoto": {
+   "title": "Kyoto Classic",
+   "collection": "japan",
+   "collectionName": "Japan",
+   "price": 5
+  },
+  "japan/kyoto-painted": {
    "title": "Kyoto",
    "collection": "japan",
    "collectionName": "Japan",
    "price": 5
   },
   "japan/miyajima": {
+   "title": "Miyajima Classic",
+   "collection": "japan",
+   "collectionName": "Japan",
+   "price": 5
+  },
+  "japan/miyajima-painted": {
    "title": "Miyajima",
    "collection": "japan",
    "collectionName": "Japan",
@@ -38539,6 +39577,12 @@
    "price": 5
   },
   "japan/ramen": {
+   "title": "Ramen Classic",
+   "collection": "japan",
+   "collectionName": "Japan",
+   "price": 5
+  },
+  "japan/ramen-painted": {
    "title": "Ramen",
    "collection": "japan",
    "collectionName": "Japan",
@@ -38551,6 +39595,12 @@
    "price": 5
   },
   "japan/onsen": {
+   "title": "Onsen Classic",
+   "collection": "japan",
+   "collectionName": "Japan",
+   "price": 5
+  },
+  "japan/onsen-painted": {
    "title": "Onsen",
    "collection": "japan",
    "collectionName": "Japan",
@@ -38558,6 +39608,12 @@
   },
   "japan/wan-wan": {
    "title": "Wan Wan!",
+   "collection": "japan",
+   "collectionName": "Japan",
+   "price": 5
+  },
+  "japan/mount-fuji-painted": {
+   "title": "Mount Fuji",
    "collection": "japan",
    "collectionName": "Japan",
    "price": 5
@@ -38574,6 +39630,12 @@
    "collectionName": "Japan",
    "price": 5
   },
+  "japan/red-crowned-crane-painted": {
+   "title": "Red-Crowned Crane",
+   "collection": "japan",
+   "collectionName": "Japan",
+   "price": 5
+  },
   "japan/tsuru": {
    "title": "Tsuru",
    "collection": "japan",
@@ -38586,14 +39648,26 @@
    "collectionName": "Japan",
    "price": 5
   },
-  "japan/osechi": {
+  "japan/osechi-painted": {
    "title": "Osechi",
    "collection": "japan",
    "collectionName": "Japan",
    "price": 5
   },
-  "japan/koi": {
+  "japan/osechi": {
+   "title": "Osechi Classic",
+   "collection": "japan",
+   "collectionName": "Japan",
+   "price": 5
+  },
+  "japan/koi-painted": {
    "title": "Koi",
+   "collection": "japan",
+   "collectionName": "Japan",
+   "price": 5
+  },
+  "japan/koi": {
+   "title": "Koi Classic",
    "collection": "japan",
    "collectionName": "Japan",
    "price": 5
@@ -38604,8 +39678,14 @@
    "collectionName": "Japan",
    "price": 5
   },
-  "japan/sento": {
+  "japan/sento-painted": {
    "title": "Sento",
+   "collection": "japan",
+   "collectionName": "Japan",
+   "price": 5
+  },
+  "japan/sento": {
+   "title": "Sento Classic",
    "collection": "japan",
    "collectionName": "Japan",
    "price": 5
@@ -38616,7 +39696,19 @@
    "collectionName": "Japan",
    "price": 5
   },
+  "japan/japanese-white-eye-painted": {
+   "title": "Japanese White-Eye",
+   "collection": "japan",
+   "collectionName": "Japan",
+   "price": 5
+  },
   "japan/kotatsu": {
+   "title": "Kotatsu Classic",
+   "collection": "japan",
+   "collectionName": "Japan",
+   "price": 5
+  },
+  "japan/kotatsu-painted": {
    "title": "Kotatsu",
    "collection": "japan",
    "collectionName": "Japan",
@@ -38634,26 +39726,44 @@
    "collectionName": "Japan",
    "price": 5
   },
-  "japan/onigiri": {
+  "japan/onigiri-painted": {
    "title": "Onigiri",
    "collection": "japan",
    "collectionName": "Japan",
    "price": 5
   },
+  "japan/onigiri": {
+   "title": "Onigiri Classic",
+   "collection": "japan",
+   "collectionName": "Japan",
+   "price": 5
+  },
   "japan/matcha": {
+   "title": "Matcha Classic",
+   "collection": "japan",
+   "collectionName": "Japan",
+   "price": 5
+  },
+  "japan/matcha-painted": {
    "title": "Matcha",
    "collection": "japan",
    "collectionName": "Japan",
    "price": 5
   },
   "japan/daruma": {
+   "title": "Daruma Classic",
+   "collection": "japan",
+   "collectionName": "Japan",
+   "price": 5
+  },
+  "japan/daruma-painted": {
    "title": "Daruma",
    "collection": "japan",
    "collectionName": "Japan",
    "price": 5
   },
   "japan/wabi-sabi": {
-   "title": "Wabi-sabi",
+   "title": "Wabi-sabi Classic",
    "collection": "japan",
    "collectionName": "Japan",
    "price": 5
@@ -38664,8 +39774,14 @@
    "collectionName": "Japan",
    "price": 5
   },
+  "japan/wabi-sabi-painted": {
+   "title": "Wabi-sabi",
+   "collection": "japan",
+   "collectionName": "Japan",
+   "price": 5
+  },
   "japan/kawaii": {
-   "title": "Kawaii",
+   "title": "Kawaii Classic",
    "collection": "japan",
    "collectionName": "Japan",
    "price": 5
@@ -38676,8 +39792,20 @@
    "collectionName": "Japan",
    "price": 5
   },
+  "japan/kawaii-painted": {
+   "title": "Kawaii",
+   "collection": "japan",
+   "collectionName": "Japan",
+   "price": 5
+  },
   "japan/arigatou": {
    "title": "Arigatou",
+   "collection": "japan",
+   "collectionName": "Japan",
+   "price": 5
+  },
+  "japan/ocean-waves-painted": {
+   "title": "Ocean Waves",
    "collection": "japan",
    "collectionName": "Japan",
    "price": 5
@@ -38689,6 +39817,12 @@
    "price": 5
   },
   "japan/mochi": {
+   "title": "Mochi Classic",
+   "collection": "japan",
+   "collectionName": "Japan",
+   "price": 5
+  },
+  "japan/mochi-painted": {
    "title": "Mochi",
    "collection": "japan",
    "collectionName": "Japan",
@@ -40326,6 +41460,12 @@
    "collectionName": "Brasil",
    "price": 5
   },
+  "brasil/saudade-painted": {
+   "title": "Saudade",
+   "collection": "brasil",
+   "collectionName": "Brasil",
+   "price": 5
+  },
   "brasil/casa-de-vo": {
    "title": "Casa de Vó",
    "collection": "brasil",
@@ -40339,19 +41479,31 @@
    "price": 5
   },
   "brasil/guarana": {
-   "title": "Guaraná",
+   "title": "Guaraná Classic",
+   "collection": "brasil",
+   "collectionName": "Brasil",
+   "price": 5
+  },
+  "brasil/cafune-painted": {
+   "title": "Cafuné",
    "collection": "brasil",
    "collectionName": "Brasil",
    "price": 5
   },
   "brasil/festa-junina": {
-   "title": "Festa Junina",
+   "title": "Festa Junina Classic",
    "collection": "brasil",
    "collectionName": "Brasil",
    "price": 5
   },
   "brasil/saudade": {
-   "title": "Saudade",
+   "title": "Saudade Classic",
+   "collection": "brasil",
+   "collectionName": "Brasil",
+   "price": 5
+  },
+  "brasil/copacabana-painted": {
+   "title": "Copacabana",
    "collection": "brasil",
    "collectionName": "Brasil",
    "price": 5
@@ -40363,12 +41515,18 @@
    "price": 5
   },
   "brasil/coxinha": {
-   "title": "Coxinha",
+   "title": "Coxinha Classic",
    "collection": "brasil",
    "collectionName": "Brasil",
    "price": 5
   },
   "brasil/pao-de-queijo": {
+   "title": "Pão de Queijo Classic",
+   "collection": "brasil",
+   "collectionName": "Brasil",
+   "price": 5
+  },
+  "brasil/pao-de-queijo-painted": {
    "title": "Pão de Queijo",
    "collection": "brasil",
    "collectionName": "Brasil",
@@ -40382,6 +41540,12 @@
   },
   "brasil/gratidao": {
    "title": "Gratidão",
+   "collection": "brasil",
+   "collectionName": "Brasil",
+   "price": 5
+  },
+  "brasil/brigadeiro-painted": {
+   "title": "Brigadeiro",
    "collection": "brasil",
    "collectionName": "Brasil",
    "price": 5
@@ -40404,6 +41568,12 @@
    "collectionName": "Brasil",
    "price": 5
   },
+  "brasil/coxinha-painted": {
+   "title": "Coxinha",
+   "collection": "brasil",
+   "collectionName": "Brasil",
+   "price": 5
+  },
   "brasil/cafe-passado": {
    "title": "Café Passado",
    "collection": "brasil",
@@ -40412,6 +41582,12 @@
   },
   "brasil/bah-tche": {
    "title": "Bah, Tchê!",
+   "collection": "brasil",
+   "collectionName": "Brasil",
+   "price": 5
+  },
+  "brasil/bonfim-painted": {
+   "title": "Bonfim",
    "collection": "brasil",
    "collectionName": "Brasil",
    "price": 5
@@ -40429,19 +41605,31 @@
    "price": 5
   },
   "brasil/brigadeiro": {
-   "title": "Brigadeiro",
+   "title": "Brigadeiro Classic",
+   "collection": "brasil",
+   "collectionName": "Brasil",
+   "price": 5
+  },
+  "brasil/acai-bowl-painted": {
+   "title": "Açaí Bowl",
    "collection": "brasil",
    "collectionName": "Brasil",
    "price": 5
   },
   "brasil/cafune": {
-   "title": "Cafuné",
+   "title": "Cafuné Classic",
    "collection": "brasil",
    "collectionName": "Brasil",
    "price": 5
   },
   "brasil/acai-na-tigela": {
    "title": "Açaí na Tigela",
+   "collection": "brasil",
+   "collectionName": "Brasil",
+   "price": 5
+  },
+  "brasil/guarana-painted": {
+   "title": "Guaraná",
    "collection": "brasil",
    "collectionName": "Brasil",
    "price": 5
@@ -40453,13 +41641,19 @@
    "price": 5
   },
   "brasil/jabuticaba": {
-   "title": "Jabuticaba",
+   "title": "Jabuticaba Classic",
    "collection": "brasil",
    "collectionName": "Brasil",
    "price": 5
   },
   "brasil/carnaval": {
    "title": "Carnaval",
+   "collection": "brasil",
+   "collectionName": "Brasil",
+   "price": 5
+  },
+  "brasil/festa-junina-painted": {
+   "title": "Festa Junina",
    "collection": "brasil",
    "collectionName": "Brasil",
    "price": 5
@@ -40472,6 +41666,12 @@
   },
   "brasil/tamo-junto": {
    "title": "Tamo Junto",
+   "collection": "brasil",
+   "collectionName": "Brasil",
+   "price": 5
+  },
+  "brasil/mandacaru-painted": {
+   "title": "Mandacaru",
    "collection": "brasil",
    "collectionName": "Brasil",
    "price": 5
@@ -40490,6 +41690,12 @@
   },
   "brasil/ipe-amarelo": {
    "title": "Ipê Amarelo",
+   "collection": "brasil",
+   "collectionName": "Brasil",
+   "price": 5
+  },
+  "brasil/jabuticaba-painted": {
+   "title": "Jabuticaba",
    "collection": "brasil",
    "collectionName": "Brasil",
    "price": 5
@@ -40621,6 +41827,12 @@
    "price": 5
   },
   "greece/ftou-ftou": {
+   "title": "Ftou, Ftou! Classic",
+   "collection": "greece",
+   "collectionName": "Greece",
+   "price": 5
+  },
+  "greece/ftou-ftou-painted": {
    "title": "Ftou, Ftou!",
    "collection": "greece",
    "collectionName": "Greece",
@@ -40633,19 +41845,31 @@
    "price": 5
   },
   "greece/santorini": {
+   "title": "Santorini Classic",
+   "collection": "greece",
+   "collectionName": "Greece",
+   "price": 5
+  },
+  "greece/santorini-painted": {
    "title": "Santorini",
    "collection": "greece",
    "collectionName": "Greece",
    "price": 5
   },
   "greece/philotimo": {
-   "title": "Philotimo",
+   "title": "Philotimo Classic",
    "collection": "greece",
    "collectionName": "Greece",
    "price": 5
   },
   "greece/spanakopita": {
-   "title": "Spanakopita",
+   "title": "Spanakopita Classic",
+   "collection": "greece",
+   "collectionName": "Greece",
+   "price": 5
+  },
+  "greece/philotimo-painted": {
+   "title": "Philotimo",
    "collection": "greece",
    "collectionName": "Greece",
    "price": 5
@@ -40662,8 +41886,20 @@
    "collectionName": "Greece",
    "price": 5
   },
+  "greece/spanakopita-painted": {
+   "title": "Spanakopita",
+   "collection": "greece",
+   "collectionName": "Greece",
+   "price": 5
+  },
   "greece/kafedaki": {
    "title": "Kafedaki",
+   "collection": "greece",
+   "collectionName": "Greece",
+   "price": 5
+  },
+  "greece/greek-coffee-painted": {
+   "title": "Greek Coffee",
    "collection": "greece",
    "collectionName": "Greece",
    "price": 5
@@ -40680,6 +41916,12 @@
    "collectionName": "Greece",
    "price": 5
   },
+  "greece/athens-painted": {
+   "title": "Athens",
+   "collection": "greece",
+   "collectionName": "Greece",
+   "price": 5
+  },
   "greece/siga-siga": {
    "title": "Siga Siga",
    "collection": "greece",
@@ -40692,6 +41934,12 @@
    "collectionName": "Greece",
    "price": 5
   },
+  "greece/kefi-painted": {
+   "title": "Kefi",
+   "collection": "greece",
+   "collectionName": "Greece",
+   "price": 5
+  },
   "greece/pappou": {
    "title": "Pappou",
    "collection": "greece",
@@ -40699,19 +41947,31 @@
    "price": 5
   },
   "greece/kefi": {
-   "title": "Kefi",
+   "title": "Kefi Classic",
+   "collection": "greece",
+   "collectionName": "Greece",
+   "price": 5
+  },
+  "greece/loukoumades-painted": {
+   "title": "Loukoumades",
    "collection": "greece",
    "collectionName": "Greece",
    "price": 5
   },
   "greece/loukoumades": {
-   "title": "Loukoumades",
+   "title": "Loukoumades Classic",
    "collection": "greece",
    "collectionName": "Greece",
    "price": 5
   },
   "greece/horiatiki": {
    "title": "Horiatiki",
+   "collection": "greece",
+   "collectionName": "Greece",
+   "price": 5
+  },
+  "greece/greek-salad-painted": {
+   "title": "Greek Salad",
    "collection": "greece",
    "collectionName": "Greece",
    "price": 5
@@ -40728,8 +41988,14 @@
    "collectionName": "Greece",
    "price": 5
   },
-  "greece/opa": {
+  "greece/opa-painted": {
    "title": "Opa!",
+   "collection": "greece",
+   "collectionName": "Greece",
+   "price": 5
+  },
+  "greece/opa": {
+   "title": "Opa! Classic",
    "collection": "greece",
    "collectionName": "Greece",
    "price": 5
@@ -40740,8 +42006,14 @@
    "collectionName": "Greece",
    "price": 5
   },
-  "greece/mykonos": {
+  "greece/mykonos-painted": {
    "title": "Mykonos",
+   "collection": "greece",
+   "collectionName": "Greece",
+   "price": 5
+  },
+  "greece/mykonos": {
+   "title": "Mykonos Classic",
    "collection": "greece",
    "collectionName": "Greece",
    "price": 5
@@ -40752,8 +42024,20 @@
    "collectionName": "Greece",
    "price": 5
   },
+  "greece/frappe-painted": {
+   "title": "Frappé",
+   "collection": "greece",
+   "collectionName": "Greece",
+   "price": 5
+  },
   "greece/spiti-mou": {
    "title": "Spiti Mou",
+   "collection": "greece",
+   "collectionName": "Greece",
+   "price": 5
+  },
+  "greece/summer-painted": {
+   "title": "Summer",
    "collection": "greece",
    "collectionName": "Greece",
    "price": 5
@@ -40765,7 +42049,13 @@
    "price": 5
   },
   "greece/frappe": {
-   "title": "Frappé",
+   "title": "Frappé Classic",
+   "collection": "greece",
+   "collectionName": "Greece",
+   "price": 5
+  },
+  "greece/meteora-painted": {
+   "title": "Meteora",
    "collection": "greece",
    "collectionName": "Greece",
    "price": 5
@@ -40777,13 +42067,19 @@
    "price": 5
   },
   "greece/meteora": {
-   "title": "Meteora",
+   "title": "Meteora Classic",
+   "collection": "greece",
+   "collectionName": "Greece",
+   "price": 5
+  },
+  "greece/avgolemono-painted": {
+   "title": "Avgolemono",
    "collection": "greece",
    "collectionName": "Greece",
    "price": 5
   },
   "greece/avgolemono": {
-   "title": "Avgolemono",
+   "title": "Avgolemono Classic",
    "collection": "greece",
    "collectionName": "Greece",
    "price": 5
@@ -40794,8 +42090,14 @@
    "collectionName": "Greece",
    "price": 5
   },
-  "greece/souvlaki": {
+  "greece/souvlaki-painted": {
    "title": "Souvlaki",
+   "collection": "greece",
+   "collectionName": "Greece",
+   "price": 5
+  },
+  "greece/souvlaki": {
+   "title": "Souvlaki Classic",
    "collection": "greece",
    "collectionName": "Greece",
    "price": 5
@@ -42426,8 +43728,14 @@
    "collectionName": "France",
    "price": 5
   },
+  "france/baguette-painted": {
+   "title": "Baguette",
+   "collection": "france",
+   "collectionName": "France",
+   "price": 5
+  },
   "france/cafe-creme": {
-   "title": "Café Crème",
+   "title": "Café Crème Classic",
    "collection": "france",
    "collectionName": "France",
    "price": 5
@@ -42444,6 +43752,12 @@
    "collectionName": "France",
    "price": 5
   },
+  "france/cafe-creme-painted": {
+   "title": "Café Crème",
+   "collection": "france",
+   "collectionName": "France",
+   "price": 5
+  },
   "france/l-heure-de-l-apero": {
    "title": "L'Heure de l'Apéro",
    "collection": "france",
@@ -42451,13 +43765,19 @@
    "price": 5
   },
   "france/oh-la-la": {
-   "title": "Oh Là Là!",
+   "title": "Oh Là Là! Classic",
    "collection": "france",
    "collectionName": "France",
    "price": 5
   },
   "france/bonjour": {
    "title": "Bonjour!",
+   "collection": "france",
+   "collectionName": "France",
+   "price": 5
+  },
+  "france/oh-la-la-painted": {
+   "title": "Oh Là Là!",
    "collection": "france",
    "collectionName": "France",
    "price": 5
@@ -42469,7 +43789,7 @@
    "price": 5
   },
   "france/cocorico": {
-   "title": "Cocorico!",
+   "title": "Cocorico! Classic",
    "collection": "france",
    "collectionName": "France",
    "price": 5
@@ -42480,14 +43800,26 @@
    "collectionName": "France",
    "price": 5
   },
+  "france/cocorico-painted": {
+   "title": "Cocorico!",
+   "collection": "france",
+   "collectionName": "France",
+   "price": 5
+  },
   "france/mont-saint-michel": {
-   "title": "Mont-Saint-Michel",
+   "title": "Mont-Saint-Michel Classic",
    "collection": "france",
    "collectionName": "France",
    "price": 5
   },
   "france/petit-a-petit": {
    "title": "Petit à Petit",
+   "collection": "france",
+   "collectionName": "France",
+   "price": 5
+  },
+  "france/mont-saint-michel-painted": {
+   "title": "Mont-Saint-Michel",
    "collection": "france",
    "collectionName": "France",
    "price": 5
@@ -42499,13 +43831,19 @@
    "price": 5
   },
   "france/galette-des-rois": {
-   "title": "Galette des Rois",
+   "title": "Galette des Rois Classic",
    "collection": "france",
    "collectionName": "France",
    "price": 5
   },
   "france/le-marche": {
    "title": "Le Marché",
+   "collection": "france",
+   "collectionName": "France",
+   "price": 5
+  },
+  "france/galette-des-rois-painted": {
+   "title": "Galette des Rois",
    "collection": "france",
    "collectionName": "France",
    "price": 5
@@ -42523,6 +43861,12 @@
    "price": 5
   },
   "france/macarons": {
+   "title": "Macarons Classic",
+   "collection": "france",
+   "collectionName": "France",
+   "price": 5
+  },
+  "france/macarons-painted": {
    "title": "Macarons",
    "collection": "france",
    "collectionName": "France",
@@ -42536,6 +43880,12 @@
   },
   "france/le-14-juillet": {
    "title": "Le 14 Juillet",
+   "collection": "france",
+   "collectionName": "France",
+   "price": 5
+  },
+  "france/bastille-day-painted": {
+   "title": "Bastille Day",
    "collection": "france",
    "collectionName": "France",
    "price": 5
@@ -42558,6 +43908,12 @@
    "collectionName": "France",
    "price": 5
   },
+  "france/madeleine-painted": {
+   "title": "Madeleine",
+   "collection": "france",
+   "collectionName": "France",
+   "price": 5
+  },
   "france/val-de-loire": {
    "title": "Val de Loire",
    "collection": "france",
@@ -42565,13 +43921,19 @@
    "price": 5
   },
   "france/crepes": {
-   "title": "Crêpes",
+   "title": "Crêpes Classic",
    "collection": "france",
    "collectionName": "France",
    "price": 5
   },
   "france/le-gouter": {
    "title": "Le Goûter",
+   "collection": "france",
+   "collectionName": "France",
+   "price": 5
+  },
+  "france/loire-valley-painted": {
+   "title": "Loire Valley",
    "collection": "france",
    "collectionName": "France",
    "price": 5
@@ -42594,26 +43956,56 @@
    "collectionName": "France",
    "price": 5
   },
+  "france/crepes-painted": {
+   "title": "Crêpes",
+   "collection": "france",
+   "collectionName": "France",
+   "price": 5
+  },
   "france/papi": {
    "title": "Papi",
    "collection": "france",
    "collectionName": "France",
    "price": 5
   },
+  "great-masters/water-lilies-painted": {
+   "title": "Water Lilies",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
   "great-masters/the-starry-night": {
-   "title": "The Starry Night",
+   "title": "The Starry Night Classic",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/the-great-wave-painted": {
+   "title": "The Great Wave",
    "collection": "great-masters",
    "collectionName": "Great Masters",
    "price": 5
   },
   "great-masters/cafe-terrace-at-night": {
-   "title": "Café Terrace at Night",
+   "title": "Café Terrace at Night Classic",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/almond-blossom-painted": {
+   "title": "Almond Blossom",
    "collection": "great-masters",
    "collectionName": "Great Masters",
    "price": 5
   },
   "great-masters/the-great-wave": {
-   "title": "The Great Wave",
+   "title": "The Great Wave Classic",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/red-fuji-painted": {
+   "title": "Red Fuji",
    "collection": "great-masters",
    "collectionName": "Great Masters",
    "price": 5
@@ -42624,44 +44016,92 @@
    "collectionName": "Great Masters",
    "price": 5
   },
+  "great-masters/sunflowers-painted": {
+   "title": "Sunflowers",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
   "great-masters/the-kiss": {
    "title": "The Kiss",
    "collection": "great-masters",
    "collectionName": "Great Masters",
    "price": 5
   },
+  "great-masters/the-goldfinch-painted": {
+   "title": "The Goldfinch",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
   "great-masters/plum-garden": {
-   "title": "Plum Garden in Kameido",
+   "title": "Plum Garden in Kameido Classic",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/snow-storm-painted": {
+   "title": "Snow Storm",
    "collection": "great-masters",
    "collectionName": "Great Masters",
    "price": 5
   },
   "great-masters/red-fuji": {
-   "title": "Red Fuji",
+   "title": "Red Fuji Classic",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/irises-painted": {
+   "title": "Irises",
    "collection": "great-masters",
    "collectionName": "Great Masters",
    "price": 5
   },
   "great-masters/water-lilies": {
-   "title": "Water Lilies",
+   "title": "Water Lilies Classic",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/the-japanese-footbridge-painted": {
+   "title": "The Japanese Footbridge",
    "collection": "great-masters",
    "collectionName": "Great Masters",
    "price": 5
   },
   "great-masters/sunflowers": {
-   "title": "Sunflowers",
+   "title": "Sunflowers Classic",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/the-sleeping-gypsy-painted": {
+   "title": "The Sleeping Gypsy",
    "collection": "great-masters",
    "collectionName": "Great Masters",
    "price": 5
   },
   "great-masters/wheatfield-with-cypresses": {
-   "title": "Wheat Field with Cypresses",
+   "title": "Wheat Field with Cypresses Classic",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/strawberry-thief-painted": {
+   "title": "Strawberry Thief",
    "collection": "great-masters",
    "collectionName": "Great Masters",
    "price": 5
   },
   "great-masters/irises": {
-   "title": "Irises",
+   "title": "Irises Classic",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/haystacks-painted": {
+   "title": "Haystacks",
    "collection": "great-masters",
    "collectionName": "Great Masters",
    "price": 5
@@ -42672,14 +44112,32 @@
    "collectionName": "Great Masters",
    "price": 5
   },
+  "great-masters/blue-horse-i-painted": {
+   "title": "Blue Horse I",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
   "great-masters/tree-of-life": {
+   "title": "The Tree of Life Classic",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/the-tree-of-life-painted": {
    "title": "The Tree of Life",
    "collection": "great-masters",
    "collectionName": "Great Masters",
    "price": 5
   },
   "great-masters/impression-sunrise": {
-   "title": "Impression, Sunrise",
+   "title": "Impression, Sunrise Classic",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/the-fighting-temeraire-painted": {
+   "title": "The Fighting Temeraire",
    "collection": "great-masters",
    "collectionName": "Great Masters",
    "price": 5
@@ -42690,50 +44148,104 @@
    "collectionName": "Great Masters",
    "price": 5
   },
+  "great-masters/the-magpie-painted": {
+   "title": "The Magpie",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
   "great-masters/the-japanese-footbridge": {
-   "title": "The Japanese Footbridge",
+   "title": "The Japanese Footbridge Classic",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/the-starry-night-painted": {
+   "title": "The Starry Night",
    "collection": "great-masters",
    "collectionName": "Great Masters",
    "price": 5
   },
   "great-masters/the-bedroom": {
-   "title": "The Bedroom",
+   "title": "The Bedroom Classic",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/cafe-terrace-at-night-painted": {
+   "title": "Café Terrace at Night",
    "collection": "great-masters",
    "collectionName": "Great Masters",
    "price": 5
   },
   "great-masters/the-little-street": {
+   "title": "The Little Street Classic",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/the-little-street-painted": {
    "title": "The Little Street",
    "collection": "great-masters",
    "collectionName": "Great Masters",
    "price": 5
   },
   "great-masters/view-of-delft": {
-   "title": "View of Delft",
+   "title": "View of Delft Classic",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/plum-garden-in-kameido-painted": {
+   "title": "Plum Garden in Kameido",
    "collection": "great-masters",
    "collectionName": "Great Masters",
    "price": 5
   },
   "great-masters/birch-forest": {
-   "title": "Birch Forest",
+   "title": "Birch Forest Classic",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/wheat-field-with-cypresses-painted": {
+   "title": "Wheat Field with Cypresses",
    "collection": "great-masters",
    "collectionName": "Great Masters",
    "price": 5
   },
   "great-masters/several-circles": {
-   "title": "Several Circles",
+   "title": "Several Circles Classic",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/impression-sunrise-painted": {
+   "title": "Impression, Sunrise",
    "collection": "great-masters",
    "collectionName": "Great Masters",
    "price": 5
   },
   "great-masters/the-fighting-temeraire": {
-   "title": "The Fighting Temeraire",
+   "title": "The Fighting Temeraire Classic",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/the-bedroom-painted": {
+   "title": "The Bedroom",
    "collection": "great-masters",
    "collectionName": "Great Masters",
    "price": 5
   },
   "great-masters/wanderer-above-the-sea-of-fog": {
-   "title": "Wanderer above the Sea of Fog",
+   "title": "Wanderer above the Sea of Fog Classic",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/view-of-delft-painted": {
+   "title": "View of Delft",
    "collection": "great-masters",
    "collectionName": "Great Masters",
    "price": 5
@@ -42744,32 +44256,68 @@
    "collectionName": "Great Masters",
    "price": 5
   },
+  "great-masters/birch-forest-painted": {
+   "title": "Birch Forest",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
   "great-masters/still-life-with-apples": {
    "title": "Still Life with Apples",
    "collection": "great-masters",
    "collectionName": "Great Masters",
    "price": 5
   },
+  "great-masters/several-circles-painted": {
+   "title": "Several Circles",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
   "great-masters/poppy-field": {
-   "title": "Poppy Field",
+   "title": "Poppy Field Classic",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/wanderer-above-the-sea-of-fog-painted": {
+   "title": "Wanderer above the Sea of Fog",
    "collection": "great-masters",
    "collectionName": "Great Masters",
    "price": 5
   },
   "great-masters/sudden-shower": {
-   "title": "Sudden Shower",
+   "title": "Sudden Shower Classic",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/poppy-field-painted": {
+   "title": "Poppy Field",
    "collection": "great-masters",
    "collectionName": "Great Masters",
    "price": 5
   },
   "great-masters/tiger-in-a-tropical-storm": {
-   "title": "Tiger in a Tropical Storm",
+   "title": "Tiger in a Tropical Storm Classic",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/sudden-shower-painted": {
+   "title": "Sudden Shower",
    "collection": "great-masters",
    "collectionName": "Great Masters",
    "price": 5
   },
   "great-masters/walk-on-the-beach": {
    "title": "Walk on the Beach",
+   "collection": "great-masters",
+   "collectionName": "Great Masters",
+   "price": 5
+  },
+  "great-masters/tiger-in-a-tropical-storm-painted": {
+   "title": "Tiger in a Tropical Storm",
    "collection": "great-masters",
    "collectionName": "Great Masters",
    "price": 5
@@ -44400,8 +45948,20 @@
    "collectionName": "Great Masters",
    "price": 5
   },
+  "mythology/pegasus-painted": {
+   "title": "Pegasus",
+   "collection": "mythology",
+   "collectionName": "Mythology",
+   "price": 5
+  },
   "mythology/medusa": {
    "title": "Medusa",
+   "collection": "mythology",
+   "collectionName": "Mythology",
+   "price": 5
+  },
+  "mythology/the-phoenix-painted": {
+   "title": "The Phoenix",
    "collection": "mythology",
    "collectionName": "Mythology",
    "price": 5
@@ -44412,8 +45972,20 @@
    "collectionName": "Mythology",
    "price": 5
   },
+  "mythology/yggdrasil-painted": {
+   "title": "Yggdrasil",
+   "collection": "mythology",
+   "collectionName": "Mythology",
+   "price": 5
+  },
   "mythology/the-simurgh": {
    "title": "The Simurgh",
+   "collection": "mythology",
+   "collectionName": "Mythology",
+   "price": 5
+  },
+  "mythology/the-minotaur-painted": {
+   "title": "The Minotaur",
    "collection": "mythology",
    "collectionName": "Mythology",
    "price": 5
@@ -44424,14 +45996,32 @@
    "collectionName": "Mythology",
    "price": 5
   },
+  "mythology/the-golden-fleece-painted": {
+   "title": "The Golden Fleece",
+   "collection": "mythology",
+   "collectionName": "Mythology",
+   "price": 5
+  },
   "mythology/orpheus": {
    "title": "Orpheus",
    "collection": "mythology",
    "collectionName": "Mythology",
    "price": 5
   },
+  "mythology/athenas-owl-painted": {
+   "title": "Athena's Owl",
+   "collection": "mythology",
+   "collectionName": "Mythology",
+   "price": 5
+  },
   "mythology/the-labyrinth": {
-   "title": "The Labyrinth",
+   "title": "The Labyrinth Classic",
+   "collection": "mythology",
+   "collectionName": "Mythology",
+   "price": 5
+  },
+  "mythology/the-kraken-painted": {
+   "title": "The Kraken",
    "collection": "mythology",
    "collectionName": "Mythology",
    "price": 5
@@ -44442,14 +46032,32 @@
    "collectionName": "Mythology",
    "price": 5
   },
+  "mythology/the-world-serpent-painted": {
+   "title": "The World Serpent",
+   "collection": "mythology",
+   "collectionName": "Mythology",
+   "price": 5
+  },
   "mythology/fenrir": {
    "title": "Fenrir",
    "collection": "mythology",
    "collectionName": "Mythology",
    "price": 5
   },
+  "mythology/the-labyrinth-painted": {
+   "title": "The Labyrinth",
+   "collection": "mythology",
+   "collectionName": "Mythology",
+   "price": 5
+  },
   "mythology/the-phoenix": {
-   "title": "The Phoenix",
+   "title": "The Phoenix Classic",
+   "collection": "mythology",
+   "collectionName": "Mythology",
+   "price": 5
+  },
+  "mythology/the-golden-apples-painted": {
+   "title": "The Golden Apples",
    "collection": "mythology",
    "collectionName": "Mythology",
    "price": 5
@@ -44460,20 +46068,44 @@
    "collectionName": "Mythology",
    "price": 5
   },
+  "mythology/icarus-painted": {
+   "title": "Icarus",
+   "collection": "mythology",
+   "collectionName": "Mythology",
+   "price": 5
+  },
   "mythology/the-boat-of-ra": {
    "title": "The Boat of Ra",
    "collection": "mythology",
    "collectionName": "Mythology",
    "price": 5
   },
+  "mythology/the-hydra-painted": {
+   "title": "The Hydra",
+   "collection": "mythology",
+   "collectionName": "Mythology",
+   "price": 5
+  },
   "mythology/kitsune": {
-   "title": "Kitsune",
+   "title": "Kitsune Classic",
+   "collection": "mythology",
+   "collectionName": "Mythology",
+   "price": 5
+  },
+  "mythology/the-selkie-painted": {
+   "title": "The Selkie",
    "collection": "mythology",
    "collectionName": "Mythology",
    "price": 5
   },
   "mythology/the-golden-fleece": {
-   "title": "The Golden Fleece",
+   "title": "The Golden Fleece Classic",
+   "collection": "mythology",
+   "collectionName": "Mythology",
+   "price": 5
+  },
+  "mythology/anubis-painted": {
+   "title": "Anubis",
    "collection": "mythology",
    "collectionName": "Mythology",
    "price": 5
@@ -44484,20 +46116,44 @@
    "collectionName": "Mythology",
    "price": 5
   },
+  "mythology/the-sun-boat-painted": {
+   "title": "The Sun Boat",
+   "collection": "mythology",
+   "collectionName": "Mythology",
+   "price": 5
+  },
   "mythology/the-selkie": {
-   "title": "The Selkie",
+   "title": "The Selkie Classic",
+   "collection": "mythology",
+   "collectionName": "Mythology",
+   "price": 5
+  },
+  "mythology/the-sphinx-painted": {
+   "title": "The Sphinx",
    "collection": "mythology",
    "collectionName": "Mythology",
    "price": 5
   },
   "mythology/bifrost": {
-   "title": "Bifröst",
+   "title": "Bifröst Classic",
+   "collection": "mythology",
+   "collectionName": "Mythology",
+   "price": 5
+  },
+  "mythology/the-jade-rabbit-painted": {
+   "title": "The Jade Rabbit",
    "collection": "mythology",
    "collectionName": "Mythology",
    "price": 5
   },
   "mythology/athenas-owl": {
-   "title": "Athena's Owl",
+   "title": "Athena's Owl Classic",
+   "collection": "mythology",
+   "collectionName": "Mythology",
+   "price": 5
+  },
+  "mythology/the-qilin-painted": {
+   "title": "The Qilin",
    "collection": "mythology",
    "collectionName": "Mythology",
    "price": 5
@@ -44508,8 +46164,20 @@
    "collectionName": "Mythology",
    "price": 5
   },
+  "mythology/kitsune-painted": {
+   "title": "Kitsune",
+   "collection": "mythology",
+   "collectionName": "Mythology",
+   "price": 5
+  },
   "mythology/the-dragons-pearl": {
    "title": "The Dragon's Pearl",
+   "collection": "mythology",
+   "collectionName": "Mythology",
+   "price": 5
+  },
+  "mythology/bifrost-painted": {
+   "title": "Bifrost",
    "collection": "mythology",
    "collectionName": "Mythology",
    "price": 5
@@ -44520,8 +46188,20 @@
    "collectionName": "Mythology",
    "price": 5
   },
+  "mythology/the-firebird-painted": {
+   "title": "The Firebird",
+   "collection": "mythology",
+   "collectionName": "Mythology",
+   "price": 5
+  },
   "mythology/sleipnir": {
    "title": "Sleipnir",
+   "collection": "mythology",
+   "collectionName": "Mythology",
+   "price": 5
+  },
+  "mythology/the-griffin-painted": {
+   "title": "The Griffin",
    "collection": "mythology",
    "collectionName": "Mythology",
    "price": 5
@@ -44532,8 +46212,20 @@
    "collectionName": "Mythology",
    "price": 5
   },
+  "mythology/the-unicorn-painted": {
+   "title": "The Unicorn",
+   "collection": "mythology",
+   "collectionName": "Mythology",
+   "price": 5
+  },
   "mythology/amaterasu": {
    "title": "Amaterasu",
+   "collection": "mythology",
+   "collectionName": "Mythology",
+   "price": 5
+  },
+  "mythology/the-basilisk-painted": {
+   "title": "The Basilisk",
    "collection": "mythology",
    "collectionName": "Mythology",
    "price": 5
@@ -44544,8 +46236,20 @@
    "collectionName": "Mythology",
    "price": 5
   },
+  "mythology/the-chimera-painted": {
+   "title": "The Chimera",
+   "collection": "mythology",
+   "collectionName": "Mythology",
+   "price": 5
+  },
   "mythology/the-sphinx": {
-   "title": "The Sphinx",
+   "title": "The Sphinx Classic",
+   "collection": "mythology",
+   "collectionName": "Mythology",
+   "price": 5
+  },
+  "mythology/cerberus-painted": {
+   "title": "Cerberus",
    "collection": "mythology",
    "collectionName": "Mythology",
    "price": 5
@@ -44556,8 +46260,20 @@
    "collectionName": "Mythology",
    "price": 5
   },
+  "mythology/the-lyre-of-orpheus-painted": {
+   "title": "The Lyre of Orpheus",
+   "collection": "mythology",
+   "collectionName": "Mythology",
+   "price": 5
+  },
   "mythology/the-moon-rabbit": {
    "title": "The Moon Rabbit",
+   "collection": "mythology",
+   "collectionName": "Mythology",
+   "price": 5
+  },
+  "mythology/pandoras-box-painted": {
+   "title": "Pandora's Box",
    "collection": "mythology",
    "collectionName": "Mythology",
    "price": 5
@@ -44568,8 +46284,20 @@
    "collectionName": "Mythology",
    "price": 5
   },
+  "mythology/poseidons-realm-painted": {
+   "title": "Poseidon's Realm",
+   "collection": "mythology",
+   "collectionName": "Mythology",
+   "price": 5
+  },
   "mythology/thors-goats": {
    "title": "Thor's Goats",
+   "collection": "mythology",
+   "collectionName": "Mythology",
+   "price": 5
+  },
+  "mythology/mount-olympus-painted": {
+   "title": "Mount Olympus",
    "collection": "mythology",
    "collectionName": "Mythology",
    "price": 5
@@ -46206,182 +47934,14 @@
    "collectionName": "Home Notes",
    "price": 5
   },
-  "home-notes/welcome-home-painted": {
-   "title": "Welcome Home",
-   "collection": "home-notes",
-   "collectionName": "Home Notes",
-   "price": 5
-  },
-  "home-notes/shoes-off-please-painted": {
-   "title": "Shoes Off, Please",
-   "collection": "home-notes",
-   "collectionName": "Home Notes",
-   "price": 5
-  },
-  "home-notes/come-on-in-painted": {
-   "title": "Come on In",
-   "collection": "home-notes",
-   "collectionName": "Home Notes",
-   "price": 5
-  },
-  "home-notes/cozy-corner-painted": {
-   "title": "Cozy Corner",
-   "collection": "home-notes",
-   "collectionName": "Home Notes",
-   "price": 5
-  },
-  "home-notes/home-is-us-painted": {
-   "title": "Home Is Us",
-   "collection": "home-notes",
-   "collectionName": "Home Notes",
-   "price": 5
-  },
-  "home-notes/stay-awhile-painted": {
-   "title": "Stay Awhile",
-   "collection": "home-notes",
-   "collectionName": "Home Notes",
-   "price": 5
-  },
-  "home-notes/make-yourself-at-home-painted": {
-   "title": "Make Yourself at Home",
-   "collection": "home-notes",
-   "collectionName": "Home Notes",
-   "price": 5
-  },
-  "home-notes/love-lives-here-painted": {
-   "title": "Love Lives Here",
-   "collection": "home-notes",
-   "collectionName": "Home Notes",
-   "price": 5
-  },
-  "home-notes/gather-here-painted": {
-   "title": "Gather Here",
-   "collection": "home-notes",
-   "collectionName": "Home Notes",
-   "price": 5
-  },
-  "home-notes/sweet-dreams-painted": {
-   "title": "Sweet Dreams",
-   "collection": "home-notes",
-   "collectionName": "Home Notes",
-   "price": 5
-  },
-  "home-notes/our-happy-place-painted": {
-   "title": "Our Happy Place",
-   "collection": "home-notes",
-   "collectionName": "Home Notes",
-   "price": 5
-  },
-  "home-notes/good-to-be-home-painted": {
-   "title": "Good to Be Home",
-   "collection": "home-notes",
-   "collectionName": "Home Notes",
-   "price": 5
-  },
-  "home-notes/wash-your-hands-painted": {
-   "title": "Wash Your Hands",
-   "collection": "home-notes",
-   "collectionName": "Home Notes",
-   "price": 5
-  },
-  "home-notes/hugs-are-free-painted": {
-   "title": "Hugs Are Free",
-   "collection": "home-notes",
-   "collectionName": "Home Notes",
-   "price": 5
-  },
-  "home-notes/just-one-more-chapter-painted": {
-   "title": "Just One More Chapter",
-   "collection": "home-notes",
-   "collectionName": "Home Notes",
-   "price": 5
-  },
-  "home-notes/welcome-back-painted": {
-   "title": "Welcome Back",
-   "collection": "home-notes",
-   "collectionName": "Home Notes",
-   "price": 5
-  },
-  "home-notes/laundry-day-painted": {
-   "title": "Laundry Day",
-   "collection": "home-notes",
-   "collectionName": "Home Notes",
-   "price": 5
-  },
-  "home-notes/sweet-home-painted": {
-   "title": "Sweet Home",
-   "collection": "home-notes",
-   "collectionName": "Home Notes",
-   "price": 5
-  },
-  "home-notes/tea-for-two-painted": {
-   "title": "Tea for Two",
-   "collection": "home-notes",
-   "collectionName": "Home Notes",
-   "price": 5
-  },
-  "home-notes/quiet-time-painted": {
-   "title": "Quiet Time",
-   "collection": "home-notes",
-   "collectionName": "Home Notes",
-   "price": 5
-  },
-  "home-notes/fresh-sheets-painted": {
-   "title": "Fresh Sheets",
-   "collection": "home-notes",
-   "collectionName": "Home Notes",
-   "price": 5
-  },
-  "home-notes/this-is-our-nest-painted": {
-   "title": "This Is Our Nest",
-   "collection": "home-notes",
-   "collectionName": "Home Notes",
-   "price": 5
-  },
-  "home-notes/you-belong-here-painted": {
-   "title": "You Belong Here",
-   "collection": "home-notes",
-   "collectionName": "Home Notes",
-   "price": 5
-  },
-  "home-notes/slow-mornings-painted": {
-   "title": "Slow Mornings",
-   "collection": "home-notes",
-   "collectionName": "Home Notes",
-   "price": 5
-  },
-  "home-notes/keys-go-here-painted": {
-   "title": "Keys Go Here",
-   "collection": "home-notes",
-   "collectionName": "Home Notes",
-   "price": 5
-  },
-  "home-notes/a-little-messy-painted": {
-   "title": "A Little Messy",
-   "collection": "home-notes",
-   "collectionName": "Home Notes",
-   "price": 5
-  },
-  "home-notes/dinner-is-ready-painted": {
-   "title": "Dinner Is Ready",
-   "collection": "home-notes",
-   "collectionName": "Home Notes",
-   "price": 5
-  },
-  "home-notes/light-the-candles-painted": {
-   "title": "Light the Candles",
-   "collection": "home-notes",
-   "collectionName": "Home Notes",
-   "price": 5
-  },
-  "home-notes/see-you-soon-painted": {
-   "title": "See You Soon",
-   "collection": "home-notes",
-   "collectionName": "Home Notes",
-   "price": 5
-  },
   "home-notes/theres-no-place-like-home": {
    "title": "There's No Place Like Home",
+   "collection": "home-notes",
+   "collectionName": "Home Notes",
+   "price": 5
+  },
+  "home-notes/welcome-home-painted": {
+   "title": "Welcome Home",
    "collection": "home-notes",
    "collectionName": "Home Notes",
    "price": 5
@@ -46392,8 +47952,20 @@
    "collectionName": "Home Notes",
    "price": 5
   },
+  "home-notes/shoes-off-please-painted": {
+   "title": "Shoes Off, Please",
+   "collection": "home-notes",
+   "collectionName": "Home Notes",
+   "price": 5
+  },
   "home-notes/welcome-home": {
    "title": "Welcome Home Classic",
+   "collection": "home-notes",
+   "collectionName": "Home Notes",
+   "price": 5
+  },
+  "home-notes/come-on-in-painted": {
+   "title": "Come on In",
    "collection": "home-notes",
    "collectionName": "Home Notes",
    "price": 5
@@ -46404,8 +47976,20 @@
    "collectionName": "Home Notes",
    "price": 5
   },
+  "home-notes/cozy-corner-painted": {
+   "title": "Cozy Corner",
+   "collection": "home-notes",
+   "collectionName": "Home Notes",
+   "price": 5
+  },
   "home-notes/love-lives-here": {
    "title": "Love Lives Here Classic",
+   "collection": "home-notes",
+   "collectionName": "Home Notes",
+   "price": 5
+  },
+  "home-notes/home-is-us-painted": {
+   "title": "Home Is Us",
    "collection": "home-notes",
    "collectionName": "Home Notes",
    "price": 5
@@ -46416,8 +48000,20 @@
    "collectionName": "Home Notes",
    "price": 5
   },
+  "home-notes/stay-awhile-painted": {
+   "title": "Stay Awhile",
+   "collection": "home-notes",
+   "collectionName": "Home Notes",
+   "price": 5
+  },
   "home-notes/home-is-where-the-heart-is": {
    "title": "Home Is Where the Heart Is",
+   "collection": "home-notes",
+   "collectionName": "Home Notes",
+   "price": 5
+  },
+  "home-notes/make-yourself-at-home-painted": {
+   "title": "Make Yourself at Home",
    "collection": "home-notes",
    "collectionName": "Home Notes",
    "price": 5
@@ -46428,8 +48024,20 @@
    "collectionName": "Home Notes",
    "price": 5
   },
+  "home-notes/love-lives-here-painted": {
+   "title": "Love Lives Here",
+   "collection": "home-notes",
+   "collectionName": "Home Notes",
+   "price": 5
+  },
   "home-notes/family-is-everything": {
    "title": "Family Is Everything",
+   "collection": "home-notes",
+   "collectionName": "Home Notes",
+   "price": 5
+  },
+  "home-notes/gather-here-painted": {
+   "title": "Gather Here",
    "collection": "home-notes",
    "collectionName": "Home Notes",
    "price": 5
@@ -46440,8 +48048,20 @@
    "collectionName": "Home Notes",
    "price": 5
   },
+  "home-notes/sweet-dreams-painted": {
+   "title": "Sweet Dreams",
+   "collection": "home-notes",
+   "collectionName": "Home Notes",
+   "price": 5
+  },
   "home-notes/the-best-things-in-life-are-the-people-we-love": {
    "title": "The Best Things in Life Are the People We Love",
+   "collection": "home-notes",
+   "collectionName": "Home Notes",
+   "price": 5
+  },
+  "home-notes/our-happy-place-painted": {
+   "title": "Our Happy Place",
    "collection": "home-notes",
    "collectionName": "Home Notes",
    "price": 5
@@ -46452,8 +48072,20 @@
    "collectionName": "Home Notes",
    "price": 5
   },
+  "home-notes/good-to-be-home-painted": {
+   "title": "Good to Be Home",
+   "collection": "home-notes",
+   "collectionName": "Home Notes",
+   "price": 5
+  },
   "home-notes/you-are-loved": {
    "title": "You Are Loved",
+   "collection": "home-notes",
+   "collectionName": "Home Notes",
+   "price": 5
+  },
+  "home-notes/wash-your-hands-painted": {
+   "title": "Wash Your Hands",
    "collection": "home-notes",
    "collectionName": "Home Notes",
    "price": 5
@@ -46464,8 +48096,20 @@
    "collectionName": "Home Notes",
    "price": 5
   },
+  "home-notes/hugs-are-free-painted": {
+   "title": "Hugs Are Free",
+   "collection": "home-notes",
+   "collectionName": "Home Notes",
+   "price": 5
+  },
   "home-notes/grandpas-workshop": {
    "title": "Grandpa's Workshop",
+   "collection": "home-notes",
+   "collectionName": "Home Notes",
+   "price": 5
+  },
+  "home-notes/just-one-more-chapter-painted": {
+   "title": "Just One More Chapter",
    "collection": "home-notes",
    "collectionName": "Home Notes",
    "price": 5
@@ -46476,8 +48120,20 @@
    "collectionName": "Home Notes",
    "price": 5
   },
+  "home-notes/welcome-back-painted": {
+   "title": "Welcome Back",
+   "collection": "home-notes",
+   "collectionName": "Home Notes",
+   "price": 5
+  },
   "home-notes/breathe": {
    "title": "Breathe",
+   "collection": "home-notes",
+   "collectionName": "Home Notes",
+   "price": 5
+  },
+  "home-notes/laundry-day-painted": {
+   "title": "Laundry Day",
    "collection": "home-notes",
    "collectionName": "Home Notes",
    "price": 5
@@ -46488,8 +48144,20 @@
    "collectionName": "Home Notes",
    "price": 5
   },
+  "home-notes/sweet-home-painted": {
+   "title": "Sweet Home",
+   "collection": "home-notes",
+   "collectionName": "Home Notes",
+   "price": 5
+  },
   "home-notes/thank-you-for-being-you": {
    "title": "Thank You for Being You",
+   "collection": "home-notes",
+   "collectionName": "Home Notes",
+   "price": 5
+  },
+  "home-notes/tea-for-two-painted": {
+   "title": "Tea for Two",
    "collection": "home-notes",
    "collectionName": "Home Notes",
    "price": 5
@@ -46500,8 +48168,20 @@
    "collectionName": "Home Notes",
    "price": 5
   },
+  "home-notes/quiet-time-painted": {
+   "title": "Quiet Time",
+   "collection": "home-notes",
+   "collectionName": "Home Notes",
+   "price": 5
+  },
   "home-notes/our-little-nest": {
    "title": "Our Little Nest",
+   "collection": "home-notes",
+   "collectionName": "Home Notes",
+   "price": 5
+  },
+  "home-notes/fresh-sheets-painted": {
+   "title": "Fresh Sheets",
    "collection": "home-notes",
    "collectionName": "Home Notes",
    "price": 5
@@ -46512,8 +48192,20 @@
    "collectionName": "Home Notes",
    "price": 5
   },
+  "home-notes/this-is-our-nest-painted": {
+   "title": "This Is Our Nest",
+   "collection": "home-notes",
+   "collectionName": "Home Notes",
+   "price": 5
+  },
   "home-notes/the-laundry-can-wait": {
    "title": "The Laundry Can Wait",
+   "collection": "home-notes",
+   "collectionName": "Home Notes",
+   "price": 5
+  },
+  "home-notes/you-belong-here-painted": {
+   "title": "You Belong Here",
    "collection": "home-notes",
    "collectionName": "Home Notes",
    "price": 5
@@ -46524,8 +48216,20 @@
    "collectionName": "Home Notes",
    "price": 5
   },
+  "home-notes/slow-mornings-painted": {
+   "title": "Slow Mornings",
+   "collection": "home-notes",
+   "collectionName": "Home Notes",
+   "price": 5
+  },
   "home-notes/love-you-more": {
    "title": "Love You More",
+   "collection": "home-notes",
+   "collectionName": "Home Notes",
+   "price": 5
+  },
+  "home-notes/keys-go-here-painted": {
+   "title": "Keys Go Here",
    "collection": "home-notes",
    "collectionName": "Home Notes",
    "price": 5
@@ -46536,8 +48240,20 @@
    "collectionName": "Home Notes",
    "price": 5
   },
+  "home-notes/a-little-messy-painted": {
+   "title": "A Little Messy",
+   "collection": "home-notes",
+   "collectionName": "Home Notes",
+   "price": 5
+  },
   "home-notes/hello-sunshine": {
    "title": "Hello Sunshine",
+   "collection": "home-notes",
+   "collectionName": "Home Notes",
+   "price": 5
+  },
+  "home-notes/dinner-is-ready-painted": {
+   "title": "Dinner Is Ready",
    "collection": "home-notes",
    "collectionName": "Home Notes",
    "price": 5
@@ -46548,8 +48264,20 @@
    "collectionName": "Home Notes",
    "price": 5
   },
+  "home-notes/light-the-candles-painted": {
+   "title": "Light the Candles",
+   "collection": "home-notes",
+   "collectionName": "Home Notes",
+   "price": 5
+  },
   "home-notes/choose-joy": {
    "title": "Choose Joy",
+   "collection": "home-notes",
+   "collectionName": "Home Notes",
+   "price": 5
+  },
+  "home-notes/see-you-soon-painted": {
+   "title": "See You Soon",
    "collection": "home-notes",
    "collectionName": "Home Notes",
    "price": 5
@@ -53118,74 +54846,14 @@
    "collectionName": "Birth Flowers",
    "price": 5
   },
-  "birth-flowers/february-violet-painted": {
-   "title": "February Violet",
-   "collection": "birth-flowers",
-   "collectionName": "Birth Flowers",
-   "price": 5
-  },
-  "birth-flowers/march-daffodil-painted": {
-   "title": "March Daffodil",
-   "collection": "birth-flowers",
-   "collectionName": "Birth Flowers",
-   "price": 5
-  },
-  "birth-flowers/april-daisy-painted": {
-   "title": "April Daisy",
-   "collection": "birth-flowers",
-   "collectionName": "Birth Flowers",
-   "price": 5
-  },
-  "birth-flowers/may-lily-of-the-valley-painted": {
-   "title": "May Lily of the Valley",
-   "collection": "birth-flowers",
-   "collectionName": "Birth Flowers",
-   "price": 5
-  },
-  "birth-flowers/june-rose-painted": {
-   "title": "June Rose",
-   "collection": "birth-flowers",
-   "collectionName": "Birth Flowers",
-   "price": 5
-  },
-  "birth-flowers/july-larkspur-painted": {
-   "title": "July Larkspur",
-   "collection": "birth-flowers",
-   "collectionName": "Birth Flowers",
-   "price": 5
-  },
-  "birth-flowers/august-poppy-painted": {
-   "title": "August Poppy",
-   "collection": "birth-flowers",
-   "collectionName": "Birth Flowers",
-   "price": 5
-  },
-  "birth-flowers/september-aster-painted": {
-   "title": "September Aster",
-   "collection": "birth-flowers",
-   "collectionName": "Birth Flowers",
-   "price": 5
-  },
-  "birth-flowers/october-cosmos-painted": {
-   "title": "October Cosmos",
-   "collection": "birth-flowers",
-   "collectionName": "Birth Flowers",
-   "price": 5
-  },
-  "birth-flowers/november-chrysanthemum-painted": {
-   "title": "November Chrysanthemum",
-   "collection": "birth-flowers",
-   "collectionName": "Birth Flowers",
-   "price": 5
-  },
-  "birth-flowers/december-holly-painted": {
-   "title": "December Holly",
-   "collection": "birth-flowers",
-   "collectionName": "Birth Flowers",
-   "price": 5
-  },
   "birth-flowers/january-carnation": {
    "title": "January Carnation Classic",
+   "collection": "birth-flowers",
+   "collectionName": "Birth Flowers",
+   "price": 5
+  },
+  "birth-flowers/february-violet-painted": {
+   "title": "February Violet",
    "collection": "birth-flowers",
    "collectionName": "Birth Flowers",
    "price": 5
@@ -53196,8 +54864,20 @@
    "collectionName": "Birth Flowers",
    "price": 5
   },
+  "birth-flowers/march-daffodil-painted": {
+   "title": "March Daffodil",
+   "collection": "birth-flowers",
+   "collectionName": "Birth Flowers",
+   "price": 5
+  },
   "birth-flowers/march-daffodil": {
    "title": "March Daffodil Classic",
+   "collection": "birth-flowers",
+   "collectionName": "Birth Flowers",
+   "price": 5
+  },
+  "birth-flowers/april-daisy-painted": {
+   "title": "April Daisy",
    "collection": "birth-flowers",
    "collectionName": "Birth Flowers",
    "price": 5
@@ -53208,8 +54888,20 @@
    "collectionName": "Birth Flowers",
    "price": 5
   },
+  "birth-flowers/may-lily-of-the-valley-painted": {
+   "title": "May Lily of the Valley",
+   "collection": "birth-flowers",
+   "collectionName": "Birth Flowers",
+   "price": 5
+  },
   "birth-flowers/may-lily-of-the-valley": {
    "title": "May · Lily of the Valley Classic",
+   "collection": "birth-flowers",
+   "collectionName": "Birth Flowers",
+   "price": 5
+  },
+  "birth-flowers/june-rose-painted": {
+   "title": "June Rose",
    "collection": "birth-flowers",
    "collectionName": "Birth Flowers",
    "price": 5
@@ -53220,8 +54912,20 @@
    "collectionName": "Birth Flowers",
    "price": 5
   },
+  "birth-flowers/july-larkspur-painted": {
+   "title": "July Larkspur",
+   "collection": "birth-flowers",
+   "collectionName": "Birth Flowers",
+   "price": 5
+  },
   "birth-flowers/july-larkspur": {
    "title": "July Larkspur Classic",
+   "collection": "birth-flowers",
+   "collectionName": "Birth Flowers",
+   "price": 5
+  },
+  "birth-flowers/august-poppy-painted": {
+   "title": "August Poppy",
    "collection": "birth-flowers",
    "collectionName": "Birth Flowers",
    "price": 5
@@ -53232,8 +54936,20 @@
    "collectionName": "Birth Flowers",
    "price": 5
   },
+  "birth-flowers/september-aster-painted": {
+   "title": "September Aster",
+   "collection": "birth-flowers",
+   "collectionName": "Birth Flowers",
+   "price": 5
+  },
   "birth-flowers/september-aster": {
    "title": "September Aster Classic",
+   "collection": "birth-flowers",
+   "collectionName": "Birth Flowers",
+   "price": 5
+  },
+  "birth-flowers/october-cosmos-painted": {
+   "title": "October Cosmos",
    "collection": "birth-flowers",
    "collectionName": "Birth Flowers",
    "price": 5
@@ -53244,8 +54960,20 @@
    "collectionName": "Birth Flowers",
    "price": 5
   },
+  "birth-flowers/november-chrysanthemum-painted": {
+   "title": "November Chrysanthemum",
+   "collection": "birth-flowers",
+   "collectionName": "Birth Flowers",
+   "price": 5
+  },
   "birth-flowers/november-chrysanthemum": {
    "title": "November Chrysanthemum Classic",
+   "collection": "birth-flowers",
+   "collectionName": "Birth Flowers",
+   "price": 5
+  },
+  "birth-flowers/december-holly-painted": {
+   "title": "December Holly",
    "collection": "birth-flowers",
    "collectionName": "Birth Flowers",
    "price": 5
@@ -54264,38 +55992,80 @@
    "collectionName": "Birth Flowers",
    "price": 5
   },
+  "storybook-classics/alice-in-wonderland-painted": {
+   "title": "Alice in Wonderland",
+   "collection": "storybook-classics",
+   "collectionName": "Storybook Classics",
+   "price": 5
+  },
   "storybook-classics/the-raven": {
    "title": "The Raven",
    "collection": "storybook-classics",
    "collectionName": "Storybook Classics",
    "price": 5
   },
-  "storybook-classics/peter-pan": {
-   "title": "Peter Pan",
+  "storybook-classics/through-the-looking-glass-painted": {
+   "title": "Through the Looking-Glass",
    "collection": "storybook-classics",
    "collectionName": "Storybook Classics",
    "price": 5
   },
-  "storybook-classics/the-secret-garden": {
+  "storybook-classics/peter-pan": {
+   "title": "Peter Pan Classic",
+   "collection": "storybook-classics",
+   "collectionName": "Storybook Classics",
+   "price": 5
+  },
+  "storybook-classics/the-secret-garden-painted": {
    "title": "The Secret Garden",
    "collection": "storybook-classics",
    "collectionName": "Storybook Classics",
    "price": 5
   },
+  "storybook-classics/the-secret-garden": {
+   "title": "The Secret Garden Classic",
+   "collection": "storybook-classics",
+   "collectionName": "Storybook Classics",
+   "price": 5
+  },
+  "storybook-classics/treasure-island-painted": {
+   "title": "Treasure Island",
+   "collection": "storybook-classics",
+   "collectionName": "Storybook Classics",
+   "price": 5
+  },
   "storybook-classics/sherlock-holmes": {
-   "title": "Sherlock Holmes",
+   "title": "Sherlock Holmes Classic",
+   "collection": "storybook-classics",
+   "collectionName": "Storybook Classics",
+   "price": 5
+  },
+  "storybook-classics/the-wonderful-wizard-of-oz-painted": {
+   "title": "The Wonderful Wizard of Oz",
    "collection": "storybook-classics",
    "collectionName": "Storybook Classics",
    "price": 5
   },
   "storybook-classics/the-velveteen-rabbit": {
-   "title": "The Velveteen Rabbit",
+   "title": "The Velveteen Rabbit Classic",
+   "collection": "storybook-classics",
+   "collectionName": "Storybook Classics",
+   "price": 5
+  },
+  "storybook-classics/the-wind-in-the-willows-painted": {
+   "title": "The Wind in the Willows",
    "collection": "storybook-classics",
    "collectionName": "Storybook Classics",
    "price": 5
   },
   "storybook-classics/dracula": {
-   "title": "Dracula",
+   "title": "Dracula Classic",
+   "collection": "storybook-classics",
+   "collectionName": "Storybook Classics",
+   "price": 5
+  },
+  "storybook-classics/peter-pan-painted": {
+   "title": "Peter Pan",
    "collection": "storybook-classics",
    "collectionName": "Storybook Classics",
    "price": 5
@@ -54306,14 +56076,32 @@
    "collectionName": "Storybook Classics",
    "price": 5
   },
+  "storybook-classics/the-jungle-book-painted": {
+   "title": "The Jungle Book",
+   "collection": "storybook-classics",
+   "collectionName": "Storybook Classics",
+   "price": 5
+  },
   "storybook-classics/alice-in-wonderland": {
-   "title": "Alice's Adventures in Wonderland",
+   "title": "Alice's Adventures in Wonderland Classic",
+   "collection": "storybook-classics",
+   "collectionName": "Storybook Classics",
+   "price": 5
+  },
+  "storybook-classics/moby-dick-painted": {
+   "title": "Moby-Dick",
    "collection": "storybook-classics",
    "collectionName": "Storybook Classics",
    "price": 5
   },
   "storybook-classics/don-quixote": {
-   "title": "Don Quixote",
+   "title": "Don Quixote Classic",
+   "collection": "storybook-classics",
+   "collectionName": "Storybook Classics",
+   "price": 5
+  },
+  "storybook-classics/little-women-painted": {
+   "title": "Little Women",
    "collection": "storybook-classics",
    "collectionName": "Storybook Classics",
    "price": 5
@@ -54324,20 +56112,44 @@
    "collectionName": "Storybook Classics",
    "price": 5
   },
+  "storybook-classics/pride-and-prejudice-painted": {
+   "title": "Pride and Prejudice",
+   "collection": "storybook-classics",
+   "collectionName": "Storybook Classics",
+   "price": 5
+  },
   "storybook-classics/the-wind-in-the-willows": {
-   "title": "The Wind in the Willows",
+   "title": "The Wind in the Willows Classic",
+   "collection": "storybook-classics",
+   "collectionName": "Storybook Classics",
+   "price": 5
+  },
+  "storybook-classics/jane-eyre-painted": {
+   "title": "Jane Eyre",
    "collection": "storybook-classics",
    "collectionName": "Storybook Classics",
    "price": 5
   },
   "storybook-classics/the-odyssey": {
-   "title": "The Odyssey",
+   "title": "The Odyssey Classic",
+   "collection": "storybook-classics",
+   "collectionName": "Storybook Classics",
+   "price": 5
+  },
+  "storybook-classics/wuthering-heights-painted": {
+   "title": "Wuthering Heights",
    "collection": "storybook-classics",
    "collectionName": "Storybook Classics",
    "price": 5
   },
   "storybook-classics/jane-eyre": {
-   "title": "Jane Eyre",
+   "title": "Jane Eyre Classic",
+   "collection": "storybook-classics",
+   "collectionName": "Storybook Classics",
+   "price": 5
+  },
+  "storybook-classics/anne-of-green-gables-painted": {
+   "title": "Anne of Green Gables",
    "collection": "storybook-classics",
    "collectionName": "Storybook Classics",
    "price": 5
@@ -54348,8 +56160,20 @@
    "collectionName": "Storybook Classics",
    "price": 5
   },
+  "storybook-classics/black-beauty-painted": {
+   "title": "Black Beauty",
+   "collection": "storybook-classics",
+   "collectionName": "Storybook Classics",
+   "price": 5
+  },
   "storybook-classics/the-wonderful-wizard-of-oz": {
-   "title": "The Wonderful Wizard of Oz",
+   "title": "The Wonderful Wizard of Oz Classic",
+   "collection": "storybook-classics",
+   "collectionName": "Storybook Classics",
+   "price": 5
+  },
+  "storybook-classics/heidi-painted": {
+   "title": "Heidi",
    "collection": "storybook-classics",
    "collectionName": "Storybook Classics",
    "price": 5
@@ -54360,14 +56184,32 @@
    "collectionName": "Storybook Classics",
    "price": 5
   },
+  "storybook-classics/the-railway-children-painted": {
+   "title": "The Railway Children",
+   "collection": "storybook-classics",
+   "collectionName": "Storybook Classics",
+   "price": 5
+  },
   "storybook-classics/treasure-island": {
-   "title": "Treasure Island",
+   "title": "Treasure Island Classic",
+   "collection": "storybook-classics",
+   "collectionName": "Storybook Classics",
+   "price": 5
+  },
+  "storybook-classics/twenty-thousand-leagues-painted": {
+   "title": "Twenty Thousand Leagues",
    "collection": "storybook-classics",
    "collectionName": "Storybook Classics",
    "price": 5
   },
   "storybook-classics/little-women": {
-   "title": "Little Women",
+   "title": "Little Women Classic",
+   "collection": "storybook-classics",
+   "collectionName": "Storybook Classics",
+   "price": 5
+  },
+  "storybook-classics/around-the-world-in-80-days-painted": {
+   "title": "Around the World in 80 Days",
    "collection": "storybook-classics",
    "collectionName": "Storybook Classics",
    "price": 5
@@ -54378,14 +56220,32 @@
    "collectionName": "Storybook Classics",
    "price": 5
   },
+  "storybook-classics/the-time-machine-painted": {
+   "title": "The Time Machine",
+   "collection": "storybook-classics",
+   "collectionName": "Storybook Classics",
+   "price": 5
+  },
   "storybook-classics/frankenstein": {
-   "title": "Frankenstein",
+   "title": "Frankenstein Classic",
+   "collection": "storybook-classics",
+   "collectionName": "Storybook Classics",
+   "price": 5
+  },
+  "storybook-classics/dracula-painted": {
+   "title": "Dracula",
    "collection": "storybook-classics",
    "collectionName": "Storybook Classics",
    "price": 5
   },
   "storybook-classics/moby-dick": {
-   "title": "Moby-Dick",
+   "title": "Moby-Dick Classic",
+   "collection": "storybook-classics",
+   "collectionName": "Storybook Classics",
+   "price": 5
+  },
+  "storybook-classics/frankenstein-painted": {
+   "title": "Frankenstein",
    "collection": "storybook-classics",
    "collectionName": "Storybook Classics",
    "price": 5
@@ -54396,20 +56256,44 @@
    "collectionName": "Storybook Classics",
    "price": 5
   },
+  "storybook-classics/sherlock-holmes-painted": {
+   "title": "Sherlock Holmes",
+   "collection": "storybook-classics",
+   "collectionName": "Storybook Classics",
+   "price": 5
+  },
   "storybook-classics/anne-of-green-gables": {
-   "title": "Anne of Green Gables",
+   "title": "Anne of Green Gables Classic",
+   "collection": "storybook-classics",
+   "collectionName": "Storybook Classics",
+   "price": 5
+  },
+  "storybook-classics/the-call-of-the-wild-painted": {
+   "title": "The Call of the Wild",
    "collection": "storybook-classics",
    "collectionName": "Storybook Classics",
    "price": 5
   },
   "storybook-classics/through-the-looking-glass": {
-   "title": "Through the Looking-Glass",
+   "title": "Through the Looking-Glass Classic",
+   "collection": "storybook-classics",
+   "collectionName": "Storybook Classics",
+   "price": 5
+  },
+  "storybook-classics/white-fang-painted": {
+   "title": "White Fang",
    "collection": "storybook-classics",
    "collectionName": "Storybook Classics",
    "price": 5
   },
   "storybook-classics/pride-and-prejudice": {
-   "title": "Pride and Prejudice",
+   "title": "Pride and Prejudice Classic",
+   "collection": "storybook-classics",
+   "collectionName": "Storybook Classics",
+   "price": 5
+  },
+  "storybook-classics/the-odyssey-painted": {
+   "title": "The Odyssey",
    "collection": "storybook-classics",
    "collectionName": "Storybook Classics",
    "price": 5
@@ -54420,8 +56304,20 @@
    "collectionName": "Storybook Classics",
    "price": 5
   },
+  "storybook-classics/don-quixote-painted": {
+   "title": "Don Quixote",
+   "collection": "storybook-classics",
+   "collectionName": "Storybook Classics",
+   "price": 5
+  },
   "storybook-classics/the-jungle-book": {
-   "title": "The Jungle Book",
+   "title": "The Jungle Book Classic",
+   "collection": "storybook-classics",
+   "collectionName": "Storybook Classics",
+   "price": 5
+  },
+  "storybook-classics/a-little-princess-painted": {
+   "title": "A Little Princess",
    "collection": "storybook-classics",
    "collectionName": "Storybook Classics",
    "price": 5
@@ -54432,14 +56328,26 @@
    "collectionName": "Storybook Classics",
    "price": 5
   },
+  "storybook-classics/the-velveteen-rabbit-painted": {
+   "title": "The Velveteen Rabbit",
+   "collection": "storybook-classics",
+   "collectionName": "Storybook Classics",
+   "price": 5
+  },
   "storybook-classics/hope-is-the-thing-with-feathers": {
    "title": "\"Hope\" Is the Thing with Feathers",
    "collection": "storybook-classics",
    "collectionName": "Storybook Classics",
    "price": 5
   },
+  "storybook-classics/the-adventures-of-pinocchio-painted": {
+   "title": "The Adventures of Pinocchio",
+   "collection": "storybook-classics",
+   "collectionName": "Storybook Classics",
+   "price": 5
+  },
   "storybook-classics/heidi": {
-   "title": "Heidi",
+   "title": "Heidi Classic",
    "collection": "storybook-classics",
    "collectionName": "Storybook Classics",
    "price": 5
@@ -56064,61 +57972,127 @@
    "collectionName": "Storybook Classics",
    "price": 5
   },
-  "fairy-tales/little-red-riding-hood": {
-   "title": "Little Red Riding Hood",
-   "collection": "fairy-tales",
-   "collectionName": "Fairy Tales & Myths",
-   "price": 5
-  },
-  "fairy-tales/rapunzel": {
-   "title": "Rapunzel",
-   "collection": "fairy-tales",
-   "collectionName": "Fairy Tales & Myths",
-   "price": 5
-  },
-  "fairy-tales/hansel-and-gretel": {
-   "title": "Hansel & Gretel",
-   "collection": "fairy-tales",
-   "collectionName": "Fairy Tales & Myths",
-   "price": 5
-  },
-  "fairy-tales/the-little-mermaid": {
-   "title": "The Little Mermaid",
-   "collection": "fairy-tales",
-   "collectionName": "Fairy Tales & Myths",
-   "price": 5
-  },
-  "fairy-tales/cinderella": {
+  "fairy-tales/cinderella-painted": {
    "title": "Cinderella",
    "collection": "fairy-tales",
    "collectionName": "Fairy Tales & Myths",
    "price": 5
   },
-  "fairy-tales/the-princess-and-the-pea": {
-   "title": "The Princess & the Pea",
+  "fairy-tales/little-red-riding-hood": {
+   "title": "Little Red Riding Hood Classic",
    "collection": "fairy-tales",
    "collectionName": "Fairy Tales & Myths",
    "price": 5
   },
-  "fairy-tales/sleeping-beauty": {
+  "fairy-tales/sleeping-beauty-painted": {
    "title": "Sleeping Beauty",
    "collection": "fairy-tales",
    "collectionName": "Fairy Tales & Myths",
    "price": 5
   },
-  "fairy-tales/jack-and-the-beanstalk": {
-   "title": "Jack and the Beanstalk",
+  "fairy-tales/rapunzel": {
+   "title": "Rapunzel Classic",
    "collection": "fairy-tales",
    "collectionName": "Fairy Tales & Myths",
    "price": 5
   },
-  "fairy-tales/snow-white": {
+  "fairy-tales/snow-white-painted": {
    "title": "Snow White",
    "collection": "fairy-tales",
    "collectionName": "Fairy Tales & Myths",
    "price": 5
   },
+  "fairy-tales/hansel-and-gretel": {
+   "title": "Hansel & Gretel Classic",
+   "collection": "fairy-tales",
+   "collectionName": "Fairy Tales & Myths",
+   "price": 5
+  },
+  "fairy-tales/rapunzel-painted": {
+   "title": "Rapunzel",
+   "collection": "fairy-tales",
+   "collectionName": "Fairy Tales & Myths",
+   "price": 5
+  },
+  "fairy-tales/the-little-mermaid": {
+   "title": "The Little Mermaid Classic",
+   "collection": "fairy-tales",
+   "collectionName": "Fairy Tales & Myths",
+   "price": 5
+  },
+  "fairy-tales/little-red-riding-hood-painted": {
+   "title": "Little Red Riding Hood",
+   "collection": "fairy-tales",
+   "collectionName": "Fairy Tales & Myths",
+   "price": 5
+  },
+  "fairy-tales/cinderella": {
+   "title": "Cinderella Classic",
+   "collection": "fairy-tales",
+   "collectionName": "Fairy Tales & Myths",
+   "price": 5
+  },
+  "fairy-tales/hansel-and-gretel-painted": {
+   "title": "Hansel and Gretel",
+   "collection": "fairy-tales",
+   "collectionName": "Fairy Tales & Myths",
+   "price": 5
+  },
+  "fairy-tales/the-princess-and-the-pea": {
+   "title": "The Princess & the Pea Classic",
+   "collection": "fairy-tales",
+   "collectionName": "Fairy Tales & Myths",
+   "price": 5
+  },
+  "fairy-tales/the-little-mermaid-painted": {
+   "title": "The Little Mermaid",
+   "collection": "fairy-tales",
+   "collectionName": "Fairy Tales & Myths",
+   "price": 5
+  },
+  "fairy-tales/sleeping-beauty": {
+   "title": "Sleeping Beauty Classic",
+   "collection": "fairy-tales",
+   "collectionName": "Fairy Tales & Myths",
+   "price": 5
+  },
+  "fairy-tales/the-frog-prince-painted": {
+   "title": "The Frog Prince",
+   "collection": "fairy-tales",
+   "collectionName": "Fairy Tales & Myths",
+   "price": 5
+  },
+  "fairy-tales/jack-and-the-beanstalk": {
+   "title": "Jack and the Beanstalk Classic",
+   "collection": "fairy-tales",
+   "collectionName": "Fairy Tales & Myths",
+   "price": 5
+  },
+  "fairy-tales/the-ugly-duckling-painted": {
+   "title": "The Ugly Duckling",
+   "collection": "fairy-tales",
+   "collectionName": "Fairy Tales & Myths",
+   "price": 5
+  },
+  "fairy-tales/snow-white": {
+   "title": "Snow White Classic",
+   "collection": "fairy-tales",
+   "collectionName": "Fairy Tales & Myths",
+   "price": 5
+  },
+  "fairy-tales/beauty-and-the-beast-painted": {
+   "title": "Beauty and the Beast",
+   "collection": "fairy-tales",
+   "collectionName": "Fairy Tales & Myths",
+   "price": 5
+  },
   "fairy-tales/the-snow-queen": {
+   "title": "The Snow Queen Classic",
+   "collection": "fairy-tales",
+   "collectionName": "Fairy Tales & Myths",
+   "price": 5
+  },
+  "fairy-tales/the-snow-queen-painted": {
    "title": "The Snow Queen",
    "collection": "fairy-tales",
    "collectionName": "Fairy Tales & Myths",
@@ -56130,8 +58104,20 @@
    "collectionName": "Fairy Tales & Myths",
    "price": 5
   },
+  "fairy-tales/the-princess-and-the-pea-painted": {
+   "title": "The Princess and the Pea",
+   "collection": "fairy-tales",
+   "collectionName": "Fairy Tales & Myths",
+   "price": 5
+  },
   "fairy-tales/persephone": {
    "title": "Persephone",
+   "collection": "fairy-tales",
+   "collectionName": "Fairy Tales & Myths",
+   "price": 5
+  },
+  "fairy-tales/the-wild-swans-painted": {
+   "title": "The Wild Swans",
    "collection": "fairy-tales",
    "collectionName": "Fairy Tales & Myths",
    "price": 5
@@ -56142,8 +58128,20 @@
    "collectionName": "Fairy Tales & Myths",
    "price": 5
   },
+  "fairy-tales/thumbelina-painted": {
+   "title": "Thumbelina",
+   "collection": "fairy-tales",
+   "collectionName": "Fairy Tales & Myths",
+   "price": 5
+  },
   "fairy-tales/pegasus": {
    "title": "Pegasus",
+   "collection": "fairy-tales",
+   "collectionName": "Fairy Tales & Myths",
+   "price": 5
+  },
+  "fairy-tales/the-nightingale-painted": {
+   "title": "The Nightingale",
    "collection": "fairy-tales",
    "collectionName": "Fairy Tales & Myths",
    "price": 5
@@ -56154,14 +58152,32 @@
    "collectionName": "Fairy Tales & Myths",
    "price": 5
   },
+  "fairy-tales/the-red-shoes-painted": {
+   "title": "The Red Shoes",
+   "collection": "fairy-tales",
+   "collectionName": "Fairy Tales & Myths",
+   "price": 5
+  },
   "fairy-tales/the-ugly-duckling": {
-   "title": "The Ugly Duckling",
+   "title": "The Ugly Duckling Classic",
+   "collection": "fairy-tales",
+   "collectionName": "Fairy Tales & Myths",
+   "price": 5
+  },
+  "fairy-tales/the-twelve-dancing-princesses-painted": {
+   "title": "The Twelve Dancing Princesses",
    "collection": "fairy-tales",
    "collectionName": "Fairy Tales & Myths",
    "price": 5
   },
   "fairy-tales/thumbelina": {
-   "title": "Thumbelina",
+   "title": "Thumbelina Classic",
+   "collection": "fairy-tales",
+   "collectionName": "Fairy Tales & Myths",
+   "price": 5
+  },
+  "fairy-tales/the-juniper-tree-painted": {
+   "title": "The Juniper Tree",
    "collection": "fairy-tales",
    "collectionName": "Fairy Tales & Myths",
    "price": 5
@@ -56172,8 +58188,20 @@
    "collectionName": "Fairy Tales & Myths",
    "price": 5
   },
+  "fairy-tales/the-fisherman-and-his-wife-painted": {
+   "title": "The Fisherman and His Wife",
+   "collection": "fairy-tales",
+   "collectionName": "Fairy Tales & Myths",
+   "price": 5
+  },
   "fairy-tales/the-fox-and-the-grapes": {
    "title": "The Fox and the Grapes",
+   "collection": "fairy-tales",
+   "collectionName": "Fairy Tales & Myths",
+   "price": 5
+  },
+  "fairy-tales/rumpelstiltskin-painted": {
+   "title": "Rumpelstiltskin",
    "collection": "fairy-tales",
    "collectionName": "Fairy Tales & Myths",
    "price": 5
@@ -56184,20 +58212,44 @@
    "collectionName": "Fairy Tales & Myths",
    "price": 5
   },
-  "fairy-tales/the-frog-prince": {
-   "title": "The Frog Prince",
-   "collection": "fairy-tales",
-   "collectionName": "Fairy Tales & Myths",
-   "price": 5
-  },
-  "fairy-tales/puss-in-boots": {
+  "fairy-tales/puss-in-boots-painted": {
    "title": "Puss in Boots",
    "collection": "fairy-tales",
    "collectionName": "Fairy Tales & Myths",
    "price": 5
   },
+  "fairy-tales/the-frog-prince": {
+   "title": "The Frog Prince Classic",
+   "collection": "fairy-tales",
+   "collectionName": "Fairy Tales & Myths",
+   "price": 5
+  },
+  "fairy-tales/the-golden-goose-painted": {
+   "title": "The Golden Goose",
+   "collection": "fairy-tales",
+   "collectionName": "Fairy Tales & Myths",
+   "price": 5
+  },
+  "fairy-tales/puss-in-boots": {
+   "title": "Puss in Boots Classic",
+   "collection": "fairy-tales",
+   "collectionName": "Fairy Tales & Myths",
+   "price": 5
+  },
+  "fairy-tales/the-bremen-musicians-painted": {
+   "title": "The Bremen Musicians",
+   "collection": "fairy-tales",
+   "collectionName": "Fairy Tales & Myths",
+   "price": 5
+  },
   "fairy-tales/the-elves-and-the-shoemaker": {
-   "title": "The Elves & the Shoemaker",
+   "title": "The Elves & the Shoemaker Classic",
+   "collection": "fairy-tales",
+   "collectionName": "Fairy Tales & Myths",
+   "price": 5
+  },
+  "fairy-tales/the-seven-ravens-painted": {
+   "title": "The Seven Ravens",
    "collection": "fairy-tales",
    "collectionName": "Fairy Tales & Myths",
    "price": 5
@@ -56208,8 +58260,20 @@
    "collectionName": "Fairy Tales & Myths",
    "price": 5
   },
+  "fairy-tales/the-goose-girl-painted": {
+   "title": "The Goose Girl",
+   "collection": "fairy-tales",
+   "collectionName": "Fairy Tales & Myths",
+   "price": 5
+  },
   "fairy-tales/robin-hood": {
    "title": "Robin Hood",
+   "collection": "fairy-tales",
+   "collectionName": "Fairy Tales & Myths",
+   "price": 5
+  },
+  "fairy-tales/the-elves-and-the-shoemaker-painted": {
+   "title": "The Elves and the Shoemaker",
    "collection": "fairy-tales",
    "collectionName": "Fairy Tales & Myths",
    "price": 5
@@ -56220,8 +58284,20 @@
    "collectionName": "Fairy Tales & Myths",
    "price": 5
   },
+  "fairy-tales/the-magic-porridge-pot-painted": {
+   "title": "The Magic Porridge Pot",
+   "collection": "fairy-tales",
+   "collectionName": "Fairy Tales & Myths",
+   "price": 5
+  },
   "fairy-tales/sinbad-the-sailor": {
    "title": "Sinbad the Sailor",
+   "collection": "fairy-tales",
+   "collectionName": "Fairy Tales & Myths",
+   "price": 5
+  },
+  "fairy-tales/jack-and-the-beanstalk-painted": {
+   "title": "Jack and the Beanstalk",
    "collection": "fairy-tales",
    "collectionName": "Fairy Tales & Myths",
    "price": 5
@@ -56232,8 +58308,20 @@
    "collectionName": "Fairy Tales & Myths",
    "price": 5
   },
+  "fairy-tales/the-three-little-pigs-painted": {
+   "title": "The Three Little Pigs",
+   "collection": "fairy-tales",
+   "collectionName": "Fairy Tales & Myths",
+   "price": 5
+  },
   "fairy-tales/yggdrasil": {
    "title": "Yggdrasil",
+   "collection": "fairy-tales",
+   "collectionName": "Fairy Tales & Myths",
+   "price": 5
+  },
+  "fairy-tales/the-emperors-new-clothes-painted": {
+   "title": "The Emperor's New Clothes",
    "collection": "fairy-tales",
    "collectionName": "Fairy Tales & Myths",
    "price": 5
@@ -57870,182 +59958,14 @@
    "collectionName": "Wise Words",
    "price": 5
   },
-  "wise-words/small-steps-count-painted": {
-   "title": "Small Steps Count",
-   "collection": "wise-words",
-   "collectionName": "Wise Words",
-   "price": 5
-  },
-  "wise-words/choose-joy-painted": {
-   "title": "Choose Joy",
-   "collection": "wise-words",
-   "collectionName": "Wise Words",
-   "price": 5
-  },
-  "wise-words/let-it-be-painted": {
-   "title": "Let It Be",
-   "collection": "wise-words",
-   "collectionName": "Wise Words",
-   "price": 5
-  },
-  "wise-words/bloom-where-you-are-painted": {
-   "title": "Bloom Where You Are",
-   "collection": "wise-words",
-   "collectionName": "Wise Words",
-   "price": 5
-  },
-  "wise-words/one-day-at-a-time-painted": {
-   "title": "One Day at a Time",
-   "collection": "wise-words",
-   "collectionName": "Wise Words",
-   "price": 5
-  },
-  "wise-words/progress-over-perfection-painted": {
-   "title": "Progress Over Perfection",
-   "collection": "wise-words",
-   "collectionName": "Wise Words",
-   "price": 5
-  },
-  "wise-words/stay-curious-painted": {
-   "title": "Stay Curious",
-   "collection": "wise-words",
-   "collectionName": "Wise Words",
-   "price": 5
-  },
-  "wise-words/be-here-now-painted": {
-   "title": "Be Here Now",
-   "collection": "wise-words",
-   "collectionName": "Wise Words",
-   "price": 5
-  },
-  "wise-words/make-room-for-joy-painted": {
-   "title": "Make Room for Joy",
-   "collection": "wise-words",
-   "collectionName": "Wise Words",
-   "price": 5
-  },
-  "wise-words/trust-the-timing-painted": {
-   "title": "Trust the Timing",
-   "collection": "wise-words",
-   "collectionName": "Wise Words",
-   "price": 5
-  },
-  "wise-words/begin-again-painted": {
-   "title": "Begin Again",
-   "collection": "wise-words",
-   "collectionName": "Wise Words",
-   "price": 5
-  },
-  "wise-words/keep-going-painted": {
-   "title": "Keep Going",
-   "collection": "wise-words",
-   "collectionName": "Wise Words",
-   "price": 5
-  },
-  "wise-words/give-yourself-grace-painted": {
-   "title": "Give Yourself Grace",
-   "collection": "wise-words",
-   "collectionName": "Wise Words",
-   "price": 5
-  },
-  "wise-words/find-the-good-painted": {
-   "title": "Find the Good",
-   "collection": "wise-words",
-   "collectionName": "Wise Words",
-   "price": 5
-  },
-  "wise-words/less-rush-more-life-painted": {
-   "title": "Less Rush, More Life",
-   "collection": "wise-words",
-   "collectionName": "Wise Words",
-   "price": 5
-  },
-  "wise-words/you-are-enough-painted": {
-   "title": "You Are Enough",
-   "collection": "wise-words",
-   "collectionName": "Wise Words",
-   "price": 5
-  },
-  "wise-words/be-a-little-kinder-painted": {
-   "title": "Be a Little Kinder",
-   "collection": "wise-words",
-   "collectionName": "Wise Words",
-   "price": 5
-  },
-  "wise-words/slow-is-still-forward-painted": {
-   "title": "Slow Is Still Forward",
-   "collection": "wise-words",
-   "collectionName": "Wise Words",
-   "price": 5
-  },
-  "wise-words/good-things-take-time-painted": {
-   "title": "Good Things Take Time",
-   "collection": "wise-words",
-   "collectionName": "Wise Words",
-   "price": 5
-  },
-  "wise-words/look-for-the-light-painted": {
-   "title": "Look for the Light",
-   "collection": "wise-words",
-   "collectionName": "Wise Words",
-   "price": 5
-  },
-  "wise-words/take-a-breath-painted": {
-   "title": "Take a Breath",
-   "collection": "wise-words",
-   "collectionName": "Wise Words",
-   "price": 5
-  },
-  "wise-words/there-is-still-time-painted": {
-   "title": "There Is Still Time",
-   "collection": "wise-words",
-   "collectionName": "Wise Words",
-   "price": 5
-  },
-  "wise-words/let-yourself-grow-painted": {
-   "title": "Let Yourself Grow",
-   "collection": "wise-words",
-   "collectionName": "Wise Words",
-   "price": 5
-  },
-  "wise-words/joy-lives-here-painted": {
-   "title": "Joy Lives Here",
-   "collection": "wise-words",
-   "collectionName": "Wise Words",
-   "price": 5
-  },
-  "wise-words/start-where-you-are-painted": {
-   "title": "Start Where You Are",
-   "collection": "wise-words",
-   "collectionName": "Wise Words",
-   "price": 5
-  },
-  "wise-words/better-together-painted": {
-   "title": "Better Together",
-   "collection": "wise-words",
-   "collectionName": "Wise Words",
-   "price": 5
-  },
-  "wise-words/this-too-shall-pass-painted": {
-   "title": "This Too Shall Pass",
-   "collection": "wise-words",
-   "collectionName": "Wise Words",
-   "price": 5
-  },
-  "wise-words/rest-is-productive-painted": {
-   "title": "Rest Is Productive",
-   "collection": "wise-words",
-   "collectionName": "Wise Words",
-   "price": 5
-  },
-  "wise-words/hope-takes-root-painted": {
-   "title": "Hope Takes Root",
-   "collection": "wise-words",
-   "collectionName": "Wise Words",
-   "price": 5
-  },
   "wise-words/carpe-diem": {
    "title": "Carpe Diem",
+   "collection": "wise-words",
+   "collectionName": "Wise Words",
+   "price": 5
+  },
+  "wise-words/small-steps-count-painted": {
+   "title": "Small Steps Count",
    "collection": "wise-words",
    "collectionName": "Wise Words",
    "price": 5
@@ -58056,8 +59976,20 @@
    "collectionName": "Wise Words",
    "price": 5
   },
+  "wise-words/choose-joy-painted": {
+   "title": "Choose Joy",
+   "collection": "wise-words",
+   "collectionName": "Wise Words",
+   "price": 5
+  },
   "wise-words/per-aspera-ad-astra": {
    "title": "Per Aspera ad Astra",
+   "collection": "wise-words",
+   "collectionName": "Wise Words",
+   "price": 5
+  },
+  "wise-words/let-it-be-painted": {
+   "title": "Let It Be",
    "collection": "wise-words",
    "collectionName": "Wise Words",
    "price": 5
@@ -58068,8 +60000,20 @@
    "collectionName": "Wise Words",
    "price": 5
   },
+  "wise-words/bloom-where-you-are-painted": {
+   "title": "Bloom Where You Are",
+   "collection": "wise-words",
+   "collectionName": "Wise Words",
+   "price": 5
+  },
   "wise-words/to-thine-own-self-be-true": {
    "title": "To Thine Own Self Be True",
+   "collection": "wise-words",
+   "collectionName": "Wise Words",
+   "price": 5
+  },
+  "wise-words/one-day-at-a-time-painted": {
+   "title": "One Day at a Time",
    "collection": "wise-words",
    "collectionName": "Wise Words",
    "price": 5
@@ -58080,8 +60024,20 @@
    "collectionName": "Wise Words",
    "price": 5
   },
+  "wise-words/progress-over-perfection-painted": {
+   "title": "Progress Over Perfection",
+   "collection": "wise-words",
+   "collectionName": "Wise Words",
+   "price": 5
+  },
   "wise-words/the-unexamined-life": {
    "title": "The Unexamined Life",
+   "collection": "wise-words",
+   "collectionName": "Wise Words",
+   "price": 5
+  },
+  "wise-words/stay-curious-painted": {
+   "title": "Stay Curious",
    "collection": "wise-words",
    "collectionName": "Wise Words",
    "price": 5
@@ -58092,8 +60048,20 @@
    "collectionName": "Wise Words",
    "price": 5
   },
+  "wise-words/be-here-now-painted": {
+   "title": "Be Here Now",
+   "collection": "wise-words",
+   "collectionName": "Wise Words",
+   "price": 5
+  },
   "wise-words/philosophy-begins-in-wonder": {
    "title": "Philosophy Begins in Wonder",
+   "collection": "wise-words",
+   "collectionName": "Wise Words",
+   "price": 5
+  },
+  "wise-words/make-room-for-joy-painted": {
+   "title": "Make Room for Joy",
    "collection": "wise-words",
    "collectionName": "Wise Words",
    "price": 5
@@ -58104,8 +60072,20 @@
    "collectionName": "Wise Words",
    "price": 5
   },
+  "wise-words/trust-the-timing-painted": {
+   "title": "Trust the Timing",
+   "collection": "wise-words",
+   "collectionName": "Wise Words",
+   "price": 5
+  },
   "wise-words/i-cannot-live-without-books": {
    "title": "I Cannot Live Without Books",
+   "collection": "wise-words",
+   "collectionName": "Wise Words",
+   "price": 5
+  },
+  "wise-words/begin-again-painted": {
+   "title": "Begin Again",
    "collection": "wise-words",
    "collectionName": "Wise Words",
    "price": 5
@@ -58116,8 +60096,20 @@
    "collectionName": "Wise Words",
    "price": 5
   },
+  "wise-words/keep-going-painted": {
+   "title": "Keep Going",
+   "collection": "wise-words",
+   "collectionName": "Wise Words",
+   "price": 5
+  },
   "wise-words/shoulders-of-giants": {
    "title": "The Shoulders of Giants",
+   "collection": "wise-words",
+   "collectionName": "Wise Words",
+   "price": 5
+  },
+  "wise-words/give-yourself-grace-painted": {
+   "title": "Give Yourself Grace",
    "collection": "wise-words",
    "collectionName": "Wise Words",
    "price": 5
@@ -58128,8 +60120,20 @@
    "collectionName": "Wise Words",
    "price": 5
   },
+  "wise-words/find-the-good-painted": {
+   "title": "Find the Good",
+   "collection": "wise-words",
+   "collectionName": "Wise Words",
+   "price": 5
+  },
   "wise-words/eureka": {
    "title": "Eureka!",
+   "collection": "wise-words",
+   "collectionName": "Wise Words",
+   "price": 5
+  },
+  "wise-words/less-rush-more-life-painted": {
+   "title": "Less Rush, More Life",
    "collection": "wise-words",
    "collectionName": "Wise Words",
    "price": 5
@@ -58140,8 +60144,20 @@
    "collectionName": "Wise Words",
    "price": 5
   },
+  "wise-words/you-are-enough-painted": {
+   "title": "You Are Enough",
+   "collection": "wise-words",
+   "collectionName": "Wise Words",
+   "price": 5
+  },
   "wise-words/life-speeds-by": {
    "title": "While We Are Postponing, Life Speeds By",
+   "collection": "wise-words",
+   "collectionName": "Wise Words",
+   "price": 5
+  },
+  "wise-words/be-a-little-kinder-painted": {
+   "title": "Be a Little Kinder",
    "collection": "wise-words",
    "collectionName": "Wise Words",
    "price": 5
@@ -58152,8 +60168,20 @@
    "collectionName": "Wise Words",
    "price": 5
   },
+  "wise-words/slow-is-still-forward-painted": {
+   "title": "Slow Is Still Forward",
+   "collection": "wise-words",
+   "collectionName": "Wise Words",
+   "price": 5
+  },
   "wise-words/the-same-river-twice": {
    "title": "The Same River Twice",
+   "collection": "wise-words",
+   "collectionName": "Wise Words",
+   "price": 5
+  },
+  "wise-words/good-things-take-time-painted": {
+   "title": "Good Things Take Time",
    "collection": "wise-words",
    "collectionName": "Wise Words",
    "price": 5
@@ -58164,8 +60192,20 @@
    "collectionName": "Wise Words",
    "price": 5
   },
+  "wise-words/look-for-the-light-painted": {
+   "title": "Look for the Light",
+   "collection": "wise-words",
+   "collectionName": "Wise Words",
+   "price": 5
+  },
   "wise-words/a-thing-of-beauty": {
    "title": "A Thing of Beauty",
+   "collection": "wise-words",
+   "collectionName": "Wise Words",
+   "price": 5
+  },
+  "wise-words/take-a-breath-painted": {
+   "title": "Take a Breath",
    "collection": "wise-words",
    "collectionName": "Wise Words",
    "price": 5
@@ -58176,8 +60216,20 @@
    "collectionName": "Wise Words",
    "price": 5
   },
+  "wise-words/there-is-still-time-painted": {
+   "title": "There Is Still Time",
+   "collection": "wise-words",
+   "collectionName": "Wise Words",
+   "price": 5
+  },
   "wise-words/the-soul-is-dyed": {
    "title": "The Soul Is Dyed by Its Thoughts",
+   "collection": "wise-words",
+   "collectionName": "Wise Words",
+   "price": 5
+  },
+  "wise-words/let-yourself-grow-painted": {
+   "title": "Let Yourself Grow",
    "collection": "wise-words",
    "collectionName": "Wise Words",
    "price": 5
@@ -58188,8 +60240,20 @@
    "collectionName": "Wise Words",
    "price": 5
   },
+  "wise-words/joy-lives-here-painted": {
+   "title": "Joy Lives Here",
+   "collection": "wise-words",
+   "collectionName": "Wise Words",
+   "price": 5
+  },
   "wise-words/learning-without-thought": {
    "title": "Learning Without Thought",
+   "collection": "wise-words",
+   "collectionName": "Wise Words",
+   "price": 5
+  },
+  "wise-words/start-where-you-are-painted": {
+   "title": "Start Where You Are",
    "collection": "wise-words",
    "collectionName": "Wise Words",
    "price": 5
@@ -58200,8 +60264,20 @@
    "collectionName": "Wise Words",
    "price": 5
   },
+  "wise-words/better-together-painted": {
+   "title": "Better Together",
+   "collection": "wise-words",
+   "collectionName": "Wise Words",
+   "price": 5
+  },
   "wise-words/the-love-which-moves-the-sun": {
    "title": "The Love Which Moves the Sun",
+   "collection": "wise-words",
+   "collectionName": "Wise Words",
+   "price": 5
+  },
+  "wise-words/this-too-shall-pass-painted": {
+   "title": "This Too Shall Pass",
    "collection": "wise-words",
    "collectionName": "Wise Words",
    "price": 5
@@ -58212,8 +60288,20 @@
    "collectionName": "Wise Words",
    "price": 5
   },
+  "wise-words/rest-is-productive-painted": {
+   "title": "Rest Is Productive",
+   "collection": "wise-words",
+   "collectionName": "Wise Words",
+   "price": 5
+  },
   "wise-words/one-swallow": {
    "title": "One Swallow Does Not Make a Summer",
+   "collection": "wise-words",
+   "collectionName": "Wise Words",
+   "price": 5
+  },
+  "wise-words/hope-takes-root-painted": {
+   "title": "Hope Takes Root",
    "collection": "wise-words",
    "collectionName": "Wise Words",
    "price": 5
@@ -60882,36 +62970,6 @@
    "collectionName": "Wise Words",
    "price": 5
   },
-  "holidays/happy-new-year-painted": {
-   "title": "Happy New Year",
-   "collection": "holidays",
-   "collectionName": "Holidays & Dates",
-   "price": 5
-  },
-  "holidays/be-mine-painted": {
-   "title": "Be Mine",
-   "collection": "holidays",
-   "collectionName": "Holidays & Dates",
-   "price": 5
-  },
-  "holidays/happy-easter-painted": {
-   "title": "Happy Easter",
-   "collection": "holidays",
-   "collectionName": "Holidays & Dates",
-   "price": 5
-  },
-  "holidays/give-thanks-painted": {
-   "title": "Give Thanks",
-   "collection": "holidays",
-   "collectionName": "Holidays & Dates",
-   "price": 5
-  },
-  "holidays/happy-fourth-painted": {
-   "title": "Happy Fourth",
-   "collection": "holidays",
-   "collectionName": "Holidays & Dates",
-   "price": 5
-  },
   "holidays/cheers": {
    "title": "Cheers",
    "collection": "holidays",
@@ -60926,6 +62984,12 @@
   },
   "holidays/xoxo": {
    "title": "XOXO",
+   "collection": "holidays",
+   "collectionName": "Holidays & Dates",
+   "price": 5
+  },
+  "holidays/happy-new-year-painted": {
+   "title": "Happy New Year",
    "collection": "holidays",
    "collectionName": "Holidays & Dates",
    "price": 5
@@ -60966,6 +63030,12 @@
    "collectionName": "Holidays & Dates",
    "price": 5
   },
+  "holidays/be-mine-painted": {
+   "title": "Be Mine",
+   "collection": "holidays",
+   "collectionName": "Holidays & Dates",
+   "price": 5
+  },
   "holidays/happy-easter": {
    "title": "Happy Easter Classic",
    "collection": "holidays",
@@ -60998,6 +63068,12 @@
   },
   "holidays/congrats-grad": {
    "title": "Congrats, Grad!",
+   "collection": "holidays",
+   "collectionName": "Holidays & Dates",
+   "price": 5
+  },
+  "holidays/happy-easter-painted": {
+   "title": "Happy Easter",
    "collection": "holidays",
    "collectionName": "Holidays & Dates",
    "price": 5
@@ -61044,6 +63120,12 @@
    "collectionName": "Holidays & Dates",
    "price": 5
   },
+  "holidays/give-thanks-painted": {
+   "title": "Give Thanks",
+   "collection": "holidays",
+   "collectionName": "Holidays & Dates",
+   "price": 5
+  },
   "holidays/back-to-school": {
    "title": "Back to School",
    "collection": "holidays",
@@ -61076,6 +63158,12 @@
   },
   "holidays/happy-birthday": {
    "title": "Happy Birthday",
+   "collection": "holidays",
+   "collectionName": "Holidays & Dates",
+   "price": 5
+  },
+  "holidays/happy-fourth-painted": {
+   "title": "Happy Fourth",
    "collection": "holidays",
    "collectionName": "Holidays & Dates",
    "price": 5
@@ -62934,36 +65022,6 @@
    "collectionName": "Holidays & Dates",
    "price": 5
   },
-  "bumper-stickers/take-the-scenic-route-painted": {
-   "title": "Take the Scenic Route",
-   "collection": "bumper-stickers",
-   "collectionName": "Bumper Stickers",
-   "price": 5
-  },
-  "bumper-stickers/running-on-coffee-painted": {
-   "title": "Running on Coffee",
-   "collection": "bumper-stickers",
-   "collectionName": "Bumper Stickers",
-   "price": 5
-  },
-  "bumper-stickers/keep-it-weird-painted": {
-   "title": "Keep It Weird",
-   "collection": "bumper-stickers",
-   "collectionName": "Bumper Stickers",
-   "price": 5
-  },
-  "bumper-stickers/adventure-awaits-painted": {
-   "title": "Adventure Awaits",
-   "collection": "bumper-stickers",
-   "collectionName": "Bumper Stickers",
-   "price": 5
-  },
-  "bumper-stickers/go-with-the-flow-painted": {
-   "title": "Go with the Flow",
-   "collection": "bumper-stickers",
-   "collectionName": "Bumper Stickers",
-   "price": 5
-  },
   "bumper-stickers/i-brake-for-coffee": {
    "title": "I Brake for Coffee",
    "collection": "bumper-stickers",
@@ -62978,6 +65036,12 @@
   },
   "bumper-stickers/if-you-can-read-this": {
    "title": "If You Can Read This, Close the Fridge!",
+   "collection": "bumper-stickers",
+   "collectionName": "Bumper Stickers",
+   "price": 5
+  },
+  "bumper-stickers/take-the-scenic-route-painted": {
+   "title": "Take the Scenic Route",
    "collection": "bumper-stickers",
    "collectionName": "Bumper Stickers",
    "price": 5
@@ -63018,6 +65082,12 @@
    "collectionName": "Bumper Stickers",
    "price": 5
   },
+  "bumper-stickers/running-on-coffee-painted": {
+   "title": "Running on Coffee",
+   "collection": "bumper-stickers",
+   "collectionName": "Bumper Stickers",
+   "price": 5
+  },
   "bumper-stickers/powered-by-coffee": {
    "title": "Powered by Coffee & Chaos",
    "collection": "bumper-stickers",
@@ -63050,6 +65120,12 @@
   },
   "bumper-stickers/free-hugs-full-service": {
    "title": "Free Hugs, Full Service",
+   "collection": "bumper-stickers",
+   "collectionName": "Bumper Stickers",
+   "price": 5
+  },
+  "bumper-stickers/keep-it-weird-painted": {
+   "title": "Keep It Weird",
    "collection": "bumper-stickers",
    "collectionName": "Bumper Stickers",
    "price": 5
@@ -63090,6 +65166,12 @@
    "collectionName": "Bumper Stickers",
    "price": 5
   },
+  "bumper-stickers/adventure-awaits-painted": {
+   "title": "Adventure Awaits",
+   "collection": "bumper-stickers",
+   "collectionName": "Bumper Stickers",
+   "price": 5
+  },
   "bumper-stickers/sunday-driver": {
    "title": "Sunday Driver",
    "collection": "bumper-stickers",
@@ -63122,6 +65204,12 @@
   },
   "bumper-stickers/id-rather-be-at-the-beach": {
    "title": "I'd Rather Be at the Beach",
+   "collection": "bumper-stickers",
+   "collectionName": "Bumper Stickers",
+   "price": 5
+  },
+  "bumper-stickers/go-with-the-flow-painted": {
+   "title": "Go with the Flow",
    "collection": "bumper-stickers",
    "collectionName": "Bumper Stickers",
    "price": 5
@@ -64878,8 +66966,20 @@
    "collectionName": "Christmas",
    "price": 5
   },
+  "christmas/home-for-christmas": {
+   "title": "Home For Christmas Classic",
+   "collection": "christmas",
+   "collectionName": "Christmas",
+   "price": 5
+  },
   "christmas/santas-workshop-painted": {
    "title": "Santa's Workshop",
+   "collection": "christmas",
+   "collectionName": "Christmas",
+   "price": 5
+  },
+  "christmas/merry-christmas": {
+   "title": "Merry Christmas Classic",
    "collection": "christmas",
    "collectionName": "Christmas",
    "price": 5
@@ -64890,8 +66990,20 @@
    "collectionName": "Christmas",
    "price": 5
   },
+  "christmas/let-it-snow": {
+   "title": "Let It Snow Classic",
+   "collection": "christmas",
+   "collectionName": "Christmas",
+   "price": 5
+  },
   "christmas/silent-night-painted": {
    "title": "Silent Night",
+   "collection": "christmas",
+   "collectionName": "Christmas",
+   "price": 5
+  },
+  "christmas/seasons-greetings": {
+   "title": "Season's Greetings Classic",
    "collection": "christmas",
    "collectionName": "Christmas",
    "price": 5
@@ -64902,8 +67014,20 @@
    "collectionName": "Christmas",
    "price": 5
   },
+  "christmas/peace-on-earth": {
+   "title": "Peace on Earth Classic",
+   "collection": "christmas",
+   "collectionName": "Christmas",
+   "price": 5
+  },
   "christmas/holly-jolly-painted": {
    "title": "Holly Jolly",
+   "collection": "christmas",
+   "collectionName": "Christmas",
+   "price": 5
+  },
+  "christmas/silent-night": {
+   "title": "Silent Night Classic",
    "collection": "christmas",
    "collectionName": "Christmas",
    "price": 5
@@ -64914,8 +67038,20 @@
    "collectionName": "Christmas",
    "price": 5
   },
+  "christmas/feliz-natal": {
+   "title": "Feliz Natal",
+   "collection": "christmas",
+   "collectionName": "Christmas",
+   "price": 5
+  },
   "christmas/jingle-bells-painted": {
    "title": "Jingle Bells",
+   "collection": "christmas",
+   "collectionName": "Christmas",
+   "price": 5
+  },
+  "christmas/chill-out": {
+   "title": "Chill Out",
    "collection": "christmas",
    "collectionName": "Christmas",
    "price": 5
@@ -64926,8 +67062,20 @@
    "collectionName": "Christmas",
    "price": 5
   },
+  "christmas/hung-with-care": {
+   "title": "Hung with Care",
+   "collection": "christmas",
+   "collectionName": "Christmas",
+   "price": 5
+  },
   "christmas/peace-on-earth-painted": {
    "title": "Peace on Earth",
+   "collection": "christmas",
+   "collectionName": "Christmas",
+   "price": 5
+  },
+  "christmas/sleigh-all-day": {
+   "title": "Sleigh All Day",
    "collection": "christmas",
    "collectionName": "Christmas",
    "price": 5
@@ -64938,8 +67086,20 @@
    "collectionName": "Christmas",
    "price": 5
   },
+  "christmas/warmest-wishes": {
+   "title": "Warmest Wishes",
+   "collection": "christmas",
+   "collectionName": "Christmas",
+   "price": 5
+  },
   "christmas/all-is-bright-painted": {
    "title": "All Is Bright",
+   "collection": "christmas",
+   "collectionName": "Christmas",
+   "price": 5
+  },
+  "christmas/winter-wonder": {
+   "title": "Winter Wonder",
    "collection": "christmas",
    "collectionName": "Christmas",
    "price": 5
@@ -64950,14 +67110,32 @@
    "collectionName": "Christmas",
    "price": 5
   },
+  "christmas/believe": {
+   "title": "Believe Classic",
+   "collection": "christmas",
+   "collectionName": "Christmas",
+   "price": 5
+  },
   "christmas/meet-me-under-the-mistletoe-painted": {
    "title": "Meet Me Under the Mistletoe",
    "collection": "christmas",
    "collectionName": "Christmas",
    "price": 5
   },
+  "christmas/hes-been-here": {
+   "title": "He's Been Here",
+   "collection": "christmas",
+   "collectionName": "Christmas",
+   "price": 5
+  },
   "christmas/believe-painted": {
    "title": "Believe",
+   "collection": "christmas",
+   "collectionName": "Christmas",
+   "price": 5
+  },
+  "christmas/cookies-for-santa": {
+   "title": "Cookies for Santa",
    "collection": "christmas",
    "collectionName": "Christmas",
    "price": 5
@@ -64974,188 +67152,14 @@
    "collectionName": "Christmas",
    "price": 5
   },
-  "christmas/naughty-list-painted": {
-   "title": "Naughty List",
-   "collection": "christmas",
-   "collectionName": "Christmas",
-   "price": 5
-  },
-  "christmas/tree-farm-painted": {
-   "title": "Tree Farm",
-   "collection": "christmas",
-   "collectionName": "Christmas",
-   "price": 5
-  },
-  "christmas/fa-la-la-painted": {
-   "title": "Fa La La",
-   "collection": "christmas",
-   "collectionName": "Christmas",
-   "price": 5
-  },
-  "christmas/merry-and-bright-painted": {
-   "title": "Merry and Bright",
-   "collection": "christmas",
-   "collectionName": "Christmas",
-   "price": 5
-  },
-  "christmas/north-pole-painted": {
-   "title": "North Pole",
-   "collection": "christmas",
-   "collectionName": "Christmas",
-   "price": 5
-  },
-  "christmas/warm-wishes-painted": {
-   "title": "Warm Wishes",
-   "collection": "christmas",
-   "collectionName": "Christmas",
-   "price": 5
-  },
-  "christmas/the-nutcracker-painted": {
-   "title": "The Nutcracker",
-   "collection": "christmas",
-   "collectionName": "Christmas",
-   "price": 5
-  },
-  "christmas/christmas-cookies-painted": {
-   "title": "Christmas Cookies",
-   "collection": "christmas",
-   "collectionName": "Christmas",
-   "price": 5
-  },
-  "christmas/oh-christmas-tree-painted": {
-   "title": "Oh Christmas Tree",
-   "collection": "christmas",
-   "collectionName": "Christmas",
-   "price": 5
-  },
-  "christmas/home-for-christmas-painted": {
-   "title": "Home for Christmas",
-   "collection": "christmas",
-   "collectionName": "Christmas",
-   "price": 5
-  },
-  "christmas/reindeer-games-painted": {
-   "title": "Reindeer Games",
-   "collection": "christmas",
-   "collectionName": "Christmas",
-   "price": 5
-  },
-  "christmas/sweet-christmas-painted": {
-   "title": "Sweet Christmas",
-   "collection": "christmas",
-   "collectionName": "Christmas",
-   "price": 5
-  },
-  "christmas/comfort-and-joy-painted": {
-   "title": "Comfort and Joy",
-   "collection": "christmas",
-   "collectionName": "Christmas",
-   "price": 5
-  },
-  "christmas/a-child-is-born-painted": {
-   "title": "A Child Is Born",
-   "collection": "christmas",
-   "collectionName": "Christmas",
-   "price": 5
-  },
-  "christmas/christmas-morning-painted": {
-   "title": "Christmas Morning",
-   "collection": "christmas",
-   "collectionName": "Christmas",
-   "price": 5
-  },
-  "christmas/home-for-christmas": {
-   "title": "Home For Christmas Classic",
-   "collection": "christmas",
-   "collectionName": "Christmas",
-   "price": 5
-  },
-  "christmas/merry-christmas": {
-   "title": "Merry Christmas Classic",
-   "collection": "christmas",
-   "collectionName": "Christmas",
-   "price": 5
-  },
-  "christmas/let-it-snow": {
-   "title": "Let It Snow Classic",
-   "collection": "christmas",
-   "collectionName": "Christmas",
-   "price": 5
-  },
-  "christmas/seasons-greetings": {
-   "title": "Season's Greetings Classic",
-   "collection": "christmas",
-   "collectionName": "Christmas",
-   "price": 5
-  },
-  "christmas/peace-on-earth": {
-   "title": "Peace on Earth Classic",
-   "collection": "christmas",
-   "collectionName": "Christmas",
-   "price": 5
-  },
-  "christmas/silent-night": {
-   "title": "Silent Night Classic",
-   "collection": "christmas",
-   "collectionName": "Christmas",
-   "price": 5
-  },
-  "christmas/feliz-natal": {
-   "title": "Feliz Natal",
-   "collection": "christmas",
-   "collectionName": "Christmas",
-   "price": 5
-  },
-  "christmas/chill-out": {
-   "title": "Chill Out",
-   "collection": "christmas",
-   "collectionName": "Christmas",
-   "price": 5
-  },
-  "christmas/hung-with-care": {
-   "title": "Hung with Care",
-   "collection": "christmas",
-   "collectionName": "Christmas",
-   "price": 5
-  },
-  "christmas/sleigh-all-day": {
-   "title": "Sleigh All Day",
-   "collection": "christmas",
-   "collectionName": "Christmas",
-   "price": 5
-  },
-  "christmas/warmest-wishes": {
-   "title": "Warmest Wishes",
-   "collection": "christmas",
-   "collectionName": "Christmas",
-   "price": 5
-  },
-  "christmas/winter-wonder": {
-   "title": "Winter Wonder",
-   "collection": "christmas",
-   "collectionName": "Christmas",
-   "price": 5
-  },
-  "christmas/believe": {
-   "title": "Believe Classic",
-   "collection": "christmas",
-   "collectionName": "Christmas",
-   "price": 5
-  },
-  "christmas/hes-been-here": {
-   "title": "He's Been Here",
-   "collection": "christmas",
-   "collectionName": "Christmas",
-   "price": 5
-  },
-  "christmas/cookies-for-santa": {
-   "title": "Cookies for Santa",
-   "collection": "christmas",
-   "collectionName": "Christmas",
-   "price": 5
-  },
   "christmas/warm-and-cozy": {
    "title": "Warm & Cozy",
+   "collection": "christmas",
+   "collectionName": "Christmas",
+   "price": 5
+  },
+  "christmas/naughty-list-painted": {
+   "title": "Naughty List",
    "collection": "christmas",
    "collectionName": "Christmas",
    "price": 5
@@ -65166,8 +67170,20 @@
    "collectionName": "Christmas",
    "price": 5
   },
+  "christmas/tree-farm-painted": {
+   "title": "Tree Farm",
+   "collection": "christmas",
+   "collectionName": "Christmas",
+   "price": 5
+  },
   "christmas/gingerbread-lane": {
    "title": "Gingerbread Lane",
+   "collection": "christmas",
+   "collectionName": "Christmas",
+   "price": 5
+  },
+  "christmas/fa-la-la-painted": {
+   "title": "Fa La La",
    "collection": "christmas",
    "collectionName": "Christmas",
    "price": 5
@@ -65178,8 +67194,20 @@
    "collectionName": "Christmas",
    "price": 5
   },
+  "christmas/merry-and-bright-painted": {
+   "title": "Merry and Bright",
+   "collection": "christmas",
+   "collectionName": "Christmas",
+   "price": 5
+  },
   "christmas/tis-the-season": {
    "title": "'Tis the Season",
+   "collection": "christmas",
+   "collectionName": "Christmas",
+   "price": 5
+  },
+  "christmas/north-pole-painted": {
+   "title": "North Pole",
    "collection": "christmas",
    "collectionName": "Christmas",
    "price": 5
@@ -65190,8 +67218,20 @@
    "collectionName": "Christmas",
    "price": 5
   },
+  "christmas/warm-wishes-painted": {
+   "title": "Warm Wishes",
+   "collection": "christmas",
+   "collectionName": "Christmas",
+   "price": 5
+  },
   "christmas/north-pole-post-office": {
    "title": "North Pole Post Office",
+   "collection": "christmas",
+   "collectionName": "Christmas",
+   "price": 5
+  },
+  "christmas/the-nutcracker-painted": {
+   "title": "The Nutcracker",
    "collection": "christmas",
    "collectionName": "Christmas",
    "price": 5
@@ -65202,8 +67242,20 @@
    "collectionName": "Christmas",
    "price": 5
   },
+  "christmas/christmas-cookies-painted": {
+   "title": "Christmas Cookies",
+   "collection": "christmas",
+   "collectionName": "Christmas",
+   "price": 5
+  },
   "christmas/joy-to-the-world": {
    "title": "Joy To The World Classic",
+   "collection": "christmas",
+   "collectionName": "Christmas",
+   "price": 5
+  },
+  "christmas/oh-christmas-tree-painted": {
+   "title": "Oh Christmas Tree",
    "collection": "christmas",
    "collectionName": "Christmas",
    "price": 5
@@ -65214,8 +67266,20 @@
    "collectionName": "Christmas",
    "price": 5
   },
+  "christmas/home-for-christmas-painted": {
+   "title": "Home for Christmas",
+   "collection": "christmas",
+   "collectionName": "Christmas",
+   "price": 5
+  },
   "christmas/ho-ho-ho": {
    "title": "Ho Ho Ho!",
+   "collection": "christmas",
+   "collectionName": "Christmas",
+   "price": 5
+  },
+  "christmas/reindeer-games-painted": {
+   "title": "Reindeer Games",
    "collection": "christmas",
    "collectionName": "Christmas",
    "price": 5
@@ -65226,8 +67290,20 @@
    "collectionName": "Christmas",
    "price": 5
   },
+  "christmas/sweet-christmas-painted": {
+   "title": "Sweet Christmas",
+   "collection": "christmas",
+   "collectionName": "Christmas",
+   "price": 5
+  },
   "christmas/naughty-or-nice": {
    "title": "Naughty Or Nice",
+   "collection": "christmas",
+   "collectionName": "Christmas",
+   "price": 5
+  },
+  "christmas/comfort-and-joy-painted": {
+   "title": "Comfort and Joy",
    "collection": "christmas",
    "collectionName": "Christmas",
    "price": 5
@@ -65238,8 +67314,20 @@
    "collectionName": "Christmas",
    "price": 5
   },
+  "christmas/a-child-is-born-painted": {
+   "title": "A Child Is Born",
+   "collection": "christmas",
+   "collectionName": "Christmas",
+   "price": 5
+  },
   "christmas/wrapped-with-love": {
    "title": "Wrapped with Love",
+   "collection": "christmas",
+   "collectionName": "Christmas",
+   "price": 5
+  },
+  "christmas/christmas-morning-painted": {
+   "title": "Christmas Morning",
    "collection": "christmas",
    "collectionName": "Christmas",
    "price": 5
@@ -67872,36 +69960,6 @@
    "collectionName": "Christmas",
    "price": 5
   },
-  "summer/endless-summer-painted": {
-   "title": "Endless Summer",
-   "collection": "summer",
-   "collectionName": "Summer",
-   "price": 5
-  },
-  "summer/pool-day-painted": {
-   "title": "Pool Day",
-   "collection": "summer",
-   "collectionName": "Summer",
-   "price": 5
-  },
-  "summer/slice-of-summer-painted": {
-   "title": "Slice of Summer",
-   "collection": "summer",
-   "collectionName": "Summer",
-   "price": 5
-  },
-  "summer/beach-please-painted": {
-   "title": "Beach Please",
-   "collection": "summer",
-   "collectionName": "Summer",
-   "price": 5
-  },
-  "summer/sunshine-state-of-mind-painted": {
-   "title": "Sunshine State of Mind",
-   "collection": "summer",
-   "collectionName": "Summer",
-   "price": 5
-  },
   "summer/aloha": {
    "title": "Aloha",
    "collection": "summer",
@@ -67916,6 +69974,12 @@
   },
   "summer/endless-summer": {
    "title": "Endless Summer Classic",
+   "collection": "summer",
+   "collectionName": "Summer",
+   "price": 5
+  },
+  "summer/endless-summer-painted": {
+   "title": "Endless Summer",
    "collection": "summer",
    "collectionName": "Summer",
    "price": 5
@@ -67956,6 +70020,12 @@
    "collectionName": "Summer",
    "price": 5
   },
+  "summer/pool-day-painted": {
+   "title": "Pool Day",
+   "collection": "summer",
+   "collectionName": "Summer",
+   "price": 5
+  },
   "summer/beach-days": {
    "title": "Beach Days",
    "collection": "summer",
@@ -67988,6 +70058,12 @@
   },
   "summer/lake-life": {
    "title": "Lake Life",
+   "collection": "summer",
+   "collectionName": "Summer",
+   "price": 5
+  },
+  "summer/slice-of-summer-painted": {
+   "title": "Slice of Summer",
    "collection": "summer",
    "collectionName": "Summer",
    "price": 5
@@ -68028,6 +70104,12 @@
    "collectionName": "Summer",
    "price": 5
   },
+  "summer/beach-please-painted": {
+   "title": "Beach Please",
+   "collection": "summer",
+   "collectionName": "Summer",
+   "price": 5
+  },
   "summer/ice-cream-social": {
    "title": "Ice Cream Social",
    "collection": "summer",
@@ -68060,6 +70142,12 @@
   },
   "summer/sunshine-state-of-mind": {
    "title": "Sunshine State Of Mind Classic",
+   "collection": "summer",
+   "collectionName": "Summer",
+   "price": 5
+  },
+  "summer/sunshine-state-of-mind-painted": {
+   "title": "Sunshine State of Mind",
    "collection": "summer",
    "collectionName": "Summer",
    "price": 5

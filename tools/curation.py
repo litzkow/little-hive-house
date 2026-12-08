@@ -107,7 +107,9 @@ for _col in ("places", "world"):
 # 8 Dec 2026: the same for the painted phrase designs; the owners' earlier picks come first behind "See more"
 BEFORE = {}
 # 8 Dec 2026 (Thiago): not all the new ones first: "a little of each", new and earlier picks mixed (painted.mix)
-for _col in _painted.PHRASES:
+for _col in _painted.MIXED:
+    # Heritage and the art collections too: where the owners had no picks, the older designs in the mix are the first
+    # ones the collection used to show (tools/catalog.py), the rest stays behind "See more"
     BEFORE[_col] = SHOWN.get(_col, [])
     SHOWN[_col] = _painted.mix([s for _, s, _ in _painted.NEW[_col]], BEFORE[_col])
 SHOWN = {k: v for k, v in SHOWN.items()}

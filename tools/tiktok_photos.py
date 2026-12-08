@@ -189,8 +189,13 @@ def build(l):
     for i, slug in enumerate(l["designs"]):
         label = names[i].split(" ", 1)[1] if " " in names[i] else names[i]
         designs.append((slug, label.replace(" ·", "").strip(" ·")))
-    photos = [hero(l["designs"][0]), cover(l["name"], l["designs"], len(l["designs"]))] + guides(l["name"], designs)
-    photos += [actual_size(l["designs"][0]), good_to_know()]
+    # the main photo and the cover lead with the new painted designs, mixed with the older ones (owners, 8 Dec 2026);
+    # the numbered guides keep the menu's order (option n = designs[n-1] for every order already sold)
+    import painted as _painted
+    new = [x for x in l["designs"] if x.endswith(("-painted", "-poster")) or x.startswith("watercolor-cities/")]
+    shown = _painted.mix(new, [x for x in l["designs"] if x not in new]) if new else l["designs"]
+    photos = [hero(shown[0]), cover(l["name"], shown, len(l["designs"]))] + guides(l["name"], designs)
+    photos += [actual_size(shown[0]), good_to_know()]
     photos = photos[:9]
     out = OUT / l["id"]
     out.mkdir(parents=True, exist_ok=True)

@@ -141,6 +141,15 @@ def render_art(col, slugs):
     """Design SVGs -> 1200 px PNGs (cached), drawn by Chromium with the shop's fonts (tools/raster.js)."""
     out = CACHE / col
     out.mkdir(parents=True, exist_ok=True)
+    # the painted designs (Dec 2026, tools/painted.py) are pictures, not SVGs: the 1200 px print file when there is
+    # one, else the site's 600 px picture, as a 1200 px PNG
+    for s in slugs:
+        if (out / f"{s}.png").exists() or (ROOT / "designs" / col / f"{s}.svg").exists():
+            continue
+        src = next((p for p in (ROOT / "assets" / "print" / col / f"{s}.jpg", ROOT / "assets" / "print" / col / f"{s}.webp",
+                                ROOT / "assets" / "art" / col / f"{s}.webp") if p.exists()), None)
+        if src:
+            Image.open(src).convert("RGB").resize((1200, 1200), Image.LANCZOS).save(out / f"{s}.png")
     jobs = [[str(ROOT / "designs" / col / f"{s}.svg"), str(out / f"{s}.png")] for s in slugs
             if not (out / f"{s}.png").exists()]
     if jobs:
@@ -582,10 +591,26 @@ def build(listing, keep_last):
     if len(listing["variations"]) > 1:
         photos = build_faith(listing)
     elif listing["kind"] == "design":
-        designs = site_designs(lid)
-        arts = render_art(lid, [s for s, _ in designs])
-        imgs = [Image.open(arts[s]) for s, _ in designs]
+        # 8 Dec 2026: the menu never changes order. Option n is designs[n-1] for every order already sold (Etsy, TikTok
+        # and Amazon find the design by that number), so the designs stay where they are and new ones only go at the
+        # end (tools/stores_painted.py adds them). A listing may hold designs of another collection ("places-painted").
+        names = {}
+        for col in dict.fromkeys(x.split("/", 1)[0] for x in listing["designs"]):
+            names.update({f"{col}/{s}": n for s, n in site_designs(col)})
+        opts = listing["variations"][0]["options"]
+        designs = [(x, names.get(x) or (opts[i].split(" ", 1)[1] if i < len(opts) else x.split("/", 1)[1]))
+                   for i, x in enumerate(listing["designs"])]
+        arts = {}
+        for col in dict.fromkeys(x.split("/", 1)[0] for x, _ in designs):
+            got = render_art(col, [x.split("/", 1)[1] for x, _ in designs if x.startswith(col + "/")])
+            arts.update({f"{col}/{s}": p for s, p in got.items()})
+        imgs = [Image.open(arts[x]) for x, _ in designs]
         sc = COLLECTION_SCENE[lid]
+        # the cover photos lead with the new painted designs, mixed with the older ones (owners, 8 Dec 2026); the menu
+        # and the guide keep their numbers
+        import painted as _painted
+        new = [im for (x, _), im in zip(designs, imgs) if x.endswith(("-painted", "-poster")) or x.startswith("watercolor-cities/")]
+        imgs = _painted.mix(new, [im for im in imgs if all(im is not n for n in new)]) if new else imgs
         first = imgs[:6]
         spots, k = free_layout(sc, len(first), 7)
         photos.append(lifestyle(sc, [(im, x, y, a) for im, (x, y, a) in zip(first, spots)], seed=3, scale=k))
@@ -595,7 +620,7 @@ def build(listing, keep_last):
         photos += design_charts(listing["name"], designs, arts)
         photos.append(size_photo(imgs[0]))                # every listing has the real-size photo
         listing["variations"][0]["options"] = [option_name(i + 1, n) for i, (_, n) in enumerate(designs)]
-        listing["designs"] = [f"{lid}/{s}" for s, _ in designs]   # option n = designs[n-1] (functions/etsy-orders.js)
+        # listing["designs"] stays as it is: option n = designs[n-1] (functions/etsy-orders.js)
     else:
         a, b = PHOTO_SETS[lid]
         sh = lambda k: Image.open(ROOT / "assets" / "showcase" / f"{k}.webp")

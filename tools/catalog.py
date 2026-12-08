@@ -498,7 +498,7 @@ for _slug, _order in SHOWN.items():
     _col["order"] = list(_order)
     # 8 Dec 2026 (Thiago): the saying and season collections mix new and older designs. Where the owners had no
     # earlier picks, the older ones are the first ones the collection used to show (MORE_FIRST, below)
-    if _slug in _painted.PHRASES and not BEFORE.get(_slug):
+    if _slug in _painted.MIXED and not BEFORE.get(_slug):
         _older = [s for s in _col_arch_order(_slug) if s not in _order][:9]
         _col["order"] = _painted.mix(list(_order), _older)
     COLLECTIONS.append(_col)
