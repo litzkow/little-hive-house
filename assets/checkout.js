@@ -83,6 +83,8 @@
       });
     });
   }
+  /* the TikTok page (assets/tiktok.js) uploads its photo packs the same way */
+  L.photoFile = prepare;
   function packId(line) { return String(line.id || 'pack').toLowerCase().replace(/[^a-z0-9-]/g, '').slice(0, 48) || 'pack'; }
 
   function uploadAll(packs, user) {

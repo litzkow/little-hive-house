@@ -60,6 +60,11 @@ exports.trackOrder = callable("trackOrder", checkout);
 exports.orderPhotos = callable("orderPhotos", photoswap, null, { timeoutSeconds: 120, memory: "512MiB" });
 exports.swapOrderPhoto = callable("swapOrderPhoto", photoswap, null, { timeoutSeconds: 300, memory: "1GiB" });
 exports.removeOrderPhoto = callable("removeOrderPhoto", photoswap, null, { timeoutSeconds: 300, memory: "1GiB" });
+// the TikTok buyer's page (littlehivehouse.com/tiktok, tiktok-custom.js): finds the TikTok order, then takes the photos
+// or the design of a pack; sending may frame the photos and make the print sheet, so it gets the photo swap's room
+const tiktokCustom = lazy("./tiktok-custom");
+exports.tiktokOrderFind = callable("tiktokOrderFind", tiktokCustom);
+exports.tiktokOrderSend = callable("tiktokOrderSend", tiktokCustom, null, { timeoutSeconds: 300, memory: "1GiB" });
 // orderBySession may confirm the payment itself (before the webhook) and then builds the print sheet: give it room
 // the customer adds magnets to an order that's still waiting, when the owners allowed it (addon.js)
 exports.addOnMine = callable("addOnMine", addon);

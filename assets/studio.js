@@ -2,12 +2,16 @@
    kind of business or event, opens one and makes it theirs (colors, words, their logo or photo, the QR link), sees it
    change at once, and buys the pack: one cart line (kind "package", style = the design) carrying their choices for the
    proof. The logo and the photo are uploaded to the store when they buy (uploads/<uid>/<design id>/1.png and 2.jpg).
-   Drawing: assets/designer.js. */
+   Drawing: assets/designer.js.
+   The TikTok page (tiktok.html, 8 Dec 2026): the same gallery and studio for a pack already bought on TikTok
+   ([data-studio] data-dz-tiktok): the page opens the set of what they bought (LHHStudio.openSet), the button says
+   "Use this design" and hands the design to the page (LHHStudio.onBuy) instead of the cart; no design file is made. */
 (function () {
   'use strict';
   var D = window.LHHDesigner, S = window.LHHStore;
   var gal = document.querySelector('[data-gallery]'), dlg = document.querySelector('[data-studio]');
   if (!D || !gal || !dlg) return;
+  var TT = dlg.hasAttribute('data-dz-tiktok');
   var $ = function (s, r) { return (r || dlg).querySelector(s); };
 
   /* ---------------------------------------------------------------- the gallery, like a streaming app
@@ -249,6 +253,7 @@
   dlg.addEventListener('close', function () { document.documentElement.classList.remove('dz-lock'); });
 
   function price() {
+    if (TT) { $('[data-dz-buy]').textContent = 'Use this design'; return; }
     var o = $('[data-dz-pack]').selectedOptions[0];
     var pr = Number(o.getAttribute('data-price'));
     $('[data-dz-buy]').innerHTML = 'Buy now · ' + (window.LHH && LHH.priceHtml ? LHH.priceHtml(pr) : '$' + pr);
@@ -364,7 +369,7 @@
     Promise.all(jobs).then(function () {
       msg.classList.remove('err'); msg.textContent = digital ? 'Making your file…' : 'One moment…';
       /* the file: a must for a design file order; for a magnet pack a gift, so a browser that can't draw it just skips it */
-      return drawFile().then(function (p) { file = p; }, function (e) { if (digital) throw e; });
+      return (TT ? Promise.resolve(null) : drawFile()).then(function (p) { file = p; }, function (e) { if (digital) throw e; });
     }).then(function () {
       var nm = (design.text.name || d.text.name || d.text.head || d.text.a || '').replace(/\n/g, ' ');
       var line = {
@@ -374,6 +379,9 @@
       };
       if (file) line.file = file;
       if (digital) line.digital = true;
+      if (TT) {   /* the TikTok page sends it to the order they already paid for (it says what went wrong itself) */
+        return Promise.resolve(window.LHHStudio.onBuy ? window.LHHStudio.onBuy(line, msg) : false).then(function (ok) { if (ok) close(); });
+      }
       window.LHH.addPackage(line);
       if (window.lhhTrack) window.lhhTrack('add_to_cart', { currency: 'USD', value: Number(o.getAttribute('data-price')), items: [{ item_id: o.value, item_name: d.title, price: Number(o.getAttribute('data-price')), quantity: 1 }] });
       close();
@@ -387,5 +395,5 @@
   /* "Use this style" anywhere on the page, or a link to #design-<slug>, opens the studio */
   var m = /^#design-([a-z0-9-]+)$/.exec(location.hash);
   if (m) setTimeout(function () { open(m[1]); }, 300);
-  window.LHHStudio = { open: open };
+  window.LHHStudio = { open: open, openSet: function (k) { only = k; openSet(k, false); } };
 })();

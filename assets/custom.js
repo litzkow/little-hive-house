@@ -1,9 +1,13 @@
 /* Little Hive House: the custom photo magnet builder. Needs site.js first.
    Every photo keeps its own frame, caption and placement. Tapping a photo opens the frame studio: a big live
    preview (drag to move the photo, pinch / slider to zoom), the caption field (for caption frames) and every frame
-   drawn as a mini preview of that same photo. The placement prints exactly as shown (functions/crop.js). */
+   drawn as a mini preview of that same photo. The placement prints exactly as shown (functions/crop.js).
+   A pack already bought (the TikTok page, tiktok.html: #builder data-fixed, 8 Dec 2026): the same builder and studio for
+   a pack of a set size (LHHPhotoBuilder.setPack), with no prices or pack changes; "Send" hands the pack to the page
+   (window.LHHPhotoSubmit) instead of the cart. */
 (function () {
   var $ = function (id) { return document.getElementById(id); };
+  var FIXED = !!($('builder') && $('builder').hasAttribute('data-fixed'));
   var editing = null;   /* the cart line being edited (photo-magnets.html?edit=<line id>), see openEdit */
   var NS = 'http://www.w3.org/2000/svg';
   var DATA = window.LHH_FRAMES || { list: [], groups: [] };
@@ -46,7 +50,7 @@
   /* more room for the same price: when the photos cost as much as a bigger pack (or "1 to 3" got a 4th photo),
      that pack gets picked */
   function settlePack() {
-    var n = photos.length; if (!n) return;
+    var n = photos.length; if (!n || FIXED) return;
     var s = picked(), count = Math.max(s === 1 ? 1 : s, n), price = photoPrice(count);
     var up = PR.packs.filter(function (p) { return p[0] > count && Math.abs(p[1] - price) < 0.005; })[0];
     if (up) { pick(up[0]); movedTo = up[0]; return 'up'; }
@@ -183,6 +187,11 @@
     var c = $('counter'), n = photos.length, s = picked(), base = s === 1 ? [0, 0] : PR.packs.filter(function (p) { return p[0] === s; })[0] || baseFor(n);
     var fit = $('fit-photos'), more = $('more-photos');
     c.classList.remove('warn'); fit.hidden = true; more.hidden = true;
+    if (FIXED) {   /* a pack already bought: how many photos are in, nothing about prices or other packs */
+      c.textContent = n + ' of ' + s + ' photos added' + (n && n < s ? '. We will repeat your favorites to fill the pack, or tell us in the notes.' : '');
+      $('add-custom').disabled = !(n >= 1 && n <= s && $('rights').checked);
+      return;
+    }
     if (s === 1) {
       c.textContent = n ? n + ' photo' + (n > 1 ? 's' : '') + ' added, ' + money(rateFor([0, 0])) + ' each' : 'Add 1 to 3 photos, ' + money(rateFor([0, 0])) + ' each';
       if (n === 3) { more.textContent = 'Add 1 more photo and get the pack of 4 for ' + money(photoPrice(4)) + '.'; more.hidden = false; }
@@ -347,7 +356,7 @@
       if (dbp) return dbp;
       dbp = new Promise(function (res) {
         try {
-          var r = indexedDB.open('lhh-photo-builder', 1);
+          var r = indexedDB.open(FIXED ? 'lhh-photo-builder-tiktok' : 'lhh-photo-builder', 1);   /* the TikTok page keeps its own */
           r.onupgradeneeded = function () { var d = r.result; d.createObjectStore('files'); d.createObjectStore('state'); };
           r.onsuccess = function () { res(r.result); };
           r.onerror = function () { res(null); };
@@ -371,7 +380,7 @@
     var stTimer;
     function snapshot() {
       var pr = document.querySelector('input[name="pack"]:checked');
-      return { at: Date.now(), pack: pr ? pr.value : null, defaultFrame: defaultFrame,
+      return { at: Date.now(), pack: FIXED ? $('builder').getAttribute('data-key') || '' : pr ? pr.value : null, defaultFrame: defaultFrame,
                photos: photos.map(function (p) { return { id: p.id, name: p.name, frame: p.frame, caption: p.caption, capStyle: p.capStyle, crop: p.crop }; }) };
     }
     return {
@@ -400,6 +409,7 @@
         return tx('state', 'readonly', function (s) { return s.get('builder'); }).then(function (st) {
           if (!st || !st.photos || !st.photos.length) return;
           if (Date.now() - (st.at || 0) > DAYS * 864e5) { keep.clear(); return; }
+          if (FIXED && st.pack !== $('builder').getAttribute('data-key')) return;   /* another pack's photos */
           return Promise.all(st.photos.map(function (o) { return tx('files', 'readonly', function (s) { return s.get(o.id); }); })).then(function (blobs) {
             var back = [];
             st.photos.forEach(function (o, i) {
@@ -407,8 +417,9 @@
               if (b && !(b instanceof Blob) && b.buf) { try { b = new File([b.buf], b.name || o.name || 'photo.jpg', { type: b.type || '' }); } catch (e) { b = new Blob([b.buf], { type: b.type || '' }); } }
               if (b && b.size && !photos.some(function (q) { return q.id === o.id; })) back.push(newPhoto(b, o));
             });
+            if (FIXED) back = back.slice(0, Math.max(0, PR.max - photos.length));
             if (!back.length) return;
-            if (st.pack && !photos.length) {
+            if (st.pack && !photos.length && !FIXED) {
               var r = document.getElementById('pack-' + st.pack);
               var linked = /[?&]pack=/.test(location.search);
               if (r && r.name === 'pack' && !linked) r.checked = true;
@@ -688,6 +699,19 @@
     var orderNotes = lines.map(function (l) {
       return 'Photo ' + l.n + ' (' + l.file + '): ' + l.frameName + ' [' + l.frame + ']' + (l.caption ? ', caption "' + l.caption + '"' : '') + (l.crop ? ', moved/zoomed' : '');
     }).join('\n');
+    if (FIXED) {   /* the TikTok page sends the pack itself; the photos stay here until it went through */
+      var send = window.LHHPhotoSubmit;
+      if (!send) return;
+      $('add-custom').disabled = true;
+      Promise.resolve(send({ count: size, photos: lines, notes: notes })).then(function (ok) {
+        if (ok) {
+          photos.forEach(function (p) { if (p.url) URL.revokeObjectURL(p.url); if (p.big) URL.revokeObjectURL(p.big); });
+          photos = []; $('notes').value = ''; $('rights').checked = false; keep.clear();
+        }
+        renderBuilder();
+      }, function () { renderBuilder(); });
+      return;
+    }
     if (photos.length < size) orderNotes += '\nPack of ' + size + ': repeat photos in order to fill it.';
     else if (picked() !== 1 && photos.length > picked()) orderNotes += '\nPack of ' + picked() + ' + ' + (photos.length - picked()) + ' extra photos.';
     if (notes) orderNotes += '\nNotes: ' + notes;
@@ -759,6 +783,19 @@
   }
   var editId = null;
   try { editId = new URLSearchParams(location.search).get('edit'); } catch (e) { /* old browser */ }
-  if (editId) openEdit(editId).then(function (ok) { if (!ok) keep.restore(); });
+  if (FIXED) {
+    /* the TikTok page: the pack the customer bought (n magnets), its photos kept apart from any other pack's (key) */
+    window.LHHPhotoBuilder = {
+      setPack: function (n, key) {
+        PR = { packs: [[n, 0]], extra: { 0: 0 }, max: n };
+        var r = document.querySelector('input[name="pack"]'); if (r) { r.value = String(n); r.checked = true; }
+        $('builder').setAttribute('data-key', key || '');
+        photos.forEach(function (p) { if (p.url) URL.revokeObjectURL(p.url); if (p.big) URL.revokeObjectURL(p.big); });
+        photos = []; movedTo = 0; $('notes').value = ''; $('rights').checked = false;
+        renderBuilder();
+        return keep.restore();
+      }
+    };
+  } else if (editId) openEdit(editId).then(function (ok) { if (!ok) keep.restore(); });
   else keep.restore();
 })();

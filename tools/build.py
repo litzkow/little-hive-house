@@ -1473,14 +1473,69 @@ def page_collection(col):
           head(pg, f"{col['name']} magnets", f"{col['name']}: {col['blurb']}", f"collections/{col['slug']}.html") + body + chrome_end(pg))
 
 
+def frame_data():
+    """The photo frames (assets/frames/frames.json) and their groups, in order."""
+    import json as _json
+    frames = _json.loads((ROOT / "assets" / "frames" / "frames.json").read_text(encoding="utf-8"))
+    groups = []
+    for f in frames:
+        if not f.get("hidden") and f["group"] not in groups:
+            groups.append(f["group"])
+    return frames, groups
+
+
+def photo_studio_dialog(group_chips):
+    """The frame studio of the photo builder (assets/custom.js): the big preview to drag, zoom and nudge, the caption and
+    every frame. photo-magnets.html and the TikTok page (tools/store_pages.py) share it."""
+    return f"""      <dialog class="studio" id="studio" aria-labelledby="studio-title">
+        <div class="studio-head">
+          <button type="button" class="icon-btn" id="studio-prev" aria-label="Previous photo">&#8249;</button>
+          <h2 id="studio-title">Photo 1 of 1</h2>
+          <button type="button" class="icon-btn" id="studio-next" aria-label="Next photo">&#8250;</button>
+          <button type="button" class="icon-btn studio-x" id="studio-close" aria-label="Close frame picker">&#215;</button>
+        </div>
+        <div class="studio-body">
+          <div class="studio-preview">
+            <div class="studio-mag" id="studio-mag"></div>
+            <p class="studio-fname"><strong id="studio-fname">No border</strong> <span id="studio-blurb"></span></p>
+            <div class="studio-adjust" id="studio-adjust">
+              <div class="zoom-row">
+                <label class="label" for="studio-zoom">Zoom</label>
+                <input type="range" id="studio-zoom" min="1" max="4" step="0.01" value="1" aria-describedby="adjust-help">
+                <button type="button" class="linkish" id="adjust-reset">Reset</button>
+              </div>
+              <div class="nudge-row" role="group" aria-label="Move the photo">
+                <button type="button" class="nudge" data-nudge="0,-1" aria-label="Move up">&#8593;</button><button type="button" class="nudge" data-nudge="0,1" aria-label="Move down">&#8595;</button><button type="button" class="nudge" data-nudge="-1,0" aria-label="Move left">&#8592;</button><button type="button" class="nudge" data-nudge="1,0" aria-label="Move right">&#8594;</button>
+              </div>
+              <p class="cap-help" id="adjust-help">Drag the photo or use the arrows to move it. Pinch or slide to zoom.</p>
+            </div>
+            <div class="studio-cap" id="studio-cap-row" hidden>
+              <label class="label" for="studio-cap" id="studio-cap-label">Caption</label>
+              <input type="text" id="studio-cap" maxlength="24" autocomplete="off" aria-describedby="studio-cap-help">
+              <p class="cap-help" id="studio-cap-help"><span id="studio-cap-count">0/24</span> · Optional, leave empty for none</p>
+              <div class="chips cap-styles" id="cap-styles" role="group" aria-label="Lettering" hidden></div>
+              <button type="button" class="linkish" id="cap-all" hidden>Use this caption on all photos</button>
+            </div>
+          </div>
+          <div class="studio-pick">
+            <div class="chips" role="group" aria-label="Frame styles"><button type="button" class="chip" data-group="" aria-pressed="true">All</button>{group_chips}</div>
+            <fieldset class="swatches" id="swatches">
+              <legend class="visually-hidden" id="swatch-legend">Frame for this photo</legend>
+            </fieldset>
+          </div>
+        </div>
+        <div class="studio-foot">
+          <p class="studio-status" id="studio-status" role="status"></p>
+          <button type="button" class="btn btn-ghost btn-small" id="apply-all">Apply this frame to all photos</button>
+          <button type="button" class="btn btn-honey btn-small" id="studio-done">Done</button>
+        </div>
+      </dialog>"""
+
+
 def page_photo():
     pg = Page("")
     import json as _json
-    _frames = _json.loads((ROOT / "assets" / "frames" / "frames.json").read_text(encoding="utf-8"))
-    _groups = []
-    for f in _frames:
-        if not f.get("hidden") and f["group"] not in _groups:
-            _groups.append(f["group"])
+    _frames, _groups = frame_data()
     # a few frames shown on a sample picture before any photo is added
     teaser_ids = ["instant", "wedding", "arch", "botanical", "postcard", "holly"]
     _by_id = {f["id"]: f for f in _frames}
@@ -1563,49 +1618,7 @@ def page_photo():
           <button type="submit" class="btn btn-honey" id="add-custom" disabled>Add to cart</button>
         </div>
       </form>
-      <dialog class="studio" id="studio" aria-labelledby="studio-title">
-        <div class="studio-head">
-          <button type="button" class="icon-btn" id="studio-prev" aria-label="Previous photo">&#8249;</button>
-          <h2 id="studio-title">Photo 1 of 1</h2>
-          <button type="button" class="icon-btn" id="studio-next" aria-label="Next photo">&#8250;</button>
-          <button type="button" class="icon-btn studio-x" id="studio-close" aria-label="Close frame picker">&#215;</button>
-        </div>
-        <div class="studio-body">
-          <div class="studio-preview">
-            <div class="studio-mag" id="studio-mag"></div>
-            <p class="studio-fname"><strong id="studio-fname">No border</strong> <span id="studio-blurb"></span></p>
-            <div class="studio-adjust" id="studio-adjust">
-              <div class="zoom-row">
-                <label class="label" for="studio-zoom">Zoom</label>
-                <input type="range" id="studio-zoom" min="1" max="4" step="0.01" value="1" aria-describedby="adjust-help">
-                <button type="button" class="linkish" id="adjust-reset">Reset</button>
-              </div>
-              <div class="nudge-row" role="group" aria-label="Move the photo">
-                <button type="button" class="nudge" data-nudge="0,-1" aria-label="Move up">&#8593;</button><button type="button" class="nudge" data-nudge="0,1" aria-label="Move down">&#8595;</button><button type="button" class="nudge" data-nudge="-1,0" aria-label="Move left">&#8592;</button><button type="button" class="nudge" data-nudge="1,0" aria-label="Move right">&#8594;</button>
-              </div>
-              <p class="cap-help" id="adjust-help">Drag the photo or use the arrows to move it. Pinch or slide to zoom.</p>
-            </div>
-            <div class="studio-cap" id="studio-cap-row" hidden>
-              <label class="label" for="studio-cap" id="studio-cap-label">Caption</label>
-              <input type="text" id="studio-cap" maxlength="24" autocomplete="off" aria-describedby="studio-cap-help">
-              <p class="cap-help" id="studio-cap-help"><span id="studio-cap-count">0/24</span> · Optional, leave empty for none</p>
-              <div class="chips cap-styles" id="cap-styles" role="group" aria-label="Lettering" hidden></div>
-              <button type="button" class="linkish" id="cap-all" hidden>Use this caption on all photos</button>
-            </div>
-          </div>
-          <div class="studio-pick">
-            <div class="chips" role="group" aria-label="Frame styles"><button type="button" class="chip" data-group="" aria-pressed="true">All</button>{group_chips}</div>
-            <fieldset class="swatches" id="swatches">
-              <legend class="visually-hidden" id="swatch-legend">Frame for this photo</legend>
-            </fieldset>
-          </div>
-        </div>
-        <div class="studio-foot">
-          <p class="studio-status" id="studio-status" role="status"></p>
-          <button type="button" class="btn btn-ghost btn-small" id="apply-all">Apply this frame to all photos</button>
-          <button type="button" class="btn btn-honey btn-small" id="studio-done">Done</button>
-        </div>
-      </dialog>
+{photo_studio_dialog(group_chips)}
     </div>
   </section>
 
@@ -1789,6 +1802,44 @@ DIGITAL_TITLE, DIGITAL_PRICE = "Design file (digital, no magnet)", 4.99
 DESIGN_GALLERY = BIZ_DESIGNS.GALLERY   # (slug, page, group, title): tools/biz_designs.py
 
 
+def studio_dialog(packs, tiktok=False):
+    """The studio dialog (assets/studio.js) where a design is made theirs. tiktok: the TikTok page's (tools/store_pages.py),
+    for a pack already bought: no pack menu, price or design file, and the check before printing said its own way."""
+    pals = "".join(f'<button type="button" class="dz-pal" data-pal="{k}" aria-label="{E(k)}" style="--a:{v["bg"]};--b:{v["ac"]};--c:{v["ink"]}"></button>' for k, v in BIZ_DESIGNS.P.items())
+    tt_attr = " data-dz-tiktok" if tiktok else ""
+    prev_hint = "Your magnet, 2 × 2 inches. We check every design before we print." if tiktok else "Your magnet, 2 × 2 inches. We email you a proof before we print."
+    if tiktok:
+        buyrow = ('<div class="dz-sec dz-buyrow"><select id="dz-pack" data-dz-pack hidden aria-hidden="true" tabindex="-1">{packs}</select>'
+                  '<button type="button" class="btn btn-honey" data-dz-buy>Use this design</button>'
+                  '<p class="hint" data-dz-msg data-default="Check the words, then tap Use this design. We check every design before we print it.">Check the words, then tap Use this design. We check every design before we print it.</p>')
+        buyrow = buyrow.replace("{packs}", packs)
+    else:
+        buyrow = f"""        <div class="dz-sec dz-buyrow"><div class="field"><label for="dz-pack">How many</label><select id="dz-pack" data-dz-pack>{packs}</select></div>
+          <button type="button" class="btn btn-honey" data-dz-buy>Buy now</button>
+          <div class="dz-digital"><button type="button" class="linkish" data-dz-digital data-price="{DIGITAL_PRICE}" data-title="{E(DIGITAL_TITLE)}">Only want the file to use online? ${DIGITAL_PRICE}</button>
+          <p class="hint">A digital file of your design, high resolution, no watermark, sent to your email right after you pay. No magnet. Free with any magnet pack.</p></div>
+          <p class="hint" data-dz-msg data-default="Free design check: we email you a proof within one business day. Nothing is printed until you approve it.">Free design check: we email you a proof within one business day. Nothing is printed until you approve it.</p>"""
+    return f"""  <dialog class="dz" data-studio{tt_attr} aria-labelledby="dz-title">
+    <div class="dz-head"><p class="eyebrow">Design studio</p><h2 id="dz-title" data-dz-title></h2><button type="button" class="dz-x" data-dz-close aria-label="Close">×</button></div>
+    <div class="dz-body">
+      <div class="dz-left"><div class="dz-prev" data-dz-prev></div><p class="hint">{prev_hint}</p></div>
+      <div class="dz-right">
+        <div class="dz-sec"><h3>Colors</h3>
+          <div class="dz-pals"><button type="button" class="dz-orig" data-dz-orig aria-pressed="true">Original</button>{pals}</div>
+          <div class="dz-picks"><label>Background <input type="color" data-dz-c="bg"></label><label>Text <input type="color" data-dz-c="ink"></label><label>Accent <input type="color" data-dz-c="ac"></label></div></div>
+        <div class="dz-sec"><h3>Words</h3><div class="dz-fields" data-dz-fields></div></div>
+        <div class="dz-sec"><h3>Your logo</h3>
+          <div class="dz-up"><label class="btn btn-ghost btn-small">Upload your logo<input type="file" accept="image/*" data-dz-logo hidden></label><span class="hint" data-dz-logo-name></span><button type="button" class="linkish" data-dz-nologo hidden>Remove</button></div>
+          <div data-dz-icons-box><p class="hint">Or pick a drawing:</p><div class="dz-icons" data-dz-icons></div></div></div>
+        <div class="dz-sec" data-dz-photo-box hidden><h3>Your photo</h3>
+          <div class="dz-up"><label class="btn btn-ghost btn-small">Upload your photo<input type="file" accept="image/*" data-dz-photo hidden></label><span class="hint" data-dz-photo-name></span></div>
+          <p class="hint">Or pick one of ours:</p><div class="dz-stock" data-dz-stock></div></div>
+{buyrow}</div>
+      </div>
+    </div>
+  </dialog>"""
+
+
 def studio_html(pg, page, pkg, who):
     """The design gallery, like a streaming app: kinds of business (or Personalize themes) grouped, a search box, and for
     the kind they pick, rows of designs by what the magnet is for (assets/studio.js fills the rows from
@@ -1822,7 +1873,6 @@ def studio_html(pg, page, pkg, who):
     unit = lambda n: "magnet" if n == 1 else "magnets"
     packs = "".join(f'<option value="{pid}-{n}" data-size="{n}" data-price="{pr}" data-title="{E(title)}"{" selected" if n == chosen else ""}>{n} {unit(n)} · ${pr}'
                     f'{f" (${pr / n:.2f} each)" if n > 1 else ""}</option>' for n, pr in tiers)
-    pals = "".join(f'<button type="button" class="dz-pal" data-pal="{k}" aria-label="{E(k)}" style="--a:{v["bg"]};--b:{v["ac"]};--c:{v["ink"]}"></button>' for k, v in BIZ_DESIGNS.P.items())
     pick_html = ""
     if many:
         pick_html = f"""
@@ -1848,29 +1898,7 @@ def studio_html(pg, page, pkg, who):
       </div>
     </div>
   </section>
-  <dialog class="dz" data-studio aria-labelledby="dz-title">
-    <div class="dz-head"><p class="eyebrow">Design studio</p><h2 id="dz-title" data-dz-title></h2><button type="button" class="dz-x" data-dz-close aria-label="Close">×</button></div>
-    <div class="dz-body">
-      <div class="dz-left"><div class="dz-prev" data-dz-prev></div><p class="hint">Your magnet, 2 × 2 inches. We email you a proof before we print.</p></div>
-      <div class="dz-right">
-        <div class="dz-sec"><h3>Colors</h3>
-          <div class="dz-pals"><button type="button" class="dz-orig" data-dz-orig aria-pressed="true">Original</button>{pals}</div>
-          <div class="dz-picks"><label>Background <input type="color" data-dz-c="bg"></label><label>Text <input type="color" data-dz-c="ink"></label><label>Accent <input type="color" data-dz-c="ac"></label></div></div>
-        <div class="dz-sec"><h3>Words</h3><div class="dz-fields" data-dz-fields></div></div>
-        <div class="dz-sec"><h3>Your logo</h3>
-          <div class="dz-up"><label class="btn btn-ghost btn-small">Upload your logo<input type="file" accept="image/*" data-dz-logo hidden></label><span class="hint" data-dz-logo-name></span><button type="button" class="linkish" data-dz-nologo hidden>Remove</button></div>
-          <div data-dz-icons-box><p class="hint">Or pick a drawing:</p><div class="dz-icons" data-dz-icons></div></div></div>
-        <div class="dz-sec" data-dz-photo-box hidden><h3>Your photo</h3>
-          <div class="dz-up"><label class="btn btn-ghost btn-small">Upload your photo<input type="file" accept="image/*" data-dz-photo hidden></label><span class="hint" data-dz-photo-name></span></div>
-          <p class="hint">Or pick one of ours:</p><div class="dz-stock" data-dz-stock></div></div>
-        <div class="dz-sec dz-buyrow"><div class="field"><label for="dz-pack">How many</label><select id="dz-pack" data-dz-pack>{packs}</select></div>
-          <button type="button" class="btn btn-honey" data-dz-buy>Buy now</button>
-          <div class="dz-digital"><button type="button" class="linkish" data-dz-digital data-price="{DIGITAL_PRICE}" data-title="{E(DIGITAL_TITLE)}">Only want the file to use online? ${DIGITAL_PRICE}</button>
-          <p class="hint">A digital file of your design, high resolution, no watermark, sent to your email right after you pay. No magnet. Free with any magnet pack.</p></div>
-          <p class="hint" data-dz-msg data-default="Free design check: we email you a proof within one business day. Nothing is printed until you approve it.">Free design check: we email you a proof within one business day. Nothing is printed until you approve it.</p></div>
-      </div>
-    </div>
-  </dialog>"""
+{studio_dialog(packs)}"""
 
 
 def page_occasions():

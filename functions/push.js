@@ -26,7 +26,7 @@ const U = require("./util");
 /* email kind -> preference key the owner can switch off in Settings */
 const KIND_PREF = {
   admin_new_order: "orders", admin_contact: "messages", admin_suggestion: "messages", admin_quote: "quotes", admin_dispute: "disputes",
-  admin_delivery_check: "delivery", admin_delivered: "delivery", admin_tracking: "delivery", admin_site_problem: "orders", admin_payment_hold: "payments", admin_sales_tax: "taxes", admin_newsletter: "messages", admin_return: "orders", admin_supplies: "orders", admin_ads: "orders", admin_social: "messages", admin_photo_swap: "orders", admin_content: "messages", admin_amazon: "orders", admin_push_watch: null, push_test: null, push_check: null,
+  admin_delivery_check: "delivery", admin_delivered: "delivery", admin_tracking: "delivery", admin_site_problem: "orders", admin_payment_hold: "payments", admin_sales_tax: "taxes", admin_newsletter: "messages", admin_return: "orders", admin_supplies: "orders", admin_ads: "orders", admin_social: "messages", admin_photo_swap: "orders", admin_tiktok_custom: "orders", admin_content: "messages", admin_amazon: "orders", admin_push_watch: null, push_test: null, push_check: null,
 };
 const PREFS = ["orders", "payments", "messages", "quotes", "disputes", "delivery", "taxes"];
 const COLL = "adminPush";
@@ -123,6 +123,14 @@ function message(kind, data) {
       }
       return { title: `🔄 Foto trocada ${num}`.trim(), body: [clip(o.name, 40), `trocou a foto ${sw.n || ""}`.trim(), sw.rebuilt ? "a folha de impressão já foi refeita" : "refaça a folha de impressão"].filter(Boolean).join(" · "),
         url: orderUrl(id), tag: `swap-${id || num}-${sw.n || ""}`, urgency: "high" };
+    }
+    case "admin_tiktok_custom": {
+      // a TikTok buyer sent the photos / design of their pack on littlehivehouse.com/tiktok (tiktok-custom.js)
+      const s = d.sent || {};
+      const m = Number(s.magnets) || 0;
+      return { title: `${s.kind === "photos" ? "📸 TikTok: chegaram as fotos" : "✏️ TikTok: chegou o design"} ${num}`.trim(),
+        body: [clip(o.name, 40), m ? `${m} ${m === 1 ? "ímã" : "ímãs"}` : "", s.left ? `falta ${s.left === 1 ? "mais 1 item" : `mais ${s.left} itens`} do cliente` : "pronto para fazer"].filter(Boolean).join(" · "),
+        url: orderUrl(id), tag: `tiktok-custom-${id || num}-${s.index == null ? "" : s.index}`, urgency: "high" };
     }
     case "admin_newsletter":
       return d.mode === "blocked"

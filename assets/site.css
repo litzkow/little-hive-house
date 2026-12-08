@@ -1537,3 +1537,28 @@ li.product.mlang-off{display:none !important}
 
 /* shop: the collection chips stay visible under the header while scrolling (7 Dec 2026) */
 .tabs-bar.stick { position: sticky; top: var(--hdr, 64px); z-index: 15; }
+
+/* the TikTok buyer's page (tiktok.html, assets/tiktok.js, 8 Dec 2026): one step at a time, big and plain */
+.tt-wrap { display: grid; gap: 28px; }
+.tt-wrap > * { max-width: 920px; }
+.tt-find { grid-template-columns: 1fr; max-width: 560px; gap: 18px; }
+.tt-find .btn { width: 100%; min-height: 54px; font-size: 18px; }
+.tt-find input { font-size: 20px; min-height: 54px; }
+.tt-step { display: flex; align-items: center; gap: 12px; font-size: clamp(22px, 3.4vw, 28px); margin: 0; }
+.tt-step > span:first-child { flex: none; width: 40px; height: 40px; border-radius: 50%; background: var(--honey); color: var(--on-honey); display: grid; place-items: center; font-family: var(--display); font-weight: 700; font-size: 20px; }
+.tt-order h2 { margin: 0 0 6px; }
+.tt-items { list-style: none; margin: 18px 0 0; padding: 0; display: grid; gap: 12px; }
+.tt-items li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 18px; border: 1.5px solid var(--line); border-radius: 16px; background: var(--bg); }
+.tt-items li div { display: grid; gap: 2px; min-width: 0; }
+.tt-items li strong { font-size: 18px; }
+.tt-items li span { color: var(--muted); }
+.tt-items li .btn { min-height: 50px; font-size: 17px; }
+.tt-ok { color: var(--sage); font-weight: 600; }
+.tt-other { margin: 16px 0 0; }
+.tt-work { display: grid; gap: 16px; }
+.tt-lede { font-size: 18px; color: var(--muted); margin: 0; max-width: 62ch; }
+.tt-work .builder #add-custom { min-height: 54px; font-size: 18px; flex: 1 1 260px; }
+.tt-done { display: grid; grid-template-columns: 56px 1fr; gap: 18px; align-items: start; }
+.tt-done h2 { margin: 0 0 6px; }
+.tt .tt-work img, .tt .dz img, .tt .dz svg { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
+@media (max-width: 520px) { .tt-done { grid-template-columns: 1fr; } .tt-items li .btn { width: 100%; } }

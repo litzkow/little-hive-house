@@ -217,7 +217,17 @@ var PATTERNS = [
   [/^Done! Photo (\d+) was removed\. You now have (\d+) magnets and your new total is (\$[\d.,]+)\.$/, "Pronto! A foto $1 foi tirada. Agora são $2 ímãs e o novo total é $3."],
   [/^Done! Photo (\d+) was removed\. You now have (\d+) magnets and we refunded (\$[\d.,]+) to your card\.$/, "Pronto! A foto $1 foi tirada. Agora são $2 ímãs e devolvemos $3 ao seu cartão."],
   [/^Photo (\d+) was removed\. (\d+) magnets now\.$/, "A foto $1 foi tirada. Agora são $2 ímãs."],
-  [/^Photo (\d+) \(pack (\d+)\) was removed\. (\d+) magnets now\.$/, "A foto $1 (pacote $2) foi tirada. Agora são $3 ímãs."]
+  [/^Photo (\d+) \(pack (\d+)\) was removed\. (\d+) magnets now\.$/, "A foto $1 (pacote $2) foi tirada. Agora são $3 ímãs."],
+  /* the TikTok buyer's page (tiktok.html) */
+  [/^Hi, (.+)! Order (LHH-\d+)$/, "Olá, $1! Pedido $2"],
+  [/^Hi, (.+)!$/, "Olá, $1!"],
+  [/^(\d+) things to send, and we make your magnets\.$/, "Faltam $1 coisas para mandar, e a gente faz os seus ímãs."],
+  [/^Personalized magnets: (.+)$/, function (_, n) { return "Ímãs personalizados: " + (DICT[n] || n); }],
+  [/^Business magnets: (.+)$/, function (_, n) { return "Ímãs para empresas: " + (DICT[n] || n); }],
+  [/^Your pack has (\d+) magnets\. Add up to (\d+) photos \(fewer is fine: we repeat your favorites to fill the pack\), then tap each photo to move it, zoom it and pick a frame\.$/,
+    "O seu pacote tem $1 ímãs. Adicione até $2 fotos (menos também serve: a gente repete as suas favoritas para completar o pacote) e toque em cada foto para mover, dar zoom e escolher uma moldura."],
+  [/^Sending your photos · (\d+)%$/, "Enviando as suas fotos · $1%"],
+  [/^This pack holds (\d+) photos, but (\d+) were added\.$/, "Este pacote tem $1 fotos, mas foram adicionadas $2."]
 ];
 /* the end of the sale bar's text: " · through Cyber Monday" or " · ends in 5h 12m" */
 function saleEnd(rest) {

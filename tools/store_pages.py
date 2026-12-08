@@ -247,6 +247,133 @@ def page_track():
 
 
 
+# ------------------------------------------------------------------ TikTok orders (assets/tiktok.js, functions/tiktok-custom.js)
+def page_tiktok():
+    """tiktok.html (littlehivehouse.com/tiktok, 8 Dec 2026): TikTok can't take a photo or words with an order, so a buyer
+    of photo magnets or a Personalize / business pack on TikTok Shop finishes it here: their TikTok order number and the
+    ZIP it ships to (or the owners' link from TikTok's chat), then the site's own photo builder (frames, captions, drag,
+    zoom and arrows) or the site's design studio for the pack they bought. Simple steps, big buttons. tiktok/index.html
+    sends littlehivehouse.com/tiktok/ here too (the tiktok/ folder holds the TikTok product photos)."""
+    import json as _json
+    pg = B.Page("")
+    frames, groups = B.frame_data()
+    by_id = {f["id"]: f for f in frames}
+    teaser = "\n".join(
+        f'            <li><span class="fprev"><svg viewBox="0 0 600 600" aria-hidden="true"><image href="assets/frames/sample.svg" '
+        f'x="{by_id[i]["window"][0]}" y="{by_id[i]["window"][1]}" width="{by_id[i]["window"][2]}" height="{by_id[i]["window"][3]}" preserveAspectRatio="xMidYMid slice"/>'
+        f'<image href="assets/frames/{i}.svg" width="600" height="600"/></svg></span><span class="fname">{E(by_id[i]["name"])}</span></li>'
+        for i in ["instant", "wedding", "arch", "botanical", "postcard", "holly"] if i in by_id)
+    chips = "".join(f'<button type="button" class="chip" data-group="{E(g)}" aria-pressed="false">{E(g)}</button>' for g in groups)
+    frames_js = _json.dumps({"list": frames, "groups": groups}, separators=(",", ":"), ensure_ascii=False)
+    shown = sum(1 for f in frames if not f.get("hidden"))
+    body = f"""
+<main id="main" data-page="tiktok" class="tt">
+  {head_block([("TikTok orders", None)], "Finish your TikTok order", "Bought photo magnets or personalized magnets on TikTok? Send us your photos or your words here, and we make your magnets and ship them.", eyebrow="Little Hive House on TikTok")}
+  <section class="tight">
+    <div class="wrap tt-wrap">
+      {NOSCRIPT}
+      {soon("This page is opening soon", f"Until then, send us a message on TikTok or email <a href=\"mailto:{SUPPORT}\">{SUPPORT}</a> with your TikTok order number and we’ll help.",
+            '<a class="btn btn-small" href="contact.html">Contact us</a>')}
+      <div id="st-content" hidden>
+        <form class="panel track-form tt-find" id="tt-find" novalidate>
+          <h2 class="tt-step"><span aria-hidden="true">1</span>Find your order</h2>
+          <div class="field"><label for="tt-num">TikTok order number</label><input id="tt-num" name="order" inputmode="numeric" autocomplete="off" spellcheck="false" placeholder="576461413038785752" required>
+            <p class="field-hint">In the TikTok app: tap <strong>Profile</strong>, then <strong>Orders</strong>, then your order. It’s the long number next to <strong>Order ID</strong>.</p></div>
+          <div class="field"><label for="tt-zip">ZIP code it ships to</label><input id="tt-zip" name="zip" inputmode="numeric" autocomplete="postal-code" maxlength="10" placeholder="30301" required></div>
+          <button type="submit" class="btn btn-honey" id="tt-find-btn">Find my order</button>
+          <p class="msg err" id="tt-msg" role="alert" hidden></p>
+        </form>
+
+        <div class="panel tt-order" id="tt-order" hidden>
+          <h2 id="tt-hello">Your order</h2>
+          <p id="tt-lede"></p>
+          <ul class="tt-items" id="tt-items"></ul>
+          <p class="msg err" id="tt-closed" role="alert" hidden></p>
+          <p class="tt-other"><button type="button" class="linkish" id="tt-again">Not your order? Look up another one</button></p>
+        </div>
+
+        <section class="tt-work" id="tt-photos" hidden aria-labelledby="tt-photos-title">
+          <h2 class="tt-step"><span aria-hidden="true">2</span><span id="tt-photos-title">Send your photos</span></h2>
+          <p class="tt-lede" id="tt-photos-lede">Add your photos, then tap each one to move it, zoom it and pick a frame.</p>
+          <form class="builder" id="builder" novalidate data-fixed data-pricing='{{"packs":[[1,0]],"extra":{{"0":0}},"max":1}}'>
+            <input type="radio" name="pack" id="pack-fixed" value="1" checked hidden>
+            <div>
+              <p class="label">Photos</p>
+              <label class="drop" id="drop" for="photos">
+                <strong>Add photos</strong>
+                <span>Tap to choose, or drag them here</span>
+              </label>
+              <input class="visually-hidden" type="file" id="photos" accept="image/*" multiple>
+            </div>
+            <div class="magnets">
+              <div class="magnets-head">
+                <p class="label" id="magnets-label">Your magnets</p>
+                <p class="magnets-hint" id="magnets-hint" hidden>Tap a photo to choose its frame and caption.</p>
+              </div>
+              <div class="frame-teaser" id="frame-teaser">
+                <p>{shown} frames to choose from, photo by photo: classic mats, hand-painted florals, holidays, birthdays and more.</p>
+                <ul aria-label="A few of the frames">
+{teaser}
+                </ul>
+              </div>
+              <ul class="thumbs" id="thumbs" aria-labelledby="magnets-label"></ul>
+              <p class="counter" id="counter" aria-live="polite"></p>
+              <button type="button" class="fit-photos" id="fit-photos" hidden></button>
+              <p class="more-photos" id="more-photos" aria-live="polite" hidden></p>
+              <p class="res-note" id="res-note" hidden></p>
+            </div>
+            <div>
+              <label class="label" for="notes">Notes for us (optional)</label>
+              <textarea id="notes" placeholder="Names, dates or anything we should know"></textarea>
+            </div>
+            <label class="check" for="rights">
+              <input type="checkbox" id="rights">
+              <span>I took these photos or have permission to print them.</span>
+            </label>
+            <div class="co-progress" id="tt-progress" hidden>
+              <p id="tt-progress-label">Sending your photos</p>
+              <div class="co-bar" role="progressbar" aria-labelledby="tt-progress-label" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="tt-bar-fill"></span></div>
+            </div>
+            <p class="msg err" id="tt-send-msg" role="alert" hidden></p>
+            <div class="builder-foot">
+              <span class="builder-total" id="builder-total" hidden></span>
+              <button type="submit" class="btn btn-honey" id="add-custom" disabled>Send my photos</button>
+            </div>
+          </form>
+{B.photo_studio_dialog(chips)}
+        </section>
+
+        <section class="tt-work" id="tt-design" hidden data-gallery data-page="tiktok" data-dz-only="" aria-labelledby="tt-design-title">
+          <h2 class="tt-step"><span aria-hidden="true">2</span><span id="tt-design-title">Pick your design</span></h2>
+          <p class="tt-lede">Tap the design you like. Then type your words and see your magnet change as you type.</p>
+          {B.mlang_picker("designs")}
+          <div class="dz-view" data-dz-view>
+            <div class="dz-rows" data-dz-rows><p class="hint">Loading the designs…</p></div>
+          </div>
+        </section>
+{B.studio_dialog('<option value="personal-1" data-size="1" data-price="0" data-title="Personalized magnets">1</option>', tiktok=True)}
+
+        <div class="panel tt-done" id="tt-done" hidden role="status">
+          <span class="soon-hex" aria-hidden="true"></span>
+          <div><h2>Thank you! We have everything.</h2>
+          <p>We’ll make your magnets by hand and ship them soon. TikTok will send you the tracking. Questions? Send us a message on TikTok.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+<script>window.LHH_FRAMES={frames_js};window.LHH_FRAMES_BASE="assets/frames/";</script>
+"""
+    page("tiktok.html", "Finish your TikTok order", "Bought photo magnets or personalized magnets on TikTok Shop? Send us your photos or your words here.",
+         None, body, ("custom.js", "qr.js", "designs.js", "designer.js", "designer-more.js", "studio.js", "tiktok.js"), noindex=True)
+    # littlehivehouse.com/tiktok/ (the tiktok/ folder exists for the product photos): here too, with the link's details
+    B.write("tiktok/index.html", '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex">'
+            '<title>Finish your TikTok order · Little Hive House</title><link rel="canonical" href="https://littlehivehouse.com/tiktok.html">'
+            '<script>location.replace("../tiktok.html" + location.search + location.hash);</script>'
+            '<meta http-equiv="refresh" content="0; url=../tiktok.html"></head>'
+            '<body><a href="../tiktok.html">Finish your TikTok order</a></body></html>\n')
+
+
 # ------------------------------------------------------------------ start a return (assets/return.js, functions/returns.js)
 def page_return():
     body = f"""
@@ -632,6 +759,7 @@ def build(module):
     page_orders()
     page_order()
     page_track()
+    page_tiktok()
     page_return()
     page_thanks()
     page_favorites()
