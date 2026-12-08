@@ -231,11 +231,14 @@ const setKeywords = (l) => {
 /** The Etsy photos that fit Amazon: no prices, shipping or promotions on them (Amazon forbids it). Photo listings:
     the two scenes, the frame styles and the real size (not the pack chart, which shows 50), then the owners' real photos;
     Personalize and business: everything but the last two (how it works with the prices, good to know). */
+const AMAZON_SKIP_IMG = { "biz-pizza": [2], "biz-barber": [2] };
 function setImages(l) {
   const v = Math.max(Number(ALL().imagesVersion || 1), Number(l.imagesVersion || 0));
   const n = Number(l.images) || 0;
   const idx = familyOf(l) === "photo" ? [1, 2, 3, 5, ...Array.from({ length: Math.max(0, n - 6) }, (_, i) => 7 + i)] : Array.from({ length: Math.max(0, n - 2) }, (_, i) => i + 1);
-  return idx.slice(0, 8).map((k) => `${siteUrl()}/etsy/img/${l.id}/${k}.jpg?v=${v}`);
+  // pictures Amazon refused (8 Dec 2026: "abusive word(s)" read in the first design chart of these two)
+  const skip = AMAZON_SKIP_IMG[l.id] || [];
+  return idx.filter((k) => !skip.includes(k)).slice(0, 8).map((k) => `${siteUrl()}/etsy/img/${l.id}/${k}.jpg?v=${v}`);
 }
 const setMain = (id, n) => `${imageFn()}?set=${encodeURIComponent(id)}&n=${n}&v=${KIT.chartsVersion}`;
 
