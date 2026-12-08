@@ -22,7 +22,7 @@ const KIT = {
   // the free-shipping template the owners create in Seller Central ("Kits"); until then the shop's only template
   shippingGroup: "legacy-template-id",
   perChart: 30,
-  chartsVersion: 1,
+  chartsVersion: 2,   // 2: no trademarked designs in the photos (8 Dec 2026)
 };
 
 const LISTINGS = () => require("./etsy-listings.json").listings.filter((l) => l.kind === "design");

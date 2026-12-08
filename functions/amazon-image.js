@@ -89,7 +89,10 @@ async function drawKit(collection, n) {
   n = Number(n);
   if (!KIT_SIZES.has(n) || !/^[a-z0-9-]{1,60}$/.test(String(collection || ""))) return null;
   const { kitDesigns } = require("./amazon-kits")._internal;
-  const slugs = kitDesigns(collection).slice(0, n);
+  // never a design with a trademarked name in the photo (8 Dec 2026, the Winnie-the-Pooh takedown)
+  const { TRADEMARKS } = require("./amazon-listings")._internal;
+  const cat = require("./catalog.json").designs;
+  const slugs = kitDesigns(collection).filter((s) => !TRADEMARKS.test((cat[s] || {}).title || s)).slice(0, n);
   if (slugs.length < Math.min(n, 3)) return null;
   // the 600 px website art is plenty for tiles this size
   return drawTiles(slugs.map((s) => [`/assets/art/${s}.webp`, `/assets/print/${s}.jpg`]));

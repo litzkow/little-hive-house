@@ -3,7 +3,7 @@ number, 30 to a picture, so a buyer can write the numbers they want in the perso
 assets/feed/amazon-kits/<collection>-<page>.jpg (2000 x 2000, cream, the site's fonts and honey). The order and the
 numbers come from functions/amazon-kits.js (kitDesigns), the same the orders are read with.
 Run: python3 tools/amazon_kit_charts.py [collection ...]"""
-import json, subprocess, sys
+import json, re, subprocess, sys
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
@@ -35,6 +35,15 @@ def data():
     return json.loads(subprocess.check_output(["node", "-e", js], cwd=ROOT / "functions"))
 
 
+def _trademarks():
+    js = "console.log(require('./amazon-listings')._internal.TRADEMARKS.source)"
+    return re.compile(subprocess.check_output(["node", "-e", js], cwd=ROOT / "functions").decode().strip(), re.I)
+
+
+TRADEMARKS = _trademarks()
+TITLES = {k: v.get("title", "") for k, v in json.loads((ROOT / "functions" / "catalog.json").read_text())["designs"].items()}
+
+
 def chart(c, page, pages):
     im = Image.new("RGB", (W, W), CREAM)
     d = ImageDraw.Draw(im)
@@ -59,7 +68,9 @@ def chart(c, page, pages):
         r, k = divmod(i, COLS)
         x, y = side + k * (cell + gap), top + r * rowh
         art = ROOT / "assets/art" / f"{slug}.webp"
-        if not art.exists():
+        # a design with a trademarked name is never shown on Amazon (8 Dec 2026): its place stays empty, the
+        # others keep their numbers (functions/amazon-listings.js TRADEMARKS)
+        if not art.exists() or TRADEMARKS.search(TITLES.get(slug, slug)):
             continue
         tile = Image.open(art).convert("RGB").resize((cell, cell), Image.LANCZOS)
         im.paste(shadow, (x - 30 + 2, y - 30 + 6), shadow)
