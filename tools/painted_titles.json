@@ -2208,7 +2208,7 @@
 "vi": "Hẹn sớm gặp lại!",
 "zh": "回头见！"
 },
-"horror/lights-out-painted": {
+"halloween/lights-out-painted": {
 "es": "Luces apagadas",
 "fil": "Patay ang ilaw",
 "fr": "Extinction des feux",
@@ -2216,7 +2216,7 @@
 "vi": "Tắt đèn",
 "zh": "熄灯"
 },
-"horror/behind-you-painted": {
+"halloween/behind-you-painted": {
 "es": "Detrás de ti",
 "fil": "Sa likod mo",
 "fr": "Derrière toi",
@@ -2224,7 +2224,7 @@
 "vi": "Sau lưng bạn",
 "zh": "在你身后"
 },
-"horror/midnight-painted": {
+"halloween/midnight-painted": {
 "es": "Medianoche",
 "fil": "Hatinggabi",
 "fr": "Minuit",
@@ -2232,7 +2232,7 @@
 "vi": "Nửa đêm",
 "zh": "午夜"
 },
-"horror/do-not-enter-painted": {
+"halloween/do-not-enter-painted": {
 "es": "No entres",
 "fil": "Bawal pumasok",
 "fr": "Défense d’entrer",
@@ -2240,7 +2240,7 @@
 "vi": "Cấm vào",
 "zh": "禁止入内"
 },
-"horror/stay-awake-painted": {
+"halloween/stay-awake-painted": {
 "es": "No te duermas",
 "fil": "Huwag kang matulog",
 "fr": "Ne t’endors pas",

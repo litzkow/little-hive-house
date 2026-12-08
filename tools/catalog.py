@@ -483,12 +483,24 @@ for _k, _v in SHOWN.items():
         for _fc in FAITH_COLLECTIONS:
             _SHOWN[_fc["slug"]] = list(_fc["order"])
 SHOWN = _SHOWN
+
+
+def _col_arch_order(slug):
+    """A collection's older designs (not the painted ones), in archive order."""
+    return [s for s in next(c for c in ALL_COLLECTIONS if c["slug"] == slug)["order"] if not s.endswith("-painted")]
+
+
 COLLECTIONS = []
 for _slug, _order in SHOWN.items():
     _col = _copy.deepcopy(next(c for c in ALL_COLLECTIONS if c["slug"] == _slug))
     _missing = [s for s in _order if s not in _col["order"]]
     assert not _missing, f"curation: {_slug} has no {_missing}"
     _col["order"] = list(_order)
+    # 8 Dec 2026 (Thiago): the saying and season collections mix new and older designs. Where the owners had no
+    # earlier picks, the older ones are the first ones the collection used to show (MORE_FIRST, below)
+    if _slug in _painted.PHRASES and not BEFORE.get(_slug):
+        _older = [s for s in _col_arch_order(_slug) if s not in _order][:9]
+        _col["order"] = _painted.mix(list(_order), _older)
     COLLECTIONS.append(_col)
 DISPLAY = list(SHOWN)
 HERITAGE_ALL = list(GROUPS[0]["children"])   # every heritage country in the archive

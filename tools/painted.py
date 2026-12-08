@@ -359,6 +359,12 @@ PHRASES = {
         ("HW-03", "boo-crew-painted", "Boo Crew"),
         ("HW-04", "witching-hour-painted", "Witching Hour"),
         ("HW-05", "candy-inspector-painted", "Candy Inspector"),
+        # made for Horror Classics, moved here (Thiago, 8 Dec 2026: "Horror Classics has nothing to do with these")
+        ("HR-01", "lights-out-painted", "Lights Out"),
+        ("HR-02", "behind-you-painted", "Behind You"),
+        ("HR-03", "midnight-painted", "Midnight"),
+        ("HR-04", "do-not-enter-painted", "Do Not Enter"),
+        ("HR-05", "stay-awake-painted", "Stay Awake"),
     ],
     "holidays": [
         ("HD-01", "happy-new-year-painted", "Happy New Year"),
@@ -366,13 +372,6 @@ PHRASES = {
         ("HD-03", "happy-easter-painted", "Happy Easter"),
         ("HD-04", "give-thanks-painted", "Give Thanks"),
         ("HD-05", "happy-fourth-painted", "Happy Fourth"),
-    ],
-    "horror": [
-        ("HR-01", "lights-out-painted", "Lights Out"),
-        ("HR-02", "behind-you-painted", "Behind You"),
-        ("HR-03", "midnight-painted", "Midnight"),
-        ("HR-04", "do-not-enter-painted", "Do Not Enter"),
-        ("HR-05", "stay-awake-painted", "Stay Awake"),
     ],
     "birth-flowers": [
         ("BF-01", "january-carnation-painted", "January Carnation"),
@@ -405,9 +404,24 @@ WATERCOLOR = {
 }
 
 
+def mix(new, old):
+    """The two lists spread evenly through each other, starting with a new design (Thiago, 8 Dec 2026: in the
+    seasonal and saying collections, "a little of each" instead of all the new ones first)."""
+    out, i, j = [], 0, 0
+    while i < len(new) or j < len(old):
+        if j >= len(old) or (i < len(new) and (i + 0.5) / len(new) <= (j + 0.5) / len(old)):
+            out.append(new[i])
+            i += 1
+        else:
+            out.append(old[j])
+            j += 1
+    return out
+
+
 def apply(collections):
-    """Puts the new designs first in each collection's archive order, with their titles, and renames the older design
-    of the same place (" Retro" / " Classic") so the two never share a name."""
+    """Puts the new designs in each collection's archive order, with their titles, and renames the older design
+    of the same place (" Retro" / " Classic") so the two never share a name. (What a visitor sees first, and in what
+    order, is tools/curation.py: there the saying and season collections mix new and older picks with mix().)"""
     by = {c["slug"]: c for c in collections}
     for col, items in NEW.items():
         if col not in ON_SITE or col == "watercolor-cities":

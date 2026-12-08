@@ -484,8 +484,8 @@ def deal():
 
 
 def vol_badge():
-    n, pct = VOLUME[-1]
-    return f'<span class="deal alt">{pct}% off {n}+ magnets</span>'
+    # every big-order step, not only the first (Thiago, 8 Dec 2026: "the page has to show the other options")
+    return " ".join(f'<span class="deal alt">{pct}% off {n}+ magnets</span>' for n, pct in reversed(VOLUME))
 
 
 # the Meta Pixel (1824876368823217): page views, and each store event under Meta's name, so the ads can find buyers.
