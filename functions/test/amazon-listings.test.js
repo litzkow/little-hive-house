@@ -180,6 +180,28 @@ test("main photo: the design alone on white, 2000 px", { skip: !hasSharp && "sha
   assert.equal(res.s, 200); assert.equal(res.h["Content-Type"], "image/jpeg");
 });
 
+test("main photo of a design Amazon took for a graphic: a magnet on a table, still pure white around (8 Dec 2026)", { skip: !hasSharp && "sharp isn't installed here" }, async () => {
+  process.env.SITE_URL = "https://littlehivehouse.com";
+  const sharp = require("sharp");
+  const { PRODUCT_LOOK, childBody, rows } = require("../amazon-listings")._internal;
+  const india = byId("india"), r2 = rows(india).find((r) => r.n === 2);
+  assert.ok(PRODUCT_LOOK.has(r2.slug), r2.slug);
+  assert.match(childBody(india, r2).attributes.main_product_image_locator[0].media_location, /&look=product$/);
+  assert.doesNotMatch(childBody(india, rows(india)[0]).attributes.main_product_image_locator[0].media_location, /look=/);
+  const art = await sharp({ create: { width: 1200, height: 1200, channels: 3, background: "#1f6b3a" } }).jpeg().toBuffer();
+  const I = require("../amazon-image");
+  I.setFetch(async (u) => (u.includes(`/assets/print/${r2.slug}.jpg`) ? art : null));
+  assert.equal(await I.drawProduct("india/chai"), null);   // only the designs on the list
+  const buf = await I.drawProduct(r2.slug);
+  const { data, info } = await sharp(buf).raw().toBuffer({ resolveWithObject: true });
+  assert.equal(info.width, 2000);
+  for (let i = 0; i < 2000; i += 4) for (const [x, y] of [[i, 0], [i, 1999], [0, i], [1999, i]]) {
+    const o = (y * 2000 + x) * 3; assert.ok(data[o] === 255 && data[o + 1] === 255 && data[o + 2] === 255, `edge ${x},${y}`);
+  }
+  const mid = (1000 * 2000 + 1000) * 3;
+  assert.ok(data[mid + 1] > data[mid] && data[mid + 1] > data[mid + 2], "the art is in the middle");
+});
+
 test("queue: one tap lines up the collections; the job works through them in its time and says when it's done", async () => {
   let n = 0;
   const { db, M } = setup(() => ok({ status: "VALID", issues: [] }));

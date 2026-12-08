@@ -190,7 +190,10 @@ const imageFn = () => `https://${REGION}-${process.env.GCLOUD_PROJECT || "little
 const PHOTOS = () => require("./tiktok-photos.json");
 const photoV = (l) => Math.max(Number(PHOTOS().imagesVersion) || 1, Number(((PHOTOS().versions || {})[l && l.id])) || 0);   // per product too (tiktok-products.js)
 /** The design alone on white (amazonImage draws it). */
-const designImg = (slug) => `${imageFn()}?d=${encodeURIComponent(slug)}&v=${photoV()}`;   // the design's own art: one version for all
+/* Designs whose main photo Amazon refused as "text, logo or graphic" (8 Dec 2026): shown as a magnet on a table
+   instead (amazon-image.js drawProduct). Add a design here when Amazon refuses another one. */
+const PRODUCT_LOOK = new Set(["india/masala-dabba"]);
+const designImg = (slug) => `${imageFn()}?d=${encodeURIComponent(slug)}&v=${photoV()}${PRODUCT_LOOK.has(slug) ? "&look=product" : ""}`;   // the design's own art: one version for all
 /** The collection's square photos: 2 = the collection, then the last two (actual size, good to know). */
 /* 8 Dec 2026 (Thiago: "fácil de entender, das pessoas acharem as coisas"): one last photo on every listing, kits and
    packs too, showing the shop's five kinds of magnets (tools/amazon_choose.py; no Brand Store without Brand Registry) */
@@ -527,4 +530,4 @@ async function status() {
   };
 }
 
-module.exports = { cleanTrademarks, cleanTrademarksIfNew, send, refresh, refreshPending, status, enqueue, work, setPause, _internal: { chooseImg, TRADEMARKS, trademarkSkus, untrademarked, fit, translatedName, childKeywords, isReview, fixReview, price, rows, childTitle, parentTitle, description, bullets, keywords, bodies, childBody, parentBody, collectionImgs, AMAZON } };
+module.exports = { cleanTrademarks, cleanTrademarksIfNew, send, refresh, refreshPending, status, enqueue, work, setPause, _internal: { PRODUCT_LOOK, chooseImg, TRADEMARKS, trademarkSkus, untrademarked, fit, translatedName, childKeywords, isReview, fixReview, price, rows, childTitle, parentTitle, description, bullets, keywords, bodies, childBody, parentBody, collectionImgs, AMAZON } };

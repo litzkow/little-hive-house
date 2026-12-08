@@ -36,6 +36,33 @@ async function draw(slug) {
     .jpeg({ quality: 90 }).toBuffer();
 }
 
+/* A design Amazon took for "text, logo or graphic" (india-2, 8 Dec 2026): the art filling the photo reads as a poster.
+   This look shows it as a thing on a table: smaller, turned a little, with the magnet's edge and a longer shadow. */
+async function drawProduct(slug) {
+  if (!SLUG.test(String(slug || ""))) return null;
+  const { PRODUCT_LOOK } = require("./amazon-listings")._internal;
+  if (!PRODUCT_LOOK.has(slug)) return null;
+  const art = (await fetchBytes(`${siteUrl()}/assets/print/${slug}.jpg`)) || (await fetchBytes(`${siteUrl()}/assets/art/${slug}.webp`));
+  if (!art) return null;
+  const sharp = require("sharp");
+  const side = 1250, edge = 14, pad = 120, box = side + 2 * pad;
+  const face = await sharp(art).resize(side, side, { fit: "cover" }).flatten({ background: "#ffffff" }).png().toBuffer();
+  const slab = (r, g, b, a) => sharp({ create: { width: side, height: side, channels: 4, background: { r, g, b, alpha: a } } }).png().toBuffer();
+  // shadow, then the dark edge just under the face, then the face; all turned together
+  const shadow = await sharp({ create: { width: box, height: box, channels: 4, background: { r: 255, g: 255, b: 255, alpha: 0 } } })
+    .composite([{ input: await slab(0, 0, 0, 0.3), left: pad + 22, top: pad + 46 }]).png().toBuffer()
+    .then((b) => sharp(b).blur(48).png().toBuffer());   // sharp blurs before it composites: two steps
+  const piece = await sharp(shadow).composite([
+    { input: await slab(40, 40, 40, 1), left: pad + 3, top: pad + edge },
+    { input: face, left: pad, top: pad },
+  ]).png().toBuffer();
+  const turned = await sharp(piece).rotate(-5, { background: { r: 255, g: 255, b: 255, alpha: 0 } }).png().toBuffer();
+  const { width, height } = await sharp(turned).metadata();
+  return sharp({ create: { width: S, height: S, channels: 3, background: "#ffffff" } })
+    .composite([{ input: turned, left: Math.round((S - width) / 2), top: Math.round((S - height) / 2) }])
+    .jpeg({ quality: 90 }).toBuffer();
+}
+
 /** The white square with the magnet's soft shadow: the same for every design, so it's drawn once per server. */
 let backdropBuf = null;
 async function backdrop() {
@@ -117,15 +144,16 @@ async function drawSet(id, n) {
    and the publishing script asks for every picture first, so Amazon only ever gets the kept one. */
 async function kept(q) {
   // a single design's picture too: Amazon also timed out on some of those (8 Dec 2026)
-  const kind = q.kit ? "kit" : q.set ? "set" : "d", id = String(q.kit || q.set || q.d || ""), n = kind === "d" ? 1 : Number(q.n);
-  if (!(kind === "d" ? SLUG.test(id) : /^[a-z0-9-]{1,60}$/.test(id)) || !(n > 0 && n < 1000)) return kind === "d" ? draw(id) : null;
+  const look = q.look === "product" && q.d ? "p" : "";
+  const kind = q.kit ? "kit" : q.set ? "set" : "d" + look, id = String(q.kit || q.set || q.d || ""), n = q.d ? 1 : Number(q.n);
+  if (!(q.d ? SLUG.test(id) : /^[a-z0-9-]{1,60}$/.test(id)) || !(n > 0 && n < 1000)) return null;
   const v = String(q.v || "1").replace(/[^0-9a-z]/gi, "").slice(0, 10) || "1";
   let file = null;
   try { file = require("./deps").bucket().file(`amazon-image/${kind}-${id.replace(/\//g, "~")}-${n}-v${v}.jpg`); } catch (e) { file = null; }
   if (file) {
     try { const [there] = await file.exists(); if (there) return (await file.download())[0]; } catch (e) { /* draw it */ }
   }
-  const buf = kind === "kit" ? await drawKit(id, n) : kind === "set" ? await drawSet(id, n) : await draw(id);
+  const buf = kind === "kit" ? await drawKit(id, n) : kind === "set" ? await drawSet(id, n) : look ? await drawProduct(id) : await draw(id);
   if (buf && file) await file.save(buf, { contentType: "image/jpeg", resumable: false }).catch((e) => console.warn("[amazonImage] keep", e.message));
   return buf;
 }
@@ -141,4 +169,4 @@ async function handle(req, res) {
   res.status(200).send(buf);
 }
 
-module.exports = { draw, drawKit, drawSet, drawTiles, handle, setFetch, _internal: { SLUG, S, SIDE } };
+module.exports = { draw, drawProduct, drawKit, drawSet, drawTiles, handle, setFetch, _internal: { SLUG, S, SIDE } };
