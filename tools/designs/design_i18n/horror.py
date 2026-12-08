@@ -101,3 +101,13 @@ THE TERROR OF LONDON | O TERROR DE LONDRES | EL TERROR DE LONDRES | LA TERREUR D
 Spring-Heeled Jack | Jack Salta-Molas | Jack el Saltarín | Jack Talons-à-Ressort | Spring-Heeled Jack | Jack gót lò xo | 弹簧腿杰克 | 스프링힐 잭 | Джек-Прыгун | جاك ذو الكعب النابض
 A PENNY DREADFUL · 1838 | UM FOLHETIM DE TERROR · 1838 | UN FOLLETÍN DE TERROR · 1838 | UN FEUILLETON D'ÉPOUVANTE · 1838 | ISANG PENNY DREADFUL · 1838 | TRUYỆN KINH DỊ MỘT XU · 1838 | 廉价恐怖小说 · 1838 | 싸구려 공포 소설 · 1838 | ГРОШОВЫЙ УЖАСТИК · 1838 | رواية رعب رخيصة · 1838
 """)
+
+
+# the designs' names in each language (Dec 2026): the name made from the drawn lines came out cut or word for word
+from design_i18n import names as _names  # noqa: E402
+NAMES = _names("""
+the-tell-tale-heart | O coração delator | El corazón delator | Le cœur révélateur | Ang pusong nagsusumbong | Trái tim mách tội | 泄密的心 | 고자질하는 심장 | Сердце-обличитель | القلب الواشي
+the-picture-of-dorian-gray | O retrato de Dorian Gray | El retrato de Dorian Gray | Le portrait de Dorian Gray | Ang larawan ni Dorian Gray | Bức chân dung của Dorian Gray | 道林·格雷的画像 | 도리언 그레이의 초상 | Портрет Дориана Грея | صورة دوريان غراي
+the-house-on-the-hill | A casa na colina | La casa en la colina | La maison sur la colline | Ang bahay sa burol | Ngôi nhà trên đồi | 山丘上的房子 | 언덕 위의 집 | Дом на холме | المنزل على التل
+the-hound-of-the-baskervilles | O cão dos Baskerville | El sabueso de los Baskerville | Le chien des Baskerville | Ang aso ng mga Baskerville | Con chó săn của dòng họ Baskerville | 巴斯克维尔的猎犬 | 바스커빌가의 개 | Собака Баскервилей | كلب آل باسكرفيل
+""")

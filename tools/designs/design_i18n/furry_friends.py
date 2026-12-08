@@ -80,3 +80,15 @@ M IS FOR MEOW | m de miau | m de miau | m comme miaou | m para sa meow | m là m
 TITLE.update({"cat-dad": ["CAT DAD"], "dog-dad": ["DOG DAD"], "labrador": ["LABRADOR"], "tabby-cat": ["Tabby"], "dachshund": ["Dachshund"],
               "nap-queen": ["nap", "QUEEN"], "best-friends-fur-ever": ["best friends", "FUR-EVER"], "bark-less-wag-more": ["bark less", "WAG MORE"],
               "good-boy": ["good", "BOY"], "small-but-mighty": ["small", "BUT MIGHTY"]})
+
+
+# the designs' names in each language (Dec 2026): the name made from the drawn lines came out cut or word for word
+from design_i18n import names as _names  # noqa: E402
+NAMES = _names("""
+fur-real | Você tá falando sério? | ¿Lo dices en serio? | Sérieusement ? | Seryoso ka ba? | Thật không đó? | 你是认真的吗？ | 진심이야? | Ты серьёзно? | هل أنت جاد؟
+fluent-in-husky | Fluente em husky | Hablo husky | Je parle husky couramment | Bihasa sa husky | Thạo tiếng husky | 精通哈士奇语 | 허스키어 능통 | Свободно говорю на хаски | أتحدث لغة الهاسكي بطلاقة
+adopt-dont-shop | Adote, não compre | Adopta, no compres | Adoptez, n'achetez pas | Mag-ampon, huwag bumili | Nhận nuôi, đừng mua | 领养代替购买 | 사지 말고 입양하세요 | Не покупай — возьми из приюта | تبنَّ ولا تشترِ
+good-luck-charm | Amuleto da sorte | Amuleto de la suerte | Porte-bonheur | Pampaswerte | Bùa may mắn | 幸运符 | 행운의 부적 | Талисман на удачу | تميمة الحظ
+dachshund | Resumindo a longa história | En pocas palabras | Pour faire court | Sa madaling salita | Nói ngắn gọn | 长话短说 | 간단히 말해서 | Короче говоря | باختصار
+wipe-your-paws | Limpe as patas | Límpiate las patas | Essuie tes pattes | Punasan ang paa | Lau chân nhé | 请擦擦爪子 | 발 닦고 들어와요 | Вытри лапы | امسح كفوفك
+""")

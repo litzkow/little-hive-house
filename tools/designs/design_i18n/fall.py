@@ -91,3 +91,16 @@ season | de cachecol | de bufandas | des écharpes | bandana | khăn choàng | �
 TITLE.update({"cozy-season": ["cozy", "SEASON"], "harvest": ["HARVEST"], "harvest-moon": ["HARVEST", "moon"], "oh-my-gourd": ["oh my", "GOURD!"],
               "apple-picking": ["APPLE PICKING"], "autumn-is-calling": ["AUTUMN", "is calling"], "rainy-days-good-books": ["rainy days", "& GOOD BOOKS"],
               "gather-together": ["gather", "TOGETHER"]})
+
+
+# the designs' names in each language (Dec 2026): the name made from the drawn lines came out cut or word for word
+from design_i18n import names as _names  # noqa: E402
+NAMES = _names("""
+cat-nap-season | Temporada de soneca | Temporada de siesta | La saison des siestes | Panahon ng idlip | Mùa ngủ trưa | 午睡季节 | 낮잠 시즌 | Сезон дрёмы | موسم القيلولة
+autumn-leaves-pumpkins-please | Folhas de outono e abóboras, por favor | Hojas de otoño y calabazas, por favor | Feuilles d'automne et citrouilles, s'il vous plaît | Mga dahon ng taglagas at kalabasa, pakiusap | Lá thu và bí ngô, làm ơn | 秋叶和南瓜，拜托 | 가을 낙엽과 호박 주세요 | Осенние листья и тыквы, пожалуйста | أوراق الخريف واليقطين من فضلك
+farmers-market | Feira do produtor | Mercado de agricultores | Marché fermier | Palengke ng magsasaka | Chợ nông sản | 农夫市集 | 파머스 마켓 | Фермерский рынок | سوق المزارعين
+falling-for-you | Caidinho por você | Enamorándome de ti | Je craque pour toi | Nahuhulog ako sa iyo | Đổ gục vì em | 为你倾心 | 너에게 빠졌어 | Влюбляюсь в тебя | أقع في حبك
+misty-mornings | Manhãs de neblina | Mañanas de niebla | Matins brumeux | Maulap na umaga | Buổi sáng sương mù | 薄雾清晨 | 안개 낀 아침 | Туманные утра | صباحات ضبابية
+sunflower-fields | Campos de girassóis | Campos de girasoles | Champs de tournesols | Bukid ng mirasol | Cánh đồng hướng dương | 向日葵花田 | 해바라기 들판 | Поля подсолнухов | حقول دوار الشمس
+boots-and-blankets | Botas e cobertores | Botas y mantas | Bottes et plaids | Bota at kumot | Ủng và chăn ấm | 靴子和毛毯 | 부츠와 담요 | Сапоги и пледы | أحذية وبطانيات
+""")

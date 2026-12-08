@@ -33,3 +33,13 @@ CHRYSANTHEMUM | crisântemo | crisantemo | chrysanthème | krisantemo | hoa cúc
 December | Dezembro | Diciembre | Décembre | Disyembre | Tháng Mười Hai | 十二月 | 12월 | Декабрь | ديسمبر
 HOLLY | azevinho | acebo | houx | holly | nhựa ruồi | 冬青 | 호랑가시나무 | падуб | البهشية
 """)
+
+
+# the designs' names in each language (Dec 2026): the name made from the drawn lines came out cut or word for word
+from design_i18n import names as _names  # noqa: E402
+NAMES = _names("""
+may-lily-of-the-valley | Maio, lírio-do-vale | Mayo, lirio de los valles | Mai, muguet | Mayo, liryo ng lambak | Tháng Năm, hoa linh lan | 五月·铃兰 | 5월, 은방울꽃 | Май, ландыш | مايو، زنبق الوادي
+october-cosmos | Outubro, cosmos | Octubre, cosmos | Octobre, cosmos | Oktubre, cosmos | Tháng Mười, hoa cánh bướm | 十月·波斯菊 | 10월, 코스모스 | Октябрь, космея | أكتوبر، الكوزموس
+november-chrysanthemum | Novembro, crisântemo | Noviembre, crisantemo | Novembre, chrysanthème | Nobyembre, krisantemo | Tháng Mười Một, hoa cúc | 十一月·菊花 | 11월, 국화 | Ноябрь, хризантема | نوفمبر، الأقحوان
+december-holly | Dezembro, azevinho | Diciembre, acebo | Décembre, houx | Disyembre, holly | Tháng Mười Hai, cây nhựa ruồi | 十二月·冬青 | 12월, 호랑가시나무 | Декабрь, остролист | ديسمبر، البهشية
+""")

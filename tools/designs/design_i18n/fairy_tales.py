@@ -104,3 +104,10 @@ THE WORLD TREE · NORSE MYTH | A ÁRVORE DO MUNDO · MITO NÓRDICO | EL ÁRBOL D
 MJÖLNIR | MJÖLNIR | MJÖLNIR | MJÖLNIR | MJÖLNIR | MJÖLNIR | 妙尔尼尔 | 묠니르 | МЬЁЛЬНИР | ميولنير
 Thor's hammer · from the Norse myths | O martelo de Thor · dos mitos nórdicos | El martillo de Thor · de los mitos nórdicos | Le marteau de Thor · des mythes nordiques | Ang martilyo ni Thor · mula sa mitolohiyang Norse | Búa của Thor · từ thần thoại Bắc Âu | 索尔之锤 · 出自北欧神话 | 토르의 망치 · 북유럽 신화에서 | Молот Тора · из скандинавских мифов | مطرقة ثور · من الأساطير الإسكندنافية
 """)
+
+
+# the designs' names in each language (Dec 2026): the name made from the drawn lines came out cut or word for word
+from design_i18n import names as _names  # noqa: E402
+NAMES = _names("""
+the-fox-and-the-grapes | A raposa e as uvas | La zorra y las uvas | Le renard et les raisins | Ang soro at ang ubas | Con cáo và chùm nho | 狐狸和葡萄 | 여우와 포도 | Лиса и виноград | الثعلب والعنب
+""")

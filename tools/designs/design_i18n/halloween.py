@@ -92,3 +92,15 @@ NIGHT OUT | das monstrinhas | de monstruitas | entre goules | mga multo | đi ch
 TITLE.update({"official-candy-inspector": ["CANDY INSPECTOR"], "enter-if-you-dare": ["ENTER", "if you dare"], "witches-brew": ["witches'", "BREW"],
               "here-for-the-boos": ["here for the", "BOOS"], "nevermore": ["NEVERMORE"], "trick-or-treat": ["TRICK", "or", "TREAT"], "boo": ["BOO!"],
               "full-moon-club": ["FULL MOON CLUB"], "hang-in-there": ["hang in", "THERE"], "sweet-and-spooky": ["sweet", "& SPOOKY"]})
+
+
+# the designs' names in each language (Dec 2026): the name made from the drawn lines came out cut or word for word
+from design_i18n import names as _names  # noqa: E402
+NAMES = _names("""
+purrfectly-spooky | Perfeitamente assombroso | Perfectamente espeluznante | Parfaitement effrayant | Sakto sa katatakutan | Ma mị hết cỡ | 完美诡异 | 완벽하게 으스스 | Идеально жутко | مخيف تمامًا
+just-chillin | Só relaxando | Solo relajándome | Tranquille | Chill lang | Chỉ đang thư giãn | 就是放松 | 그냥 쉬는 중 | Просто отдыхаю | فقط أسترخي
+spooky-season | Temporada assombrada | Temporada espeluznante | Saison effrayante | Panahon ng katatakutan | Mùa ma quái | 恐怖季节 | 으스스한 계절 | Жуткий сезон | موسم الرعب
+glow-getter | Brilhe sempre | Brilla siempre | Brille toujours | Laging kuminang | Luôn tỏa sáng | 一直闪耀 | 늘 빛나기 | Сияй всегда | تألّق دائمًا
+witch-please | Bruxa, faz favor | Bruja, por favor | Sorcière, s'il te plaît | Bruha, please | Phù thủy, làm ơn | 女巫，拜托 | 마녀님, 제발 | Ведьма, умоляю | ساحرة، من فضلك
+stay-spooky | Seja assombroso | Sigue espeluznante | Reste effrayant | Manatiling nakakatakot | Cứ ma quái nhé | 保持诡异 | 계속 으스스하게 | Оставайся жутким | ابقَ مخيفًا
+""")

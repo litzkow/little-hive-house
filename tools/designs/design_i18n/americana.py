@@ -59,7 +59,7 @@ EXTRA SYRUP, HON | CALDA EXTRA, QUERIDA | MIEL EXTRA, CORAZÓN | SIROP EN PLUS, 
 Homeforthe | Em casa para | En casa para | À la maison pour | Uuwi para sa | Về nhà | 回家 | 집에서 보내는 | Дома | في البيت
 Holidays | as Festas | las Fiestas | les Fêtes | mga Pista | dịp lễ | 过节 | 연휴 | на праздники | للأعياد
 Y'all | Gente, | Vengan | Revenez | Kayo, | Mọi người | 各位 | 여러분 | Ребята, | يا جماعة
-COME BACK NOW | VOLTEM SEMPRE | PRONTO DE NUEVO | VITE NOUS VOIR | BALIK KAYO | NHỚ QUAY LẠI NHÉ | 常回来哦 | 또 오세요 | ПРИЕЗЖАЙТЕ ЕЩЁ | عودوا مجددًا
+COME BACK NOW | VOLTEM SEMPRE | VUELVAN PRONTO | VITE NOUS VOIR | BALIK KAYO | NHỚ QUAY LẠI NHÉ | 常回来哦 | 또 오세요 | ПРИЕЗЖАЙТЕ ЕЩЁ | عودوا مجددًا
 YA HEAR? | OUVIRAM? | ¿OYERON? | HEIN ? | HA? | NGHE CHƯA? | 听见没？ | 알겠죠? | СЛЫШИТЕ? | سمعتم؟
 S'mores | S'mores | S'mores | S'mores | S'mores | S'mores | 烤棉花糖夹心饼 | 스모어 | Смор | سمورز
 BY THE CAMPFIRE | NA FOGUEIRA | JUNTO A LA FOGATA | AU COIN DU FEU | SA TABI NG SIGA | BÊN LỬA TRẠI | 篝火旁 | 모닥불 옆에서 | У КОСТРА | بجانب نار المخيم
@@ -96,3 +96,12 @@ D["friday-night-football"] = make(rows("""
 HOME | CASA | LOCAL | DOMICILE | HOME | CHỦ NHÀ | 主队 | 홈 | ХОЗЯЕВА | المضيف
 GUEST | VISITANTE | VISITANTE | VISITEURS | GUEST | KHÁCH | 客队 | 원정 | ГОСТИ | الضيف
 """))
+
+
+# the designs' names in each language (Dec 2026): the name made from the drawn lines came out cut or word for word
+from design_i18n import names as _names  # noqa: E402
+NAMES = _names("""
+drive-in-tonight | Cinema drive-in hoje | Autocinema esta noche | Ciné-parc ce soir | Drive-in ngayong gabi | Rạp chiếu ngoài trời tối nay | 今晚汽车影院 | 오늘 밤 자동차 극장 | Автокино сегодня | سينما السيارات الليلة
+take-me-out-to-the-ball-game | Me leva pro jogo de beisebol | Llévame al partido de béisbol | Emmène-moi au match de baseball | Isama mo ako sa laro ng baseball | Đưa tôi đi xem bóng chày | 带我去看棒球赛 | 야구장에 데려가 줘 | Своди меня на бейсбол | خذني إلى مباراة البيسبول
+yall-come-back-now | Voltem sempre, ouviram? | Vuelvan pronto, ¿oyeron? | Revenez vite nous voir ! | Balik kayo, ha? | Nhớ quay lại nhé! | 常回来哦！ | 또 오세요! | Приезжайте ещё! | عودوا مجددًا!
+""")

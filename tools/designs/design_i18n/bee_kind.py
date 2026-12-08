@@ -74,3 +74,13 @@ BEES | abelhas | abejas | abeilles | mga bubuyog | loài ong | 蜜蜂 | 지켜 �
 TITLE.update({"bee-kind": ["bee", "KIND"], "sweet-dreams": ["sweet dreams"], "hello-sunshine": ["hello,", "SUNSHINE"], "let-it-bee": ["let it bee"],
               "mama-bee": ["mama bee"], "honey-im-home": ["honey,", "I'M HOME"], "bee-yourself": ["bee yourself"], "save-the-bees": ["SAVE THE", "BEES"],
               "mind-your-own-beeswax": ["mind your own", "BEESWAX"], "life-is-sweet": ["life is", "SWEET"], "bee-brave": ["bee", "BRAVE"]})
+
+
+# the designs' names in each language (Dec 2026): the name made from the drawn lines came out cut or word for word
+from design_i18n import names as _names  # noqa: E402
+NAMES = _names("""
+you-are-my-honey | Você é o meu mel | Eres mi miel | Tu es mon miel | Ikaw ang aking pulot | Em là mật ngọt của anh | 你是我的甜心 | 넌 나의 꿀 | Ты моя сладость | أنت عسلي
+wildflower-honey | Mel de flores silvestres | Miel de flores silvestres | Miel de fleurs sauvages | Pulot ng ligaw na bulaklak | Mật ong hoa dại | 野花蜂蜜 | 야생화 꿀 | Мёд с полевых цветов | عسل الزهور البرية
+whats-the-buzz | Qual é a novidade? | ¿Qué hay de nuevo? | Quoi de neuf ? | Anong balita? | Có gì mới không? | 有什么新鲜事？ | 무슨 소식 있어? | Что новенького? | ما الأخبار؟
+bee-lieve-in-yourself | Acredite em você | Cree en ti | Crois en toi | Maniwala ka sa sarili mo | Hãy tin vào bản thân | 相信自己 | 너 자신을 믿어 | Верь в себя | آمن بنفسك
+""")

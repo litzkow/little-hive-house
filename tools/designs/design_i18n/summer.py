@@ -81,3 +81,11 @@ D["summer-nights"] = make(rows("""
 summer | noites | noches | nuits | gabi ng | đêm | 夏日 | 여름 | летние | ليالي
 NIGHTS | de verão | de verano | d'été | tag-init | mùa hè | 夜晚 | 밤 | ночи | الصيف
 """))
+
+
+# the designs' names in each language (Dec 2026): the name made from the drawn lines came out cut or word for word
+from design_i18n import names as _names  # noqa: E402
+NAMES = _names("""
+go-with-the-flow | Deixa fluir | Déjate llevar | Laisse-toi porter | Sabayan mo lang ang agos | Cứ thuận theo dòng chảy | 顺其自然 | 흐름에 맡겨 | Плыви по течению | دع الأمور تجري
+sunshine-state-of-mind | Alma ensolarada | Alma soleada | Âme ensoleillée | Isip na maaraw | Tâm hồn đầy nắng | 阳光心态 | 햇살 같은 마음 | Солнечное настроение | روح مشمسة
+""")

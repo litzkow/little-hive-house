@@ -92,3 +92,12 @@ shoot | mire | apunta | vise | abutin | hãy vươn | 志在 |  달을 | цел�
 FOR THE | na | a la | la | ang | tới |  | 향해 | в | إلى
 MOON | lua | luna | lune | buwan | mặt trăng | 月球 | 쏘아라 | луну | القمر
 """))
+
+
+# the designs' names in each language (Dec 2026): the name made from the drawn lines came out cut or word for word
+from design_i18n import names as _names  # noqa: E402
+NAMES = _names("""
+make-a-wish | Faça um pedido | Pide un deseo | Fais un vœu | Humiling ka | Hãy ước đi | 许个愿吧 | 소원을 빌어요 | Загадай желание | تمنَّ أمنية
+phases-of-the-moon | Fases da lua | Fases de la luna | Les phases de la lune | Mga yugto ng buwan | Các pha của mặt trăng | 月相 | 달의 위상 | Фазы луны | أطوار القمر
+shoot-for-the-moon | Mire na lua | Apunta a la luna | Vise la lune | Abutin ang buwan | Hãy nhắm tới mặt trăng | 志在月亮 | 달을 향해 쏴라 | Целься в луну | صوّب نحو القمر
+""")

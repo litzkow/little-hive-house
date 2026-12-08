@@ -83,3 +83,13 @@ TITLE.update({"grandmas-kitchen": ["Grandma's", "KITCHEN"], "mom-knows-best": ["
 more(T, """
 KITCHEN | da vovó | de la abuela | de mamie | ni lola | của bà | 厨房 | 부엌 | кухня | الجدة
 """)
+
+
+# the designs' names in each language (Dec 2026): the name made from the drawn lines came out cut or word for word
+from design_i18n import names as _names  # noqa: E402
+NAMES = _names("""
+the-best-things-in-life-are-the-people-we-love | O melhor da vida são as pessoas que amamos | Lo mejor de la vida son las personas que amamos | Les plus belles choses de la vie sont les gens qu'on aime | Ang pinakamagagandang bagay sa buhay ay ang mga taong mahal natin | Điều tuyệt vời nhất trong đời là những người ta yêu thương | 生命中最美好的是我们爱的人 | 인생에서 가장 좋은 것은 우리가 사랑하는 사람들 | Самое лучшее в жизни — люди, которых мы любим | أجمل ما في الحياة هم من نحبهم
+friends-welcome-family-always | Amigos são bem-vindos, família sempre | Amigos bienvenidos, la familia siempre | Amis bienvenus, famille toujours | Malugod ang kaibigan, pamilya palagi | Bạn bè luôn được chào đón, gia đình mãi mãi | 欢迎朋友，家人永远 | 친구는 환영, 가족은 언제나 | Друзьям рады, семье — всегда | الأصدقاء مرحب بهم والعائلة دائمًا
+our-little-nest | Nosso ninho | Nuestro nidito | Notre petit nid | Ang aming munting pugad | Tổ ấm nhỏ của chúng mình | 我们的小窝 | 우리의 작은 둥지 | Наше гнёздышко | عشّنا الصغير
+the-laundry-can-wait | A roupa pode esperar | La ropa puede esperar | Le linge peut attendre | Makapaghihintay ang labada | Đồ giặt có thể đợi | 衣服可以晚点洗 | 빨래는 나중에 | Стирка подождёт | الغسيل يمكنه الانتظار
+""")

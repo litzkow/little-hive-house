@@ -90,3 +90,11 @@ LOVE | amor | amor | amour | pagmamahal | yêu thương | 包装 | 포장했어�
 TITLE.update({"let-it-snow": ["let it", "SNOW"], "peace-on-earth": ["Peace on Earth"], "silent-night": ["silent night"], "believe": ["believe"],
               "noel": ["Noël"], "trim-the-tree": ["Trim the Tree"], "warmest-wishes": ["warmest", "WISHES"], "winter-wonder": ["winter", "WONDER"],
               "tis-the-season": ["'tis the", "SEASON"], "hot-cocoa-season": ["hot cocoa", "SEASON"], "wrapped-with-love": ["wrapped with", "LOVE"]})
+
+
+# the designs' names in each language (Dec 2026): the name made from the drawn lines came out cut or word for word
+from design_i18n import names as _names  # noqa: E402
+NAMES = _names("""
+snow-much-fun | Neve, muita diversão! | ¡Nieve, mucha diversión! | Que de plaisir dans la neige ! | Ang saya sa niyebe! | Tuyết vui quá! | 雪中好玩极了！ | 눈 오니까 너무 신나! | Снежное веселье! | ثلج ومرح كثير!
+fresh-cut-trees | Pinheiros recém-cortados | Árboles recién cortados | Sapins fraîchement coupés | Bagong putol na puno | Cây thông mới đốn | 新砍的圣诞树 | 갓 벤 트리 | Свежесрубленные ёлки | أشجار مقطوعة حديثًا
+""")

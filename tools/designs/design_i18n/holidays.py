@@ -110,3 +110,12 @@ TITLE.update({"sweet-on-you": ["sweet on you"], "lucky": ["LUCKY"], "pot-of-gold
               "thankful": ["thankful"], "grateful": ["grateful"], "happy-hanukkah": ["happy", "HANUKKAH"], "happy-holidays": ["happy", "HOLIDAYS"],
               "happy-birthday": ["happy", "BIRTHDAY"], "happy-anniversary": ["happy", "ANNIVERSARY"], "welcome-baby": ["welcome", "BABY"],
               "new-home": ["new home"]})
+
+
+# the designs' names in each language (Dec 2026): the name made from the drawn lines came out cut or word for word
+from design_i18n import names as _names  # noqa: E402
+NAMES = _names("""
+mom-youre-the-best | Mãe, você é a melhor | Mamá, eres la mejor | Maman, tu es la meilleure | Nanay, ikaw ang pinakamagaling | Mẹ ơi, mẹ là tuyệt nhất | 妈妈，你最棒 | 엄마, 최고야 | Мама, ты лучшая | أمي، أنتِ الأفضل
+worth-the-hassle | O canudo valeu todo o esforço | La borla valió todo el esfuerzo | Le diplôme valait bien tous ces efforts | Sulit ang lahat ng hirap | Tấm bằng xứng đáng mọi vất vả | 毕业流苏值得所有辛苦 | 고생한 보람이 있었어 | Кисточка стоила всех хлопот | الشرّابة تستحق كل هذا العناء
+happy-4th | Feliz 4 de julho | Feliz 4 de julio | Joyeux 4 juillet | Maligayang ika-4 ng Hulyo | Chúc mừng ngày 4 tháng 7 | 七月四日快乐 | 즐거운 7월 4일 | Счастливого 4 июля | 4 يوليو سعيد
+""")

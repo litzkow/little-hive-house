@@ -38,3 +38,15 @@ def more(T, text):
     dup = set(new) & set(T)
     assert not dup, f"already in the table: {sorted(dup)}"
     T.update(new)
+
+
+def names(text):
+    """A design's name in each language, written by hand: slug | pt | es | fr | fil | vi | zh | ko | ru | ar per line.
+    Used as is for the language pages' titles (design_langs._title), instead of putting the name together from the
+    drawn lines, which came out word for word for some ("Mom, You're the Best" -> "Mãe")."""
+    out = {}
+    for line in text.strip().splitlines():
+        p = [x.strip() for x in line.split("|")]
+        assert len(p) == 10, p[0]
+        out[p[0]] = dict(zip(LANGS, p[1:]))
+    return out

@@ -25,7 +25,10 @@ T = make([
     ("laugh often", "ria sempre", "ríe seguido", "ris souvent", "tumawa nang madalas", "cười nhiều", "常常欢笑", "자주 웃고", "смейся чаще", "اضحك كثيرًا"),
     ("LOVE MUCH", "ame muito", "ama mucho", "aime beaucoup", "magmahal nang lubos", "yêu thương nhiều", "用心去爱", "많이 사랑하기", "люби сильно", "أحب بعمق"),
 ])
-D = {"life-happens-coffee-helps": make([("COFFEE", "café", "café", "le café", "kape", "cà phê", "咖啡", "커피가", "кофе", "القهوة")])}
+D = {"life-happens-coffee-helps": make([("COFFEE", "café", "café", "le café", "kape", "cà phê", "咖啡", "커피가", "кофе", "القهوة")]),
+     # "farmhouse" + "kitchen" came out "cozinha da cozinha": here the first line is the kitchen, the second the farm
+     "farmhouse-kitchen": make([("FARMHOUSE", "cozinha", "cocina", "cuisine", "kusina", "bếp", "农舍", "농가", "деревенская", "مطبخ"),
+                                ("KITCHEN", "da fazenda", "de campo", "de ferme", "sa bukid", "nông trại", "厨房", "주방", "кухня", "المزرعة")])}
 TITLE = {"but-first-coffee-classic": ["but first,", "COFFEE"], "bless-this-mess-classic": ["bless", "THIS", "MESS"],
          "home-sweet-home-classic": ["HOME", "sweet", "HOME@2"], "stay-cozy-classic": ["STAY", "cozy"], "kiss-the-cook": ["KISS", "the cook"],
          "lettuce-eat": ["LETTUCE", "eat"], "life-happens-coffee-helps": ["life happens,", "COFFEE", "helps"], "wine-oclock": ["wine", "O'CLOCK"],
@@ -92,3 +95,21 @@ the table | da mesa | de la mesa | de la table | ng mesa | bàn ăn | 餐桌旁 
 TITLE.update({"kitchen-closed": ["KITCHEN", "CLOSED"], "rise-and-shine": ["rise &", "SHINE"], "home-cooking": ["HOME COOKING"],
               "dinner-is-served": ["DINNER", "is served"], "made-with-love": ["MADE WITH", "love"], "gather": ["GATHER", "AROUND", "the table"],
               "pizza-love-language": ["PIZZA", "is my love language"], "taco-tuesday": ["TACO", "TUESDAY"]})
+
+
+# the designs' names in each language (Dec 2026): the name made from the drawn lines came out cut or word for word
+from design_i18n import names as _names  # noqa: E402
+NAMES = _names("""
+kitchen-closed | Cozinha fechada: esta mulher já deu | Cocina cerrada: esta chica ya se cansó | Cuisine fermée, la cheffe a rendu son tablier | Sarado ang kusina, pagod na ako | Bếp đóng cửa, chị đây mệt rồi | 厨房关门，本姑娘不干了 | 주방 마감, 오늘은 끝 | Кухня закрыта, хозяйка устала | المطبخ مغلق، لقد تعبت
+but-first-coffee | Mas antes, café | Pero primero, café | Mais d'abord, un café | Pero kape muna | Nhưng trước tiên, cà phê | 先来杯咖啡 | 일단 커피부터 | Но сначала кофе | لكن القهوة أولًا
+brunch-squad | Turma do brunch | Equipo de brunch | La team brunch | Brunch squad | Hội brunch | 早午餐小队 | 브런치 크루 | Бранч-команда | فريق البرانش
+heart-of-the-home | A cozinha é o coração da casa | La cocina es el corazón del hogar | La cuisine est le cœur de la maison | Ang kusina ang puso ng tahanan | Bếp là trái tim của ngôi nhà | 厨房是家的心脏 | 부엌은 집의 심장 | Кухня — сердце дома | المطبخ قلب البيت
+sorry-for-what-i-said-when-i-was-hungry | Desculpa o que eu disse quando estava com fome | Perdón por lo que dije cuando tenía hambre | Désolé pour ce que j'ai dit quand j'avais faim | Pasensya sa nasabi ko noong gutom ako | Xin lỗi vì những gì tôi nói lúc đói | 抱歉我饿的时候说了那些话 | 배고플 때 한 말은 미안해 | Прости за то, что я сказал голодным | آسف على ما قلته وأنا جائع
+coffee-and-kindness | Café e gentileza | Café y amabilidad | Café et gentillesse | Kape at kabaitan | Cà phê và lòng tốt | 咖啡与善意 | 커피와 친절 | Кофе и доброта | القهوة واللطف
+good-food-good-mood | Comida boa, bom humor | Buena comida, buen humor | Bonne cuisine, bonne humeur | Masarap na pagkain, masayang loob | Đồ ăn ngon, tâm trạng vui | 好食物，好心情 | 좋은 음식, 좋은 기분 | Вкусная еда — хорошее настроение | طعام طيب، مزاج طيب
+farmhouse-kitchen | Cozinha da fazenda | Cocina de campo | Cuisine de ferme | Kusina sa bukid | Bếp nông trại | 农舍厨房 | 농가 주방 | Деревенская кухня | مطبخ المزرعة
+best-thing-since-sliced-bread | A melhor coisa desde o pão fatiado | Lo mejor desde el pan de molde | La meilleure invention depuis le pain tranché | Pinakamagandang bagay mula nang hiniwang tinapay | Điều tuyệt nhất từ khi có bánh mì cắt lát | 自切片面包以来最棒的东西 | 식빵 이후 최고의 발명 | Лучшее со времён нарезного хлеба | أفضل شيء منذ الخبز المقطّع
+youre-my-butter-half | Você é minha cara-metade | Eres mi media naranja | Tu es ma moitié | Ikaw ang aking kalahati | Em là một nửa của anh | 你是我的另一半 | 너는 나의 반쪽 | Ты моя половинка | أنت نصفي الآخر
+eat-drink-and-be-cozy | Coma, beba e fique à vontade | Come, bebe y ponte cómodo | Mange, bois et sois bien | Kumain, uminom at magpaginhawa | Ăn, uống và thật ấm áp | 吃吧，喝吧，舒舒服服 | 먹고 마시고 편히 쉬어요 | Ешь, пей и отдыхай | كُل واشرب واستمتع بالدفء
+home-sweet-home | Lar, doce lar | Hogar, dulce hogar | Foyer, doux foyer | Tahanan, matamis na tahanan | Tổ ấm thân yêu | 甜蜜的家 | 즐거운 나의 집 | Дом, милый дом | بيتي الحبيب
+""")

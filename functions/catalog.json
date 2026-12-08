@@ -20899,55 +20899,55 @@
    "price": 5
   },
   "fall/cat-nap-season-pt": {
-   "title": "Temporada de · Português",
+   "title": "Temporada de soneca · Português",
    "collection": "fall",
    "collectionName": "Fall",
    "price": 5
   },
   "fall/cat-nap-season-es": {
-   "title": "Temporada de · Español",
+   "title": "Temporada de siesta · Español",
    "collection": "fall",
    "collectionName": "Fall",
    "price": 5
   },
   "fall/cat-nap-season-fr": {
-   "title": "Saison de la · Français",
+   "title": "La saison des siestes · Français",
    "collection": "fall",
    "collectionName": "Fall",
    "price": 5
   },
   "fall/cat-nap-season-fil": {
-   "title": "Panahon ng · Tagalog",
+   "title": "Panahon ng idlip · Tagalog",
    "collection": "fall",
    "collectionName": "Fall",
    "price": 5
   },
   "fall/cat-nap-season-vi": {
-   "title": "Mùa · Tiếng Việt",
+   "title": "Mùa ngủ trưa · Tiếng Việt",
    "collection": "fall",
    "collectionName": "Fall",
    "price": 5
   },
   "fall/cat-nap-season-zh": {
-   "title": "猫咪 · 中文",
+   "title": "午睡季节 · 中文",
    "collection": "fall",
    "collectionName": "Fall",
    "price": 5
   },
   "fall/cat-nap-season-ko": {
-   "title": "낮잠 · 한국어",
+   "title": "낮잠 시즌 · 한국어",
    "collection": "fall",
    "collectionName": "Fall",
    "price": 5
   },
   "fall/cat-nap-season-ru": {
-   "title": "Сезон · Русский",
+   "title": "Сезон дрёмы · Русский",
    "collection": "fall",
    "collectionName": "Fall",
    "price": 5
   },
   "fall/cat-nap-season-ar": {
-   "title": "موسم · العربية",
+   "title": "موسم القيلولة · العربية",
    "collection": "fall",
    "collectionName": "Fall",
    "price": 5
@@ -21169,55 +21169,55 @@
    "price": 5
   },
   "fall/autumn-leaves-pumpkins-please-pt": {
-   "title": "& ABÓBORAS por favor · Português",
+   "title": "Folhas de outono e abóboras, por favor · Português",
    "collection": "fall",
    "collectionName": "Fall",
    "price": 5
   },
   "fall/autumn-leaves-pumpkins-please-es": {
-   "title": "& CALABAZAS por favor · Español",
+   "title": "Hojas de otoño y calabazas, por favor · Español",
    "collection": "fall",
    "collectionName": "Fall",
    "price": 5
   },
   "fall/autumn-leaves-pumpkins-please-fr": {
-   "title": "& CITROUILLES s'il vous plaît · Français",
+   "title": "Feuilles d'automne et citrouilles, s'il vous plaît · Français",
    "collection": "fall",
    "collectionName": "Fall",
    "price": 5
   },
   "fall/autumn-leaves-pumpkins-please-fil": {
-   "title": "& KALABASA pakiusap · Tagalog",
+   "title": "Mga dahon ng taglagas at kalabasa, pakiusap · Tagalog",
    "collection": "fall",
    "collectionName": "Fall",
    "price": 5
   },
   "fall/autumn-leaves-pumpkins-please-vi": {
-   "title": "& BÍ NGÔ nhé · Tiếng Việt",
+   "title": "Lá thu và bí ngô, làm ơn · Tiếng Việt",
    "collection": "fall",
    "collectionName": "Fall",
    "price": 5
   },
   "fall/autumn-leaves-pumpkins-please-zh": {
-   "title": "& 南瓜拜托啦 · 中文",
+   "title": "秋叶和南瓜，拜托 · 中文",
    "collection": "fall",
    "collectionName": "Fall",
    "price": 5
   },
   "fall/autumn-leaves-pumpkins-please-ko": {
-   "title": "& 호박 주세요 · 한국어",
+   "title": "가을 낙엽과 호박 주세요 · 한국어",
    "collection": "fall",
    "collectionName": "Fall",
    "price": 5
   },
   "fall/autumn-leaves-pumpkins-please-ru": {
-   "title": "& ТЫКВЫ пожалуйста · Русский",
+   "title": "Осенние листья и тыквы, пожалуйста · Русский",
    "collection": "fall",
    "collectionName": "Fall",
    "price": 5
   },
   "fall/autumn-leaves-pumpkins-please-ar": {
-   "title": "واليقطين من فضلك · العربية",
+   "title": "أوراق الخريف واليقطين من فضلك · العربية",
    "collection": "fall",
    "collectionName": "Fall",
    "price": 5
@@ -21439,31 +21439,31 @@
    "price": 5
   },
   "fall/farmers-market-pt": {
-   "title": "Feira · Português",
+   "title": "Feira do produtor · Português",
    "collection": "fall",
    "collectionName": "Fall",
    "price": 5
   },
   "fall/farmers-market-es": {
-   "title": "Mercado · Español",
+   "title": "Mercado de agricultores · Español",
    "collection": "fall",
    "collectionName": "Fall",
    "price": 5
   },
   "fall/farmers-market-fr": {
-   "title": "Marché · Français",
+   "title": "Marché fermier · Français",
    "collection": "fall",
    "collectionName": "Fall",
    "price": 5
   },
   "fall/farmers-market-fil": {
-   "title": "Palengke · Tagalog",
+   "title": "Palengke ng magsasaka · Tagalog",
    "collection": "fall",
    "collectionName": "Fall",
    "price": 5
   },
   "fall/farmers-market-vi": {
-   "title": "Chợ Nông Sản · Tiếng Việt",
+   "title": "Chợ nông sản · Tiếng Việt",
    "collection": "fall",
    "collectionName": "Fall",
    "price": 5
@@ -21475,13 +21475,13 @@
    "price": 5
   },
   "fall/farmers-market-ko": {
-   "title": "농산물 시장 · 한국어",
+   "title": "파머스 마켓 · 한국어",
    "collection": "fall",
    "collectionName": "Fall",
    "price": 5
   },
   "fall/farmers-market-ru": {
-   "title": "Фермерский Рынок · Русский",
+   "title": "Фермерский рынок · Русский",
    "collection": "fall",
    "collectionName": "Fall",
    "price": 5
@@ -21655,55 +21655,55 @@
    "price": 5
   },
   "fall/falling-for-you-pt": {
-   "title": "Caidinho · Português",
+   "title": "Caidinho por você · Português",
    "collection": "fall",
    "collectionName": "Fall",
    "price": 5
   },
   "fall/falling-for-you-es": {
-   "title": "Enamorándome · Español",
+   "title": "Enamorándome de ti · Español",
    "collection": "fall",
    "collectionName": "Fall",
    "price": 5
   },
   "fall/falling-for-you-fr": {
-   "title": "Je craque · Français",
+   "title": "Je craque pour toi · Français",
    "collection": "fall",
    "collectionName": "Fall",
    "price": 5
   },
   "fall/falling-for-you-fil": {
-   "title": "Nahuhulog · Tagalog",
+   "title": "Nahuhulog ako sa iyo · Tagalog",
    "collection": "fall",
    "collectionName": "Fall",
    "price": 5
   },
   "fall/falling-for-you-vi": {
-   "title": "Phải lòng · Tiếng Việt",
+   "title": "Đổ gục vì em · Tiếng Việt",
    "collection": "fall",
    "collectionName": "Fall",
    "price": 5
   },
   "fall/falling-for-you-zh": {
-   "title": "爱上 · 中文",
+   "title": "为你倾心 · 中文",
    "collection": "fall",
    "collectionName": "Fall",
    "price": 5
   },
   "fall/falling-for-you-ko": {
-   "title": "너에게 · 한국어",
+   "title": "너에게 빠졌어 · 한국어",
    "collection": "fall",
    "collectionName": "Fall",
    "price": 5
   },
   "fall/falling-for-you-ru": {
-   "title": "Влюбляюсь · Русский",
+   "title": "Влюбляюсь в тебя · Русский",
    "collection": "fall",
    "collectionName": "Fall",
    "price": 5
   },
   "fall/falling-for-you-ar": {
-   "title": "أقع · العربية",
+   "title": "أقع في حبك · العربية",
    "collection": "fall",
    "collectionName": "Fall",
    "price": 5
@@ -21817,109 +21817,109 @@
    "price": 5
   },
   "fall/misty-mornings-pt": {
-   "title": "Manhãs · Português",
+   "title": "Manhãs de neblina · Português",
    "collection": "fall",
    "collectionName": "Fall",
    "price": 5
   },
   "fall/misty-mornings-es": {
-   "title": "Mañanas · Español",
+   "title": "Mañanas de niebla · Español",
    "collection": "fall",
    "collectionName": "Fall",
    "price": 5
   },
   "fall/misty-mornings-fr": {
-   "title": "Matins · Français",
+   "title": "Matins brumeux · Français",
    "collection": "fall",
    "collectionName": "Fall",
    "price": 5
   },
   "fall/misty-mornings-fil": {
-   "title": "Maulap na · Tagalog",
+   "title": "Maulap na umaga · Tagalog",
    "collection": "fall",
    "collectionName": "Fall",
    "price": 5
   },
   "fall/misty-mornings-vi": {
-   "title": "Buổi sáng · Tiếng Việt",
+   "title": "Buổi sáng sương mù · Tiếng Việt",
    "collection": "fall",
    "collectionName": "Fall",
    "price": 5
   },
   "fall/misty-mornings-zh": {
-   "title": "雾蒙蒙的 · 中文",
+   "title": "薄雾清晨 · 中文",
    "collection": "fall",
    "collectionName": "Fall",
    "price": 5
   },
   "fall/misty-mornings-ko": {
-   "title": "안개 낀 · 한국어",
+   "title": "안개 낀 아침 · 한국어",
    "collection": "fall",
    "collectionName": "Fall",
    "price": 5
   },
   "fall/misty-mornings-ru": {
-   "title": "Туманные · Русский",
+   "title": "Туманные утра · Русский",
    "collection": "fall",
    "collectionName": "Fall",
    "price": 5
   },
   "fall/misty-mornings-ar": {
-   "title": "صباحات · العربية",
+   "title": "صباحات ضبابية · العربية",
    "collection": "fall",
    "collectionName": "Fall",
    "price": 5
   },
   "fall/sunflower-fields-pt": {
-   "title": "Campos de · Português",
+   "title": "Campos de girassóis · Português",
    "collection": "fall",
    "collectionName": "Fall",
    "price": 5
   },
   "fall/sunflower-fields-es": {
-   "title": "Campos de · Español",
+   "title": "Campos de girasoles · Español",
    "collection": "fall",
    "collectionName": "Fall",
    "price": 5
   },
   "fall/sunflower-fields-fr": {
-   "title": "Champs de · Français",
+   "title": "Champs de tournesols · Français",
    "collection": "fall",
    "collectionName": "Fall",
    "price": 5
   },
   "fall/sunflower-fields-fil": {
-   "title": "Bukid ng · Tagalog",
+   "title": "Bukid ng mirasol · Tagalog",
    "collection": "fall",
    "collectionName": "Fall",
    "price": 5
   },
   "fall/sunflower-fields-vi": {
-   "title": "Cánh Đồng · Tiếng Việt",
+   "title": "Cánh đồng hướng dương · Tiếng Việt",
    "collection": "fall",
    "collectionName": "Fall",
    "price": 5
   },
   "fall/sunflower-fields-zh": {
-   "title": "向日葵 · 中文",
+   "title": "向日葵花田 · 中文",
    "collection": "fall",
    "collectionName": "Fall",
    "price": 5
   },
   "fall/sunflower-fields-ko": {
-   "title": "해바라기 · 한국어",
+   "title": "해바라기 들판 · 한국어",
    "collection": "fall",
    "collectionName": "Fall",
    "price": 5
   },
   "fall/sunflower-fields-ru": {
-   "title": "Подсолнуховые · Русский",
+   "title": "Поля подсолнухов · Русский",
    "collection": "fall",
    "collectionName": "Fall",
    "price": 5
   },
   "fall/sunflower-fields-ar": {
-   "title": "حقول · العربية",
+   "title": "حقول دوار الشمس · العربية",
    "collection": "fall",
    "collectionName": "Fall",
    "price": 5
@@ -21979,55 +21979,55 @@
    "price": 5
   },
   "fall/boots-and-blankets-pt": {
-   "title": "Botas · Português",
+   "title": "Botas e cobertores · Português",
    "collection": "fall",
    "collectionName": "Fall",
    "price": 5
   },
   "fall/boots-and-blankets-es": {
-   "title": "Botas · Español",
+   "title": "Botas y mantas · Español",
    "collection": "fall",
    "collectionName": "Fall",
    "price": 5
   },
   "fall/boots-and-blankets-fr": {
-   "title": "Bottes · Français",
+   "title": "Bottes et plaids · Français",
    "collection": "fall",
    "collectionName": "Fall",
    "price": 5
   },
   "fall/boots-and-blankets-fil": {
-   "title": "Bota · Tagalog",
+   "title": "Bota at kumot · Tagalog",
    "collection": "fall",
    "collectionName": "Fall",
    "price": 5
   },
   "fall/boots-and-blankets-vi": {
-   "title": "Bốt · Tiếng Việt",
+   "title": "Ủng và chăn ấm · Tiếng Việt",
    "collection": "fall",
    "collectionName": "Fall",
    "price": 5
   },
   "fall/boots-and-blankets-zh": {
-   "title": "靴子 · 中文",
+   "title": "靴子和毛毯 · 中文",
    "collection": "fall",
    "collectionName": "Fall",
    "price": 5
   },
   "fall/boots-and-blankets-ko": {
-   "title": "부츠 · 한국어",
+   "title": "부츠와 담요 · 한국어",
    "collection": "fall",
    "collectionName": "Fall",
    "price": 5
   },
   "fall/boots-and-blankets-ru": {
-   "title": "Сапоги · Русский",
+   "title": "Сапоги и пледы · Русский",
    "collection": "fall",
    "collectionName": "Fall",
    "price": 5
   },
   "fall/boots-and-blankets-ar": {
-   "title": "أحذية · العربية",
+   "title": "أحذية وبطانيات · العربية",
    "collection": "fall",
    "collectionName": "Fall",
    "price": 5
@@ -22945,55 +22945,55 @@
    "price": 5
   },
   "halloween/purrfectly-spooky-pt": {
-   "title": "Assombroso · Português",
+   "title": "Perfeitamente assombroso · Português",
    "collection": "halloween",
    "collectionName": "Halloween",
    "price": 5
   },
   "halloween/purrfectly-spooky-es": {
-   "title": "Espeluznante · Español",
+   "title": "Perfectamente espeluznante · Español",
    "collection": "halloween",
    "collectionName": "Halloween",
    "price": 5
   },
   "halloween/purrfectly-spooky-fr": {
-   "title": "Effrayant · Français",
+   "title": "Parfaitement effrayant · Français",
    "collection": "halloween",
    "collectionName": "Halloween",
    "price": 5
   },
   "halloween/purrfectly-spooky-fil": {
-   "title": "Nakakatakot · Tagalog",
+   "title": "Sakto sa katatakutan · Tagalog",
    "collection": "halloween",
    "collectionName": "Halloween",
    "price": 5
   },
   "halloween/purrfectly-spooky-vi": {
-   "title": "Rùng rợn · Tiếng Việt",
+   "title": "Ma mị hết cỡ · Tiếng Việt",
    "collection": "halloween",
    "collectionName": "Halloween",
    "price": 5
   },
   "halloween/purrfectly-spooky-zh": {
-   "title": "诡异 · 中文",
+   "title": "完美诡异 · 中文",
    "collection": "halloween",
    "collectionName": "Halloween",
    "price": 5
   },
   "halloween/purrfectly-spooky-ko": {
-   "title": "으스스하게 · 한국어",
+   "title": "완벽하게 으스스 · 한국어",
    "collection": "halloween",
    "collectionName": "Halloween",
    "price": 5
   },
   "halloween/purrfectly-spooky-ru": {
-   "title": "Жуткий · Русский",
+   "title": "Идеально жутко · Русский",
    "collection": "halloween",
    "collectionName": "Halloween",
    "price": 5
   },
   "halloween/purrfectly-spooky-ar": {
-   "title": "مخيف · العربية",
+   "title": "مخيف تمامًا · العربية",
    "collection": "halloween",
    "collectionName": "Halloween",
    "price": 5
@@ -23161,13 +23161,13 @@
    "price": 5
   },
   "halloween/just-chillin-pt": {
-   "title": "Relaxando · Português",
+   "title": "Só relaxando · Português",
    "collection": "halloween",
    "collectionName": "Halloween",
    "price": 5
   },
   "halloween/just-chillin-es": {
-   "title": "Relajándome · Español",
+   "title": "Solo relajándome · Español",
    "collection": "halloween",
    "collectionName": "Halloween",
    "price": 5
@@ -23179,37 +23179,37 @@
    "price": 5
   },
   "halloween/just-chillin-fil": {
-   "title": "Lang · Tagalog",
+   "title": "Chill lang · Tagalog",
    "collection": "halloween",
    "collectionName": "Halloween",
    "price": 5
   },
   "halloween/just-chillin-vi": {
-   "title": "Thư giãn thôi · Tiếng Việt",
+   "title": "Chỉ đang thư giãn · Tiếng Việt",
    "collection": "halloween",
    "collectionName": "Halloween",
    "price": 5
   },
   "halloween/just-chillin-zh": {
-   "title": "放松一下 · 中文",
+   "title": "就是放松 · 中文",
    "collection": "halloween",
    "collectionName": "Halloween",
    "price": 5
   },
   "halloween/just-chillin-ko": {
-   "title": "쉬는 중 · 한국어",
+   "title": "그냥 쉬는 중 · 한국어",
    "collection": "halloween",
    "collectionName": "Halloween",
    "price": 5
   },
   "halloween/just-chillin-ru": {
-   "title": "Отдыхаю · Русский",
+   "title": "Просто отдыхаю · Русский",
    "collection": "halloween",
    "collectionName": "Halloween",
    "price": 5
   },
   "halloween/just-chillin-ar": {
-   "title": "أسترخي · العربية",
+   "title": "فقط أسترخي · العربية",
    "collection": "halloween",
    "collectionName": "Halloween",
    "price": 5
@@ -23593,55 +23593,55 @@
    "price": 5
   },
   "halloween/spooky-season-pt": {
-   "title": "Temporada · Português",
+   "title": "Temporada assombrada · Português",
    "collection": "halloween",
    "collectionName": "Halloween",
    "price": 5
   },
   "halloween/spooky-season-es": {
-   "title": "Temporada · Español",
+   "title": "Temporada espeluznante · Español",
    "collection": "halloween",
    "collectionName": "Halloween",
    "price": 5
   },
   "halloween/spooky-season-fr": {
-   "title": "Saison · Français",
+   "title": "Saison effrayante · Français",
    "collection": "halloween",
    "collectionName": "Halloween",
    "price": 5
   },
   "halloween/spooky-season-fil": {
-   "title": "Panahon ng · Tagalog",
+   "title": "Panahon ng katatakutan · Tagalog",
    "collection": "halloween",
    "collectionName": "Halloween",
    "price": 5
   },
   "halloween/spooky-season-vi": {
-   "title": "Mùa · Tiếng Việt",
+   "title": "Mùa ma quái · Tiếng Việt",
    "collection": "halloween",
    "collectionName": "Halloween",
    "price": 5
   },
   "halloween/spooky-season-zh": {
-   "title": "诡异 · 中文",
+   "title": "恐怖季节 · 中文",
    "collection": "halloween",
    "collectionName": "Halloween",
    "price": 5
   },
   "halloween/spooky-season-ko": {
-   "title": "으스스한 · 한국어",
+   "title": "으스스한 계절 · 한국어",
    "collection": "halloween",
    "collectionName": "Halloween",
    "price": 5
   },
   "halloween/spooky-season-ru": {
-   "title": "Жуткий · Русский",
+   "title": "Жуткий сезон · Русский",
    "collection": "halloween",
    "collectionName": "Halloween",
    "price": 5
   },
   "halloween/spooky-season-ar": {
-   "title": "موسم · العربية",
+   "title": "موسم الرعب · العربية",
    "collection": "halloween",
    "collectionName": "Halloween",
    "price": 5
@@ -23755,55 +23755,55 @@
    "price": 5
   },
   "halloween/glow-getter-pt": {
-   "title": "Brilhe · Português",
+   "title": "Brilhe sempre · Português",
    "collection": "halloween",
    "collectionName": "Halloween",
    "price": 5
   },
   "halloween/glow-getter-es": {
-   "title": "Brilla · Español",
+   "title": "Brilla siempre · Español",
    "collection": "halloween",
    "collectionName": "Halloween",
    "price": 5
   },
   "halloween/glow-getter-fr": {
-   "title": "Brille · Français",
+   "title": "Brille toujours · Français",
    "collection": "halloween",
    "collectionName": "Halloween",
    "price": 5
   },
   "halloween/glow-getter-fil": {
-   "title": "Magliwanag · Tagalog",
+   "title": "Laging kuminang · Tagalog",
    "collection": "halloween",
    "collectionName": "Halloween",
    "price": 5
   },
   "halloween/glow-getter-vi": {
-   "title": "Tỏa Sáng · Tiếng Việt",
+   "title": "Luôn tỏa sáng · Tiếng Việt",
    "collection": "halloween",
    "collectionName": "Halloween",
    "price": 5
   },
   "halloween/glow-getter-zh": {
-   "title": "发光 · 中文",
+   "title": "一直闪耀 · 中文",
    "collection": "halloween",
    "collectionName": "Halloween",
    "price": 5
   },
   "halloween/glow-getter-ko": {
-   "title": "빛나는 · 한국어",
+   "title": "늘 빛나기 · 한국어",
    "collection": "halloween",
    "collectionName": "Halloween",
    "price": 5
   },
   "halloween/glow-getter-ru": {
-   "title": "Сияй · Русский",
+   "title": "Сияй всегда · Русский",
    "collection": "halloween",
    "collectionName": "Halloween",
    "price": 5
   },
   "halloween/glow-getter-ar": {
-   "title": "تألّق · العربية",
+   "title": "تألّق دائمًا · العربية",
    "collection": "halloween",
    "collectionName": "Halloween",
    "price": 5
@@ -23863,55 +23863,55 @@
    "price": 5
   },
   "halloween/witch-please-pt": {
-   "title": "Bruxa · Português",
+   "title": "Bruxa, faz favor · Português",
    "collection": "halloween",
    "collectionName": "Halloween",
    "price": 5
   },
   "halloween/witch-please-es": {
-   "title": "Bruja · Español",
+   "title": "Bruja, por favor · Español",
    "collection": "halloween",
    "collectionName": "Halloween",
    "price": 5
   },
   "halloween/witch-please-fr": {
-   "title": "Sorcière · Français",
+   "title": "Sorcière, s'il te plaît · Français",
    "collection": "halloween",
    "collectionName": "Halloween",
    "price": 5
   },
   "halloween/witch-please-fil": {
-   "title": "Mangkukulam · Tagalog",
+   "title": "Bruha, please · Tagalog",
    "collection": "halloween",
    "collectionName": "Halloween",
    "price": 5
   },
   "halloween/witch-please-vi": {
-   "title": "Phù Thủy · Tiếng Việt",
+   "title": "Phù thủy, làm ơn · Tiếng Việt",
    "collection": "halloween",
    "collectionName": "Halloween",
    "price": 5
   },
   "halloween/witch-please-zh": {
-   "title": "女巫 · 中文",
+   "title": "女巫，拜托 · 中文",
    "collection": "halloween",
    "collectionName": "Halloween",
    "price": 5
   },
   "halloween/witch-please-ko": {
-   "title": "마녀 · 한국어",
+   "title": "마녀님, 제발 · 한국어",
    "collection": "halloween",
    "collectionName": "Halloween",
    "price": 5
   },
   "halloween/witch-please-ru": {
-   "title": "Ведьма · Русский",
+   "title": "Ведьма, умоляю · Русский",
    "collection": "halloween",
    "collectionName": "Halloween",
    "price": 5
   },
   "halloween/witch-please-ar": {
-   "title": "ساحرة · العربية",
+   "title": "ساحرة، من فضلك · العربية",
    "collection": "halloween",
    "collectionName": "Halloween",
    "price": 5
@@ -24079,55 +24079,55 @@
    "price": 5
   },
   "halloween/stay-spooky-pt": {
-   "title": "Assombroso · Português",
+   "title": "Seja assombroso · Português",
    "collection": "halloween",
    "collectionName": "Halloween",
    "price": 5
   },
   "halloween/stay-spooky-es": {
-   "title": "Espeluznante · Español",
+   "title": "Sigue espeluznante · Español",
    "collection": "halloween",
    "collectionName": "Halloween",
    "price": 5
   },
   "halloween/stay-spooky-fr": {
-   "title": "Effrayant · Français",
+   "title": "Reste effrayant · Français",
    "collection": "halloween",
    "collectionName": "Halloween",
    "price": 5
   },
   "halloween/stay-spooky-fil": {
-   "title": "Nakakatakot · Tagalog",
+   "title": "Manatiling nakakatakot · Tagalog",
    "collection": "halloween",
    "collectionName": "Halloween",
    "price": 5
   },
   "halloween/stay-spooky-vi": {
-   "title": "Rùng rợn nhé · Tiếng Việt",
+   "title": "Cứ ma quái nhé · Tiếng Việt",
    "collection": "halloween",
    "collectionName": "Halloween",
    "price": 5
   },
   "halloween/stay-spooky-zh": {
-   "title": "诡异 · 中文",
+   "title": "保持诡异 · 中文",
    "collection": "halloween",
    "collectionName": "Halloween",
    "price": 5
   },
   "halloween/stay-spooky-ko": {
-   "title": "으스스하게 · 한국어",
+   "title": "계속 으스스하게 · 한국어",
    "collection": "halloween",
    "collectionName": "Halloween",
    "price": 5
   },
   "halloween/stay-spooky-ru": {
-   "title": "Жутким · Русский",
+   "title": "Оставайся жутким · Русский",
    "collection": "halloween",
    "collectionName": "Halloween",
    "price": 5
   },
   "halloween/stay-spooky-ar": {
-   "title": "مخيفًا · العربية",
+   "title": "ابقَ مخيفًا · العربية",
    "collection": "halloween",
    "collectionName": "Halloween",
    "price": 5
@@ -25015,55 +25015,55 @@
    "price": 5
   },
   "horror/the-tell-tale-heart-pt": {
-   "title": "Mais Alto! · Português",
+   "title": "O coração delator · Português",
    "collection": "horror",
    "collectionName": "Horror Classics",
    "price": 5
   },
   "horror/the-tell-tale-heart-es": {
-   "title": "¡más Fuerte! · Español",
+   "title": "El corazón delator · Español",
    "collection": "horror",
    "collectionName": "Horror Classics",
    "price": 5
   },
   "horror/the-tell-tale-heart-fr": {
-   "title": "Plus Fort ! · Français",
+   "title": "Le cœur révélateur · Français",
    "collection": "horror",
    "collectionName": "Horror Classics",
    "price": 5
   },
   "horror/the-tell-tale-heart-fil": {
-   "title": "Mas Malakas! · Tagalog",
+   "title": "Ang pusong nagsusumbong · Tagalog",
    "collection": "horror",
    "collectionName": "Horror Classics",
    "price": 5
   },
   "horror/the-tell-tale-heart-vi": {
-   "title": "To Hơn Nữa! · Tiếng Việt",
+   "title": "Trái tim mách tội · Tiếng Việt",
    "collection": "horror",
    "collectionName": "Horror Classics",
    "price": 5
   },
   "horror/the-tell-tale-heart-zh": {
-   "title": "更响了！ · 中文",
+   "title": "泄密的心 · 中文",
    "collection": "horror",
    "collectionName": "Horror Classics",
    "price": 5
   },
   "horror/the-tell-tale-heart-ko": {
-   "title": "더 크게! · 한국어",
+   "title": "고자질하는 심장 · 한국어",
    "collection": "horror",
    "collectionName": "Horror Classics",
    "price": 5
   },
   "horror/the-tell-tale-heart-ru": {
-   "title": "Громче! · Русский",
+   "title": "Сердце-обличитель · Русский",
    "collection": "horror",
    "collectionName": "Horror Classics",
    "price": 5
   },
   "horror/the-tell-tale-heart-ar": {
-   "title": "أعلى! · العربية",
+   "title": "القلب الواشي · العربية",
    "collection": "horror",
    "collectionName": "Horror Classics",
    "price": 5
@@ -25285,109 +25285,109 @@
    "price": 5
   },
   "horror/the-picture-of-dorian-gray-pt": {
-   "title": "Dorian Gray · Português",
+   "title": "O retrato de Dorian Gray · Português",
    "collection": "horror",
    "collectionName": "Horror Classics",
    "price": 5
   },
   "horror/the-picture-of-dorian-gray-es": {
-   "title": "Dorian Gray · Español",
+   "title": "El retrato de Dorian Gray · Español",
    "collection": "horror",
    "collectionName": "Horror Classics",
    "price": 5
   },
   "horror/the-picture-of-dorian-gray-fr": {
-   "title": "Dorian Gray · Français",
+   "title": "Le portrait de Dorian Gray · Français",
    "collection": "horror",
    "collectionName": "Horror Classics",
    "price": 5
   },
   "horror/the-picture-of-dorian-gray-fil": {
-   "title": "Dorian Gray · Tagalog",
+   "title": "Ang larawan ni Dorian Gray · Tagalog",
    "collection": "horror",
    "collectionName": "Horror Classics",
    "price": 5
   },
   "horror/the-picture-of-dorian-gray-vi": {
-   "title": "Dorian Gray · Tiếng Việt",
+   "title": "Bức chân dung của Dorian Gray · Tiếng Việt",
    "collection": "horror",
    "collectionName": "Horror Classics",
    "price": 5
   },
   "horror/the-picture-of-dorian-gray-zh": {
-   "title": "画像 · 中文",
+   "title": "道林·格雷的画像 · 中文",
    "collection": "horror",
    "collectionName": "Horror Classics",
    "price": 5
   },
   "horror/the-picture-of-dorian-gray-ko": {
-   "title": "초상 · 한국어",
+   "title": "도리언 그레이의 초상 · 한국어",
    "collection": "horror",
    "collectionName": "Horror Classics",
    "price": 5
   },
   "horror/the-picture-of-dorian-gray-ru": {
-   "title": "Дориана Грея · Русский",
+   "title": "Портрет Дориана Грея · Русский",
    "collection": "horror",
    "collectionName": "Horror Classics",
    "price": 5
   },
   "horror/the-picture-of-dorian-gray-ar": {
-   "title": "دوريان غراي · العربية",
+   "title": "صورة دوريان غراي · العربية",
    "collection": "horror",
    "collectionName": "Horror Classics",
    "price": 5
   },
   "horror/the-house-on-the-hill-pt": {
-   "title": "A Casa · Português",
+   "title": "A casa na colina · Português",
    "collection": "horror",
    "collectionName": "Horror Classics",
    "price": 5
   },
   "horror/the-house-on-the-hill-es": {
-   "title": "La Casa · Español",
+   "title": "La casa en la colina · Español",
    "collection": "horror",
    "collectionName": "Horror Classics",
    "price": 5
   },
   "horror/the-house-on-the-hill-fr": {
-   "title": "La Maison · Français",
+   "title": "La maison sur la colline · Français",
    "collection": "horror",
    "collectionName": "Horror Classics",
    "price": 5
   },
   "horror/the-house-on-the-hill-fil": {
-   "title": "Ang Bahay · Tagalog",
+   "title": "Ang bahay sa burol · Tagalog",
    "collection": "horror",
    "collectionName": "Horror Classics",
    "price": 5
   },
   "horror/the-house-on-the-hill-vi": {
-   "title": "Ngôi Nhà · Tiếng Việt",
+   "title": "Ngôi nhà trên đồi · Tiếng Việt",
    "collection": "horror",
    "collectionName": "Horror Classics",
    "price": 5
   },
   "horror/the-house-on-the-hill-zh": {
-   "title": "那栋房子 · 中文",
+   "title": "山丘上的房子 · 中文",
    "collection": "horror",
    "collectionName": "Horror Classics",
    "price": 5
   },
   "horror/the-house-on-the-hill-ko": {
-   "title": "그 집 · 한국어",
+   "title": "언덕 위의 집 · 한국어",
    "collection": "horror",
    "collectionName": "Horror Classics",
    "price": 5
   },
   "horror/the-house-on-the-hill-ru": {
-   "title": "Дом · Русский",
+   "title": "Дом на холме · Русский",
    "collection": "horror",
    "collectionName": "Horror Classics",
    "price": 5
   },
   "horror/the-house-on-the-hill-ar": {
-   "title": "البيت على التلّ · العربية",
+   "title": "المنزل على التل · العربية",
    "collection": "horror",
    "collectionName": "Horror Classics",
    "price": 5
@@ -25663,55 +25663,55 @@
    "price": 5
   },
   "horror/the-hound-of-the-baskervilles-pt": {
-   "title": "O Cão · Português",
+   "title": "O cão dos Baskerville · Português",
    "collection": "horror",
    "collectionName": "Horror Classics",
    "price": 5
   },
   "horror/the-hound-of-the-baskervilles-es": {
-   "title": "El Sabueso · Español",
+   "title": "El sabueso de los Baskerville · Español",
    "collection": "horror",
    "collectionName": "Horror Classics",
    "price": 5
   },
   "horror/the-hound-of-the-baskervilles-fr": {
-   "title": "Le Chien · Français",
+   "title": "Le chien des Baskerville · Français",
    "collection": "horror",
    "collectionName": "Horror Classics",
    "price": 5
   },
   "horror/the-hound-of-the-baskervilles-fil": {
-   "title": "Ang Aso · Tagalog",
+   "title": "Ang aso ng mga Baskerville · Tagalog",
    "collection": "horror",
    "collectionName": "Horror Classics",
    "price": 5
   },
   "horror/the-hound-of-the-baskervilles-vi": {
-   "title": "Con Chó Săn · Tiếng Việt",
+   "title": "Con chó săn của dòng họ Baskerville · Tiếng Việt",
    "collection": "horror",
    "collectionName": "Horror Classics",
    "price": 5
   },
   "horror/the-hound-of-the-baskervilles-zh": {
-   "title": "巴斯克维尔的 · 中文",
+   "title": "巴斯克维尔的猎犬 · 中文",
    "collection": "horror",
    "collectionName": "Horror Classics",
    "price": 5
   },
   "horror/the-hound-of-the-baskervilles-ko": {
-   "title": "바스커빌가의 · 한국어",
+   "title": "바스커빌가의 개 · 한국어",
    "collection": "horror",
    "collectionName": "Horror Classics",
    "price": 5
   },
   "horror/the-hound-of-the-baskervilles-ru": {
-   "title": "Собака · Русский",
+   "title": "Собака Баскервилей · Русский",
    "collection": "horror",
    "collectionName": "Horror Classics",
    "price": 5
   },
   "horror/the-hound-of-the-baskervilles-ar": {
-   "title": "كلب · العربية",
+   "title": "كلب آل باسكرفيل · العربية",
    "collection": "horror",
    "collectionName": "Horror Classics",
    "price": 5
@@ -27241,55 +27241,55 @@
    "price": 5
   },
   "furry-friends/fur-real-pt": {
-   "title": "Falando sério? · Português",
+   "title": "Você tá falando sério? · Português",
    "collection": "furry-friends",
    "collectionName": "Furry Friends",
    "price": 5
   },
   "furry-friends/fur-real-es": {
-   "title": "En serio? · Español",
+   "title": "¿Lo dices en serio? · Español",
    "collection": "furry-friends",
    "collectionName": "Furry Friends",
    "price": 5
   },
   "furry-friends/fur-real-fr": {
-   "title": "Sérieux ? · Français",
+   "title": "Sérieusement ? · Français",
    "collection": "furry-friends",
    "collectionName": "Furry Friends",
    "price": 5
   },
   "furry-friends/fur-real-fil": {
-   "title": "Ka ba? · Tagalog",
+   "title": "Seryoso ka ba? · Tagalog",
    "collection": "furry-friends",
    "collectionName": "Furry Friends",
    "price": 5
   },
   "furry-friends/fur-real-vi": {
-   "title": "Không đó? · Tiếng Việt",
+   "title": "Thật không đó? · Tiếng Việt",
    "collection": "furry-friends",
    "collectionName": "Furry Friends",
    "price": 5
   },
   "furry-friends/fur-real-zh": {
-   "title": "认真的？ · 中文",
+   "title": "你是认真的吗？ · 中文",
    "collection": "furry-friends",
    "collectionName": "Furry Friends",
    "price": 5
   },
   "furry-friends/fur-real-ko": {
-   "title": "진짜로? · 한국어",
+   "title": "진심이야? · 한국어",
    "collection": "furry-friends",
    "collectionName": "Furry Friends",
    "price": 5
   },
   "furry-friends/fur-real-ru": {
-   "title": "Серьёзно? · Русский",
+   "title": "Ты серьёзно? · Русский",
    "collection": "furry-friends",
    "collectionName": "Furry Friends",
    "price": 5
   },
   "furry-friends/fur-real-ar": {
-   "title": "جاد؟ · العربية",
+   "title": "هل أنت جاد؟ · العربية",
    "collection": "furry-friends",
    "collectionName": "Furry Friends",
    "price": 5
@@ -27457,55 +27457,55 @@
    "price": 5
   },
   "furry-friends/fluent-in-husky-pt": {
-   "title": "Husky · Português",
+   "title": "Fluente em husky · Português",
    "collection": "furry-friends",
    "collectionName": "Furry Friends",
    "price": 5
   },
   "furry-friends/fluent-in-husky-es": {
-   "title": "Husky · Español",
+   "title": "Hablo husky · Español",
    "collection": "furry-friends",
    "collectionName": "Furry Friends",
    "price": 5
   },
   "furry-friends/fluent-in-husky-fr": {
-   "title": "Husky · Français",
+   "title": "Je parle husky couramment · Français",
    "collection": "furry-friends",
    "collectionName": "Furry Friends",
    "price": 5
   },
   "furry-friends/fluent-in-husky-fil": {
-   "title": "Husky · Tagalog",
+   "title": "Bihasa sa husky · Tagalog",
    "collection": "furry-friends",
    "collectionName": "Furry Friends",
    "price": 5
   },
   "furry-friends/fluent-in-husky-vi": {
-   "title": "Tiếng Husky · Tiếng Việt",
+   "title": "Thạo tiếng husky · Tiếng Việt",
    "collection": "furry-friends",
    "collectionName": "Furry Friends",
    "price": 5
   },
   "furry-friends/fluent-in-husky-zh": {
-   "title": "哈士奇语 · 中文",
+   "title": "精通哈士奇语 · 中文",
    "collection": "furry-friends",
    "collectionName": "Furry Friends",
    "price": 5
   },
   "furry-friends/fluent-in-husky-ko": {
-   "title": "허스키어 · 한국어",
+   "title": "허스키어 능통 · 한국어",
    "collection": "furry-friends",
    "collectionName": "Furry Friends",
    "price": 5
   },
   "furry-friends/fluent-in-husky-ru": {
-   "title": "По-Хаски · Русский",
+   "title": "Свободно говорю на хаски · Русский",
    "collection": "furry-friends",
    "collectionName": "Furry Friends",
    "price": 5
   },
   "furry-friends/fluent-in-husky-ar": {
-   "title": "لغة الهاسكي · العربية",
+   "title": "أتحدث لغة الهاسكي بطلاقة · العربية",
    "collection": "furry-friends",
    "collectionName": "Furry Friends",
    "price": 5
@@ -27673,55 +27673,55 @@
    "price": 5
   },
   "furry-friends/adopt-dont-shop-pt": {
-   "title": "Adote · Português",
+   "title": "Adote, não compre · Português",
    "collection": "furry-friends",
    "collectionName": "Furry Friends",
    "price": 5
   },
   "furry-friends/adopt-dont-shop-es": {
-   "title": "Adopta · Español",
+   "title": "Adopta, no compres · Español",
    "collection": "furry-friends",
    "collectionName": "Furry Friends",
    "price": 5
   },
   "furry-friends/adopt-dont-shop-fr": {
-   "title": "Adoptez · Français",
+   "title": "Adoptez, n'achetez pas · Français",
    "collection": "furry-friends",
    "collectionName": "Furry Friends",
    "price": 5
   },
   "furry-friends/adopt-dont-shop-fil": {
-   "title": "Ampunin · Tagalog",
+   "title": "Mag-ampon, huwag bumili · Tagalog",
    "collection": "furry-friends",
    "collectionName": "Furry Friends",
    "price": 5
   },
   "furry-friends/adopt-dont-shop-vi": {
-   "title": "Nhận Nuôi · Tiếng Việt",
+   "title": "Nhận nuôi, đừng mua · Tiếng Việt",
    "collection": "furry-friends",
    "collectionName": "Furry Friends",
    "price": 5
   },
   "furry-friends/adopt-dont-shop-zh": {
-   "title": "领养 · 中文",
+   "title": "领养代替购买 · 中文",
    "collection": "furry-friends",
    "collectionName": "Furry Friends",
    "price": 5
   },
   "furry-friends/adopt-dont-shop-ko": {
-   "title": "입양하세요 · 한국어",
+   "title": "사지 말고 입양하세요 · 한국어",
    "collection": "furry-friends",
    "collectionName": "Furry Friends",
    "price": 5
   },
   "furry-friends/adopt-dont-shop-ru": {
-   "title": "Приюти · Русский",
+   "title": "Не покупай — возьми из приюта · Русский",
    "collection": "furry-friends",
    "collectionName": "Furry Friends",
    "price": 5
   },
   "furry-friends/adopt-dont-shop-ar": {
-   "title": "تبنَّ · العربية",
+   "title": "تبنَّ ولا تشترِ · العربية",
    "collection": "furry-friends",
    "collectionName": "Furry Friends",
    "price": 5
@@ -27835,55 +27835,55 @@
    "price": 5
   },
   "furry-friends/good-luck-charm-pt": {
-   "title": "Amuleto da · Português",
+   "title": "Amuleto da sorte · Português",
    "collection": "furry-friends",
    "collectionName": "Furry Friends",
    "price": 5
   },
   "furry-friends/good-luck-charm-es": {
-   "title": "Amuleto de la · Español",
+   "title": "Amuleto de la suerte · Español",
    "collection": "furry-friends",
    "collectionName": "Furry Friends",
    "price": 5
   },
   "furry-friends/good-luck-charm-fr": {
-   "title": "Porte- · Français",
+   "title": "Porte-bonheur · Français",
    "collection": "furry-friends",
    "collectionName": "Furry Friends",
    "price": 5
   },
   "furry-friends/good-luck-charm-fil": {
-   "title": "Anting-anting ng · Tagalog",
+   "title": "Pampaswerte · Tagalog",
    "collection": "furry-friends",
    "collectionName": "Furry Friends",
    "price": 5
   },
   "furry-friends/good-luck-charm-vi": {
-   "title": "Bùa · Tiếng Việt",
+   "title": "Bùa may mắn · Tiếng Việt",
    "collection": "furry-friends",
    "collectionName": "Furry Friends",
    "price": 5
   },
   "furry-friends/good-luck-charm-zh": {
-   "title": "幸运 · 中文",
+   "title": "幸运符 · 中文",
    "collection": "furry-friends",
    "collectionName": "Furry Friends",
    "price": 5
   },
   "furry-friends/good-luck-charm-ko": {
-   "title": "행운의 · 한국어",
+   "title": "행운의 부적 · 한국어",
    "collection": "furry-friends",
    "collectionName": "Furry Friends",
    "price": 5
   },
   "furry-friends/good-luck-charm-ru": {
-   "title": "Талисман · Русский",
+   "title": "Талисман на удачу · Русский",
    "collection": "furry-friends",
    "collectionName": "Furry Friends",
    "price": 5
   },
   "furry-friends/good-luck-charm-ar": {
-   "title": "تميمة · العربية",
+   "title": "تميمة الحظ · العربية",
    "collection": "furry-friends",
    "collectionName": "Furry Friends",
    "price": 5
@@ -27943,55 +27943,55 @@
    "price": 5
   },
   "furry-friends/dachshund-pt": {
-   "title": "Dachshund · Português",
+   "title": "Resumindo a longa história · Português",
    "collection": "furry-friends",
    "collectionName": "Furry Friends",
    "price": 5
   },
   "furry-friends/dachshund-es": {
-   "title": "Dachshund · Español",
+   "title": "En pocas palabras · Español",
    "collection": "furry-friends",
    "collectionName": "Furry Friends",
    "price": 5
   },
   "furry-friends/dachshund-fr": {
-   "title": "Teckel · Français",
+   "title": "Pour faire court · Français",
    "collection": "furry-friends",
    "collectionName": "Furry Friends",
    "price": 5
   },
   "furry-friends/dachshund-fil": {
-   "title": "Dachshund · Tagalog",
+   "title": "Sa madaling salita · Tagalog",
    "collection": "furry-friends",
    "collectionName": "Furry Friends",
    "price": 5
   },
   "furry-friends/dachshund-vi": {
-   "title": "Chó lạp xưởng · Tiếng Việt",
+   "title": "Nói ngắn gọn · Tiếng Việt",
    "collection": "furry-friends",
    "collectionName": "Furry Friends",
    "price": 5
   },
   "furry-friends/dachshund-zh": {
-   "title": "腊肠犬 · 中文",
+   "title": "长话短说 · 中文",
    "collection": "furry-friends",
    "collectionName": "Furry Friends",
    "price": 5
   },
   "furry-friends/dachshund-ko": {
-   "title": "닥스훈트 · 한국어",
+   "title": "간단히 말해서 · 한국어",
    "collection": "furry-friends",
    "collectionName": "Furry Friends",
    "price": 5
   },
   "furry-friends/dachshund-ru": {
-   "title": "Такса · Русский",
+   "title": "Короче говоря · Русский",
    "collection": "furry-friends",
    "collectionName": "Furry Friends",
    "price": 5
   },
   "furry-friends/dachshund-ar": {
-   "title": "داشهند · العربية",
+   "title": "باختصار · العربية",
    "collection": "furry-friends",
    "collectionName": "Furry Friends",
    "price": 5
@@ -28213,55 +28213,55 @@
    "price": 5
   },
   "furry-friends/wipe-your-paws-pt": {
-   "title": "Patas · Português",
+   "title": "Limpe as patas · Português",
    "collection": "furry-friends",
    "collectionName": "Furry Friends",
    "price": 5
   },
   "furry-friends/wipe-your-paws-es": {
-   "title": "Patas · Español",
+   "title": "Límpiate las patas · Español",
    "collection": "furry-friends",
    "collectionName": "Furry Friends",
    "price": 5
   },
   "furry-friends/wipe-your-paws-fr": {
-   "title": "Pattes · Français",
+   "title": "Essuie tes pattes · Français",
    "collection": "furry-friends",
    "collectionName": "Furry Friends",
    "price": 5
   },
   "furry-friends/wipe-your-paws-fil": {
-   "title": "Paa · Tagalog",
+   "title": "Punasan ang paa · Tagalog",
    "collection": "furry-friends",
    "collectionName": "Furry Friends",
    "price": 5
   },
   "furry-friends/wipe-your-paws-vi": {
-   "title": "Chân Nhé · Tiếng Việt",
+   "title": "Lau chân nhé · Tiếng Việt",
    "collection": "furry-friends",
    "collectionName": "Furry Friends",
    "price": 5
   },
   "furry-friends/wipe-your-paws-zh": {
-   "title": "爪子 · 中文",
+   "title": "请擦擦爪子 · 中文",
    "collection": "furry-friends",
    "collectionName": "Furry Friends",
    "price": 5
   },
   "furry-friends/wipe-your-paws-ko": {
-   "title": "닦아 주세요 · 한국어",
+   "title": "발 닦고 들어와요 · 한국어",
    "collection": "furry-friends",
    "collectionName": "Furry Friends",
    "price": 5
   },
   "furry-friends/wipe-your-paws-ru": {
-   "title": "Лапы · Русский",
+   "title": "Вытри лапы · Русский",
    "collection": "furry-friends",
    "collectionName": "Furry Friends",
    "price": 5
   },
   "furry-friends/wipe-your-paws-ar": {
-   "title": "كفوفك · العربية",
+   "title": "امسح كفوفك · العربية",
    "collection": "furry-friends",
    "collectionName": "Furry Friends",
    "price": 5
@@ -29251,109 +29251,109 @@
    "price": 5
   },
   "kitchen-words/kitchen-closed-pt": {
-   "title": "Cozinha Fechada · Português",
+   "title": "Cozinha fechada: esta mulher já deu · Português",
    "collection": "kitchen-words",
    "collectionName": "Kitchen Words",
    "price": 5
   },
   "kitchen-words/kitchen-closed-es": {
-   "title": "Cocina Cerrada · Español",
+   "title": "Cocina cerrada: esta chica ya se cansó · Español",
    "collection": "kitchen-words",
    "collectionName": "Kitchen Words",
    "price": 5
   },
   "kitchen-words/kitchen-closed-fr": {
-   "title": "Cuisine Fermée · Français",
+   "title": "Cuisine fermée, la cheffe a rendu son tablier · Français",
    "collection": "kitchen-words",
    "collectionName": "Kitchen Words",
    "price": 5
   },
   "kitchen-words/kitchen-closed-fil": {
-   "title": "Kusina Sarado · Tagalog",
+   "title": "Sarado ang kusina, pagod na ako · Tagalog",
    "collection": "kitchen-words",
    "collectionName": "Kitchen Words",
    "price": 5
   },
   "kitchen-words/kitchen-closed-vi": {
-   "title": "Bếp Đóng Cửa · Tiếng Việt",
+   "title": "Bếp đóng cửa, chị đây mệt rồi · Tiếng Việt",
    "collection": "kitchen-words",
    "collectionName": "Kitchen Words",
    "price": 5
   },
   "kitchen-words/kitchen-closed-zh": {
-   "title": "厨房打烊 · 中文",
+   "title": "厨房关门，本姑娘不干了 · 中文",
    "collection": "kitchen-words",
    "collectionName": "Kitchen Words",
    "price": 5
   },
   "kitchen-words/kitchen-closed-ko": {
-   "title": "주방 마감 · 한국어",
+   "title": "주방 마감, 오늘은 끝 · 한국어",
    "collection": "kitchen-words",
    "collectionName": "Kitchen Words",
    "price": 5
   },
   "kitchen-words/kitchen-closed-ru": {
-   "title": "Кухня Закрыта · Русский",
+   "title": "Кухня закрыта, хозяйка устала · Русский",
    "collection": "kitchen-words",
    "collectionName": "Kitchen Words",
    "price": 5
   },
   "kitchen-words/kitchen-closed-ar": {
-   "title": "المطبخ مغلق · العربية",
+   "title": "المطبخ مغلق، لقد تعبت · العربية",
    "collection": "kitchen-words",
    "collectionName": "Kitchen Words",
    "price": 5
   },
   "kitchen-words/but-first-coffee-pt": {
-   "title": "Café · Português",
+   "title": "Mas antes, café · Português",
    "collection": "kitchen-words",
    "collectionName": "Kitchen Words",
    "price": 5
   },
   "kitchen-words/but-first-coffee-es": {
-   "title": "Café · Español",
+   "title": "Pero primero, café · Español",
    "collection": "kitchen-words",
    "collectionName": "Kitchen Words",
    "price": 5
   },
   "kitchen-words/but-first-coffee-fr": {
-   "title": "Café · Français",
+   "title": "Mais d'abord, un café · Français",
    "collection": "kitchen-words",
    "collectionName": "Kitchen Words",
    "price": 5
   },
   "kitchen-words/but-first-coffee-fil": {
-   "title": "Kape · Tagalog",
+   "title": "Pero kape muna · Tagalog",
    "collection": "kitchen-words",
    "collectionName": "Kitchen Words",
    "price": 5
   },
   "kitchen-words/but-first-coffee-vi": {
-   "title": "Cà Phê · Tiếng Việt",
+   "title": "Nhưng trước tiên, cà phê · Tiếng Việt",
    "collection": "kitchen-words",
    "collectionName": "Kitchen Words",
    "price": 5
   },
   "kitchen-words/but-first-coffee-zh": {
-   "title": "咖啡 · 中文",
+   "title": "先来杯咖啡 · 中文",
    "collection": "kitchen-words",
    "collectionName": "Kitchen Words",
    "price": 5
   },
   "kitchen-words/but-first-coffee-ko": {
-   "title": "커피부터 · 한국어",
+   "title": "일단 커피부터 · 한국어",
    "collection": "kitchen-words",
    "collectionName": "Kitchen Words",
    "price": 5
   },
   "kitchen-words/but-first-coffee-ru": {
-   "title": "Кофе · Русский",
+   "title": "Но сначала кофе · Русский",
    "collection": "kitchen-words",
    "collectionName": "Kitchen Words",
    "price": 5
   },
   "kitchen-words/but-first-coffee-ar": {
-   "title": "القهوة · العربية",
+   "title": "لكن القهوة أولًا · العربية",
    "collection": "kitchen-words",
    "collectionName": "Kitchen Words",
    "price": 5
@@ -29413,109 +29413,109 @@
    "price": 5
   },
   "kitchen-words/brunch-squad-pt": {
-   "title": "Turma do · Português",
+   "title": "Turma do brunch · Português",
    "collection": "kitchen-words",
    "collectionName": "Kitchen Words",
    "price": 5
   },
   "kitchen-words/brunch-squad-es": {
-   "title": "Equipo de · Español",
+   "title": "Equipo de brunch · Español",
    "collection": "kitchen-words",
    "collectionName": "Kitchen Words",
    "price": 5
   },
   "kitchen-words/brunch-squad-fr": {
-   "title": "La Team · Français",
+   "title": "La team brunch · Français",
    "collection": "kitchen-words",
    "collectionName": "Kitchen Words",
    "price": 5
   },
   "kitchen-words/brunch-squad-fil": {
-   "title": "Barkada · Tagalog",
+   "title": "Brunch squad · Tagalog",
    "collection": "kitchen-words",
    "collectionName": "Kitchen Words",
    "price": 5
   },
   "kitchen-words/brunch-squad-vi": {
-   "title": "Hội · Tiếng Việt",
+   "title": "Hội brunch · Tiếng Việt",
    "collection": "kitchen-words",
    "collectionName": "Kitchen Words",
    "price": 5
   },
   "kitchen-words/brunch-squad-zh": {
-   "title": "早午餐 · 中文",
+   "title": "早午餐小队 · 中文",
    "collection": "kitchen-words",
    "collectionName": "Kitchen Words",
    "price": 5
   },
   "kitchen-words/brunch-squad-ko": {
-   "title": "브런치 · 한국어",
+   "title": "브런치 크루 · 한국어",
    "collection": "kitchen-words",
    "collectionName": "Kitchen Words",
    "price": 5
   },
   "kitchen-words/brunch-squad-ru": {
-   "title": "Бранч- · Русский",
+   "title": "Бранч-команда · Русский",
    "collection": "kitchen-words",
    "collectionName": "Kitchen Words",
    "price": 5
   },
   "kitchen-words/brunch-squad-ar": {
-   "title": "فريق · العربية",
+   "title": "فريق البرانش · العربية",
    "collection": "kitchen-words",
    "collectionName": "Kitchen Words",
    "price": 5
   },
   "kitchen-words/heart-of-the-home-pt": {
-   "title": "Coração · Português",
+   "title": "A cozinha é o coração da casa · Português",
    "collection": "kitchen-words",
    "collectionName": "Kitchen Words",
    "price": 5
   },
   "kitchen-words/heart-of-the-home-es": {
-   "title": "Corazón · Español",
+   "title": "La cocina es el corazón del hogar · Español",
    "collection": "kitchen-words",
    "collectionName": "Kitchen Words",
    "price": 5
   },
   "kitchen-words/heart-of-the-home-fr": {
-   "title": "Cœur · Français",
+   "title": "La cuisine est le cœur de la maison · Français",
    "collection": "kitchen-words",
    "collectionName": "Kitchen Words",
    "price": 5
   },
   "kitchen-words/heart-of-the-home-fil": {
-   "title": "Puso · Tagalog",
+   "title": "Ang kusina ang puso ng tahanan · Tagalog",
    "collection": "kitchen-words",
    "collectionName": "Kitchen Words",
    "price": 5
   },
   "kitchen-words/heart-of-the-home-vi": {
-   "title": "Trái Tim · Tiếng Việt",
+   "title": "Bếp là trái tim của ngôi nhà · Tiếng Việt",
    "collection": "kitchen-words",
    "collectionName": "Kitchen Words",
    "price": 5
   },
   "kitchen-words/heart-of-the-home-zh": {
-   "title": "家的 · 中文",
+   "title": "厨房是家的心脏 · 中文",
    "collection": "kitchen-words",
    "collectionName": "Kitchen Words",
    "price": 5
   },
   "kitchen-words/heart-of-the-home-ko": {
-   "title": "집의 · 한국어",
+   "title": "부엌은 집의 심장 · 한국어",
    "collection": "kitchen-words",
    "collectionName": "Kitchen Words",
    "price": 5
   },
   "kitchen-words/heart-of-the-home-ru": {
-   "title": "Сердце · Русский",
+   "title": "Кухня — сердце дома · Русский",
    "collection": "kitchen-words",
    "collectionName": "Kitchen Words",
    "price": 5
   },
   "kitchen-words/heart-of-the-home-ar": {
-   "title": "قلب · العربية",
+   "title": "المطبخ قلب البيت · العربية",
    "collection": "kitchen-words",
    "collectionName": "Kitchen Words",
    "price": 5
@@ -29791,217 +29791,217 @@
    "price": 5
   },
   "kitchen-words/sorry-for-what-i-said-when-i-was-hungry-pt": {
-   "title": "Com Fome · Português",
+   "title": "Desculpa o que eu disse quando estava com fome · Português",
    "collection": "kitchen-words",
    "collectionName": "Kitchen Words",
    "price": 5
   },
   "kitchen-words/sorry-for-what-i-said-when-i-was-hungry-es": {
-   "title": "Hambre · Español",
+   "title": "Perdón por lo que dije cuando tenía hambre · Español",
    "collection": "kitchen-words",
    "collectionName": "Kitchen Words",
    "price": 5
   },
   "kitchen-words/sorry-for-what-i-said-when-i-was-hungry-fr": {
-   "title": "Faim · Français",
+   "title": "Désolé pour ce que j'ai dit quand j'avais faim · Français",
    "collection": "kitchen-words",
    "collectionName": "Kitchen Words",
    "price": 5
   },
   "kitchen-words/sorry-for-what-i-said-when-i-was-hungry-fil": {
-   "title": "Gutom · Tagalog",
+   "title": "Pasensya sa nasabi ko noong gutom ako · Tagalog",
    "collection": "kitchen-words",
    "collectionName": "Kitchen Words",
    "price": 5
   },
   "kitchen-words/sorry-for-what-i-said-when-i-was-hungry-vi": {
-   "title": "Đói · Tiếng Việt",
+   "title": "Xin lỗi vì những gì tôi nói lúc đói · Tiếng Việt",
    "collection": "kitchen-words",
    "collectionName": "Kitchen Words",
    "price": 5
   },
   "kitchen-words/sorry-for-what-i-said-when-i-was-hungry-zh": {
-   "title": "太饿了 · 中文",
+   "title": "抱歉我饿的时候说了那些话 · 中文",
    "collection": "kitchen-words",
    "collectionName": "Kitchen Words",
    "price": 5
   },
   "kitchen-words/sorry-for-what-i-said-when-i-was-hungry-ko": {
-   "title": "배고파서 · 한국어",
+   "title": "배고플 때 한 말은 미안해 · 한국어",
    "collection": "kitchen-words",
    "collectionName": "Kitchen Words",
    "price": 5
   },
   "kitchen-words/sorry-for-what-i-said-when-i-was-hungry-ru": {
-   "title": "Голоден · Русский",
+   "title": "Прости за то, что я сказал голодным · Русский",
    "collection": "kitchen-words",
    "collectionName": "Kitchen Words",
    "price": 5
   },
   "kitchen-words/sorry-for-what-i-said-when-i-was-hungry-ar": {
-   "title": "جائعًا · العربية",
+   "title": "آسف على ما قلته وأنا جائع · العربية",
    "collection": "kitchen-words",
    "collectionName": "Kitchen Words",
    "price": 5
   },
   "kitchen-words/coffee-and-kindness-pt": {
-   "title": "Gentileza · Português",
+   "title": "Café e gentileza · Português",
    "collection": "kitchen-words",
    "collectionName": "Kitchen Words",
    "price": 5
   },
   "kitchen-words/coffee-and-kindness-es": {
-   "title": "Amabilidad · Español",
+   "title": "Café y amabilidad · Español",
    "collection": "kitchen-words",
    "collectionName": "Kitchen Words",
    "price": 5
   },
   "kitchen-words/coffee-and-kindness-fr": {
-   "title": "Gentillesse · Français",
+   "title": "Café et gentillesse · Français",
    "collection": "kitchen-words",
    "collectionName": "Kitchen Words",
    "price": 5
   },
   "kitchen-words/coffee-and-kindness-fil": {
-   "title": "Kabaitan · Tagalog",
+   "title": "Kape at kabaitan · Tagalog",
    "collection": "kitchen-words",
    "collectionName": "Kitchen Words",
    "price": 5
   },
   "kitchen-words/coffee-and-kindness-vi": {
-   "title": "Lòng Tốt · Tiếng Việt",
+   "title": "Cà phê và lòng tốt · Tiếng Việt",
    "collection": "kitchen-words",
    "collectionName": "Kitchen Words",
    "price": 5
   },
   "kitchen-words/coffee-and-kindness-zh": {
-   "title": "善意 · 中文",
+   "title": "咖啡与善意 · 中文",
    "collection": "kitchen-words",
    "collectionName": "Kitchen Words",
    "price": 5
   },
   "kitchen-words/coffee-and-kindness-ko": {
-   "title": "친절 · 한국어",
+   "title": "커피와 친절 · 한국어",
    "collection": "kitchen-words",
    "collectionName": "Kitchen Words",
    "price": 5
   },
   "kitchen-words/coffee-and-kindness-ru": {
-   "title": "Доброта · Русский",
+   "title": "Кофе и доброта · Русский",
    "collection": "kitchen-words",
    "collectionName": "Kitchen Words",
    "price": 5
   },
   "kitchen-words/coffee-and-kindness-ar": {
-   "title": "لطف · العربية",
+   "title": "القهوة واللطف · العربية",
    "collection": "kitchen-words",
    "collectionName": "Kitchen Words",
    "price": 5
   },
   "kitchen-words/good-food-good-mood-pt": {
-   "title": "Comida Boa · Português",
+   "title": "Comida boa, bom humor · Português",
    "collection": "kitchen-words",
    "collectionName": "Kitchen Words",
    "price": 5
   },
   "kitchen-words/good-food-good-mood-es": {
-   "title": "Buena Comida · Español",
+   "title": "Buena comida, buen humor · Español",
    "collection": "kitchen-words",
    "collectionName": "Kitchen Words",
    "price": 5
   },
   "kitchen-words/good-food-good-mood-fr": {
-   "title": "Bonne Bouffe · Français",
+   "title": "Bonne cuisine, bonne humeur · Français",
    "collection": "kitchen-words",
    "collectionName": "Kitchen Words",
    "price": 5
   },
   "kitchen-words/good-food-good-mood-fil": {
-   "title": "Masarap Na Pagkain · Tagalog",
+   "title": "Masarap na pagkain, masayang loob · Tagalog",
    "collection": "kitchen-words",
    "collectionName": "Kitchen Words",
    "price": 5
   },
   "kitchen-words/good-food-good-mood-vi": {
-   "title": "Đồ Ăn Ngon · Tiếng Việt",
+   "title": "Đồ ăn ngon, tâm trạng vui · Tiếng Việt",
    "collection": "kitchen-words",
    "collectionName": "Kitchen Words",
    "price": 5
   },
   "kitchen-words/good-food-good-mood-zh": {
-   "title": "好食物 · 中文",
+   "title": "好食物，好心情 · 中文",
    "collection": "kitchen-words",
    "collectionName": "Kitchen Words",
    "price": 5
   },
   "kitchen-words/good-food-good-mood-ko": {
-   "title": "좋은 음식 · 한국어",
+   "title": "좋은 음식, 좋은 기분 · 한국어",
    "collection": "kitchen-words",
    "collectionName": "Kitchen Words",
    "price": 5
   },
   "kitchen-words/good-food-good-mood-ru": {
-   "title": "Хорошая Еда · Русский",
+   "title": "Вкусная еда — хорошее настроение · Русский",
    "collection": "kitchen-words",
    "collectionName": "Kitchen Words",
    "price": 5
   },
   "kitchen-words/good-food-good-mood-ar": {
-   "title": "طعام جيد · العربية",
+   "title": "طعام طيب، مزاج طيب · العربية",
    "collection": "kitchen-words",
    "collectionName": "Kitchen Words",
    "price": 5
   },
   "kitchen-words/farmhouse-kitchen-pt": {
-   "title": "Cozinha · Português",
+   "title": "Cozinha da fazenda · Português",
    "collection": "kitchen-words",
    "collectionName": "Kitchen Words",
    "price": 5
   },
   "kitchen-words/farmhouse-kitchen-es": {
-   "title": "Cocina · Español",
+   "title": "Cocina de campo · Español",
    "collection": "kitchen-words",
    "collectionName": "Kitchen Words",
    "price": 5
   },
   "kitchen-words/farmhouse-kitchen-fr": {
-   "title": "Cuisine · Français",
+   "title": "Cuisine de ferme · Français",
    "collection": "kitchen-words",
    "collectionName": "Kitchen Words",
    "price": 5
   },
   "kitchen-words/farmhouse-kitchen-fil": {
-   "title": "Kusina · Tagalog",
+   "title": "Kusina sa bukid · Tagalog",
    "collection": "kitchen-words",
    "collectionName": "Kitchen Words",
    "price": 5
   },
   "kitchen-words/farmhouse-kitchen-vi": {
-   "title": "Bếp · Tiếng Việt",
+   "title": "Bếp nông trại · Tiếng Việt",
    "collection": "kitchen-words",
    "collectionName": "Kitchen Words",
    "price": 5
   },
   "kitchen-words/farmhouse-kitchen-zh": {
-   "title": "厨房 · 中文",
+   "title": "农舍厨房 · 中文",
    "collection": "kitchen-words",
    "collectionName": "Kitchen Words",
    "price": 5
   },
   "kitchen-words/farmhouse-kitchen-ko": {
-   "title": "주방 · 한국어",
+   "title": "농가 주방 · 한국어",
    "collection": "kitchen-words",
    "collectionName": "Kitchen Words",
    "price": 5
   },
   "kitchen-words/farmhouse-kitchen-ru": {
-   "title": "Кухня · Русский",
+   "title": "Деревенская кухня · Русский",
    "collection": "kitchen-words",
    "collectionName": "Kitchen Words",
    "price": 5
   },
   "kitchen-words/farmhouse-kitchen-ar": {
-   "title": "المطبخ · العربية",
+   "title": "مطبخ المزرعة · العربية",
    "collection": "kitchen-words",
    "collectionName": "Kitchen Words",
    "price": 5
@@ -30115,109 +30115,109 @@
    "price": 5
   },
   "kitchen-words/best-thing-since-sliced-bread-pt": {
-   "title": "O Pão · Português",
+   "title": "A melhor coisa desde o pão fatiado · Português",
    "collection": "kitchen-words",
    "collectionName": "Kitchen Words",
    "price": 5
   },
   "kitchen-words/best-thing-since-sliced-bread-es": {
-   "title": "El Pan · Español",
+   "title": "Lo mejor desde el pan de molde · Español",
    "collection": "kitchen-words",
    "collectionName": "Kitchen Words",
    "price": 5
   },
   "kitchen-words/best-thing-since-sliced-bread-fr": {
-   "title": "Le Pain · Français",
+   "title": "La meilleure invention depuis le pain tranché · Français",
    "collection": "kitchen-words",
    "collectionName": "Kitchen Words",
    "price": 5
   },
   "kitchen-words/best-thing-since-sliced-bread-fil": {
-   "title": "Hiwang · Tagalog",
+   "title": "Pinakamagandang bagay mula nang hiniwang tinapay · Tagalog",
    "collection": "kitchen-words",
    "collectionName": "Kitchen Words",
    "price": 5
   },
   "kitchen-words/best-thing-since-sliced-bread-vi": {
-   "title": "Bánh Mì · Tiếng Việt",
+   "title": "Điều tuyệt nhất từ khi có bánh mì cắt lát · Tiếng Việt",
    "collection": "kitchen-words",
    "collectionName": "Kitchen Words",
    "price": 5
   },
   "kitchen-words/best-thing-since-sliced-bread-zh": {
-   "title": "最棒的 · 中文",
+   "title": "自切片面包以来最棒的东西 · 中文",
    "collection": "kitchen-words",
    "collectionName": "Kitchen Words",
    "price": 5
   },
   "kitchen-words/best-thing-since-sliced-bread-ko": {
-   "title": "최고의 · 한국어",
+   "title": "식빵 이후 최고의 발명 · 한국어",
    "collection": "kitchen-words",
    "collectionName": "Kitchen Words",
    "price": 5
   },
   "kitchen-words/best-thing-since-sliced-bread-ru": {
-   "title": "Нарезанного · Русский",
+   "title": "Лучшее со времён нарезного хлеба · Русский",
    "collection": "kitchen-words",
    "collectionName": "Kitchen Words",
    "price": 5
   },
   "kitchen-words/best-thing-since-sliced-bread-ar": {
-   "title": "الخبز · العربية",
+   "title": "أفضل شيء منذ الخبز المقطّع · العربية",
    "collection": "kitchen-words",
    "collectionName": "Kitchen Words",
    "price": 5
   },
   "kitchen-words/youre-my-butter-half-pt": {
-   "title": "CARA metade · Português",
+   "title": "Você é minha cara-metade · Português",
    "collection": "kitchen-words",
    "collectionName": "Kitchen Words",
    "price": 5
   },
   "kitchen-words/youre-my-butter-half-es": {
-   "title": "MEDIA naranja · Español",
+   "title": "Eres mi media naranja · Español",
    "collection": "kitchen-words",
    "collectionName": "Kitchen Words",
    "price": 5
   },
   "kitchen-words/youre-my-butter-half-fr": {
-   "title": "MOITIÉ beurrée · Français",
+   "title": "Tu es ma moitié · Français",
    "collection": "kitchen-words",
    "collectionName": "Kitchen Words",
    "price": 5
   },
   "kitchen-words/youre-my-butter-half-fil": {
-   "title": "KABIYAK ng puso · Tagalog",
+   "title": "Ikaw ang aking kalahati · Tagalog",
    "collection": "kitchen-words",
    "collectionName": "Kitchen Words",
    "price": 5
   },
   "kitchen-words/youre-my-butter-half-vi": {
-   "title": "NỬA kia · Tiếng Việt",
+   "title": "Em là một nửa của anh · Tiếng Việt",
    "collection": "kitchen-words",
    "collectionName": "Kitchen Words",
    "price": 5
   },
   "kitchen-words/youre-my-butter-half-zh": {
-   "title": "另一半 · 中文",
+   "title": "你是我的另一半 · 中文",
    "collection": "kitchen-words",
    "collectionName": "Kitchen Words",
    "price": 5
   },
   "kitchen-words/youre-my-butter-half-ko": {
-   "title": "반쪽 이야 · 한국어",
+   "title": "너는 나의 반쪽 · 한국어",
    "collection": "kitchen-words",
    "collectionName": "Kitchen Words",
    "price": 5
   },
   "kitchen-words/youre-my-butter-half-ru": {
-   "title": "ВТОРАЯ половинка · Русский",
+   "title": "Ты моя половинка · Русский",
    "collection": "kitchen-words",
    "collectionName": "Kitchen Words",
    "price": 5
   },
   "kitchen-words/youre-my-butter-half-ar": {
-   "title": "نصفي الآخر · العربية",
+   "title": "أنت نصفي الآخر · العربية",
    "collection": "kitchen-words",
    "collectionName": "Kitchen Words",
    "price": 5
@@ -30385,55 +30385,55 @@
    "price": 5
   },
   "kitchen-words/eat-drink-and-be-cozy-pt": {
-   "title": "& Fique À Vontade · Português",
+   "title": "Coma, beba e fique à vontade · Português",
    "collection": "kitchen-words",
    "collectionName": "Kitchen Words",
    "price": 5
   },
   "kitchen-words/eat-drink-and-be-cozy-es": {
-   "title": "& Ponte Cómodo · Español",
+   "title": "Come, bebe y ponte cómodo · Español",
    "collection": "kitchen-words",
    "collectionName": "Kitchen Words",
    "price": 5
   },
   "kitchen-words/eat-drink-and-be-cozy-fr": {
-   "title": "& Sois Bien · Français",
+   "title": "Mange, bois et sois bien · Français",
    "collection": "kitchen-words",
    "collectionName": "Kitchen Words",
    "price": 5
   },
   "kitchen-words/eat-drink-and-be-cozy-fil": {
-   "title": "& Maginhawa · Tagalog",
+   "title": "Kumain, uminom at magpaginhawa · Tagalog",
    "collection": "kitchen-words",
    "collectionName": "Kitchen Words",
    "price": 5
   },
   "kitchen-words/eat-drink-and-be-cozy-vi": {
-   "title": "& Thật Ấm Cúng · Tiếng Việt",
+   "title": "Ăn, uống và thật ấm áp · Tiếng Việt",
    "collection": "kitchen-words",
    "collectionName": "Kitchen Words",
    "price": 5
   },
   "kitchen-words/eat-drink-and-be-cozy-zh": {
-   "title": "& 舒舒服服 · 中文",
+   "title": "吃吧，喝吧，舒舒服服 · 中文",
    "collection": "kitchen-words",
    "collectionName": "Kitchen Words",
    "price": 5
   },
   "kitchen-words/eat-drink-and-be-cozy-ko": {
-   "title": "& 포근하게 · 한국어",
+   "title": "먹고 마시고 편히 쉬어요 · 한국어",
    "collection": "kitchen-words",
    "collectionName": "Kitchen Words",
    "price": 5
   },
   "kitchen-words/eat-drink-and-be-cozy-ru": {
-   "title": "& Грейся · Русский",
+   "title": "Ешь, пей и отдыхай · Русский",
    "collection": "kitchen-words",
    "collectionName": "Kitchen Words",
    "price": 5
   },
   "kitchen-words/eat-drink-and-be-cozy-ar": {
-   "title": "واستمتع بالدفء · العربية",
+   "title": "كُل واشرب واستمتع بالدفء · العربية",
    "collection": "kitchen-words",
    "collectionName": "Kitchen Words",
    "price": 5
@@ -30493,55 +30493,55 @@
    "price": 5
   },
   "kitchen-words/home-sweet-home-pt": {
-   "title": "Lar · Português",
+   "title": "Lar, doce lar · Português",
    "collection": "kitchen-words",
    "collectionName": "Kitchen Words",
    "price": 5
   },
   "kitchen-words/home-sweet-home-es": {
-   "title": "Hogar · Español",
+   "title": "Hogar, dulce hogar · Español",
    "collection": "kitchen-words",
    "collectionName": "Kitchen Words",
    "price": 5
   },
   "kitchen-words/home-sweet-home-fr": {
-   "title": "Maison · Français",
+   "title": "Foyer, doux foyer · Français",
    "collection": "kitchen-words",
    "collectionName": "Kitchen Words",
    "price": 5
   },
   "kitchen-words/home-sweet-home-fil": {
-   "title": "Tahanan · Tagalog",
+   "title": "Tahanan, matamis na tahanan · Tagalog",
    "collection": "kitchen-words",
    "collectionName": "Kitchen Words",
    "price": 5
   },
   "kitchen-words/home-sweet-home-vi": {
-   "title": "Mái Ấm · Tiếng Việt",
+   "title": "Tổ ấm thân yêu · Tiếng Việt",
    "collection": "kitchen-words",
    "collectionName": "Kitchen Words",
    "price": 5
   },
   "kitchen-words/home-sweet-home-zh": {
-   "title": "甜蜜 · 中文",
+   "title": "甜蜜的家 · 中文",
    "collection": "kitchen-words",
    "collectionName": "Kitchen Words",
    "price": 5
   },
   "kitchen-words/home-sweet-home-ko": {
-   "title": "즐거운 · 한국어",
+   "title": "즐거운 나의 집 · 한국어",
    "collection": "kitchen-words",
    "collectionName": "Kitchen Words",
    "price": 5
   },
   "kitchen-words/home-sweet-home-ru": {
-   "title": "Дом · Русский",
+   "title": "Дом, милый дом · Русский",
    "collection": "kitchen-words",
    "collectionName": "Kitchen Words",
    "price": 5
   },
   "kitchen-words/home-sweet-home-ar": {
-   "title": "يا · العربية",
+   "title": "بيتي الحبيب · العربية",
    "collection": "kitchen-words",
    "collectionName": "Kitchen Words",
    "price": 5
@@ -31123,55 +31123,55 @@
    "price": 5
   },
   "americana/drive-in-tonight-pt": {
-   "title": "Drive-In · Português",
+   "title": "Cinema drive-in hoje · Português",
    "collection": "americana",
    "collectionName": "Americana",
    "price": 5
   },
   "americana/drive-in-tonight-es": {
-   "title": "Autocinema · Español",
+   "title": "Autocinema esta noche · Español",
    "collection": "americana",
    "collectionName": "Americana",
    "price": 5
   },
   "americana/drive-in-tonight-fr": {
-   "title": "Ciné-parc · Français",
+   "title": "Ciné-parc ce soir · Français",
    "collection": "americana",
    "collectionName": "Americana",
    "price": 5
   },
   "americana/drive-in-tonight-fil": {
-   "title": "Drive-In · Tagalog",
+   "title": "Drive-in ngayong gabi · Tagalog",
    "collection": "americana",
    "collectionName": "Americana",
    "price": 5
   },
   "americana/drive-in-tonight-vi": {
-   "title": "Rạp ô tô · Tiếng Việt",
+   "title": "Rạp chiếu ngoài trời tối nay · Tiếng Việt",
    "collection": "americana",
    "collectionName": "Americana",
    "price": 5
   },
   "americana/drive-in-tonight-zh": {
-   "title": "汽车影院 · 中文",
+   "title": "今晚汽车影院 · 中文",
    "collection": "americana",
    "collectionName": "Americana",
    "price": 5
   },
   "americana/drive-in-tonight-ko": {
-   "title": "자동차 극장 · 한국어",
+   "title": "오늘 밤 자동차 극장 · 한국어",
    "collection": "americana",
    "collectionName": "Americana",
    "price": 5
   },
   "americana/drive-in-tonight-ru": {
-   "title": "Автокино · Русский",
+   "title": "Автокино сегодня · Русский",
    "collection": "americana",
    "collectionName": "Americana",
    "price": 5
   },
   "americana/drive-in-tonight-ar": {
-   "title": "سينما السيارات · العربية",
+   "title": "سينما السيارات الليلة · العربية",
    "collection": "americana",
    "collectionName": "Americana",
    "price": 5
@@ -31501,55 +31501,55 @@
    "price": 5
   },
   "americana/take-me-out-to-the-ball-game-pt": {
-   "title": "Jogo · Português",
+   "title": "Me leva pro jogo de beisebol · Português",
    "collection": "americana",
    "collectionName": "Americana",
    "price": 5
   },
   "americana/take-me-out-to-the-ball-game-es": {
-   "title": "Partido · Español",
+   "title": "Llévame al partido de béisbol · Español",
    "collection": "americana",
    "collectionName": "Americana",
    "price": 5
   },
   "americana/take-me-out-to-the-ball-game-fr": {
-   "title": "Match · Français",
+   "title": "Emmène-moi au match de baseball · Français",
    "collection": "americana",
    "collectionName": "Americana",
    "price": 5
   },
   "americana/take-me-out-to-the-ball-game-fil": {
-   "title": "Laro · Tagalog",
+   "title": "Isama mo ako sa laro ng baseball · Tagalog",
    "collection": "americana",
    "collectionName": "Americana",
    "price": 5
   },
   "americana/take-me-out-to-the-ball-game-vi": {
-   "title": "Trận Bóng · Tiếng Việt",
+   "title": "Đưa tôi đi xem bóng chày · Tiếng Việt",
    "collection": "americana",
    "collectionName": "Americana",
    "price": 5
   },
   "americana/take-me-out-to-the-ball-game-zh": {
-   "title": "看球赛 · 中文",
+   "title": "带我去看棒球赛 · 中文",
    "collection": "americana",
    "collectionName": "Americana",
    "price": 5
   },
   "americana/take-me-out-to-the-ball-game-ko": {
-   "title": "야구장에 · 한국어",
+   "title": "야구장에 데려가 줘 · 한국어",
    "collection": "americana",
    "collectionName": "Americana",
    "price": 5
   },
   "americana/take-me-out-to-the-ball-game-ru": {
-   "title": "Бейсбол · Русский",
+   "title": "Своди меня на бейсбол · Русский",
    "collection": "americana",
    "collectionName": "Americana",
    "price": 5
   },
   "americana/take-me-out-to-the-ball-game-ar": {
-   "title": "المباراة · العربية",
+   "title": "خذني إلى مباراة البيسبول · العربية",
    "collection": "americana",
    "collectionName": "Americana",
    "price": 5
@@ -31825,55 +31825,55 @@
    "price": 5
   },
   "americana/yall-come-back-now-pt": {
-   "title": "Gente · Português",
+   "title": "Voltem sempre, ouviram? · Português",
    "collection": "americana",
    "collectionName": "Americana",
    "price": 5
   },
   "americana/yall-come-back-now-es": {
-   "title": "Vengan · Español",
+   "title": "Vuelvan pronto, ¿oyeron? · Español",
    "collection": "americana",
    "collectionName": "Americana",
    "price": 5
   },
   "americana/yall-come-back-now-fr": {
-   "title": "Revenez · Français",
+   "title": "Revenez vite nous voir ! · Français",
    "collection": "americana",
    "collectionName": "Americana",
    "price": 5
   },
   "americana/yall-come-back-now-fil": {
-   "title": "Kayo · Tagalog",
+   "title": "Balik kayo, ha? · Tagalog",
    "collection": "americana",
    "collectionName": "Americana",
    "price": 5
   },
   "americana/yall-come-back-now-vi": {
-   "title": "Mọi người · Tiếng Việt",
+   "title": "Nhớ quay lại nhé! · Tiếng Việt",
    "collection": "americana",
    "collectionName": "Americana",
    "price": 5
   },
   "americana/yall-come-back-now-zh": {
-   "title": "各位 · 中文",
+   "title": "常回来哦！ · 中文",
    "collection": "americana",
    "collectionName": "Americana",
    "price": 5
   },
   "americana/yall-come-back-now-ko": {
-   "title": "여러분 · 한국어",
+   "title": "또 오세요! · 한국어",
    "collection": "americana",
    "collectionName": "Americana",
    "price": 5
   },
   "americana/yall-come-back-now-ru": {
-   "title": "Ребята · Русский",
+   "title": "Приезжайте ещё! · Русский",
    "collection": "americana",
    "collectionName": "Americana",
    "price": 5
   },
   "americana/yall-come-back-now-ar": {
-   "title": "يا جماعة · العربية",
+   "title": "عودوا مجددًا! · العربية",
    "collection": "americana",
    "collectionName": "Americana",
    "price": 5
@@ -49729,55 +49729,55 @@
    "price": 5
   },
   "home-notes/the-best-things-in-life-are-the-people-we-love-pt": {
-   "title": "Pessoas · Português",
+   "title": "O melhor da vida são as pessoas que amamos · Português",
    "collection": "home-notes",
    "collectionName": "Home Notes",
    "price": 5
   },
   "home-notes/the-best-things-in-life-are-the-people-we-love-es": {
-   "title": "Personas · Español",
+   "title": "Lo mejor de la vida son las personas que amamos · Español",
    "collection": "home-notes",
    "collectionName": "Home Notes",
    "price": 5
   },
   "home-notes/the-best-things-in-life-are-the-people-we-love-fr": {
-   "title": "Gens · Français",
+   "title": "Les plus belles choses de la vie sont les gens qu'on aime · Français",
    "collection": "home-notes",
    "collectionName": "Home Notes",
    "price": 5
   },
   "home-notes/the-best-things-in-life-are-the-people-we-love-fil": {
-   "title": "Tao · Tagalog",
+   "title": "Ang pinakamagagandang bagay sa buhay ay ang mga taong mahal natin · Tagalog",
    "collection": "home-notes",
    "collectionName": "Home Notes",
    "price": 5
   },
   "home-notes/the-best-things-in-life-are-the-people-we-love-vi": {
-   "title": "Người · Tiếng Việt",
+   "title": "Điều tuyệt vời nhất trong đời là những người ta yêu thương · Tiếng Việt",
    "collection": "home-notes",
    "collectionName": "Home Notes",
    "price": 5
   },
   "home-notes/the-best-things-in-life-are-the-people-we-love-zh": {
-   "title": "所爱的 · 中文",
+   "title": "生命中最美好的是我们爱的人 · 中文",
    "collection": "home-notes",
    "collectionName": "Home Notes",
    "price": 5
   },
   "home-notes/the-best-things-in-life-are-the-people-we-love-ko": {
-   "title": "사랑하는 · 한국어",
+   "title": "인생에서 가장 좋은 것은 우리가 사랑하는 사람들 · 한국어",
    "collection": "home-notes",
    "collectionName": "Home Notes",
    "price": 5
   },
   "home-notes/the-best-things-in-life-are-the-people-we-love-ru": {
-   "title": "Люди · Русский",
+   "title": "Самое лучшее в жизни — люди, которых мы любим · Русский",
    "collection": "home-notes",
    "collectionName": "Home Notes",
    "price": 5
   },
   "home-notes/the-best-things-in-life-are-the-people-we-love-ar": {
-   "title": "الناس · العربية",
+   "title": "أجمل ما في الحياة هم من نحبهم · العربية",
    "collection": "home-notes",
    "collectionName": "Home Notes",
    "price": 5
@@ -49891,55 +49891,55 @@
    "price": 5
   },
   "home-notes/friends-welcome-family-always-pt": {
-   "title": "Amigos família · Português",
+   "title": "Amigos são bem-vindos, família sempre · Português",
    "collection": "home-notes",
    "collectionName": "Home Notes",
    "price": 5
   },
   "home-notes/friends-welcome-family-always-es": {
-   "title": "Amigos la familia · Español",
+   "title": "Amigos bienvenidos, la familia siempre · Español",
    "collection": "home-notes",
    "collectionName": "Home Notes",
    "price": 5
   },
   "home-notes/friends-welcome-family-always-fr": {
-   "title": "Amis la famille · Français",
+   "title": "Amis bienvenus, famille toujours · Français",
    "collection": "home-notes",
    "collectionName": "Home Notes",
    "price": 5
   },
   "home-notes/friends-welcome-family-always-fil": {
-   "title": "Mga kaibigan ang pamilya · Tagalog",
+   "title": "Malugod ang kaibigan, pamilya palagi · Tagalog",
    "collection": "home-notes",
    "collectionName": "Home Notes",
    "price": 5
   },
   "home-notes/friends-welcome-family-always-vi": {
-   "title": "Bạn bè gia đình · Tiếng Việt",
+   "title": "Bạn bè luôn được chào đón, gia đình mãi mãi · Tiếng Việt",
    "collection": "home-notes",
    "collectionName": "Home Notes",
    "price": 5
   },
   "home-notes/friends-welcome-family-always-zh": {
-   "title": "朋友家人 · 中文",
+   "title": "欢迎朋友，家人永远 · 中文",
    "collection": "home-notes",
    "collectionName": "Home Notes",
    "price": 5
   },
   "home-notes/friends-welcome-family-always-ko": {
-   "title": "친구는 가족이 · 한국어",
+   "title": "친구는 환영, 가족은 언제나 · 한국어",
    "collection": "home-notes",
    "collectionName": "Home Notes",
    "price": 5
   },
   "home-notes/friends-welcome-family-always-ru": {
-   "title": "Друзья семья · Русский",
+   "title": "Друзьям рады, семье — всегда · Русский",
    "collection": "home-notes",
    "collectionName": "Home Notes",
    "price": 5
   },
   "home-notes/friends-welcome-family-always-ar": {
-   "title": "الأصدقاء العائلة · العربية",
+   "title": "الأصدقاء مرحب بهم والعائلة دائمًا · العربية",
    "collection": "home-notes",
    "collectionName": "Home Notes",
    "price": 5
@@ -50269,55 +50269,55 @@
    "price": 5
   },
   "home-notes/our-little-nest-pt": {
-   "title": "Ninho · Português",
+   "title": "Nosso ninho · Português",
    "collection": "home-notes",
    "collectionName": "Home Notes",
    "price": 5
   },
   "home-notes/our-little-nest-es": {
-   "title": "Nidito · Español",
+   "title": "Nuestro nidito · Español",
    "collection": "home-notes",
    "collectionName": "Home Notes",
    "price": 5
   },
   "home-notes/our-little-nest-fr": {
-   "title": "Nid · Français",
+   "title": "Notre petit nid · Français",
    "collection": "home-notes",
    "collectionName": "Home Notes",
    "price": 5
   },
   "home-notes/our-little-nest-fil": {
-   "title": "Pugad · Tagalog",
+   "title": "Ang aming munting pugad · Tagalog",
    "collection": "home-notes",
    "collectionName": "Home Notes",
    "price": 5
   },
   "home-notes/our-little-nest-vi": {
-   "title": "Nhỏ của mình · Tiếng Việt",
+   "title": "Tổ ấm nhỏ của chúng mình · Tiếng Việt",
    "collection": "home-notes",
    "collectionName": "Home Notes",
    "price": 5
   },
   "home-notes/our-little-nest-zh": {
-   "title": "小窝 · 中文",
+   "title": "我们的小窝 · 中文",
    "collection": "home-notes",
    "collectionName": "Home Notes",
    "price": 5
   },
   "home-notes/our-little-nest-ko": {
-   "title": "둥지 · 한국어",
+   "title": "우리의 작은 둥지 · 한국어",
    "collection": "home-notes",
    "collectionName": "Home Notes",
    "price": 5
   },
   "home-notes/our-little-nest-ru": {
-   "title": "Гнёздышко · Русский",
+   "title": "Наше гнёздышко · Русский",
    "collection": "home-notes",
    "collectionName": "Home Notes",
    "price": 5
   },
   "home-notes/our-little-nest-ar": {
-   "title": "الصغير · العربية",
+   "title": "عشّنا الصغير · العربية",
    "collection": "home-notes",
    "collectionName": "Home Notes",
    "price": 5
@@ -50377,55 +50377,55 @@
    "price": 5
   },
   "home-notes/the-laundry-can-wait-pt": {
-   "title": "Pode esperar · Português",
+   "title": "A roupa pode esperar · Português",
    "collection": "home-notes",
    "collectionName": "Home Notes",
    "price": 5
   },
   "home-notes/the-laundry-can-wait-es": {
-   "title": "Puede esperar · Español",
+   "title": "La ropa puede esperar · Español",
    "collection": "home-notes",
    "collectionName": "Home Notes",
    "price": 5
   },
   "home-notes/the-laundry-can-wait-fr": {
-   "title": "Peut attendre · Français",
+   "title": "Le linge peut attendre · Français",
    "collection": "home-notes",
    "collectionName": "Home Notes",
    "price": 5
   },
   "home-notes/the-laundry-can-wait-fil": {
-   "title": "Makapaghihintay · Tagalog",
+   "title": "Makapaghihintay ang labada · Tagalog",
    "collection": "home-notes",
    "collectionName": "Home Notes",
    "price": 5
   },
   "home-notes/the-laundry-can-wait-vi": {
-   "title": "Để sau · Tiếng Việt",
+   "title": "Đồ giặt có thể đợi · Tiếng Việt",
    "collection": "home-notes",
    "collectionName": "Home Notes",
    "price": 5
   },
   "home-notes/the-laundry-can-wait-zh": {
-   "title": "可以等等 · 中文",
+   "title": "衣服可以晚点洗 · 中文",
    "collection": "home-notes",
    "collectionName": "Home Notes",
    "price": 5
   },
   "home-notes/the-laundry-can-wait-ko": {
-   "title": "나중에 · 한국어",
+   "title": "빨래는 나중에 · 한국어",
    "collection": "home-notes",
    "collectionName": "Home Notes",
    "price": 5
   },
   "home-notes/the-laundry-can-wait-ru": {
-   "title": "Подождёт · Русский",
+   "title": "Стирка подождёт · Русский",
    "collection": "home-notes",
    "collectionName": "Home Notes",
    "price": 5
   },
   "home-notes/the-laundry-can-wait-ar": {
-   "title": "يمكنه الانتظار · العربية",
+   "title": "الغسيل يمكنه الانتظار · العربية",
    "collection": "home-notes",
    "collectionName": "Home Notes",
    "price": 5
@@ -51637,55 +51637,55 @@
    "price": 5
   },
   "bee-kind/you-are-my-honey-pt": {
-   "title": "Mel · Português",
+   "title": "Você é o meu mel · Português",
    "collection": "bee-kind",
    "collectionName": "Bee Kind",
    "price": 5
   },
   "bee-kind/you-are-my-honey-es": {
-   "title": "Miel · Español",
+   "title": "Eres mi miel · Español",
    "collection": "bee-kind",
    "collectionName": "Bee Kind",
    "price": 5
   },
   "bee-kind/you-are-my-honey-fr": {
-   "title": "Miel · Français",
+   "title": "Tu es mon miel · Français",
    "collection": "bee-kind",
    "collectionName": "Bee Kind",
    "price": 5
   },
   "bee-kind/you-are-my-honey-fil": {
-   "title": "Pulot · Tagalog",
+   "title": "Ikaw ang aking pulot · Tagalog",
    "collection": "bee-kind",
    "collectionName": "Bee Kind",
    "price": 5
   },
   "bee-kind/you-are-my-honey-vi": {
-   "title": "Mật ong · Tiếng Việt",
+   "title": "Em là mật ngọt của anh · Tiếng Việt",
    "collection": "bee-kind",
    "collectionName": "Bee Kind",
    "price": 5
   },
   "bee-kind/you-are-my-honey-zh": {
-   "title": "蜂蜜 · 中文",
+   "title": "你是我的甜心 · 中文",
    "collection": "bee-kind",
    "collectionName": "Bee Kind",
    "price": 5
   },
   "bee-kind/you-are-my-honey-ko": {
-   "title": "꿀 · 한국어",
+   "title": "넌 나의 꿀 · 한국어",
    "collection": "bee-kind",
    "collectionName": "Bee Kind",
    "price": 5
   },
   "bee-kind/you-are-my-honey-ru": {
-   "title": "Мёд · Русский",
+   "title": "Ты моя сладость · Русский",
    "collection": "bee-kind",
    "collectionName": "Bee Kind",
    "price": 5
   },
   "bee-kind/you-are-my-honey-ar": {
-   "title": "عسل · العربية",
+   "title": "أنت عسلي · العربية",
    "collection": "bee-kind",
    "collectionName": "Bee Kind",
    "price": 5
@@ -51961,55 +51961,55 @@
    "price": 5
   },
   "bee-kind/wildflower-honey-pt": {
-   "title": "Mel · Português",
+   "title": "Mel de flores silvestres · Português",
    "collection": "bee-kind",
    "collectionName": "Bee Kind",
    "price": 5
   },
   "bee-kind/wildflower-honey-es": {
-   "title": "Miel · Español",
+   "title": "Miel de flores silvestres · Español",
    "collection": "bee-kind",
    "collectionName": "Bee Kind",
    "price": 5
   },
   "bee-kind/wildflower-honey-fr": {
-   "title": "Miel · Français",
+   "title": "Miel de fleurs sauvages · Français",
    "collection": "bee-kind",
    "collectionName": "Bee Kind",
    "price": 5
   },
   "bee-kind/wildflower-honey-fil": {
-   "title": "Pulot · Tagalog",
+   "title": "Pulot ng ligaw na bulaklak · Tagalog",
    "collection": "bee-kind",
    "collectionName": "Bee Kind",
    "price": 5
   },
   "bee-kind/wildflower-honey-vi": {
-   "title": "Mật ong · Tiếng Việt",
+   "title": "Mật ong hoa dại · Tiếng Việt",
    "collection": "bee-kind",
    "collectionName": "Bee Kind",
    "price": 5
   },
   "bee-kind/wildflower-honey-zh": {
-   "title": "蜂蜜 · 中文",
+   "title": "野花蜂蜜 · 中文",
    "collection": "bee-kind",
    "collectionName": "Bee Kind",
    "price": 5
   },
   "bee-kind/wildflower-honey-ko": {
-   "title": "꿀 · 한국어",
+   "title": "야생화 꿀 · 한국어",
    "collection": "bee-kind",
    "collectionName": "Bee Kind",
    "price": 5
   },
   "bee-kind/wildflower-honey-ru": {
-   "title": "Мёд · Русский",
+   "title": "Мёд с полевых цветов · Русский",
    "collection": "bee-kind",
    "collectionName": "Bee Kind",
    "price": 5
   },
   "bee-kind/wildflower-honey-ar": {
-   "title": "عسل · العربية",
+   "title": "عسل الزهور البرية · العربية",
    "collection": "bee-kind",
    "collectionName": "Bee Kind",
    "price": 5
@@ -52663,55 +52663,55 @@
    "price": 5
   },
   "bee-kind/whats-the-buzz-pt": {
-   "title": "Novidade? · Português",
+   "title": "Qual é a novidade? · Português",
    "collection": "bee-kind",
    "collectionName": "Bee Kind",
    "price": 5
   },
   "bee-kind/whats-the-buzz-es": {
-   "title": "Nuevo? · Español",
+   "title": "¿Qué hay de nuevo? · Español",
    "collection": "bee-kind",
    "collectionName": "Bee Kind",
    "price": 5
   },
   "bee-kind/whats-the-buzz-fr": {
-   "title": "Neuf ? · Français",
+   "title": "Quoi de neuf ? · Français",
    "collection": "bee-kind",
    "collectionName": "Bee Kind",
    "price": 5
   },
   "bee-kind/whats-the-buzz-fil": {
-   "title": "Balita? · Tagalog",
+   "title": "Anong balita? · Tagalog",
    "collection": "bee-kind",
    "collectionName": "Bee Kind",
    "price": 5
   },
   "bee-kind/whats-the-buzz-vi": {
-   "title": "Mới? · Tiếng Việt",
+   "title": "Có gì mới không? · Tiếng Việt",
    "collection": "bee-kind",
    "collectionName": "Bee Kind",
    "price": 5
   },
   "bee-kind/whats-the-buzz-zh": {
-   "title": "新鲜事？ · 中文",
+   "title": "有什么新鲜事？ · 中文",
    "collection": "bee-kind",
    "collectionName": "Bee Kind",
    "price": 5
   },
   "bee-kind/whats-the-buzz-ko": {
-   "title": "일이야? · 한국어",
+   "title": "무슨 소식 있어? · 한국어",
    "collection": "bee-kind",
    "collectionName": "Bee Kind",
    "price": 5
   },
   "bee-kind/whats-the-buzz-ru": {
-   "title": "Нового? · Русский",
+   "title": "Что новенького? · Русский",
    "collection": "bee-kind",
    "collectionName": "Bee Kind",
    "price": 5
   },
   "bee-kind/whats-the-buzz-ar": {
-   "title": "الأخبار؟ · العربية",
+   "title": "ما الأخبار؟ · العربية",
    "collection": "bee-kind",
    "collectionName": "Bee Kind",
    "price": 5
@@ -52771,55 +52771,55 @@
    "price": 5
   },
   "bee-kind/bee-lieve-in-yourself-pt": {
-   "title": "Acredite · Português",
+   "title": "Acredite em você · Português",
    "collection": "bee-kind",
    "collectionName": "Bee Kind",
    "price": 5
   },
   "bee-kind/bee-lieve-in-yourself-es": {
-   "title": "Cree · Español",
+   "title": "Cree en ti · Español",
    "collection": "bee-kind",
    "collectionName": "Bee Kind",
    "price": 5
   },
   "bee-kind/bee-lieve-in-yourself-fr": {
-   "title": "Crois · Français",
+   "title": "Crois en toi · Français",
    "collection": "bee-kind",
    "collectionName": "Bee Kind",
    "price": 5
   },
   "bee-kind/bee-lieve-in-yourself-fil": {
-   "title": "Maniwala · Tagalog",
+   "title": "Maniwala ka sa sarili mo · Tagalog",
    "collection": "bee-kind",
    "collectionName": "Bee Kind",
    "price": 5
   },
   "bee-kind/bee-lieve-in-yourself-vi": {
-   "title": "Hãy tin · Tiếng Việt",
+   "title": "Hãy tin vào bản thân · Tiếng Việt",
    "collection": "bee-kind",
    "collectionName": "Bee Kind",
    "price": 5
   },
   "bee-kind/bee-lieve-in-yourself-zh": {
-   "title": "相信 · 中文",
+   "title": "相信自己 · 中文",
    "collection": "bee-kind",
    "collectionName": "Bee Kind",
    "price": 5
   },
   "bee-kind/bee-lieve-in-yourself-ko": {
-   "title": "믿어 · 한국어",
+   "title": "너 자신을 믿어 · 한국어",
    "collection": "bee-kind",
    "collectionName": "Bee Kind",
    "price": 5
   },
   "bee-kind/bee-lieve-in-yourself-ru": {
-   "title": "Верь · Русский",
+   "title": "Верь в себя · Русский",
    "collection": "bee-kind",
    "collectionName": "Bee Kind",
    "price": 5
   },
   "bee-kind/bee-lieve-in-yourself-ar": {
-   "title": "آمن · العربية",
+   "title": "آمن بنفسك · العربية",
    "collection": "bee-kind",
    "collectionName": "Bee Kind",
    "price": 5
@@ -53923,55 +53923,55 @@
    "price": 5
   },
   "night-sky/make-a-wish-pt": {
-   "title": "Pedido · Português",
+   "title": "Faça um pedido · Português",
    "collection": "night-sky",
    "collectionName": "Night Sky",
    "price": 5
   },
   "night-sky/make-a-wish-es": {
-   "title": "Deseo · Español",
+   "title": "Pide un deseo · Español",
    "collection": "night-sky",
    "collectionName": "Night Sky",
    "price": 5
   },
   "night-sky/make-a-wish-fr": {
-   "title": "Vœu · Français",
+   "title": "Fais un vœu · Français",
    "collection": "night-sky",
    "collectionName": "Night Sky",
    "price": 5
   },
   "night-sky/make-a-wish-fil": {
-   "title": "Ka Na · Tagalog",
+   "title": "Humiling ka · Tagalog",
    "collection": "night-sky",
    "collectionName": "Night Sky",
    "price": 5
   },
   "night-sky/make-a-wish-vi": {
-   "title": "Một Điều · Tiếng Việt",
+   "title": "Hãy ước đi · Tiếng Việt",
    "collection": "night-sky",
    "collectionName": "Night Sky",
    "price": 5
   },
   "night-sky/make-a-wish-zh": {
-   "title": "愿 · 中文",
+   "title": "许个愿吧 · 中文",
    "collection": "night-sky",
    "collectionName": "Night Sky",
    "price": 5
   },
   "night-sky/make-a-wish-ko": {
-   "title": "빌어 봐 · 한국어",
+   "title": "소원을 빌어요 · 한국어",
    "collection": "night-sky",
    "collectionName": "Night Sky",
    "price": 5
   },
   "night-sky/make-a-wish-ru": {
-   "title": "Желание · Русский",
+   "title": "Загадай желание · Русский",
    "collection": "night-sky",
    "collectionName": "Night Sky",
    "price": 5
   },
   "night-sky/make-a-wish-ar": {
-   "title": "أمنية · العربية",
+   "title": "تمنَّ أمنية · العربية",
    "collection": "night-sky",
    "collectionName": "Night Sky",
    "price": 5
@@ -54085,37 +54085,37 @@
    "price": 5
   },
   "night-sky/phases-of-the-moon-pt": {
-   "title": "Fases LUA · Português",
+   "title": "Fases da lua · Português",
    "collection": "night-sky",
    "collectionName": "Night Sky",
    "price": 5
   },
   "night-sky/phases-of-the-moon-es": {
-   "title": "Fases LUNA · Español",
+   "title": "Fases de la luna · Español",
    "collection": "night-sky",
    "collectionName": "Night Sky",
    "price": 5
   },
   "night-sky/phases-of-the-moon-fr": {
-   "title": "Phases LUNE · Français",
+   "title": "Les phases de la lune · Français",
    "collection": "night-sky",
    "collectionName": "Night Sky",
    "price": 5
   },
   "night-sky/phases-of-the-moon-fil": {
-   "title": "Mga yugto BUWAN · Tagalog",
+   "title": "Mga yugto ng buwan · Tagalog",
    "collection": "night-sky",
    "collectionName": "Night Sky",
    "price": 5
   },
   "night-sky/phases-of-the-moon-vi": {
-   "title": "Các pha MẶT TRĂNG · Tiếng Việt",
+   "title": "Các pha của mặt trăng · Tiếng Việt",
    "collection": "night-sky",
    "collectionName": "Night Sky",
    "price": 5
   },
   "night-sky/phases-of-the-moon-zh": {
-   "title": "月之盈亏 · 中文",
+   "title": "月相 · 中文",
    "collection": "night-sky",
    "collectionName": "Night Sky",
    "price": 5
@@ -54127,7 +54127,7 @@
    "price": 5
   },
   "night-sky/phases-of-the-moon-ru": {
-   "title": "Фазы ЛУНЫ · Русский",
+   "title": "Фазы луны · Русский",
    "collection": "night-sky",
    "collectionName": "Night Sky",
    "price": 5
@@ -54139,55 +54139,55 @@
    "price": 5
   },
   "night-sky/shoot-for-the-moon-pt": {
-   "title": "Mire LUA · Português",
+   "title": "Mire na lua · Português",
    "collection": "night-sky",
    "collectionName": "Night Sky",
    "price": 5
   },
   "night-sky/shoot-for-the-moon-es": {
-   "title": "Apunta LUNA · Español",
+   "title": "Apunta a la luna · Español",
    "collection": "night-sky",
    "collectionName": "Night Sky",
    "price": 5
   },
   "night-sky/shoot-for-the-moon-fr": {
-   "title": "Vise LUNE · Français",
+   "title": "Vise la lune · Français",
    "collection": "night-sky",
    "collectionName": "Night Sky",
    "price": 5
   },
   "night-sky/shoot-for-the-moon-fil": {
-   "title": "Abutin BUWAN · Tagalog",
+   "title": "Abutin ang buwan · Tagalog",
    "collection": "night-sky",
    "collectionName": "Night Sky",
    "price": 5
   },
   "night-sky/shoot-for-the-moon-vi": {
-   "title": "Hãy vươn MẶT TRĂNG · Tiếng Việt",
+   "title": "Hãy nhắm tới mặt trăng · Tiếng Việt",
    "collection": "night-sky",
    "collectionName": "Night Sky",
    "price": 5
   },
   "night-sky/shoot-for-the-moon-zh": {
-   "title": "志在月球 · 中文",
+   "title": "志在月亮 · 中文",
    "collection": "night-sky",
    "collectionName": "Night Sky",
    "price": 5
   },
   "night-sky/shoot-for-the-moon-ko": {
-   "title": "달을 쏘아라 · 한국어",
+   "title": "달을 향해 쏴라 · 한국어",
    "collection": "night-sky",
    "collectionName": "Night Sky",
    "price": 5
   },
   "night-sky/shoot-for-the-moon-ru": {
-   "title": "Целься ЛУНУ · Русский",
+   "title": "Целься в луну · Русский",
    "collection": "night-sky",
    "collectionName": "Night Sky",
    "price": 5
   },
   "night-sky/shoot-for-the-moon-ar": {
-   "title": "اطمح القمر · العربية",
+   "title": "صوّب نحو القمر · العربية",
    "collection": "night-sky",
    "collectionName": "Night Sky",
    "price": 5
@@ -54985,31 +54985,31 @@
    "price": 5
   },
   "birth-flowers/january-carnation-painted-pt": {
-   "title": "Janeiro · Português",
+   "title": "Janeiro, cravo · Português",
    "collection": "birth-flowers",
    "collectionName": "Birth Flowers",
    "price": 5
   },
   "birth-flowers/january-carnation-painted-es": {
-   "title": "Enero · Español",
+   "title": "Enero, clavel · Español",
    "collection": "birth-flowers",
    "collectionName": "Birth Flowers",
    "price": 5
   },
   "birth-flowers/january-carnation-painted-fr": {
-   "title": "Janvier · Français",
+   "title": "Janvier, œillet · Français",
    "collection": "birth-flowers",
    "collectionName": "Birth Flowers",
    "price": 5
   },
   "birth-flowers/january-carnation-painted-fil": {
-   "title": "Enero · Tagalog",
+   "title": "Enero, karnasyon · Tagalog",
    "collection": "birth-flowers",
    "collectionName": "Birth Flowers",
    "price": 5
   },
   "birth-flowers/january-carnation-painted-vi": {
-   "title": "Tháng Một · Tiếng Việt",
+   "title": "Tháng Một, hoa cẩm chướng · Tiếng Việt",
    "collection": "birth-flowers",
    "collectionName": "Birth Flowers",
    "price": 5
@@ -55069,31 +55069,31 @@
    "price": 5
   },
   "birth-flowers/february-violet-painted-pt": {
-   "title": "Fevereiro · Português",
+   "title": "Fevereiro, violeta · Português",
    "collection": "birth-flowers",
    "collectionName": "Birth Flowers",
    "price": 5
   },
   "birth-flowers/february-violet-painted-es": {
-   "title": "Febrero · Español",
+   "title": "Febrero, violeta · Español",
    "collection": "birth-flowers",
    "collectionName": "Birth Flowers",
    "price": 5
   },
   "birth-flowers/february-violet-painted-fr": {
-   "title": "Février · Français",
+   "title": "Février, violette · Français",
    "collection": "birth-flowers",
    "collectionName": "Birth Flowers",
    "price": 5
   },
   "birth-flowers/february-violet-painted-fil": {
-   "title": "Pebrero · Tagalog",
+   "title": "Pebrero, violeta · Tagalog",
    "collection": "birth-flowers",
    "collectionName": "Birth Flowers",
    "price": 5
   },
   "birth-flowers/february-violet-painted-vi": {
-   "title": "Tháng Hai · Tiếng Việt",
+   "title": "Tháng Hai, hoa violet · Tiếng Việt",
    "collection": "birth-flowers",
    "collectionName": "Birth Flowers",
    "price": 5
@@ -55153,31 +55153,31 @@
    "price": 5
   },
   "birth-flowers/march-daffodil-painted-pt": {
-   "title": "Março · Português",
+   "title": "Março, narciso · Português",
    "collection": "birth-flowers",
    "collectionName": "Birth Flowers",
    "price": 5
   },
   "birth-flowers/march-daffodil-painted-es": {
-   "title": "Marzo · Español",
+   "title": "Marzo, narciso · Español",
    "collection": "birth-flowers",
    "collectionName": "Birth Flowers",
    "price": 5
   },
   "birth-flowers/march-daffodil-painted-fr": {
-   "title": "Mars · Français",
+   "title": "Mars, jonquille · Français",
    "collection": "birth-flowers",
    "collectionName": "Birth Flowers",
    "price": 5
   },
   "birth-flowers/march-daffodil-painted-fil": {
-   "title": "Marso · Tagalog",
+   "title": "Marso, daffodil · Tagalog",
    "collection": "birth-flowers",
    "collectionName": "Birth Flowers",
    "price": 5
   },
   "birth-flowers/march-daffodil-painted-vi": {
-   "title": "Tháng Ba · Tiếng Việt",
+   "title": "Tháng Ba, hoa thủy tiên vàng · Tiếng Việt",
    "collection": "birth-flowers",
    "collectionName": "Birth Flowers",
    "price": 5
@@ -55237,61 +55237,61 @@
    "price": 5
   },
   "birth-flowers/april-daisy-painted-pt": {
-   "title": "Abril · Português",
+   "title": "Abril, margarida · Português",
    "collection": "birth-flowers",
    "collectionName": "Birth Flowers",
    "price": 5
   },
   "birth-flowers/april-daisy-painted-es": {
-   "title": "Abril · Español",
+   "title": "Abril, margarita · Español",
    "collection": "birth-flowers",
    "collectionName": "Birth Flowers",
    "price": 5
   },
   "birth-flowers/april-daisy-painted-fr": {
-   "title": "Avril · Français",
+   "title": "Avril, marguerite · Français",
    "collection": "birth-flowers",
    "collectionName": "Birth Flowers",
    "price": 5
   },
   "birth-flowers/april-daisy-painted-fil": {
-   "title": "Abril · Tagalog",
+   "title": "Abril, daisy · Tagalog",
    "collection": "birth-flowers",
    "collectionName": "Birth Flowers",
    "price": 5
   },
   "birth-flowers/april-daisy-painted-vi": {
-   "title": "Tháng Tư · Tiếng Việt",
+   "title": "Tháng Tư, hoa cúc dại · Tiếng Việt",
    "collection": "birth-flowers",
    "collectionName": "Birth Flowers",
    "price": 5
   },
   "birth-flowers/may-lily-of-the-valley-painted-pt": {
-   "title": "Maio · Português",
+   "title": "Maio, lírio-do-vale · Português",
    "collection": "birth-flowers",
    "collectionName": "Birth Flowers",
    "price": 5
   },
   "birth-flowers/may-lily-of-the-valley-painted-es": {
-   "title": "Mayo · Español",
+   "title": "Mayo, lirio de los valles · Español",
    "collection": "birth-flowers",
    "collectionName": "Birth Flowers",
    "price": 5
   },
   "birth-flowers/may-lily-of-the-valley-painted-fr": {
-   "title": "Mai · Français",
+   "title": "Mai, muguet · Français",
    "collection": "birth-flowers",
    "collectionName": "Birth Flowers",
    "price": 5
   },
   "birth-flowers/may-lily-of-the-valley-painted-fil": {
-   "title": "Mayo · Tagalog",
+   "title": "Mayo, liryo ng lambak · Tagalog",
    "collection": "birth-flowers",
    "collectionName": "Birth Flowers",
    "price": 5
   },
   "birth-flowers/may-lily-of-the-valley-painted-vi": {
-   "title": "Tháng Năm · Tiếng Việt",
+   "title": "Tháng Năm, hoa linh lan · Tiếng Việt",
    "collection": "birth-flowers",
    "collectionName": "Birth Flowers",
    "price": 5
@@ -55351,115 +55351,115 @@
    "price": 5
   },
   "birth-flowers/june-rose-painted-pt": {
-   "title": "Junho · Português",
+   "title": "Junho, rosa · Português",
    "collection": "birth-flowers",
    "collectionName": "Birth Flowers",
    "price": 5
   },
   "birth-flowers/june-rose-painted-es": {
-   "title": "Junio · Español",
+   "title": "Junio, rosa · Español",
    "collection": "birth-flowers",
    "collectionName": "Birth Flowers",
    "price": 5
   },
   "birth-flowers/june-rose-painted-fr": {
-   "title": "Juin · Français",
+   "title": "Juin, rose · Français",
    "collection": "birth-flowers",
    "collectionName": "Birth Flowers",
    "price": 5
   },
   "birth-flowers/june-rose-painted-fil": {
-   "title": "Hunyo · Tagalog",
+   "title": "Hunyo, rosas · Tagalog",
    "collection": "birth-flowers",
    "collectionName": "Birth Flowers",
    "price": 5
   },
   "birth-flowers/june-rose-painted-vi": {
-   "title": "Tháng Sáu · Tiếng Việt",
+   "title": "Tháng Sáu, hoa hồng · Tiếng Việt",
    "collection": "birth-flowers",
    "collectionName": "Birth Flowers",
    "price": 5
   },
   "birth-flowers/may-lily-of-the-valley-pt": {
-   "title": "Maio LÍRIO-DO-VALE · Português",
+   "title": "Maio, lírio-do-vale · Português",
    "collection": "birth-flowers",
    "collectionName": "Birth Flowers",
    "price": 5
   },
   "birth-flowers/may-lily-of-the-valley-es": {
-   "title": "Mayo LIRIO DE LOS VALLES · Español",
+   "title": "Mayo, lirio de los valles · Español",
    "collection": "birth-flowers",
    "collectionName": "Birth Flowers",
    "price": 5
   },
   "birth-flowers/may-lily-of-the-valley-fr": {
-   "title": "Mai MUGUET · Français",
+   "title": "Mai, muguet · Français",
    "collection": "birth-flowers",
    "collectionName": "Birth Flowers",
    "price": 5
   },
   "birth-flowers/may-lily-of-the-valley-fil": {
-   "title": "Mayo LILY OF THE VALLEY · Tagalog",
+   "title": "Mayo, liryo ng lambak · Tagalog",
    "collection": "birth-flowers",
    "collectionName": "Birth Flowers",
    "price": 5
   },
   "birth-flowers/may-lily-of-the-valley-vi": {
-   "title": "Tháng Năm LINH LAN · Tiếng Việt",
+   "title": "Tháng Năm, hoa linh lan · Tiếng Việt",
    "collection": "birth-flowers",
    "collectionName": "Birth Flowers",
    "price": 5
   },
   "birth-flowers/may-lily-of-the-valley-zh": {
-   "title": "五月铃兰 · 中文",
+   "title": "五月·铃兰 · 中文",
    "collection": "birth-flowers",
    "collectionName": "Birth Flowers",
    "price": 5
   },
   "birth-flowers/may-lily-of-the-valley-ko": {
-   "title": "5월 은방울꽃 · 한국어",
+   "title": "5월, 은방울꽃 · 한국어",
    "collection": "birth-flowers",
    "collectionName": "Birth Flowers",
    "price": 5
   },
   "birth-flowers/may-lily-of-the-valley-ru": {
-   "title": "Май ЛАНДЫШ · Русский",
+   "title": "Май, ландыш · Русский",
    "collection": "birth-flowers",
    "collectionName": "Birth Flowers",
    "price": 5
   },
   "birth-flowers/may-lily-of-the-valley-ar": {
-   "title": "مايو زنبق الوادي · العربية",
+   "title": "مايو، زنبق الوادي · العربية",
    "collection": "birth-flowers",
    "collectionName": "Birth Flowers",
    "price": 5
   },
   "birth-flowers/july-larkspur-painted-pt": {
-   "title": "Julho · Português",
+   "title": "Julho, esporinha · Português",
    "collection": "birth-flowers",
    "collectionName": "Birth Flowers",
    "price": 5
   },
   "birth-flowers/july-larkspur-painted-es": {
-   "title": "Julio · Español",
+   "title": "Julio, espuela de caballero · Español",
    "collection": "birth-flowers",
    "collectionName": "Birth Flowers",
    "price": 5
   },
   "birth-flowers/july-larkspur-painted-fr": {
-   "title": "Juillet · Français",
+   "title": "Juillet, pied-d'alouette · Français",
    "collection": "birth-flowers",
    "collectionName": "Birth Flowers",
    "price": 5
   },
   "birth-flowers/july-larkspur-painted-fil": {
-   "title": "Hulyo · Tagalog",
+   "title": "Hulyo, larkspur · Tagalog",
    "collection": "birth-flowers",
    "collectionName": "Birth Flowers",
    "price": 5
   },
   "birth-flowers/july-larkspur-painted-vi": {
-   "title": "Tháng Bảy · Tiếng Việt",
+   "title": "Tháng Bảy, hoa phi yến · Tiếng Việt",
    "collection": "birth-flowers",
    "collectionName": "Birth Flowers",
    "price": 5
@@ -55519,61 +55519,61 @@
    "price": 5
   },
   "birth-flowers/august-poppy-painted-pt": {
-   "title": "Agosto · Português",
+   "title": "Agosto, papoula · Português",
    "collection": "birth-flowers",
    "collectionName": "Birth Flowers",
    "price": 5
   },
   "birth-flowers/august-poppy-painted-es": {
-   "title": "Agosto · Español",
+   "title": "Agosto, amapola · Español",
    "collection": "birth-flowers",
    "collectionName": "Birth Flowers",
    "price": 5
   },
   "birth-flowers/august-poppy-painted-fr": {
-   "title": "Août · Français",
+   "title": "Août, coquelicot · Français",
    "collection": "birth-flowers",
    "collectionName": "Birth Flowers",
    "price": 5
   },
   "birth-flowers/august-poppy-painted-fil": {
-   "title": "Agosto · Tagalog",
+   "title": "Agosto, poppy · Tagalog",
    "collection": "birth-flowers",
    "collectionName": "Birth Flowers",
    "price": 5
   },
   "birth-flowers/august-poppy-painted-vi": {
-   "title": "Tháng Tám · Tiếng Việt",
+   "title": "Tháng Tám, hoa anh túc · Tiếng Việt",
    "collection": "birth-flowers",
    "collectionName": "Birth Flowers",
    "price": 5
   },
   "birth-flowers/september-aster-painted-pt": {
-   "title": "Setembro · Português",
+   "title": "Setembro, áster · Português",
    "collection": "birth-flowers",
    "collectionName": "Birth Flowers",
    "price": 5
   },
   "birth-flowers/september-aster-painted-es": {
-   "title": "Septiembre · Español",
+   "title": "Septiembre, áster · Español",
    "collection": "birth-flowers",
    "collectionName": "Birth Flowers",
    "price": 5
   },
   "birth-flowers/september-aster-painted-fr": {
-   "title": "Septembre · Français",
+   "title": "Septembre, aster · Français",
    "collection": "birth-flowers",
    "collectionName": "Birth Flowers",
    "price": 5
   },
   "birth-flowers/september-aster-painted-fil": {
-   "title": "Setyembre · Tagalog",
+   "title": "Setyembre, aster · Tagalog",
    "collection": "birth-flowers",
    "collectionName": "Birth Flowers",
    "price": 5
   },
   "birth-flowers/september-aster-painted-vi": {
-   "title": "Tháng Chín · Tiếng Việt",
+   "title": "Tháng Chín, hoa cúc tây · Tiếng Việt",
    "collection": "birth-flowers",
    "collectionName": "Birth Flowers",
    "price": 5
@@ -55633,31 +55633,31 @@
    "price": 5
   },
   "birth-flowers/october-cosmos-painted-pt": {
-   "title": "Outubro · Português",
+   "title": "Outubro, cosmos · Português",
    "collection": "birth-flowers",
    "collectionName": "Birth Flowers",
    "price": 5
   },
   "birth-flowers/october-cosmos-painted-es": {
-   "title": "Octubre · Español",
+   "title": "Octubre, cosmos · Español",
    "collection": "birth-flowers",
    "collectionName": "Birth Flowers",
    "price": 5
   },
   "birth-flowers/october-cosmos-painted-fr": {
-   "title": "Octobre · Français",
+   "title": "Octobre, cosmos · Français",
    "collection": "birth-flowers",
    "collectionName": "Birth Flowers",
    "price": 5
   },
   "birth-flowers/october-cosmos-painted-fil": {
-   "title": "Oktubre · Tagalog",
+   "title": "Oktubre, cosmos · Tagalog",
    "collection": "birth-flowers",
    "collectionName": "Birth Flowers",
    "price": 5
   },
   "birth-flowers/october-cosmos-painted-vi": {
-   "title": "Tháng Mười · Tiếng Việt",
+   "title": "Tháng Mười, hoa cánh bướm · Tiếng Việt",
    "collection": "birth-flowers",
    "collectionName": "Birth Flowers",
    "price": 5
@@ -55717,31 +55717,31 @@
    "price": 5
   },
   "birth-flowers/november-chrysanthemum-painted-pt": {
-   "title": "Novembro · Português",
+   "title": "Novembro, crisântemo · Português",
    "collection": "birth-flowers",
    "collectionName": "Birth Flowers",
    "price": 5
   },
   "birth-flowers/november-chrysanthemum-painted-es": {
-   "title": "Noviembre · Español",
+   "title": "Noviembre, crisantemo · Español",
    "collection": "birth-flowers",
    "collectionName": "Birth Flowers",
    "price": 5
   },
   "birth-flowers/november-chrysanthemum-painted-fr": {
-   "title": "Novembre · Français",
+   "title": "Novembre, chrysanthème · Français",
    "collection": "birth-flowers",
    "collectionName": "Birth Flowers",
    "price": 5
   },
   "birth-flowers/november-chrysanthemum-painted-fil": {
-   "title": "Nobyembre · Tagalog",
+   "title": "Nobyembre, krisantemo · Tagalog",
    "collection": "birth-flowers",
    "collectionName": "Birth Flowers",
    "price": 5
   },
   "birth-flowers/november-chrysanthemum-painted-vi": {
-   "title": "Tháng Mười Một · Tiếng Việt",
+   "title": "Tháng Mười Một, hoa cúc · Tiếng Việt",
    "collection": "birth-flowers",
    "collectionName": "Birth Flowers",
    "price": 5
@@ -55801,193 +55801,193 @@
    "price": 5
   },
   "birth-flowers/december-holly-painted-pt": {
-   "title": "Dezembro · Português",
+   "title": "Dezembro, azevinho · Português",
    "collection": "birth-flowers",
    "collectionName": "Birth Flowers",
    "price": 5
   },
   "birth-flowers/december-holly-painted-es": {
-   "title": "Diciembre · Español",
+   "title": "Diciembre, acebo · Español",
    "collection": "birth-flowers",
    "collectionName": "Birth Flowers",
    "price": 5
   },
   "birth-flowers/december-holly-painted-fr": {
-   "title": "Décembre · Français",
+   "title": "Décembre, houx · Français",
    "collection": "birth-flowers",
    "collectionName": "Birth Flowers",
    "price": 5
   },
   "birth-flowers/december-holly-painted-fil": {
-   "title": "Disyembre · Tagalog",
+   "title": "Disyembre, holly · Tagalog",
    "collection": "birth-flowers",
    "collectionName": "Birth Flowers",
    "price": 5
   },
   "birth-flowers/december-holly-painted-vi": {
-   "title": "Tháng Mười Hai · Tiếng Việt",
+   "title": "Tháng Mười Hai, cây nhựa ruồi · Tiếng Việt",
    "collection": "birth-flowers",
    "collectionName": "Birth Flowers",
    "price": 5
   },
   "birth-flowers/october-cosmos-pt": {
-   "title": "Outubro · Português",
+   "title": "Outubro, cosmos · Português",
    "collection": "birth-flowers",
    "collectionName": "Birth Flowers",
    "price": 5
   },
   "birth-flowers/october-cosmos-es": {
-   "title": "Octubre · Español",
+   "title": "Octubre, cosmos · Español",
    "collection": "birth-flowers",
    "collectionName": "Birth Flowers",
    "price": 5
   },
   "birth-flowers/october-cosmos-fr": {
-   "title": "Octobre · Français",
+   "title": "Octobre, cosmos · Français",
    "collection": "birth-flowers",
    "collectionName": "Birth Flowers",
    "price": 5
   },
   "birth-flowers/october-cosmos-fil": {
-   "title": "Oktubre · Tagalog",
+   "title": "Oktubre, cosmos · Tagalog",
    "collection": "birth-flowers",
    "collectionName": "Birth Flowers",
    "price": 5
   },
   "birth-flowers/october-cosmos-vi": {
-   "title": "Tháng Mười · Tiếng Việt",
+   "title": "Tháng Mười, hoa cánh bướm · Tiếng Việt",
    "collection": "birth-flowers",
    "collectionName": "Birth Flowers",
    "price": 5
   },
   "birth-flowers/october-cosmos-zh": {
-   "title": "十月 · 中文",
+   "title": "十月·波斯菊 · 中文",
    "collection": "birth-flowers",
    "collectionName": "Birth Flowers",
    "price": 5
   },
   "birth-flowers/october-cosmos-ko": {
-   "title": "10월 · 한국어",
+   "title": "10월, 코스모스 · 한국어",
    "collection": "birth-flowers",
    "collectionName": "Birth Flowers",
    "price": 5
   },
   "birth-flowers/october-cosmos-ru": {
-   "title": "Октябрь · Русский",
+   "title": "Октябрь, космея · Русский",
    "collection": "birth-flowers",
    "collectionName": "Birth Flowers",
    "price": 5
   },
   "birth-flowers/october-cosmos-ar": {
-   "title": "أكتوبر · العربية",
+   "title": "أكتوبر، الكوزموس · العربية",
    "collection": "birth-flowers",
    "collectionName": "Birth Flowers",
    "price": 5
   },
   "birth-flowers/november-chrysanthemum-pt": {
-   "title": "Novembro · Português",
+   "title": "Novembro, crisântemo · Português",
    "collection": "birth-flowers",
    "collectionName": "Birth Flowers",
    "price": 5
   },
   "birth-flowers/november-chrysanthemum-es": {
-   "title": "Noviembre · Español",
+   "title": "Noviembre, crisantemo · Español",
    "collection": "birth-flowers",
    "collectionName": "Birth Flowers",
    "price": 5
   },
   "birth-flowers/november-chrysanthemum-fr": {
-   "title": "Novembre · Français",
+   "title": "Novembre, chrysanthème · Français",
    "collection": "birth-flowers",
    "collectionName": "Birth Flowers",
    "price": 5
   },
   "birth-flowers/november-chrysanthemum-fil": {
-   "title": "Nobyembre · Tagalog",
+   "title": "Nobyembre, krisantemo · Tagalog",
    "collection": "birth-flowers",
    "collectionName": "Birth Flowers",
    "price": 5
   },
   "birth-flowers/november-chrysanthemum-vi": {
-   "title": "Tháng Mười Một · Tiếng Việt",
+   "title": "Tháng Mười Một, hoa cúc · Tiếng Việt",
    "collection": "birth-flowers",
    "collectionName": "Birth Flowers",
    "price": 5
   },
   "birth-flowers/november-chrysanthemum-zh": {
-   "title": "十一月 · 中文",
+   "title": "十一月·菊花 · 中文",
    "collection": "birth-flowers",
    "collectionName": "Birth Flowers",
    "price": 5
   },
   "birth-flowers/november-chrysanthemum-ko": {
-   "title": "11월 · 한국어",
+   "title": "11월, 국화 · 한국어",
    "collection": "birth-flowers",
    "collectionName": "Birth Flowers",
    "price": 5
   },
   "birth-flowers/november-chrysanthemum-ru": {
-   "title": "Ноябрь · Русский",
+   "title": "Ноябрь, хризантема · Русский",
    "collection": "birth-flowers",
    "collectionName": "Birth Flowers",
    "price": 5
   },
   "birth-flowers/november-chrysanthemum-ar": {
-   "title": "نوفمبر · العربية",
+   "title": "نوفمبر، الأقحوان · العربية",
    "collection": "birth-flowers",
    "collectionName": "Birth Flowers",
    "price": 5
   },
   "birth-flowers/december-holly-pt": {
-   "title": "Dezembro · Português",
+   "title": "Dezembro, azevinho · Português",
    "collection": "birth-flowers",
    "collectionName": "Birth Flowers",
    "price": 5
   },
   "birth-flowers/december-holly-es": {
-   "title": "Diciembre · Español",
+   "title": "Diciembre, acebo · Español",
    "collection": "birth-flowers",
    "collectionName": "Birth Flowers",
    "price": 5
   },
   "birth-flowers/december-holly-fr": {
-   "title": "Décembre · Français",
+   "title": "Décembre, houx · Français",
    "collection": "birth-flowers",
    "collectionName": "Birth Flowers",
    "price": 5
   },
   "birth-flowers/december-holly-fil": {
-   "title": "Disyembre · Tagalog",
+   "title": "Disyembre, holly · Tagalog",
    "collection": "birth-flowers",
    "collectionName": "Birth Flowers",
    "price": 5
   },
   "birth-flowers/december-holly-vi": {
-   "title": "Tháng Mười Hai · Tiếng Việt",
+   "title": "Tháng Mười Hai, cây nhựa ruồi · Tiếng Việt",
    "collection": "birth-flowers",
    "collectionName": "Birth Flowers",
    "price": 5
   },
   "birth-flowers/december-holly-zh": {
-   "title": "十二月 · 中文",
+   "title": "十二月·冬青 · 中文",
    "collection": "birth-flowers",
    "collectionName": "Birth Flowers",
    "price": 5
   },
   "birth-flowers/december-holly-ko": {
-   "title": "12월 · 한국어",
+   "title": "12월, 호랑가시나무 · 한국어",
    "collection": "birth-flowers",
    "collectionName": "Birth Flowers",
    "price": 5
   },
   "birth-flowers/december-holly-ru": {
-   "title": "Декабрь · Русский",
+   "title": "Декабрь, остролист · Русский",
    "collection": "birth-flowers",
    "collectionName": "Birth Flowers",
    "price": 5
   },
   "birth-flowers/december-holly-ar": {
-   "title": "ديسمبر · العربية",
+   "title": "ديسمبر، البهشية · العربية",
    "collection": "birth-flowers",
    "collectionName": "Birth Flowers",
    "price": 5
@@ -59305,55 +59305,55 @@
    "price": 5
   },
   "fairy-tales/the-fox-and-the-grapes-pt": {
-   "title": "Estão verdes! · Português",
+   "title": "A raposa e as uvas · Português",
    "collection": "fairy-tales",
    "collectionName": "Fairy Tales & Myths",
    "price": 5
   },
   "fairy-tales/the-fox-and-the-grapes-es": {
-   "title": "¡Están verdes! · Español",
+   "title": "La zorra y las uvas · Español",
    "collection": "fairy-tales",
    "collectionName": "Fairy Tales & Myths",
    "price": 5
   },
   "fairy-tales/the-fox-and-the-grapes-fr": {
-   "title": "Ils sont trop verts ! · Français",
+   "title": "Le renard et les raisins · Français",
    "collection": "fairy-tales",
    "collectionName": "Fairy Tales & Myths",
    "price": 5
   },
   "fairy-tales/the-fox-and-the-grapes-fil": {
-   "title": "Maasim naman ang ubas! · Tagalog",
+   "title": "Ang soro at ang ubas · Tagalog",
    "collection": "fairy-tales",
    "collectionName": "Fairy Tales & Myths",
    "price": 5
   },
   "fairy-tales/the-fox-and-the-grapes-vi": {
-   "title": "Nho còn xanh lắm! · Tiếng Việt",
+   "title": "Con cáo và chùm nho · Tiếng Việt",
    "collection": "fairy-tales",
    "collectionName": "Fairy Tales & Myths",
    "price": 5
   },
   "fairy-tales/the-fox-and-the-grapes-zh": {
-   "title": "葡萄是酸的！ · 中文",
+   "title": "狐狸和葡萄 · 中文",
    "collection": "fairy-tales",
    "collectionName": "Fairy Tales & Myths",
    "price": 5
   },
   "fairy-tales/the-fox-and-the-grapes-ko": {
-   "title": "저 포도는 시어! · 한국어",
+   "title": "여우와 포도 · 한국어",
    "collection": "fairy-tales",
    "collectionName": "Fairy Tales & Myths",
    "price": 5
   },
   "fairy-tales/the-fox-and-the-grapes-ru": {
-   "title": "Зелен виноград! · Русский",
+   "title": "Лиса и виноград · Русский",
    "collection": "fairy-tales",
    "collectionName": "Fairy Tales & Myths",
    "price": 5
   },
   "fairy-tales/the-fox-and-the-grapes-ar": {
-   "title": "العنب حامض! · العربية",
+   "title": "الثعلب والعنب · العربية",
    "collection": "fairy-tales",
    "collectionName": "Fairy Tales & Myths",
    "price": 5
@@ -64159,55 +64159,55 @@
    "price": 5
   },
   "holidays/mom-youre-the-best-pt": {
-   "title": "Mãe · Português",
+   "title": "Mãe, você é a melhor · Português",
    "collection": "holidays",
    "collectionName": "Holidays & Dates",
    "price": 5
   },
   "holidays/mom-youre-the-best-es": {
-   "title": "Mamá · Español",
+   "title": "Mamá, eres la mejor · Español",
    "collection": "holidays",
    "collectionName": "Holidays & Dates",
    "price": 5
   },
   "holidays/mom-youre-the-best-fr": {
-   "title": "Maman · Français",
+   "title": "Maman, tu es la meilleure · Français",
    "collection": "holidays",
    "collectionName": "Holidays & Dates",
    "price": 5
   },
   "holidays/mom-youre-the-best-fil": {
-   "title": "Nanay · Tagalog",
+   "title": "Nanay, ikaw ang pinakamagaling · Tagalog",
    "collection": "holidays",
    "collectionName": "Holidays & Dates",
    "price": 5
   },
   "holidays/mom-youre-the-best-vi": {
-   "title": "Mẹ ơi · Tiếng Việt",
+   "title": "Mẹ ơi, mẹ là tuyệt nhất · Tiếng Việt",
    "collection": "holidays",
    "collectionName": "Holidays & Dates",
    "price": 5
   },
   "holidays/mom-youre-the-best-zh": {
-   "title": "妈妈 · 中文",
+   "title": "妈妈，你最棒 · 中文",
    "collection": "holidays",
    "collectionName": "Holidays & Dates",
    "price": 5
   },
   "holidays/mom-youre-the-best-ko": {
-   "title": "엄마 · 한국어",
+   "title": "엄마, 최고야 · 한국어",
    "collection": "holidays",
    "collectionName": "Holidays & Dates",
    "price": 5
   },
   "holidays/mom-youre-the-best-ru": {
-   "title": "Мама · Русский",
+   "title": "Мама, ты лучшая · Русский",
    "collection": "holidays",
    "collectionName": "Holidays & Dates",
    "price": 5
   },
   "holidays/mom-youre-the-best-ar": {
-   "title": "أمي، · العربية",
+   "title": "أمي، أنتِ الأفضل · العربية",
    "collection": "holidays",
    "collectionName": "Holidays & Dates",
    "price": 5
@@ -64267,55 +64267,55 @@
    "price": 5
   },
   "holidays/worth-the-hassle-pt": {
-   "title": "Canudo Esforço · Português",
+   "title": "O canudo valeu todo o esforço · Português",
    "collection": "holidays",
    "collectionName": "Holidays & Dates",
    "price": 5
   },
   "holidays/worth-the-hassle-es": {
-   "title": "Borla Esfuerzo · Español",
+   "title": "La borla valió todo el esfuerzo · Español",
    "collection": "holidays",
    "collectionName": "Holidays & Dates",
    "price": 5
   },
   "holidays/worth-the-hassle-fr": {
-   "title": "Diplôme Effort · Français",
+   "title": "Le diplôme valait bien tous ces efforts · Français",
    "collection": "holidays",
    "collectionName": "Holidays & Dates",
    "price": 5
   },
   "holidays/worth-the-hassle-fil": {
-   "title": "Tassel Hirap · Tagalog",
+   "title": "Sulit ang lahat ng hirap · Tagalog",
    "collection": "holidays",
    "collectionName": "Holidays & Dates",
    "price": 5
   },
   "holidays/worth-the-hassle-vi": {
-   "title": "Bằng Cố Gắng · Tiếng Việt",
+   "title": "Tấm bằng xứng đáng mọi vất vả · Tiếng Việt",
    "collection": "holidays",
    "collectionName": "Holidays & Dates",
    "price": 5
   },
   "holidays/worth-the-hassle-zh": {
-   "title": "荣耀辛苦 · 中文",
+   "title": "毕业流苏值得所有辛苦 · 中文",
    "collection": "holidays",
    "collectionName": "Holidays & Dates",
    "price": 5
   },
   "holidays/worth-the-hassle-ko": {
-   "title": "술 장식 고생의 보람 · 한국어",
+   "title": "고생한 보람이 있었어 · 한국어",
    "collection": "holidays",
    "collectionName": "Holidays & Dates",
    "price": 5
   },
   "holidays/worth-the-hassle-ru": {
-   "title": "Кисточка Усилий · Русский",
+   "title": "Кисточка стоила всех хлопот · Русский",
    "collection": "holidays",
    "collectionName": "Holidays & Dates",
    "price": 5
   },
   "holidays/worth-the-hassle-ar": {
-   "title": "الشرابة التعب · العربية",
+   "title": "الشرّابة تستحق كل هذا العناء · العربية",
    "collection": "holidays",
    "collectionName": "Holidays & Dates",
    "price": 5
@@ -64375,55 +64375,55 @@
    "price": 5
   },
   "holidays/happy-4th-pt": {
-   "title": "Feliz · Português",
+   "title": "Feliz 4 de julho · Português",
    "collection": "holidays",
    "collectionName": "Holidays & Dates",
    "price": 5
   },
   "holidays/happy-4th-es": {
-   "title": "Feliz · Español",
+   "title": "Feliz 4 de julio · Español",
    "collection": "holidays",
    "collectionName": "Holidays & Dates",
    "price": 5
   },
   "holidays/happy-4th-fr": {
-   "title": "Joyeux · Français",
+   "title": "Joyeux 4 juillet · Français",
    "collection": "holidays",
    "collectionName": "Holidays & Dates",
    "price": 5
   },
   "holidays/happy-4th-fil": {
-   "title": "Maligayang · Tagalog",
+   "title": "Maligayang ika-4 ng Hulyo · Tagalog",
    "collection": "holidays",
    "collectionName": "Holidays & Dates",
    "price": 5
   },
   "holidays/happy-4th-vi": {
-   "title": "Mừng · Tiếng Việt",
+   "title": "Chúc mừng ngày 4 tháng 7 · Tiếng Việt",
    "collection": "holidays",
    "collectionName": "Holidays & Dates",
    "price": 5
   },
   "holidays/happy-4th-zh": {
-   "title": "快乐 · 中文",
+   "title": "七月四日快乐 · 中文",
    "collection": "holidays",
    "collectionName": "Holidays & Dates",
    "price": 5
   },
   "holidays/happy-4th-ko": {
-   "title": "해피 · 한국어",
+   "title": "즐거운 7월 4일 · 한국어",
    "collection": "holidays",
    "collectionName": "Holidays & Dates",
    "price": 5
   },
   "holidays/happy-4th-ru": {
-   "title": "С днём · Русский",
+   "title": "Счастливого 4 июля · Русский",
    "collection": "holidays",
    "collectionName": "Holidays & Dates",
    "price": 5
   },
   "holidays/happy-4th-ar": {
-   "title": "سعيد · العربية",
+   "title": "4 يوليو سعيد · العربية",
    "collection": "holidays",
    "collectionName": "Holidays & Dates",
    "price": 5
@@ -69691,55 +69691,55 @@
    "price": 5
   },
   "christmas/snow-much-fun-pt": {
-   "title": "Diversão! · Português",
+   "title": "Neve, muita diversão! · Português",
    "collection": "christmas",
    "collectionName": "Christmas",
    "price": 5
   },
   "christmas/snow-much-fun-es": {
-   "title": "¡diversión! · Español",
+   "title": "¡Nieve, mucha diversión! · Español",
    "collection": "christmas",
    "collectionName": "Christmas",
    "price": 5
   },
   "christmas/snow-much-fun-fr": {
-   "title": "Amusante ! · Français",
+   "title": "Que de plaisir dans la neige ! · Français",
    "collection": "christmas",
    "collectionName": "Christmas",
    "price": 5
   },
   "christmas/snow-much-fun-fil": {
-   "title": "Saya! · Tagalog",
+   "title": "Ang saya sa niyebe! · Tagalog",
    "collection": "christmas",
    "collectionName": "Christmas",
    "price": 5
   },
   "christmas/snow-much-fun-vi": {
-   "title": "Quá Đi! · Tiếng Việt",
+   "title": "Tuyết vui quá! · Tiếng Việt",
    "collection": "christmas",
    "collectionName": "Christmas",
    "price": 5
   },
   "christmas/snow-much-fun-zh": {
-   "title": "好玩！ · 中文",
+   "title": "雪中好玩极了！ · 中文",
    "collection": "christmas",
    "collectionName": "Christmas",
    "price": 5
   },
   "christmas/snow-much-fun-ko": {
-   "title": "재밌어! · 한국어",
+   "title": "눈 오니까 너무 신나! · 한국어",
    "collection": "christmas",
    "collectionName": "Christmas",
    "price": 5
   },
   "christmas/snow-much-fun-ru": {
-   "title": "Весело! · Русский",
+   "title": "Снежное веселье! · Русский",
    "collection": "christmas",
    "collectionName": "Christmas",
    "price": 5
   },
   "christmas/snow-much-fun-ar": {
-   "title": "المرح! · العربية",
+   "title": "ثلج ومرح كثير! · العربية",
    "collection": "christmas",
    "collectionName": "Christmas",
    "price": 5
@@ -69853,55 +69853,55 @@
    "price": 5
   },
   "christmas/fresh-cut-trees-pt": {
-   "title": "Recém-Cortados · Português",
+   "title": "Pinheiros recém-cortados · Português",
    "collection": "christmas",
    "collectionName": "Christmas",
    "price": 5
   },
   "christmas/fresh-cut-trees-es": {
-   "title": "Recién Cortados · Español",
+   "title": "Árboles recién cortados · Español",
    "collection": "christmas",
    "collectionName": "Christmas",
    "price": 5
   },
   "christmas/fresh-cut-trees-fr": {
-   "title": "Fraîchement Coupés · Français",
+   "title": "Sapins fraîchement coupés · Français",
    "collection": "christmas",
    "collectionName": "Christmas",
    "price": 5
   },
   "christmas/fresh-cut-trees-fil": {
-   "title": "Na Puno · Tagalog",
+   "title": "Bagong putol na puno · Tagalog",
    "collection": "christmas",
    "collectionName": "Christmas",
    "price": 5
   },
   "christmas/fresh-cut-trees-vi": {
-   "title": "Mới Chặt · Tiếng Việt",
+   "title": "Cây thông mới đốn · Tiếng Việt",
    "collection": "christmas",
    "collectionName": "Christmas",
    "price": 5
   },
   "christmas/fresh-cut-trees-zh": {
-   "title": "圣诞树 · 中文",
+   "title": "新砍的圣诞树 · 中文",
    "collection": "christmas",
    "collectionName": "Christmas",
    "price": 5
   },
   "christmas/fresh-cut-trees-ko": {
-   "title": "트리 · 한국어",
+   "title": "갓 벤 트리 · 한국어",
    "collection": "christmas",
    "collectionName": "Christmas",
    "price": 5
   },
   "christmas/fresh-cut-trees-ru": {
-   "title": "Ёлки · Русский",
+   "title": "Свежесрубленные ёлки · Русский",
    "collection": "christmas",
    "collectionName": "Christmas",
    "price": 5
   },
   "christmas/fresh-cut-trees-ar": {
-   "title": "مقطوعة طازجة · العربية",
+   "title": "أشجار مقطوعة حديثًا · العربية",
    "collection": "christmas",
    "collectionName": "Christmas",
    "price": 5
@@ -71545,31 +71545,31 @@
    "price": 5
   },
   "summer/go-with-the-flow-pt": {
-   "title": "Deixa FLUIR · Português",
+   "title": "Deixa fluir · Português",
    "collection": "summer",
    "collectionName": "Summer",
    "price": 5
   },
   "summer/go-with-the-flow-es": {
-   "title": "Déjate LLEVAR · Español",
+   "title": "Déjate llevar · Español",
    "collection": "summer",
    "collectionName": "Summer",
    "price": 5
   },
   "summer/go-with-the-flow-fr": {
-   "title": "Suis le COURANT · Français",
+   "title": "Laisse-toi porter · Français",
    "collection": "summer",
    "collectionName": "Summer",
    "price": 5
   },
   "summer/go-with-the-flow-fil": {
-   "title": "Sumabay sa AGOS · Tagalog",
+   "title": "Sabayan mo lang ang agos · Tagalog",
    "collection": "summer",
    "collectionName": "Summer",
    "price": 5
   },
   "summer/go-with-the-flow-vi": {
-   "title": "Thuận theo DÒNG CHẢY · Tiếng Việt",
+   "title": "Cứ thuận theo dòng chảy · Tiếng Việt",
    "collection": "summer",
    "collectionName": "Summer",
    "price": 5
@@ -71587,13 +71587,13 @@
    "price": 5
   },
   "summer/go-with-the-flow-ru": {
-   "title": "Плыви по ТЕЧЕНИЮ · Русский",
+   "title": "Плыви по течению · Русский",
    "collection": "summer",
    "collectionName": "Summer",
    "price": 5
   },
   "summer/go-with-the-flow-ar": {
-   "title": "اترك نفسك للتيار · العربية",
+   "title": "دع الأمور تجري · العربية",
    "collection": "summer",
    "collectionName": "Summer",
    "price": 5
@@ -71869,55 +71869,55 @@
    "price": 5
   },
   "summer/sunshine-state-of-mind-pt": {
-   "title": "Alma · Português",
+   "title": "Alma ensolarada · Português",
    "collection": "summer",
    "collectionName": "Summer",
    "price": 5
   },
   "summer/sunshine-state-of-mind-es": {
-   "title": "Alma · Español",
+   "title": "Alma soleada · Español",
    "collection": "summer",
    "collectionName": "Summer",
    "price": 5
   },
   "summer/sunshine-state-of-mind-fr": {
-   "title": "Âme · Français",
+   "title": "Âme ensoleillée · Français",
    "collection": "summer",
    "collectionName": "Summer",
    "price": 5
   },
   "summer/sunshine-state-of-mind-fil": {
-   "title": "Maaraw Na · Tagalog",
+   "title": "Isip na maaraw · Tagalog",
    "collection": "summer",
    "collectionName": "Summer",
    "price": 5
   },
   "summer/sunshine-state-of-mind-vi": {
-   "title": "Tâm Hồn · Tiếng Việt",
+   "title": "Tâm hồn đầy nắng · Tiếng Việt",
    "collection": "summer",
    "collectionName": "Summer",
    "price": 5
   },
   "summer/sunshine-state-of-mind-zh": {
-   "title": "阳光 · 中文",
+   "title": "阳光心态 · 中文",
    "collection": "summer",
    "collectionName": "Summer",
    "price": 5
   },
   "summer/sunshine-state-of-mind-ko": {
-   "title": "햇살 같은 · 한국어",
+   "title": "햇살 같은 마음 · 한국어",
    "collection": "summer",
    "collectionName": "Summer",
    "price": 5
   },
   "summer/sunshine-state-of-mind-ru": {
-   "title": "Солнечное · Русский",
+   "title": "Солнечное настроение · Русский",
    "collection": "summer",
    "collectionName": "Summer",
    "price": 5
   },
   "summer/sunshine-state-of-mind-ar": {
-   "title": "مزاج · العربية",
+   "title": "روح مشمسة · العربية",
    "collection": "summer",
    "collectionName": "Summer",
    "price": 5
