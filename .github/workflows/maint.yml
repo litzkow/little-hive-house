@@ -362,7 +362,7 @@ jobs:
           node tools/maint/amazon-status.js
       - name: "Amazon: os ASINs de todos os ímãs (só leitura)"
         if: inputs.task == 'amazon-asins'
-        env: { GCLOUD_PROJECT: "${{ vars.FIREBASE_PROJECT || 'little-hive-house' }}" }
+        env: { GCLOUD_PROJECT: "${{ vars.FIREBASE_PROJECT || 'little-hive-house' }}", VALUE: "${{ inputs.value }}" }
         run: |
           (cd functions && npm install --no-audit --no-fund --omit=dev >/dev/null)
           node tools/maint/amazon-asins.js
