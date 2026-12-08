@@ -57,12 +57,12 @@ async function backdrop() {
 const KIT_SIZES = new Set([3, 7, 10, 20]);
 /** Magnets laid out on white, each with its soft shadow, in rows as square as they go. `tiles`: for each magnet, the
     site paths to try in order (the first that loads). Fetched all at once: Amazon gives up on a slow photo. */
-async function drawTiles(tiles, { margin = 150 } = {}) {
+async function drawTiles(tiles, { margin = 150, gapRatio = 0.1 } = {}) {
   const n = tiles.length;
   if (!n) return null;
   const sharp = require("sharp");
   const cols = Math.ceil(Math.sqrt(n)), rows = Math.ceil(n / cols);
-  const gap = Math.round(1700 / cols * 0.1);
+  const gap = Math.round(1700 / cols * gapRatio);
   const cell = Math.min(1100, Math.floor(Math.min((S - 2 * margin - gap * (cols - 1)) / cols, (S - 2 * margin - gap * (rows - 1)) / rows)));
   const top = Math.round((S - (rows * cell + (rows - 1) * gap)) / 2);
   const shadow = await sharp({ create: { width: cell + 80, height: cell + 80, channels: 4, background: { r: 255, g: 255, b: 255, alpha: 0 } } })
@@ -95,7 +95,8 @@ async function drawKit(collection, n) {
   const slugs = kitDesigns(collection).filter((s) => !TRADEMARKS.test((cat[s] || {}).title || s)).slice(0, n);
   if (slugs.length < Math.min(n, 3)) return null;
   // the 600 px website art is plenty for tiles this size
-  return drawTiles(slugs.map((s) => [`/assets/art/${s}.webp`, `/assets/print/${s}.jpg`]));
+  // 8 Dec 2026 (Thiago): bigger magnets, less white around them; how many is said in the second photo (how-<n>)
+  return drawTiles(slugs.map((s) => [`/assets/art/${s}.webp`, `/assets/print/${s}.jpg`]), { margin: 90, gapRatio: 0.05 });
 }
 
 /* The main photo of a photo, Personalize or business pack (6 Dec 2026): the pack's magnets on white (photo packs:

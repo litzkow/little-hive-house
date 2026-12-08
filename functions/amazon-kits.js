@@ -22,7 +22,8 @@ const KIT = {
   // the free-shipping template the owners create in Seller Central ("Kits"); until then the shop's only template
   shippingGroup: "legacy-template-id",
   perChart: 30,
-  chartsVersion: 3,   // 3: photo packs' main photo without captions, wide margin (8 Dec 2026)
+  chartsVersion: 4,   // 4: kits' main photo with bigger magnets and the "Pick any n designs" second photo (8 Dec 2026)
+  // 3: photo packs' main photo without captions, wide margin (8 Dec 2026)
   // 2:   // 2: no trademarked designs in the photos (8 Dec 2026)
 };
 
@@ -47,6 +48,8 @@ const hasLanguages = (id) => L().AMAZON.phraseCollections.includes(id) || /^fait
 
 const charts = (id) => Math.ceil(kitDesigns(id).length / KIT.perChart);
 const chartUrl = (id, p) => `${siteUrl()}/assets/feed/amazon-kits/${id}-${p}.jpg?v=${KIT.chartsVersion}`;
+// the second photo of each kit size: "Pick any n designs" and how to order (tools/amazon_kit_how.py), the same for all
+const howUrl = (n) => `${siteUrl()}/assets/feed/amazon-kits/how-${n}.jpg?v=${KIT.chartsVersion}`;
 const mainUrl = (id, n) => `${imageFn()}?kit=${encodeURIComponent(id)}&n=${n}&v=${KIT.chartsVersion}`;
 
 const kitTitle = (l, n) => L().fit([`${l.name} Fridge Magnets, Pick Your Own Set of ${n}`, "2x2 Inch Square", "Handmade"]);
@@ -136,7 +139,7 @@ function childBody(l, n) {
       fulfillment_availability: [{ fulfillment_channel_code: "DEFAULT", quantity: L().AMAZON.stock, lead_time_to_ship_max_days: 3 }],
       merchant_shipping_group: val(KIT.shippingGroup),
       main_product_image_locator: [{ media_location: mainUrl(l.id, n), marketplace_id: MP() }],
-      ...Object.fromEntries(chartImgs(l).map((u, i) => [`other_product_image_locator_${i + 1}`, [{ media_location: u, marketplace_id: MP() }]])),
+      ...Object.fromEntries([howUrl(n), ...chartImgs(l)].map((u, i) => [`other_product_image_locator_${i + 1}`, [{ media_location: u, marketplace_id: MP() }]])),
     },
   };
 }
@@ -344,5 +347,5 @@ async function send(id, { preview = true, hidden = false } = {}) {
   return { id, ...row };
 }
 
-module.exports = { kitShippingGroup, _setSchemaFetch: (fn) => { schemaFetch = fn || ((...a) => globalThis.fetch(...a)); }, send, _internal: { KIT, SETS, kitDesigns, hasLanguages, charts, bodies, kitTitle, parentTitle, bullets, description,
+module.exports = { kitShippingGroup, _setSchemaFetch: (fn) => { schemaFetch = fn || ((...a) => globalThis.fetch(...a)); }, send, _internal: { KIT, SETS, howUrl, kitDesigns, hasLanguages, charts, bodies, kitTitle, parentTitle, bullets, description,
   familyOf, setListing, SETS_LISTINGS, setTiles, setBodies, setTitle, setParentTitle, setImages, setKeywords } };
