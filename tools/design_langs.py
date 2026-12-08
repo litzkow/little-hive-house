@@ -55,6 +55,9 @@ def _table(col):
 
 def _title(mod, slug, lang, english):
     import svg_i18n as S
+    named = getattr(mod, "NAMES", None)
+    if isinstance(named, dict) and isinstance(named.get(slug), dict) and named[slug].get(lang):   # written by hand: used as is
+        return f"{named[slug][lang]} · {NATIVE[lang]}"
     lines = getattr(mod, "TITLE", {}).get(slug)
     if lines:
         T = S.table(mod.__name__.split(".")[-1].replace("_", "-"), slug)
