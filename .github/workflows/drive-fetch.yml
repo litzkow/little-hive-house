@@ -8,7 +8,10 @@ on:
   workflow_dispatch:
     inputs:
       folder:
-        description: "ID da pasta do Google Drive (vazio para só apagar)"
+        description: "ID da pasta do Google Drive (vazio para só apagar); várias separadas por vírgula, cada uma numa subpasta"
+        default: ""
+      arquivos:
+        description: "IDs de arquivos soltos do Drive, separados por vírgula (vão para a subpasta arquivos/)"
         default: ""
       apagar:
         description: "sim = só apaga a release entrega-<nome> (depois de usar)"
@@ -27,6 +30,7 @@ jobs:
     env:
       GH_TOKEN: ${{ github.token }}
       FOLDER: ${{ inputs.folder }}
+      FILES: ${{ inputs.arquivos }}
       NAME: ${{ inputs.name }}
     steps:
       - name: Apaga a release temporária
@@ -37,24 +41,30 @@ jobs:
         run: |
           set -e
           mkdir -p out
-          curl -fsSL "https://drive.google.com/embeddedfolderview?id=$FOLDER" -o lista.html
           python3 - <<'EOF'
-          import re, html, json
-          t = open("lista.html", encoding="utf8", errors="replace").read()
-          it = re.findall(r'id="entry-([^"]+)".*?flip-entry-title">(.*?)</div>', t, re.S)
-          json.dump([[i, html.unescape(n)] for i, n in it], open("lista.json", "w"))
-          json.dump([[i, html.unescape(n)] for i, n in it], open("out/_lista.json", "w"), ensure_ascii=False)
-          print(len(it), "arquivos")
-          EOF
-          python3 - <<'EOF'
-          import json, subprocess, re
-          for i, n in json.load(open("lista.json")):
-              safe = re.sub(r"[^\w.\-]", "_", n)
+          import html, json, os, re, subprocess
+          folders = [f.strip() for f in os.environ["FOLDER"].split(",") if f.strip()]
+          files = [f.strip() for f in os.environ["FILES"].split(",") if f.strip()]
+          many = len(folders) > 1 or bool(files)
+          def get(i, path):
               url = f"https://drive.usercontent.google.com/download?id={i}&export=download&confirm=t"
-              subprocess.run(["curl", "-fsSL", "--retry", "3", url, "-o", f"out/{safe}"], check=True)
+              subprocess.run(["curl", "-fsSL", "--retry", "3", url, "-o", path], check=True)
+          for f in folders:
+              d = f"out/{f}" if many else "out"
+              os.makedirs(d, exist_ok=True)
+              subprocess.run(["curl", "-fsSL", f"https://drive.google.com/embeddedfolderview?id={f}", "-o", "lista.html"], check=True)
+              t = open("lista.html", encoding="utf8", errors="replace").read()
+              it = [[i, html.unescape(n)] for i, n in re.findall(r'id="entry-([^"]+)".*?flip-entry-title">(.*?)</div>', t, re.S)]
+              json.dump(it, open(f"{d}/_lista.json", "w"), ensure_ascii=False)
+              print(f, len(it), "arquivos")
+              for i, n in it:
+                  get(i, f"{d}/" + re.sub(r"[^\w.\-]", "_", n))
+          if files:
+              os.makedirs("out/arquivos", exist_ok=True)
+              for i in files:
+                  get(i, f"out/arquivos/{i}")
           EOF
-          file out/* | head -50
-          if file out/* | grep -q HTML; then echo "Algum arquivo veio como página (pasta não é pública?)"; exit 1; fi
+          if find out -type f ! -name '_lista.json' -exec file {} + | grep -q HTML; then echo "Algum arquivo veio como página (pasta não é pública?)"; exit 1; fi
       - name: Anexa numa release temporária
         if: inputs.apagar != 'sim'
         run: |
