@@ -17,7 +17,7 @@ const mail = require("./mail");
 const O = require("./orders");
 
 const MAX_EVENTS = 20;
-const STALL_DAYS = 7;
+const STALL_DAYS = 4;   // 9 Dec 2026 (Thiago): 7 was too long for Ground Advantage (2-5 business days)
 const STOP_DAYS = 30;
 const MAX_PER_RUN = 50;          // USPS gives new apps a small hourly quota; the oldest-checked orders go first
 const DAY = 86400000;
@@ -243,7 +243,7 @@ function plan(order, parsed, now = Date.now()) {
         out.alerts.push({ kind: "exception", key, text: (top && top.text) || parsed.detail || "The carrier reported a problem." });
       }
     }
-    // 7+ days without a new scan (or since shipping when there are none): one alert per quiet spell
+    // STALL_DAYS+ days without a new scan (or since shipping when there are none): one alert per quiet spell
     const quietSince = lastMove || shippedMs;
     if (!out.deliveredAt && quietSince && now - quietSince >= STALL_DAYS * DAY) {
       const key = new Date(quietSince).toISOString();

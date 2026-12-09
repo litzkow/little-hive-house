@@ -8,7 +8,7 @@ const deps = require("./deps");
 const mail = require("./mail");
 const O = require("./orders");
 
-const DAYS = 10;
+const DAYS = 8;   // 9 Dec 2026 (Thiago): was 10
 
 /** Pure: picks the late orders from [{id, data}] at time `now` (ms). */
 function lateShipments(docs, now = Date.now()) {

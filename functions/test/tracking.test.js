@@ -180,18 +180,18 @@ test("plan: a carrier problem alerts the shop once per new problem", () => {
   assert.equal(T.plan(shippedOrder(p2.fulfillment), newer, NOW + 86400000).alerts.length, 1, "a new problem alerts again");
 });
 
-test("plan: 7 days without a new scan alerts once; 30 days stops", () => {
+test("plan: 4 days without a new scan alerts once; 30 days stops", () => {
   const quiet = T.parseUsps(USPS.inTransit);           // last scan Oct 13 02:10
   const day = 86400000;
-  assert.equal(T.plan(shippedOrder(), quiet, Date.parse("2026-10-19T00:00:00Z")).alerts.length, 0, "6 days: fine");
-  const p = T.plan(shippedOrder(), quiet, Date.parse("2026-10-20T03:00:00Z"));
+  assert.equal(T.plan(shippedOrder(), quiet, Date.parse("2026-10-16T00:00:00Z")).alerts.length, 0, "3 days: fine");
+  const p = T.plan(shippedOrder(), quiet, Date.parse("2026-10-17T03:00:00Z"));
   assert.equal(p.alerts.length, 1);
   assert.equal(p.alerts[0].kind, "stalled");
-  assert.match(p.alerts[0].text, /No new scan for 7 days/);
-  assert.equal(T.plan(shippedOrder(p.fulfillment), quiet, Date.parse("2026-10-21T03:00:00Z")).alerts.length, 0, "once per quiet spell");
+  assert.match(p.alerts[0].text, /No new scan for 4 days/);
+  assert.equal(T.plan(shippedOrder(p.fulfillment), quiet, Date.parse("2026-10-18T03:00:00Z")).alerts.length, 0, "once per quiet spell");
   // never scanned at all: counts from shipping
-  const label = T.plan(shippedOrder(), { source: "usps", status: "pre_transit", detail: "Label created", events: [] }, Date.parse("2026-10-19T16:00:00Z"));
-  assert.match(label.alerts[0].text, /No carrier scan in the 7 days since it shipped/);
+  const label = T.plan(shippedOrder(), { source: "usps", status: "pre_transit", detail: "Label created", events: [] }, Date.parse("2026-10-16T16:00:00Z"));
+  assert.match(label.alerts[0].text, /No carrier scan in the 4 days since it shipped/);
   // 30 days after shipping: stop, even when the check failed
   const stop = T.plan(shippedOrder(), null, Date.parse("2026-10-12T15:00:00Z") + 30 * day + 1000);
   assert.equal(stop.stop, true);
@@ -336,11 +336,12 @@ test("trackShipments: problems are batched into one shop alert, once", async () 
   answers["9400STALLED"] = USPS.inTransit;            // last scan Oct 13
   const later = Date.parse("2026-10-21T12:00:00Z");
   const r = await T.trackShipments({ now: later });
-  assert.equal(r.alerts, 2);
+  // since 9 Dec 2026 a package is "stalled" after 4 quiet days: o1 is also quiet now, so 3 alerts (o1 twice)
+  assert.equal(r.alerts, 3);
   assert.equal(net.emails.length, 1);
   const e = net.emails[0];
   assert.equal(e.to[0], "support@littlehivehouse.com");
-  assert.match(e.subject, /2 shipments need a look/);
+  assert.match(e.subject, /3 shipments need a look/);
   assert.match(e.text, /Notice Left/);
   assert.match(e.text, /No new scan for 8 days/);
   assert.match(e.html, /admin\/#order\/o1/);
