@@ -298,11 +298,8 @@ test("trackShipments: out for delivery -> one email; delivered -> delivered + on
   assert.match(o.adminNotes.at(-1).text, /automatically \(usps tracking\)/);
   assert.equal(net.emails.length, 2);
   assert.match(net.emails[1].subject, /how do they look on your fridge/i);
-  // the owners get one phone notification that it was delivered
-  const dv = pushes.filter((x) => /Entregue/.test(x.title));
-  assert.equal(dv.length, 1);
-  assert.match(dv[0].body, /Karina Vargas · 1 ímã/);
-  assert.match(dv[0].url, /#order\/o1$/);
+  // 9 Dec 2026: no phone notification for "delivered" any more (Thiago found them confusing)
+  assert.equal(pushes.filter((x) => /Entregue/.test(x.title)).length, 0);
   require("../push").setSender(null);
   // delivered orders are no longer polled
   const before = net.calls.length;
@@ -435,4 +432,12 @@ test("plan: the same scan resent with another timestamp, or a near-identical sca
   const next = T.plan(shippedOrder(twin.fulfillment), { ...scan("2026-12-08T09:00:00Z", "Arrived at USPS Regional Facility"),
     events: [{ at: "2026-12-08T09:00:00Z", text: "Arrived at USPS Regional Facility", status: "in_transit", location: "Atlanta GA Distribution Center" }] }, NOW + 86400000);
   assert.ok(next.update, "a real new step still notifies");
+});
+
+test("the owners get no phone notification for each USPS scan nor for delivered, only for problems (9 Dec 2026)", async () => {
+  const P = require("../push");
+  assert.ok(P.MUTED.has("admin_tracking") && P.MUTED.has("admin_delivered"));
+  assert.ok(!P.MUTED.has("admin_delivery_check"));
+  const r = await P.notifyAdmins("admin_tracking", { order: { id: "o1", number: "LHH-1" }, update: {} });
+  assert.deepEqual(r, { sent: 0, gone: 0, failed: 0 });
 });

@@ -328,8 +328,13 @@ async function deliver(snap, msg, keys) {
 }
 
 /** Pushes an admin alert to every subscribed phone that wants this kind. Never throws. Returns {sent, gone, failed}. */
+/* 9 Dec 2026 (Thiago): no phone notification for each USPS scan nor for "delivered": too confusing. Only the
+   warning about a package with a problem (late, stuck, returned) stays. Tracking still shows on the order. */
+const MUTED = new Set(["admin_tracking", "admin_delivered"]);
+
 async function notifyAdmins(kind, data, { only, exceptUid } = {}) {
   const out = { sent: 0, gone: 0, failed: 0 };
+  if (MUTED.has(kind)) return out;
   try {
     const msg = message(kind, data);
     if (!msg) return out;
@@ -553,4 +558,4 @@ async function watchPush({ now = Date.now() } = {}) {
   return out;
 }
 
-module.exports = { notifyAdmins, message, trackingPt, adminPush, watchPush, REASONS, setSender, generateVapidKeys, vapidKeys, resetCache, subId, KIND_PREF, PREFS, magnetsOf };
+module.exports = { MUTED, notifyAdmins, message, trackingPt, adminPush, watchPush, REASONS, setSender, generateVapidKeys, vapidKeys, resetCache, subId, KIND_PREF, PREFS, magnetsOf };
