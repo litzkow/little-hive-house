@@ -108,7 +108,12 @@ async function drawTiles(tiles, { margin = 150, gapRatio = 0.1, border = 0 } = {
     if (!arts[i]) continue;
     // border: the printed black edge of a photo magnet, so a light photo never runs into the white background
     const bw = Math.round(cell * border), inner = cell - 2 * bw;
-    const art = await sharp(arts[i]).resize(inner, inner, { fit: "cover" }).flatten({ background: "#ffffff" }).png().toBuffer();
+    let src = arts[i];
+    if (tiles[i].crop) {   // a sample photo with a mat: only the photo inside it
+      const { width: w, height: h } = await sharp(src).metadata(), cx = Math.round(w * tiles[i].crop), cy = Math.round(h * tiles[i].crop);
+      src = await sharp(src).extract({ left: cx, top: cy, width: w - 2 * cx, height: h - 2 * cy }).png().toBuffer();
+    }
+    const art = await sharp(src).resize(inner, inner, { fit: "cover" }).flatten({ background: "#ffffff" }).png().toBuffer();
     const face = bw ? await sharp({ create: { width: cell, height: cell, channels: 3, background: "#151515" } }).composite([{ input: art, left: bw, top: bw }]).png().toBuffer() : art;
     layers.push({ input: shadow, left: x - 40 + 3, top: y - 40 + Math.round(cell / 60) }, { input: face, left: x, top: y });
   }
@@ -141,9 +146,9 @@ async function drawSet(id, n) {
   // photo packs: Amazon refused photos that fill the picture ("non-pure white background") and captions ("text"),
   // 8 Dec 2026: at most 9 caption-free photos (setTiles), with a wide white margin
   const { familyOf, setListing } = require("./amazon-kits")._internal;
-  // 8 Dec 2026: still "non-pure white" (two sample photos have a cream mat that ran into the white): each photo now
-  // with the black edge the photo magnets are printed with
-  return familyOf(setListing(String(id))) === "photo" ? drawTiles(tiles.slice(0, 9), { margin: 300, border: 0.06 }) : drawTiles(tiles);
+  // 8 Dec 2026: still "non-pure white": two sample photos had a cream mat that ran into the white, now cut away
+  // (setTiles crop); no frame or border, the photo to the edge, as the magnets are sold (Thiago)
+  return familyOf(setListing(String(id))) === "photo" ? drawTiles(tiles.slice(0, 9), { margin: 300 }) : drawTiles(tiles);
 }
 
 /* A kit's or pack's picture takes up to 20 magnets fetched from the site: Amazon gave up waiting for the first one

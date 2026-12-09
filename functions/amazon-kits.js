@@ -164,6 +164,8 @@ const PHOTO_SAMPLES = {
   "pet-photo-magnets": ["pets-1", "pets-3"],
   "family-photo-magnets": ["family-3", "baby-1", "graduation-2", "wedding-2"],
 };
+/** Share of each side to cut from a sample photo that has a mat around it (the site's showcase pictures). */
+const PHOTO_CROP = { "family-3": 0.17, "wedding-2": 0.06 };
 const ALL = () => require("./etsy-listings.json");
 const familyOf = (l) => (!l ? null : l.kind === "photo" ? "photo" : l.kind === "custom" && /^p-/.test(l.id) ? "personal" : l.kind === "custom" && /^biz-/.test(l.id) ? "business" : null);
 const SETS_LISTINGS = () => ALL().listings.filter((l) => familyOf(l));
@@ -176,7 +178,8 @@ function setTiles(id, n) {
   const shown = Math.min(n, SETS[f].shown);
   if (f === "photo") {
     const pics = PHOTO_SAMPLES[l.id] || PHOTO_SAMPLES["photo-magnets"];
-    return Array.from({ length: shown }, (_, i) => [`/assets/showcase/${pics[i % pics.length]}.webp`]);
+    // 8 Dec 2026 (Thiago): the photo alone to the edge, no frame; two samples have a cream mat, cut away here
+    return Array.from({ length: shown }, (_, i) => Object.assign([`/assets/showcase/${pics[i % pics.length]}.webp`], { crop: PHOTO_CROP[pics[i % pics.length]] || 0 }));
   }
   const d = (l.designs || [])[0];
   return d ? Array.from({ length: shown }, () => [`/assets/occasions/${d}.webp`]) : null;
@@ -244,7 +247,7 @@ function setImages(l) {
   return [...idx.filter((k) => !skip.includes(k)).slice(0, 7).map((k) => `${siteUrl()}/etsy/img/${l.id}/${k}.jpg?v=${v}`), L().chooseImg()];
 }
 /* the photo packs' own picture version (8 Dec 2026: black edge on each photo), so the kits' pictures stay as they are */
-const PHOTO_SET_V = 2;
+const PHOTO_SET_V = 3;   // 3: no frame, the photo to the edge (Thiago)
 const setMain = (id, n) => `${imageFn()}?set=${encodeURIComponent(id)}&n=${n}&v=${KIT.chartsVersion}${familyOf(setListing(id)) === "photo" ? `p${PHOTO_SET_V}` : ""}`;
 
 function setCommon(l) {
