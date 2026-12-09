@@ -191,6 +191,12 @@ jobs:
         if: always() && inputs.task == 'addon-allow'
         env: { WHO: "${{ inputs.value }}", DAYS: "7" }
         run: node tools/maint/addon-allow.js
+      - name: "Pedido: por que a etiqueta custou o que custou (value = número do pedido; não compra nada)"
+        if: always() && inputs.task == 'label-probe'
+        env: { VALUE: "${{ inputs.value }}", SHIPPO_API_KEY: "${{ secrets.SHIPPO_API_KEY }}" }
+        run: |
+          (cd functions && npm install --no-audit --no-fund --omit=dev >/dev/null)
+          node tools/maint/label-probe.js
       - name: "Pedido: tem etiqueta comprada"
         if: always() && inputs.task == 'check-order'
         env: { ORDER: "${{ inputs.value }}", CHECK: label, SHIPPO_API_KEY: "${{ secrets.SHIPPO_API_KEY }}" }
