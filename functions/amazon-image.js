@@ -84,7 +84,7 @@ async function backdrop() {
 const KIT_SIZES = new Set([3, 7, 10, 20]);
 /** Magnets laid out on white, each with its soft shadow, in rows as square as they go. `tiles`: for each magnet, the
     site paths to try in order (the first that loads). Fetched all at once: Amazon gives up on a slow photo. */
-async function drawTiles(tiles, { margin = 150, gapRatio = 0.1 } = {}) {
+async function drawTiles(tiles, { margin = 150, gapRatio = 0.1, border = 0 } = {}) {
   const n = tiles.length;
   if (!n) return null;
   const sharp = require("sharp");
@@ -94,7 +94,9 @@ async function drawTiles(tiles, { margin = 150, gapRatio = 0.1 } = {}) {
   const top = Math.round((S - (rows * cell + (rows - 1) * gap)) / 2);
   const shadow = await sharp({ create: { width: cell + 80, height: cell + 80, channels: 4, background: { r: 255, g: 255, b: 255, alpha: 0 } } })
     .composite([{ input: await sharp({ create: { width: cell, height: cell, channels: 4, background: { r: 0, g: 0, b: 0, alpha: 0.26 } } }).png().toBuffer(), left: 40, top: 40 }])
-    .blur(Math.max(4, Math.round(cell / 40))).png().toBuffer();
+    .png().toBuffer()
+    // sharp blurs before it composites, so the blur is its own step (before 8 Dec 2026 the shadow came out as a hard grey edge)
+    .then((b) => sharp(b).blur(Math.max(4, Math.round(cell / 40))).png().toBuffer());
   const cache = new Map();
   const get = (u) => { if (!cache.has(u)) cache.set(u, fetchBytes(`${siteUrl()}${u}`)); return cache.get(u); };
   const arts = await Promise.all(tiles.map(async (urls) => { for (const u of urls) { const b = await get(u); if (b) return b; } return null; }));
@@ -104,7 +106,10 @@ async function drawTiles(tiles, { margin = 150, gapRatio = 0.1 } = {}) {
     const left0 = Math.round((S - (inRow * cell + (inRow - 1) * gap)) / 2);
     const x = left0 + (i - r * cols) * (cell + gap), y = top + r * (cell + gap);
     if (!arts[i]) continue;
-    const face = await sharp(arts[i]).resize(cell, cell, { fit: "cover" }).flatten({ background: "#ffffff" }).png().toBuffer();
+    // border: the printed black edge of a photo magnet, so a light photo never runs into the white background
+    const bw = Math.round(cell * border), inner = cell - 2 * bw;
+    const art = await sharp(arts[i]).resize(inner, inner, { fit: "cover" }).flatten({ background: "#ffffff" }).png().toBuffer();
+    const face = bw ? await sharp({ create: { width: cell, height: cell, channels: 3, background: "#151515" } }).composite([{ input: art, left: bw, top: bw }]).png().toBuffer() : art;
     layers.push({ input: shadow, left: x - 40 + 3, top: y - 40 + Math.round(cell / 60) }, { input: face, left: x, top: y });
   }
   if (!layers.length) return null;
@@ -136,7 +141,9 @@ async function drawSet(id, n) {
   // photo packs: Amazon refused photos that fill the picture ("non-pure white background") and captions ("text"),
   // 8 Dec 2026: at most 9 caption-free photos (setTiles), with a wide white margin
   const { familyOf, setListing } = require("./amazon-kits")._internal;
-  return familyOf(setListing(String(id))) === "photo" ? drawTiles(tiles.slice(0, 9), { margin: 340 }) : drawTiles(tiles);
+  // 8 Dec 2026: still "non-pure white" (two sample photos have a cream mat that ran into the white): each photo now
+  // with the black edge the photo magnets are printed with
+  return familyOf(setListing(String(id))) === "photo" ? drawTiles(tiles.slice(0, 9), { margin: 300, border: 0.06 }) : drawTiles(tiles);
 }
 
 /* A kit's or pack's picture takes up to 20 magnets fetched from the site: Amazon gave up waiting for the first one

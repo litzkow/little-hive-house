@@ -243,7 +243,9 @@ function setImages(l) {
   const skip = AMAZON_SKIP_IMG[l.id] || [];
   return [...idx.filter((k) => !skip.includes(k)).slice(0, 7).map((k) => `${siteUrl()}/etsy/img/${l.id}/${k}.jpg?v=${v}`), L().chooseImg()];
 }
-const setMain = (id, n) => `${imageFn()}?set=${encodeURIComponent(id)}&n=${n}&v=${KIT.chartsVersion}`;
+/* the photo packs' own picture version (8 Dec 2026: black edge on each photo), so the kits' pictures stay as they are */
+const PHOTO_SET_V = 2;
+const setMain = (id, n) => `${imageFn()}?set=${encodeURIComponent(id)}&n=${n}&v=${KIT.chartsVersion}${familyOf(setListing(id)) === "photo" ? `p${PHOTO_SET_V}` : ""}`;
 
 function setCommon(l) {
   return {
