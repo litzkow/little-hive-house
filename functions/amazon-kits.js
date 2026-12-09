@@ -168,7 +168,10 @@ const PHOTO_SAMPLES = {
 const PHOTO_CROP = { "family-3": 0.17, "wedding-2": 0.06 };
 const ALL = () => require("./etsy-listings.json");
 const familyOf = (l) => (!l ? null : l.kind === "photo" ? "photo" : l.kind === "custom" && /^p-/.test(l.id) ? "personal" : l.kind === "custom" && /^biz-/.test(l.id) ? "business" : null);
-const SETS_LISTINGS = () => ALL().listings.filter((l) => familyOf(l));
+/* Personalize collections kept on the site but off Amazon (8 Dec 2026, Thiago: Sports fans "tira só da Amazon"):
+   never sent again; the SKUs already there were set to 0 stock (maint amazon-kits "off:"), nothing deleted. */
+const OFF_AMAZON = new Set(["p-sports"]);
+const SETS_LISTINGS = () => ALL().listings.filter((l) => familyOf(l) && !OFF_AMAZON.has(l.id));
 const setListing = (id) => SETS_LISTINGS().find((l) => l.id === id) || null;
 
 /** For each magnet of the main picture, the site paths to try (amazon-image.js drawTiles), or null. */
@@ -353,4 +356,4 @@ async function send(id, { preview = true, hidden = false } = {}) {
 }
 
 module.exports = { kitShippingGroup, _setSchemaFetch: (fn) => { schemaFetch = fn || ((...a) => globalThis.fetch(...a)); }, send, _internal: { KIT, SETS, howUrl, kitDesigns, hasLanguages, charts, bodies, kitTitle, parentTitle, bullets, description,
-  familyOf, setListing, SETS_LISTINGS, setTiles, setBodies, setTitle, setParentTitle, setImages, setKeywords } };
+  familyOf, setListing, SETS_LISTINGS, OFF_AMAZON, setTiles, setBodies, setTitle, setParentTitle, setImages, setKeywords } };

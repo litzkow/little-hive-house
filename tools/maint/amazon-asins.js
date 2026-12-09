@@ -18,7 +18,7 @@ const A = require("../../functions/amazon")._internal;
     const K = require("../../functions/amazon-kits")._internal;
     for (const l of all) {
       if (l.kind === "design") for (const b of K.bodies(l)) if (!b.parent) skus.push(b.sku);
-      if (K.familyOf(l)) for (const b of K.setBodies(l)) if (!b.parent) skus.push(b.sku);
+      if (K.familyOf(l) && !K.OFF_AMAZON.has(l.id)) for (const b of K.setBodies(l)) if (!b.parent) skus.push(b.sku);
     }
   } else for (const l of all.filter((x) => x.kind === "design")) for (const r of L.rows(l)) skus.push(`${l.id}-${r.n}`);
   const out = new Map();
