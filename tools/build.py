@@ -1211,6 +1211,22 @@ def page_products():
     for d in base.glob("*"):
         if d.is_dir() and not any(d.iterdir()):
             _shutil.rmtree(d)
+    # 9 Dec 2026: the older place magnets taken off (catalog.py OLD_PLACES) keep their old address, which now opens
+    # the collection with the new painted ones (old links from Google, Pinterest or a saved page still land somewhere)
+    from catalog import OLD_PLACES
+    for c in ALL_COLLECTIONS:
+        if c["slug"] not in OLD_PLACES:
+            continue
+        for x in c["order"]:
+            if "-poster" in x:
+                continue
+            for suf in [""]:   # the archive already lists every language version (design_langs)
+                if f'{c["slug"]}/{x}{suf}.html' in keep:
+                    continue
+                write(f'm/{c["slug"]}/{x}{suf}.html', '<!doctype html><html lang="en"><head><meta charset="utf-8">'
+                      f'<meta name="robots" content="noindex"><meta http-equiv="refresh" content="0; url=../../collections/{c["slug"]}.html">'
+                      f'<link rel="canonical" href="https://littlehivehouse.com/collections/{c["slug"]}.html"><title>Little Hive House</title></head>'
+                      f'<body><a href="../../collections/{c["slug"]}.html">See the collection</a></body></html>\n')
 
 
 def feed_id(col_slug, slug):
@@ -1267,6 +1283,10 @@ def write_google_feed():
         t = title_for(c, x)
         ftitle = f"{t} Fridge Magnet, Handmade 2x2 in, {c['name']} Collection"[:150]
         ids[feed_id(c["slug"], x)] = [f'{c["slug"]}/{x}', t, c["name"], ftitle]   # [cart id, name, collection, catalog title]
+        # 9 Dec 2026 (Thiago): Instagram/Facebook and Google show the English version only, like the site does
+        # (the site switches language; those shops can't, so every language at once looked like a mess)
+        if (c.get("langs") or {}).get(x, "en") != "en":
+            continue
         img, _ = design_image(c["slug"], x)
         img = feed_jpg(img)
         grp = PARENT.get(c["slug"]) or next((g for g in GROUPS if c["slug"] in g.get("all", [])), None)

@@ -9,6 +9,7 @@ const { FakeDB, FakeAuth } = require("./fakes");
 const deps = require("../deps");
 
 const LISTINGS = require("../etsy-listings.json").listings.filter((l) => l.kind === "design");
+const ON = LISTINGS.filter((l) => !require("../store-off").isOff(l));   // 9 Dec 2026: the old places are off every store
 const byId = (id) => LISTINGS.find((l) => l.id === id);
 
 test("price: the site's $5 is $5.99 on Amazon; always ends in .99 and is at least 20% more", () => {
@@ -133,11 +134,12 @@ test("check: every listing in VALIDATION_PREVIEW, parent first; the same issue o
 
 test("listings: each collection with its designs, Amazon's price and where it is", async () => {
   const { db, M } = setup(() => ok({}));
-  db.docs.set("amazon/listings", { places: { state: "sent", sentAt: "2026-12-04" } });
+  db.docs.set("amazon/listings", { "places-painted": { state: "sent", sentAt: "2026-12-04" } });
   const s = await M.adminAmazon({ action: "listings" }, ADMIN);
   assert.equal(s.price, 5.99);
-  assert.equal(s.collections.length, LISTINGS.length);
-  assert.equal(s.collections.find((c) => c.id === "places").state, "sent");
+  assert.equal(s.collections.length, ON.length);
+  assert.equal(s.collections.find((c) => c.id === "places-painted").state, "sent");
+  assert.equal(s.collections.find((c) => c.id === "places"), undefined, "the old places are off every store");
   assert.equal(s.collections.find((c) => c.id === "faith-jewish").designs, 45);
 });
 
@@ -207,14 +209,14 @@ test("queue: one tap lines up the collections; the job works through them in its
   const { db, M } = setup(() => ok({ status: "VALID", issues: [] }));
   const pushed = [];
   require("../push").setSender(async (sub, payload) => { pushed.push(JSON.parse(payload)); return { statusCode: 201 }; });
-  db.docs.set("amazon/listings", { places: { state: "live", sentAt: "x" } });
+  db.docs.set("amazon/listings", { "places-painted": { state: "live", sentAt: "x" } });
   const q = await M.adminAmazon({ action: "queue", mode: "publish" }, ADMIN);
-  assert.equal(q.total, LISTINGS.length - 1);   // places is already on sale
+  assert.equal(q.total, ON.length - 1);   // places-painted is already on sale (and the old places are off)
   const L = require("../amazon-listings");
   // a short budget: the first collection is cut in the middle, and the queue keeps where it stopped (8 Dec 2026)
   let t = 0;
   const r1 = await L.work({ budgetMs: 30, now: () => (t += 5) });
-  assert.equal(r1.left, LISTINGS.length - 1);
+  assert.equal(r1.left, ON.length - 1);
   const q1 = db.get("amazon/queue");
   assert.ok(q1.pos > 0 && q1.carry && q1.carry.sent === q1.pos, JSON.stringify({ pos: q1.pos, sent: q1.carry && q1.carry.sent }));
   const r2 = await L.work({ budgetMs: 1e9 });
@@ -223,7 +225,8 @@ test("queue: one tap lines up the collections; the job works through them in its
   assert.equal((await L.status()).queue, null);
   const rows = db.get("amazon/listings");
   assert.equal(rows.brasil.state, "sent");
-  assert.equal(rows.places.state, "live");
+  assert.equal(rows["places-painted"].state, "live");
+  assert.equal(rows.places, undefined, "the old places are never sent again");
   await assert.rejects(M.adminAmazon({ action: "queue", mode: "nope" }, ADMIN), /Unknown mode/);
   n++;
 });

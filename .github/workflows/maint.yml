@@ -306,6 +306,12 @@ jobs:
         run: |
           (cd functions && npm install --no-audit --no-fund --omit=dev >/dev/null)
           node tools/maint/social-fix.js
+      - name: "Etsy: tirar anúncios inteiros de venda ou voltar (value off:ids ou on:ids; nada é apagado)"
+        if: inputs.task == 'etsy-off'
+        env: { ETSY_KEYSTRING: "${{ secrets.ETSY_KEYSTRING }}", ETSY_SHARED_SECRET: "${{ secrets.ETSY_SHARED_SECRET }}", VALUE: "${{ inputs.value }}" }
+        run: |
+          (cd functions && npm install --no-audit --no-fund --omit=dev >/dev/null)
+          node tools/maint/etsy-off.js
       - name: "Etsy: permissões e pedidos"
         if: inputs.task == 'etsy-check'
         env: { ETSY_KEYSTRING: "${{ secrets.ETSY_KEYSTRING }}", ETSY_SHARED_SECRET: "${{ secrets.ETSY_SHARED_SECRET }}" }

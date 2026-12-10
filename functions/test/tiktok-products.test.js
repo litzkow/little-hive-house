@@ -125,8 +125,9 @@ test("the order on TikTok: the painted Places in front, then designs, photo, per
   const ids = P.LISTINGS().map((l) => l.id);
   assert.deepEqual(ids.slice(0, P.FRONT.length), P.FRONT);
   assert.equal(ids[0], "places-painted");
-  const all = require("../etsy-listings.json").listings.filter((l) => ["design", "photo", "custom"].includes(l.kind));
+  const all = require("../etsy-listings.json").listings.filter((l) => ["design", "photo", "custom"].includes(l.kind) && !require("../store-off").isOff(l));
   assert.equal(ids.length, all.length);
+  assert.ok(!ids.includes("places") && !ids.includes("world"), "the old places are off every store (9 Dec 2026)");
   assert.equal(new Set(ids).size, ids.length);
   // no long run of one kind: within any 6 products after the front there is a design and a business one
   const kind = (id) => { const l = all.find((x) => x.id === id); return l.kind === "design" ? "d" : l.kind === "photo" ? "p" : /^biz-/.test(id) ? "b" : "z"; };

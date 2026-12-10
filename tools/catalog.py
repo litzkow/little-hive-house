@@ -563,3 +563,17 @@ for _col in COLLECTIONS:
     if _col.get("alt"):
         _col["alt"] = {k: v for k, v in _col["alt"].items() if _keep(k)}
 FEATURED = [f for f in FEATURED if f[1] not in RETIRED.get(f[0], set())]
+
+# 9 Dec 2026 (Thiago): the older colored place magnets ("Retro" and "Classic" in USA Places and World Places) come off
+# everywhere; only the new painted posters stay there (Watercolor, Ink and Sketch cities stay as they are). They stay in
+# ALL_COLLECTIONS, so old orders still find them. The stores: functions/store-off.js.
+OLD_PLACES = ("places", "world")
+for _col in COLLECTIONS:
+    if _col["slug"] not in OLD_PLACES:
+        continue
+    _new = lambda s: "-poster" in s  # noqa: E731 (the painted ones and their language versions)
+    _col["order"] = [s for s in _col["order"] if _new(s)]
+    _col["more"] = [s for s in _col.get("more", []) if _new(s)]
+    if _col.get("alt"):
+        _col["alt"] = {k: v for k, v in _col["alt"].items() if _new(k)}
+FEATURED = [f for f in FEATURED if f[0] not in OLD_PLACES or "-poster" in f[1]]

@@ -27,7 +27,7 @@ const KIT = {
   // 2:   // 2: no trademarked designs in the photos (8 Dec 2026)
 };
 
-const LISTINGS = () => require("./etsy-listings.json").listings.filter((l) => l.kind === "design");
+const LISTINGS = () => require("./etsy-listings.json").listings.filter((l) => l.kind === "design" && !require("./store-off").isOff(l));
 const MP = () => A().US;
 const lang = (value) => [{ value, language_tag: "en_US", marketplace_id: MP() }];
 const val = (value) => [{ value, marketplace_id: MP() }];

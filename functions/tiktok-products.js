@@ -65,7 +65,7 @@ function shopOrder(list) {
   keyed.sort((a, b) => a.k - b.k || a.g - b.g);
   return front.concat(keyed.map((x) => x.l));
 }
-const LISTINGS = () => shopOrder(ALL());
+const LISTINGS = () => shopOrder(ALL()).filter((l) => !require("./store-off").isOff(l));   // 9 Dec 2026: store-off.js
 
 /** The packs of a photo / Personalize / business listing (its "Pack size" options) at the site's price for each:
     [{n, price}] (a size the site doesn't sell is left out). */

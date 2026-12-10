@@ -35,7 +35,7 @@ const AMAZON = {
   pkg: { length: 7, width: 5, height: 1 },
 };
 
-const LISTINGS = () => require("./etsy-listings.json").listings.filter((l) => l.kind === "design");
+const LISTINGS = () => require("./etsy-listings.json").listings.filter((l) => l.kind === "design" && !require("./store-off").isOff(l));
 const CATALOG = () => require("./catalog.json");
 const col = () => deps.db().collection("amazon");
 

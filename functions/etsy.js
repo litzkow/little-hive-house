@@ -317,7 +317,7 @@ async function status() {
   return {
     keystring: !!k.keystring, secret: !!k.secret, connected: !!(a && a.refresh), shop: a && a.shopId ? { id: a.shopId, name: a.shopName || "", url: a.shopUrl || "" } : null,
     category: s.taxonomyPath || "",
-    listings: LISTINGS.listings.map((l) => {
+    listings: LISTINGS.listings.filter((l) => !require("./store-off").isOff(l)).map((l) => {   // 9 Dec 2026: store-off.js
       const d = done[l.id] || { state: "" };
       return { id: l.id, name: l.name, section: l.section, images: l.images, ...d,
         newPhotos: d.state === "active" && Number(d.imagesV || 1) < imgV(l) };
@@ -356,7 +356,7 @@ async function adminEtsy(data, auth) {
       return status();
     }
     case "publish": {
-      const l = LISTINGS.listings.find((x) => x.id === data.id);
+      const l = LISTINGS.listings.find((x) => x.id === data.id && !require("./store-off").isOff(x));
       if (!l) fail("invalid-argument", "Unknown listing.");
       const a = await readDoc("auth");
       if (!a || !a.shopId) fail("failed-precondition", "Etsy isn't connected yet. Tap “Connect Etsy” first.");
