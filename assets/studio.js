@@ -37,8 +37,11 @@
   /* designs whose words are in the visitor's language show that picture (assets/occasions/<slug>-<lang>.webp) */
   var TL = {}; (DATA.tl || []).forEach(function (s) { TL[s] = 1; });
   function pic(slug) { var l = D.dlang ? D.dlang() : 'en'; return slug + (l !== 'en' && TL[slug] ? '-' + l : ''); }
-  function card(slug) {
-    return '<li class="dz-card"><button type="button" data-design="' + slug + '" aria-label="Open this design"><img src="' + assetBase + 'assets/occasions/' + pic(slug) + '.webp" alt="" width="360" height="360" loading="lazy" decoding="async"><span class="dz-go">Make it yours →</span></button></li>';
+  /* on the first screen (designs of many kinds mixed) each card says which kind it is, so the types are easy to tell apart */
+  function card(slug, withKind) {
+    var k = withKind && DATA.where && SETS[DATA.where[slug]] ? SETS[DATA.where[slug]].name : '';
+    return '<li class="dz-card"><button type="button" data-design="' + slug + '" aria-label="Open this design' + (k ? ': ' + D.esc(k) : '') + '"><img src="' + assetBase + 'assets/occasions/' + pic(slug) + '.webp" alt="" width="360" height="360" loading="lazy" decoding="async">' +
+      (k ? '<span class="dz-kind-tag">' + D.esc(k) + '</span>' : '') + '<span class="dz-go">Make it yours →</span></button></li>';
   }
   /* the language menu changed: the pictures follow */
   document.addEventListener('lhh-mlang', function () {
@@ -47,16 +50,16 @@
       im.src = assetBase + 'assets/occasions/' + pic(s) + '.webp';
     });
   });
-  function row(title, slugs, key) {
+  function row(title, slugs, key, withKind) {
     if (!slugs.length) return '';
     return '<div class="dz-row" data-row="' + (key || '') + '"><div class="dz-rh"><h4>' + D.esc(title) + ' <small>' + slugs.length + '</small></h4>' +
       (slugs.length > 4 ? '<button type="button" class="linkish" data-dz-all>See all</button>' : '') + '</div>' +
-      '<div class="dz-track"><button type="button" class="dz-arrow dz-prevb" data-dz-scroll="-1" aria-label="Scroll left" tabindex="-1">‹</button><ul class="dz-strip">' + slugs.map(card).join('') + '</ul>' +
+      '<div class="dz-track"><button type="button" class="dz-arrow dz-prevb" data-dz-scroll="-1" aria-label="Scroll left" tabindex="-1">‹</button><ul class="dz-strip">' + slugs.map(function (s) { return card(s, withKind); }).join('') + '</ul>' +
       '<button type="button" class="dz-arrow dz-nextb" data-dz-scroll="1" aria-label="Scroll right" tabindex="-1">›</button></div></div>';
   }
 
   /* featured rows on the first screen (the most loved designs), so there is something to tap right away */
-  if (feat && DATA.featured && DATA.featured[page]) feat.innerHTML = DATA.featured[page].map(function (r) { return row(r[0], r[1]); }).join('');
+  if (feat && DATA.featured && DATA.featured[page]) feat.innerHTML = DATA.featured[page].map(function (r) { return row(r[0], r[1], '', true); }).join('');
 
   var level = 'home', curGroup = '', curSet = '';
   function showKinds(g, words) {
