@@ -475,14 +475,24 @@ HERITAGE = {
     "france": _items("FR", "001 Baguette; 002 Café Crème; 006 Oh Là Là!; 009 Cocorico!; 011 Mont-Saint-Michel; "
         "014 Galette des Rois; 018 Macarons; 020 Bastille Day; 021 Madeleine; 024 Loire Valley; 025 Crêpes"),
 }
+# 12 Dec 2026 (Thiago): Sabores do Brasil, 30 painted Brazilian dishes by ChatGPT-Sabores (lhh-SB-<n>.png in raw-assets):
+# the dish in Portuguese, a short line in English about it painted under the picture
+FLAVORS = {
+    "sabores-do-brasil": _items("SB", "01 Coxinha; 02 Pão de Queijo; 03 Pastel; 04 Empadinha; 05 Acarajé; 06 Tapioca; "
+        "07 Bolinho de Aipim; 08 Queijo Coalho; 09 Cuscuz; 10 Biscoito de Polvilho; 11 Feijoada; 12 Churrasco; 13 Moqueca; "
+        "14 Baião de Dois; 15 Feijão Tropeiro; 16 Bobó; 17 Escondidinho; 18 Galinhada; 19 Tacacá; 20 Frango com Quiabo; "
+        "21 Brigadeiro; 22 Pudim; 23 Bolo de Cenoura; 24 Beijinho; 25 Quindim; 26 Paçoca; 27 Cocada; 28 Bolo de Rolo; "
+        "29 Açaí; 30 Pamonha"),
+}
 NEW.update(ART)
 NEW.update(HERITAGE)
+NEW.update(FLAVORS)
 
 # on the site now (owners, 6 Dec 2026: Heritage waited while they changed it; 8 Dec: Heritage and the art collections in)
-ON_SITE = ("places", "world", "watercolor-cities", "americana") + tuple(PHRASES) + tuple(ART) + tuple(HERITAGE)
+ON_SITE = ("places", "world", "watercolor-cities", "americana") + tuple(PHRASES) + tuple(ART) + tuple(HERITAGE) + tuple(FLAVORS)
 
 # where new and older designs mix ("a little of each", Thiago 8 Dec 2026); Places and World keep the new ones first
-MIXED = tuple(PHRASES) + tuple(ART) + tuple(HERITAGE) + ("americana",)
+MIXED = tuple(PHRASES) + tuple(ART) + tuple(HERITAGE) + tuple(FLAVORS) + ("americana",)
 
 # the older design of the same place keeps its page, behind "See more", with this word after its name
 OLD_SUFFIX = {"places": " Retro", "world": " Retro", **{c: " Classic" for c in MIXED}}

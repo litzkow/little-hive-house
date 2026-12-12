@@ -135,6 +135,13 @@ COLLECTIONS = [
                  "tamo-junto", "churrasco-com-a-familia", "bom-dia", "ipe-amarelo", "vai-dar-certo"],
     },
     {
+        # 12 Dec 2026 (Thiago): ChatGPT's 30 painted Brazilian dishes, a Heritage collection next to Brasil
+        "slug": "sabores-do-brasil", "name": "Sabores do Brasil", "tag": "Brazil, one plate at a time",
+        "blurb": "Hand-painted Brazilian favorites, from coxinha and pão de queijo to feijoada, moqueca and brigadeiro, "
+                 "each with its name in Portuguese and a little note in English about what it is.",
+        "titles": {}, "order": [],
+    },
+    {
         "slug": "holidays", "name": "Holidays & Dates", "tag": "A magnet for every date",
         "blurb": "Little gifts for every date on the calendar: New Year, Valentine's, Easter, Mother's and Father's Day, graduation, the 4th, Thanksgiving and birthdays.",
         "titles": {"happy-4th": "Happy 4th", "xoxo": "XOXO", "lucky": "Lucky", "congrats-grad": "Congrats, Grad!",
@@ -387,7 +394,7 @@ DISPLAY = [  # most popular first; seasonal ones also move up/down by date on th
     "places", "world", "watercolor-cities", "ink-cities", "city-sketches",
     "fall", "halloween", "horror",
     "furry-friends", "kitchen-words",
-    "americana", "mexico", "ireland", "italia", "puerto-rico", "philippines", "india", "korea", "japan", "brasil", "greece", "france",
+    "americana", "mexico", "ireland", "italia", "puerto-rico", "philippines", "india", "korea", "japan", "brasil", "sabores-do-brasil", "greece", "france",
     "great-masters", "mythology", "home-notes", "bee-kind", "night-sky", "birth-flowers",
     "storybook-classics", "fairy-tales", "wise-words", "holidays", "bumper-stickers",
     "christmas", "summer"]
@@ -407,7 +414,7 @@ GROUPS = [
     {"slug": "heritage", "name": "Heritage", "tag": "A little piece of home",
      "blurb": "Hand-painted magnets from the cultures we carry with us: the foods, words, places and little rituals of home, "
               "for everyone who misses a country, grew up between two, or simply fell in love with one.",
-     "children": ["americana", "mexico", "ireland", "italia", "puerto-rico", "philippines", "india", "korea", "japan", "brasil", "greece", "france"]},
+     "children": ["americana", "mexico", "ireland", "italia", "puerto-rico", "philippines", "india", "korea", "japan", "brasil", "sabores-do-brasil", "greece", "france"]},
 ]
 
 # The home page spotlight changes with the calendar. (start MM-DD, end MM-DD), first match wins.

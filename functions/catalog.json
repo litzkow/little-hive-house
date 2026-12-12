@@ -41826,6 +41826,186 @@
    "collectionName": "Brasil",
    "price": 5
   },
+  "sabores-do-brasil/coxinha-painted": {
+   "title": "Coxinha",
+   "collection": "sabores-do-brasil",
+   "collectionName": "Sabores do Brasil",
+   "price": 5
+  },
+  "sabores-do-brasil/pao-de-queijo-painted": {
+   "title": "Pão de Queijo",
+   "collection": "sabores-do-brasil",
+   "collectionName": "Sabores do Brasil",
+   "price": 5
+  },
+  "sabores-do-brasil/pastel-painted": {
+   "title": "Pastel",
+   "collection": "sabores-do-brasil",
+   "collectionName": "Sabores do Brasil",
+   "price": 5
+  },
+  "sabores-do-brasil/empadinha-painted": {
+   "title": "Empadinha",
+   "collection": "sabores-do-brasil",
+   "collectionName": "Sabores do Brasil",
+   "price": 5
+  },
+  "sabores-do-brasil/acaraje-painted": {
+   "title": "Acarajé",
+   "collection": "sabores-do-brasil",
+   "collectionName": "Sabores do Brasil",
+   "price": 5
+  },
+  "sabores-do-brasil/tapioca-painted": {
+   "title": "Tapioca",
+   "collection": "sabores-do-brasil",
+   "collectionName": "Sabores do Brasil",
+   "price": 5
+  },
+  "sabores-do-brasil/bolinho-de-aipim-painted": {
+   "title": "Bolinho de Aipim",
+   "collection": "sabores-do-brasil",
+   "collectionName": "Sabores do Brasil",
+   "price": 5
+  },
+  "sabores-do-brasil/queijo-coalho-painted": {
+   "title": "Queijo Coalho",
+   "collection": "sabores-do-brasil",
+   "collectionName": "Sabores do Brasil",
+   "price": 5
+  },
+  "sabores-do-brasil/cuscuz-painted": {
+   "title": "Cuscuz",
+   "collection": "sabores-do-brasil",
+   "collectionName": "Sabores do Brasil",
+   "price": 5
+  },
+  "sabores-do-brasil/biscoito-de-polvilho-painted": {
+   "title": "Biscoito de Polvilho",
+   "collection": "sabores-do-brasil",
+   "collectionName": "Sabores do Brasil",
+   "price": 5
+  },
+  "sabores-do-brasil/feijoada-painted": {
+   "title": "Feijoada",
+   "collection": "sabores-do-brasil",
+   "collectionName": "Sabores do Brasil",
+   "price": 5
+  },
+  "sabores-do-brasil/churrasco-painted": {
+   "title": "Churrasco",
+   "collection": "sabores-do-brasil",
+   "collectionName": "Sabores do Brasil",
+   "price": 5
+  },
+  "sabores-do-brasil/moqueca-painted": {
+   "title": "Moqueca",
+   "collection": "sabores-do-brasil",
+   "collectionName": "Sabores do Brasil",
+   "price": 5
+  },
+  "sabores-do-brasil/baiao-de-dois-painted": {
+   "title": "Baião de Dois",
+   "collection": "sabores-do-brasil",
+   "collectionName": "Sabores do Brasil",
+   "price": 5
+  },
+  "sabores-do-brasil/feijao-tropeiro-painted": {
+   "title": "Feijão Tropeiro",
+   "collection": "sabores-do-brasil",
+   "collectionName": "Sabores do Brasil",
+   "price": 5
+  },
+  "sabores-do-brasil/bobo-painted": {
+   "title": "Bobó",
+   "collection": "sabores-do-brasil",
+   "collectionName": "Sabores do Brasil",
+   "price": 5
+  },
+  "sabores-do-brasil/escondidinho-painted": {
+   "title": "Escondidinho",
+   "collection": "sabores-do-brasil",
+   "collectionName": "Sabores do Brasil",
+   "price": 5
+  },
+  "sabores-do-brasil/galinhada-painted": {
+   "title": "Galinhada",
+   "collection": "sabores-do-brasil",
+   "collectionName": "Sabores do Brasil",
+   "price": 5
+  },
+  "sabores-do-brasil/tacaca-painted": {
+   "title": "Tacacá",
+   "collection": "sabores-do-brasil",
+   "collectionName": "Sabores do Brasil",
+   "price": 5
+  },
+  "sabores-do-brasil/frango-com-quiabo-painted": {
+   "title": "Frango com Quiabo",
+   "collection": "sabores-do-brasil",
+   "collectionName": "Sabores do Brasil",
+   "price": 5
+  },
+  "sabores-do-brasil/brigadeiro-painted": {
+   "title": "Brigadeiro",
+   "collection": "sabores-do-brasil",
+   "collectionName": "Sabores do Brasil",
+   "price": 5
+  },
+  "sabores-do-brasil/pudim-painted": {
+   "title": "Pudim",
+   "collection": "sabores-do-brasil",
+   "collectionName": "Sabores do Brasil",
+   "price": 5
+  },
+  "sabores-do-brasil/bolo-de-cenoura-painted": {
+   "title": "Bolo de Cenoura",
+   "collection": "sabores-do-brasil",
+   "collectionName": "Sabores do Brasil",
+   "price": 5
+  },
+  "sabores-do-brasil/beijinho-painted": {
+   "title": "Beijinho",
+   "collection": "sabores-do-brasil",
+   "collectionName": "Sabores do Brasil",
+   "price": 5
+  },
+  "sabores-do-brasil/quindim-painted": {
+   "title": "Quindim",
+   "collection": "sabores-do-brasil",
+   "collectionName": "Sabores do Brasil",
+   "price": 5
+  },
+  "sabores-do-brasil/pacoca-painted": {
+   "title": "Paçoca",
+   "collection": "sabores-do-brasil",
+   "collectionName": "Sabores do Brasil",
+   "price": 5
+  },
+  "sabores-do-brasil/cocada-painted": {
+   "title": "Cocada",
+   "collection": "sabores-do-brasil",
+   "collectionName": "Sabores do Brasil",
+   "price": 5
+  },
+  "sabores-do-brasil/bolo-de-rolo-painted": {
+   "title": "Bolo de Rolo",
+   "collection": "sabores-do-brasil",
+   "collectionName": "Sabores do Brasil",
+   "price": 5
+  },
+  "sabores-do-brasil/acai-painted": {
+   "title": "Açaí",
+   "collection": "sabores-do-brasil",
+   "collectionName": "Sabores do Brasil",
+   "price": 5
+  },
+  "sabores-do-brasil/pamonha-painted": {
+   "title": "Pamonha",
+   "collection": "sabores-do-brasil",
+   "collectionName": "Sabores do Brasil",
+   "price": 5
+  },
   "greece/ftou-ftou": {
    "title": "Ftou, Ftou! Classic",
    "collection": "greece",
