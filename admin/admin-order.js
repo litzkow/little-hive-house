@@ -305,7 +305,7 @@
     document.querySelectorAll('[data-dz-item]').forEach(function (box) {
       var dg; try { dg = JSON.parse(box.getAttribute('data-dz-item')); } catch (e) { return; }
       var d = D.get(dg.slug); if (!d) return;
-      var ch = { colors: dg.colors, text: dg.text, icon: dg.icon, url: dg.url, photo: dg.stock ? '/assets/stock/' + dg.stock + '.webp' : '' };
+      var ch = { colors: dg.colors, text: dg.text, icon: dg.icon, url: dg.url, font: dg.font || '', photo: dg.stock ? '/assets/stock/' + dg.stock + '.webp' : '' };
       var jobs = [];
       if (dg.logo) jobs.push(fileUrl(dg.logo).then(function (u) { ch.logo = u; }, function () {}));
       if (dg.photo) jobs.push(fileUrl(dg.photo).then(function (u) { ch.photo = u; }, function () {}));

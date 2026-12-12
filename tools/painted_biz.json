@@ -1,0 +1,8258 @@
+[
+{
+"code": "BZ-ANYBUSINESS-01",
+"theme": "ANYBUSINESS",
+"desc": "Negócio de bairro — Composição gráfica em cores planas",
+"font": "modern",
+"box": [
+117.7,
+170.6,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#F9E7D2"
+},
+{
+"code": "BZ-ANYBUSINESS-02",
+"theme": "ANYBUSINESS",
+"desc": "Negócio de bairro — Vinheta de objetos em traço fino",
+"font": "serif",
+"box": [
+114.8,
+406.0,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#F9E4CF",
+"lbox": [
+413.4,
+48.3,
+137.8,
+137.8,
+"redondo"
+],
+"sl": "BZ-ANYBUSINESS-02-SL"
+},
+{
+"code": "BZ-ANYBUSINESS-03",
+"theme": "ANYBUSINESS",
+"desc": "Negócio de bairro — Fachada realista",
+"font": "serif",
+"box": [
+117.7,
+242.6,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#F0DEC9"
+},
+{
+"code": "BZ-ANYBUSINESS-04",
+"theme": "ANYBUSINESS",
+"desc": "Negócio de bairro — Pôster retrô de duas cores",
+"font": "bold",
+"box": [
+114.8,
+134.9,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#FADDB6",
+"lbox": [
+413.4,
+412.0,
+137.8,
+137.8,
+"redondo"
+],
+"sl": "BZ-ANYBUSINESS-04-SL"
+},
+{
+"code": "BZ-ANYBUSINESS-05",
+"theme": "ANYBUSINESS",
+"desc": "Negócio de bairro — Cena em aquarela leve",
+"font": "italic",
+"box": [
+117.7,
+399.0,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#FBE7D1"
+},
+{
+"code": "BZ-ANYBUSINESS-06",
+"theme": "ANYBUSINESS",
+"desc": "Negócio de bairro — Letreiro de quadro-negro",
+"font": "hand",
+"box": [
+116.3,
+277.8,
+367.5,
+116.3
+],
+"ink": "#FFFFFF",
+"bg": "#3B3C3E",
+"lbox": [
+413.4,
+412.0,
+137.8,
+137.8,
+"redondo"
+],
+"sl": "BZ-ANYBUSINESS-06-SL"
+},
+{
+"code": "BZ-AUTOREPAIR-01",
+"theme": "AUTOREPAIR",
+"desc": "Oficina mecânica — Composição gráfica em cores planas",
+"font": "modern",
+"box": [
+114.8,
+137.3,
+367.5,
+113.9
+],
+"ink": "#201D1A",
+"bg": "#FAE7D3"
+},
+{
+"code": "BZ-AUTOREPAIR-02",
+"theme": "AUTOREPAIR",
+"desc": "Oficina mecânica — Vinheta de objetos em traço fino",
+"font": "serif",
+"box": [
+117.7,
+428.9,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#F6E4D5",
+"lbox": [
+413.4,
+48.3,
+137.8,
+137.8,
+"redondo"
+],
+"sl": "BZ-AUTOREPAIR-02-SL"
+},
+{
+"code": "BZ-AUTOREPAIR-03",
+"theme": "AUTOREPAIR",
+"desc": "Oficina mecânica — Fachada realista",
+"font": "serif",
+"box": [
+117.7,
+234.7,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#EDDDCA"
+},
+{
+"code": "BZ-AUTOREPAIR-04",
+"theme": "AUTOREPAIR",
+"desc": "Oficina mecânica — Pôster retrô de duas cores",
+"font": "bold",
+"box": [
+114.8,
+128.7,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#F7E1BF",
+"lbox": [
+413.4,
+412.0,
+137.8,
+137.8,
+"redondo"
+],
+"sl": "BZ-AUTOREPAIR-04-SL"
+},
+{
+"code": "BZ-AUTOREPAIR-05",
+"theme": "AUTOREPAIR",
+"desc": "Oficina mecânica — Cena em aquarela leve",
+"font": "italic",
+"box": [
+117.7,
+378.5,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#FBE6CD"
+},
+{
+"code": "BZ-AUTOREPAIR-06",
+"theme": "AUTOREPAIR",
+"desc": "Oficina mecânica — Letreiro de quadro-negro",
+"font": "hand",
+"box": [
+116.3,
+261.7,
+367.5,
+116.3
+],
+"ink": "#FFFFFF",
+"bg": "#3B4144",
+"lbox": [
+413.4,
+412.0,
+137.8,
+137.8,
+"redondo"
+],
+"sl": "BZ-AUTOREPAIR-06-SL"
+},
+{
+"code": "BZ-BAKERY-01",
+"theme": "BAKERY",
+"desc": "Padaria — Composição gráfica em cores planas",
+"font": "modern",
+"box": [
+114.8,
+138.0,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#FCE6C7"
+},
+{
+"code": "BZ-BAKERY-02",
+"theme": "BAKERY",
+"desc": "Padaria — Vinheta de objetos em traço fino",
+"font": "serif",
+"box": [
+114.8,
+379.2,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#FDEFDC",
+"lbox": [
+413.4,
+48.3,
+137.8,
+137.8,
+"redondo"
+],
+"sl": "BZ-BAKERY-02-SL"
+},
+{
+"code": "BZ-BAKERY-03",
+"theme": "BAKERY",
+"desc": "Padaria — Fachada realista",
+"font": "serif",
+"box": [
+117.7,
+233.5,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#F2DCC1"
+},
+{
+"code": "BZ-BAKERY-04",
+"theme": "BAKERY",
+"desc": "Padaria — Pôster retrô de duas cores",
+"font": "bold",
+"box": [
+114.8,
+105.7,
+367.5,
+110.0
+],
+"ink": "#201D1A",
+"bg": "#FDE7B6",
+"lbox": [
+413.4,
+412.0,
+137.8,
+137.8,
+"redondo"
+],
+"sl": "BZ-BAKERY-04-SL"
+},
+{
+"code": "BZ-BAKERY-05",
+"theme": "BAKERY",
+"desc": "Padaria — Cena em aquarela leve",
+"font": "italic",
+"box": [
+117.7,
+333.3,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#FDEDD7"
+},
+{
+"code": "BZ-BAKERY-06",
+"theme": "BAKERY",
+"desc": "Padaria — Letreiro de quadro-negro",
+"font": "hand",
+"box": [
+114.8,
+295.2,
+367.5,
+116.3
+],
+"ink": "#FFFFFF",
+"bg": "#2F3034",
+"lbox": [
+413.4,
+412.0,
+137.8,
+137.8,
+"redondo"
+],
+"sl": "BZ-BAKERY-06-SL"
+},
+{
+"code": "BZ-BARBERSHOP-01",
+"theme": "BARBERSHOP",
+"desc": "Barbearia — Composição gráfica em cores planas",
+"font": "modern",
+"box": [
+114.8,
+132.3,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#FDEDD1"
+},
+{
+"code": "BZ-BARBERSHOP-02",
+"theme": "BARBERSHOP",
+"desc": "Barbearia — Vinheta de objetos em traço fino",
+"font": "serif",
+"box": [
+114.8,
+330.1,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#F2DCC1",
+"lbox": [
+413.4,
+48.3,
+137.8,
+137.8,
+"redondo"
+],
+"sl": "BZ-BARBERSHOP-02-SL"
+},
+{
+"code": "BZ-BARBERSHOP-03",
+"theme": "BARBERSHOP",
+"desc": "Barbearia — Fachada realista",
+"font": "serif",
+"box": [
+114.8,
+224.9,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#ECDDD1"
+},
+{
+"code": "BZ-BARBERSHOP-04",
+"theme": "BARBERSHOP",
+"desc": "Barbearia — Pôster retrô de duas cores",
+"font": "bold",
+"box": [
+117.7,
+128.7,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#F7DDB3",
+"lbox": [
+413.4,
+412.0,
+137.8,
+137.8,
+"redondo"
+],
+"sl": "BZ-BARBERSHOP-04-SL"
+},
+{
+"code": "BZ-BARBERSHOP-05",
+"theme": "BARBERSHOP",
+"desc": "Barbearia — Cena em aquarela leve",
+"font": "italic",
+"box": [
+114.8,
+356.7,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#FBEEE2"
+},
+{
+"code": "BZ-BARBERSHOP-06",
+"theme": "BARBERSHOP",
+"desc": "Barbearia — Letreiro de quadro-negro",
+"font": "hand",
+"box": [
+117.7,
+289.2,
+367.5,
+116.3
+],
+"ink": "#FFFFFF",
+"bg": "#2C2C2D",
+"lbox": [
+413.4,
+48.3,
+137.8,
+137.8,
+"redondo"
+],
+"sl": "BZ-BARBERSHOP-06-SL"
+},
+{
+"code": "BZ-BBQTRUCK-01",
+"theme": "BBQTRUCK",
+"desc": "Food truck de churrasco — Composição gráfica em cores planas",
+"font": "modern",
+"box": [
+114.8,
+119.9,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#FBEDD5"
+},
+{
+"code": "BZ-BBQTRUCK-02",
+"theme": "BBQTRUCK",
+"desc": "Food truck de churrasco — Vinheta de objetos em traço fino",
+"font": "serif",
+"box": [
+117.7,
+334.4,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#FEE8C6",
+"lbox": [
+413.4,
+48.3,
+137.8,
+137.8,
+"redondo"
+],
+"sl": "BZ-BBQTRUCK-02-SL"
+},
+{
+"code": "BZ-BBQTRUCK-03",
+"theme": "BBQTRUCK",
+"desc": "Food truck de churrasco — Fachada realista",
+"font": "serif",
+"box": [
+114.8,
+228.2,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#EADCCC"
+},
+{
+"code": "BZ-BBQTRUCK-04",
+"theme": "BBQTRUCK",
+"desc": "Food truck de churrasco — Pôster retrô de duas cores",
+"font": "bold",
+"box": [
+114.8,
+118.4,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#FAE9C1",
+"lbox": [
+413.4,
+412.0,
+137.8,
+137.8,
+"redondo"
+],
+"sl": "BZ-BBQTRUCK-04-SL"
+},
+{
+"code": "BZ-BBQTRUCK-05",
+"theme": "BBQTRUCK",
+"desc": "Food truck de churrasco — Cena em aquarela leve",
+"font": "italic",
+"box": [
+117.7,
+363.6,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#FDEBCE"
+},
+{
+"code": "BZ-BBQTRUCK-06",
+"theme": "BBQTRUCK",
+"desc": "Food truck de churrasco — Letreiro de quadro-negro",
+"font": "hand",
+"box": [
+114.8,
+264.6,
+367.5,
+116.3
+],
+"ink": "#FFFFFF",
+"bg": "#2B2B2C",
+"lbox": [
+413.4,
+412.0,
+137.8,
+137.8,
+"redondo"
+],
+"sl": "BZ-BBQTRUCK-06-SL"
+},
+{
+"code": "BZ-BOUTIQUE-01",
+"theme": "BOUTIQUE",
+"desc": "Boutique e presentes — Composição gráfica em cores planas",
+"font": "modern",
+"box": [
+114.8,
+137.1,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#FBECDA"
+},
+{
+"code": "BZ-BOUTIQUE-02",
+"theme": "BOUTIQUE",
+"desc": "Boutique e presentes — Vinheta de objetos em traço fino",
+"font": "serif",
+"box": [
+114.8,
+341.4,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#FCF5EA",
+"lbox": [
+413.4,
+48.3,
+137.8,
+137.8,
+"redondo"
+],
+"sl": "BZ-BOUTIQUE-02-SL"
+},
+{
+"code": "BZ-BOUTIQUE-03",
+"theme": "BOUTIQUE",
+"desc": "Boutique e presentes — Fachada realista",
+"font": "serif",
+"box": [
+123.4,
+233.5,
+367.5,
+108.1
+],
+"ink": "#201D1A",
+"bg": "#F2E5D8"
+},
+{
+"code": "BZ-BOUTIQUE-04",
+"theme": "BOUTIQUE",
+"desc": "Boutique e presentes — Pôster retrô de duas cores",
+"font": "bold",
+"box": [
+116.3,
+53.8,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#FDEFD0",
+"lbox": [
+413.4,
+412.0,
+137.8,
+137.8,
+"redondo"
+],
+"sl": "BZ-BOUTIQUE-04-SL"
+},
+{
+"code": "BZ-BOUTIQUE-05",
+"theme": "BOUTIQUE",
+"desc": "Boutique e presentes — Cena em aquarela leve",
+"font": "italic",
+"box": [
+117.7,
+372.7,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#FEEEDC"
+},
+{
+"code": "BZ-BOUTIQUE-06",
+"theme": "BOUTIQUE",
+"desc": "Boutique e presentes — Letreiro de quadro-negro",
+"font": "hand",
+"box": [
+114.8,
+269.9,
+367.5,
+116.3
+],
+"ink": "#FFFFFF",
+"bg": "#2B2B2D",
+"lbox": [
+413.4,
+412.0,
+137.8,
+137.8,
+"redondo"
+],
+"sl": "BZ-BOUTIQUE-06-SL"
+},
+{
+"code": "BZ-BURGERS-01",
+"theme": "BURGERS",
+"desc": "Hamburgueria — Composição gráfica em cores planas",
+"font": "modern",
+"box": [
+114.8,
+159.3,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#FAEACA"
+},
+{
+"code": "BZ-BURGERS-02",
+"theme": "BURGERS",
+"desc": "Hamburgueria — Vinheta de objetos em traço fino",
+"font": "serif",
+"box": [
+117.7,
+407.4,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#FBEDD7",
+"lbox": [
+413.4,
+48.3,
+137.8,
+137.8,
+"redondo"
+],
+"sl": "BZ-BURGERS-02-SL"
+},
+{
+"code": "BZ-BURGERS-03",
+"theme": "BURGERS",
+"desc": "Hamburgueria — Fachada realista",
+"font": "serif",
+"box": [
+114.8,
+238.5,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#FBE4C7"
+},
+{
+"code": "BZ-BURGERS-04",
+"theme": "BURGERS",
+"desc": "Hamburgueria — Pôster retrô de duas cores",
+"font": "bold",
+"box": [
+114.8,
+101.9,
+367.5,
+107.2
+],
+"ink": "#201D1A",
+"bg": "#FAD592",
+"lbox": [
+413.4,
+412.0,
+137.8,
+137.8,
+"redondo"
+],
+"sl": "BZ-BURGERS-04-SL"
+},
+{
+"code": "BZ-BURGERS-05",
+"theme": "BURGERS",
+"desc": "Hamburgueria — Cena em aquarela leve",
+"font": "italic",
+"box": [
+117.7,
+343.8,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#FDEDD2"
+},
+{
+"code": "BZ-BURGERS-06",
+"theme": "BURGERS",
+"desc": "Hamburgueria — Letreiro de quadro-negro",
+"font": "hand",
+"box": [
+120.6,
+313.9,
+367.5,
+116.3
+],
+"ink": "#FFFFFF",
+"bg": "#2F3034",
+"lbox": [
+413.4,
+48.3,
+137.8,
+137.8,
+"redondo"
+],
+"sl": "BZ-BURGERS-06-SL"
+},
+{
+"code": "BZ-CARWASH-01",
+"theme": "CARWASH",
+"desc": "Estética automotiva — Composição gráfica em cores planas",
+"font": "modern",
+"box": [
+114.8,
+118.2,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#F6E4CF"
+},
+{
+"code": "BZ-CARWASH-02",
+"theme": "CARWASH",
+"desc": "Estética automotiva — Vinheta de objetos em traço fino",
+"font": "serif",
+"box": [
+114.8,
+382.1,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#F7E5D5",
+"lbox": [
+413.4,
+48.3,
+137.8,
+137.8,
+"redondo"
+],
+"sl": "BZ-CARWASH-02-SL"
+},
+{
+"code": "BZ-CARWASH-03",
+"theme": "CARWASH",
+"desc": "Estética automotiva — Fachada realista",
+"font": "serif",
+"box": [
+117.7,
+237.3,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#F2E1D0"
+},
+{
+"code": "BZ-CARWASH-04",
+"theme": "CARWASH",
+"desc": "Estética automotiva — Pôster retrô de duas cores",
+"font": "bold",
+"box": [
+114.8,
+102.4,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#F7DCB8",
+"lbox": [
+413.4,
+412.0,
+137.8,
+137.8,
+"redondo"
+],
+"sl": "BZ-CARWASH-04-SL"
+},
+{
+"code": "BZ-CARWASH-05",
+"theme": "CARWASH",
+"desc": "Estética automotiva — Cena em aquarela leve",
+"font": "italic",
+"box": [
+117.7,
+386.8,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#FBE6CD"
+},
+{
+"code": "BZ-CARWASH-06",
+"theme": "CARWASH",
+"desc": "Estética automotiva — Letreiro de quadro-negro",
+"font": "hand",
+"box": [
+116.3,
+276.1,
+367.5,
+116.3
+],
+"ink": "#FFFFFF",
+"bg": "#3B3A3C",
+"lbox": [
+413.4,
+48.3,
+137.8,
+137.8,
+"redondo"
+],
+"sl": "BZ-CARWASH-06-SL"
+},
+{
+"code": "BZ-CATERING-01",
+"theme": "CATERING",
+"desc": "Bufê para eventos — Composição gráfica em cores planas",
+"font": "modern",
+"box": [
+117.7,
+150.7,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#FEEFDF"
+},
+{
+"code": "BZ-CATERING-02",
+"theme": "CATERING",
+"desc": "Bufê para eventos — Vinheta de objetos em traço fino",
+"font": "serif",
+"box": [
+117.7,
+341.6,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#F6E3D3",
+"lbox": [
+413.4,
+48.3,
+137.8,
+137.8,
+"redondo"
+],
+"sl": "BZ-CATERING-02-SL"
+},
+{
+"code": "BZ-CATERING-03",
+"theme": "CATERING",
+"desc": "Bufê para eventos — Fachada realista",
+"font": "serif",
+"box": [
+114.8,
+239.2,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#ECDACD"
+},
+{
+"code": "BZ-CATERING-04",
+"theme": "CATERING",
+"desc": "Bufê para eventos — Pôster retrô de duas cores",
+"font": "bold",
+"box": [
+114.8,
+149.3,
+367.5,
+115.8
+],
+"ink": "#201D1A",
+"bg": "#FDE9C6",
+"lbox": [
+413.4,
+412.0,
+137.8,
+137.8,
+"redondo"
+],
+"sl": "BZ-CATERING-04-SL"
+},
+{
+"code": "BZ-CATERING-05",
+"theme": "CATERING",
+"desc": "Bufê para eventos — Cena em aquarela leve",
+"font": "italic",
+"box": [
+117.7,
+332.1,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#FDECDE"
+},
+{
+"code": "BZ-CATERING-06",
+"theme": "CATERING",
+"desc": "Bufê para eventos — Letreiro de quadro-negro",
+"font": "hand",
+"box": [
+117.7,
+259.8,
+367.5,
+116.3
+],
+"ink": "#FFFFFF",
+"bg": "#37363A",
+"lbox": [
+413.4,
+48.3,
+137.8,
+137.8,
+"redondo"
+],
+"sl": "BZ-CATERING-06-SL"
+},
+{
+"code": "BZ-CHIROPRACTOR-01",
+"theme": "CHIROPRACTOR",
+"desc": "Quiropraxia — Composição gráfica em cores planas",
+"font": "modern",
+"box": [
+114.8,
+139.0,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#FAECD9"
+},
+{
+"code": "BZ-CHIROPRACTOR-02",
+"theme": "CHIROPRACTOR",
+"desc": "Quiropraxia — Vinheta de objetos em traço fino",
+"font": "serif",
+"box": [
+114.8,
+390.4,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#F9E7D7",
+"lbox": [
+413.4,
+48.3,
+137.8,
+137.8,
+"redondo"
+],
+"sl": "BZ-CHIROPRACTOR-02-SL"
+},
+{
+"code": "BZ-CHIROPRACTOR-03",
+"theme": "CHIROPRACTOR",
+"desc": "Quiropraxia — Fachada realista",
+"font": "serif",
+"box": [
+114.8,
+229.7,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#EFDFD0"
+},
+{
+"code": "BZ-CHIROPRACTOR-04",
+"theme": "CHIROPRACTOR",
+"desc": "Quiropraxia — Pôster retrô de duas cores",
+"font": "bold",
+"box": [
+117.7,
+84.9,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#F8D6AC",
+"lbox": [
+413.4,
+412.0,
+137.8,
+137.8,
+"redondo"
+],
+"sl": "BZ-CHIROPRACTOR-04-SL"
+},
+{
+"code": "BZ-CHIROPRACTOR-05",
+"theme": "CHIROPRACTOR",
+"desc": "Quiropraxia — Cena em aquarela leve",
+"font": "italic",
+"box": [
+114.8,
+370.8,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#F9E7D2"
+},
+{
+"code": "BZ-CHIROPRACTOR-06",
+"theme": "CHIROPRACTOR",
+"desc": "Quiropraxia — Letreiro de quadro-negro",
+"font": "hand",
+"box": [
+116.3,
+247.8,
+367.5,
+116.3
+],
+"ink": "#FFFFFF",
+"bg": "#333739",
+"lbox": [
+413.4,
+412.0,
+137.8,
+137.8,
+"redondo"
+],
+"sl": "BZ-CHIROPRACTOR-06-SL"
+},
+{
+"code": "BZ-CHURCH-01",
+"theme": "CHURCH",
+"desc": "Capela com cruz no frontão e placa clara",
+"font": "serif",
+"box": [
+114.8,
+251.2,
+367.5,
+89.0
+],
+"ink": "#201D1A",
+"bg": "#FEF7ED"
+},
+{
+"code": "BZ-CHURCH-02",
+"theme": "CHURCH",
+"desc": "Capela e ramos de oliveira em traço fino",
+"font": "serif",
+"box": [
+117.7,
+411.7,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#FEFEFE",
+"lbox": [
+413.4,
+48.3,
+137.8,
+137.8,
+"redondo"
+],
+"sl": "BZ-CHURCH-02-SL"
+},
+{
+"code": "BZ-CHURCH-03",
+"theme": "CHURCH",
+"desc": "Entrada de igreja de pedra com placa iluminada",
+"font": "serif",
+"box": [
+114.8,
+245.0,
+367.5,
+115.8
+],
+"ink": "#201D1A",
+"bg": "#E1D2C6"
+},
+{
+"code": "BZ-CHURCH-04",
+"theme": "CHURCH",
+"desc": "Banco e janela em arco com cruz em pôster retrô",
+"font": "bold",
+"box": [
+117.7,
+183.5,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#FBDEA6",
+"lbox": [
+413.4,
+412.0,
+137.8,
+137.8,
+"redondo"
+],
+"sl": "BZ-CHURCH-04-SL"
+},
+{
+"code": "BZ-CHURCH-05",
+"theme": "CHURCH",
+"desc": "Vitral floral em aquarela com moldura de madeira",
+"font": "italic",
+"box": [
+117.7,
+357.4,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#FBF6F1"
+},
+{
+"code": "BZ-CHURCH-06",
+"theme": "CHURCH",
+"desc": "Quadro-negro junto à janela, às flores e ao livro aberto",
+"font": "hand",
+"box": [
+114.8,
+297.4,
+367.5,
+116.3
+],
+"ink": "#FFFFFF",
+"bg": "#1C1C1E",
+"lbox": [
+413.4,
+412.0,
+137.8,
+137.8,
+"redondo"
+],
+"sl": "BZ-CHURCH-06-SL"
+},
+{
+"code": "BZ-COFFEE-01",
+"theme": "COFFEE",
+"desc": "Cafeteria de esquina com toldo verde",
+"font": "serif",
+"box": [
+114.8,
+134.4,
+367.5,
+104.8
+],
+"ink": "#201D1A",
+"bg": "#FEFEFE"
+},
+{
+"code": "BZ-COFFEE-02",
+"theme": "COFFEE",
+"desc": "Xícara e pires com flores em traço fino",
+"font": "serif",
+"box": [
+117.7,
+413.6,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#FEFEFE",
+"lbox": [
+413.4,
+48.3,
+137.8,
+137.8,
+"redondo"
+],
+"sl": "BZ-COFFEE-02-SL"
+},
+{
+"code": "BZ-COFFEE-03",
+"theme": "COFFEE",
+"desc": "Cafeteria contemporânea com toldo escuro",
+"font": "serif",
+"box": [
+114.8,
+245.0,
+367.5,
+114.8
+],
+"ink": "#201D1A",
+"bg": "#E3CEB6"
+},
+{
+"code": "BZ-COFFEE-04",
+"theme": "COFFEE",
+"desc": "Máquina de café e xícaras em pôster retrô",
+"font": "bold",
+"box": [
+117.7,
+139.5,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#FCD594",
+"lbox": [
+413.4,
+412.0,
+137.8,
+137.8,
+"redondo"
+],
+"sl": "BZ-COFFEE-04-SL"
+},
+{
+"code": "BZ-COFFEE-05",
+"theme": "COFFEE",
+"desc": "Vitrine de cafeteria com plantas em aquarela",
+"font": "italic",
+"box": [
+117.7,
+347.6,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#FAF4EE"
+},
+{
+"code": "BZ-COFFEE-06",
+"theme": "COFFEE",
+"desc": "Quadro-negro com café, grãos e moedor",
+"font": "hand",
+"box": [
+114.8,
+295.5,
+367.5,
+116.3
+],
+"ink": "#FFFFFF",
+"bg": "#1D1E1F",
+"lbox": [
+413.4,
+412.0,
+137.8,
+137.8,
+"redondo"
+],
+"sl": "BZ-COFFEE-06-SL"
+},
+{
+"code": "BZ-DANCEMUSIC-01",
+"theme": "DANCEMUSIC",
+"desc": "Escola de dança e música — Composição gráfica em cores planas",
+"font": "modern",
+"box": [
+114.8,
+119.6,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#FCE7CF"
+},
+{
+"code": "BZ-DANCEMUSIC-02",
+"theme": "DANCEMUSIC",
+"desc": "Escola de dança e música — Vinheta de objetos em traço fino",
+"font": "serif",
+"box": [
+114.8,
+354.3,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#F9ECDD",
+"lbox": [
+413.4,
+48.3,
+137.8,
+137.8,
+"redondo"
+],
+"sl": "BZ-DANCEMUSIC-02-SL"
+},
+{
+"code": "BZ-DANCEMUSIC-03",
+"theme": "DANCEMUSIC",
+"desc": "Escola de dança e música — Fachada realista",
+"font": "serif",
+"box": [
+114.8,
+219.1,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#F2DECD"
+},
+{
+"code": "BZ-DANCEMUSIC-04",
+"theme": "DANCEMUSIC",
+"desc": "Escola de dança e música — Pôster retrô de duas cores",
+"font": "bold",
+"box": [
+117.7,
+123.9,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#F9E6CD",
+"lbox": [
+413.4,
+412.0,
+137.8,
+137.8,
+"redondo"
+],
+"sl": "BZ-DANCEMUSIC-04-SL"
+},
+{
+"code": "BZ-DANCEMUSIC-05",
+"theme": "DANCEMUSIC",
+"desc": "Escola de dança e música — Cena em aquarela leve",
+"font": "italic",
+"box": [
+114.8,
+346.9,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#F8E1CB"
+},
+{
+"code": "BZ-DANCEMUSIC-06",
+"theme": "DANCEMUSIC",
+"desc": "Escola de dança e música — Letreiro de quadro-negro",
+"font": "hand",
+"box": [
+116.3,
+278.0,
+367.5,
+116.3
+],
+"ink": "#FFFFFF",
+"bg": "#3B3F42",
+"lbox": [
+413.4,
+48.3,
+137.8,
+137.8,
+"redondo"
+],
+"sl": "BZ-DANCEMUSIC-06-SL"
+},
+{
+"code": "BZ-DENTIST-01",
+"theme": "DENTIST",
+"desc": "Consultório odontológico — Composição gráfica em cores planas",
+"font": "modern",
+"box": [
+117.7,
+119.4,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#F9E9D5"
+},
+{
+"code": "BZ-DENTIST-02",
+"theme": "DENTIST",
+"desc": "Consultório odontológico — Vinheta de objetos em traço fino",
+"font": "serif",
+"box": [
+114.8,
+417.0,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#FCE9D8",
+"lbox": [
+413.4,
+48.3,
+137.8,
+137.8,
+"redondo"
+],
+"sl": "BZ-DENTIST-02-SL"
+},
+{
+"code": "BZ-DENTIST-03",
+"theme": "DENTIST",
+"desc": "Consultório odontológico — Fachada realista",
+"font": "serif",
+"box": [
+117.7,
+231.1,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#EFDFD0"
+},
+{
+"code": "BZ-DENTIST-04",
+"theme": "DENTIST",
+"desc": "Consultório odontológico — Pôster retrô de duas cores",
+"font": "bold",
+"box": [
+117.7,
+146.7,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#F8E3C0",
+"lbox": [
+413.4,
+412.0,
+137.8,
+137.8,
+"redondo"
+],
+"sl": "BZ-DENTIST-04-SL"
+},
+{
+"code": "BZ-DENTIST-05",
+"theme": "DENTIST",
+"desc": "Consultório odontológico — Cena em aquarela leve",
+"font": "italic",
+"box": [
+117.7,
+362.4,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#FAEBDA"
+},
+{
+"code": "BZ-DENTIST-06",
+"theme": "DENTIST",
+"desc": "Consultório odontológico — Letreiro de quadro-negro",
+"font": "hand",
+"box": [
+117.7,
+274.4,
+367.5,
+116.3
+],
+"ink": "#FFFFFF",
+"bg": "#373737",
+"lbox": [
+413.4,
+412.0,
+137.8,
+137.8,
+"redondo"
+],
+"sl": "BZ-DENTIST-06-SL"
+},
+{
+"code": "BZ-DJ-01",
+"theme": "DJ",
+"desc": "DJ e entretenimento — Composição gráfica em cores planas",
+"font": "modern",
+"box": [
+114.8,
+173.4,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#F8E6D1"
+},
+{
+"code": "BZ-DJ-02",
+"theme": "DJ",
+"desc": "DJ e entretenimento — Vinheta de objetos em traço fino",
+"font": "serif",
+"box": [
+114.8,
+424.4,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#FBE7D2",
+"lbox": [
+413.4,
+48.3,
+137.8,
+137.8,
+"redondo"
+],
+"sl": "BZ-DJ-02-SL"
+},
+{
+"code": "BZ-DJ-03",
+"theme": "DJ",
+"desc": "DJ e entretenimento — Fachada realista",
+"font": "serif",
+"box": [
+114.8,
+231.6,
+367.5,
+112.9
+],
+"ink": "#201D1A",
+"bg": "#F1DDCC"
+},
+{
+"code": "BZ-DJ-04",
+"theme": "DJ",
+"desc": "DJ e entretenimento — Pôster retrô de duas cores",
+"font": "bold",
+"box": [
+114.8,
+138.3,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#F8E2C6",
+"lbox": [
+413.4,
+412.0,
+137.8,
+137.8,
+"redondo"
+],
+"sl": "BZ-DJ-04-SL"
+},
+{
+"code": "BZ-DJ-05",
+"theme": "DJ",
+"desc": "DJ e entretenimento — Cena em aquarela leve",
+"font": "italic",
+"box": [
+114.8,
+389.2,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#FBE5CE"
+},
+{
+"code": "BZ-DJ-06",
+"theme": "DJ",
+"desc": "DJ e entretenimento — Letreiro de quadro-negro",
+"font": "hand",
+"box": [
+116.3,
+270.1,
+367.5,
+116.3
+],
+"ink": "#FFFFFF",
+"bg": "#3B4247",
+"lbox": [
+413.4,
+412.0,
+137.8,
+137.8,
+"redondo"
+],
+"sl": "BZ-DJ-06-SL"
+},
+{
+"code": "BZ-DOGTRAINER-01",
+"theme": "DOGTRAINER",
+"desc": "Adestramento de cães — Composição gráfica em cores planas",
+"font": "modern",
+"box": [
+117.7,
+91.9,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#FCE9D5"
+},
+{
+"code": "BZ-DOGTRAINER-02",
+"theme": "DOGTRAINER",
+"desc": "Adestramento de cães — Vinheta de objetos em traço fino",
+"font": "serif",
+"box": [
+117.7,
+360.5,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#F9EADA",
+"lbox": [
+413.4,
+48.3,
+137.8,
+137.8,
+"redondo"
+],
+"sl": "BZ-DOGTRAINER-02-SL"
+},
+{
+"code": "BZ-DOGTRAINER-03",
+"theme": "DOGTRAINER",
+"desc": "Adestramento de cães — Fachada realista",
+"font": "serif",
+"box": [
+117.7,
+225.1,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#EFE1D4"
+},
+{
+"code": "BZ-DOGTRAINER-04",
+"theme": "DOGTRAINER",
+"desc": "Adestramento de cães — Pôster retrô de duas cores",
+"font": "bold",
+"box": [
+114.8,
+90.2,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#F8DAB7",
+"lbox": [
+413.4,
+412.0,
+137.8,
+137.8,
+"redondo"
+],
+"sl": "BZ-DOGTRAINER-04-SL"
+},
+{
+"code": "BZ-DOGTRAINER-05",
+"theme": "DOGTRAINER",
+"desc": "Adestramento de cães — Cena em aquarela leve",
+"font": "italic",
+"box": [
+117.7,
+375.1,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#FAE5CF"
+},
+{
+"code": "BZ-DOGTRAINER-06",
+"theme": "DOGTRAINER",
+"desc": "Adestramento de cães — Letreiro de quadro-negro",
+"font": "hand",
+"box": [
+116.3,
+285.2,
+367.5,
+116.3
+],
+"ink": "#FFFFFF",
+"bg": "#404547",
+"lbox": [
+413.4,
+412.0,
+137.8,
+137.8,
+"redondo"
+],
+"sl": "BZ-DOGTRAINER-06-SL"
+},
+{
+"code": "BZ-DOGWALKER-01",
+"theme": "DOGWALKER",
+"desc": "Passeio e cuidado de pets — Composição gráfica em cores planas",
+"font": "modern",
+"box": [
+114.8,
+117.7,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#FBECD9"
+},
+{
+"code": "BZ-DOGWALKER-02",
+"theme": "DOGWALKER",
+"desc": "Passeio e cuidado de pets — Vinheta de objetos em traço fino",
+"font": "serif",
+"box": [
+114.8,
+418.2,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#FAECDC",
+"lbox": [
+413.4,
+48.3,
+137.8,
+137.8,
+"redondo"
+],
+"sl": "BZ-DOGWALKER-02-SL"
+},
+{
+"code": "BZ-DOGWALKER-03",
+"theme": "DOGWALKER",
+"desc": "Passeio e cuidado de pets — Fachada realista",
+"font": "serif",
+"box": [
+114.8,
+211.7,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#F3E7DB"
+},
+{
+"code": "BZ-DOGWALKER-04",
+"theme": "DOGWALKER",
+"desc": "Passeio e cuidado de pets — Pôster retrô de duas cores",
+"font": "bold",
+"box": [
+117.7,
+99.3,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#F6E2C7",
+"lbox": [
+413.4,
+412.0,
+137.8,
+137.8,
+"redondo"
+],
+"sl": "BZ-DOGWALKER-04-SL"
+},
+{
+"code": "BZ-DOGWALKER-05",
+"theme": "DOGWALKER",
+"desc": "Passeio e cuidado de pets — Cena em aquarela leve",
+"font": "italic",
+"box": [
+114.8,
+348.1,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#FAE8D3"
+},
+{
+"code": "BZ-DOGWALKER-06",
+"theme": "DOGWALKER",
+"desc": "Passeio e cuidado de pets — Letreiro de quadro-negro",
+"font": "hand",
+"box": [
+116.3,
+287.3,
+367.5,
+116.3
+],
+"ink": "#FFFFFF",
+"bg": "#3B3D41",
+"lbox": [
+413.4,
+412.0,
+137.8,
+137.8,
+"redondo"
+],
+"sl": "BZ-DOGWALKER-06-SL"
+},
+{
+"code": "BZ-ELECTRICIAN-01",
+"theme": "ELECTRICIAN",
+"desc": "Eletricista — Composição gráfica em cores planas",
+"font": "modern",
+"box": [
+116.3,
+65.3,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#FBEDD6"
+},
+{
+"code": "BZ-ELECTRICIAN-02",
+"theme": "ELECTRICIAN",
+"desc": "Eletricista — Vinheta de objetos em traço fino",
+"font": "serif",
+"box": [
+117.7,
+368.4,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#FBE8D6",
+"lbox": [
+413.4,
+48.3,
+137.8,
+137.8,
+"redondo"
+],
+"sl": "BZ-ELECTRICIAN-02-SL"
+},
+{
+"code": "BZ-ELECTRICIAN-03",
+"theme": "ELECTRICIAN",
+"desc": "Eletricista — Fachada realista",
+"font": "serif",
+"box": [
+117.7,
+220.8,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#E4D4C7"
+},
+{
+"code": "BZ-ELECTRICIAN-04",
+"theme": "ELECTRICIAN",
+"desc": "Eletricista — Pôster retrô de duas cores",
+"font": "bold",
+"box": [
+114.8,
+105.0,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#F7DBB6",
+"lbox": [
+413.4,
+412.0,
+137.8,
+137.8,
+"redondo"
+],
+"sl": "BZ-ELECTRICIAN-04-SL"
+},
+{
+"code": "BZ-ELECTRICIAN-05",
+"theme": "ELECTRICIAN",
+"desc": "Eletricista — Cena em aquarela leve",
+"font": "italic",
+"box": [
+116.3,
+91.6,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#FAEAD2"
+},
+{
+"code": "BZ-ELECTRICIAN-06",
+"theme": "ELECTRICIAN",
+"desc": "Eletricista — Letreiro de quadro-negro",
+"font": "hand",
+"box": [
+116.3,
+255.0,
+367.5,
+116.3
+],
+"ink": "#FFFFFF",
+"bg": "#3B4248",
+"lbox": [
+413.4,
+412.0,
+137.8,
+137.8,
+"redondo"
+],
+"sl": "BZ-ELECTRICIAN-06-SL"
+},
+{
+"code": "BZ-EVENTVENUE-01",
+"theme": "EVENTVENUE",
+"desc": "Espaço de eventos — Composição gráfica em cores planas",
+"font": "modern",
+"box": [
+114.8,
+141.4,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#FAE8D4"
+},
+{
+"code": "BZ-EVENTVENUE-02",
+"theme": "EVENTVENUE",
+"desc": "Espaço de eventos — Vinheta de objetos em traço fino",
+"font": "serif",
+"box": [
+114.8,
+377.0,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#F9EADB",
+"lbox": [
+413.4,
+48.3,
+137.8,
+137.8,
+"redondo"
+],
+"sl": "BZ-EVENTVENUE-02-SL"
+},
+{
+"code": "BZ-EVENTVENUE-03",
+"theme": "EVENTVENUE",
+"desc": "Espaço de eventos — Fachada realista",
+"font": "serif",
+"box": [
+117.7,
+253.3,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#F8E9D9"
+},
+{
+"code": "BZ-EVENTVENUE-04",
+"theme": "EVENTVENUE",
+"desc": "Espaço de eventos — Pôster retrô de duas cores",
+"font": "bold",
+"box": [
+114.8,
+106.2,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#F7DFC0",
+"lbox": [
+413.4,
+412.0,
+137.8,
+137.8,
+"redondo"
+],
+"sl": "BZ-EVENTVENUE-04-SL"
+},
+{
+"code": "BZ-EVENTVENUE-05",
+"theme": "EVENTVENUE",
+"desc": "Espaço de eventos — Cena em aquarela leve",
+"font": "italic",
+"box": [
+114.8,
+365.1,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#FBE8D7"
+},
+{
+"code": "BZ-EVENTVENUE-06",
+"theme": "EVENTVENUE",
+"desc": "Espaço de eventos — Letreiro de quadro-negro",
+"font": "hand",
+"box": [
+116.3,
+272.5,
+367.5,
+116.3
+],
+"ink": "#FFFFFF",
+"bg": "#3F4346",
+"lbox": [
+413.4,
+48.3,
+137.8,
+137.8,
+"redondo"
+],
+"sl": "BZ-EVENTVENUE-06-SL"
+},
+{
+"code": "BZ-EYEDOCTOR-01",
+"theme": "EYEDOCTOR",
+"desc": "Clínica oftalmológica — Composição gráfica em cores planas",
+"font": "modern",
+"box": [
+114.8,
+150.2,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#FBEDDB"
+},
+{
+"code": "BZ-EYEDOCTOR-02",
+"theme": "EYEDOCTOR",
+"desc": "Clínica oftalmológica — Vinheta de objetos em traço fino",
+"font": "serif",
+"box": [
+114.8,
+389.0,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#F4E5D8",
+"lbox": [
+413.4,
+48.3,
+137.8,
+137.8,
+"redondo"
+],
+"sl": "BZ-EYEDOCTOR-02-SL"
+},
+{
+"code": "BZ-EYEDOCTOR-03",
+"theme": "EYEDOCTOR",
+"desc": "Clínica oftalmológica — Fachada realista",
+"font": "serif",
+"box": [
+117.7,
+229.7,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#F0DECF"
+},
+{
+"code": "BZ-EYEDOCTOR-04",
+"theme": "EYEDOCTOR",
+"desc": "Clínica oftalmológica — Pôster retrô de duas cores",
+"font": "bold",
+"box": [
+114.8,
+142.8,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#F8E1BE",
+"lbox": [
+413.4,
+412.0,
+137.8,
+137.8,
+"redondo"
+],
+"sl": "BZ-EYEDOCTOR-04-SL"
+},
+{
+"code": "BZ-EYEDOCTOR-05",
+"theme": "EYEDOCTOR",
+"desc": "Clínica oftalmológica — Cena em aquarela leve",
+"font": "italic",
+"box": [
+114.8,
+374.6,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#FDE8D4"
+},
+{
+"code": "BZ-EYEDOCTOR-06",
+"theme": "EYEDOCTOR",
+"desc": "Clínica oftalmológica — Letreiro de quadro-negro",
+"font": "hand",
+"box": [
+116.3,
+287.1,
+367.5,
+116.3
+],
+"ink": "#FFFFFF",
+"bg": "#3F4346",
+"lbox": [
+413.4,
+412.0,
+137.8,
+137.8,
+"redondo"
+],
+"sl": "BZ-EYEDOCTOR-06-SL"
+},
+{
+"code": "BZ-FAMILYDOCTOR-01",
+"theme": "FAMILYDOCTOR",
+"desc": "Medicina de família — Composição gráfica em cores planas",
+"font": "modern",
+"box": [
+114.8,
+119.9,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#FCE9D3"
+},
+{
+"code": "BZ-FAMILYDOCTOR-02",
+"theme": "FAMILYDOCTOR",
+"desc": "Medicina de família — Vinheta de objetos em traço fino",
+"font": "serif",
+"box": [
+117.7,
+384.4,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#FBEDDD",
+"lbox": [
+413.4,
+48.3,
+137.8,
+137.8,
+"redondo"
+],
+"sl": "BZ-FAMILYDOCTOR-02-SL"
+},
+{
+"code": "BZ-FAMILYDOCTOR-03",
+"theme": "FAMILYDOCTOR",
+"desc": "Medicina de família — Fachada realista",
+"font": "serif",
+"box": [
+117.7,
+237.1,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#F4E5D4"
+},
+{
+"code": "BZ-FAMILYDOCTOR-04",
+"theme": "FAMILYDOCTOR",
+"desc": "Medicina de família — Pôster retrô de duas cores",
+"font": "bold",
+"box": [
+114.8,
+110.3,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#F6DDB8",
+"lbox": [
+413.4,
+412.0,
+137.8,
+137.8,
+"redondo"
+],
+"sl": "BZ-FAMILYDOCTOR-04-SL"
+},
+{
+"code": "BZ-FAMILYDOCTOR-05",
+"theme": "FAMILYDOCTOR",
+"desc": "Medicina de família — Cena em aquarela leve",
+"font": "italic",
+"box": [
+117.7,
+363.2,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#FCE7D2"
+},
+{
+"code": "BZ-FAMILYDOCTOR-06",
+"theme": "FAMILYDOCTOR",
+"desc": "Medicina de família — Letreiro de quadro-negro",
+"font": "hand",
+"box": [
+80.4,
+246.7,
+367.5,
+116.3
+],
+"ink": "#FFFFFF",
+"bg": "#41494B",
+"lbox": [
+413.4,
+412.0,
+137.8,
+137.8,
+"redondo"
+],
+"sl": "BZ-FAMILYDOCTOR-06-SL"
+},
+{
+"code": "BZ-FINANCIAL-01",
+"theme": "FINANCIAL",
+"desc": "Consultoria financeira — Composição gráfica em cores planas",
+"font": "modern",
+"box": [
+114.8,
+93.5,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#FAECDB"
+},
+{
+"code": "BZ-FINANCIAL-02",
+"theme": "FINANCIAL",
+"desc": "Consultoria financeira — Vinheta de objetos em traço fino",
+"font": "serif",
+"box": [
+114.8,
+404.1,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#FCEEDC",
+"lbox": [
+413.4,
+48.3,
+137.8,
+137.8,
+"redondo"
+],
+"sl": "BZ-FINANCIAL-02-SL"
+},
+{
+"code": "BZ-FINANCIAL-03",
+"theme": "FINANCIAL",
+"desc": "Consultoria financeira — Fachada realista",
+"font": "serif",
+"box": [
+114.8,
+227.8,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#F0E1D1"
+},
+{
+"code": "BZ-FINANCIAL-04",
+"theme": "FINANCIAL",
+"desc": "Consultoria financeira — Pôster retrô de duas cores",
+"font": "bold",
+"box": [
+117.7,
+91.4,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#FCE6C5",
+"lbox": [
+413.4,
+412.0,
+137.8,
+137.8,
+"redondo"
+],
+"sl": "BZ-FINANCIAL-04-SL"
+},
+{
+"code": "BZ-FINANCIAL-05",
+"theme": "FINANCIAL",
+"desc": "Consultoria financeira — Cena em aquarela leve",
+"font": "italic",
+"box": [
+117.7,
+357.4,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#FCECDA"
+},
+{
+"code": "BZ-FINANCIAL-06",
+"theme": "FINANCIAL",
+"desc": "Consultoria financeira — Letreiro de quadro-negro",
+"font": "hand",
+"box": [
+116.3,
+258.9,
+367.5,
+116.3
+],
+"ink": "#FFFFFF",
+"bg": "#373B3E",
+"lbox": [
+413.4,
+412.0,
+137.8,
+137.8,
+"redondo"
+],
+"sl": "BZ-FINANCIAL-06-SL"
+},
+{
+"code": "BZ-FLORIST-01",
+"theme": "FLORIST",
+"desc": "Floricultura — Composição gráfica em cores planas",
+"font": "modern",
+"box": [
+117.7,
+120.6,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#FCF2E1"
+},
+{
+"code": "BZ-FLORIST-02",
+"theme": "FLORIST",
+"desc": "Floricultura — Vinheta de objetos em traço fino",
+"font": "serif",
+"box": [
+117.7,
+339.7,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#FCEDDB",
+"lbox": [
+413.4,
+48.3,
+137.8,
+137.8,
+"redondo"
+],
+"sl": "BZ-FLORIST-02-SL"
+},
+{
+"code": "BZ-FLORIST-03",
+"theme": "FLORIST",
+"desc": "Floricultura — Fachada realista",
+"font": "serif",
+"box": [
+114.8,
+228.9,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#F1E4D6"
+},
+{
+"code": "BZ-FLORIST-04",
+"theme": "FLORIST",
+"desc": "Floricultura — Pôster retrô de duas cores",
+"font": "bold",
+"box": [
+114.8,
+113.6,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#FDEECE",
+"lbox": [
+413.4,
+412.0,
+137.8,
+137.8,
+"redondo"
+],
+"sl": "BZ-FLORIST-04-SL"
+},
+{
+"code": "BZ-FLORIST-05",
+"theme": "FLORIST",
+"desc": "Floricultura — Cena em aquarela leve",
+"font": "italic",
+"box": [
+123.4,
+342.8,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#FCEFDD"
+},
+{
+"code": "BZ-FLORIST-06",
+"theme": "FLORIST",
+"desc": "Floricultura — Letreiro de quadro-negro",
+"font": "hand",
+"box": [
+114.8,
+265.3,
+367.5,
+116.3
+],
+"ink": "#FFFFFF",
+"bg": "#35363A",
+"lbox": [
+413.4,
+412.0,
+137.8,
+137.8,
+"redondo"
+],
+"sl": "BZ-FLORIST-06-SL"
+},
+{
+"code": "BZ-GYM-01",
+"theme": "GYM",
+"desc": "Academia — Composição gráfica em cores planas",
+"font": "modern",
+"box": [
+117.7,
+148.1,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#FBEDDB"
+},
+{
+"code": "BZ-GYM-02",
+"theme": "GYM",
+"desc": "Academia — Vinheta de objetos em traço fino",
+"font": "serif",
+"box": [
+117.7,
+309.8,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#FCF0E3",
+"lbox": [
+413.4,
+48.3,
+137.8,
+137.8,
+"redondo"
+],
+"sl": "BZ-GYM-02-SL"
+},
+{
+"code": "BZ-GYM-03",
+"theme": "GYM",
+"desc": "Academia — Fachada realista",
+"font": "serif",
+"box": [
+114.8,
+235.9,
+367.5,
+113.9
+],
+"ink": "#201D1A",
+"bg": "#EDE3D9"
+},
+{
+"code": "BZ-GYM-04",
+"theme": "GYM",
+"desc": "Academia — Pôster retrô de duas cores",
+"font": "bold",
+"box": [
+116.3,
+80.4,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#FBE0AF",
+"lbox": [
+413.4,
+412.0,
+137.8,
+137.8,
+"redondo"
+],
+"sl": "BZ-GYM-04-SL"
+},
+{
+"code": "BZ-GYM-05",
+"theme": "GYM",
+"desc": "Academia — Cena em aquarela leve",
+"font": "italic",
+"box": [
+114.8,
+323.4,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#FCEDDD"
+},
+{
+"code": "BZ-GYM-06",
+"theme": "GYM",
+"desc": "Academia — Letreiro de quadro-negro",
+"font": "hand",
+"box": [
+129.2,
+269.9,
+367.5,
+116.3
+],
+"ink": "#FFFFFF",
+"bg": "#323134",
+"lbox": [
+413.4,
+412.0,
+137.8,
+137.8,
+"redondo"
+],
+"sl": "BZ-GYM-06-SL"
+},
+{
+"code": "BZ-HAIRSALON-01",
+"theme": "HAIRSALON",
+"desc": "Salão com toldo verde e ferramentas na vitrine",
+"font": "serif",
+"box": [
+114.8,
+156.9,
+367.5,
+110.5
+],
+"ink": "#201D1A",
+"bg": "#FEFEFE"
+},
+{
+"code": "BZ-HAIRSALON-02",
+"theme": "HAIRSALON",
+"desc": "Tesouras e pente sobre bancada em traço fino",
+"font": "serif",
+"box": [
+114.8,
+447.8,
+367.5,
+112.9
+],
+"ink": "#201D1A",
+"bg": "#FEFEFE",
+"lbox": [
+413.4,
+48.3,
+137.8,
+137.8,
+"redondo"
+],
+"sl": "BZ-HAIRSALON-02-SL"
+},
+{
+"code": "BZ-HAIRSALON-03",
+"theme": "HAIRSALON",
+"desc": "Vitrine contemporânea de salão com placa",
+"font": "serif",
+"box": [
+117.7,
+232.1,
+367.5,
+110.0
+],
+"ink": "#201D1A",
+"bg": "#EADED5"
+},
+{
+"code": "BZ-HAIRSALON-04",
+"theme": "HAIRSALON",
+"desc": "Salão retrô com poltrona e lavatório",
+"font": "bold",
+"box": [
+117.7,
+176.3,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#FDDDA9",
+"lbox": [
+413.4,
+412.0,
+137.8,
+137.8,
+"redondo"
+],
+"sl": "BZ-HAIRSALON-04-SL"
+},
+{
+"code": "BZ-HAIRSALON-05",
+"theme": "HAIRSALON",
+"desc": "Penteadeira, espelho e banqueta em aquarela",
+"font": "italic",
+"box": [
+114.8,
+359.3,
+367.5,
+111.5
+],
+"ink": "#201D1A",
+"bg": "#FCFBFA"
+},
+{
+"code": "BZ-HAIRSALON-06",
+"theme": "HAIRSALON",
+"desc": "Quadro-negro com escova, pente e tesoura",
+"font": "hand",
+"box": [
+117.7,
+313.2,
+367.5,
+116.3
+],
+"ink": "#FFFFFF",
+"bg": "#1F1F21",
+"lbox": [
+413.4,
+48.3,
+137.8,
+137.8,
+"redondo"
+],
+"sl": "BZ-HAIRSALON-06-SL"
+},
+{
+"code": "BZ-HANDYMAN-01",
+"theme": "HANDYMAN",
+"desc": "Reparos domésticos — Composição gráfica em cores planas",
+"font": "modern",
+"box": [
+114.8,
+159.6,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#F9EBD8"
+},
+{
+"code": "BZ-HANDYMAN-02",
+"theme": "HANDYMAN",
+"desc": "Reparos domésticos — Vinheta de objetos em traço fino",
+"font": "serif",
+"box": [
+117.7,
+406.9,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#FBEBDA",
+"lbox": [
+413.4,
+48.3,
+137.8,
+137.8,
+"redondo"
+],
+"sl": "BZ-HANDYMAN-02-SL"
+},
+{
+"code": "BZ-HANDYMAN-03",
+"theme": "HANDYMAN",
+"desc": "Reparos domésticos — Fachada realista",
+"font": "serif",
+"box": [
+114.8,
+223.2,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#F1E2D4"
+},
+{
+"code": "BZ-HANDYMAN-04",
+"theme": "HANDYMAN",
+"desc": "Reparos domésticos — Pôster retrô de duas cores",
+"font": "bold",
+"box": [
+114.8,
+126.8,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#FAE3C4",
+"lbox": [
+413.4,
+412.0,
+137.8,
+137.8,
+"redondo"
+],
+"sl": "BZ-HANDYMAN-04-SL"
+},
+{
+"code": "BZ-HANDYMAN-05",
+"theme": "HANDYMAN",
+"desc": "Reparos domésticos — Cena em aquarela leve",
+"font": "italic",
+"box": [
+117.7,
+354.5,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#FCE9D3"
+},
+{
+"code": "BZ-HANDYMAN-06",
+"theme": "HANDYMAN",
+"desc": "Reparos domésticos — Letreiro de quadro-negro",
+"font": "hand",
+"box": [
+116.3,
+261.2,
+367.5,
+116.3
+],
+"ink": "#FFFFFF",
+"bg": "#3B3E41",
+"lbox": [
+413.4,
+412.0,
+137.8,
+137.8,
+"redondo"
+],
+"sl": "BZ-HANDYMAN-06-SL"
+},
+{
+"code": "BZ-HOUSECLEANING-01",
+"theme": "HOUSECLEANING",
+"desc": "Limpeza residencial — Composição gráfica em cores planas",
+"font": "modern",
+"box": [
+117.7,
+160.0,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#FCE9D2"
+},
+{
+"code": "BZ-HOUSECLEANING-02",
+"theme": "HOUSECLEANING",
+"desc": "Limpeza residencial — Vinheta de objetos em traço fino",
+"font": "serif",
+"box": [
+114.8,
+405.7,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#FCEBD8",
+"lbox": [
+413.4,
+48.3,
+137.8,
+137.8,
+"redondo"
+],
+"sl": "BZ-HOUSECLEANING-02-SL"
+},
+{
+"code": "BZ-HOUSECLEANING-03",
+"theme": "HOUSECLEANING",
+"desc": "Limpeza residencial — Fachada realista",
+"font": "serif",
+"box": [
+114.8,
+230.9,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#F1E3D4"
+},
+{
+"code": "BZ-HOUSECLEANING-04",
+"theme": "HOUSECLEANING",
+"desc": "Limpeza residencial — Pôster retrô de duas cores",
+"font": "bold",
+"box": [
+117.7,
+161.2,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#F6E0C1",
+"lbox": [
+413.4,
+412.0,
+137.8,
+137.8,
+"redondo"
+],
+"sl": "BZ-HOUSECLEANING-04-SL"
+},
+{
+"code": "BZ-HOUSECLEANING-05",
+"theme": "HOUSECLEANING",
+"desc": "Limpeza residencial — Cena em aquarela leve",
+"font": "italic",
+"box": [
+114.8,
+360.5,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#FCEADA"
+},
+{
+"code": "BZ-HOUSECLEANING-06",
+"theme": "HOUSECLEANING",
+"desc": "Limpeza residencial — Letreiro de quadro-negro",
+"font": "hand",
+"box": [
+116.3,
+264.4,
+367.5,
+116.3
+],
+"ink": "#FFFFFF",
+"bg": "#3A3F44",
+"lbox": [
+413.4,
+412.0,
+137.8,
+137.8,
+"redondo"
+],
+"sl": "BZ-HOUSECLEANING-06-SL"
+},
+{
+"code": "BZ-HVAC-01",
+"theme": "HVAC",
+"desc": "Climatização — Composição gráfica em cores planas",
+"font": "modern",
+"box": [
+114.8,
+215.1,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#FAE9D6"
+},
+{
+"code": "BZ-HVAC-02",
+"theme": "HVAC",
+"desc": "Climatização — Vinheta de objetos em traço fino",
+"font": "serif",
+"box": [
+117.7,
+414.4,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#FBE9D5",
+"lbox": [
+413.4,
+48.3,
+137.8,
+137.8,
+"redondo"
+],
+"sl": "BZ-HVAC-02-SL"
+},
+{
+"code": "BZ-HVAC-03",
+"theme": "HVAC",
+"desc": "Climatização — Fachada realista",
+"font": "serif",
+"box": [
+114.8,
+223.2,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#F0E2D6"
+},
+{
+"code": "BZ-HVAC-04",
+"theme": "HVAC",
+"desc": "Climatização — Pôster retrô de duas cores",
+"font": "bold",
+"box": [
+117.7,
+169.1,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#F8DEB8",
+"lbox": [
+413.4,
+412.0,
+137.8,
+137.8,
+"redondo"
+],
+"sl": "BZ-HVAC-04-SL"
+},
+{
+"code": "BZ-HVAC-05",
+"theme": "HVAC",
+"desc": "Climatização — Cena em aquarela leve",
+"font": "italic",
+"box": [
+117.7,
+346.7,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#F9E7D5"
+},
+{
+"code": "BZ-HVAC-06",
+"theme": "HVAC",
+"desc": "Climatização — Letreiro de quadro-negro",
+"font": "hand",
+"box": [
+116.3,
+262.4,
+367.5,
+116.3
+],
+"ink": "#FFFFFF",
+"bg": "#3B474C",
+"lbox": [
+413.4,
+412.0,
+137.8,
+137.8,
+"redondo"
+],
+"sl": "BZ-HVAC-06-SL"
+},
+{
+"code": "BZ-ICECREAM-01",
+"theme": "ICECREAM",
+"desc": "Sorveteria e doces — Composição gráfica em cores planas",
+"font": "modern",
+"box": [
+117.7,
+124.2,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#FBF0D8"
+},
+{
+"code": "BZ-ICECREAM-02",
+"theme": "ICECREAM",
+"desc": "Sorveteria e doces — Vinheta de objetos em traço fino",
+"font": "serif",
+"box": [
+114.8,
+372.7,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#FAEDDD",
+"lbox": [
+413.4,
+48.3,
+137.8,
+137.8,
+"redondo"
+],
+"sl": "BZ-ICECREAM-02-SL"
+},
+{
+"code": "BZ-ICECREAM-03",
+"theme": "ICECREAM",
+"desc": "Sorveteria e doces — Fachada realista",
+"font": "serif",
+"box": [
+114.8,
+244.0,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#F9E5CD"
+},
+{
+"code": "BZ-ICECREAM-04",
+"theme": "ICECREAM",
+"desc": "Sorveteria e doces — Pôster retrô de duas cores",
+"font": "bold",
+"box": [
+60.3,
+112.0,
+367.5,
+105.7
+],
+"ink": "#201D1A",
+"bg": "#FCE6AF",
+"lbox": [
+413.4,
+412.0,
+137.8,
+137.8,
+"redondo"
+],
+"sl": "BZ-ICECREAM-04-SL"
+},
+{
+"code": "BZ-ICECREAM-05",
+"theme": "ICECREAM",
+"desc": "Sorveteria e doces — Cena em aquarela leve",
+"font": "italic",
+"box": [
+117.7,
+327.8,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#FDEFDF"
+},
+{
+"code": "BZ-ICECREAM-06",
+"theme": "ICECREAM",
+"desc": "Sorveteria e doces — Letreiro de quadro-negro",
+"font": "hand",
+"box": [
+114.8,
+309.1,
+367.5,
+116.3
+],
+"ink": "#FFFFFF",
+"bg": "#2B2C2F",
+"lbox": [
+413.4,
+48.3,
+137.8,
+137.8,
+"redondo"
+],
+"sl": "BZ-ICECREAM-06-SL"
+},
+{
+"code": "BZ-INSURANCE-01",
+"theme": "INSURANCE",
+"desc": "Seguros — Composição gráfica em cores planas",
+"font": "modern",
+"box": [
+114.8,
+158.6,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#FCECD6"
+},
+{
+"code": "BZ-INSURANCE-02",
+"theme": "INSURANCE",
+"desc": "Seguros — Vinheta de objetos em traço fino",
+"font": "serif",
+"box": [
+114.8,
+411.5,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#FBEBDC",
+"lbox": [
+413.4,
+48.3,
+137.8,
+137.8,
+"redondo"
+],
+"sl": "BZ-INSURANCE-02-SL"
+},
+{
+"code": "BZ-INSURANCE-03",
+"theme": "INSURANCE",
+"desc": "Seguros — Fachada realista",
+"font": "serif",
+"box": [
+114.8,
+236.1,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#F1E1D0"
+},
+{
+"code": "BZ-INSURANCE-04",
+"theme": "INSURANCE",
+"desc": "Seguros — Pôster retrô de duas cores",
+"font": "bold",
+"box": [
+114.8,
+99.0,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#F9DFBD",
+"lbox": [
+413.4,
+412.0,
+137.8,
+137.8,
+"redondo"
+],
+"sl": "BZ-INSURANCE-04-SL"
+},
+{
+"code": "BZ-INSURANCE-05",
+"theme": "INSURANCE",
+"desc": "Seguros — Cena em aquarela leve",
+"font": "italic",
+"box": [
+114.8,
+377.3,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#FAE8D3"
+},
+{
+"code": "BZ-INSURANCE-06",
+"theme": "INSURANCE",
+"desc": "Seguros — Letreiro de quadro-negro",
+"font": "hand",
+"box": [
+116.3,
+278.2,
+367.5,
+116.3
+],
+"ink": "#FFFFFF",
+"bg": "#37393A",
+"lbox": [
+413.4,
+412.0,
+137.8,
+137.8,
+"redondo"
+],
+"sl": "BZ-INSURANCE-06-SL"
+},
+{
+"code": "BZ-LAWFIRM-01",
+"theme": "LAWFIRM",
+"desc": "Escritório de advocacia — Composição gráfica em cores planas",
+"font": "modern",
+"box": [
+114.8,
+118.2,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#FCEAD5"
+},
+{
+"code": "BZ-LAWFIRM-02",
+"theme": "LAWFIRM",
+"desc": "Escritório de advocacia — Vinheta de objetos em traço fino",
+"font": "serif",
+"box": [
+117.7,
+362.7,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#F9EAD9",
+"lbox": [
+413.4,
+48.3,
+137.8,
+137.8,
+"redondo"
+],
+"sl": "BZ-LAWFIRM-02-SL"
+},
+{
+"code": "BZ-LAWFIRM-03",
+"theme": "LAWFIRM",
+"desc": "Escritório de advocacia — Fachada realista",
+"font": "serif",
+"box": [
+114.8,
+235.4,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#ECD9C9"
+},
+{
+"code": "BZ-LAWFIRM-04",
+"theme": "LAWFIRM",
+"desc": "Escritório de advocacia — Pôster retrô de duas cores",
+"font": "bold",
+"box": [
+114.8,
+113.2,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#FCDBB1",
+"lbox": [
+413.4,
+412.0,
+137.8,
+137.8,
+"redondo"
+],
+"sl": "BZ-LAWFIRM-04-SL"
+},
+{
+"code": "BZ-LAWFIRM-05",
+"theme": "LAWFIRM",
+"desc": "Escritório de advocacia — Cena em aquarela leve",
+"font": "italic",
+"box": [
+114.8,
+330.1,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#FBE6CC"
+},
+{
+"code": "BZ-LAWFIRM-06",
+"theme": "LAWFIRM",
+"desc": "Escritório de advocacia — Letreiro de quadro-negro",
+"font": "hand",
+"box": [
+116.3,
+256.7,
+367.5,
+116.3
+],
+"ink": "#FFFFFF",
+"bg": "#3C4245",
+"lbox": [
+413.4,
+48.3,
+137.8,
+137.8,
+"redondo"
+],
+"sl": "BZ-LAWFIRM-06-SL"
+},
+{
+"code": "BZ-LAWN-01",
+"theme": "LAWN",
+"desc": "Jardinagem e paisagismo — Composição gráfica em cores planas",
+"font": "modern",
+"box": [
+114.8,
+117.9,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#FBEDDA"
+},
+{
+"code": "BZ-LAWN-02",
+"theme": "LAWN",
+"desc": "Jardinagem e paisagismo — Vinheta de objetos em traço fino",
+"font": "serif",
+"box": [
+114.8,
+380.9,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#FCEBD5",
+"lbox": [
+413.4,
+48.3,
+137.8,
+137.8,
+"redondo"
+],
+"sl": "BZ-LAWN-02-SL"
+},
+{
+"code": "BZ-LAWN-03",
+"theme": "LAWN",
+"desc": "Jardinagem e paisagismo — Fachada realista",
+"font": "serif",
+"box": [
+114.8,
+224.4,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#F3DFD0"
+},
+{
+"code": "BZ-LAWN-04",
+"theme": "LAWN",
+"desc": "Jardinagem e paisagismo — Pôster retrô de duas cores",
+"font": "bold",
+"box": [
+114.8,
+117.0,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#FBE4C2",
+"lbox": [
+413.4,
+412.0,
+137.8,
+137.8,
+"redondo"
+],
+"sl": "BZ-LAWN-04-SL"
+},
+{
+"code": "BZ-LAWN-05",
+"theme": "LAWN",
+"desc": "Jardinagem e paisagismo — Cena em aquarela leve",
+"font": "italic",
+"box": [
+114.8,
+367.5,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#FAE7D0"
+},
+{
+"code": "BZ-LAWN-06",
+"theme": "LAWN",
+"desc": "Jardinagem e paisagismo — Letreiro de quadro-negro",
+"font": "hand",
+"box": [
+116.3,
+268.7,
+367.5,
+116.3
+],
+"ink": "#FFFFFF",
+"bg": "#41484C",
+"lbox": [
+413.4,
+412.0,
+137.8,
+137.8,
+"redondo"
+],
+"sl": "BZ-LAWN-06-SL"
+},
+{
+"code": "BZ-LOCKSMITH-01",
+"theme": "LOCKSMITH",
+"desc": "Chaveiro — Composição gráfica em cores planas",
+"font": "modern",
+"box": [
+117.7,
+115.1,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#F8E9D7"
+},
+{
+"code": "BZ-LOCKSMITH-02",
+"theme": "LOCKSMITH",
+"desc": "Chaveiro — Vinheta de objetos em traço fino",
+"font": "serif",
+"box": [
+117.7,
+375.6,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#FAECDD",
+"lbox": [
+413.4,
+48.3,
+137.8,
+137.8,
+"redondo"
+],
+"sl": "BZ-LOCKSMITH-02-SL"
+},
+{
+"code": "BZ-LOCKSMITH-03",
+"theme": "LOCKSMITH",
+"desc": "Chaveiro — Fachada realista",
+"font": "serif",
+"box": [
+114.8,
+232.1,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#F4E3D0"
+},
+{
+"code": "BZ-LOCKSMITH-04",
+"theme": "LOCKSMITH",
+"desc": "Chaveiro — Pôster retrô de duas cores",
+"font": "bold",
+"box": [
+117.7,
+107.7,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#F7D9B2",
+"lbox": [
+413.4,
+412.0,
+137.8,
+137.8,
+"redondo"
+],
+"sl": "BZ-LOCKSMITH-04-SL"
+},
+{
+"code": "BZ-LOCKSMITH-05",
+"theme": "LOCKSMITH",
+"desc": "Chaveiro — Cena em aquarela leve",
+"font": "italic",
+"box": [
+114.8,
+368.2,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#F9E5CF"
+},
+{
+"code": "BZ-LOCKSMITH-06",
+"theme": "LOCKSMITH",
+"desc": "Chaveiro — Letreiro de quadro-negro",
+"font": "hand",
+"box": [
+116.3,
+310.0,
+367.5,
+116.3
+],
+"ink": "#FFFFFF",
+"bg": "#393D40",
+"lbox": [
+413.4,
+48.3,
+137.8,
+137.8,
+"redondo"
+],
+"sl": "BZ-LOCKSMITH-06-SL"
+},
+{
+"code": "BZ-MASSAGE-01",
+"theme": "MASSAGE",
+"desc": "Massagem — Composição gráfica em cores planas",
+"font": "modern",
+"box": [
+114.8,
+118.7,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#FDEED9"
+},
+{
+"code": "BZ-MASSAGE-02",
+"theme": "MASSAGE",
+"desc": "Massagem — Vinheta de objetos em traço fino",
+"font": "serif",
+"box": [
+114.8,
+362.2,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#FDEFDF",
+"lbox": [
+413.4,
+48.3,
+137.8,
+137.8,
+"redondo"
+],
+"sl": "BZ-MASSAGE-02-SL"
+},
+{
+"code": "BZ-MASSAGE-03",
+"theme": "MASSAGE",
+"desc": "Massagem — Fachada realista",
+"font": "serif",
+"box": [
+114.8,
+237.1,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#F0DCC8"
+},
+{
+"code": "BZ-MASSAGE-04",
+"theme": "MASSAGE",
+"desc": "Massagem — Pôster retrô de duas cores",
+"font": "bold",
+"box": [
+114.8,
+128.2,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#FDE9C2",
+"lbox": [
+413.4,
+412.0,
+137.8,
+137.8,
+"redondo"
+],
+"sl": "BZ-MASSAGE-04-SL"
+},
+{
+"code": "BZ-MASSAGE-05",
+"theme": "MASSAGE",
+"desc": "Massagem — Cena em aquarela leve",
+"font": "italic",
+"box": [
+117.7,
+315.8,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#FDEEE4"
+},
+{
+"code": "BZ-MASSAGE-06",
+"theme": "MASSAGE",
+"desc": "Massagem — Letreiro de quadro-negro",
+"font": "hand",
+"box": [
+115.8,
+267.9,
+367.5,
+116.3
+],
+"ink": "#FFFFFF",
+"bg": "#2F2E2F",
+"lbox": [
+413.4,
+48.3,
+137.8,
+137.8,
+"redondo"
+],
+"sl": "BZ-MASSAGE-06-SL"
+},
+{
+"code": "BZ-MEDSPA-01",
+"theme": "MEDSPA",
+"desc": "Clínica de estética — Composição gráfica em cores planas",
+"font": "modern",
+"box": [
+114.8,
+163.4,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#FDF3E9"
+},
+{
+"code": "BZ-MEDSPA-02",
+"theme": "MEDSPA",
+"desc": "Clínica de estética — Vinheta de objetos em traço fino",
+"font": "serif",
+"box": [
+117.7,
+328.2,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#FAEBE2",
+"lbox": [
+413.4,
+48.3,
+137.8,
+137.8,
+"redondo"
+],
+"sl": "BZ-MEDSPA-02-SL"
+},
+{
+"code": "BZ-MEDSPA-03",
+"theme": "MEDSPA",
+"desc": "Clínica de estética — Fachada realista",
+"font": "serif",
+"box": [
+114.8,
+234.2,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#EEE0D9"
+},
+{
+"code": "BZ-MEDSPA-04",
+"theme": "MEDSPA",
+"desc": "Clínica de estética — Pôster retrô de duas cores",
+"font": "bold",
+"box": [
+114.8,
+114.4,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#FBE4C3",
+"lbox": [
+413.4,
+412.0,
+137.8,
+137.8,
+"redondo"
+],
+"sl": "BZ-MEDSPA-04-SL"
+},
+{
+"code": "BZ-MEDSPA-05",
+"theme": "MEDSPA",
+"desc": "Clínica de estética — Cena em aquarela leve",
+"font": "italic",
+"box": [
+117.7,
+318.9,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#FBEFE4"
+},
+{
+"code": "BZ-MEDSPA-06",
+"theme": "MEDSPA",
+"desc": "Clínica de estética — Letreiro de quadro-negro",
+"font": "hand",
+"box": [
+112.0,
+261.0,
+367.5,
+116.3
+],
+"ink": "#FFFFFF",
+"bg": "#2F2F32",
+"lbox": [
+413.4,
+412.0,
+137.8,
+137.8,
+"redondo"
+],
+"sl": "BZ-MEDSPA-06-SL"
+},
+{
+"code": "BZ-MEXICAN-01",
+"theme": "MEXICAN",
+"desc": "Cozinha mexicana — Composição gráfica em cores planas",
+"font": "modern",
+"box": [
+114.8,
+135.2,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#FCEED6"
+},
+{
+"code": "BZ-MEXICAN-02",
+"theme": "MEXICAN",
+"desc": "Cozinha mexicana — Vinheta de objetos em traço fino",
+"font": "serif",
+"box": [
+117.7,
+408.9,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#FDECD1",
+"lbox": [
+413.4,
+48.3,
+137.8,
+137.8,
+"redondo"
+],
+"sl": "BZ-MEXICAN-02-SL"
+},
+{
+"code": "BZ-MEXICAN-03",
+"theme": "MEXICAN",
+"desc": "Cozinha mexicana — Fachada realista",
+"font": "serif",
+"box": [
+114.8,
+223.2,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#F5DDC4"
+},
+{
+"code": "BZ-MEXICAN-04",
+"theme": "MEXICAN",
+"desc": "Cozinha mexicana — Pôster retrô de duas cores",
+"font": "bold",
+"box": [
+114.8,
+91.9,
+367.5,
+102.9
+],
+"ink": "#201D1A",
+"bg": "#FDE0A2",
+"lbox": [
+413.4,
+412.0,
+137.8,
+137.8,
+"redondo"
+],
+"sl": "BZ-MEXICAN-04-SL"
+},
+{
+"code": "BZ-MEXICAN-05",
+"theme": "MEXICAN",
+"desc": "Cozinha mexicana — Cena em aquarela leve",
+"font": "italic",
+"box": [
+117.7,
+327.8,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#FDEDD6"
+},
+{
+"code": "BZ-MEXICAN-06",
+"theme": "MEXICAN",
+"desc": "Cozinha mexicana — Letreiro de quadro-negro",
+"font": "hand",
+"box": [
+114.8,
+281.6,
+367.5,
+116.3
+],
+"ink": "#FFFFFF",
+"bg": "#2C2B2F",
+"lbox": [
+413.4,
+412.0,
+137.8,
+137.8,
+"redondo"
+],
+"sl": "BZ-MEXICAN-06-SL"
+},
+{
+"code": "BZ-MORTGAGE-01",
+"theme": "MORTGAGE",
+"desc": "Crédito imobiliário — Composição gráfica em cores planas",
+"font": "modern",
+"box": [
+114.8,
+102.4,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#FCECD9"
+},
+{
+"code": "BZ-MORTGAGE-02",
+"theme": "MORTGAGE",
+"desc": "Crédito imobiliário — Vinheta de objetos em traço fino",
+"font": "serif",
+"box": [
+114.8,
+425.1,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#FEEEDE",
+"lbox": [
+413.4,
+48.3,
+137.8,
+137.8,
+"redondo"
+],
+"sl": "BZ-MORTGAGE-02-SL"
+},
+{
+"code": "BZ-MORTGAGE-03",
+"theme": "MORTGAGE",
+"desc": "Crédito imobiliário — Fachada realista",
+"font": "serif",
+"box": [
+114.8,
+229.7,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#F5E4D4"
+},
+{
+"code": "BZ-MORTGAGE-04",
+"theme": "MORTGAGE",
+"desc": "Crédito imobiliário — Pôster retrô de duas cores",
+"font": "bold",
+"box": [
+117.7,
+106.9,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#F5D9B3",
+"lbox": [
+413.4,
+412.0,
+137.8,
+137.8,
+"redondo"
+],
+"sl": "BZ-MORTGAGE-04-SL"
+},
+{
+"code": "BZ-MORTGAGE-05",
+"theme": "MORTGAGE",
+"desc": "Crédito imobiliário — Cena em aquarela leve",
+"font": "italic",
+"box": [
+117.7,
+375.1,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#FBEAD5"
+},
+{
+"code": "BZ-MORTGAGE-06",
+"theme": "MORTGAGE",
+"desc": "Crédito imobiliário — Letreiro de quadro-negro",
+"font": "hand",
+"box": [
+116.3,
+269.1,
+367.5,
+116.3
+],
+"ink": "#FFFFFF",
+"bg": "#424648",
+"lbox": [
+413.4,
+412.0,
+137.8,
+137.8,
+"redondo"
+],
+"sl": "BZ-MORTGAGE-06-SL"
+},
+{
+"code": "BZ-MOVERS-01",
+"theme": "MOVERS",
+"desc": "Mudanças — Composição gráfica em cores planas",
+"font": "modern",
+"box": [
+114.8,
+104.5,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#F6E9D5"
+},
+{
+"code": "BZ-MOVERS-02",
+"theme": "MOVERS",
+"desc": "Mudanças — Vinheta de objetos em traço fino",
+"font": "serif",
+"box": [
+114.8,
+373.7,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#FDEFE0",
+"lbox": [
+413.4,
+48.3,
+137.8,
+137.8,
+"redondo"
+],
+"sl": "BZ-MOVERS-02-SL"
+},
+{
+"code": "BZ-MOVERS-03",
+"theme": "MOVERS",
+"desc": "Mudanças — Fachada realista",
+"font": "serif",
+"box": [
+117.7,
+222.5,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#F4E6D8"
+},
+{
+"code": "BZ-MOVERS-04",
+"theme": "MOVERS",
+"desc": "Mudanças — Pôster retrô de duas cores",
+"font": "bold",
+"box": [
+114.8,
+133.3,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#FBE0BB",
+"lbox": [
+413.4,
+412.0,
+137.8,
+137.8,
+"redondo"
+],
+"sl": "BZ-MOVERS-04-SL"
+},
+{
+"code": "BZ-MOVERS-05",
+"theme": "MOVERS",
+"desc": "Mudanças — Cena em aquarela leve",
+"font": "italic",
+"box": [
+114.8,
+372.7,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#F9E5D0"
+},
+{
+"code": "BZ-MOVERS-06",
+"theme": "MOVERS",
+"desc": "Mudanças — Letreiro de quadro-negro",
+"font": "hand",
+"box": [
+116.3,
+249.8,
+367.5,
+116.3
+],
+"ink": "#FFFFFF",
+"bg": "#393D41",
+"lbox": [
+413.4,
+412.0,
+137.8,
+137.8,
+"redondo"
+],
+"sl": "BZ-MOVERS-06-SL"
+},
+{
+"code": "BZ-NAILSALON-01",
+"theme": "NAILSALON",
+"desc": "Salão de unhas — Composição gráfica em cores planas",
+"font": "modern",
+"box": [
+114.8,
+129.2,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#FDE7EE"
+},
+{
+"code": "BZ-NAILSALON-02",
+"theme": "NAILSALON",
+"desc": "Salão de unhas — Vinheta de objetos em traço fino",
+"font": "serif",
+"box": [
+114.8,
+361.7,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#F5DFDC",
+"lbox": [
+413.4,
+48.3,
+137.8,
+137.8,
+"redondo"
+],
+"sl": "BZ-NAILSALON-02-SL"
+},
+{
+"code": "BZ-NAILSALON-03",
+"theme": "NAILSALON",
+"desc": "Salão de unhas — Fachada realista",
+"font": "serif",
+"box": [
+114.8,
+234.2,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#F1DBDC"
+},
+{
+"code": "BZ-NAILSALON-04",
+"theme": "NAILSALON",
+"desc": "Salão de unhas — Pôster retrô de duas cores",
+"font": "bold",
+"box": [
+114.8,
+124.2,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#FDEECE",
+"lbox": [
+413.4,
+412.0,
+137.8,
+137.8,
+"redondo"
+],
+"sl": "BZ-NAILSALON-04-SL"
+},
+{
+"code": "BZ-NAILSALON-05",
+"theme": "NAILSALON",
+"desc": "Salão de unhas — Cena em aquarela leve",
+"font": "italic",
+"box": [
+117.7,
+354.1,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#FDF0E3"
+},
+{
+"code": "BZ-NAILSALON-06",
+"theme": "NAILSALON",
+"desc": "Salão de unhas — Letreiro de quadro-negro",
+"font": "hand",
+"box": [
+149.3,
+269.1,
+367.5,
+116.3
+],
+"ink": "#FFFFFF",
+"bg": "#313034",
+"lbox": [
+413.4,
+412.0,
+137.8,
+137.8,
+"redondo"
+],
+"sl": "BZ-NAILSALON-06-SL"
+},
+{
+"code": "BZ-NONPROFIT-01",
+"theme": "NONPROFIT",
+"desc": "Organização sem fins lucrativos — Composição gráfica em cores planas",
+"font": "modern",
+"box": [
+114.8,
+166.0,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#F8EDDF"
+},
+{
+"code": "BZ-NONPROFIT-02",
+"theme": "NONPROFIT",
+"desc": "Organização sem fins lucrativos — Vinheta de objetos em traço fino",
+"font": "serif",
+"box": [
+114.8,
+370.8,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#F8E7D7",
+"lbox": [
+413.4,
+48.3,
+137.8,
+137.8,
+"redondo"
+],
+"sl": "BZ-NONPROFIT-02-SL"
+},
+{
+"code": "BZ-NONPROFIT-03",
+"theme": "NONPROFIT",
+"desc": "Organização sem fins lucrativos — Fachada realista",
+"font": "serif",
+"box": [
+117.7,
+240.7,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#EBDCCB"
+},
+{
+"code": "BZ-NONPROFIT-04",
+"theme": "NONPROFIT",
+"desc": "Organização sem fins lucrativos — Pôster retrô de duas cores",
+"font": "bold",
+"box": [
+114.8,
+122.5,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#F5D9AF",
+"lbox": [
+413.4,
+412.0,
+137.8,
+137.8,
+"redondo"
+],
+"sl": "BZ-NONPROFIT-04-SL"
+},
+{
+"code": "BZ-NONPROFIT-05",
+"theme": "NONPROFIT",
+"desc": "Organização sem fins lucrativos — Cena em aquarela leve",
+"font": "italic",
+"box": [
+117.7,
+351.4,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#F8E8D8"
+},
+{
+"code": "BZ-NONPROFIT-06",
+"theme": "NONPROFIT",
+"desc": "Organização sem fins lucrativos — Letreiro de quadro-negro",
+"font": "hand",
+"box": [
+116.3,
+267.5,
+367.5,
+116.3
+],
+"ink": "#FFFFFF",
+"bg": "#3F4447",
+"lbox": [
+413.4,
+412.0,
+137.8,
+137.8,
+"redondo"
+],
+"sl": "BZ-NONPROFIT-06-SL"
+},
+{
+"code": "BZ-ORTHODONTIST-01",
+"theme": "ORTHODONTIST",
+"desc": "Ortodontia — Composição gráfica em cores planas",
+"font": "modern",
+"box": [
+117.7,
+106.7,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#FBEBD9"
+},
+{
+"code": "BZ-ORTHODONTIST-02",
+"theme": "ORTHODONTIST",
+"desc": "Ortodontia — Vinheta de objetos em traço fino",
+"font": "serif",
+"box": [
+117.7,
+345.2,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#FAEBDC",
+"lbox": [
+413.4,
+48.3,
+137.8,
+137.8,
+"redondo"
+],
+"sl": "BZ-ORTHODONTIST-02-SL"
+},
+{
+"code": "BZ-ORTHODONTIST-03",
+"theme": "ORTHODONTIST",
+"desc": "Ortodontia — Fachada realista",
+"font": "serif",
+"box": [
+117.7,
+235.2,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#EDDCCE"
+},
+{
+"code": "BZ-ORTHODONTIST-04",
+"theme": "ORTHODONTIST",
+"desc": "Ortodontia — Pôster retrô de duas cores",
+"font": "bold",
+"box": [
+117.7,
+97.8,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#F8DEBC",
+"lbox": [
+413.4,
+412.0,
+137.8,
+137.8,
+"redondo"
+],
+"sl": "BZ-ORTHODONTIST-04-SL"
+},
+{
+"code": "BZ-ORTHODONTIST-05",
+"theme": "ORTHODONTIST",
+"desc": "Ortodontia — Cena em aquarela leve",
+"font": "italic",
+"box": [
+114.8,
+372.2,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#FBEAD4"
+},
+{
+"code": "BZ-ORTHODONTIST-06",
+"theme": "ORTHODONTIST",
+"desc": "Ortodontia — Letreiro de quadro-negro",
+"font": "hand",
+"box": [
+117.7,
+270.1,
+367.5,
+116.3
+],
+"ink": "#FFFFFF",
+"bg": "#373839",
+"lbox": [
+413.4,
+412.0,
+137.8,
+137.8,
+"redondo"
+],
+"sl": "BZ-ORTHODONTIST-06-SL"
+},
+{
+"code": "BZ-PAINTERS-01",
+"theme": "PAINTERS",
+"desc": "Pintura residencial — Composição gráfica em cores planas",
+"font": "modern",
+"box": [
+114.8,
+153.8,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#FBEAD8"
+},
+{
+"code": "BZ-PAINTERS-02",
+"theme": "PAINTERS",
+"desc": "Pintura residencial — Vinheta de objetos em traço fino",
+"font": "serif",
+"box": [
+114.8,
+414.8,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#FDE8D3",
+"lbox": [
+413.4,
+48.3,
+137.8,
+137.8,
+"redondo"
+],
+"sl": "BZ-PAINTERS-02-SL"
+},
+{
+"code": "BZ-PAINTERS-03",
+"theme": "PAINTERS",
+"desc": "Pintura residencial — Fachada realista",
+"font": "serif",
+"box": [
+117.7,
+228.2,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#F2E3D3"
+},
+{
+"code": "BZ-PAINTERS-04",
+"theme": "PAINTERS",
+"desc": "Pintura residencial — Pôster retrô de duas cores",
+"font": "bold",
+"box": [
+117.7,
+87.3,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#F9E0BE",
+"lbox": [
+413.4,
+412.0,
+137.8,
+137.8,
+"redondo"
+],
+"sl": "BZ-PAINTERS-04-SL"
+},
+{
+"code": "BZ-PAINTERS-05",
+"theme": "PAINTERS",
+"desc": "Pintura residencial — Cena em aquarela leve",
+"font": "italic",
+"box": [
+117.7,
+356.0,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#F9EBDC"
+},
+{
+"code": "BZ-PAINTERS-06",
+"theme": "PAINTERS",
+"desc": "Pintura residencial — Letreiro de quadro-negro",
+"font": "hand",
+"box": [
+116.3,
+283.7,
+367.5,
+116.3
+],
+"ink": "#FFFFFF",
+"bg": "#3C4245",
+"lbox": [
+413.4,
+412.0,
+137.8,
+137.8,
+"redondo"
+],
+"sl": "BZ-PAINTERS-06-SL"
+},
+{
+"code": "BZ-PEDIATRICIAN-01",
+"theme": "PEDIATRICIAN",
+"desc": "Pediatria — Composição gráfica em cores planas",
+"font": "modern",
+"box": [
+117.7,
+168.9,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#FAE9D5"
+},
+{
+"code": "BZ-PEDIATRICIAN-02",
+"theme": "PEDIATRICIAN",
+"desc": "Pediatria — Vinheta de objetos em traço fino",
+"font": "serif",
+"box": [
+117.7,
+364.4,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#FDEDDD",
+"lbox": [
+413.4,
+48.3,
+137.8,
+137.8,
+"redondo"
+],
+"sl": "BZ-PEDIATRICIAN-02-SL"
+},
+{
+"code": "BZ-PEDIATRICIAN-03",
+"theme": "PEDIATRICIAN",
+"desc": "Pediatria — Fachada realista",
+"font": "serif",
+"box": [
+114.8,
+235.6,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#EDDDCF"
+},
+{
+"code": "BZ-PEDIATRICIAN-04",
+"theme": "PEDIATRICIAN",
+"desc": "Pediatria — Pôster retrô de duas cores",
+"font": "bold",
+"box": [
+117.7,
+106.7,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#F6DAB3",
+"lbox": [
+413.4,
+412.0,
+137.8,
+137.8,
+"redondo"
+],
+"sl": "BZ-PEDIATRICIAN-04-SL"
+},
+{
+"code": "BZ-PEDIATRICIAN-05",
+"theme": "PEDIATRICIAN",
+"desc": "Pediatria — Cena em aquarela leve",
+"font": "italic",
+"box": [
+114.8,
+341.4,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#FAE9D7"
+},
+{
+"code": "BZ-PEDIATRICIAN-06",
+"theme": "PEDIATRICIAN",
+"desc": "Pediatria — Letreiro de quadro-negro",
+"font": "hand",
+"box": [
+116.3,
+246.4,
+367.5,
+116.3
+],
+"ink": "#FFFFFF",
+"bg": "#3E474C",
+"lbox": [
+413.4,
+412.0,
+137.8,
+137.8,
+"redondo"
+],
+"sl": "BZ-PEDIATRICIAN-06-SL"
+},
+{
+"code": "BZ-PERSONALTRAINER-01",
+"theme": "PERSONALTRAINER",
+"desc": "Treinador pessoal — Composição gráfica em cores planas",
+"font": "modern",
+"box": [
+114.8,
+118.4,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#FBF3E8"
+},
+{
+"code": "BZ-PERSONALTRAINER-02",
+"theme": "PERSONALTRAINER",
+"desc": "Treinador pessoal — Vinheta de objetos em traço fino",
+"font": "serif",
+"box": [
+114.8,
+383.3,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#FCF3E8",
+"lbox": [
+413.4,
+48.3,
+137.8,
+137.8,
+"redondo"
+],
+"sl": "BZ-PERSONALTRAINER-02-SL"
+},
+{
+"code": "BZ-PERSONALTRAINER-03",
+"theme": "PERSONALTRAINER",
+"desc": "Treinador pessoal — Fachada realista",
+"font": "serif",
+"box": [
+114.8,
+220.6,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#EAE2DC"
+},
+{
+"code": "BZ-PERSONALTRAINER-04",
+"theme": "PERSONALTRAINER",
+"desc": "Treinador pessoal — Pôster retrô de duas cores",
+"font": "bold",
+"box": [
+116.3,
+70.1,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#FBE1B6",
+"lbox": [
+413.4,
+412.0,
+137.8,
+137.8,
+"redondo"
+],
+"sl": "BZ-PERSONALTRAINER-04-SL"
+},
+{
+"code": "BZ-PERSONALTRAINER-05",
+"theme": "PERSONALTRAINER",
+"desc": "Treinador pessoal — Cena em aquarela leve",
+"font": "italic",
+"box": [
+117.7,
+295.7,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#FDEFDC"
+},
+{
+"code": "BZ-PERSONALTRAINER-06",
+"theme": "PERSONALTRAINER",
+"desc": "Treinador pessoal — Letreiro de quadro-negro",
+"font": "hand",
+"box": [
+117.7,
+271.3,
+367.5,
+116.3
+],
+"ink": "#FFFFFF",
+"bg": "#2F3339",
+"lbox": [
+413.4,
+412.0,
+137.8,
+137.8,
+"redondo"
+],
+"sl": "BZ-PERSONALTRAINER-06-SL"
+},
+{
+"code": "BZ-PESTCONTROL-01",
+"theme": "PESTCONTROL",
+"desc": "Controle de pragas — Composição gráfica em cores planas",
+"font": "modern",
+"box": [
+114.8,
+162.0,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#FCEEDB"
+},
+{
+"code": "BZ-PESTCONTROL-02",
+"theme": "PESTCONTROL",
+"desc": "Controle de pragas — Vinheta de objetos em traço fino",
+"font": "serif",
+"box": [
+117.7,
+389.0,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#F5E5D5",
+"lbox": [
+413.4,
+48.3,
+137.8,
+137.8,
+"redondo"
+],
+"sl": "BZ-PESTCONTROL-02-SL"
+},
+{
+"code": "BZ-PESTCONTROL-03",
+"theme": "PESTCONTROL",
+"desc": "Controle de pragas — Fachada realista",
+"font": "serif",
+"box": [
+114.8,
+218.9,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#F2E5D7"
+},
+{
+"code": "BZ-PESTCONTROL-04",
+"theme": "PESTCONTROL",
+"desc": "Controle de pragas — Pôster retrô de duas cores",
+"font": "bold",
+"box": [
+114.8,
+96.7,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#FAE0BE",
+"lbox": [
+413.4,
+412.0,
+137.8,
+137.8,
+"redondo"
+],
+"sl": "BZ-PESTCONTROL-04-SL"
+},
+{
+"code": "BZ-PESTCONTROL-05",
+"theme": "PESTCONTROL",
+"desc": "Controle de pragas — Cena em aquarela leve",
+"font": "italic",
+"box": [
+114.8,
+346.9,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#FCEAD7"
+},
+{
+"code": "BZ-PESTCONTROL-06",
+"theme": "PESTCONTROL",
+"desc": "Controle de pragas — Letreiro de quadro-negro",
+"font": "hand",
+"box": [
+116.3,
+260.8,
+367.5,
+116.3
+],
+"ink": "#FFFFFF",
+"bg": "#3A434B",
+"lbox": [
+413.4,
+412.0,
+137.8,
+137.8,
+"redondo"
+],
+"sl": "BZ-PESTCONTROL-06-SL"
+},
+{
+"code": "BZ-PETGROOMER-01",
+"theme": "PETGROOMER",
+"desc": "Banho e tosa — Composição gráfica em cores planas",
+"font": "modern",
+"box": [
+114.8,
+145.5,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#FBE9D3"
+},
+{
+"code": "BZ-PETGROOMER-02",
+"theme": "PETGROOMER",
+"desc": "Banho e tosa — Vinheta de objetos em traço fino",
+"font": "serif",
+"box": [
+114.8,
+395.2,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#FDEEDC",
+"lbox": [
+413.4,
+48.3,
+137.8,
+137.8,
+"redondo"
+],
+"sl": "BZ-PETGROOMER-02-SL"
+},
+{
+"code": "BZ-PETGROOMER-03",
+"theme": "PETGROOMER",
+"desc": "Banho e tosa — Fachada realista",
+"font": "serif",
+"box": [
+114.8,
+235.2,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#F6E5D8"
+},
+{
+"code": "BZ-PETGROOMER-04",
+"theme": "PETGROOMER",
+"desc": "Banho e tosa — Pôster retrô de duas cores",
+"font": "bold",
+"box": [
+114.8,
+108.1,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#F7DBB6",
+"lbox": [
+413.4,
+412.0,
+137.8,
+137.8,
+"redondo"
+],
+"sl": "BZ-PETGROOMER-04-SL"
+},
+{
+"code": "BZ-PETGROOMER-05",
+"theme": "PETGROOMER",
+"desc": "Banho e tosa — Cena em aquarela leve",
+"font": "italic",
+"box": [
+114.8,
+360.5,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#FCEADA"
+},
+{
+"code": "BZ-PETGROOMER-06",
+"theme": "PETGROOMER",
+"desc": "Banho e tosa — Letreiro de quadro-negro",
+"font": "hand",
+"box": [
+116.3,
+280.1,
+367.5,
+116.3
+],
+"ink": "#FFFFFF",
+"bg": "#3D3D3C",
+"lbox": [
+413.4,
+412.0,
+137.8,
+137.8,
+"redondo"
+],
+"sl": "BZ-PETGROOMER-06-SL"
+},
+{
+"code": "BZ-PHARMACY-01",
+"theme": "PHARMACY",
+"desc": "Farmácia — Composição gráfica em cores planas",
+"font": "modern",
+"box": [
+114.8,
+158.6,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#FAE9D4"
+},
+{
+"code": "BZ-PHARMACY-02",
+"theme": "PHARMACY",
+"desc": "Farmácia — Vinheta de objetos em traço fino",
+"font": "serif",
+"box": [
+114.8,
+362.4,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#FBEEDE",
+"lbox": [
+413.4,
+48.3,
+137.8,
+137.8,
+"redondo"
+],
+"sl": "BZ-PHARMACY-02-SL"
+},
+{
+"code": "BZ-PHARMACY-03",
+"theme": "PHARMACY",
+"desc": "Farmácia — Fachada realista",
+"font": "serif",
+"box": [
+114.8,
+234.7,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#F5E6D6"
+},
+{
+"code": "BZ-PHARMACY-04",
+"theme": "PHARMACY",
+"desc": "Farmácia — Pôster retrô de duas cores",
+"font": "bold",
+"box": [
+117.7,
+139.2,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#F8DBB5",
+"lbox": [
+413.4,
+412.0,
+137.8,
+137.8,
+"redondo"
+],
+"sl": "BZ-PHARMACY-04-SL"
+},
+{
+"code": "BZ-PHARMACY-05",
+"theme": "PHARMACY",
+"desc": "Farmácia — Cena em aquarela leve",
+"font": "italic",
+"box": [
+114.8,
+374.2,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#FDE9D6"
+},
+{
+"code": "BZ-PHARMACY-06",
+"theme": "PHARMACY",
+"desc": "Farmácia — Letreiro de quadro-negro",
+"font": "hand",
+"box": [
+116.3,
+267.9,
+367.5,
+116.3
+],
+"ink": "#FFFFFF",
+"bg": "#373C3F",
+"lbox": [
+413.4,
+48.3,
+137.8,
+137.8,
+"redondo"
+],
+"sl": "BZ-PHARMACY-06-SL"
+},
+{
+"code": "BZ-PHOTOGRAPHER-01",
+"theme": "PHOTOGRAPHER",
+"desc": "Fotografia — Composição gráfica em cores planas",
+"font": "modern",
+"box": [
+117.7,
+134.4,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#FBECD7"
+},
+{
+"code": "BZ-PHOTOGRAPHER-02",
+"theme": "PHOTOGRAPHER",
+"desc": "Fotografia — Vinheta de objetos em traço fino",
+"font": "serif",
+"box": [
+117.7,
+363.4,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#FBE9D6",
+"lbox": [
+413.4,
+48.3,
+137.8,
+137.8,
+"redondo"
+],
+"sl": "BZ-PHOTOGRAPHER-02-SL"
+},
+{
+"code": "BZ-PHOTOGRAPHER-03",
+"theme": "PHOTOGRAPHER",
+"desc": "Fotografia — Fachada realista",
+"font": "serif",
+"box": [
+114.8,
+237.1,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#ECE2D7"
+},
+{
+"code": "BZ-PHOTOGRAPHER-04",
+"theme": "PHOTOGRAPHER",
+"desc": "Fotografia — Pôster retrô de duas cores",
+"font": "bold",
+"box": [
+116.3,
+88.8,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#FDE5C0",
+"lbox": [
+413.4,
+412.0,
+137.8,
+137.8,
+"redondo"
+],
+"sl": "BZ-PHOTOGRAPHER-04-SL"
+},
+{
+"code": "BZ-PHOTOGRAPHER-05",
+"theme": "PHOTOGRAPHER",
+"desc": "Fotografia — Cena em aquarela leve",
+"font": "italic",
+"box": [
+114.8,
+317.5,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#FDEFDA"
+},
+{
+"code": "BZ-PHOTOGRAPHER-06",
+"theme": "PHOTOGRAPHER",
+"desc": "Fotografia — Letreiro de quadro-negro",
+"font": "hand",
+"box": [
+117.7,
+258.6,
+367.5,
+116.3
+],
+"ink": "#FFFFFF",
+"bg": "#37383B",
+"lbox": [
+413.4,
+412.0,
+137.8,
+137.8,
+"redondo"
+],
+"sl": "BZ-PHOTOGRAPHER-06-SL"
+},
+{
+"code": "BZ-PHYSICALTHERAPY-01",
+"theme": "PHYSICALTHERAPY",
+"desc": "Fisioterapia — Composição gráfica em cores planas",
+"font": "modern",
+"box": [
+114.8,
+150.7,
+367.5,
+114.8
+],
+"ink": "#201D1A",
+"bg": "#F8E6D3"
+},
+{
+"code": "BZ-PHYSICALTHERAPY-02",
+"theme": "PHYSICALTHERAPY",
+"desc": "Fisioterapia — Vinheta de objetos em traço fino",
+"font": "serif",
+"box": [
+117.7,
+365.1,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#F9ECDD",
+"lbox": [
+413.4,
+48.3,
+137.8,
+137.8,
+"redondo"
+],
+"sl": "BZ-PHYSICALTHERAPY-02-SL"
+},
+{
+"code": "BZ-PHYSICALTHERAPY-03",
+"theme": "PHYSICALTHERAPY",
+"desc": "Fisioterapia — Fachada realista",
+"font": "serif",
+"box": [
+117.7,
+231.8,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#EFE1D0"
+},
+{
+"code": "BZ-PHYSICALTHERAPY-04",
+"theme": "PHYSICALTHERAPY",
+"desc": "Fisioterapia — Pôster retrô de duas cores",
+"font": "bold",
+"box": [
+117.7,
+101.0,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#F2D8B7",
+"lbox": [
+413.4,
+412.0,
+137.8,
+137.8,
+"redondo"
+],
+"sl": "BZ-PHYSICALTHERAPY-04-SL"
+},
+{
+"code": "BZ-PHYSICALTHERAPY-05",
+"theme": "PHYSICALTHERAPY",
+"desc": "Fisioterapia — Cena em aquarela leve",
+"font": "italic",
+"box": [
+117.7,
+349.8,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#FDEAD8"
+},
+{
+"code": "BZ-PHYSICALTHERAPY-06",
+"theme": "PHYSICALTHERAPY",
+"desc": "Fisioterapia — Letreiro de quadro-negro",
+"font": "hand",
+"box": [
+116.3,
+265.3,
+367.5,
+116.3
+],
+"ink": "#FFFFFF",
+"bg": "#35393C",
+"lbox": [
+413.4,
+48.3,
+137.8,
+137.8,
+"redondo"
+],
+"sl": "BZ-PHYSICALTHERAPY-06-SL"
+},
+{
+"code": "BZ-PIZZERIA-01",
+"theme": "PIZZERIA",
+"desc": "Pá de pizza e manjericão em ilustração plana",
+"font": "serif",
+"box": [
+114.8,
+144.0,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#F7E7D3"
+},
+{
+"code": "BZ-PIZZERIA-02",
+"theme": "PIZZERIA",
+"desc": "Utensílios e massa de pizza em traço fino",
+"font": "serif",
+"box": [
+117.7,
+421.8,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#FBEEDC",
+"lbox": [
+413.4,
+48.3,
+137.8,
+137.8,
+"redondo"
+],
+"sl": "BZ-PIZZERIA-02-SL"
+},
+{
+"code": "BZ-PIZZERIA-03",
+"theme": "PIZZERIA",
+"desc": "Fachada com espaço de identificação no toldo ou placa",
+"font": "serif",
+"box": [
+117.7,
+212.7,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#EDDBCB"
+},
+{
+"code": "BZ-PIZZERIA-04",
+"theme": "PIZZERIA",
+"desc": "Pizzaiolo com massa em pôster retrô",
+"font": "bold",
+"box": [
+117.7,
+99.5,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#FCE3B4",
+"lbox": [
+413.4,
+412.0,
+137.8,
+137.8,
+"redondo"
+],
+"sl": "BZ-PIZZERIA-04-SL"
+},
+{
+"code": "BZ-PIZZERIA-05",
+"theme": "PIZZERIA",
+"desc": "Vitrine de pizzaria em aquarela",
+"font": "italic",
+"box": [
+71.8,
+360.3,
+367.5,
+111.5
+],
+"ink": "#201D1A",
+"bg": "#FCECD9"
+},
+{
+"code": "BZ-PIZZERIA-06",
+"theme": "PIZZERIA",
+"desc": "Placa de quadro-negro com ilustrações do ramo",
+"font": "hand",
+"box": [
+114.8,
+291.1,
+367.5,
+116.3
+],
+"ink": "#FFFFFF",
+"bg": "#272726",
+"lbox": [
+413.4,
+412.0,
+137.8,
+137.8,
+"redondo"
+],
+"sl": "BZ-PIZZERIA-06-SL"
+},
+{
+"code": "BZ-PLUMBER-01",
+"theme": "PLUMBER",
+"desc": "Encanador — Composição gráfica em cores planas",
+"font": "modern",
+"box": [
+117.7,
+129.2,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#FAECD7"
+},
+{
+"code": "BZ-PLUMBER-02",
+"theme": "PLUMBER",
+"desc": "Encanador — Vinheta de objetos em traço fino",
+"font": "serif",
+"box": [
+117.7,
+400.7,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#FBE5CB",
+"lbox": [
+413.4,
+48.3,
+137.8,
+137.8,
+"redondo"
+],
+"sl": "BZ-PLUMBER-02-SL"
+},
+{
+"code": "BZ-PLUMBER-03",
+"theme": "PLUMBER",
+"desc": "Encanador — Fachada realista",
+"font": "serif",
+"box": [
+114.8,
+217.9,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#EFDECF"
+},
+{
+"code": "BZ-PLUMBER-04",
+"theme": "PLUMBER",
+"desc": "Encanador — Pôster retrô de duas cores",
+"font": "bold",
+"box": [
+117.7,
+124.9,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#F7DBB6",
+"lbox": [
+413.4,
+412.0,
+137.8,
+137.8,
+"redondo"
+],
+"sl": "BZ-PLUMBER-04-SL"
+},
+{
+"code": "BZ-PLUMBER-05",
+"theme": "PLUMBER",
+"desc": "Encanador — Cena em aquarela leve",
+"font": "italic",
+"box": [
+114.8,
+357.4,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#F9E3CA"
+},
+{
+"code": "BZ-PLUMBER-06",
+"theme": "PLUMBER",
+"desc": "Encanador — Letreiro de quadro-negro",
+"font": "hand",
+"box": [
+116.3,
+279.9,
+367.5,
+116.3
+],
+"ink": "#FFFFFF",
+"bg": "#3F4445",
+"lbox": [
+413.4,
+412.0,
+137.8,
+137.8,
+"redondo"
+],
+"sl": "BZ-PLUMBER-06-SL"
+},
+{
+"code": "BZ-POOL-01",
+"theme": "POOL",
+"desc": "Manutenção de piscinas — Composição gráfica em cores planas",
+"font": "modern",
+"box": [
+117.7,
+100.5,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#FBE6CD"
+},
+{
+"code": "BZ-POOL-02",
+"theme": "POOL",
+"desc": "Manutenção de piscinas — Vinheta de objetos em traço fino",
+"font": "serif",
+"box": [
+117.7,
+409.8,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#FDE8D1",
+"lbox": [
+413.4,
+48.3,
+137.8,
+137.8,
+"redondo"
+],
+"sl": "BZ-POOL-02-SL"
+},
+{
+"code": "BZ-POOL-03",
+"theme": "POOL",
+"desc": "Manutenção de piscinas — Fachada realista",
+"font": "serif",
+"box": [
+117.7,
+239.5,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#F4E3D1"
+},
+{
+"code": "BZ-POOL-04",
+"theme": "POOL",
+"desc": "Manutenção de piscinas — Pôster retrô de duas cores",
+"font": "bold",
+"box": [
+114.8,
+110.5,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#F7DBB9",
+"lbox": [
+413.4,
+412.0,
+137.8,
+137.8,
+"redondo"
+],
+"sl": "BZ-POOL-04-SL"
+},
+{
+"code": "BZ-POOL-05",
+"theme": "POOL",
+"desc": "Manutenção de piscinas — Cena em aquarela leve",
+"font": "italic",
+"box": [
+114.8,
+369.1,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#FBE6CF"
+},
+{
+"code": "BZ-POOL-06",
+"theme": "POOL",
+"desc": "Manutenção de piscinas — Letreiro de quadro-negro",
+"font": "hand",
+"box": [
+116.3,
+258.1,
+367.5,
+116.3
+],
+"ink": "#FFFFFF",
+"bg": "#3E4346",
+"lbox": [
+413.4,
+412.0,
+137.8,
+137.8,
+"redondo"
+],
+"sl": "BZ-POOL-06-SL"
+},
+{
+"code": "BZ-REALTOR-01",
+"theme": "REALTOR",
+"desc": "Entrada de casa com pórtico e placa",
+"font": "serif",
+"box": [
+114.8,
+188.5,
+367.5,
+106.7
+],
+"ink": "#201D1A",
+"bg": "#FEFEFE"
+},
+{
+"code": "BZ-REALTOR-02",
+"theme": "REALTOR",
+"desc": "Chaves e planta de imóvel em line art",
+"font": "serif",
+"box": [
+117.7,
+426.1,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#FEFEFE",
+"lbox": [
+413.4,
+48.3,
+137.8,
+137.8,
+"redondo"
+],
+"sl": "BZ-REALTOR-02-SL"
+},
+{
+"code": "BZ-REALTOR-03",
+"theme": "REALTOR",
+"desc": "Fachada de agência com toldo azul-marinho",
+"font": "serif",
+"box": [
+117.7,
+221.1,
+367.5,
+115.3
+],
+"ink": "#201D1A",
+"bg": "#EFEDF0"
+},
+{
+"code": "BZ-REALTOR-04",
+"theme": "REALTOR",
+"desc": "Vitrine retrô com corretora e imóveis",
+"font": "bold",
+"box": [
+117.7,
+112.0,
+367.5,
+97.6
+],
+"ink": "#201D1A",
+"bg": "#FCDA9C",
+"lbox": [
+413.4,
+412.0,
+137.8,
+137.8,
+"redondo"
+],
+"sl": "BZ-REALTOR-04-SL"
+},
+{
+"code": "BZ-REALTOR-05",
+"theme": "REALTOR",
+"desc": "Escritório com poltrona, telefone e moldura",
+"font": "serif",
+"box": [
+114.8,
+372.2,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#FBF9F7"
+},
+{
+"code": "BZ-REALTOR-06",
+"theme": "REALTOR",
+"desc": "Entrada de casa com quadro-negro no portão",
+"font": "hand",
+"box": [
+117.7,
+326.8,
+367.5,
+114.8
+],
+"ink": "#FFFFFF",
+"bg": "#28292D",
+"lbox": [
+413.4,
+48.3,
+137.8,
+137.8,
+"redondo"
+],
+"sl": "BZ-REALTOR-06-SL"
+},
+{
+"code": "BZ-RESTAURANT-01",
+"theme": "RESTAURANT",
+"desc": "Fachada de restaurante com mesas de calçada",
+"font": "serif",
+"box": [
+114.8,
+149.3,
+367.5,
+99.5
+],
+"ink": "#201D1A",
+"bg": "#FEFEFE"
+},
+{
+"code": "BZ-RESTAURANT-02",
+"theme": "RESTAURANT",
+"desc": "Xícara, pires e vaso em traço fino",
+"font": "serif",
+"box": [
+117.7,
+400.5,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#FEFEFE",
+"lbox": [
+413.4,
+48.3,
+137.8,
+137.8,
+"redondo"
+],
+"sl": "BZ-RESTAURANT-02-SL"
+},
+{
+"code": "BZ-RESTAURANT-03",
+"theme": "RESTAURANT",
+"desc": "Fachada de bistrô com toldo vermelho",
+"font": "serif",
+"box": [
+114.8,
+242.6,
+367.5,
+113.9
+],
+"ink": "#201D1A",
+"bg": "#EDE0D3"
+},
+{
+"code": "BZ-RESTAURANT-04",
+"theme": "RESTAURANT",
+"desc": "Cozinheira sob luminárias em pôster retrô",
+"font": "bold",
+"box": [
+117.7,
+129.4,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#FDD692",
+"lbox": [
+413.4,
+412.0,
+137.8,
+137.8,
+"redondo"
+],
+"sl": "BZ-RESTAURANT-04-SL"
+},
+{
+"code": "BZ-RESTAURANT-05",
+"theme": "RESTAURANT",
+"desc": "Vitrine de restaurante com trepadeiras em aquarela",
+"font": "italic",
+"box": [
+117.7,
+379.4,
+367.5,
+109.6
+],
+"ink": "#201D1A",
+"bg": "#FCF7F0"
+},
+{
+"code": "BZ-RESTAURANT-06",
+"theme": "RESTAURANT",
+"desc": "Quadro-negro com taça, talheres e guardanapo",
+"font": "hand",
+"box": [
+114.8,
+295.5,
+367.5,
+116.3
+],
+"ink": "#FFFFFF",
+"bg": "#1B1B1B",
+"lbox": [
+413.4,
+412.0,
+137.8,
+137.8,
+"redondo"
+],
+"sl": "BZ-RESTAURANT-06-SL"
+},
+{
+"code": "BZ-ROOFING-01",
+"theme": "ROOFING",
+"desc": "Telhados — Composição gráfica em cores planas",
+"font": "modern",
+"box": [
+116.3,
+78.7,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#FDF3E3"
+},
+{
+"code": "BZ-ROOFING-02",
+"theme": "ROOFING",
+"desc": "Telhados — Vinheta de objetos em traço fino",
+"font": "serif",
+"box": [
+114.8,
+380.1,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#FAE5CD",
+"lbox": [
+413.4,
+48.3,
+137.8,
+137.8,
+"redondo"
+],
+"sl": "BZ-ROOFING-02-SL"
+},
+{
+"code": "BZ-ROOFING-03",
+"theme": "ROOFING",
+"desc": "Telhados — Fachada realista",
+"font": "serif",
+"box": [
+116.3,
+74.6,
+367.5,
+111.5
+],
+"ink": "#201D1A",
+"bg": "#F1EBE4"
+},
+{
+"code": "BZ-ROOFING-04",
+"theme": "ROOFING",
+"desc": "Telhados — Pôster retrô de duas cores",
+"font": "bold",
+"box": [
+114.8,
+124.9,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#F6E5CA",
+"lbox": [
+413.4,
+412.0,
+137.8,
+137.8,
+"redondo"
+],
+"sl": "BZ-ROOFING-04-SL"
+},
+{
+"code": "BZ-ROOFING-05",
+"theme": "ROOFING",
+"desc": "Telhados — Cena em aquarela leve",
+"font": "italic",
+"box": [
+116.3,
+68.4,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#F5EBDE"
+},
+{
+"code": "BZ-ROOFING-06",
+"theme": "ROOFING",
+"desc": "Telhados — Letreiro de quadro-negro",
+"font": "hand",
+"box": [
+116.3,
+273.9,
+367.5,
+116.3
+],
+"ink": "#FFFFFF",
+"bg": "#3E4346",
+"lbox": [
+413.4,
+412.0,
+137.8,
+137.8,
+"redondo"
+],
+"sl": "BZ-ROOFING-06-SL"
+},
+{
+"code": "BZ-SCHOOLDAYCARE-01",
+"theme": "SCHOOLDAYCARE",
+"desc": "Escola infantil — Composição gráfica em cores planas",
+"font": "modern",
+"box": [
+114.8,
+188.8,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#F8ECDD"
+},
+{
+"code": "BZ-SCHOOLDAYCARE-02",
+"theme": "SCHOOLDAYCARE",
+"desc": "Escola infantil — Vinheta de objetos em traço fino",
+"font": "serif",
+"box": [
+114.8,
+372.7,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#FEEFDE",
+"lbox": [
+413.4,
+48.3,
+137.8,
+137.8,
+"redondo"
+],
+"sl": "BZ-SCHOOLDAYCARE-02-SL"
+},
+{
+"code": "BZ-SCHOOLDAYCARE-03",
+"theme": "SCHOOLDAYCARE",
+"desc": "Escola infantil — Fachada realista",
+"font": "serif",
+"box": [
+114.8,
+234.2,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#F4E7D9"
+},
+{
+"code": "BZ-SCHOOLDAYCARE-04",
+"theme": "SCHOOLDAYCARE",
+"desc": "Escola infantil — Pôster retrô de duas cores",
+"font": "bold",
+"box": [
+117.7,
+176.3,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#F8E3C6",
+"lbox": [
+413.4,
+412.0,
+137.8,
+137.8,
+"redondo"
+],
+"sl": "BZ-SCHOOLDAYCARE-04-SL"
+},
+{
+"code": "BZ-SCHOOLDAYCARE-05",
+"theme": "SCHOOLDAYCARE",
+"desc": "Escola infantil — Cena em aquarela leve",
+"font": "italic",
+"box": [
+117.7,
+355.7,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#FAE8D0"
+},
+{
+"code": "BZ-SCHOOLDAYCARE-06",
+"theme": "SCHOOLDAYCARE",
+"desc": "Escola infantil — Letreiro de quadro-negro",
+"font": "hand",
+"box": [
+117.7,
+275.1,
+367.5,
+116.3
+],
+"ink": "#FFFFFF",
+"bg": "#3E4648",
+"lbox": [
+413.4,
+412.0,
+137.8,
+137.8,
+"redondo"
+],
+"sl": "BZ-SCHOOLDAYCARE-06-SL"
+},
+{
+"code": "BZ-SIDEHUSTLE-01",
+"theme": "SIDEHUSTLE",
+"desc": "Negócio autônomo — Composição gráfica em cores planas",
+"font": "modern",
+"box": [
+117.7,
+160.0,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#FAEFE1"
+},
+{
+"code": "BZ-SIDEHUSTLE-02",
+"theme": "SIDEHUSTLE",
+"desc": "Negócio autônomo — Vinheta de objetos em traço fino",
+"font": "serif",
+"box": [
+117.7,
+403.3,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#FAE9DA",
+"lbox": [
+413.4,
+48.3,
+137.8,
+137.8,
+"redondo"
+],
+"sl": "BZ-SIDEHUSTLE-02-SL"
+},
+{
+"code": "BZ-SIDEHUSTLE-03",
+"theme": "SIDEHUSTLE",
+"desc": "Negócio autônomo — Fachada realista",
+"font": "serif",
+"box": [
+117.7,
+229.7,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#EFDECE"
+},
+{
+"code": "BZ-SIDEHUSTLE-04",
+"theme": "SIDEHUSTLE",
+"desc": "Negócio autônomo — Pôster retrô de duas cores",
+"font": "bold",
+"box": [
+114.8,
+150.5,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#F9DDB7",
+"lbox": [
+413.4,
+412.0,
+137.8,
+137.8,
+"redondo"
+],
+"sl": "BZ-SIDEHUSTLE-04-SL"
+},
+{
+"code": "BZ-SIDEHUSTLE-05",
+"theme": "SIDEHUSTLE",
+"desc": "Negócio autônomo — Cena em aquarela leve",
+"font": "italic",
+"box": [
+117.7,
+377.8,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#FCE7D4"
+},
+{
+"code": "BZ-SIDEHUSTLE-06",
+"theme": "SIDEHUSTLE",
+"desc": "Negócio autônomo — Letreiro de quadro-negro",
+"font": "hand",
+"box": [
+116.3,
+276.6,
+367.5,
+116.3
+],
+"ink": "#FFFFFF",
+"bg": "#383C3F",
+"lbox": [
+413.4,
+412.0,
+137.8,
+137.8,
+"redondo"
+],
+"sl": "BZ-SIDEHUSTLE-06-SL"
+},
+{
+"code": "BZ-SPORTSTEAM-01",
+"theme": "SPORTSTEAM",
+"desc": "Clube esportivo local — Composição gráfica em cores planas",
+"font": "modern",
+"box": [
+114.8,
+108.1,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#F7EAD5"
+},
+{
+"code": "BZ-SPORTSTEAM-02",
+"theme": "SPORTSTEAM",
+"desc": "Clube esportivo local — Vinheta de objetos em traço fino",
+"font": "serif",
+"box": [
+117.7,
+384.7,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#F9E8D5",
+"lbox": [
+413.4,
+48.3,
+137.8,
+137.8,
+"redondo"
+],
+"sl": "BZ-SPORTSTEAM-02-SL"
+},
+{
+"code": "BZ-SPORTSTEAM-03",
+"theme": "SPORTSTEAM",
+"desc": "Clube esportivo local — Fachada realista",
+"font": "serif",
+"box": [
+117.7,
+227.8,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#EEDDCB"
+},
+{
+"code": "BZ-SPORTSTEAM-04",
+"theme": "SPORTSTEAM",
+"desc": "Clube esportivo local — Pôster retrô de duas cores",
+"font": "bold",
+"box": [
+117.7,
+114.4,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#F7DEBD",
+"lbox": [
+413.4,
+412.0,
+137.8,
+137.8,
+"redondo"
+],
+"sl": "BZ-SPORTSTEAM-04-SL"
+},
+{
+"code": "BZ-SPORTSTEAM-05",
+"theme": "SPORTSTEAM",
+"desc": "Clube esportivo local — Cena em aquarela leve",
+"font": "italic",
+"box": [
+114.8,
+324.6,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#F9E0C7"
+},
+{
+"code": "BZ-SPORTSTEAM-06",
+"theme": "SPORTSTEAM",
+"desc": "Clube esportivo local — Letreiro de quadro-negro",
+"font": "hand",
+"box": [
+116.3,
+287.3,
+367.5,
+116.3
+],
+"ink": "#FFFFFF",
+"bg": "#3C464B",
+"lbox": [
+413.4,
+48.3,
+137.8,
+137.8,
+"redondo"
+],
+"sl": "BZ-SPORTSTEAM-06-SL"
+},
+{
+"code": "BZ-SUSHI-01",
+"theme": "SUSHI",
+"desc": "Restaurante de sushi — Composição gráfica em cores planas",
+"font": "modern",
+"box": [
+114.8,
+125.1,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#FCEED8"
+},
+{
+"code": "BZ-SUSHI-02",
+"theme": "SUSHI",
+"desc": "Restaurante de sushi — Vinheta de objetos em traço fino",
+"font": "serif",
+"box": [
+114.8,
+335.6,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#F5E3D1",
+"lbox": [
+413.4,
+48.3,
+137.8,
+137.8,
+"redondo"
+],
+"sl": "BZ-SUSHI-02-SL"
+},
+{
+"code": "BZ-SUSHI-03",
+"theme": "SUSHI",
+"desc": "Restaurante de sushi — Fachada realista",
+"font": "serif",
+"box": [
+114.8,
+251.2,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#E7DDD3"
+},
+{
+"code": "BZ-SUSHI-04",
+"theme": "SUSHI",
+"desc": "Restaurante de sushi — Pôster retrô de duas cores",
+"font": "bold",
+"box": [
+117.7,
+126.3,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#FBE2B4",
+"lbox": [
+413.4,
+412.0,
+137.8,
+137.8,
+"redondo"
+],
+"sl": "BZ-SUSHI-04-SL"
+},
+{
+"code": "BZ-SUSHI-05",
+"theme": "SUSHI",
+"desc": "Restaurante de sushi — Cena em aquarela leve",
+"font": "italic",
+"box": [
+117.7,
+347.4,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#FDE9CE"
+},
+{
+"code": "BZ-SUSHI-06",
+"theme": "SUSHI",
+"desc": "Restaurante de sushi — Letreiro de quadro-negro",
+"font": "hand",
+"box": [
+114.8,
+267.5,
+367.5,
+116.3
+],
+"ink": "#FFFFFF",
+"bg": "#262628",
+"lbox": [
+413.4,
+48.3,
+137.8,
+137.8,
+"redondo"
+],
+"sl": "BZ-SUSHI-06-SL"
+},
+{
+"code": "BZ-TATTOO-01",
+"theme": "TATTOO",
+"desc": "Estúdio de tatuagem — Composição gráfica em cores planas",
+"font": "modern",
+"box": [
+117.7,
+141.6,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#FAE8CB"
+},
+{
+"code": "BZ-TATTOO-02",
+"theme": "TATTOO",
+"desc": "Estúdio de tatuagem — Vinheta de objetos em traço fino",
+"font": "serif",
+"box": [
+114.8,
+315.3,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#F4D8BD",
+"lbox": [
+413.4,
+48.3,
+137.8,
+137.8,
+"redondo"
+],
+"sl": "BZ-TATTOO-02-SL"
+},
+{
+"code": "BZ-TATTOO-03",
+"theme": "TATTOO",
+"desc": "Estúdio de tatuagem — Fachada realista",
+"font": "serif",
+"box": [
+114.8,
+241.6,
+367.5,
+103.3
+],
+"ink": "#201D1A",
+"bg": "#EBDACF"
+},
+{
+"code": "BZ-TATTOO-04",
+"theme": "TATTOO",
+"desc": "Estúdio de tatuagem — Pôster retrô de duas cores",
+"font": "bold",
+"box": [
+117.7,
+150.2,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#FBE2BA",
+"lbox": [
+413.4,
+412.0,
+137.8,
+137.8,
+"redondo"
+],
+"sl": "BZ-TATTOO-04-SL"
+},
+{
+"code": "BZ-TATTOO-05",
+"theme": "TATTOO",
+"desc": "Estúdio de tatuagem — Cena em aquarela leve",
+"font": "italic",
+"box": [
+117.7,
+321.1,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#FDE8D2"
+},
+{
+"code": "BZ-TATTOO-06",
+"theme": "TATTOO",
+"desc": "Estúdio de tatuagem — Letreiro de quadro-negro",
+"font": "hand",
+"box": [
+112.0,
+290.2,
+367.5,
+116.3
+],
+"ink": "#FFFFFF",
+"bg": "#2B2B2C",
+"lbox": [
+413.4,
+48.3,
+137.8,
+137.8,
+"redondo"
+],
+"sl": "BZ-TATTOO-06-SL"
+},
+{
+"code": "BZ-TAXACCOUNTING-01",
+"theme": "TAXACCOUNTING",
+"desc": "Contabilidade e impostos — Composição gráfica em cores planas",
+"font": "modern",
+"box": [
+114.8,
+111.0,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#F7EBDA"
+},
+{
+"code": "BZ-TAXACCOUNTING-02",
+"theme": "TAXACCOUNTING",
+"desc": "Contabilidade e impostos — Vinheta de objetos em traço fino",
+"font": "serif",
+"box": [
+114.8,
+380.6,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#FEF0E0",
+"lbox": [
+413.4,
+48.3,
+137.8,
+137.8,
+"redondo"
+],
+"sl": "BZ-TAXACCOUNTING-02-SL"
+},
+{
+"code": "BZ-TAXACCOUNTING-03",
+"theme": "TAXACCOUNTING",
+"desc": "Contabilidade e impostos — Fachada realista",
+"font": "serif",
+"box": [
+117.7,
+232.5,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#EFE0D4"
+},
+{
+"code": "BZ-TAXACCOUNTING-04",
+"theme": "TAXACCOUNTING",
+"desc": "Contabilidade e impostos — Pôster retrô de duas cores",
+"font": "bold",
+"box": [
+117.7,
+146.2,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#F9E1BE",
+"lbox": [
+413.4,
+412.0,
+137.8,
+137.8,
+"redondo"
+],
+"sl": "BZ-TAXACCOUNTING-04-SL"
+},
+{
+"code": "BZ-TAXACCOUNTING-05",
+"theme": "TAXACCOUNTING",
+"desc": "Contabilidade e impostos — Cena em aquarela leve",
+"font": "italic",
+"box": [
+114.8,
+356.5,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#FBE9D4"
+},
+{
+"code": "BZ-TAXACCOUNTING-06",
+"theme": "TAXACCOUNTING",
+"desc": "Contabilidade e impostos — Letreiro de quadro-negro",
+"font": "hand",
+"box": [
+116.3,
+270.1,
+367.5,
+116.3
+],
+"ink": "#FFFFFF",
+"bg": "#30373B",
+"lbox": [
+413.4,
+412.0,
+137.8,
+137.8,
+"redondo"
+],
+"sl": "BZ-TAXACCOUNTING-06-SL"
+},
+{
+"code": "BZ-TIRES-01",
+"theme": "TIRES",
+"desc": "Loja de pneus — Composição gráfica em cores planas",
+"font": "modern",
+"box": [
+114.8,
+126.1,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#FCEBD3"
+},
+{
+"code": "BZ-TIRES-02",
+"theme": "TIRES",
+"desc": "Loja de pneus — Vinheta de objetos em traço fino",
+"font": "serif",
+"box": [
+117.7,
+390.4,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#F9E7D6",
+"lbox": [
+413.4,
+48.3,
+137.8,
+137.8,
+"redondo"
+],
+"sl": "BZ-TIRES-02-SL"
+},
+{
+"code": "BZ-TIRES-03",
+"theme": "TIRES",
+"desc": "Loja de pneus — Fachada realista",
+"font": "serif",
+"box": [
+114.8,
+234.4,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#EFDDCA"
+},
+{
+"code": "BZ-TIRES-04",
+"theme": "TIRES",
+"desc": "Loja de pneus — Pôster retrô de duas cores",
+"font": "bold",
+"box": [
+114.8,
+144.0,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#F8E0C1",
+"lbox": [
+413.4,
+412.0,
+137.8,
+137.8,
+"redondo"
+],
+"sl": "BZ-TIRES-04-SL"
+},
+{
+"code": "BZ-TIRES-05",
+"theme": "TIRES",
+"desc": "Loja de pneus — Cena em aquarela leve",
+"font": "italic",
+"box": [
+114.8,
+393.8,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#FAE7D0"
+},
+{
+"code": "BZ-TIRES-06",
+"theme": "TIRES",
+"desc": "Loja de pneus — Letreiro de quadro-negro",
+"font": "hand",
+"box": [
+116.3,
+266.3,
+367.5,
+116.3
+],
+"ink": "#FFFFFF",
+"bg": "#3C3F42",
+"lbox": [
+413.4,
+412.0,
+137.8,
+137.8,
+"redondo"
+],
+"sl": "BZ-TIRES-06-SL"
+},
+{
+"code": "BZ-TOWING-01",
+"theme": "TOWING",
+"desc": "Guincho — Composição gráfica em cores planas",
+"font": "modern",
+"box": [
+114.8,
+126.8,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#F9E6CD"
+},
+{
+"code": "BZ-TOWING-02",
+"theme": "TOWING",
+"desc": "Guincho — Vinheta de objetos em traço fino",
+"font": "serif",
+"box": [
+117.7,
+364.4,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#FAE4CF",
+"lbox": [
+413.4,
+48.3,
+137.8,
+137.8,
+"redondo"
+],
+"sl": "BZ-TOWING-02-SL"
+},
+{
+"code": "BZ-TOWING-03",
+"theme": "TOWING",
+"desc": "Guincho — Fachada realista",
+"font": "serif",
+"box": [
+116.3,
+91.9,
+367.5,
+108.1
+],
+"ink": "#201D1A",
+"bg": "#EDE8E0"
+},
+{
+"code": "BZ-TOWING-04",
+"theme": "TOWING",
+"desc": "Guincho — Pôster retrô de duas cores",
+"font": "bold",
+"box": [
+117.7,
+122.5,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#F9E2BC",
+"lbox": [
+413.4,
+412.0,
+137.8,
+137.8,
+"redondo"
+],
+"sl": "BZ-TOWING-04-SL"
+},
+{
+"code": "BZ-TOWING-05",
+"theme": "TOWING",
+"desc": "Guincho — Cena em aquarela leve",
+"font": "italic",
+"box": [
+116.3,
+87.8,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#F9EED6"
+},
+{
+"code": "BZ-TOWING-06",
+"theme": "TOWING",
+"desc": "Guincho — Letreiro de quadro-negro",
+"font": "hand",
+"box": [
+116.3,
+266.5,
+367.5,
+116.3
+],
+"ink": "#FFFFFF",
+"bg": "#333A42",
+"lbox": [
+413.4,
+412.0,
+137.8,
+137.8,
+"redondo"
+],
+"sl": "BZ-TOWING-06-SL"
+},
+{
+"code": "BZ-TUTORING-01",
+"theme": "TUTORING",
+"desc": "Reforço escolar — Composição gráfica em cores planas",
+"font": "modern",
+"box": [
+117.7,
+150.0,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#F6E8D5"
+},
+{
+"code": "BZ-TUTORING-02",
+"theme": "TUTORING",
+"desc": "Reforço escolar — Vinheta de objetos em traço fino",
+"font": "serif",
+"box": [
+114.8,
+381.8,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#FAEADB",
+"lbox": [
+413.4,
+48.3,
+137.8,
+137.8,
+"redondo"
+],
+"sl": "BZ-TUTORING-02-SL"
+},
+{
+"code": "BZ-TUTORING-03",
+"theme": "TUTORING",
+"desc": "Reforço escolar — Fachada realista",
+"font": "serif",
+"box": [
+117.7,
+235.6,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#F2E0CE"
+},
+{
+"code": "BZ-TUTORING-04",
+"theme": "TUTORING",
+"desc": "Reforço escolar — Pôster retrô de duas cores",
+"font": "bold",
+"box": [
+114.8,
+113.4,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#F9E1C0",
+"lbox": [
+413.4,
+412.0,
+137.8,
+137.8,
+"redondo"
+],
+"sl": "BZ-TUTORING-04-SL"
+},
+{
+"code": "BZ-TUTORING-05",
+"theme": "TUTORING",
+"desc": "Reforço escolar — Cena em aquarela leve",
+"font": "italic",
+"box": [
+114.8,
+337.8,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#FBE8D3"
+},
+{
+"code": "BZ-TUTORING-06",
+"theme": "TUTORING",
+"desc": "Reforço escolar — Letreiro de quadro-negro",
+"font": "hand",
+"box": [
+114.8,
+277.0,
+367.5,
+116.3
+],
+"ink": "#FFFFFF",
+"bg": "#3D4D52",
+"lbox": [
+413.4,
+412.0,
+137.8,
+137.8,
+"redondo"
+],
+"sl": "BZ-TUTORING-06-SL"
+},
+{
+"code": "BZ-VETERINARIAN-01",
+"theme": "VETERINARIAN",
+"desc": "Consultório veterinário — Composição gráfica em cores planas",
+"font": "modern",
+"box": [
+114.8,
+143.8,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#FCF0E0"
+},
+{
+"code": "BZ-VETERINARIAN-02",
+"theme": "VETERINARIAN",
+"desc": "Consultório veterinário — Vinheta de objetos em traço fino",
+"font": "serif",
+"box": [
+117.7,
+363.6,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#FEECD9",
+"lbox": [
+413.4,
+48.3,
+137.8,
+137.8,
+"redondo"
+],
+"sl": "BZ-VETERINARIAN-02-SL"
+},
+{
+"code": "BZ-VETERINARIAN-03",
+"theme": "VETERINARIAN",
+"desc": "Consultório veterinário — Fachada realista",
+"font": "serif",
+"box": [
+114.8,
+246.7,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#F0E1D0"
+},
+{
+"code": "BZ-VETERINARIAN-04",
+"theme": "VETERINARIAN",
+"desc": "Consultório veterinário — Pôster retrô de duas cores",
+"font": "bold",
+"box": [
+114.8,
+102.9,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#F4DBB6",
+"lbox": [
+413.4,
+412.0,
+137.8,
+137.8,
+"redondo"
+],
+"sl": "BZ-VETERINARIAN-04-SL"
+},
+{
+"code": "BZ-VETERINARIAN-05",
+"theme": "VETERINARIAN",
+"desc": "Consultório veterinário — Cena em aquarela leve",
+"font": "italic",
+"box": [
+117.7,
+362.7,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#FCE7D2"
+},
+{
+"code": "BZ-VETERINARIAN-06",
+"theme": "VETERINARIAN",
+"desc": "Consultório veterinário — Letreiro de quadro-negro",
+"font": "hand",
+"box": [
+116.3,
+267.2,
+367.5,
+116.3
+],
+"ink": "#FFFFFF",
+"bg": "#373A3C",
+"lbox": [
+413.4,
+48.3,
+137.8,
+137.8,
+"redondo"
+],
+"sl": "BZ-VETERINARIAN-06-SL"
+},
+{
+"code": "BZ-YOGA-01",
+"theme": "YOGA",
+"desc": "Estúdio de yoga e pilates — Composição gráfica em cores planas",
+"font": "modern",
+"box": [
+117.7,
+140.9,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#FBEAD6"
+},
+{
+"code": "BZ-YOGA-02",
+"theme": "YOGA",
+"desc": "Estúdio de yoga e pilates — Vinheta de objetos em traço fino",
+"font": "serif",
+"box": [
+117.7,
+383.5,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#FBEBD9",
+"lbox": [
+413.4,
+48.3,
+137.8,
+137.8,
+"redondo"
+],
+"sl": "BZ-YOGA-02-SL"
+},
+{
+"code": "BZ-YOGA-03",
+"theme": "YOGA",
+"desc": "Estúdio de yoga e pilates — Fachada realista",
+"font": "serif",
+"box": [
+117.7,
+234.9,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#F3E3D5"
+},
+{
+"code": "BZ-YOGA-04",
+"theme": "YOGA",
+"desc": "Estúdio de yoga e pilates — Pôster retrô de duas cores",
+"font": "bold",
+"box": [
+114.8,
+100.7,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#F8DEC0",
+"lbox": [
+413.4,
+412.0,
+137.8,
+137.8,
+"redondo"
+],
+"sl": "BZ-YOGA-04-SL"
+},
+{
+"code": "BZ-YOGA-05",
+"theme": "YOGA",
+"desc": "Estúdio de yoga e pilates — Cena em aquarela leve",
+"font": "italic",
+"box": [
+117.7,
+344.0,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#FAE6D3"
+},
+{
+"code": "BZ-YOGA-06",
+"theme": "YOGA",
+"desc": "Estúdio de yoga e pilates — Letreiro de quadro-negro",
+"font": "hand",
+"box": [
+117.7,
+224.4,
+367.5,
+116.3
+],
+"ink": "#FFFFFF",
+"bg": "#343535",
+"lbox": [
+413.4,
+412.0,
+137.8,
+137.8,
+"redondo"
+],
+"sl": "BZ-YOGA-06-SL"
+},
+{
+"code": "PZ-BABY-01",
+"theme": "BABY",
+"desc": "Bebês e crianças — Aquarela",
+"font": "italic",
+"box": [
+114.8,
+201.9,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#F8E7D4"
+},
+{
+"code": "PZ-BABY-02",
+"theme": "BABY",
+"desc": "Bebês e crianças — Traço fino",
+"font": "serif",
+"box": [
+117.7,
+396.2,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#F9ECDF"
+},
+{
+"code": "PZ-BABY-03",
+"theme": "BABY",
+"desc": "Bebês e crianças — Ilustração plana",
+"font": "serif",
+"box": [
+114.8,
+254.8,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#FCE9D4"
+},
+{
+"code": "PZ-BABY-04",
+"theme": "BABY",
+"desc": "Bebês e crianças — Recorte de papel",
+"font": "serif",
+"box": [
+114.8,
+124.9,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#F6E0C8"
+},
+{
+"code": "PZ-BABY-05",
+"theme": "BABY",
+"desc": "Bebês e crianças — Bordado em linho",
+"font": "script",
+"box": [
+117.7,
+382.5,
+367.5,
+77.5
+],
+"ink": "#201D1A",
+"bg": "#EFD8C0"
+},
+{
+"code": "PZ-BABY-06",
+"theme": "BABY",
+"desc": "Bebês e crianças — Estampa botânica",
+"font": "serif",
+"box": [
+117.7,
+273.0,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#F9E9D7"
+},
+{
+"code": "PZ-FAITH-01",
+"theme": "FAITH",
+"desc": "Bênção do lar — Aquarela",
+"font": "italic",
+"box": [
+117.7,
+210.5,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#F9E5D0"
+},
+{
+"code": "PZ-FAITH-02",
+"theme": "FAITH",
+"desc": "Bênção do lar — Traço fino",
+"font": "serif",
+"box": [
+117.7,
+389.7,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#F9E4D1"
+},
+{
+"code": "PZ-FAITH-03",
+"theme": "FAITH",
+"desc": "Bênção do lar — Ilustração plana",
+"font": "serif",
+"box": [
+117.7,
+237.1,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#FBEAD5"
+},
+{
+"code": "PZ-FAITH-04",
+"theme": "FAITH",
+"desc": "Bênção do lar — Recorte de papel",
+"font": "serif",
+"box": [
+117.7,
+143.1,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#F7DDC1"
+},
+{
+"code": "PZ-FAITH-05",
+"theme": "FAITH",
+"desc": "Bênção do lar — Bordado em linho",
+"font": "script",
+"box": [
+114.8,
+363.2,
+367.5,
+114.8
+],
+"ink": "#201D1A",
+"bg": "#F3E1C8"
+},
+{
+"code": "PZ-FAITH-06",
+"theme": "FAITH",
+"desc": "Bênção do lar — Estampa botânica",
+"font": "serif",
+"box": [
+114.8,
+289.2,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#F9E3CB"
+},
+{
+"code": "PZ-FAMILY-01",
+"theme": "FAMILY",
+"desc": "Varanda com banco e vasos em aquarela",
+"font": "italic",
+"box": [
+117.7,
+168.7,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#F7ECDE"
+},
+{
+"code": "PZ-FAMILY-02",
+"theme": "FAMILY",
+"desc": "Álbum de família e etiqueta em traço fino",
+"font": "serif",
+"box": [
+117.7,
+388.8,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#F8EADB"
+},
+{
+"code": "PZ-FAMILY-03",
+"theme": "FAMILY",
+"desc": "Jardim de hortênsias com faixa e cerca branca",
+"font": "serif",
+"box": [
+114.8,
+241.9,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#FEF0DA"
+},
+{
+"code": "PZ-FAMILY-04",
+"theme": "FAMILY",
+"desc": "Família à porta de casa em recorte de papel",
+"font": "serif",
+"box": [
+114.8,
+134.2,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#F9D2A0"
+},
+{
+"code": "PZ-FAMILY-05",
+"theme": "FAMILY",
+"desc": "Amores-perfeitos bordados em bastidor",
+"font": "script",
+"box": [
+117.7,
+373.4,
+367.5,
+77.5
+],
+"ink": "#201D1A",
+"bg": "#DFC5A9"
+},
+{
+"code": "PZ-FAMILY-06",
+"theme": "FAMILY",
+"desc": "Mesa emoldurada por estampa de flores e folhagem",
+"font": "serif",
+"box": [
+117.7,
+310.8,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#FAE8C7"
+},
+{
+"code": "PZ-GRANDPARENTS-01",
+"theme": "GRANDPARENTS",
+"desc": "Avós — Aquarela",
+"font": "italic",
+"box": [
+114.8,
+123.7,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#FBE6CB"
+},
+{
+"code": "PZ-GRANDPARENTS-02",
+"theme": "GRANDPARENTS",
+"desc": "Avós — Traço fino",
+"font": "serif",
+"box": [
+114.8,
+365.1,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#FBECDD"
+},
+{
+"code": "PZ-GRANDPARENTS-03",
+"theme": "GRANDPARENTS",
+"desc": "Avós — Ilustração plana",
+"font": "serif",
+"box": [
+117.7,
+256.9,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#F8E8D7"
+},
+{
+"code": "PZ-GRANDPARENTS-04",
+"theme": "GRANDPARENTS",
+"desc": "Avós — Recorte de papel",
+"font": "serif",
+"box": [
+114.8,
+228.7,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#F2DBC1"
+},
+{
+"code": "PZ-GRANDPARENTS-05",
+"theme": "GRANDPARENTS",
+"desc": "Avós — Bordado em linho",
+"font": "script",
+"box": [
+117.7,
+382.3,
+367.5,
+77.5
+],
+"ink": "#201D1A",
+"bg": "#F4DDC9"
+},
+{
+"code": "PZ-GRANDPARENTS-06",
+"theme": "GRANDPARENTS",
+"desc": "Avós — Estampa botânica",
+"font": "serif",
+"box": [
+117.7,
+271.1,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#F9E0C9"
+},
+{
+"code": "PZ-HOLIDAYS-01",
+"theme": "HOLIDAYS",
+"desc": "Festas e estações — Aquarela",
+"font": "italic",
+"box": [
+117.7,
+135.2,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#FCE4D1"
+},
+{
+"code": "PZ-HOLIDAYS-02",
+"theme": "HOLIDAYS",
+"desc": "Festas e estações — Traço fino",
+"font": "serif",
+"box": [
+117.7,
+384.0,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#F9E4D4"
+},
+{
+"code": "PZ-HOLIDAYS-03",
+"theme": "HOLIDAYS",
+"desc": "Festas e estações — Ilustração plana",
+"font": "serif",
+"box": [
+117.7,
+239.5,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#FAEAD6"
+},
+{
+"code": "PZ-HOLIDAYS-04",
+"theme": "HOLIDAYS",
+"desc": "Festas e estações — Recorte de papel",
+"font": "serif",
+"box": [
+117.7,
+122.5,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#F1D8BE"
+},
+{
+"code": "PZ-HOLIDAYS-05",
+"theme": "HOLIDAYS",
+"desc": "Festas e estações — Bordado em linho",
+"font": "script",
+"box": [
+114.8,
+342.6,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#F1D9BC"
+},
+{
+"code": "PZ-HOLIDAYS-06",
+"theme": "HOLIDAYS",
+"desc": "Festas e estações — Estampa botânica",
+"font": "serif",
+"box": [
+117.7,
+267.0,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#F7E4D1"
+},
+{
+"code": "PZ-KITCHEN-01",
+"theme": "KITCHEN",
+"desc": "Tradições da cozinha familiar — Aquarela",
+"font": "italic",
+"box": [
+117.7,
+151.7,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#F9E2C9"
+},
+{
+"code": "PZ-KITCHEN-02",
+"theme": "KITCHEN",
+"desc": "Tradições da cozinha familiar — Traço fino",
+"font": "serif",
+"box": [
+114.8,
+387.3,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#F5E6D6"
+},
+{
+"code": "PZ-KITCHEN-03",
+"theme": "KITCHEN",
+"desc": "Tradições da cozinha familiar — Ilustração plana",
+"font": "serif",
+"box": [
+114.8,
+243.1,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#FAE7D0"
+},
+{
+"code": "PZ-KITCHEN-04",
+"theme": "KITCHEN",
+"desc": "Tradições da cozinha familiar — Recorte de papel",
+"font": "serif",
+"box": [
+114.8,
+104.8,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#F7DFC3"
+},
+{
+"code": "PZ-KITCHEN-05",
+"theme": "KITCHEN",
+"desc": "Tradições da cozinha familiar — Bordado em linho",
+"font": "script",
+"box": [
+114.8,
+321.8,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#ECD6BE"
+},
+{
+"code": "PZ-KITCHEN-06",
+"theme": "KITCHEN",
+"desc": "Tradições da cozinha familiar — Estampa botânica",
+"font": "serif",
+"box": [
+117.7,
+275.6,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#F9E2C9"
+},
+{
+"code": "PZ-LOVE-01",
+"theme": "LOVE",
+"desc": "Casais — Aquarela",
+"font": "italic",
+"box": [
+117.7,
+114.1,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#F9E6D0"
+},
+{
+"code": "PZ-LOVE-02",
+"theme": "LOVE",
+"desc": "Casais — Traço fino",
+"font": "serif",
+"box": [
+114.8,
+352.4,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#F9E5D2"
+},
+{
+"code": "PZ-LOVE-03",
+"theme": "LOVE",
+"desc": "Casais — Ilustração plana",
+"font": "serif",
+"box": [
+117.7,
+249.8,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#F8E6D2"
+},
+{
+"code": "PZ-LOVE-04",
+"theme": "LOVE",
+"desc": "Casais — Recorte de papel",
+"font": "serif",
+"box": [
+114.8,
+110.5,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#F6DCC2"
+},
+{
+"code": "PZ-LOVE-05",
+"theme": "LOVE",
+"desc": "Casais — Bordado em linho",
+"font": "script",
+"box": [
+114.8,
+344.5,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#F5E0CC"
+},
+{
+"code": "PZ-LOVE-06",
+"theme": "LOVE",
+"desc": "Casais — Estampa botânica",
+"font": "serif",
+"box": [
+114.8,
+286.4,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#F8E6D4"
+},
+{
+"code": "PZ-NEWHOME-01",
+"theme": "NEWHOME",
+"desc": "Porta azul com vasos em aquarela",
+"font": "italic",
+"box": [
+114.8,
+176.1,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#F9F2E7"
+},
+{
+"code": "PZ-NEWHOME-02",
+"theme": "NEWHOME",
+"desc": "Chaves e chaveiro de casa em traço fino",
+"font": "serif",
+"box": [
+117.7,
+406.9,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#FEF6EB"
+},
+{
+"code": "PZ-NEWHOME-03",
+"theme": "NEWHOME",
+"desc": "Chalé de madeira em ilustração plana",
+"font": "serif",
+"box": [
+114.8,
+273.7,
+367.5,
+104.8
+],
+"ink": "#201D1A",
+"bg": "#F3D7B8"
+},
+{
+"code": "PZ-NEWHOME-04",
+"theme": "NEWHOME",
+"desc": "Hall de entrada com aparador em recorte de papel",
+"font": "serif",
+"box": [
+114.8,
+111.5,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#F9E3CA"
+},
+{
+"code": "PZ-NEWHOME-05",
+"theme": "NEWHOME",
+"desc": "Casa de campo bordada com flores",
+"font": "script",
+"box": [
+117.7,
+373.2,
+367.5,
+77.5
+],
+"ink": "#201D1A",
+"bg": "#E7C59D"
+},
+{
+"code": "PZ-NEWHOME-06",
+"theme": "NEWHOME",
+"desc": "Caixas de mudança e vaso em estampa botânica",
+"font": "serif",
+"box": [
+117.7,
+291.9,
+367.5,
+115.8
+],
+"ink": "#201D1A",
+"bg": "#F7DDB5"
+},
+{
+"code": "PZ-PETS-01",
+"theme": "PETS",
+"desc": "Cão dourado junto à varanda em aquarela",
+"font": "italic",
+"box": [
+117.7,
+157.2,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#FAF5EC"
+},
+{
+"code": "PZ-PETS-02",
+"theme": "PETS",
+"desc": "Terrier com coleira em traço fino",
+"font": "serif",
+"box": [
+117.7,
+386.6,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#FDF9F2"
+},
+{
+"code": "PZ-PETS-03",
+"theme": "PETS",
+"desc": "Galgo no jardim em ilustração plana",
+"font": "serif",
+"box": [
+117.7,
+263.4,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#FCE4BC"
+},
+{
+"code": "PZ-PETS-04",
+"theme": "PETS",
+"desc": "Gato tigrado junto à janela em recorte de papel",
+"font": "serif",
+"box": [
+114.8,
+159.6,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#FAE3BE"
+},
+{
+"code": "PZ-PETS-05",
+"theme": "PETS",
+"desc": "Gato preto sobre manta bordada",
+"font": "script",
+"box": [
+117.7,
+419.1,
+367.5,
+77.5
+],
+"ink": "#201D1A",
+"bg": "#DFC2A1"
+},
+{
+"code": "PZ-PETS-06",
+"theme": "PETS",
+"desc": "Gato laranja enroscado entre flores e novelos",
+"font": "serif",
+"box": [
+114.8,
+271.5,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#F5DEB6"
+},
+{
+"code": "PZ-PHOTO-01",
+"theme": "PHOTO",
+"desc": "Fotografia de família — Aquarela",
+"font": "italic",
+"box": [
+114.8,
+427.8,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#FAE7D1",
+"pbox": [
+186.6,
+47.8,
+226.8,
+226.8
+]
+},
+{
+"code": "PZ-PHOTO-02",
+"theme": "PHOTO",
+"desc": "Fotografia de família — Traço fino",
+"font": "serif",
+"box": [
+114.8,
+420.6,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#FCEDDE",
+"pbox": [
+186.6,
+47.8,
+226.8,
+226.8
+]
+},
+{
+"code": "PZ-PHOTO-03",
+"theme": "PHOTO",
+"desc": "Fotografia de família — Ilustração plana",
+"font": "serif",
+"box": [
+114.8,
+408.4,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#FDEDD7",
+"pbox": [
+186.6,
+47.8,
+226.8,
+226.8
+]
+},
+{
+"code": "PZ-PHOTO-04",
+"theme": "PHOTO",
+"desc": "Fotografia de família — Recorte de papel",
+"font": "serif",
+"box": [
+114.8,
+416.5,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#F3DFCA",
+"pbox": [
+186.6,
+47.8,
+226.8,
+226.8
+]
+},
+{
+"code": "PZ-PHOTO-05",
+"theme": "PHOTO",
+"desc": "Fotografia de família — Bordado em linho",
+"font": "script",
+"box": [
+114.8,
+412.9,
+367.5,
+77.5
+],
+"ink": "#201D1A",
+"bg": "#EDDDC8",
+"pbox": [
+186.6,
+47.8,
+226.8,
+226.8
+]
+},
+{
+"code": "PZ-PHOTO-06",
+"theme": "PHOTO",
+"desc": "Fotografia de família — Estampa botânica",
+"font": "serif",
+"box": [
+117.7,
+398.1,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#F8E8D8",
+"pbox": [
+186.6,
+47.8,
+226.8,
+226.8
+]
+},
+{
+"code": "PZ-SPORTSFANS-01",
+"theme": "SPORTSFANS",
+"desc": "Torcedores — Aquarela",
+"font": "italic",
+"box": [
+117.7,
+93.3,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#FADFC4"
+},
+{
+"code": "PZ-SPORTSFANS-02",
+"theme": "SPORTSFANS",
+"desc": "Torcedores — Traço fino",
+"font": "serif",
+"box": [
+114.8,
+423.9,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#F5DFC9"
+},
+{
+"code": "PZ-SPORTSFANS-03",
+"theme": "SPORTSFANS",
+"desc": "Torcedores — Ilustração plana",
+"font": "serif",
+"box": [
+114.8,
+252.4,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#F8E4D0"
+},
+{
+"code": "PZ-SPORTSFANS-04",
+"theme": "SPORTSFANS",
+"desc": "Torcedores — Recorte de papel",
+"font": "serif",
+"box": [
+117.7,
+88.8,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#F7E4CE"
+},
+{
+"code": "PZ-SPORTSFANS-05",
+"theme": "SPORTSFANS",
+"desc": "Torcedores — Bordado em linho",
+"font": "script",
+"box": [
+117.7,
+376.8,
+367.5,
+77.5
+],
+"ink": "#201D1A",
+"bg": "#F4DBBA"
+},
+{
+"code": "PZ-SPORTSFANS-06",
+"theme": "SPORTSFANS",
+"desc": "Torcedores — Estampa botânica",
+"font": "serif",
+"box": [
+114.8,
+267.9,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#F9E1C6"
+},
+{
+"code": "PZ-TEACHERS-01",
+"theme": "TEACHERS",
+"desc": "Professores e treinadores — Aquarela",
+"font": "italic",
+"box": [
+114.8,
+125.8,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#FBE7D4"
+},
+{
+"code": "PZ-TEACHERS-02",
+"theme": "TEACHERS",
+"desc": "Professores e treinadores — Traço fino",
+"font": "serif",
+"box": [
+114.8,
+401.9,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#FAE5D0"
+},
+{
+"code": "PZ-TEACHERS-03",
+"theme": "TEACHERS",
+"desc": "Professores e treinadores — Ilustração plana",
+"font": "serif",
+"box": [
+114.8,
+242.1,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#FAEAD6"
+},
+{
+"code": "PZ-TEACHERS-04",
+"theme": "TEACHERS",
+"desc": "Professores e treinadores — Recorte de papel",
+"font": "serif",
+"box": [
+114.8,
+183.0,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#F4E2CB"
+},
+{
+"code": "PZ-TEACHERS-05",
+"theme": "TEACHERS",
+"desc": "Professores e treinadores — Bordado em linho",
+"font": "script",
+"box": [
+117.7,
+401.9,
+367.5,
+77.5
+],
+"ink": "#201D1A",
+"bg": "#F3D9BC"
+},
+{
+"code": "PZ-TEACHERS-06",
+"theme": "TEACHERS",
+"desc": "Professores e treinadores — Estampa botânica",
+"font": "serif",
+"box": [
+114.8,
+277.0,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#F5E2CE"
+},
+{
+"code": "PZ-TRIPS-01",
+"theme": "TRIPS",
+"desc": "Viagens — Aquarela",
+"font": "italic",
+"box": [
+117.7,
+122.5,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#FAE3C8"
+},
+{
+"code": "PZ-TRIPS-02",
+"theme": "TRIPS",
+"desc": "Viagens — Traço fino",
+"font": "serif",
+"box": [
+117.7,
+391.4,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#F6E0C5"
+},
+{
+"code": "PZ-TRIPS-03",
+"theme": "TRIPS",
+"desc": "Viagens — Ilustração plana",
+"font": "serif",
+"box": [
+114.8,
+230.4,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#FBEAD6"
+},
+{
+"code": "PZ-TRIPS-04",
+"theme": "TRIPS",
+"desc": "Viagens — Recorte de papel",
+"font": "serif",
+"box": [
+117.7,
+123.2,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#F2DAC0"
+},
+{
+"code": "PZ-TRIPS-05",
+"theme": "TRIPS",
+"desc": "Viagens — Bordado em linho",
+"font": "script",
+"box": [
+114.8,
+348.8,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#F5DBBE"
+},
+{
+"code": "PZ-TRIPS-06",
+"theme": "TRIPS",
+"desc": "Viagens — Estampa botânica",
+"font": "serif",
+"box": [
+114.8,
+272.5,
+367.5,
+116.3
+],
+"ink": "#201D1A",
+"bg": "#F5E0C9"
+}
+]

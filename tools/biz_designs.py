@@ -349,6 +349,69 @@ NEW_TEXT = {"neon": "sub name head line phone", "kraft": "name sub head line pho
 for _k, _v in NEW_TEXT.items():
     TEXT[_k] = _v
     LAYOUT[_k] = _k
+TEXT["art"] = "name line"
+LAYOUT["art"] = "art"
+
+# ---------------------------------------------------------------- the painted designs (12 Dec 2026)
+# ChatGPT-IdiomasB painted a scene for each kind of business and each Personalize theme, leaving the space for the words
+# (and on some a round space for the logo, or a square for a photo). tools/painted_biz.json (tools/painted_biz.py) has
+# each painting's spaces; the paintings are assets/occasions/painted/<code>.webp. They come first in their kind, in a
+# row of their own ("Hand-painted"). Thiago: the logo is optional, so a painting with a logo space has a twin without it.
+ART_SET = {"ANYBUSINESS": "general", "AUTOREPAIR": "autorepair", "BAKERY": "bakery", "BARBERSHOP": "barber", "BBQTRUCK": "bbq",
+           "BOUTIQUE": "boutique", "BURGERS": "burger", "CARWASH": "detailing", "CATERING": "catering", "CHIROPRACTOR": "chiro",
+           "DANCEMUSIC": "dance", "DENTIST": "dentist", "DJ": "dj", "DOGTRAINER": "dogtrainer", "DOGWALKER": "petsitter",
+           "ELECTRICIAN": "electric", "EVENTVENUE": "eventvenue", "EYEDOCTOR": "eyes", "FAMILYDOCTOR": "doctor", "FINANCIAL": "financial",
+           "FLORIST": "florist", "GYM": "gym", "HANDYMAN": "handyman", "HOUSECLEANING": "cleaning", "HVAC": "hvac", "ICECREAM": "icecream",
+           "INSURANCE": "insurance", "LAWFIRM": "lawyer", "LAWN": "lawn", "LOCKSMITH": "locksmith", "MASSAGE": "massage", "MEDSPA": "medspa",
+           "MEXICAN": "mexican", "MORTGAGE": "mortgage", "MOVERS": "moving", "NAILSALON": "nails", "NONPROFIT": "nonprofit",
+           "ORTHODONTIST": "ortho", "PAINTERS": "painter", "PEDIATRICIAN": "pediatrics", "PERSONALTRAINER": "trainer", "PESTCONTROL": "pest",
+           "PETGROOMER": "groomer", "PHARMACY": "pharmacy", "PHOTOGRAPHER": "photographer", "PHYSICALTHERAPY": "pt", "PIZZERIA": "pizza",
+           "PLUMBER": "plumber", "POOL": "pool", "ROOFING": "roofing", "SCHOOLDAYCARE": "school", "SIDEHUSTLE": "startup", "SPORTSTEAM": "team",
+           "SUSHI": "sushi", "TATTOO": "tattoo", "TAXACCOUNTING": "tax", "TIRES": "tires", "TOWING": "towing", "TUTORING": "tutor",
+           "VETERINARIAN": "vet", "YOGA": "yoga", "CHURCH": "church", "COFFEE": "cafe", "HAIRSALON": "salon", "REALTOR": "realtor",
+           "RESTAURANT": "restaurant",
+           "BABY": "p-baby", "FAITH": "p-faith", "GRANDPARENTS": "p-grandparents", "HOLIDAYS": "p-holidays", "KITCHEN": "p-kitchen",
+           "LOVE": "p-love", "PHOTO": "p-photo", "SPORTSFANS": "p-sports", "TEACHERS": "p-teacher", "TRIPS": "p-travel",
+           "FAMILY": "p-family", "NEWHOME": "p-home", "PETS": "p-pets"}
+# the sample words of a Personalize painting (a business one takes its kind's own name and phone)
+ART_WORDS = {"BABY": ("Baby Olivia", "Born June 3, 2026"), "FAITH": ("The Garcia Family", "Blessed beyond measure"),
+             "GRANDPARENTS": ("Grandma & Grandpa", "Love, the grandkids"), "HOLIDAYS": ("The Garcia Family", "Merry Christmas 2026"),
+             "KITCHEN": ("Nana's Kitchen", "Made with love"), "LOVE": ("Ana & Miguel", "Est. 2019"), "PHOTO": ("The Garcia Family", "Summer 2026"),
+             "SPORTSFANS": ("The Garcia Family", "Game day, every day"), "TEACHERS": ("Ms. Johnson", "Thank you for a great year"),
+             "TRIPS": ("Garcia Family Trip", "Orlando 2026"), "FAMILY": ("The Garcia Family", "Est. 2015"),
+             "NEWHOME": ("The Garcia Family", "Home sweet home"), "PETS": ("Max", "Good boy since 2021")}
+ART_PHOTO = {"PHOTO": "family-2"}
+ART_ROW = ("art", "Hand-painted")
+_PB = ROOT / "tools" / "painted_biz.json"
+PAINTED = json.loads(_PB.read_text(encoding="utf-8")) if _PB.exists() else []
+
+
+def _art_words(set_key):
+    for d in DESIGNS:
+        if d.get("set") == set_key and d.get("name") and d.get("phone"):
+            return (str(d["name"]).replace("<br>", " ").replace("&amp;", "&"), str(d["phone"]).replace("<br>", " ").replace("&amp;", "&"))
+    return "Your Business Name", "(404) 555-0100"
+
+
+_n_art = {}
+for _a in PAINTED:
+    _k = ART_SET.get(_a["theme"])
+    if not _k or _k not in SETS:
+        continue
+    _n_art[_k] = _n_art.get(_k, 0) + 1
+    _nm, _ln = ART_WORDS.get(_a["theme"]) or _art_words(_k)
+    _kw = dict(img=f"assets/occasions/painted/{_a['code'].lower()}.webp", box=_a["box"], tf=_a["font"], name=_nm, line=_ln, ink=_a["ink"], bg=_a["bg"], ac=_a["ink"])
+    if _a.get("sl"):
+        _kw["sl"] = f"assets/occasions/painted/{_a['sl'].lower()}.webp"
+    if _a.get("lbox"):
+        _kw["lbox"] = _a["lbox"]
+    if _a.get("pbox"):
+        _kw["pbox"] = _a["pbox"]
+        _kw["photo"] = "stock:" + ART_PHOTO.get(_a["theme"], "family-2")
+    DESIGNS.append(D(f"{_k}-art-{_n_art[_k]}", SETS[_k]["page"], SETS[_k]["name"], f"{SETS[_k]['name']} · {ART_ROW[1]}", "art", "ivory",
+                     set=_k, row=ART_ROW[0], **_kw))
+for _k in _n_art:
+    SETS[_k]["rows"] = [ART_ROW[0]] + [r for r in SETS[_k]["rows"] if r != ART_ROW[0]]
 TWEAK = {"icon_c", "bar_ink", "word_c", "ph_c", "head_c", "star_c", "qr_c", "txt", "shade", "pen", "conf"}
 META = {"slug", "page", "group", "title", "layout", "bg", "ink", "ac", "soft", "pal", "set", "row"}
 FONTNAMES = [("Playfair", "'Playfair Display'"), ("Dancing", "'Dancing Script'"), ("DMSerif", "'DM Serif Display'"), ("Josefin", "'Josefin Sans'"),
@@ -439,8 +502,14 @@ def js():
     # the designs whose words are in the other languages: their pictures are assets/occasions/<slug>-<lang>.webp too
     tl = sorted(d["slug"] for lst in by.values() for d in lst if d.get("i18n"))
     rownames = dict(KITS.ROWS + KITS.PROWS + KITS.EROWS + KITS.PHOTO_ROWS)
+    rownames[ART_ROW[0]] = ART_ROW[1]
     feat = dict(FEATURED)
     feat["personalize"] = [("Most loved", [by[k][i]["slug"] for i in (0, 1, 3) for k in [p["key"] for p in KITS.PSETS] if len(by.get(k, [])) > i][:16])]
+    # the painted designs open both pages: the first painting of each kind, a row of its own on top
+    for pg in ("business", "personalize"):
+        arts = [d["slug"] for d in DESIGNS if d["page"] == pg and d.get("row") == ART_ROW[0] and d["slug"].endswith("-art-1")]
+        if arts:
+            feat[pg] = [(ART_ROW[1], arts[:16])] + list(feat.get(pg, []))
     v = hashlib.md5(json.dumps(by, sort_keys=True).encode()).hexdigest()[:8]
     data = {"v": v, "pal": P, "stock": stock, "sets": sets, "where": where, "tl": tl, "rowNames": rownames, "featured": feat,
             "groups": [KITS.G_FOOD, KITS.G_HEALTH, KITS.G_HOME, KITS.G_MONEY, KITS.G_BEAUTY, KITS.G_PETS, KITS.G_AUTO, KITS.G_COMM, KITS.G_SHOPS, KITS.G_OTHER]}

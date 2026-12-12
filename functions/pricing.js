@@ -245,6 +245,7 @@ function cleanDesign(d, { admin = false } = {}) {
   }
   out.text = text;
   if (/^[a-z]{2,12}$/.test(String(d.icon || ""))) out.icon = d.icon;
+  if (/^[a-z]{2,12}$/.test(String(d.font || ""))) out.font = d.font;   // the painted designs: the letters they picked
   if (d.url) {
     const u = str(d.url, 200);
     if (!/^https?:\/\/\S+\.\S+$/i.test(u)) throw bad("The QR link doesn't look like a web address.");

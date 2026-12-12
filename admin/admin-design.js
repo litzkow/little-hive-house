@@ -28,7 +28,7 @@
 
   /* the customer's (or the owners') choices, ready to draw: their files become links */
   function choices(dg) {
-    var ch = { colors: dg.colors || null, text: dg.text || {}, icon: dg.icon || '', url: dg.url || '' };
+    var ch = { colors: dg.colors || null, text: dg.text || {}, icon: dg.icon || '', url: dg.url || '', font: dg.font || '' };
     var jobs = [];
     if (dg.logo) jobs.push(urlOf(dg.logo).then(function (u) { ch.logo = u; }));
     if (dg.photo) jobs.push(urlOf(dg.photo).then(function (u) { ch.photo = u; }));

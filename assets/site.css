@@ -1341,6 +1341,9 @@ dialog.dz::backdrop { background: rgba(20,14,8,.6); }
 .dz-icons { display: grid; grid-template-columns: repeat(auto-fill, minmax(44px, 1fr)); gap: 6px; max-height: 150px; overflow: auto; padding: 2px; }
 .dz-ic { height: 44px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); display: grid; place-items: center; cursor: pointer; padding: 0; }
 .dz-ic[aria-pressed="true"] { outline: 3px solid var(--honey); outline-offset: -1px; }
+.dz-fonts { display: flex; flex-wrap: wrap; gap: 6px; }
+.dz-font { min-height: 44px; padding: 4px 14px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); cursor: pointer; white-space: nowrap; }
+.dz-font[aria-pressed="true"] { outline: 3px solid var(--honey); outline-offset: -1px; }
 .dz-buyrow { border-bottom: 0; display: grid; gap: 10px; }
 .dz-buyrow .btn { width: 100%; }
 .dz-msg-err, [data-dz-msg].err { color: #B3261E; }

@@ -1877,11 +1877,13 @@ def studio_dialog(packs, tiktok=False):
     <div class="dz-body">
       <div class="dz-left"><div class="dz-prev" data-dz-prev></div><p class="hint">{prev_hint}</p></div>
       <div class="dz-right">
-        <div class="dz-sec"><h3>Colors</h3>
+        <div class="dz-sec" data-dz-fonts-box hidden><h3>Letters</h3><div class="dz-fonts" data-dz-fonts></div></div>
+        <div class="dz-sec" data-dz-colors-box><h3>Colors</h3>
           <div class="dz-pals"><button type="button" class="dz-orig" data-dz-orig aria-pressed="true">Original</button>{pals}</div>
           <div class="dz-picks"><label>Background <input type="color" data-dz-c="bg"></label><label>Text <input type="color" data-dz-c="ink"></label><label>Accent <input type="color" data-dz-c="ac"></label></div></div>
         <div class="dz-sec"><h3>Words</h3><div class="dz-fields" data-dz-fields></div></div>
-        <div class="dz-sec"><h3>Your logo</h3>
+        <div class="dz-sec" data-dz-logo-box><h3>Your logo</h3>
+          <p class="hint" data-dz-logo-hint hidden>Optional. Add it and it goes in the round space of the painting; leave it out and the painting has no logo space.</p>
           <div class="dz-up"><label class="btn btn-ghost btn-small">Upload your logo<input type="file" accept="image/*" data-dz-logo hidden></label><span class="hint" data-dz-logo-name></span><button type="button" class="linkish" data-dz-nologo hidden>Remove</button></div>
           <div data-dz-icons-box><p class="hint">Or pick a drawing:</p><div class="dz-icons" data-dz-icons></div></div></div>
         <div class="dz-sec" data-dz-photo-box hidden><h3>Your photo</h3>

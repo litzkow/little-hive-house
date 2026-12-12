@@ -359,6 +359,40 @@
       one('font:400 50px/1.05 ' + A + ';text-transform:uppercase;margin-top:20px;max-width:100%;color:' + p.ac, T(p.line)) + '</div>';
   };
 
+  /* the painted designs (Dec 2026): a hand-painted scene by ChatGPT with a space left for the words, and on some a round
+     or square space for the logo, or a photo. opt.img is the painting, opt.sl the same painting without the logo space
+     (used when the customer adds no logo), opt.box / opt.lbox / opt.pbox the spaces on the 600 px magnet. The customer
+     picks the letters for the name (ART_FONTS); the small line is always in Jost. */
+  var ART_FONTS = {
+    serif: ['400 {s}px/1.05 ' + DS, 1], italic: ['italic 700 {s}px/1.05 ' + PL, 1], script: ['600 {s}px/1.1 ' + DA, 1.12],
+    roman: ['700 {s}px/1.05 ' + CI, .82], modern: ['700 {s}px/1.05 ' + JO, .9], bold: ['400 {s}px/1.05 ' + A, .95], hand: ['600 {s}px/1.05 ' + CA, 1.2]
+  };
+  function initials(s) {
+    var w = String(s || '').replace(/[^A-Za-zÀ-ÿ\s]/g, ' ').split(/\s+/).filter(function (x) { return x && !/^(the|and|of|de|da|do|la|el)$/i.test(x); });
+    return (w.length > 1 ? w[0][0] + w[1][0] : (w[0] || 'LH').slice(0, 2)).toUpperCase();
+  }
+  L.art = function (p) {
+    var b = p.box, lb = p.lbox, pb = p.pbox, base = window.LHHDesignBase || '';
+    var sample = p.bare && lb && !p.logo, withLogo = !!(lb && (p.logo || sample));
+    var img = (lb && !withLogo && p.sl) ? p.sl : p.img;
+    var f = ART_FONTS[p.tf] || ART_FONTS.serif, ns = Math.round(Math.min(b[3] * .46, 52) * f[1]), ls = Math.max(15, Math.round(Math.min(b[3] * .24, 26)));
+    var out = '<div style="' + SQ + 'background:#fff url(\'' + base + img + '\') center/cover no-repeat;color:' + p.ink + '">';
+    if (pb) {
+      var ph = p.photo ? "background:#ddd url('" + String(p.photo).replace(/'/g, '%27') + "') center/cover no-repeat;" : 'background:#e8e2d8;';
+      out += '<div style="position:absolute;left:' + pb[0] + 'px;top:' + pb[1] + 'px;width:' + pb[2] + 'px;height:' + pb[3] + 'px;' + ph + 'border-radius:' + (pb[4] === 'redondo' ? '50%' : '6px') + '"></div>';
+    }
+    if (withLogo) {
+      var round = lb[4] !== 'quadrado', inner = Math.round(Math.min(lb[2], lb[3]) * (round ? .66 : .8));
+      out += '<div style="position:absolute;left:' + lb[0] + 'px;top:' + lb[1] + 'px;width:' + lb[2] + 'px;height:' + lb[3] + 'px;display:grid;place-items:center">' +
+        (p.logo ? '<img src="' + esc(p.logo) + '" alt="" style="max-width:' + inner + 'px;max-height:' + inner + 'px;object-fit:contain;display:block">'
+          : '<div style="font:700 ' + Math.round(lb[3] * .34) + 'px ' + CI + ';letter-spacing:2px;color:#3B3027;opacity:.8">' + esc(initials(p.name)) + '</div>') + '</div>';
+    }
+    out += '<div style="position:absolute;left:' + b[0] + 'px;top:' + b[1] + 'px;width:' + b[2] + 'px;height:' + b[3] + 'px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 6px">' +
+      one('font:' + f[0].replace('{s}', ns) + ';max-width:100%', T(p.name)) +
+      (String(p.line || '').trim() ? one('font:500 ' + ls + 'px/1.2 ' + JT + ';letter-spacing:.5px;margin-top:' + Math.round(b[3] * .06) + 'px;max-width:100%', T(p.line)) : '') + '</div>';
+    return out + '</div>';
+  };
+
   /* ---------------------------------------------------------------- colors */
   function hex(c) { c = String(c || '').trim(); return /^#[0-9a-f]{6}$/i.test(c) ? c.toUpperCase() : null; }
   function mix(a, b, t) {
@@ -401,7 +435,8 @@
     for (k in d.opt) p[k] = d.opt[k];
     if (!c.own) for (k in d.tweak) p[k] = d.tweak[k];   /* the little color touches of the original */
     for (k in t) p[k] = t[k];
-    p.bg = c.bg; p.ink = c.ink; p.ac = c.ac; p.soft = c.soft; p.slug = d.slug;
+    p.bg = c.bg; p.ink = c.ink; p.ac = c.ac; p.soft = c.soft; p.slug = d.slug; p.bare = bare;
+    if (ch.font && ART_FONTS[ch.font]) p.tf = ch.font;   /* the painted designs: the letters the customer picked */
     p.icon = ch.icon && (ICONS[ch.icon] || ILLUS[String(ch.icon).slice(3)]) ? ch.icon : d.opt.icon;
     p.logo = ch.logo || '';
     p.photo = ch.photo || (d.opt.photoUrl ? (window.LHHDesignBase || '') + d.opt.photoUrl : '');
@@ -599,6 +634,8 @@
     F: { A: A, BE: BE, JO: JO, JT: JT, CA: CA, PL: PL, DS: DS, CI: CI, CO: CO, DA: DA }, cur: function () { return cur; } };
   window.LHHDesigner = { dlang: dlang, local: local, layouts: L, illus: ILLUS, h: helpers, stock: DATA.stock || [], toPng: toPng, render: render, fit: fit, paint: paint, icons: ICONS, palettes: DATA.pal, designs: list, get: function (s) { return byslug[s]; }, load: load, need: need, data: DATA, esc: esc,
     /* does this design take a photo / a QR link (the studio and Hive Admin show the right boxes) */
-    hasPhoto: function (d) { return !!(d && (d.opt.photoUrl || /^(photo|wphoto|polaroid|magazine|halfphoto|frame|archphoto|circlephoto|snapshot|photocircle|film)$/.test(d.layout))); },
+    hasPhoto: function (d) { return !!(d && (d.opt.photoUrl || d.opt.pbox || /^(photo|wphoto|polaroid|magazine|halfphoto|frame|archphoto|circlephoto|snapshot|photocircle|film)$/.test(d.layout))); },
+    /* the painted designs: the letters to pick from, and whether it has a space for a logo */
+    artFonts: ART_FONTS, isArt: function (d) { return !!(d && d.layout === 'art'); }, hasLogoSpace: function (d) { return !!(d && d.opt.lbox); },
     hasQR: function (d) { return !!(d && /^(qr|eqr|qrbig|qrphone|review)$/.test(d.layout)); } };
 })();

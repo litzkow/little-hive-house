@@ -186,6 +186,7 @@
     l1: 'Label 1', l2: 'Label 2', month: 'Month', stub: 'Side tab', scan: 'Under the code', free: 'Last box', you: 'Under offer 1', them: 'Under offer 2'
   };
   var MULTI = { head: 1, line: 1 };
+  var FONT_NAME = { serif: 'Classic', italic: 'Elegant', script: 'Script', roman: 'Roman', modern: 'Modern', bold: 'Bold', hand: 'Handwritten' };
   var d = null, ch = null, logoBlob = null, photoBlob = null, did = '';
 
   function rid() { return 'd' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8); }
@@ -197,11 +198,11 @@
   }
 
   function field(k, v) {
-    var lab = LABEL[k] || '', id = 'dz-' + k;
+    var lab = (k === 'line' && D.isArt && D.isArt(d)) ? 'Small line (phone, website, a date…)' : LABEL[k] || '', id = 'dz-' + k;
     if (/^items\d$/.test(k)) lab = 'Service ' + (+k.slice(5) + 1);
     var m = /^rows(\d)([ab])$/.exec(k);
     if (m) lab = (m[2] === 'a' ? 'Line ' + (+m[1] + 1) : 'Line ' + (+m[1] + 1) + ', right side');
-    var multi = MULTI[k] || String(v).indexOf('\n') >= 0;
+    var multi = (MULTI[k] && !(d && D.isArt && D.isArt(d))) || String(v).indexOf('\n') >= 0;
     var input = multi ? '<textarea id="' + id + '" rows="2" maxlength="120" data-dz-t="' + k + '">' + D.esc(v) + '</textarea>'
       : '<input id="' + id + '" maxlength="80" data-dz-t="' + k + '" value="' + D.esc(v) + '">';
     return '<div class="field dz-f' + (m ? ' dz-half' : '') + '"><label for="' + id + '">' + lab + '</label>' + input + '</div>';
@@ -242,6 +243,20 @@
     var ic = d.opt.icon;
     dlg.querySelectorAll('.dz-ic').forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-icon') === ic ? 'true' : 'false'); });
     $('[data-dz-icons-box]').hidden = !ic;
+    /* the painted designs: the letters to pick, no colors or drawings; the logo only where the painting has its space */
+    var isArt = D.isArt && D.isArt(d);
+    $('[data-dz-colors-box]').hidden = isArt;
+    $('[data-dz-fonts-box]').hidden = !isArt;
+    $('[data-dz-logo-box]').hidden = isArt && !D.hasLogoSpace(d);
+    $('[data-dz-logo-hint]').hidden = !isArt;
+    if (isArt) {
+      $('[data-dz-icons-box]').hidden = true;
+      var cf = d.opt.tf || 'serif';
+      $('[data-dz-fonts]').innerHTML = Object.keys(D.artFonts).map(function (k) {
+        var f = D.artFonts[k][0].replace('{s}', 22).replace(/\/[0-9.]+/, '');
+        return '<button type="button" class="dz-font" data-font="' + k + '" aria-pressed="' + (k === cf ? 'true' : 'false') + '" style="font:' + f + '">' + D.esc(FONT_NAME[k] || k) + '</button>';
+      }).join('');
+    }
     setPickers();
     price();
     if (dlg.showModal) { if (!dlg.open) dlg.showModal(); } else dlg.setAttribute('open', '');
@@ -315,6 +330,8 @@
       dlg.querySelectorAll('.dz-st').forEach(function (b) { b.setAttribute('aria-pressed', b === sp ? 'true' : 'false'); });
       $('[data-dz-photo-name]').textContent = ''; draw(); return;
     }
+    var fb = t.closest('.dz-font');
+    if (fb) { ch.font = fb.getAttribute('data-font'); dlg.querySelectorAll('.dz-font').forEach(function (b) { b.setAttribute('aria-pressed', b === fb ? 'true' : 'false'); }); draw(); return; }
     var i = t.closest('.dz-ic');
     if (i) { ch.icon = i.getAttribute('data-icon'); dlg.querySelectorAll('.dz-ic').forEach(function (b) { b.setAttribute('aria-pressed', b === i ? 'true' : 'false'); }); draw(); return; }
     if (t.closest('[data-dz-nologo]')) { if (ch.logo) URL.revokeObjectURL(ch.logo); ch.logo = ''; logoBlob = null; $('[data-dz-nologo]').hidden = true; $('[data-dz-logo-name]').textContent = ''; draw(); return; }
@@ -343,7 +360,7 @@
      customer gets by email (a design file order, or free with a magnet pack) */
   function drawFile() {
     if (!D.toPng) return Promise.resolve(null);
-    var c = { colors: ch.colors, text: ch.text, icon: ch.icon, url: ch.url, logo: ch.logo, photo: ch.photo };
+    var c = { colors: ch.colors, text: ch.text, icon: ch.icon, url: ch.url, logo: ch.logo, photo: ch.photo, font: ch.font };
     return D.toPng(d, c, 1200).then(function (b) { return upload(b, 3, 'png'); });
   }
 
@@ -360,6 +377,7 @@
     if (ch.colors) design.colors = ch.colors;
     if (ch.icon && ch.icon !== d.opt.icon) design.icon = ch.icon;
     if (ch.url) design.url = ch.url;
+    if (ch.font && ch.font !== d.opt.tf) design.font = ch.font;
     if (ch.stock && !photoBlob) design.stock = ch.stock;
     var jobs = [];
     if (logoBlob) jobs.push(upload(logoBlob, 1, 'png').then(function (p) { design.logo = p; }));
