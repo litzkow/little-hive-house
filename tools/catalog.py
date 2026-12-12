@@ -135,7 +135,7 @@ COLLECTIONS = [
                  "tamo-junto", "churrasco-com-a-familia", "bom-dia", "ipe-amarelo", "vai-dar-certo"],
     },
     {
-        # 12 Dec 2026 (Thiago): ChatGPT's 30 painted Brazilian dishes, a Heritage collection next to Brasil
+        # 12 Dec 2026 (Thiago): ChatGPT's 30 painted Brazilian dishes, shown inside the Brasil page (SECTIONS below)
         "slug": "sabores-do-brasil", "name": "Sabores do Brasil", "tag": "Brazil, one plate at a time",
         "blurb": "Hand-painted Brazilian favorites, from coxinha and pão de queijo to feijoada, moqueca and brigadeiro, "
                  "each with its name in Portuguese and a little note in English about what it is.",
@@ -414,7 +414,7 @@ GROUPS = [
     {"slug": "heritage", "name": "Heritage", "tag": "A little piece of home",
      "blurb": "Hand-painted magnets from the cultures we carry with us: the foods, words, places and little rituals of home, "
               "for everyone who misses a country, grew up between two, or simply fell in love with one.",
-     "children": ["americana", "mexico", "ireland", "italia", "puerto-rico", "philippines", "india", "korea", "japan", "brasil", "sabores-do-brasil", "greece", "france"]},
+     "children": ["americana", "mexico", "ireland", "italia", "puerto-rico", "philippines", "india", "korea", "japan", "brasil", "greece", "france"]},
 ]
 
 # The home page spotlight changes with the calendar. (start MM-DD, end MM-DD), first match wins.
@@ -584,3 +584,10 @@ for _col in COLLECTIONS:
     if _col.get("alt"):
         _col["alt"] = {k: v for k, v in _col["alt"].items() if _new(k)}
 FEATURED = [f for f in FEATURED if f[0] not in OLD_PLACES or "-poster" in f[1]]
+
+
+# 12 Dec 2026 (Thiago): each Heritage country's dishes ("Sabores do Brasil", "Sapori d'Italia"...) live INSIDE that
+# country's collection, as a section at the end of its page, not as a collection of their own. They keep their own slug,
+# so their product pages, cart lines and feed ids stay the same; their old collection page sends visitors to the section.
+SECTIONS = {"brasil": ["sabores-do-brasil"]}
+SECTION_OF = {kid: parent for parent, kids in SECTIONS.items() for kid in kids}

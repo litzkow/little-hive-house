@@ -10,7 +10,7 @@ import re
 
 import datetime
 
-from catalog import ALL_COLLECTIONS, BUNDLE, COLLECTIONS, FEATURED, GIFTS, GROUPS, HERITAGE_ALL, MORE_COLLECTIONS, PRICE, SALE, SEASONAL, SEASONS, VOLUME, title_for
+from catalog import ALL_COLLECTIONS, BUNDLE, COLLECTIONS, SECTIONS, SECTION_OF, FEATURED, GIFTS, GROUPS, HERITAGE_ALL, MORE_COLLECTIONS, PRICE, SALE, SEASONAL, SEASONS, VOLUME, title_for
 BY_SLUG = {c["slug"]: c for c in COLLECTIONS}
 PARENT = {ch: g for g in GROUPS for ch in g["children"]}
 
@@ -19,6 +19,8 @@ def top_level():
     """Collections as browsed: each group stands in for its children, at the place of its first child."""
     out, seen = [], set()
     for c in COLLECTIONS:
+        if c["slug"] in SECTION_OF:   # a section of another collection (a country's dishes): shown on its page
+            continue
         g = PARENT.get(c["slug"])
         if not g:
             out.append(c)
@@ -360,6 +362,8 @@ def tabs_links(pg, active):
     items = [f'<a class="tab" href="{pg.p}shop.html"{CUR if active == "all" else ""}>All <small>{TOTAL_TEXT}</small></a>']
     faith_done = False
     for c in COLLECTIONS:
+        if c["slug"] in SECTION_OF:
+            continue
         if faith and c["slug"] in faith["children"]:
             if not faith_done:
                 faith_done = True
@@ -380,6 +384,8 @@ def tabs_filters():
     items = [f'<button type="button" class="tab" data-filter="all" aria-pressed="true">All <small>{TOTAL_TEXT}</small></button>']
     faith_done = False
     for c in COLLECTIONS:
+        if c["slug"] in SECTION_OF:
+            continue
         if c["slug"].startswith("faith-"):
             if not faith_done:   # one Faith filter for all the faiths (site.js matches faith-*)
                 faith_done = True
@@ -568,7 +574,7 @@ def social_links(cls="social"):
 
 
 def footer(pg):
-    cols = "\n".join(f'          <li><a href="{pg.p}collections/{c["slug"]}.html">{E(c["name"])}</a></li>' for c in COLLECTIONS)
+    cols = "\n".join(f'          <li><a href="{pg.p}collections/{c["slug"]}.html">{E(c["name"])}</a></li>' for c in COLLECTIONS if c["slug"] not in SECTION_OF)
     return f"""<footer>
   <div class="wrap">
     <div class="foot-cols">
@@ -1439,8 +1445,34 @@ def page_group(g):
           head(pg, f"{g['name']} magnets", f"{g['name']}: {g['blurb']}", f"collections/{g['slug']}.html") + body + chrome_end(pg))
 
 
+def collection_section(pg, sec):
+    """A country's dishes at the end of its Heritage collection page (SECTIONS in catalog.py), every design shown."""
+    items = "\n".join(product(pg, sec, s, show_col=False) for s in sec["order"] + more_of(sec))
+    return f"""      <div class="section-head" id="{sec["slug"]}">
+        <div>
+          <p class="eyebrow">{E(sec["tag"])}</p>
+          <h2>{E(sec["name"])}</h2>
+          <p class="lede">{E(sec["blurb"])}</p>
+        </div>
+      </div>
+      <div class="fridge">
+        <ul class="products">
+{items}
+        </ul>
+      </div>"""
+
+
 def page_collection(col):
     pg = Page("../")
+    if col["slug"] in SECTION_OF:   # its designs are a section of the parent collection's page
+        parent = SECTION_OF[col["slug"]]
+        write(f"collections/{col['slug']}.html", '<!doctype html><html lang="en"><head><meta charset="utf-8">'
+              f'<meta name="robots" content="noindex"><meta http-equiv="refresh" content="0; url={parent}.html#{col["slug"]}">'
+              f'<link rel="canonical" href="https://littlehivehouse.com/collections/{parent}.html"><title>Little Hive House</title></head>'
+              f'<body><a href="{parent}.html#{col["slug"]}">{E(col["name"])}</a></body></html>\n')
+        return
+    secs = [BY_SLUG[s] for s in SECTIONS.get(col["slug"], []) if s in BY_SLUG]
+    sections = "\n".join(collection_section(pg, s) for s in secs)
     items = "\n".join(product(pg, col, s, show_col=False) for s in col["order"])
     extra = more_of(col)
     items += "\n" + "\n".join(product(pg, col, s, show_col=False, more=True) for s in extra)
@@ -1458,7 +1490,7 @@ def page_collection(col):
     <p class="eyebrow">{E(col["tag"])}</p>
     <h1>{E(col["name"])}</h1>
     <p class="lede">{E(col["blurb"])}</p>
-    <div class="head-row">{deal()} {vol_badge()}<span class="count">{shown_count(col)} designs · ${PRICE} each</span></div>
+    <div class="head-row">{deal()} {vol_badge()}<span class="count">{shown_count(col) + sum(shown_count(s) for s in secs)} designs · ${PRICE} each</span></div>
     {mlang_picker() if col.get("langs") else ""}
   </div>
 {tabs_links(pg, col["slug"])}
@@ -1470,6 +1502,7 @@ def page_collection(col):
         </ul>
       </div>
       {more_button(len([s for s in extra if (col.get("langs") or {}).get(s, "en") == "en"]))}
+{sections}
 {idea_strip(pg)}
     </div>
   </section>
@@ -2246,6 +2279,8 @@ def write_sitemap():
     for g in GROUPS:
         entries.append((f"collections/{g['slug']}.html", "0.8", ""))
     for c in COLLECTIONS + MORE_COLLECTIONS:
+        if c["slug"] in SECTION_OF:
+            continue
         imgs = "".join(img(c["slug"], s, c["titles"].get(s) or s.replace("-", " ").title())
                        for s in c["order"] + c.get("more", []) if (ROOT / f"assets/art/{c['slug']}/{s}.webp").exists())
         entries.append((f"collections/{c['slug']}.html", "0.8", imgs))
