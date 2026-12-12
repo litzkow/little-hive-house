@@ -1721,7 +1721,13 @@ import biz_designs as BIZ_DESIGNS   # noqa: E402  the design gallery and studio 
 import design_kits as KITS   # noqa: E402  the kinds of business and the Personalize themes (tools/design_kits.py)
 
 
-def pkg_card(title, key, desc, tiers, pick, unit="magnets", styles=None):
+# the page with the design gallery for each package (12 Dec 2026, Thiago: buying a business pack must start with picking
+# the design, not go straight to checkout)
+DESIGN_PAGE = {"Business": "business.html#designs", "Weddings": "weddings.html#designs", "Graduation": "graduation.html#designs",
+               "Party or event": "parties.html#designs", "Team or school": "business.html#kind-team"}
+
+
+def pkg_card(title, key, desc, tiers, pick, unit="magnets", styles=None, here=False):
     """A buyable package: the tiers (cart line kind "package", id like "business-100"), Buy now and Ask for a quote.
     unit "addresses": the mailing service (no magnets). styles: [(slug, name)] the example designs to start from."""
     pid = PACKAGE_IDS[key]
@@ -1747,6 +1753,24 @@ def pkg_card(title, key, desc, tiers, pick, unit="magnets", styles=None):
     quote = "" if unit == "addresses" else f'<button type="button" class="btn btn-ghost btn-small" data-pkg="{E(key)}" data-qty="{chosen}">Ask for a quote</button>'
     note = ("Add it next to a magnet package of the same size. After checkout we ask for your list and mail each one for you."
             if unit == "addresses" else "After checkout we email you within one business day to plan the design. You approve a proof before we print.")
+    design = DESIGN_PAGE.get(key) if unit != "addresses" else None
+    if design:   # first the design: the pack is bought in the studio, with the design picked; buying blind is the small link
+        href = "#designs" if here and design.endswith("#designs") else design
+        return f"""<li class="pkg" data-package="{pid}">
+          <h3>{E(title)}</h3>
+          <p>{E(desc)}</p>
+          <fieldset class="tier-pick">
+            <legend class="visually-hidden">Pack size for {E(title)}</legend>
+            <div class="tier-head" aria-hidden="true"><span>Pack</span><span>Price</span><span>Per magnet</span></div>
+            {rows}
+          </fieldset>
+          <div class="pkg-actions">
+            <a class="btn btn-honey btn-small" href="{href}">Choose your design</a>
+            {quote}
+          </div>
+          <p class="pkg-note">Pick a design, write your words, add your logo or photo and see it right away. Then pick the pack size and buy. We email you a proof before we print.</p>
+          <p class="pkg-own"><button type="button" class="linkish" data-buy-package data-label="Already have your own logo or design? Buy the pack now and send it after checkout">Already have your own logo or design? Buy the pack now and send it after checkout</button></p>
+        </li>"""
     return f"""<li class="pkg" data-package="{pid}">
           <h3>{E(title)}</h3>
           <p>{E(desc)}</p>
@@ -1964,14 +1988,14 @@ def page_occasions():
         pg = Page("")
         mine = [g for g in DESIGN_GALLERY if g[1] == o["slug"]]
         styles = [(sl, ti, gr) for sl, _, gr, ti in mine]
-        cards = [pkg_card(*by_key[o["package"]], styles=styles)]
+        cards = [pkg_card(*by_key[o["package"]], styles=styles, here=True)]
         cards += [pkg_card(*by_key[k]) for k in o.get("extra", [])]
         if o.get("mailing"):
             cards.append(pkg_card(*MAILING, unit="addresses"))
         ideas = "".join(f"""<li class="occ-idea">{occ_img(pg, sl)}<div><strong>{E(nm)}</strong><span>{E(tx)}</span>
-            <button type="button" class="btn btn-ghost btn-small" data-use-style="{E(sl)}">Use this style</button></div></li>""" for sl, nm, tx in o["ideas"])
+            <a class="btn btn-ghost btn-small" href="#design-{E(sl)}" data-open-design="{E(sl)}">Make it yours</a></div></li>""" for sl, nm, tx in o["ideas"])
         now = "".join(f'<div class="occ-now-item" data-from="{a}" data-to="{b}" hidden><p class="eyebrow">Right now</p><h2>{E(t)}</h2><p>{E(x)}</p>'
-                      f'<a class="btn btn-honey btn-small" href="#packs">Order now</a></div>' for a, b, t, x in o["now"])
+                      f'<a class="btn btn-honey btn-small" href="#designs">Choose your design</a></div>' for a, b, t, x in o["now"])
         year = "".join(f"<li><strong>{E(m)}</strong><span>{E(t)}</span></li>" for m, t in o["year"])
         faq = "".join(f"<details><summary>{E(q)}</summary><p>{E(a)}</p></details>" for q, a in o["faq"])
         points = "".join(f"<li>{E(x)}</li>" for x in o["points"])

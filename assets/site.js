@@ -576,11 +576,15 @@ window.LHH_LOCALE = { en: 'en-US', es: 'es-US', pt: 'pt-BR', zh: 'zh-CN', fil: '
   document.addEventListener('change', function (e) {
     var r = e.target.closest && e.target.closest('.tier input'); if (!r) return;
     var card = r.closest('[data-package]');
-    var buy = card.querySelector('[data-buy-package]'); if (buy) buy.innerHTML = 'Buy now · ' + priceHtml(Number(r.getAttribute('data-price')));
+    var buy = card.querySelector('[data-buy-package]');
+    if (buy) { var pr = priceHtml(Number(r.getAttribute('data-price'))), lab = buy.getAttribute('data-label'); buy.innerHTML = lab ? lab.replace('{p}', pr) : 'Buy now · ' + pr; }
     var q = card.querySelector('[data-pkg]'); if (q) q.setAttribute('data-qty', r.getAttribute('data-size'));
   });
   document.addEventListener('click', function (e) {
     /* bulk-order pages: "Use this style" picks it in the pack card and goes to the prices */
+    /* "Make it yours" on an idea opens it in the design studio (assets/studio.js) */
+    var od = e.target.closest('[data-open-design]');
+    if (od && window.LHHStudio) { e.preventDefault(); window.LHHStudio.open(od.getAttribute('data-open-design')); return; }
     var u = e.target.closest('[data-use-style]');
     if (u) {
       var sel = document.querySelector('[data-pkg-style]');

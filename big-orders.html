@@ -21,7 +21,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="manifest" href="https://littlehivehouse.com/site.webmanifest">
 <script>(function(){var h=new Date().getHours(),t=(h>=6&&h<19)?'light':'dark';try{var m=JSON.parse(localStorage.getItem('lhh-theme2')||'null');if(m&&m.until>Date.now()&&(m.t==='light'||m.t==='dark'))t=m.t;localStorage.removeItem('lhh-theme')}catch(e){}document.documentElement.setAttribute('data-theme',t);var d=new Date(),k=(d.getMonth()+1)*100+d.getDate(),z='winter',T=[[1226,1231,'newyear'],[101,103,'newyear'],[104,131,'winter'],[201,214,'valentine'],[215,229,'winter'],[301,317,'stpatricks'],[318,531,'spring'],[601,621,'summer'],[622,704,'july4'],[705,831,'summer'],[901,1014,'fall'],[1015,1031,'halloween'],[1101,1127,'thanksgiving'],[1128,1225,'christmas']];for(var i=0;i<T.length;i++)if(k>=T[i][0]&&k<=T[i][1])z=T[i][2];document.documentElement.setAttribute('data-season',z)})();</script>
-<script>(function(){var L={"en":"en","es":"es","pt":"pt-BR","zh":"zh-Hans","fil":"fil","vi":"vi","fr":"fr","ko":"ko","ru":"ru","ar":"ar"};window.LHH_LANGS={"en":"English","es":"Español","pt":"Português","zh":"中文","fil":"Tagalog","vi":"Tiếng Việt","fr":"Français","ko":"한국어","ru":"Русский","ar":"العربية"};var a=navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||'en'],ph='en';for(var i=0;i<a.length;i++){var c=String(a[i]).toLowerCase().split('-')[0];if(c==='tl')c='fil';if(c==='en'||L[c]){ph=c;break}}var l;try{l=localStorage.getItem('lhh-lang')}catch(e){}if(!L[l])l=ph;window.LHH_LANG=l;window.LHH_PHONE_LANG=ph;var h=document.documentElement;h.setAttribute('data-lang',l);h.setAttribute('data-phone-lang',ph);if(l!=='en'){h.lang=L[l];if(l==='ar')h.dir='rtl';setTimeout(function(){h.classList.add('i18n-ready')},3000);document.write('<script src="assets/i18n.js?v=86719f8d"><\/script><script src="assets/i18n-'+l+'.js?v=86719f8d"><\/script>')}})();</script>
+<script>(function(){var L={"en":"en","es":"es","pt":"pt-BR","zh":"zh-Hans","fil":"fil","vi":"vi","fr":"fr","ko":"ko","ru":"ru","ar":"ar"};window.LHH_LANGS={"en":"English","es":"Español","pt":"Português","zh":"中文","fil":"Tagalog","vi":"Tiếng Việt","fr":"Français","ko":"한국어","ru":"Русский","ar":"العربية"};var a=navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||'en'],ph='en';for(var i=0;i<a.length;i++){var c=String(a[i]).toLowerCase().split('-')[0];if(c==='tl')c='fil';if(c==='en'||L[c]){ph=c;break}}var l;try{l=localStorage.getItem('lhh-lang')}catch(e){}if(!L[l])l=ph;window.LHH_LANG=l;window.LHH_PHONE_LANG=ph;var h=document.documentElement;h.setAttribute('data-lang',l);h.setAttribute('data-phone-lang',ph);if(l!=='en'){h.lang=L[l];if(l==='ar')h.dir='rtl';setTimeout(function(){h.classList.add('i18n-ready')},3000);document.write('<script src="assets/i18n.js?v=061e11d5"><\/script><script src="assets/i18n-'+l+'.js?v=061e11d5"><\/script>')}})();</script>
 <style>html:not([data-lang=en]):not(.i18n-ready) body{visibility:hidden}</style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -174,12 +174,12 @@
             <div class="tier-head" aria-hidden="true"><span>Pack</span><span>Price</span><span>Per magnet</span></div>
             <label class="tier"><input type="radio" name="pkg-weddings" value="weddings-25" data-size="25" data-price="55" data-title="Weddings &amp; save the dates"><span class="t-n">25 magnets</span><span class="t-p">$55</span><span class="t-e">$2.20 each</span></label><label class="tier"><input type="radio" name="pkg-weddings" value="weddings-50" data-size="50" data-price="95" data-title="Weddings &amp; save the dates"><span class="t-n">50 magnets</span><span class="t-p">$95</span><span class="t-e">$1.90 each</span></label><label class="tier"><input type="radio" name="pkg-weddings" value="weddings-100" data-size="100" data-price="175" data-title="Weddings &amp; save the dates" checked><span class="t-n">100 magnets</span><span class="t-p">$175</span><span class="t-e">$1.75 each</span></label><label class="tier"><input type="radio" name="pkg-weddings" value="weddings-150" data-size="150" data-price="250" data-title="Weddings &amp; save the dates"><span class="t-n">150 magnets</span><span class="t-p">$250</span><span class="t-e">$1.67 each</span></label>
           </fieldset>
-          
           <div class="pkg-actions">
-            <button type="button" class="btn btn-honey btn-small" data-buy-package>Buy now · $175</button>
+            <a class="btn btn-honey btn-small" href="weddings.html#designs">Choose your design</a>
             <button type="button" class="btn btn-ghost btn-small" data-pkg="Weddings" data-qty="100">Ask for a quote</button>
           </div>
-          <p class="pkg-note">After checkout we email you within one business day to plan the design. You approve a proof before we print.</p>
+          <p class="pkg-note">Pick a design, write your words, add your logo or photo and see it right away. Then pick the pack size and buy. We email you a proof before we print.</p>
+          <p class="pkg-own"><button type="button" class="linkish" data-buy-package data-label="Already have your own logo or design? Buy the pack now and send it after checkout">Already have your own logo or design? Buy the pack now and send it after checkout</button></p>
         </li>
 <li class="pkg" data-package="business">
           <h3>Business &amp; real estate</h3>
@@ -189,12 +189,12 @@
             <div class="tier-head" aria-hidden="true"><span>Pack</span><span>Price</span><span>Per magnet</span></div>
             <label class="tier"><input type="radio" name="pkg-business" value="business-50" data-size="50" data-price="90" data-title="Business &amp; real estate"><span class="t-n">50 magnets</span><span class="t-p">$90</span><span class="t-e">$1.80 each</span></label><label class="tier"><input type="radio" name="pkg-business" value="business-100" data-size="100" data-price="160" data-title="Business &amp; real estate" checked><span class="t-n">100 magnets</span><span class="t-p">$160</span><span class="t-e">$1.60 each</span></label><label class="tier"><input type="radio" name="pkg-business" value="business-250" data-size="250" data-price="350" data-title="Business &amp; real estate"><span class="t-n">250 magnets</span><span class="t-p">$350</span><span class="t-e">$1.40 each</span></label><label class="tier"><input type="radio" name="pkg-business" value="business-500" data-size="500" data-price="650" data-title="Business &amp; real estate"><span class="t-n">500 magnets</span><span class="t-p">$650</span><span class="t-e">$1.30 each</span></label>
           </fieldset>
-          
           <div class="pkg-actions">
-            <button type="button" class="btn btn-honey btn-small" data-buy-package>Buy now · $160</button>
+            <a class="btn btn-honey btn-small" href="business.html#designs">Choose your design</a>
             <button type="button" class="btn btn-ghost btn-small" data-pkg="Business" data-qty="100">Ask for a quote</button>
           </div>
-          <p class="pkg-note">After checkout we email you within one business day to plan the design. You approve a proof before we print.</p>
+          <p class="pkg-note">Pick a design, write your words, add your logo or photo and see it right away. Then pick the pack size and buy. We email you a proof before we print.</p>
+          <p class="pkg-own"><button type="button" class="linkish" data-buy-package data-label="Already have your own logo or design? Buy the pack now and send it after checkout">Already have your own logo or design? Buy the pack now and send it after checkout</button></p>
         </li>
 <li class="pkg" data-package="parties">
           <h3>Parties &amp; events</h3>
@@ -204,12 +204,12 @@
             <div class="tier-head" aria-hidden="true"><span>Pack</span><span>Price</span><span>Per magnet</span></div>
             <label class="tier"><input type="radio" name="pkg-parties" value="parties-20" data-size="20" data-price="45" data-title="Parties &amp; events"><span class="t-n">20 magnets</span><span class="t-p">$45</span><span class="t-e">$2.25 each</span></label><label class="tier"><input type="radio" name="pkg-parties" value="parties-40" data-size="40" data-price="80" data-title="Parties &amp; events" checked><span class="t-n">40 magnets</span><span class="t-p">$80</span><span class="t-e">$2.00 each</span></label><label class="tier"><input type="radio" name="pkg-parties" value="parties-75" data-size="75" data-price="140" data-title="Parties &amp; events"><span class="t-n">75 magnets</span><span class="t-p">$140</span><span class="t-e">$1.87 each</span></label><label class="tier"><input type="radio" name="pkg-parties" value="parties-150" data-size="150" data-price="260" data-title="Parties &amp; events"><span class="t-n">150 magnets</span><span class="t-p">$260</span><span class="t-e">$1.73 each</span></label>
           </fieldset>
-          
           <div class="pkg-actions">
-            <button type="button" class="btn btn-honey btn-small" data-buy-package>Buy now · $80</button>
+            <a class="btn btn-honey btn-small" href="parties.html#designs">Choose your design</a>
             <button type="button" class="btn btn-ghost btn-small" data-pkg="Party or event" data-qty="40">Ask for a quote</button>
           </div>
-          <p class="pkg-note">After checkout we email you within one business day to plan the design. You approve a proof before we print.</p>
+          <p class="pkg-note">Pick a design, write your words, add your logo or photo and see it right away. Then pick the pack size and buy. We email you a proof before we print.</p>
+          <p class="pkg-own"><button type="button" class="linkish" data-buy-package data-label="Already have your own logo or design? Buy the pack now and send it after checkout">Already have your own logo or design? Buy the pack now and send it after checkout</button></p>
         </li>
 <li class="pkg" data-package="graduation">
           <h3>Graduation &amp; college</h3>
@@ -219,12 +219,12 @@
             <div class="tier-head" aria-hidden="true"><span>Pack</span><span>Price</span><span>Per magnet</span></div>
             <label class="tier"><input type="radio" name="pkg-graduation" value="graduation-25" data-size="25" data-price="55" data-title="Graduation &amp; college"><span class="t-n">25 magnets</span><span class="t-p">$55</span><span class="t-e">$2.20 each</span></label><label class="tier"><input type="radio" name="pkg-graduation" value="graduation-50" data-size="50" data-price="95" data-title="Graduation &amp; college" checked><span class="t-n">50 magnets</span><span class="t-p">$95</span><span class="t-e">$1.90 each</span></label><label class="tier"><input type="radio" name="pkg-graduation" value="graduation-100" data-size="100" data-price="170" data-title="Graduation &amp; college"><span class="t-n">100 magnets</span><span class="t-p">$170</span><span class="t-e">$1.70 each</span></label><label class="tier"><input type="radio" name="pkg-graduation" value="graduation-250" data-size="250" data-price="375" data-title="Graduation &amp; college"><span class="t-n">250 magnets</span><span class="t-p">$375</span><span class="t-e">$1.50 each</span></label>
           </fieldset>
-          
           <div class="pkg-actions">
-            <button type="button" class="btn btn-honey btn-small" data-buy-package>Buy now · $95</button>
+            <a class="btn btn-honey btn-small" href="graduation.html#designs">Choose your design</a>
             <button type="button" class="btn btn-ghost btn-small" data-pkg="Graduation" data-qty="50">Ask for a quote</button>
           </div>
-          <p class="pkg-note">After checkout we email you within one business day to plan the design. You approve a proof before we print.</p>
+          <p class="pkg-note">Pick a design, write your words, add your logo or photo and see it right away. Then pick the pack size and buy. We email you a proof before we print.</p>
+          <p class="pkg-own"><button type="button" class="linkish" data-buy-package data-label="Already have your own logo or design? Buy the pack now and send it after checkout">Already have your own logo or design? Buy the pack now and send it after checkout</button></p>
         </li>
 <li class="pkg" data-package="teams">
           <h3>Teams &amp; schools</h3>
@@ -234,12 +234,12 @@
             <div class="tier-head" aria-hidden="true"><span>Pack</span><span>Price</span><span>Per magnet</span></div>
             <label class="tier"><input type="radio" name="pkg-teams" value="teams-12" data-size="12" data-price="30" data-title="Teams &amp; schools"><span class="t-n">12 magnets</span><span class="t-p">$30</span><span class="t-e">$2.50 each</span></label><label class="tier"><input type="radio" name="pkg-teams" value="teams-20" data-size="20" data-price="48" data-title="Teams &amp; schools" checked><span class="t-n">20 magnets</span><span class="t-p">$48</span><span class="t-e">$2.40 each</span></label><label class="tier"><input type="radio" name="pkg-teams" value="teams-30" data-size="30" data-price="69" data-title="Teams &amp; schools"><span class="t-n">30 magnets</span><span class="t-p">$69</span><span class="t-e">$2.30 each</span></label>
           </fieldset>
-          
           <div class="pkg-actions">
-            <button type="button" class="btn btn-honey btn-small" data-buy-package>Buy now · $48</button>
+            <a class="btn btn-honey btn-small" href="business.html#kind-team">Choose your design</a>
             <button type="button" class="btn btn-ghost btn-small" data-pkg="Team or school" data-qty="20">Ask for a quote</button>
           </div>
-          <p class="pkg-note">After checkout we email you within one business day to plan the design. You approve a proof before we print.</p>
+          <p class="pkg-note">Pick a design, write your words, add your logo or photo and see it right away. Then pick the pack size and buy. We email you a proof before we print.</p>
+          <p class="pkg-own"><button type="button" class="linkish" data-buy-package data-label="Already have your own logo or design? Buy the pack now and send it after checkout">Already have your own logo or design? Buy the pack now and send it after checkout</button></p>
         </li>
       </ul>
     </div>

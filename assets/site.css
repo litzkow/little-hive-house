@@ -1343,6 +1343,8 @@ dialog.dz::backdrop { background: rgba(20,14,8,.6); }
 .dz-ic[aria-pressed="true"] { outline: 3px solid var(--honey); outline-offset: -1px; }
 .dz-kind-tag { display: block; font-weight: 600; font-size: 15px; color: var(--ink); margin-top: 8px; }
 .dz-kind-tag + .dz-go { margin-top: 2px; }
+.pkg-own { margin-top: 6px; font-size: 14px; }
+.pkg-own .linkish { text-align: left; }
 .dz-fonts { display: flex; flex-wrap: wrap; gap: 6px; }
 .dz-font { min-height: 44px; padding: 4px 14px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); cursor: pointer; white-space: nowrap; }
 .dz-font[aria-pressed="true"] { outline: 3px solid var(--honey); outline-offset: -1px; }
