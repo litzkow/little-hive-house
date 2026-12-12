@@ -58,6 +58,8 @@ jobs:
               json.dump(it, open(f"{d}/_lista.json", "w"), ensure_ascii=False)
               print(f, len(it), "arquivos")
               for i, n in it:
+                  if "." not in n:   # uma subpasta (sem extensão): fica de fora
+                      continue
                   get(i, f"{d}/" + re.sub(r"[^\w.\-]", "_", n))
           if files:
               os.makedirs("out/arquivos", exist_ok=True)
