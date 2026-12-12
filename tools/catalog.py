@@ -141,6 +141,62 @@ COLLECTIONS = [
                  "each with its name in Portuguese and a little note in English about what it is.",
         "titles": {}, "order": [],
     },
+    # 12 Dec 2026 (Thiago): every Heritage country's dishes, each shown inside its country's page (SECTIONS below)
+    {
+        "slug": "american-flavors", "name": "American Flavors", "tag": "America, one plate at a time",
+        "blurb": "Hand-painted American favorites, from apple pie and mac and cheese to clam chowder, gumbo and s'mores, each with a little note about what it is.",
+        "titles": {}, "order": [],
+    },
+    {
+        "slug": "sabores-de-mexico", "name": "Sabores de México", "tag": "México, one plate at a time",
+        "blurb": "Hand-painted Mexican favorites, from mole poblano, pozole and tamales to churros and pan de muerto, each with its name in Spanish and a little note in English about what it is.",
+        "titles": {}, "order": [],
+    },
+    {
+        "slug": "blas-na-heireann", "name": "Blas na hÉireann", "tag": "Ireland, one plate at a time",
+        "blurb": "Hand-painted Irish favorites, from Irish stew, colcannon and boxty to soda bread and barmbrack, each with a little note about what it is.",
+        "titles": {}, "order": [],
+    },
+    {
+        "slug": "sapori-d-italia", "name": "Sapori d'Italia", "tag": "Italy, one plate at a time",
+        "blurb": "Hand-painted Italian favorites, from lasagne, carbonara and risotto alla milanese to panna cotta and sfogliatella, each with its name in Italian and a little note in English about what it is.",
+        "titles": {}, "order": [],
+    },
+    {
+        "slug": "sabores-de-puerto-rico", "name": "Sabores de Puerto Rico", "tag": "Puerto Rico, one plate at a time",
+        "blurb": "Hand-painted Puerto Rican favorites, from lechón asado and pernil to alcapurrias, pastelón and flan de queso, each with its name in Spanish and a little note in English about what it is.",
+        "titles": {}, "order": [],
+    },
+    {
+        "slug": "lasang-pinoy", "name": "Lasang Pinoy", "tag": "The Philippines, one plate at a time",
+        "blurb": "Hand-painted Filipino favorites, from kare-kare and sisig to bibingka, leche flan and pandesal, each with its Filipino name and a little note in English about what it is.",
+        "titles": {}, "order": [],
+    },
+    {
+        "slug": "desi-swaad", "name": "Desi Swaad", "tag": "India, one plate at a time",
+        "blurb": "Hand-painted Indian favorites, from butter chicken and pani puri to dal makhani, gulab jamun and lassi, each with its Indian name and a little note in English about what it is.",
+        "titles": {}, "order": [],
+    },
+    {
+        "slug": "hanguk-ui-mat", "name": "Hanguk-ui Mat", "tag": "Korea, one plate at a time",
+        "blurb": "Hand-painted Korean favorites, from bulgogi, japchae and galbi to mandu and patbingsu, each with its Korean name and a little note in English about what it is.",
+        "titles": {}, "order": [],
+    },
+    {
+        "slug": "nihon-no-aji", "name": "Nihon no Aji", "tag": "Japan, one plate at a time",
+        "blurb": "Hand-painted Japanese favorites, from sushi, tempura and tonkatsu to dorayaki and melon pan, each with its Japanese name and a little note in English about what it is.",
+        "titles": {}, "order": [],
+    },
+    {
+        "slug": "gefseis-tis-elladas", "name": "Gefseis tis Elladas", "tag": "Greece, one plate at a time",
+        "blurb": "Hand-painted Greek favorites, from moussaka, gyros and dolmades to galaktoboureko and baklavas, each with its Greek name and a little note in English about what it is.",
+        "titles": {}, "order": [],
+    },
+    {
+        "slug": "saveurs-de-france", "name": "Saveurs de France", "tag": "France, one plate at a time",
+        "blurb": "Hand-painted French favorites, from croissant and boeuf bourguignon to crème brûlée and tarte tatin, each with its name in French and a little note in English about what it is.",
+        "titles": {}, "order": [],
+    },
     {
         "slug": "holidays", "name": "Holidays & Dates", "tag": "A magnet for every date",
         "blurb": "Little gifts for every date on the calendar: New Year, Valentine's, Easter, Mother's and Father's Day, graduation, the 4th, Thanksgiving and birthdays.",
@@ -394,7 +450,9 @@ DISPLAY = [  # most popular first; seasonal ones also move up/down by date on th
     "places", "world", "watercolor-cities", "ink-cities", "city-sketches",
     "fall", "halloween", "horror",
     "furry-friends", "kitchen-words",
-    "americana", "mexico", "ireland", "italia", "puerto-rico", "philippines", "india", "korea", "japan", "brasil", "sabores-do-brasil", "greece", "france",
+    "americana", "american-flavors", "mexico", "sabores-de-mexico", "ireland", "blas-na-heireann", "italia", "sapori-d-italia",
+    "puerto-rico", "sabores-de-puerto-rico", "philippines", "lasang-pinoy", "india", "desi-swaad", "korea", "hanguk-ui-mat",
+    "japan", "nihon-no-aji", "brasil", "sabores-do-brasil", "greece", "gefseis-tis-elladas", "france", "saveurs-de-france",
     "great-masters", "mythology", "home-notes", "bee-kind", "night-sky", "birth-flowers",
     "storybook-classics", "fairy-tales", "wise-words", "holidays", "bumper-stickers",
     "christmas", "summer"]
@@ -589,5 +647,8 @@ FEATURED = [f for f in FEATURED if f[0] not in OLD_PLACES or "-poster" in f[1]]
 # 12 Dec 2026 (Thiago): each Heritage country's dishes ("Sabores do Brasil", "Sapori d'Italia"...) live INSIDE that
 # country's collection, as a section at the end of its page, not as a collection of their own. They keep their own slug,
 # so their product pages, cart lines and feed ids stay the same; their old collection page sends visitors to the section.
-SECTIONS = {"brasil": ["sabores-do-brasil"]}
+SECTIONS = {"brasil": ["sabores-do-brasil"], "mexico": ["sabores-de-mexico"], "italia": ["sapori-d-italia"],
+            "puerto-rico": ["sabores-de-puerto-rico"], "philippines": ["lasang-pinoy"], "india": ["desi-swaad"],
+            "korea": ["hanguk-ui-mat"], "japan": ["nihon-no-aji"], "france": ["saveurs-de-france"],
+            "greece": ["gefseis-tis-elladas"], "ireland": ["blas-na-heireann"], "americana": ["american-flavors"]}
 SECTION_OF = {kid: parent for parent, kids in SECTIONS.items() for kid in kids}

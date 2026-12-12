@@ -32526,6 +32526,186 @@
    "collectionName": "Americana",
    "price": 5
   },
+  "american-flavors/apple-pie-painted": {
+   "title": "Apple Pie",
+   "collection": "american-flavors",
+   "collectionName": "American Flavors",
+   "price": 5
+  },
+  "american-flavors/mac-and-cheese-painted": {
+   "title": "Mac and Cheese",
+   "collection": "american-flavors",
+   "collectionName": "American Flavors",
+   "price": 5
+  },
+  "american-flavors/buffalo-wings-painted": {
+   "title": "Buffalo Wings",
+   "collection": "american-flavors",
+   "collectionName": "American Flavors",
+   "price": 5
+  },
+  "american-flavors/clam-chowder-painted": {
+   "title": "Clam Chowder",
+   "collection": "american-flavors",
+   "collectionName": "American Flavors",
+   "price": 5
+  },
+  "american-flavors/lobster-roll-painted": {
+   "title": "Lobster Roll",
+   "collection": "american-flavors",
+   "collectionName": "American Flavors",
+   "price": 5
+  },
+  "american-flavors/bbq-brisket-painted": {
+   "title": "BBQ Brisket",
+   "collection": "american-flavors",
+   "collectionName": "American Flavors",
+   "price": 5
+  },
+  "american-flavors/pulled-pork-painted": {
+   "title": "Pulled Pork",
+   "collection": "american-flavors",
+   "collectionName": "American Flavors",
+   "price": 5
+  },
+  "american-flavors/fried-chicken-painted": {
+   "title": "Fried Chicken",
+   "collection": "american-flavors",
+   "collectionName": "American Flavors",
+   "price": 5
+  },
+  "american-flavors/biscuits-and-gravy-painted": {
+   "title": "Biscuits and Gravy",
+   "collection": "american-flavors",
+   "collectionName": "American Flavors",
+   "price": 5
+  },
+  "american-flavors/shrimp-and-grits-painted": {
+   "title": "Shrimp and Grits",
+   "collection": "american-flavors",
+   "collectionName": "American Flavors",
+   "price": 5
+  },
+  "american-flavors/gumbo-painted": {
+   "title": "Gumbo",
+   "collection": "american-flavors",
+   "collectionName": "American Flavors",
+   "price": 5
+  },
+  "american-flavors/jambalaya-painted": {
+   "title": "Jambalaya",
+   "collection": "american-flavors",
+   "collectionName": "American Flavors",
+   "price": 5
+  },
+  "american-flavors/cornbread-painted": {
+   "title": "Cornbread",
+   "collection": "american-flavors",
+   "collectionName": "American Flavors",
+   "price": 5
+  },
+  "american-flavors/deep-dish-pizza-painted": {
+   "title": "Deep-Dish Pizza",
+   "collection": "american-flavors",
+   "collectionName": "American Flavors",
+   "price": 5
+  },
+  "american-flavors/philly-cheesesteak-painted": {
+   "title": "Philly Cheesesteak",
+   "collection": "american-flavors",
+   "collectionName": "American Flavors",
+   "price": 5
+  },
+  "american-flavors/hot-dog-painted": {
+   "title": "Hot Dog",
+   "collection": "american-flavors",
+   "collectionName": "American Flavors",
+   "price": 5
+  },
+  "american-flavors/cheeseburger-painted": {
+   "title": "Cheeseburger",
+   "collection": "american-flavors",
+   "collectionName": "American Flavors",
+   "price": 5
+  },
+  "american-flavors/chili-painted": {
+   "title": "Chili",
+   "collection": "american-flavors",
+   "collectionName": "American Flavors",
+   "price": 5
+  },
+  "american-flavors/pancakes-painted": {
+   "title": "Pancakes",
+   "collection": "american-flavors",
+   "collectionName": "American Flavors",
+   "price": 5
+  },
+  "american-flavors/pecan-pie-painted": {
+   "title": "Pecan Pie",
+   "collection": "american-flavors",
+   "collectionName": "American Flavors",
+   "price": 5
+  },
+  "american-flavors/key-lime-pie-painted": {
+   "title": "Key Lime Pie",
+   "collection": "american-flavors",
+   "collectionName": "American Flavors",
+   "price": 5
+  },
+  "american-flavors/peach-cobbler-painted": {
+   "title": "Peach Cobbler",
+   "collection": "american-flavors",
+   "collectionName": "American Flavors",
+   "price": 5
+  },
+  "american-flavors/smores-painted": {
+   "title": "S'mores",
+   "collection": "american-flavors",
+   "collectionName": "American Flavors",
+   "price": 5
+  },
+  "american-flavors/chocolate-chip-cookies-painted": {
+   "title": "Chocolate Chip Cookies",
+   "collection": "american-flavors",
+   "collectionName": "American Flavors",
+   "price": 5
+  },
+  "american-flavors/banana-split-painted": {
+   "title": "Banana Split",
+   "collection": "american-flavors",
+   "collectionName": "American Flavors",
+   "price": 5
+  },
+  "american-flavors/beignets-painted": {
+   "title": "Beignets",
+   "collection": "american-flavors",
+   "collectionName": "American Flavors",
+   "price": 5
+  },
+  "american-flavors/sweet-tea-painted": {
+   "title": "Sweet Tea",
+   "collection": "american-flavors",
+   "collectionName": "American Flavors",
+   "price": 5
+  },
+  "american-flavors/lemonade-painted": {
+   "title": "Lemonade",
+   "collection": "american-flavors",
+   "collectionName": "American Flavors",
+   "price": 5
+  },
+  "american-flavors/thanksgiving-turkey-painted": {
+   "title": "Thanksgiving Turkey",
+   "collection": "american-flavors",
+   "collectionName": "American Flavors",
+   "price": 5
+  },
+  "american-flavors/corn-dog-painted": {
+   "title": "Corn Dog",
+   "collection": "american-flavors",
+   "collectionName": "American Flavors",
+   "price": 5
+  },
   "mexico/viva-mexico": {
    "title": "¡Viva México! Classic",
    "collection": "mexico",
@@ -32800,6 +32980,186 @@
    "title": "Tortillas Hechas a Mano",
    "collection": "mexico",
    "collectionName": "México",
+   "price": 5
+  },
+  "sabores-de-mexico/mole-poblano-painted": {
+   "title": "Mole Poblano",
+   "collection": "sabores-de-mexico",
+   "collectionName": "Sabores de México",
+   "price": 5
+  },
+  "sabores-de-mexico/chiles-en-nogada-painted": {
+   "title": "Chiles en Nogada",
+   "collection": "sabores-de-mexico",
+   "collectionName": "Sabores de México",
+   "price": 5
+  },
+  "sabores-de-mexico/pozole-painted": {
+   "title": "Pozole",
+   "collection": "sabores-de-mexico",
+   "collectionName": "Sabores de México",
+   "price": 5
+  },
+  "sabores-de-mexico/tamales-painted": {
+   "title": "Tamales",
+   "collection": "sabores-de-mexico",
+   "collectionName": "Sabores de México",
+   "price": 5
+  },
+  "sabores-de-mexico/enchiladas-painted": {
+   "title": "Enchiladas",
+   "collection": "sabores-de-mexico",
+   "collectionName": "Sabores de México",
+   "price": 5
+  },
+  "sabores-de-mexico/chilaquiles-painted": {
+   "title": "Chilaquiles",
+   "collection": "sabores-de-mexico",
+   "collectionName": "Sabores de México",
+   "price": 5
+  },
+  "sabores-de-mexico/tlayudas-painted": {
+   "title": "Tlayudas",
+   "collection": "sabores-de-mexico",
+   "collectionName": "Sabores de México",
+   "price": 5
+  },
+  "sabores-de-mexico/sopes-painted": {
+   "title": "Sopes",
+   "collection": "sabores-de-mexico",
+   "collectionName": "Sabores de México",
+   "price": 5
+  },
+  "sabores-de-mexico/gorditas-painted": {
+   "title": "Gorditas",
+   "collection": "sabores-de-mexico",
+   "collectionName": "Sabores de México",
+   "price": 5
+  },
+  "sabores-de-mexico/quesadillas-painted": {
+   "title": "Quesadillas",
+   "collection": "sabores-de-mexico",
+   "collectionName": "Sabores de México",
+   "price": 5
+  },
+  "sabores-de-mexico/huevos-rancheros-painted": {
+   "title": "Huevos Rancheros",
+   "collection": "sabores-de-mexico",
+   "collectionName": "Sabores de México",
+   "price": 5
+  },
+  "sabores-de-mexico/cochinita-pibil-painted": {
+   "title": "Cochinita Pibil",
+   "collection": "sabores-de-mexico",
+   "collectionName": "Sabores de México",
+   "price": 5
+  },
+  "sabores-de-mexico/birria-painted": {
+   "title": "Birria",
+   "collection": "sabores-de-mexico",
+   "collectionName": "Sabores de México",
+   "price": 5
+  },
+  "sabores-de-mexico/tostadas-painted": {
+   "title": "Tostadas",
+   "collection": "sabores-de-mexico",
+   "collectionName": "Sabores de México",
+   "price": 5
+  },
+  "sabores-de-mexico/guacamole-painted": {
+   "title": "Guacamole",
+   "collection": "sabores-de-mexico",
+   "collectionName": "Sabores de México",
+   "price": 5
+  },
+  "sabores-de-mexico/esquites-painted": {
+   "title": "Esquites",
+   "collection": "sabores-de-mexico",
+   "collectionName": "Sabores de México",
+   "price": 5
+  },
+  "sabores-de-mexico/carnitas-painted": {
+   "title": "Carnitas",
+   "collection": "sabores-de-mexico",
+   "collectionName": "Sabores de México",
+   "price": 5
+  },
+  "sabores-de-mexico/aguachile-painted": {
+   "title": "Aguachile",
+   "collection": "sabores-de-mexico",
+   "collectionName": "Sabores de México",
+   "price": 5
+  },
+  "sabores-de-mexico/tacos-de-canasta-painted": {
+   "title": "Tacos de Canasta",
+   "collection": "sabores-de-mexico",
+   "collectionName": "Sabores de México",
+   "price": 5
+  },
+  "sabores-de-mexico/menudo-painted": {
+   "title": "Menudo",
+   "collection": "sabores-de-mexico",
+   "collectionName": "Sabores de México",
+   "price": 5
+  },
+  "sabores-de-mexico/churros-painted": {
+   "title": "Churros",
+   "collection": "sabores-de-mexico",
+   "collectionName": "Sabores de México",
+   "price": 5
+  },
+  "sabores-de-mexico/conchas-painted": {
+   "title": "Conchas",
+   "collection": "sabores-de-mexico",
+   "collectionName": "Sabores de México",
+   "price": 5
+  },
+  "sabores-de-mexico/flan-painted": {
+   "title": "Flan",
+   "collection": "sabores-de-mexico",
+   "collectionName": "Sabores de México",
+   "price": 5
+  },
+  "sabores-de-mexico/arroz-con-leche-painted": {
+   "title": "Arroz con Leche",
+   "collection": "sabores-de-mexico",
+   "collectionName": "Sabores de México",
+   "price": 5
+  },
+  "sabores-de-mexico/pastel-tres-leches-painted": {
+   "title": "Pastel Tres Leches",
+   "collection": "sabores-de-mexico",
+   "collectionName": "Sabores de México",
+   "price": 5
+  },
+  "sabores-de-mexico/pan-de-muerto-painted": {
+   "title": "Pan de Muerto",
+   "collection": "sabores-de-mexico",
+   "collectionName": "Sabores de México",
+   "price": 5
+  },
+  "sabores-de-mexico/horchata-painted": {
+   "title": "Horchata",
+   "collection": "sabores-de-mexico",
+   "collectionName": "Sabores de México",
+   "price": 5
+  },
+  "sabores-de-mexico/agua-de-jamaica-painted": {
+   "title": "Agua de Jamaica",
+   "collection": "sabores-de-mexico",
+   "collectionName": "Sabores de México",
+   "price": 5
+  },
+  "sabores-de-mexico/champurrado-painted": {
+   "title": "Champurrado",
+   "collection": "sabores-de-mexico",
+   "collectionName": "Sabores de México",
+   "price": 5
+  },
+  "sabores-de-mexico/paletas-painted": {
+   "title": "Paletas",
+   "collection": "sabores-de-mexico",
+   "collectionName": "Sabores de México",
    "price": 5
   },
   "ireland/cead-mile-failte": {
@@ -34542,6 +34902,186 @@
    "collectionName": "Ireland",
    "price": 5
   },
+  "blas-na-heireann/irish-stew-painted": {
+   "title": "Irish Stew",
+   "collection": "blas-na-heireann",
+   "collectionName": "Blas na hÉireann",
+   "price": 5
+  },
+  "blas-na-heireann/colcannon-painted": {
+   "title": "Colcannon",
+   "collection": "blas-na-heireann",
+   "collectionName": "Blas na hÉireann",
+   "price": 5
+  },
+  "blas-na-heireann/boxty-painted": {
+   "title": "Boxty",
+   "collection": "blas-na-heireann",
+   "collectionName": "Blas na hÉireann",
+   "price": 5
+  },
+  "blas-na-heireann/dublin-coddle-painted": {
+   "title": "Dublin Coddle",
+   "collection": "blas-na-heireann",
+   "collectionName": "Blas na hÉireann",
+   "price": 5
+  },
+  "blas-na-heireann/soda-bread-painted": {
+   "title": "Soda Bread",
+   "collection": "blas-na-heireann",
+   "collectionName": "Blas na hÉireann",
+   "price": 5
+  },
+  "blas-na-heireann/barmbrack-painted": {
+   "title": "Barmbrack",
+   "collection": "blas-na-heireann",
+   "collectionName": "Blas na hÉireann",
+   "price": 5
+  },
+  "blas-na-heireann/shepherds-pie-painted": {
+   "title": "Shepherd's Pie",
+   "collection": "blas-na-heireann",
+   "collectionName": "Blas na hÉireann",
+   "price": 5
+  },
+  "blas-na-heireann/bacon-and-cabbage-painted": {
+   "title": "Bacon and Cabbage",
+   "collection": "blas-na-heireann",
+   "collectionName": "Blas na hÉireann",
+   "price": 5
+  },
+  "blas-na-heireann/champ-painted": {
+   "title": "Champ",
+   "collection": "blas-na-heireann",
+   "collectionName": "Blas na hÉireann",
+   "price": 5
+  },
+  "blas-na-heireann/seafood-chowder-painted": {
+   "title": "Seafood Chowder",
+   "collection": "blas-na-heireann",
+   "collectionName": "Blas na hÉireann",
+   "price": 5
+  },
+  "blas-na-heireann/fish-and-chips-painted": {
+   "title": "Fish and Chips",
+   "collection": "blas-na-heireann",
+   "collectionName": "Blas na hÉireann",
+   "price": 5
+  },
+  "blas-na-heireann/smoked-salmon-painted": {
+   "title": "Smoked Salmon",
+   "collection": "blas-na-heireann",
+   "collectionName": "Blas na hÉireann",
+   "price": 5
+  },
+  "blas-na-heireann/galway-oysters-painted": {
+   "title": "Galway Oysters",
+   "collection": "blas-na-heireann",
+   "collectionName": "Blas na hÉireann",
+   "price": 5
+  },
+  "blas-na-heireann/black-pudding-painted": {
+   "title": "Black Pudding",
+   "collection": "blas-na-heireann",
+   "collectionName": "Blas na hÉireann",
+   "price": 5
+  },
+  "blas-na-heireann/potato-farls-painted": {
+   "title": "Potato Farls",
+   "collection": "blas-na-heireann",
+   "collectionName": "Blas na hÉireann",
+   "price": 5
+  },
+  "blas-na-heireann/scones-with-jam-painted": {
+   "title": "Scones with Jam",
+   "collection": "blas-na-heireann",
+   "collectionName": "Blas na hÉireann",
+   "price": 5
+  },
+  "blas-na-heireann/apple-tart-painted": {
+   "title": "Apple Tart",
+   "collection": "blas-na-heireann",
+   "collectionName": "Blas na hÉireann",
+   "price": 5
+  },
+  "blas-na-heireann/porridge-painted": {
+   "title": "Porridge",
+   "collection": "blas-na-heireann",
+   "collectionName": "Blas na hÉireann",
+   "price": 5
+  },
+  "blas-na-heireann/crubeens-painted": {
+   "title": "Crubeens",
+   "collection": "blas-na-heireann",
+   "collectionName": "Blas na hÉireann",
+   "price": 5
+  },
+  "blas-na-heireann/beef-and-stout-pie-painted": {
+   "title": "Beef and Stout Pie",
+   "collection": "blas-na-heireann",
+   "collectionName": "Blas na hÉireann",
+   "price": 5
+  },
+  "blas-na-heireann/spice-bag-painted": {
+   "title": "Spice Bag",
+   "collection": "blas-na-heireann",
+   "collectionName": "Blas na hÉireann",
+   "price": 5
+  },
+  "blas-na-heireann/chicken-fillet-roll-painted": {
+   "title": "Chicken Fillet Roll",
+   "collection": "blas-na-heireann",
+   "collectionName": "Blas na hÉireann",
+   "price": 5
+  },
+  "blas-na-heireann/crisp-sandwich-painted": {
+   "title": "Crisp Sandwich",
+   "collection": "blas-na-heireann",
+   "collectionName": "Blas na hÉireann",
+   "price": 5
+  },
+  "blas-na-heireann/rhubarb-crumble-painted": {
+   "title": "Rhubarb Crumble",
+   "collection": "blas-na-heireann",
+   "collectionName": "Blas na hÉireann",
+   "price": 5
+  },
+  "blas-na-heireann/irish-coffee-painted": {
+   "title": "Irish Coffee",
+   "collection": "blas-na-heireann",
+   "collectionName": "Blas na hÉireann",
+   "price": 5
+  },
+  "blas-na-heireann/bread-and-butter-pudding-painted": {
+   "title": "Bread and Butter Pudding",
+   "collection": "blas-na-heireann",
+   "collectionName": "Blas na hÉireann",
+   "price": 5
+  },
+  "blas-na-heireann/christmas-cake-painted": {
+   "title": "Christmas Cake",
+   "collection": "blas-na-heireann",
+   "collectionName": "Blas na hÉireann",
+   "price": 5
+  },
+  "blas-na-heireann/gur-cake-painted": {
+   "title": "Gur Cake",
+   "collection": "blas-na-heireann",
+   "collectionName": "Blas na hÉireann",
+   "price": 5
+  },
+  "blas-na-heireann/yellowman-painted": {
+   "title": "Yellowman",
+   "collection": "blas-na-heireann",
+   "collectionName": "Blas na hÉireann",
+   "price": 5
+  },
+  "blas-na-heireann/dublin-bay-prawns-painted": {
+   "title": "Dublin Bay Prawns",
+   "collection": "blas-na-heireann",
+   "collectionName": "Blas na hÉireann",
+   "price": 5
+  },
   "italia/limoncello": {
    "title": "Limoncello Classic",
    "collection": "italia",
@@ -34822,6 +35362,186 @@
    "title": "La Vendemmia",
    "collection": "italia",
    "collectionName": "Italia",
+   "price": 5
+  },
+  "sapori-d-italia/lasagne-painted": {
+   "title": "Lasagne",
+   "collection": "sapori-d-italia",
+   "collectionName": "Sapori d'Italia",
+   "price": 5
+  },
+  "sapori-d-italia/risotto-alla-milanese-painted": {
+   "title": "Risotto alla Milanese",
+   "collection": "sapori-d-italia",
+   "collectionName": "Sapori d'Italia",
+   "price": 5
+  },
+  "sapori-d-italia/carbonara-painted": {
+   "title": "Carbonara",
+   "collection": "sapori-d-italia",
+   "collectionName": "Sapori d'Italia",
+   "price": 5
+  },
+  "sapori-d-italia/cacio-e-pepe-painted": {
+   "title": "Cacio e Pepe",
+   "collection": "sapori-d-italia",
+   "collectionName": "Sapori d'Italia",
+   "price": 5
+  },
+  "sapori-d-italia/amatriciana-painted": {
+   "title": "Amatriciana",
+   "collection": "sapori-d-italia",
+   "collectionName": "Sapori d'Italia",
+   "price": 5
+  },
+  "sapori-d-italia/pesto-alla-genovese-painted": {
+   "title": "Pesto alla Genovese",
+   "collection": "sapori-d-italia",
+   "collectionName": "Sapori d'Italia",
+   "price": 5
+  },
+  "sapori-d-italia/ossobuco-painted": {
+   "title": "Ossobuco",
+   "collection": "sapori-d-italia",
+   "collectionName": "Sapori d'Italia",
+   "price": 5
+  },
+  "sapori-d-italia/arancini-painted": {
+   "title": "Arancini",
+   "collection": "sapori-d-italia",
+   "collectionName": "Sapori d'Italia",
+   "price": 5
+  },
+  "sapori-d-italia/focaccia-painted": {
+   "title": "Focaccia",
+   "collection": "sapori-d-italia",
+   "collectionName": "Sapori d'Italia",
+   "price": 5
+  },
+  "sapori-d-italia/bruschetta-painted": {
+   "title": "Bruschetta",
+   "collection": "sapori-d-italia",
+   "collectionName": "Sapori d'Italia",
+   "price": 5
+  },
+  "sapori-d-italia/parmigiana-painted": {
+   "title": "Parmigiana",
+   "collection": "sapori-d-italia",
+   "collectionName": "Sapori d'Italia",
+   "price": 5
+  },
+  "sapori-d-italia/gnocchi-painted": {
+   "title": "Gnocchi",
+   "collection": "sapori-d-italia",
+   "collectionName": "Sapori d'Italia",
+   "price": 5
+  },
+  "sapori-d-italia/tortellini-in-brodo-painted": {
+   "title": "Tortellini in Brodo",
+   "collection": "sapori-d-italia",
+   "collectionName": "Sapori d'Italia",
+   "price": 5
+  },
+  "sapori-d-italia/ravioli-painted": {
+   "title": "Ravioli",
+   "collection": "sapori-d-italia",
+   "collectionName": "Sapori d'Italia",
+   "price": 5
+  },
+  "sapori-d-italia/polenta-painted": {
+   "title": "Polenta",
+   "collection": "sapori-d-italia",
+   "collectionName": "Sapori d'Italia",
+   "price": 5
+  },
+  "sapori-d-italia/saltimbocca-painted": {
+   "title": "Saltimbocca",
+   "collection": "sapori-d-italia",
+   "collectionName": "Sapori d'Italia",
+   "price": 5
+  },
+  "sapori-d-italia/vitello-tonnato-painted": {
+   "title": "Vitello Tonnato",
+   "collection": "sapori-d-italia",
+   "collectionName": "Sapori d'Italia",
+   "price": 5
+  },
+  "sapori-d-italia/bistecca-alla-fiorentina-painted": {
+   "title": "Bistecca alla Fiorentina",
+   "collection": "sapori-d-italia",
+   "collectionName": "Sapori d'Italia",
+   "price": 5
+  },
+  "sapori-d-italia/suppli-painted": {
+   "title": "Supplì",
+   "collection": "sapori-d-italia",
+   "collectionName": "Sapori d'Italia",
+   "price": 5
+  },
+  "sapori-d-italia/panzanella-painted": {
+   "title": "Panzanella",
+   "collection": "sapori-d-italia",
+   "collectionName": "Sapori d'Italia",
+   "price": 5
+  },
+  "sapori-d-italia/minestrone-painted": {
+   "title": "Minestrone",
+   "collection": "sapori-d-italia",
+   "collectionName": "Sapori d'Italia",
+   "price": 5
+  },
+  "sapori-d-italia/panettone-painted": {
+   "title": "Panettone",
+   "collection": "sapori-d-italia",
+   "collectionName": "Sapori d'Italia",
+   "price": 5
+  },
+  "sapori-d-italia/panna-cotta-painted": {
+   "title": "Panna Cotta",
+   "collection": "sapori-d-italia",
+   "collectionName": "Sapori d'Italia",
+   "price": 5
+  },
+  "sapori-d-italia/sfogliatella-painted": {
+   "title": "Sfogliatella",
+   "collection": "sapori-d-italia",
+   "collectionName": "Sapori d'Italia",
+   "price": 5
+  },
+  "sapori-d-italia/cantucci-painted": {
+   "title": "Cantucci",
+   "collection": "sapori-d-italia",
+   "collectionName": "Sapori d'Italia",
+   "price": 5
+  },
+  "sapori-d-italia/zeppole-painted": {
+   "title": "Zeppole",
+   "collection": "sapori-d-italia",
+   "collectionName": "Sapori d'Italia",
+   "price": 5
+  },
+  "sapori-d-italia/affogato-painted": {
+   "title": "Affogato",
+   "collection": "sapori-d-italia",
+   "collectionName": "Sapori d'Italia",
+   "price": 5
+  },
+  "sapori-d-italia/granita-painted": {
+   "title": "Granita",
+   "collection": "sapori-d-italia",
+   "collectionName": "Sapori d'Italia",
+   "price": 5
+  },
+  "sapori-d-italia/torta-della-nonna-painted": {
+   "title": "Torta della Nonna",
+   "collection": "sapori-d-italia",
+   "collectionName": "Sapori d'Italia",
+   "price": 5
+  },
+  "sapori-d-italia/bombolone-painted": {
+   "title": "Bombolone",
+   "collection": "sapori-d-italia",
+   "collectionName": "Sapori d'Italia",
    "price": 5
   },
   "puerto-rico/coqui": {
@@ -35128,6 +35848,186 @@
    "title": "Tembleque Classic",
    "collection": "puerto-rico",
    "collectionName": "Puerto Rico",
+   "price": 5
+  },
+  "sabores-de-puerto-rico/lechon-asado-painted": {
+   "title": "Lechón Asado",
+   "collection": "sabores-de-puerto-rico",
+   "collectionName": "Sabores de Puerto Rico",
+   "price": 5
+  },
+  "sabores-de-puerto-rico/pernil-painted": {
+   "title": "Pernil",
+   "collection": "sabores-de-puerto-rico",
+   "collectionName": "Sabores de Puerto Rico",
+   "price": 5
+  },
+  "sabores-de-puerto-rico/alcapurrias-painted": {
+   "title": "Alcapurrias",
+   "collection": "sabores-de-puerto-rico",
+   "collectionName": "Sabores de Puerto Rico",
+   "price": 5
+  },
+  "sabores-de-puerto-rico/bacalaitos-painted": {
+   "title": "Bacalaítos",
+   "collection": "sabores-de-puerto-rico",
+   "collectionName": "Sabores de Puerto Rico",
+   "price": 5
+  },
+  "sabores-de-puerto-rico/pastelillos-painted": {
+   "title": "Pastelillos",
+   "collection": "sabores-de-puerto-rico",
+   "collectionName": "Sabores de Puerto Rico",
+   "price": 5
+  },
+  "sabores-de-puerto-rico/empanadillas-painted": {
+   "title": "Empanadillas",
+   "collection": "sabores-de-puerto-rico",
+   "collectionName": "Sabores de Puerto Rico",
+   "price": 5
+  },
+  "sabores-de-puerto-rico/arroz-mamposteao-painted": {
+   "title": "Arroz Mamposteao",
+   "collection": "sabores-de-puerto-rico",
+   "collectionName": "Sabores de Puerto Rico",
+   "price": 5
+  },
+  "sabores-de-puerto-rico/asopao-painted": {
+   "title": "Asopao",
+   "collection": "sabores-de-puerto-rico",
+   "collectionName": "Sabores de Puerto Rico",
+   "price": 5
+  },
+  "sabores-de-puerto-rico/sancocho-painted": {
+   "title": "Sancocho",
+   "collection": "sabores-de-puerto-rico",
+   "collectionName": "Sabores de Puerto Rico",
+   "price": 5
+  },
+  "sabores-de-puerto-rico/pastelon-painted": {
+   "title": "Pastelón",
+   "collection": "sabores-de-puerto-rico",
+   "collectionName": "Sabores de Puerto Rico",
+   "price": 5
+  },
+  "sabores-de-puerto-rico/tripleta-painted": {
+   "title": "Tripleta",
+   "collection": "sabores-de-puerto-rico",
+   "collectionName": "Sabores de Puerto Rico",
+   "price": 5
+  },
+  "sabores-de-puerto-rico/jibarito-painted": {
+   "title": "Jibarito",
+   "collection": "sabores-de-puerto-rico",
+   "collectionName": "Sabores de Puerto Rico",
+   "price": 5
+  },
+  "sabores-de-puerto-rico/carne-guisada-painted": {
+   "title": "Carne Guisada",
+   "collection": "sabores-de-puerto-rico",
+   "collectionName": "Sabores de Puerto Rico",
+   "price": 5
+  },
+  "sabores-de-puerto-rico/pollo-guisado-painted": {
+   "title": "Pollo Guisado",
+   "collection": "sabores-de-puerto-rico",
+   "collectionName": "Sabores de Puerto Rico",
+   "price": 5
+  },
+  "sabores-de-puerto-rico/habichuelas-guisadas-painted": {
+   "title": "Habichuelas Guisadas",
+   "collection": "sabores-de-puerto-rico",
+   "collectionName": "Sabores de Puerto Rico",
+   "price": 5
+  },
+  "sabores-de-puerto-rico/arroz-con-pollo-painted": {
+   "title": "Arroz con Pollo",
+   "collection": "sabores-de-puerto-rico",
+   "collectionName": "Sabores de Puerto Rico",
+   "price": 5
+  },
+  "sabores-de-puerto-rico/mallorcas-painted": {
+   "title": "Mallorcas",
+   "collection": "sabores-de-puerto-rico",
+   "collectionName": "Sabores de Puerto Rico",
+   "price": 5
+  },
+  "sabores-de-puerto-rico/pan-sobao-painted": {
+   "title": "Pan Sobao",
+   "collection": "sabores-de-puerto-rico",
+   "collectionName": "Sabores de Puerto Rico",
+   "price": 5
+  },
+  "sabores-de-puerto-rico/flan-de-queso-painted": {
+   "title": "Flan de Queso",
+   "collection": "sabores-de-puerto-rico",
+   "collectionName": "Sabores de Puerto Rico",
+   "price": 5
+  },
+  "sabores-de-puerto-rico/arroz-con-dulce-painted": {
+   "title": "Arroz con Dulce",
+   "collection": "sabores-de-puerto-rico",
+   "collectionName": "Sabores de Puerto Rico",
+   "price": 5
+  },
+  "sabores-de-puerto-rico/majarete-painted": {
+   "title": "Majarete",
+   "collection": "sabores-de-puerto-rico",
+   "collectionName": "Sabores de Puerto Rico",
+   "price": 5
+  },
+  "sabores-de-puerto-rico/polvorones-painted": {
+   "title": "Polvorones",
+   "collection": "sabores-de-puerto-rico",
+   "collectionName": "Sabores de Puerto Rico",
+   "price": 5
+  },
+  "sabores-de-puerto-rico/besitos-de-coco-painted": {
+   "title": "Besitos de Coco",
+   "collection": "sabores-de-puerto-rico",
+   "collectionName": "Sabores de Puerto Rico",
+   "price": 5
+  },
+  "sabores-de-puerto-rico/limber-painted": {
+   "title": "Limber",
+   "collection": "sabores-de-puerto-rico",
+   "collectionName": "Sabores de Puerto Rico",
+   "price": 5
+  },
+  "sabores-de-puerto-rico/morcilla-painted": {
+   "title": "Morcilla",
+   "collection": "sabores-de-puerto-rico",
+   "collectionName": "Sabores de Puerto Rico",
+   "price": 5
+  },
+  "sabores-de-puerto-rico/serenata-de-bacalao-painted": {
+   "title": "Serenata de Bacalao",
+   "collection": "sabores-de-puerto-rico",
+   "collectionName": "Sabores de Puerto Rico",
+   "price": 5
+  },
+  "sabores-de-puerto-rico/guineitos-en-escabeche-painted": {
+   "title": "Guineítos en Escabeche",
+   "collection": "sabores-de-puerto-rico",
+   "collectionName": "Sabores de Puerto Rico",
+   "price": 5
+  },
+  "sabores-de-puerto-rico/yuca-con-mojo-painted": {
+   "title": "Yuca con Mojo",
+   "collection": "sabores-de-puerto-rico",
+   "collectionName": "Sabores de Puerto Rico",
+   "price": 5
+  },
+  "sabores-de-puerto-rico/mavi-painted": {
+   "title": "Maví",
+   "collection": "sabores-de-puerto-rico",
+   "collectionName": "Sabores de Puerto Rico",
+   "price": 5
+  },
+  "sabores-de-puerto-rico/sorullitos-painted": {
+   "title": "Sorullitos",
+   "collection": "sabores-de-puerto-rico",
+   "collectionName": "Sabores de Puerto Rico",
    "price": 5
   },
   "philippines/kain-na": {
@@ -35788,6 +36688,186 @@
    "title": "Gigil! · العربية",
    "collection": "philippines",
    "collectionName": "Pilipinas",
+   "price": 5
+  },
+  "lasang-pinoy/kare-kare-painted": {
+   "title": "Kare-Kare",
+   "collection": "lasang-pinoy",
+   "collectionName": "Lasang Pinoy",
+   "price": 5
+  },
+  "lasang-pinoy/sisig-painted": {
+   "title": "Sisig",
+   "collection": "lasang-pinoy",
+   "collectionName": "Lasang Pinoy",
+   "price": 5
+  },
+  "lasang-pinoy/bulalo-painted": {
+   "title": "Bulalo",
+   "collection": "lasang-pinoy",
+   "collectionName": "Lasang Pinoy",
+   "price": 5
+  },
+  "lasang-pinoy/tinola-painted": {
+   "title": "Tinola",
+   "collection": "lasang-pinoy",
+   "collectionName": "Lasang Pinoy",
+   "price": 5
+  },
+  "lasang-pinoy/arroz-caldo-painted": {
+   "title": "Arroz Caldo",
+   "collection": "lasang-pinoy",
+   "collectionName": "Lasang Pinoy",
+   "price": 5
+  },
+  "lasang-pinoy/champorado-painted": {
+   "title": "Champorado",
+   "collection": "lasang-pinoy",
+   "collectionName": "Lasang Pinoy",
+   "price": 5
+  },
+  "lasang-pinoy/bicol-express-painted": {
+   "title": "Bicol Express",
+   "collection": "lasang-pinoy",
+   "collectionName": "Lasang Pinoy",
+   "price": 5
+  },
+  "lasang-pinoy/dinuguan-painted": {
+   "title": "Dinuguan",
+   "collection": "lasang-pinoy",
+   "collectionName": "Lasang Pinoy",
+   "price": 5
+  },
+  "lasang-pinoy/chicken-inasal-painted": {
+   "title": "Chicken Inasal",
+   "collection": "lasang-pinoy",
+   "collectionName": "Lasang Pinoy",
+   "price": 5
+  },
+  "lasang-pinoy/tapsilog-painted": {
+   "title": "Tapsilog",
+   "collection": "lasang-pinoy",
+   "collectionName": "Lasang Pinoy",
+   "price": 5
+  },
+  "lasang-pinoy/longganisa-painted": {
+   "title": "Longganisa",
+   "collection": "lasang-pinoy",
+   "collectionName": "Lasang Pinoy",
+   "price": 5
+  },
+  "lasang-pinoy/tocino-painted": {
+   "title": "Tocino",
+   "collection": "lasang-pinoy",
+   "collectionName": "Lasang Pinoy",
+   "price": 5
+  },
+  "lasang-pinoy/bistek-tagalog-painted": {
+   "title": "Bistek Tagalog",
+   "collection": "lasang-pinoy",
+   "collectionName": "Lasang Pinoy",
+   "price": 5
+  },
+  "lasang-pinoy/kaldereta-painted": {
+   "title": "Kaldereta",
+   "collection": "lasang-pinoy",
+   "collectionName": "Lasang Pinoy",
+   "price": 5
+  },
+  "lasang-pinoy/mechado-painted": {
+   "title": "Mechado",
+   "collection": "lasang-pinoy",
+   "collectionName": "Lasang Pinoy",
+   "price": 5
+  },
+  "lasang-pinoy/pinakbet-painted": {
+   "title": "Pinakbet",
+   "collection": "lasang-pinoy",
+   "collectionName": "Lasang Pinoy",
+   "price": 5
+  },
+  "lasang-pinoy/laing-painted": {
+   "title": "Laing",
+   "collection": "lasang-pinoy",
+   "collectionName": "Lasang Pinoy",
+   "price": 5
+  },
+  "lasang-pinoy/embutido-painted": {
+   "title": "Embutido",
+   "collection": "lasang-pinoy",
+   "collectionName": "Lasang Pinoy",
+   "price": 5
+  },
+  "lasang-pinoy/puto-painted": {
+   "title": "Puto",
+   "collection": "lasang-pinoy",
+   "collectionName": "Lasang Pinoy",
+   "price": 5
+  },
+  "lasang-pinoy/bibingka-painted": {
+   "title": "Bibingka",
+   "collection": "lasang-pinoy",
+   "collectionName": "Lasang Pinoy",
+   "price": 5
+  },
+  "lasang-pinoy/puto-bumbong-painted": {
+   "title": "Puto Bumbong",
+   "collection": "lasang-pinoy",
+   "collectionName": "Lasang Pinoy",
+   "price": 5
+  },
+  "lasang-pinoy/leche-flan-painted": {
+   "title": "Leche Flan",
+   "collection": "lasang-pinoy",
+   "collectionName": "Lasang Pinoy",
+   "price": 5
+  },
+  "lasang-pinoy/turon-painted": {
+   "title": "Turon",
+   "collection": "lasang-pinoy",
+   "collectionName": "Lasang Pinoy",
+   "price": 5
+  },
+  "lasang-pinoy/biko-painted": {
+   "title": "Biko",
+   "collection": "lasang-pinoy",
+   "collectionName": "Lasang Pinoy",
+   "price": 5
+  },
+  "lasang-pinoy/ensaymada-painted": {
+   "title": "Ensaymada",
+   "collection": "lasang-pinoy",
+   "collectionName": "Lasang Pinoy",
+   "price": 5
+  },
+  "lasang-pinoy/pandesal-painted": {
+   "title": "Pandesal",
+   "collection": "lasang-pinoy",
+   "collectionName": "Lasang Pinoy",
+   "price": 5
+  },
+  "lasang-pinoy/buko-pie-painted": {
+   "title": "Buko Pie",
+   "collection": "lasang-pinoy",
+   "collectionName": "Lasang Pinoy",
+   "price": 5
+  },
+  "lasang-pinoy/polvoron-painted": {
+   "title": "Polvoron",
+   "collection": "lasang-pinoy",
+   "collectionName": "Lasang Pinoy",
+   "price": 5
+  },
+  "lasang-pinoy/sorbetes-painted": {
+   "title": "Sorbetes",
+   "collection": "lasang-pinoy",
+   "collectionName": "Lasang Pinoy",
+   "price": 5
+  },
+  "lasang-pinoy/ginataang-bilo-bilo-painted": {
+   "title": "Ginataang Bilo-Bilo",
+   "collection": "lasang-pinoy",
+   "collectionName": "Lasang Pinoy",
    "price": 5
   },
   "india/shubh-deepavali": {
@@ -37606,6 +38686,186 @@
    "title": "مطبخ ناني · العربية",
    "collection": "india",
    "collectionName": "India",
+   "price": 5
+  },
+  "desi-swaad/butter-chicken-painted": {
+   "title": "Butter Chicken",
+   "collection": "desi-swaad",
+   "collectionName": "Desi Swaad",
+   "price": 5
+  },
+  "desi-swaad/chole-bhature-painted": {
+   "title": "Chole Bhature",
+   "collection": "desi-swaad",
+   "collectionName": "Desi Swaad",
+   "price": 5
+  },
+  "desi-swaad/pani-puri-painted": {
+   "title": "Pani Puri",
+   "collection": "desi-swaad",
+   "collectionName": "Desi Swaad",
+   "price": 5
+  },
+  "desi-swaad/pav-bhaji-painted": {
+   "title": "Pav Bhaji",
+   "collection": "desi-swaad",
+   "collectionName": "Desi Swaad",
+   "price": 5
+  },
+  "desi-swaad/vada-pav-painted": {
+   "title": "Vada Pav",
+   "collection": "desi-swaad",
+   "collectionName": "Desi Swaad",
+   "price": 5
+  },
+  "desi-swaad/idli-sambar-painted": {
+   "title": "Idli Sambar",
+   "collection": "desi-swaad",
+   "collectionName": "Desi Swaad",
+   "price": 5
+  },
+  "desi-swaad/rajma-chawal-painted": {
+   "title": "Rajma Chawal",
+   "collection": "desi-swaad",
+   "collectionName": "Desi Swaad",
+   "price": 5
+  },
+  "desi-swaad/dal-makhani-painted": {
+   "title": "Dal Makhani",
+   "collection": "desi-swaad",
+   "collectionName": "Desi Swaad",
+   "price": 5
+  },
+  "desi-swaad/palak-paneer-painted": {
+   "title": "Palak Paneer",
+   "collection": "desi-swaad",
+   "collectionName": "Desi Swaad",
+   "price": 5
+  },
+  "desi-swaad/aloo-paratha-painted": {
+   "title": "Aloo Paratha",
+   "collection": "desi-swaad",
+   "collectionName": "Desi Swaad",
+   "price": 5
+  },
+  "desi-swaad/tandoori-chicken-painted": {
+   "title": "Tandoori Chicken",
+   "collection": "desi-swaad",
+   "collectionName": "Desi Swaad",
+   "price": 5
+  },
+  "desi-swaad/rogan-josh-painted": {
+   "title": "Rogan Josh",
+   "collection": "desi-swaad",
+   "collectionName": "Desi Swaad",
+   "price": 5
+  },
+  "desi-swaad/dhokla-painted": {
+   "title": "Dhokla",
+   "collection": "desi-swaad",
+   "collectionName": "Desi Swaad",
+   "price": 5
+  },
+  "desi-swaad/bhel-puri-painted": {
+   "title": "Bhel Puri",
+   "collection": "desi-swaad",
+   "collectionName": "Desi Swaad",
+   "price": 5
+  },
+  "desi-swaad/pakora-painted": {
+   "title": "Pakora",
+   "collection": "desi-swaad",
+   "collectionName": "Desi Swaad",
+   "price": 5
+  },
+  "desi-swaad/malai-kofta-painted": {
+   "title": "Malai Kofta",
+   "collection": "desi-swaad",
+   "collectionName": "Desi Swaad",
+   "price": 5
+  },
+  "desi-swaad/thali-painted": {
+   "title": "Thali",
+   "collection": "desi-swaad",
+   "collectionName": "Desi Swaad",
+   "price": 5
+  },
+  "desi-swaad/khichdi-painted": {
+   "title": "Khichdi",
+   "collection": "desi-swaad",
+   "collectionName": "Desi Swaad",
+   "price": 5
+  },
+  "desi-swaad/upma-painted": {
+   "title": "Upma",
+   "collection": "desi-swaad",
+   "collectionName": "Desi Swaad",
+   "price": 5
+  },
+  "desi-swaad/poha-painted": {
+   "title": "Poha",
+   "collection": "desi-swaad",
+   "collectionName": "Desi Swaad",
+   "price": 5
+  },
+  "desi-swaad/gulab-jamun-painted": {
+   "title": "Gulab Jamun",
+   "collection": "desi-swaad",
+   "collectionName": "Desi Swaad",
+   "price": 5
+  },
+  "desi-swaad/rasgulla-painted": {
+   "title": "Rasgulla",
+   "collection": "desi-swaad",
+   "collectionName": "Desi Swaad",
+   "price": 5
+  },
+  "desi-swaad/kheer-painted": {
+   "title": "Kheer",
+   "collection": "desi-swaad",
+   "collectionName": "Desi Swaad",
+   "price": 5
+  },
+  "desi-swaad/gajar-halwa-painted": {
+   "title": "Gajar Halwa",
+   "collection": "desi-swaad",
+   "collectionName": "Desi Swaad",
+   "price": 5
+  },
+  "desi-swaad/barfi-painted": {
+   "title": "Barfi",
+   "collection": "desi-swaad",
+   "collectionName": "Desi Swaad",
+   "price": 5
+  },
+  "desi-swaad/ras-malai-painted": {
+   "title": "Ras Malai",
+   "collection": "desi-swaad",
+   "collectionName": "Desi Swaad",
+   "price": 5
+  },
+  "desi-swaad/mysore-pak-painted": {
+   "title": "Mysore Pak",
+   "collection": "desi-swaad",
+   "collectionName": "Desi Swaad",
+   "price": 5
+  },
+  "desi-swaad/lassi-painted": {
+   "title": "Lassi",
+   "collection": "desi-swaad",
+   "collectionName": "Desi Swaad",
+   "price": 5
+  },
+  "desi-swaad/meetha-paan-painted": {
+   "title": "Meetha Paan",
+   "collection": "desi-swaad",
+   "collectionName": "Desi Swaad",
+   "price": 5
+  },
+  "desi-swaad/aam-ras-painted": {
+   "title": "Aam Ras",
+   "collection": "desi-swaad",
+   "collectionName": "Desi Swaad",
    "price": 5
   },
   "korea/saranghae": {
@@ -39546,6 +40806,186 @@
    "collectionName": "Korea",
    "price": 5
   },
+  "hanguk-ui-mat/bulgogi-painted": {
+   "title": "Bulgogi",
+   "collection": "hanguk-ui-mat",
+   "collectionName": "Hanguk-ui Mat",
+   "price": 5
+  },
+  "hanguk-ui-mat/japchae-painted": {
+   "title": "Japchae",
+   "collection": "hanguk-ui-mat",
+   "collectionName": "Hanguk-ui Mat",
+   "price": 5
+  },
+  "hanguk-ui-mat/galbi-painted": {
+   "title": "Galbi",
+   "collection": "hanguk-ui-mat",
+   "collectionName": "Hanguk-ui Mat",
+   "price": 5
+  },
+  "hanguk-ui-mat/doenjang-jjigae-painted": {
+   "title": "Doenjang Jjigae",
+   "collection": "hanguk-ui-mat",
+   "collectionName": "Hanguk-ui Mat",
+   "price": 5
+  },
+  "hanguk-ui-mat/sundubu-jjigae-painted": {
+   "title": "Sundubu Jjigae",
+   "collection": "hanguk-ui-mat",
+   "collectionName": "Hanguk-ui Mat",
+   "price": 5
+  },
+  "hanguk-ui-mat/naengmyeon-painted": {
+   "title": "Naengmyeon",
+   "collection": "hanguk-ui-mat",
+   "collectionName": "Hanguk-ui Mat",
+   "price": 5
+  },
+  "hanguk-ui-mat/samgyetang-painted": {
+   "title": "Samgyetang",
+   "collection": "hanguk-ui-mat",
+   "collectionName": "Hanguk-ui Mat",
+   "price": 5
+  },
+  "hanguk-ui-mat/haemul-pajeon-painted": {
+   "title": "Haemul Pajeon",
+   "collection": "hanguk-ui-mat",
+   "collectionName": "Hanguk-ui Mat",
+   "price": 5
+  },
+  "hanguk-ui-mat/dakgalbi-painted": {
+   "title": "Dakgalbi",
+   "collection": "hanguk-ui-mat",
+   "collectionName": "Hanguk-ui Mat",
+   "price": 5
+  },
+  "hanguk-ui-mat/jjajangmyeon-painted": {
+   "title": "Jjajangmyeon",
+   "collection": "hanguk-ui-mat",
+   "collectionName": "Hanguk-ui Mat",
+   "price": 5
+  },
+  "hanguk-ui-mat/jjamppong-painted": {
+   "title": "Jjamppong",
+   "collection": "hanguk-ui-mat",
+   "collectionName": "Hanguk-ui Mat",
+   "price": 5
+  },
+  "hanguk-ui-mat/yangnyeom-chikin-painted": {
+   "title": "Yangnyeom Chikin",
+   "collection": "hanguk-ui-mat",
+   "collectionName": "Hanguk-ui Mat",
+   "price": 5
+  },
+  "hanguk-ui-mat/jokbal-painted": {
+   "title": "Jokbal",
+   "collection": "hanguk-ui-mat",
+   "collectionName": "Hanguk-ui Mat",
+   "price": 5
+  },
+  "hanguk-ui-mat/bossam-painted": {
+   "title": "Bossam",
+   "collection": "hanguk-ui-mat",
+   "collectionName": "Hanguk-ui Mat",
+   "price": 5
+  },
+  "hanguk-ui-mat/galbijjim-painted": {
+   "title": "Galbijjim",
+   "collection": "hanguk-ui-mat",
+   "collectionName": "Hanguk-ui Mat",
+   "price": 5
+  },
+  "hanguk-ui-mat/kimchi-bokkeumbap-painted": {
+   "title": "Kimchi Bokkeumbap",
+   "collection": "hanguk-ui-mat",
+   "collectionName": "Hanguk-ui Mat",
+   "price": 5
+  },
+  "hanguk-ui-mat/gyeran-mari-painted": {
+   "title": "Gyeran-mari",
+   "collection": "hanguk-ui-mat",
+   "collectionName": "Hanguk-ui Mat",
+   "price": 5
+  },
+  "hanguk-ui-mat/mandu-painted": {
+   "title": "Mandu",
+   "collection": "hanguk-ui-mat",
+   "collectionName": "Hanguk-ui Mat",
+   "price": 5
+  },
+  "hanguk-ui-mat/kalguksu-painted": {
+   "title": "Kalguksu",
+   "collection": "hanguk-ui-mat",
+   "collectionName": "Hanguk-ui Mat",
+   "price": 5
+  },
+  "hanguk-ui-mat/sundae-painted": {
+   "title": "Sundae",
+   "collection": "hanguk-ui-mat",
+   "collectionName": "Hanguk-ui Mat",
+   "price": 5
+  },
+  "hanguk-ui-mat/eomuk-painted": {
+   "title": "Eomuk",
+   "collection": "hanguk-ui-mat",
+   "collectionName": "Hanguk-ui Mat",
+   "price": 5
+  },
+  "hanguk-ui-mat/dakkochi-painted": {
+   "title": "Dakkochi",
+   "collection": "hanguk-ui-mat",
+   "collectionName": "Hanguk-ui Mat",
+   "price": 5
+  },
+  "hanguk-ui-mat/gamjatang-painted": {
+   "title": "Gamjatang",
+   "collection": "hanguk-ui-mat",
+   "collectionName": "Hanguk-ui Mat",
+   "price": 5
+  },
+  "hanguk-ui-mat/miyeokguk-painted": {
+   "title": "Miyeokguk",
+   "collection": "hanguk-ui-mat",
+   "collectionName": "Hanguk-ui Mat",
+   "price": 5
+  },
+  "hanguk-ui-mat/patbingsu-painted": {
+   "title": "Patbingsu",
+   "collection": "hanguk-ui-mat",
+   "collectionName": "Hanguk-ui Mat",
+   "price": 5
+  },
+  "hanguk-ui-mat/yakgwa-painted": {
+   "title": "Yakgwa",
+   "collection": "hanguk-ui-mat",
+   "collectionName": "Hanguk-ui Mat",
+   "price": 5
+  },
+  "hanguk-ui-mat/songpyeon-painted": {
+   "title": "Songpyeon",
+   "collection": "hanguk-ui-mat",
+   "collectionName": "Hanguk-ui Mat",
+   "price": 5
+  },
+  "hanguk-ui-mat/sikhye-painted": {
+   "title": "Sikhye",
+   "collection": "hanguk-ui-mat",
+   "collectionName": "Hanguk-ui Mat",
+   "price": 5
+  },
+  "hanguk-ui-mat/gyeranppang-painted": {
+   "title": "Gyeranppang",
+   "collection": "hanguk-ui-mat",
+   "collectionName": "Hanguk-ui Mat",
+   "price": 5
+  },
+  "hanguk-ui-mat/banchan-painted": {
+   "title": "Banchan",
+   "collection": "hanguk-ui-mat",
+   "collectionName": "Hanguk-ui Mat",
+   "price": 5
+  },
   "japan/kyoto": {
    "title": "Kyoto Classic",
    "collection": "japan",
@@ -41452,6 +42892,186 @@
    "title": "Omiyage · العربية",
    "collection": "japan",
    "collectionName": "Japan",
+   "price": 5
+  },
+  "nihon-no-aji/sushi-painted": {
+   "title": "Sushi",
+   "collection": "nihon-no-aji",
+   "collectionName": "Nihon no Aji",
+   "price": 5
+  },
+  "nihon-no-aji/tempura-painted": {
+   "title": "Tempura",
+   "collection": "nihon-no-aji",
+   "collectionName": "Nihon no Aji",
+   "price": 5
+  },
+  "nihon-no-aji/tonkatsu-painted": {
+   "title": "Tonkatsu",
+   "collection": "nihon-no-aji",
+   "collectionName": "Nihon no Aji",
+   "price": 5
+  },
+  "nihon-no-aji/okonomiyaki-painted": {
+   "title": "Okonomiyaki",
+   "collection": "nihon-no-aji",
+   "collectionName": "Nihon no Aji",
+   "price": 5
+  },
+  "nihon-no-aji/takoyaki-painted": {
+   "title": "Takoyaki",
+   "collection": "nihon-no-aji",
+   "collectionName": "Nihon no Aji",
+   "price": 5
+  },
+  "nihon-no-aji/gyoza-painted": {
+   "title": "Gyōza",
+   "collection": "nihon-no-aji",
+   "collectionName": "Nihon no Aji",
+   "price": 5
+  },
+  "nihon-no-aji/udon-painted": {
+   "title": "Udon",
+   "collection": "nihon-no-aji",
+   "collectionName": "Nihon no Aji",
+   "price": 5
+  },
+  "nihon-no-aji/soba-painted": {
+   "title": "Soba",
+   "collection": "nihon-no-aji",
+   "collectionName": "Nihon no Aji",
+   "price": 5
+  },
+  "nihon-no-aji/yakitori-painted": {
+   "title": "Yakitori",
+   "collection": "nihon-no-aji",
+   "collectionName": "Nihon no Aji",
+   "price": 5
+  },
+  "nihon-no-aji/kare-raisu-painted": {
+   "title": "Karē Raisu",
+   "collection": "nihon-no-aji",
+   "collectionName": "Nihon no Aji",
+   "price": 5
+  },
+  "nihon-no-aji/oyakodon-painted": {
+   "title": "Oyakodon",
+   "collection": "nihon-no-aji",
+   "collectionName": "Nihon no Aji",
+   "price": 5
+  },
+  "nihon-no-aji/gyudon-painted": {
+   "title": "Gyūdon",
+   "collection": "nihon-no-aji",
+   "collectionName": "Nihon no Aji",
+   "price": 5
+  },
+  "nihon-no-aji/katsu-sando-painted": {
+   "title": "Katsu Sando",
+   "collection": "nihon-no-aji",
+   "collectionName": "Nihon no Aji",
+   "price": 5
+  },
+  "nihon-no-aji/tamagoyaki-painted": {
+   "title": "Tamagoyaki",
+   "collection": "nihon-no-aji",
+   "collectionName": "Nihon no Aji",
+   "price": 5
+  },
+  "nihon-no-aji/miso-shiru-painted": {
+   "title": "Miso Shiru",
+   "collection": "nihon-no-aji",
+   "collectionName": "Nihon no Aji",
+   "price": 5
+  },
+  "nihon-no-aji/bento-painted": {
+   "title": "Bentō",
+   "collection": "nihon-no-aji",
+   "collectionName": "Nihon no Aji",
+   "price": 5
+  },
+  "nihon-no-aji/sukiyaki-painted": {
+   "title": "Sukiyaki",
+   "collection": "nihon-no-aji",
+   "collectionName": "Nihon no Aji",
+   "price": 5
+  },
+  "nihon-no-aji/shabu-shabu-painted": {
+   "title": "Shabu-shabu",
+   "collection": "nihon-no-aji",
+   "collectionName": "Nihon no Aji",
+   "price": 5
+  },
+  "nihon-no-aji/nikujaga-painted": {
+   "title": "Nikujaga",
+   "collection": "nihon-no-aji",
+   "collectionName": "Nihon no Aji",
+   "price": 5
+  },
+  "nihon-no-aji/kaisendon-painted": {
+   "title": "Kaisendon",
+   "collection": "nihon-no-aji",
+   "collectionName": "Nihon no Aji",
+   "price": 5
+  },
+  "nihon-no-aji/unadon-painted": {
+   "title": "Unadon",
+   "collection": "nihon-no-aji",
+   "collectionName": "Nihon no Aji",
+   "price": 5
+  },
+  "nihon-no-aji/edamame-painted": {
+   "title": "Edamame",
+   "collection": "nihon-no-aji",
+   "collectionName": "Nihon no Aji",
+   "price": 5
+  },
+  "nihon-no-aji/dorayaki-painted": {
+   "title": "Dorayaki",
+   "collection": "nihon-no-aji",
+   "collectionName": "Nihon no Aji",
+   "price": 5
+  },
+  "nihon-no-aji/taiyaki-painted": {
+   "title": "Taiyaki",
+   "collection": "nihon-no-aji",
+   "collectionName": "Nihon no Aji",
+   "price": 5
+  },
+  "nihon-no-aji/dango-painted": {
+   "title": "Dango",
+   "collection": "nihon-no-aji",
+   "collectionName": "Nihon no Aji",
+   "price": 5
+  },
+  "nihon-no-aji/daifuku-painted": {
+   "title": "Daifuku",
+   "collection": "nihon-no-aji",
+   "collectionName": "Nihon no Aji",
+   "price": 5
+  },
+  "nihon-no-aji/melon-pan-painted": {
+   "title": "Melon Pan",
+   "collection": "nihon-no-aji",
+   "collectionName": "Nihon no Aji",
+   "price": 5
+  },
+  "nihon-no-aji/purin-painted": {
+   "title": "Purin",
+   "collection": "nihon-no-aji",
+   "collectionName": "Nihon no Aji",
+   "price": 5
+  },
+  "nihon-no-aji/kakigori-painted": {
+   "title": "Kakigōri",
+   "collection": "nihon-no-aji",
+   "collectionName": "Nihon no Aji",
+   "price": 5
+  },
+  "nihon-no-aji/wagashi-painted": {
+   "title": "Wagashi",
+   "collection": "nihon-no-aji",
+   "collectionName": "Nihon no Aji",
    "price": 5
   },
   "brasil/calcadao-de-copacabana": {
@@ -43902,6 +45522,186 @@
    "collectionName": "Greece",
    "price": 5
   },
+  "gefseis-tis-elladas/moussaka-painted": {
+   "title": "Moussaka",
+   "collection": "gefseis-tis-elladas",
+   "collectionName": "Gefseis tis Elladas",
+   "price": 5
+  },
+  "gefseis-tis-elladas/pastitsio-painted": {
+   "title": "Pastitsio",
+   "collection": "gefseis-tis-elladas",
+   "collectionName": "Gefseis tis Elladas",
+   "price": 5
+  },
+  "gefseis-tis-elladas/gyros-painted": {
+   "title": "Gyros",
+   "collection": "gefseis-tis-elladas",
+   "collectionName": "Gefseis tis Elladas",
+   "price": 5
+  },
+  "gefseis-tis-elladas/dolmades-painted": {
+   "title": "Dolmades",
+   "collection": "gefseis-tis-elladas",
+   "collectionName": "Gefseis tis Elladas",
+   "price": 5
+  },
+  "gefseis-tis-elladas/tzatziki-painted": {
+   "title": "Tzatziki",
+   "collection": "gefseis-tis-elladas",
+   "collectionName": "Gefseis tis Elladas",
+   "price": 5
+  },
+  "gefseis-tis-elladas/gemista-painted": {
+   "title": "Gemista",
+   "collection": "gefseis-tis-elladas",
+   "collectionName": "Gefseis tis Elladas",
+   "price": 5
+  },
+  "gefseis-tis-elladas/keftedes-painted": {
+   "title": "Keftedes",
+   "collection": "gefseis-tis-elladas",
+   "collectionName": "Gefseis tis Elladas",
+   "price": 5
+  },
+  "gefseis-tis-elladas/kleftiko-painted": {
+   "title": "Kleftiko",
+   "collection": "gefseis-tis-elladas",
+   "collectionName": "Gefseis tis Elladas",
+   "price": 5
+  },
+  "gefseis-tis-elladas/stifado-painted": {
+   "title": "Stifado",
+   "collection": "gefseis-tis-elladas",
+   "collectionName": "Gefseis tis Elladas",
+   "price": 5
+  },
+  "gefseis-tis-elladas/fasolada-painted": {
+   "title": "Fasolada",
+   "collection": "gefseis-tis-elladas",
+   "collectionName": "Gefseis tis Elladas",
+   "price": 5
+  },
+  "gefseis-tis-elladas/gigantes-painted": {
+   "title": "Gigantes",
+   "collection": "gefseis-tis-elladas",
+   "collectionName": "Gefseis tis Elladas",
+   "price": 5
+  },
+  "gefseis-tis-elladas/saganaki-painted": {
+   "title": "Saganaki",
+   "collection": "gefseis-tis-elladas",
+   "collectionName": "Gefseis tis Elladas",
+   "price": 5
+  },
+  "gefseis-tis-elladas/tiropita-painted": {
+   "title": "Tiropita",
+   "collection": "gefseis-tis-elladas",
+   "collectionName": "Gefseis tis Elladas",
+   "price": 5
+  },
+  "gefseis-tis-elladas/bougatsa-painted": {
+   "title": "Bougatsa",
+   "collection": "gefseis-tis-elladas",
+   "collectionName": "Gefseis tis Elladas",
+   "price": 5
+  },
+  "gefseis-tis-elladas/koulouri-painted": {
+   "title": "Koulouri",
+   "collection": "gefseis-tis-elladas",
+   "collectionName": "Gefseis tis Elladas",
+   "price": 5
+  },
+  "gefseis-tis-elladas/kalamarakia-painted": {
+   "title": "Kalamarakia",
+   "collection": "gefseis-tis-elladas",
+   "collectionName": "Gefseis tis Elladas",
+   "price": 5
+  },
+  "gefseis-tis-elladas/htapodi-sti-schara-painted": {
+   "title": "Htapodi sti Schara",
+   "collection": "gefseis-tis-elladas",
+   "collectionName": "Gefseis tis Elladas",
+   "price": 5
+  },
+  "gefseis-tis-elladas/fava-painted": {
+   "title": "Fava",
+   "collection": "gefseis-tis-elladas",
+   "collectionName": "Gefseis tis Elladas",
+   "price": 5
+  },
+  "gefseis-tis-elladas/taramosalata-painted": {
+   "title": "Taramosalata",
+   "collection": "gefseis-tis-elladas",
+   "collectionName": "Gefseis tis Elladas",
+   "price": 5
+  },
+  "gefseis-tis-elladas/horta-painted": {
+   "title": "Horta",
+   "collection": "gefseis-tis-elladas",
+   "collectionName": "Gefseis tis Elladas",
+   "price": 5
+  },
+  "gefseis-tis-elladas/kolokithokeftedes-painted": {
+   "title": "Kolokithokeftedes",
+   "collection": "gefseis-tis-elladas",
+   "collectionName": "Gefseis tis Elladas",
+   "price": 5
+  },
+  "gefseis-tis-elladas/briam-painted": {
+   "title": "Briam",
+   "collection": "gefseis-tis-elladas",
+   "collectionName": "Gefseis tis Elladas",
+   "price": 5
+  },
+  "gefseis-tis-elladas/paidakia-painted": {
+   "title": "Paidakia",
+   "collection": "gefseis-tis-elladas",
+   "collectionName": "Gefseis tis Elladas",
+   "price": 5
+  },
+  "gefseis-tis-elladas/galaktoboureko-painted": {
+   "title": "Galaktoboureko",
+   "collection": "gefseis-tis-elladas",
+   "collectionName": "Gefseis tis Elladas",
+   "price": 5
+  },
+  "gefseis-tis-elladas/baklavas-painted": {
+   "title": "Baklavas",
+   "collection": "gefseis-tis-elladas",
+   "collectionName": "Gefseis tis Elladas",
+   "price": 5
+  },
+  "gefseis-tis-elladas/kourabiedes-painted": {
+   "title": "Kourabiedes",
+   "collection": "gefseis-tis-elladas",
+   "collectionName": "Gefseis tis Elladas",
+   "price": 5
+  },
+  "gefseis-tis-elladas/melomakarona-painted": {
+   "title": "Melomakarona",
+   "collection": "gefseis-tis-elladas",
+   "collectionName": "Gefseis tis Elladas",
+   "price": 5
+  },
+  "gefseis-tis-elladas/tsoureki-painted": {
+   "title": "Tsoureki",
+   "collection": "gefseis-tis-elladas",
+   "collectionName": "Gefseis tis Elladas",
+   "price": 5
+  },
+  "gefseis-tis-elladas/portokalopita-painted": {
+   "title": "Portokalopita",
+   "collection": "gefseis-tis-elladas",
+   "collectionName": "Gefseis tis Elladas",
+   "price": 5
+  },
+  "gefseis-tis-elladas/yiaourti-me-meli-painted": {
+   "title": "Yiaourti me Meli",
+   "collection": "gefseis-tis-elladas",
+   "collectionName": "Gefseis tis Elladas",
+   "price": 5
+  },
   "france/la-baguette": {
    "title": "La Baguette",
    "collection": "france",
@@ -44146,6 +45946,186 @@
    "title": "Papi",
    "collection": "france",
    "collectionName": "France",
+   "price": 5
+  },
+  "saveurs-de-france/croissant-painted": {
+   "title": "Croissant",
+   "collection": "saveurs-de-france",
+   "collectionName": "Saveurs de France",
+   "price": 5
+  },
+  "saveurs-de-france/pain-au-chocolat-painted": {
+   "title": "Pain au Chocolat",
+   "collection": "saveurs-de-france",
+   "collectionName": "Saveurs de France",
+   "price": 5
+  },
+  "saveurs-de-france/croque-monsieur-painted": {
+   "title": "Croque-Monsieur",
+   "collection": "saveurs-de-france",
+   "collectionName": "Saveurs de France",
+   "price": 5
+  },
+  "saveurs-de-france/quiche-lorraine-painted": {
+   "title": "Quiche Lorraine",
+   "collection": "saveurs-de-france",
+   "collectionName": "Saveurs de France",
+   "price": 5
+  },
+  "saveurs-de-france/ratatouille-painted": {
+   "title": "Ratatouille",
+   "collection": "saveurs-de-france",
+   "collectionName": "Saveurs de France",
+   "price": 5
+  },
+  "saveurs-de-france/buf-bourguignon-painted": {
+   "title": "Bœuf Bourguignon",
+   "collection": "saveurs-de-france",
+   "collectionName": "Saveurs de France",
+   "price": 5
+  },
+  "saveurs-de-france/coq-au-vin-painted": {
+   "title": "Coq au Vin",
+   "collection": "saveurs-de-france",
+   "collectionName": "Saveurs de France",
+   "price": 5
+  },
+  "saveurs-de-france/bouillabaisse-painted": {
+   "title": "Bouillabaisse",
+   "collection": "saveurs-de-france",
+   "collectionName": "Saveurs de France",
+   "price": 5
+  },
+  "saveurs-de-france/soupe-a-loignon-painted": {
+   "title": "Soupe à l'Oignon",
+   "collection": "saveurs-de-france",
+   "collectionName": "Saveurs de France",
+   "price": 5
+  },
+  "saveurs-de-france/cassoulet-painted": {
+   "title": "Cassoulet",
+   "collection": "saveurs-de-france",
+   "collectionName": "Saveurs de France",
+   "price": 5
+  },
+  "saveurs-de-france/tartiflette-painted": {
+   "title": "Tartiflette",
+   "collection": "saveurs-de-france",
+   "collectionName": "Saveurs de France",
+   "price": 5
+  },
+  "saveurs-de-france/raclette-painted": {
+   "title": "Raclette",
+   "collection": "saveurs-de-france",
+   "collectionName": "Saveurs de France",
+   "price": 5
+  },
+  "saveurs-de-france/steak-frites-painted": {
+   "title": "Steak Frites",
+   "collection": "saveurs-de-france",
+   "collectionName": "Saveurs de France",
+   "price": 5
+  },
+  "saveurs-de-france/moules-frites-painted": {
+   "title": "Moules-Frites",
+   "collection": "saveurs-de-france",
+   "collectionName": "Saveurs de France",
+   "price": 5
+  },
+  "saveurs-de-france/salade-nicoise-painted": {
+   "title": "Salade Niçoise",
+   "collection": "saveurs-de-france",
+   "collectionName": "Saveurs de France",
+   "price": 5
+  },
+  "saveurs-de-france/gratin-dauphinois-painted": {
+   "title": "Gratin Dauphinois",
+   "collection": "saveurs-de-france",
+   "collectionName": "Saveurs de France",
+   "price": 5
+  },
+  "saveurs-de-france/escargots-painted": {
+   "title": "Escargots",
+   "collection": "saveurs-de-france",
+   "collectionName": "Saveurs de France",
+   "price": 5
+  },
+  "saveurs-de-france/blanquette-de-veau-painted": {
+   "title": "Blanquette de Veau",
+   "collection": "saveurs-de-france",
+   "collectionName": "Saveurs de France",
+   "price": 5
+  },
+  "saveurs-de-france/galette-bretonne-painted": {
+   "title": "Galette Bretonne",
+   "collection": "saveurs-de-france",
+   "collectionName": "Saveurs de France",
+   "price": 5
+  },
+  "saveurs-de-france/tarte-tatin-painted": {
+   "title": "Tarte Tatin",
+   "collection": "saveurs-de-france",
+   "collectionName": "Saveurs de France",
+   "price": 5
+  },
+  "saveurs-de-france/creme-brulee-painted": {
+   "title": "Crème Brûlée",
+   "collection": "saveurs-de-france",
+   "collectionName": "Saveurs de France",
+   "price": 5
+  },
+  "saveurs-de-france/eclair-painted": {
+   "title": "Éclair",
+   "collection": "saveurs-de-france",
+   "collectionName": "Saveurs de France",
+   "price": 5
+  },
+  "saveurs-de-france/mille-feuille-painted": {
+   "title": "Mille-Feuille",
+   "collection": "saveurs-de-france",
+   "collectionName": "Saveurs de France",
+   "price": 5
+  },
+  "saveurs-de-france/paris-brest-painted": {
+   "title": "Paris-Brest",
+   "collection": "saveurs-de-france",
+   "collectionName": "Saveurs de France",
+   "price": 5
+  },
+  "saveurs-de-france/canele-painted": {
+   "title": "Canelé",
+   "collection": "saveurs-de-france",
+   "collectionName": "Saveurs de France",
+   "price": 5
+  },
+  "saveurs-de-france/clafoutis-painted": {
+   "title": "Clafoutis",
+   "collection": "saveurs-de-france",
+   "collectionName": "Saveurs de France",
+   "price": 5
+  },
+  "saveurs-de-france/profiteroles-painted": {
+   "title": "Profiteroles",
+   "collection": "saveurs-de-france",
+   "collectionName": "Saveurs de France",
+   "price": 5
+  },
+  "saveurs-de-france/mousse-au-chocolat-painted": {
+   "title": "Mousse au Chocolat",
+   "collection": "saveurs-de-france",
+   "collectionName": "Saveurs de France",
+   "price": 5
+  },
+  "saveurs-de-france/kouign-amann-painted": {
+   "title": "Kouign-Amann",
+   "collection": "saveurs-de-france",
+   "collectionName": "Saveurs de France",
+   "price": 5
+  },
+  "saveurs-de-france/chouquettes-painted": {
+   "title": "Chouquettes",
+   "collection": "saveurs-de-france",
+   "collectionName": "Saveurs de France",
    "price": 5
   },
   "great-masters/water-lilies-painted": {

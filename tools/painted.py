@@ -483,6 +483,64 @@ FLAVORS = {
         "14 Baião de Dois; 15 Feijão Tropeiro; 16 Bobó; 17 Escondidinho; 18 Galinhada; 19 Tacacá; 20 Frango com Quiabo; "
         "21 Brigadeiro; 22 Pudim; 23 Bolo de Cenoura; 24 Beijinho; 25 Quindim; 26 Paçoca; 27 Cocada; 28 Bolo de Rolo; "
         "29 Açaí; 30 Pamonha"),
+    # 12 Dec 2026 (Thiago): the same for every Heritage country, the dish in its own language; ChatGPT-Sabores painted
+    # the art (SXX-NN-arte.png) and Claude set the name, the line in English and the flower like Sabores do Brasil
+    "sabores-de-mexico": _items("SMX", "01 Mole Poblano; 02 Chiles en Nogada; 03 Pozole; 04 Tamales; 05 Enchiladas; 06 Chilaquiles; 07 Tlayudas; "
+        "08 Sopes; 09 Gorditas; 10 Quesadillas; 11 Huevos Rancheros; 12 Cochinita Pibil; 13 Birria; 14 Tostadas; "
+        "15 Guacamole; 16 Esquites; 17 Carnitas; 18 Aguachile; 19 Tacos de Canasta; 20 Menudo; 21 Churros; "
+        "22 Conchas; 23 Flan; 24 Arroz con Leche; 25 Pastel Tres Leches; 26 Pan de Muerto; 27 Horchata; "
+        "28 Agua de Jamaica; 29 Champurrado; 30 Paletas"),
+    "sapori-d-italia": _items("SIT", "01 Lasagne; 02 Risotto alla Milanese; 03 Carbonara; 04 Cacio e Pepe; 05 Amatriciana; "
+        "06 Pesto alla Genovese; 07 Ossobuco; 08 Arancini; 09 Focaccia; 10 Bruschetta; 11 Parmigiana; 12 Gnocchi; "
+        "13 Tortellini in Brodo; 14 Ravioli; 15 Polenta; 16 Saltimbocca; 17 Vitello Tonnato; "
+        "18 Bistecca alla Fiorentina; 19 Supplì; 20 Panzanella; 21 Minestrone; 22 Panettone; 23 Panna Cotta; "
+        "24 Sfogliatella; 25 Cantucci; 26 Zeppole; 27 Affogato; 28 Granita; 29 Torta della Nonna; 30 Bombolone"),
+    "sabores-de-puerto-rico": _items("SPR", "01 Lechón Asado; 02 Pernil; 03 Alcapurrias; 04 Bacalaítos; 05 Pastelillos; 06 Empanadillas; "
+        "07 Arroz Mamposteao; 08 Asopao; 09 Sancocho; 10 Pastelón; 11 Tripleta; 12 Jibarito; 13 Carne Guisada; "
+        "14 Pollo Guisado; 15 Habichuelas Guisadas; 16 Arroz con Pollo; 17 Mallorcas; 18 Pan Sobao; "
+        "19 Flan de Queso; 20 Arroz con Dulce; 21 Majarete; 22 Polvorones; 23 Besitos de Coco; 24 Limber; "
+        "25 Morcilla; 26 Serenata de Bacalao; 27 Guineítos en Escabeche; 28 Yuca con Mojo; 29 Maví; 30 Sorullitos"),
+    "lasang-pinoy": _items("SPH", "01 Kare-Kare; 02 Sisig; 03 Bulalo; 04 Tinola; 05 Arroz Caldo; 06 Champorado; 07 Bicol Express; "
+        "08 Dinuguan; 09 Chicken Inasal; 10 Tapsilog; 11 Longganisa; 12 Tocino; 13 Bistek Tagalog; 14 Kaldereta; "
+        "15 Mechado; 16 Pinakbet; 17 Laing; 18 Embutido; 19 Puto; 20 Bibingka; 21 Puto Bumbong; 22 Leche Flan; "
+        "23 Turon; 24 Biko; 25 Ensaymada; 26 Pandesal; 27 Buko Pie; 28 Polvoron; 29 Sorbetes; "
+        "30 Ginataang Bilo-Bilo"),
+    "desi-swaad": _items("SIN", "01 Butter Chicken; 02 Chole Bhature; 03 Pani Puri; 04 Pav Bhaji; 05 Vada Pav; 06 Idli Sambar; "
+        "07 Rajma Chawal; 08 Dal Makhani; 09 Palak Paneer; 10 Aloo Paratha; 11 Tandoori Chicken; 12 Rogan Josh; "
+        "13 Dhokla; 14 Bhel Puri; 15 Pakora; 16 Malai Kofta; 17 Thali; 18 Khichdi; 19 Upma; 20 Poha; "
+        "21 Gulab Jamun; 22 Rasgulla; 23 Kheer; 24 Gajar Halwa; 25 Barfi; 26 Ras Malai; 27 Mysore Pak; 28 Lassi; "
+        "29 Meetha Paan; 30 Aam Ras"),
+    "hanguk-ui-mat": _items("SKR", "01 Bulgogi; 02 Japchae; 03 Galbi; 04 Doenjang Jjigae; 05 Sundubu Jjigae; 06 Naengmyeon; 07 Samgyetang; "
+        "08 Haemul Pajeon; 09 Dakgalbi; 10 Jjajangmyeon; 11 Jjamppong; 12 Yangnyeom Chikin; 13 Jokbal; 14 Bossam; "
+        "15 Galbijjim; 16 Kimchi Bokkeumbap; 17 Gyeran-mari; 18 Mandu; 19 Kalguksu; 20 Sundae; 21 Eomuk; "
+        "22 Dakkochi; 23 Gamjatang; 24 Miyeokguk; 25 Patbingsu; 26 Yakgwa; 27 Songpyeon; 28 Sikhye; 29 Gyeranppang; "
+        "30 Banchan"),
+    "nihon-no-aji": _items("SJP", "01 Sushi; 02 Tempura; 03 Tonkatsu; 04 Okonomiyaki; 05 Takoyaki; 06 Gyōza; 07 Udon; 08 Soba; 09 Yakitori; "
+        "10 Karē Raisu; 11 Oyakodon; 12 Gyūdon; 13 Katsu Sando; 14 Tamagoyaki; 15 Miso Shiru; 16 Bentō; "
+        "17 Sukiyaki; 18 Shabu-shabu; 19 Nikujaga; 20 Kaisendon; 21 Unadon; 22 Edamame; 23 Dorayaki; 24 Taiyaki; "
+        "25 Dango; 26 Daifuku; 27 Melon Pan; 28 Purin; 29 Kakigōri; 30 Wagashi"),
+    "saveurs-de-france": _items("SFR", "01 Croissant; 02 Pain au Chocolat; 03 Croque-Monsieur; 04 Quiche Lorraine; 05 Ratatouille; "
+        "06 Bœuf Bourguignon; 07 Coq au Vin; 08 Bouillabaisse; 09 Soupe à l'Oignon; 10 Cassoulet; 11 Tartiflette; "
+        "12 Raclette; 13 Steak Frites; 14 Moules-Frites; 15 Salade Niçoise; 16 Gratin Dauphinois; 17 Escargots; "
+        "18 Blanquette de Veau; 19 Galette Bretonne; 20 Tarte Tatin; 21 Crème Brûlée; 22 Éclair; 23 Mille-Feuille; "
+        "24 Paris-Brest; 25 Canelé; 26 Clafoutis; 27 Profiteroles; 28 Mousse au Chocolat; 29 Kouign-Amann; "
+        "30 Chouquettes"),
+    "gefseis-tis-elladas": _items("SGR", "01 Moussaka; 02 Pastitsio; 03 Gyros; 04 Dolmades; 05 Tzatziki; 06 Gemista; 07 Keftedes; 08 Kleftiko; "
+        "09 Stifado; 10 Fasolada; 11 Gigantes; 12 Saganaki; 13 Tiropita; 14 Bougatsa; 15 Koulouri; 16 Kalamarakia; "
+        "17 Htapodi sti Schara; 18 Fava; 19 Taramosalata; 20 Horta; 21 Kolokithokeftedes; 22 Briam; 23 Paidakia; "
+        "24 Galaktoboureko; 25 Baklavas; 26 Kourabiedes; 27 Melomakarona; 28 Tsoureki; 29 Portokalopita; "
+        "30 Yiaourti me Meli"),
+    "blas-na-heireann": _items("SIE", "01 Irish Stew; 02 Colcannon; 03 Boxty; 04 Dublin Coddle; 05 Soda Bread; 06 Barmbrack; 07 Shepherd's Pie; "
+        "08 Bacon and Cabbage; 09 Champ; 10 Seafood Chowder; 11 Fish and Chips; 12 Smoked Salmon; "
+        "13 Galway Oysters; 14 Black Pudding; 15 Potato Farls; 16 Scones with Jam; 17 Apple Tart; 18 Porridge; "
+        "19 Crubeens; 20 Beef and Stout Pie; 21 Spice Bag; 22 Chicken Fillet Roll; 23 Crisp Sandwich; "
+        "24 Rhubarb Crumble; 25 Irish Coffee; 26 Bread and Butter Pudding; 27 Christmas Cake; 28 Gur Cake; "
+        "29 Yellowman; 30 Dublin Bay Prawns"),
+    "american-flavors": _items("SUS", "01 Apple Pie; 02 Mac and Cheese; 03 Buffalo Wings; 04 Clam Chowder; 05 Lobster Roll; 06 BBQ Brisket; "
+        "07 Pulled Pork; 08 Fried Chicken; 09 Biscuits and Gravy; 10 Shrimp and Grits; 11 Gumbo; 12 Jambalaya; "
+        "13 Cornbread; 14 Deep-Dish Pizza; 15 Philly Cheesesteak; 16 Hot Dog; 17 Cheeseburger; 18 Chili; "
+        "19 Pancakes; 20 Pecan Pie; 21 Key Lime Pie; 22 Peach Cobbler; 23 S'mores; 24 Chocolate Chip Cookies; "
+        "25 Banana Split; 26 Beignets; 27 Sweet Tea; 28 Lemonade; 29 Thanksgiving Turkey; 30 Corn Dog"),
 }
 NEW.update(ART)
 NEW.update(HERITAGE)
