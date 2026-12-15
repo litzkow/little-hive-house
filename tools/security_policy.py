@@ -138,7 +138,7 @@ sec(10, "Logging and monitoring", None, [
     "data into logs.",
     "Every use of an owner function in Hive Admin, allowed or refused, is recorded: who, what, which order, when, the result and the "
     "network it came from. The records can't be changed or deleted from the app. They hold no customer data.",
-    "Access records and server logs are kept for at least 12 months (400 days).",
+    "Access records are kept for at least 12 months (400 days).",
     "Every 14 days the system sums up the access records (people, refused attempts, shipping labels opened, refunds, deletions, new "
     "networks) and notifies the owners, who review it and sign it off in Hive Admin; it keeps reminding them until they do. The owners "
     "are also alerted to backend errors.",
