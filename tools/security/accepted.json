@@ -1,1 +1,122 @@
-[]
+[
+ {
+  "id": "codeql:js/insecure-temporary-file:tools/maint/amazon-probe.js",
+  "why": "Roda só na máquina temporária do GitHub, usada uma vez e apagada: ninguém mais entra nela.",
+  "until": "2027-06-15",
+  "checked": "2026-12-15"
+ },
+ {
+  "id": "codeql:js/insecure-temporary-file:tools/maint/batch-check.js",
+  "why": "Roda só na máquina temporária do GitHub, usada uma vez e apagada: ninguém mais entra nela.",
+  "until": "2027-06-15",
+  "checked": "2026-12-15"
+ },
+ {
+  "id": "codeql:js/insecure-temporary-file:tools/maint/content-owner.js",
+  "why": "Roda só na máquina temporária do GitHub, usada uma vez e apagada: ninguém mais entra nela.",
+  "until": "2027-06-15",
+  "checked": "2026-12-15"
+ },
+ {
+  "id": "codeql:js/insecure-temporary-file:tools/maint/gift-sheet-test.js",
+  "why": "Roda só na máquina temporária do GitHub, usada uma vez e apagada: ninguém mais entra nela.",
+  "until": "2027-06-15",
+  "checked": "2026-12-15"
+ },
+ {
+  "id": "codeql:js/insecure-temporary-file:tools/maint/import-content.js",
+  "why": "Roda só na máquina temporária do GitHub, usada uma vez e apagada: ninguém mais entra nela.",
+  "until": "2027-06-15",
+  "checked": "2026-12-15"
+ },
+ {
+  "id": "codeql:js/insecure-temporary-file:tools/maint/printsheet-smoke.js",
+  "why": "Roda só na máquina temporária do GitHub, usada uma vez e apagada: ninguém mais entra nela.",
+  "until": "2027-06-15",
+  "checked": "2026-12-15"
+ },
+ {
+  "id": "codeql:js/insecure-temporary-file:tools/maint/reprint.js",
+  "why": "Roda só na máquina temporária do GitHub, usada uma vez e apagada: ninguém mais entra nela.",
+  "until": "2027-06-15",
+  "checked": "2026-12-15"
+ },
+ {
+  "id": "codeql:js/insecure-temporary-file:tools/maint/stock-photos.js",
+  "why": "Roda só na máquina temporária do GitHub, usada uma vez e apagada: ninguém mais entra nela.",
+  "until": "2027-06-15",
+  "checked": "2026-12-15"
+ },
+ {
+  "id": "codeql:js/file-system-race:tools/maint/printsheet-smoke.js",
+  "why": "Roda só na máquina temporária do GitHub, usada uma vez e apagada: ninguém mais entra nela.",
+  "until": "2027-06-15",
+  "checked": "2026-12-15"
+ },
+ {
+  "id": "codeql:js/insecure-temporary-file:functions/printsheet.js",
+  "why": "A pasta agora é criada com nome único (mkdtemp); o servidor do Google é só da loja.",
+  "until": "2027-06-15",
+  "checked": "2026-12-15"
+ },
+ {
+  "id": "codeql:js/clear-text-logging:tools/maint/stock-photos.js",
+  "why": "A chave é trocada por *** e o endereço não é mais mostrado (15 dez 2026).",
+  "until": "2027-06-15",
+  "checked": "2026-12-15"
+ },
+ {
+  "id": "codeql:js/regex/missing-regexp-anchor:tools/maint/check-shippo.js",
+  "why": "Só confere se colaram um link no lugar da chave. Não libera acesso a nada.",
+  "until": "2027-06-15",
+  "checked": "2026-12-15"
+ },
+ {
+  "id": "codeql:js/unvalidated-dynamic-method-call:admin/admin.js",
+  "why": "Só abre telas que existem na lista do painel (hasOwnProperty, 15 dez 2026).",
+  "until": "2027-06-15",
+  "checked": "2026-12-15"
+ },
+ {
+  "id": "codeql:js/remote-property-injection:assets/designer.js",
+  "why": "O texto vem de arquivos da própria loja, publicados por nós, e não do que um visitante digita.",
+  "until": "2027-06-15",
+  "checked": "2026-12-15"
+ },
+ {
+  "id": "codeql:js/xss:assets/studio.js",
+  "why": "O texto vem de arquivos da própria loja, publicados por nós, e não do que um visitante digita.",
+  "until": "2027-06-15",
+  "checked": "2026-12-15"
+ },
+ {
+  "id": "codeql:js/xss-through-dom:assets/studio.js",
+  "why": "O texto vem de arquivos da própria loja, publicados por nós, e não do que um visitante digita.",
+  "until": "2027-06-15",
+  "checked": "2026-12-15"
+ },
+ {
+  "id": "codeql:js/xss-through-dom:assets/site.js",
+  "why": "O texto vem de arquivos da própria loja, publicados por nós, e não do que um visitante digita.",
+  "until": "2027-06-15",
+  "checked": "2026-12-15"
+ },
+ {
+  "id": "codeql:js/xss-through-dom:admin/admin-content.js",
+  "why": "O endereço é criado pelo próprio navegador (createObjectURL) para uma foto que a pessoa acabou de escolher no aparelho dela.",
+  "until": "2027-06-15",
+  "checked": "2026-12-15"
+ },
+ {
+  "id": "codeql:js/xss-through-dom:assets/orders.js",
+  "why": "O endereço é criado pelo próprio navegador (createObjectURL) para uma foto que a pessoa acabou de escolher no aparelho dela.",
+  "until": "2027-06-15",
+  "checked": "2026-12-15"
+ },
+ {
+  "id": "codeql:js/xss-through-dom:assets/favorites.js",
+  "why": "Só aceita designs que existem no catálogo da loja (if (!D[id]) return), antes de montar o endereço.",
+  "until": "2027-06-15",
+  "checked": "2026-12-15"
+ }
+]

@@ -64,7 +64,7 @@
     var open = d.reviews.filter(function (r) { return r.status === 'open'; }), done = d.reviews.filter(function (r) { return r.status !== 'open'; });
     var top = open.length ? open.map(openReview).join('')
       : '<section class="card"><h2>' + T('Nothing to review', 'Nada para revisar') + '</h2><p class="small muted">' +
-        (d.nextReview ? T('Next summary: ', 'Próximo resumo: ') + esc(day(d.nextReview)) + '. ' : T('The first summary comes tomorrow morning. ', 'O primeiro resumo sai amanhã de manhã. ')) +
+        (d.nextReview ? T('Next summary: ', 'Próximo resumo: ') + esc(day(d.nextReview)).replace(/\.$/, '') + '. ' : T('The first summary comes tomorrow morning. ', 'O primeiro resumo sai amanhã de manhã. ')) +
         T('You get a notification.', 'Vocês recebem um aviso no celular.') + '</p></section>';
     var scans = '<section class="card gap-top"><h2>' + T('Automatic checks', 'Checagens automáticas') + '</h2>' +
       '<p class="small muted">' + T('Critical problems must be fixed in 7 days, high ones in 30.', 'Falha crítica precisa ser corrigida em 7 dias, e alta em 30.') + '</p><ul class="sp-buys sec-scans">' + d.scans.map(scanRow).join('') + '</ul></section>';

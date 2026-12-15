@@ -322,7 +322,7 @@ function ensureFontconfig() {
   if (fontconfigReady) return;
   fontconfigReady = true;
   try {
-    const dir = path.join(os.tmpdir(), "lhh-fontconfig");
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), "lhh-fontconfig-"));   // its own folder, nobody can prepare it before
     fs.mkdirSync(path.join(dir, "cache"), { recursive: true });
     const tpl = fs.readFileSync(path.join(FM.FONTS_DIR, "fonts.conf"), "utf8");
     const conf = tpl.replace("@FONTS_DIR@", FM.FONTS_DIR).replace("@CACHE_DIR@", path.join(dir, "cache"));

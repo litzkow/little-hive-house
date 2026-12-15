@@ -10,7 +10,7 @@ const KEY = process.env.PEXELS_API_KEY || "";
 const PIX = process.env.PIXABAY_API_KEY || "";
 const UA = { "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/124 Safari/537.36", Accept: "application/json" };
 const credits = [];
-async function json(u) { const r = await fetch(u, { headers: UA }); if (!r.ok) throw new Error(r.status + " " + u); return r.json(); }
+async function json(u) { const r = await fetch(u, { headers: UA }); if (!r.ok) throw new Error(`${r.status} ${new URL(u).hostname}`); return r.json(); }
 async function save(file, url) {
   const r = await fetch(url, { headers: { "User-Agent": UA["User-Agent"] } });
   if (!r.ok) throw new Error(r.status);
@@ -41,7 +41,7 @@ async function save(file, url) {
           credits.push({ dir, file: id + ".jpg", source: "Pixabay", license: "Pixabay Content License", by: p.user, link: p.pageURL, alt: p.tags });
           got++;
         }
-      } catch (e) { console.log(`::warning::Pixabay ${q}: ${e.message}`); }
+      } catch (e) { console.log(`::warning::Pixabay ${q}: ${String(e.message).split(PIX).join("***")}`); }
       if (got >= PER) { console.log(`::notice::${dir}: ${got} fotos (pixabay)`); continue; }
     }
     /* a search, with the Pexels key (secret PEXELS_API_KEY) */

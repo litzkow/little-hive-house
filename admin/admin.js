@@ -650,7 +650,7 @@
     if (!S.shellReady) return;
     charts = [];
     var r = parseHash();
-    var v = VIEWS[r.view] ? r.view : 'home';
+    var v = Object.prototype.hasOwnProperty.call(VIEWS, r.view) ? r.view : 'home';
     $$('[data-nav]').forEach(function (a) {
       var k = a.getAttribute('data-nav');
       if (k === v || (v === 'order' && k === 'orders')) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');

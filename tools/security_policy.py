@@ -2,7 +2,9 @@
 
 v1.0 (17 Nov 2026) was written for the TikTok Shop review. v1.1 (6 Dec 2026) adds Amazon (the Direct-to-Consumer
 Shipping request: label images, security@amazon.com within 24 hours), the password rules, test data, a named
-incident lead and a review every 6 months. Edit the text here and run: python3 tools/security_policy.py"""
+incident lead and a review every 6 months. v1.2 (15 Dec 2026): scans before every release and twice a month, 13 months of
+access records reviewed every 2 weeks, deadlines to fix; and the source repository described as it is (public code, no
+secrets or customer data in it). Update EFFECTIVE the day it is published. Edit the text here and run: python3 tools/security_policy.py"""
 import pathlib
 
 from reportlab.lib.colors import HexColor
@@ -20,7 +22,7 @@ pdfmetrics.registerFont(TTFont("Serif", str(FONTS / "DMSerifDisplay-Regular.ttf"
 pdfmetrics.registerFont(TTFont("Caps", str(FONTS / "JosefinSans-Bold.ttf")))
 
 INK, SOFT, HONEY = HexColor("#2B2118"), HexColor("#6A5845"), HexColor("#E39B14")
-VERSION, EFFECTIVE, NEXT = "1.1", "December 6, 2026", "June 2027"
+VERSION, EFFECTIVE, NEXT = "1.2", "December 15, 2026", "June 2027"
 
 title = ParagraphStyle("t", fontName="Serif", fontSize=24, leading=28, textColor=INK)
 sub = ParagraphStyle("s", fontName="Jost", fontSize=8.5, leading=12, textColor=SOFT)
@@ -110,8 +112,12 @@ sec(6, "Data retention and deletion", None, [
     "destroyed when no longer needed.",
 ])
 sec(7, "Secure development and change management", None, [
-    "All code and configuration live in a private-access source repository with full change history. Only the owner can approve "
-    "changes and deploy them.",
+    "All code and configuration live in a GitHub repository with full change history. The code is publicly readable and holds no "
+    "secrets and no customer data (GitHub secret scanning with push protection is on); only the owners can change it and deploy it.",
+    "Before every release the code is scanned for vulnerabilities (CodeQL and Semgrep, covering the OWASP Top 10) and so are the "
+    "third-party packages (npm audit). A release with an open critical or high finding is blocked.",
+    "The same scans, plus an external scan of the live website (OWASP ZAP and our own access checks), run on the 1st and 15th of "
+    "every month. Critical findings are fixed within 7 days and high ones within 30 days of discovery; the date each was first seen is kept.",
     "Every change is tested with the automated test suite before release and deployed only through the automated pipeline; any "
     "release can be rolled back to a previous version.",
     "Tests never use real customer data: they run with made-up orders, names and addresses against in-memory test databases.",
@@ -130,8 +136,12 @@ sec(9, "Third-party services", "We rely on established providers with their own 
 sec(10, "Logging and monitoring", None, [
     "Server activity and errors are logged by Google Cloud, and every sign-in is recorded by Firebase. Our code never writes personal "
     "data into logs.",
-    "The owners are alerted to backend errors; logs are reviewed at least monthly and whenever something unusual is reported "
-    "(failed sign-ins, unexpected API errors, access at odd times).",
+    "Every use of an owner function in Hive Admin, allowed or refused, is recorded: who, what, which order, when, the result and the "
+    "network it came from. The records can't be changed or deleted from the app. They hold no customer data.",
+    "Access records and server logs are kept for at least 12 months (400 days).",
+    "Every 14 days the system sums up the access records (people, refused attempts, shipping labels opened, refunds, deletions, new "
+    "networks) and notifies the owners, who review it and sign it off in Hive Admin; it keeps reminding them until they do. The owners "
+    "are also alerted to backend errors.",
 ])
 sec(11, "Incident response", "Roles: the incident lead is Thiago Litzkow Vargas; Karina, co-owner, is the backup. The plan is reviewed "
     "every 6 months together with this policy.", [
@@ -145,7 +155,8 @@ sec(11, "Incident response", "Roles: the incident lead is Thiago Litzkow Vargas;
 sec(12, "Review", "The owners read this policy when it is adopted and review it at least every 6 months, and whenever the business "
     "adds a sales channel or changes how it handles data.")
 S += [Spacer(1, 14), Paragraph(f"Approved by the owner of Little Hive House, {EFFECTIVE}. Version history: 1.0 (November 17, 2026); "
-                               f"1.1 ({EFFECTIVE}): Amazon, password rules, test data, incident roles, 6-month review.", small)]
+                               "1.1 (December 6, 2026): Amazon, password rules, test data, incident roles, 6-month review; "
+                               f"1.2 ({EFFECTIVE}): vulnerability scans and deadlines, 12 months of access records, review every 2 weeks.", small)]
 
 
 def footer(c, d):
