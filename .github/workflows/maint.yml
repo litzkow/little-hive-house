@@ -42,6 +42,11 @@ jobs:
         run: |
           gcloud storage buckets update gs://little-hive-house.firebasestorage.app --cors-file=tools/maint/storage-cors.json --project "$PROJECT"
           gcloud storage buckets describe gs://little-hive-house.firebasestorage.app --format="value(cors_config)" --project "$PROJECT"
+      - name: "Registros do Google Cloud por 13 meses (a Amazon pede 12)"
+        if: inputs.task == 'logs-12-months'
+        run: |
+          gcloud logging buckets update _Default --location=global --retention-days=400 --project "$PROJECT" --quiet
+          gcloud logging buckets describe _Default --location=global --project "$PROJECT" --format='value(retentionDays)'
       - name: "Anúncios: o robô roda agora"
         if: inputs.task == 'check-ads'
         run: |
@@ -498,6 +503,7 @@ jobs:
           TASK: ${{ inputs.task }}
         run: |
           case "$TASK" in
+            logs-12-months) echo "feito no passo dos registros" ;;
             clear-test-orders) node tools/maint/clear-test-orders.js ;;
             set-print-image) node tools/maint/set-print-image.js ;;
             set-ship-from) node tools/maint/set-ship-from.js ;;
