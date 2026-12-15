@@ -25,7 +25,14 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  security:      # nothing is published while a critical or high problem is open (security.yml)
+    uses: ./.github/workflows/security.yml
+    permissions:
+      contents: read
+      id-token: write
+
   deploy:
+    needs: security
     runs-on: ubuntu-latest
     timeout-minutes: 30
     permissions:
@@ -113,7 +120,7 @@ jobs:
 
       - name: Sign in to Google Cloud (keyless)
         if: steps.check.outputs.ready == 'true' && steps.check.outputs.has_sa != 'true'
-        uses: google-github-actions/auth@v2
+        uses: google-github-actions/auth@c200f3691d83b41bf9bbd8638997a462592937ed   # v2.1.13
         with:
           workload_identity_provider: ${{ env.WIF_PROVIDER }}
           service_account: ${{ env.DEPLOY_SA }}

@@ -22,7 +22,7 @@ async function unlock() {
   const out = "/tmp/import-plain"; fs.mkdirSync(out, { recursive: true });
   for (const f of fs.readdirSync(DIR).filter((x) => x.endsWith(".enc") && x !== "key.enc")) {
     const buf = fs.readFileSync(path.join(DIR, f));                 // iv (12) | tag (16) | data
-    const d = crypto.createDecipheriv("aes-256-gcm", key, buf.subarray(0, 12)); d.setAuthTag(buf.subarray(12, 28));
+    const d = crypto.createDecipheriv("aes-256-gcm", key, buf.subarray(0, 12), { authTagLength: 16 }); d.setAuthTag(buf.subarray(12, 28));
     fs.writeFileSync(path.join(out, f.slice(0, -4)), Buffer.concat([d.update(buf.subarray(28)), d.final()]));
   }
   await kref.delete();

@@ -302,7 +302,7 @@ test("the next run pauses (in the shared ad set) what spent past the limit with 
 test("the next Reel: they ask, it waits until a new Reel is out, then it's boosted first (the weakest robot pick makes room)", async () => {
   const { db, A } = setup();
   db.docs.set("ads/auth", { meta: META });
-  db.docs.set("ads/config", { ...A.DEFAULTS, rules: { ...A.DEFAULTS.rules, maxPosts: 1 }, channels: { ...A.DEFAULTS.channels, etsy: { on: false, daily: 2 } } });
+  db.docs.set("ads/config", { ...A.DEFAULTS, rules: { ...A.DEFAULTS.rules, maxPosts: 1, holiday: false }, channels: { ...A.DEFAULTS.channels, etsy: { on: false, daily: 2 } } });
   db.docs.set("ads/state", { metaCampaignId: "c1", adsetId: "shared1", adsetDaily: 4, adsetStatus: "ACTIVE", boosts: {
     "18000000000000003": { id: "18000000000000003", adsetId: "shared1", adId: "ad3", shared: true, status: "active", caption: "Packing", by: "robot", type: "reel" },
   } });
@@ -362,6 +362,7 @@ test("the owners swap what's boosted: the one they pick in, the one they say (or
 
 test("a Meta error never breaks the run: it goes in the log and the page shows it", async () => {
   const { db, A } = setup();
+  db.docs.set("ads/config", { ...A.DEFAULTS, rules: { ...A.DEFAULTS.rules, holiday: false } });   // any day of the year (Dec 15-31 rests)
   db.docs.set("ads/auth", { meta: META });
   net({ meta: {
     "GET act_123/insights": { error: { message: "Invalid OAuth access token.", code: 190 } },

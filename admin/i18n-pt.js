@@ -1,5 +1,7 @@
 /* Hive Admin in Portuguese: English text -> Portuguese (i18n.js). * stands for a number, a name or a date. */
 window.LHH_PT = {
+"Security": "Segurança",
+"Please verify your email first: open your account on the shop, tap “Resend the email”, open the link in it, then try again.": "Confirme seu e-mail primeiro: abra sua conta na loja, toque em “Resend the email”, abra o link que chegar e tente de novo.",
 "Amazon label (USPS)": "Etiqueta da Amazon (USPS)",
 "Buy it and print it here, like the other orders.": "Compre e imprima aqui, igual aos outros pedidos.",
 "Ship by *. The label is paid from the Amazon sales balance, and Amazon tells the buyer. Or buy it in the Amazon app:": "Enviar até *. A etiqueta é paga com o saldo das vendas da Amazon, e a Amazon avisa o cliente. Ou compre no app da Amazon:",

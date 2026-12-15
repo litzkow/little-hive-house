@@ -340,16 +340,20 @@ test("dispute flags the order and alerts the shop once", async () => {
   assertTemplated(net.emails);
 });
 
-test("claimAdmin: listed email + (verified or password sign-in) only", async () => {
+test("claimAdmin: listed and verified email only; who is an admin already stays one", async () => {
   const { auth } = setup();
   const admin = require("../admin");
   auth.users.set("u1", { uid: "u1", customClaims: { other: 1 } });
   await assert.rejects(admin.claimAdmin({}, { uid: "u1", token: { email: "nope@x.com", email_verified: true, firebase: { sign_in_provider: "password" } } }), (e) => e.code === "permission-denied");
   await assert.rejects(admin.claimAdmin({}, { uid: "u1", token: { email: "karina@lhh.com", email_verified: false, firebase: { sign_in_provider: "google.com" } } }), (e) => e.code === "permission-denied");
   await assert.rejects(admin.claimAdmin({}, { uid: "u1", token: { firebase: { sign_in_provider: "anonymous" } } }), (e) => e.code === "unauthenticated");
-  const r = await admin.claimAdmin({}, { uid: "u1", token: { email: "Karina@lhh.com", email_verified: false, firebase: { sign_in_provider: "password" } } });
+  const unverified = { uid: "u1", token: { email: "Karina@lhh.com", email_verified: false, firebase: { sign_in_provider: "password" } } };
+  await assert.rejects(admin.claimAdmin({}, unverified), (e) => e.code === "permission-denied" && /verify/.test(e.message));
+  assert.deepEqual(auth.users.get("u1").customClaims, { other: 1 });
+  const r = await admin.claimAdmin({}, { ...unverified, token: { ...unverified.token, email_verified: true } });
   assert.equal(r.admin, true);
   assert.deepEqual(auth.users.get("u1").customClaims, { other: 1, admin: true });
+  assert.equal((await admin.claimAdmin({}, unverified)).admin, true);      // an admin already: nothing changes for them
 });
 
 test("custom payment link: pending custom order, link emailed, paid via client_reference_id", async () => {

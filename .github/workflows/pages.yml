@@ -36,7 +36,14 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  security:      # nada é publicado com falha crítica ou alta aberta (security.yml)
+    uses: ./.github/workflows/security.yml
+    permissions:
+      contents: read
+      id-token: write
+
   publish:
+    needs: security
     runs-on: ubuntu-latest
     timeout-minutes: 45
     environment:

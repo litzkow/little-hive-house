@@ -32,6 +32,8 @@ const content = lazy("./content");
 const social = lazy("./social");
 const photoswap = lazy("./photoswap");
 const addon = lazy("./addon");
+const audit = lazy("./audit");
+const security = lazy("./security");
 
 const HTTPS_CODES = new Set(["cancelled", "unknown", "invalid-argument", "deadline-exceeded", "not-found", "already-exists",
   "permission-denied", "resource-exhausted", "failed-precondition", "aborted", "out-of-range", "unimplemented", "internal",
@@ -40,9 +42,15 @@ const HTTPS_CODES = new Set(["cancelled", "unknown", "invalid-argument", "deadli
 /** Wraps a handler(data, auth, rawRequest): AppErrors become HttpsErrors with the same friendly message. */
 function callable(name, mod, fnName, opts = {}) {
   return onCall({ region: REGION, ...opts }, async (request) => {
+    const t0 = Date.now();
+    // every use of an admin function leaves a record: who, what, when, allowed or refused (audit.js)
+    const note = (error) => audit().record({ fn: name, data: request.data, auth: request.auth, raw: request.rawRequest, error, ms: Date.now() - t0 });
     try {
-      return await mod()[fnName || name](request.data || {}, request.auth || null, request.rawRequest);
+      const out = await mod()[fnName || name](request.data || {}, request.auth || null, request.rawRequest);
+      await note(null);
+      return out;
     } catch (err) {
+      await note(err);
       if (err instanceof HttpsError) throw err;
       if (err instanceof AppError) {
         throw new HttpsError(HTTPS_CODES.has(err.code) ? err.code : "internal", err.message, err.details);
@@ -138,6 +146,7 @@ exports.adminDeleteOrder = callable("adminDeleteOrder", admin);
 exports.adminReturnDecide = callable("adminReturnDecide", returns, null, { timeoutSeconds: 300, memory: "1GiB" });
 exports.adminReturnPhotos = callable("adminReturnPhotos", returns);
 // Materiais (supplies.js): what the shop has, what orders used, purchases
+exports.adminSecurity = callable("adminSecurity", security, null, { timeoutSeconds: 60 });
 exports.adminSupplies = callable("adminSupplies", supplies, null, { timeoutSeconds: 60 });
 exports.adminContent = callable("adminContent", content, null, { timeoutSeconds: 120 });
 // TikTok automático (tiktok-post.js): the Content Posting API app, the line of videos; "Post now" sends a whole video
@@ -224,6 +233,8 @@ exports.deliveredFollowUp = onSchedule({ region: REGION, schedule: "every day 09
 exports.pushWatch = onSchedule({ region: REGION, schedule: "every day 08:20", timeZone: "America/New_York", timeoutSeconds: 120 }, async () => {
   const r = await push().watchPush();
   console.log("[pushWatch]", JSON.stringify({ phones: r.phones, probed: r.probed, problems: r.problems.length }));
+  // the summary of who used the admin, every 14 days, and the deadlines of the security scans (security.js)
+  await security().daily().then((x) => console.log("[security]", JSON.stringify(x))).catch((err) => console.warn("[security] failed", err.message));
 });
 
 /* ---------- every morning: the ads robot reads what each channel spent and sold, and acts inside the teto (ads.js) ---------- */

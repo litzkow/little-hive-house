@@ -26,7 +26,7 @@ const U = require("./util");
 /* email kind -> preference key the owner can switch off in Settings */
 const KIND_PREF = {
   admin_new_order: "orders", admin_contact: "messages", admin_suggestion: "messages", admin_quote: "quotes", admin_dispute: "disputes",
-  admin_delivery_check: "delivery", admin_delivered: "delivery", admin_tracking: "delivery", admin_site_problem: "orders", admin_payment_hold: "payments", admin_sales_tax: "taxes", admin_newsletter: "messages", admin_return: "orders", admin_supplies: "orders", admin_ads: "orders", admin_social: "messages", admin_photo_swap: "orders", admin_tiktok_custom: "orders", admin_content: "messages", admin_tiktok_post: "messages", admin_amazon: "orders", admin_push_watch: null, push_test: null, push_check: null,
+  admin_delivery_check: "delivery", admin_delivered: "delivery", admin_tracking: "delivery", admin_site_problem: "orders", admin_payment_hold: "payments", admin_sales_tax: "taxes", admin_newsletter: "messages", admin_return: "orders", admin_supplies: "orders", admin_ads: "orders", admin_social: "messages", admin_photo_swap: "orders", admin_tiktok_custom: "orders", admin_content: "messages", admin_tiktok_post: "messages", admin_amazon: "orders", admin_push_watch: null, admin_security: null, push_test: null, push_check: null,
 };
 const PREFS = ["orders", "payments", "messages", "quotes", "disputes", "delivery", "taxes"];
 const COLL = "adminPush";
@@ -233,6 +233,13 @@ function message(kind, data) {
       if (!p.length) return null;
       const one = p.length === 1 ? p[0] : null;
       return { title: "🔕 Notificações: um aparelho parou", body: one ? clip(`${one.who}: ${one.what}`, 170) : `${p.length} aparelhos com problema. Veja o e-mail.`, url: "/admin/#settings", tag: "push-watch", urgency: "high" };
+    }
+    case "admin_security": {
+      const t = { review: ["🔐 Resumo de segurança pronto", d.flags ? "Tem algo para olhar com atenção. Abra e toque em Revisei." : "Quem usou o Hive Admin nas últimas 2 semanas. Dê uma olhada e toque em Revisei."],
+        remind: ["🔐 Falta revisar a segurança", "O resumo das últimas 2 semanas ainda não foi visto. Leva 1 minuto."],
+        deadline: ["🔐 Falha de segurança com prazo", `${Number(d.count) || 1} ${Number(d.count) > 1 ? "falhas precisam" : "falha precisa"} de correção já. Chame o Claude.`] }[d.event];
+      if (!t) return null;
+      return { title: t[0], body: t[1], url: "/admin/#security", tag: "security", urgency: d.event === "deadline" ? "high" : "normal" };
     }
     case "push_check":
       return { title: "🐝 Notificações em dia", body: "Conferência automática: este aparelho continua recebendo os avisos da loja.", url: "/admin/#settings", tag: "push-check", urgency: "low", silent: true };

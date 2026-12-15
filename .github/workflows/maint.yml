@@ -31,7 +31,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - uses: google-github-actions/auth@v2
+      - uses: google-github-actions/auth@c200f3691d83b41bf9bbd8638997a462592937ed   # v2.1.13
         with:
           workload_identity_provider: ${{ vars.WIF_PROVIDER || 'projects/752604920358/locations/global/workloadIdentityPools/github/providers/github' }}
           service_account: ${{ vars.DEPLOY_SA || 'github-deploy@little-hive-house.iam.gserviceaccount.com' }}
@@ -333,9 +333,10 @@ jobs:
           node tools/maint/costs-probe.js
       - name: "Etiqueta padrão"
         if: inputs.task == 'set-label-cost'
+        env: { VALUE: "${{ inputs.value }}", DRY_RUN: "${{ inputs.dry_run }}" }
         run: |
           (cd functions && npm install --no-audit --no-fund --omit=dev >/dev/null)
-          NODE_PATH=functions/node_modules VALUE="${{ inputs.value }}" DRY_RUN="${{ inputs.dry_run }}" node tools/maint/set-label-cost.js
+          NODE_PATH=functions/node_modules node tools/maint/set-label-cost.js
       - name: "Para onde foi o dinheiro"
         if: inputs.task == 'profit-probe'
         run: |
@@ -484,17 +485,19 @@ jobs:
           node tools/maint/meta-pixel.js
       - name: "Conteúdo: o que a aba tem agora, depois de ler o Meta"
         if: inputs.task == 'check-content'
+        env: { ALL: "${{ inputs.value == 'all' && '1' || '' }}" }
         run: |
           (cd functions && npm install --no-audit --no-fund --omit=dev >/dev/null)
-          ALL="${{ inputs.value == 'all' && '1' || '' }}" node tools/maint/check-content.js
+          node tools/maint/check-content.js
       - name: Run
         if: inputs.task != 'storage-cors' && inputs.task != 'set-ads' && inputs.task != 'probe-meta' && inputs.task != 'probe-meta-options' && inputs.task != 'ads-pause-all' && inputs.task != 'ads-audience' && inputs.task != 'order-emails' && inputs.task != 'probe-shop' && inputs.task != 'meta-shop-collections' && inputs.task != 'meta-audience-lookup' && inputs.task != 'meta-pixel' && inputs.task != 'check-meta-perms' && inputs.task != 'ig-tags' && inputs.task != 'social-run' && inputs.task != 'etsy-check' && inputs.task != 'tiktok-probe' && inputs.task != 'tiktok-publish' && inputs.task != 'tiktok-promo' && inputs.task != 'tiktok-upload' && inputs.task != 'social-fix' && inputs.task != 'ig-fix-carousel' && inputs.task != 'check-content' && inputs.task != 'check-shippo' && inputs.task != 'check-order' && inputs.task != 'check-analytics' && inputs.task != 'etsy-images' && inputs.task != 'etsy-try' && inputs.task != 'etsy-publish' && inputs.task != 'etsy-shop' && inputs.task != 'etsy-perso'
         env:
           DRY_RUN: ${{ inputs.dry_run }}
           VALUE: ${{ inputs.value }}
           CUT: ${{ inputs.cut }}
+          TASK: ${{ inputs.task }}
         run: |
-          case "${{ inputs.task }}" in
+          case "$TASK" in
             clear-test-orders) node tools/maint/clear-test-orders.js ;;
             set-print-image) node tools/maint/set-print-image.js ;;
             set-ship-from) node tools/maint/set-ship-from.js ;;
@@ -509,7 +512,7 @@ jobs:
             ads-check-ad) node tools/maint/ads-check-ad.js ;;
             check-ads) echo "(feito nos passos acima)" ;;
             client-errors|fix-crops|autocrop-check|check-order|check-shippo|check-analytics|addon-allow|batch-check|reprint|ads-state|ads-tune|stripe-wallets|ads-relink|ads-run|market-probe|amazon-probe|amazon-check|amazon-queue|amazon-status|fn-logs|ads-owner-boost|ads-pause-all|set-ads|tiktok-probe|amazon-orders-now|costs-probe|gift-sheet-test|amazon-asins|amazon-kits|amazon-packages|amazon-watch|etsy-off|label-probe|profit-probe|set-label-cost) echo "(done in its own steps above)" ;;
-            *) echo "::error::Unknown task ${{ inputs.task }}"; exit 1 ;;
+            *) echo "::error::Unknown task $TASK"; exit 1 ;;
           esac
 
   # Conteúdo: põe vídeos editados na aba Conteúdo (Compartilhados). VALUE = o galho temporário com os arquivos trancados
@@ -526,13 +529,14 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: "Conteúdo: pegar os arquivos trancados do galho"
+        env: { BRANCH: "${{ inputs.value }}" }
         run: |
-          git fetch --depth 1 origin "${{ inputs.value }}"
+          git fetch --depth 1 origin -- "$BRANCH"
           mkdir -p /tmp/import && git --work-tree=/tmp/import checkout FETCH_HEAD -- import && mv /tmp/import/import/* /tmp/import/
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - uses: google-github-actions/auth@v2
+      - uses: google-github-actions/auth@c200f3691d83b41bf9bbd8638997a462592937ed   # v2.1.13
         with:
           workload_identity_provider: ${{ vars.WIF_PROVIDER || 'projects/752604920358/locations/global/workloadIdentityPools/github/providers/github' }}
           service_account: ${{ vars.DEPLOY_SA || 'github-deploy@little-hive-house.iam.gserviceaccount.com' }}
@@ -547,7 +551,8 @@ jobs:
           node import-content.js
       - name: "Conteúdo: apagar o galho temporário"
         if: always()
-        run: git push origin --delete "${{ inputs.value }}" || true
+        env: { BRANCH: "${{ inputs.value }}" }
+        run: git push origin --delete -- "$BRANCH" || true
 
   # Fotos de banco gratuito (Unsplash / CC0) para os exemplos do site. VALUE = JSON {"pasta": "busca"}. Salva no galho stock-photos.
   stock-photos:
@@ -646,7 +651,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - uses: google-github-actions/auth@v2
+      - uses: google-github-actions/auth@c200f3691d83b41bf9bbd8638997a462592937ed   # v2.1.13
         with:
           workload_identity_provider: ${{ vars.WIF_PROVIDER || 'projects/752604920358/locations/global/workloadIdentityPools/github/providers/github' }}
           service_account: ${{ vars.DEPLOY_SA || 'github-deploy@little-hive-house.iam.gserviceaccount.com' }}

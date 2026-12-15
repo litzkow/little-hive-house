@@ -97,9 +97,9 @@ async function adminPhotoFraming(data, auth) {
 
 /* ---------- claimAdmin ---------- */
 /**
- * Grants admin:true when the caller's email is in ADMIN_EMAILS and either the email is verified or they
- * signed in with email + password. Trade-off (owner convenience): an unverified password account counts, so
- * the owners must create their accounts before anyone else can (Firebase allows one account per email).
+ * Grants admin:true when the caller's email is in ADMIN_EMAILS and the email is verified. (Until Dec 15 2026 an
+ * unverified email + password account counted too: whoever signed up first with an owner's address would have become
+ * admin.) An account that is an admin already stays one.
  */
 async function claimAdmin(data, auth) {
   U.requireAccount(auth);
@@ -107,13 +107,10 @@ async function claimAdmin(data, auth) {
   if (!list.length) need("ADMIN_EMAILS");
   const email = String(auth.token.email || "").toLowerCase();
   if (!email || !list.includes(email)) fail("permission-denied", "This account's email is not on the admin list (ADMIN_EMAILS).");
-  const provider = auth.token.firebase && auth.token.firebase.sign_in_provider;
-  if (auth.token.email_verified !== true && provider !== "password") {
-    fail("permission-denied", "Please verify your email first, or sign in with your email and password.");
-  }
   const a = deps.auth();
   const user = await a.getUser(auth.uid);
   if (!(user.customClaims && user.customClaims.admin === true)) {
+    if (auth.token.email_verified !== true) fail("permission-denied", "Please verify your email first: open your account on the shop, tap “Resend the email”, open the link in it, then try again.");
     await a.setCustomUserClaims(auth.uid, { ...(user.customClaims || {}), admin: true });
     console.log(`[admin] granted admin to ${email} (${auth.uid}), verified=${auth.token.email_verified === true}`);
   }

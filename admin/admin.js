@@ -116,6 +116,7 @@
     reviews: '<path d="m12 3 2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.8l-5.4 2.9 1.1-6.1-4.5-4.2 6.1-.8z"/>',
     messages: '<path d="M4 5h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H9l-5 4V6a1 1 0 0 1 1-1z"/>',
     subscribers: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 7 8.5 6 8.5-6"/>',
+    lock: '<rect x="5" y="11" width="14" height="9.5" rx="2"/><path d="M8 11V7.5a4 4 0 0 1 8 0V11M12 15v2"/>',
     settings: '<path d="M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/>',
     more: '<circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/>',
     search: '<circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/>',
@@ -388,7 +389,7 @@
         })
         .catch(function (e) {
           busy(btn, false);
-          err.textContent = /permission-denied/.test(e.code || '') ?
+          err.textContent = /permission-denied/.test(e.code || '') && !/verify your email/.test(e.message || '') ?
             'This email isn’t on the admin list. Add it to ADMIN_EMAILS (see SETUP.md), redeploy, then try again.' : friendlyError(e);
           err.hidden = false;
         });
@@ -468,7 +469,7 @@
     { id: 'email', name: 'Email', icon: 'mail', items: [['subscribers', 'Subscribers', 'subscribers'], ['newsletter', 'Email subscribers', 'mail']] },
     { id: 'studio', name: 'Studio', icon: 'print', items: [['supplies', 'Supplies', 'supplies'], ['testprint', 'Test print', 'print']] }
   ];
-  var NAV_BOTTOM = [['settings', 'Settings', 'settings']];
+  var NAV_BOTTOM = [['security', 'Security', 'lock'], ['settings', 'Settings', 'settings']];
   var NAV = NAV_TOP.concat.apply(NAV_TOP, NAV_GROUPS.map(function (g) { return g.items; })).concat(NAV_BOTTOM);
   function groupOf(view) {
     if (view === 'order') view = 'orders';
