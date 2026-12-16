@@ -28,6 +28,9 @@
     if (!k || !/[A-Za-z]/.test(k)) return null;
     if (k in D) return D[k];
     if (k in C) return C[k];
+    // "2,100+ original magnets": the shop grows, the dictionary says 1,000+; the same words with today's number
+    var n = /\b(\d{1,3},\d{3})\+/.exec(k), r = n && D[k.replace(n[1], "1,000")];
+    if (r) return (C[k] = r.replace(/1([.,\s\u00a0])000/, function (_, sep) { return n[1].replace(",", sep); }));
     return (C[k] = pat(k));
   }
   function pat(k) {

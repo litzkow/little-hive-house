@@ -1737,7 +1737,7 @@ html:not([data-lang="en"]) .hx h1 { font-size: clamp(28px, 4vw, 72px); }
    close to their real size next to the camera and the envelope */
 .door .fan { isolation: isolate; height: auto; aspect-ratio: 1.42; display: block; background: none; }
 .door .fan::before { content: ""; position: absolute; inset: 0; z-index: -1; background: center / cover no-repeat; transition: transform .6s cubic-bezier(.2, .7, .2, 1); }
-.door-designs .fan::before { background-image: url(hero/scene-designs.webp); background-position: 50% 0; }
+.door-designs .fan::before { background-image: url(hero/scene-designs.webp); }   /* plain, no fridge: the fridge is the one at the top (Thiago, 16 Dec 2026) */
 .door-photos .fan::before { background-image: url(hero/scene-photos.webp); background-size: 122%; background-position: 70% 12%; }
 .door-personalize .fan::before { background-image: url(hero/scene-personalize.webp); background-size: 118%; background-position: 20% 88%; }
 .door:hover .fan::before { transform: scale(1.04); }
