@@ -907,7 +907,7 @@ def photo_story(pg):
     occ = {o[0]: o for o in OCCASIONS}
     order = list(STORY_PHOTOS)
     chips = "".join(
-        f'<button type="button" class="st-chip" data-photo="{pg.p}assets/stock/{STORY_PHOTOS[o][0]}.webp" data-box="{",".join(str(v) for v in STORY_PHOTOS[o][1:])}" data-href="{pg.p}photo-magnets.html?frame={occ[o][3]}#custom" aria-pressed="{"true" if i == 0 else "false"}">'
+        f'<button type="button" class="st-chip" data-photo="{pg.p}assets/stock/{STORY_PHOTOS[o][0]}.webp" data-box="{",".join(str(v) for v in STORY_PHOTOS[o][1:])}" data-frame="{occ[o][3]}" aria-pressed="{"true" if i == 0 else "false"}">'
         f'<img src="{pg.p}assets/hero/chip-{o}.webp" width="144" height="144" alt="" loading="lazy" decoding="async"><span>{E(occ[o][1])}</span></button>'
         for i, o in enumerate(order))
     first = f"{pg.p}assets/stock/{STORY_PHOTOS[order[0]][0]}.webp"

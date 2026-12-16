@@ -46,6 +46,11 @@
     if (!st) return;
     var range = st.querySelector("input"), imgs = st.querySelectorAll(".st-before img, .st-mag img"), mag = st.querySelector(".st-mag"), hand = st.querySelector(".st-hand img"), go = document.getElementById("st-go");
     var chips = document.querySelectorAll(".st-chip"), now = chips[0], touched = false, raf = 0;
+    // the button opens the photo page with the frame of that occasion: addresses written here, never read from the page
+    var FRAMES = {
+      instant: "photo-magnets.html?frame=instant#custom", wedding: "photo-magnets.html?frame=wedding#custom",
+      white: "photo-magnets.html?frame=white#custom", postcard: "photo-magnets.html?frame=postcard#custom"
+    };
     function set(p) { p = Math.max(0, Math.min(100, p)); st.style.setProperty("--p", p + "%"); range.value = p; st.classList.toggle("no-l", p < 22); st.classList.toggle("no-r", p > 78); real(p <= 14); }
     // once the line has passed, the camera steps back: the magnet goes down to its real size, 2 x 2 inches
     var step = 0;
@@ -104,7 +109,7 @@
       c.addEventListener("click", function () {
         now = c;
         chips.forEach(function (o) { o.setAttribute("aria-pressed", o === c ? "true" : "false"); });
-        go.href = c.getAttribute("data-href");
+        go.href = FRAMES[c.getAttribute("data-frame")] || FRAMES.instant;
         var pre = new Image();
         pre.onload = function () { imgs[1].src = imgs[0].src = pre.src; place(); touched = false; sway(); };
         pre.src = c.getAttribute("data-photo");
