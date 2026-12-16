@@ -11,7 +11,6 @@ const say = (s) => console.log(`::warning title=sales tax::${String(s).replace(/
   const now = v ? Date.UTC(+v[1], +v[2], 12, 14) : Date.now();   // the 12th of the month after it
   const { period, summary: s } = await st.monthSummary(now);
   say(`${period.label}, prazo ${period.dueLabel}: ${s.orders} pedido(s) do site, Georgia ${s.gaOrders} · vendas ${s.gaSales} · imposto ${s.gaTax} · outros estados ${s.otherSales}`);
-  say(`condados: ${s.counties.map((c) => `${c.code || "?"} ${c.name || "não achado"} vendas ${c.sales} imposto ${c.tax}`).join(" · ") || "nenhum"}`);
+  say(`condados: ${s.places.map((c) => `${c.county || "procurar pelo ZIP"} vendas ${c.sales} imposto ${c.tax}`).join(" · ") || "nenhum"}`);
   say(`lojas que pagam o próprio imposto: ${s.marketOrders} pedido(s), ${s.marketSales}`);
-  if (process.env.SHAPE) for (const x of await st.taxShapes(now)) say(`formato: ${x}`);
 })().catch((e) => { say(`ERRO ${e.message}`); process.exit(1); });

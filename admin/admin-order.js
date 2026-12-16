@@ -761,7 +761,7 @@
     if (pr.sale && R.num(pr.sale.amount)) rows.push([esc(pr.sale.name || 'Sale') + ' (' + (pr.sale.kind === 'free' ? pr.sale.free + ' free' : pr.sale.pct + '%') + ')', '−' + money(pr.sale.amount)]);
     if (pr.promo && R.num(pr.promo.amount)) rows.push(['Code ' + (pr.promo.code || ''), '−' + money(pr.promo.amount)]);
     rows.push(['Shipping', p.shipping ? money(p.shipping) : 'Free']);
-    if (p.tax) rows.push(['Sales tax' + (p.taxState ? ' (' + esc(p.taxState) + ')' : '') + ' <span class="muted small">· owed to the state</span>', money(p.tax)]);
+    if (p.tax) rows.push(['Sales tax' + (p.taxState ? ' (' + esc(p.taxState) + ')' : '') + ' <span class="muted small">· ' + (R.marketOf(o) ? 'paid to the state by ' + R.marketOf(o) : 'owed to the state') + '</span>', money(p.tax)]);
     var refunded = R.refundedTotal(o);
     return '<section class="card"><div class="card-head"><h2>Items</h2><span class="sub">' + h.plural(R.magnetsOf(o), 'magnet') + '</span></div>' +
       '<p class="small" id="photos-status" hidden></p><ul class="items">' + lis + '</ul>' +

@@ -315,14 +315,23 @@ test("sales tax reminder: last month's Georgia numbers (charged in the month), z
   assert.equal(new Date(p.end).toISOString(), "2026-12-01T05:00:00.000Z");
   const ga = { country: "US", state: "GA" }, fl = { country: "US", state: "FL" };
   const put = (id, o) => ctx.db._set(`orders/${id}`, { status: "paid", number: id, refunds: [], ...o });
-  put("a", { paidAt: "2026-11-03T15:00:00Z", payment: { state: "captured", capturedAt: "2026-11-05T15:00:00Z" }, pricing: { total: 23.18, tax: 1.68, taxState: "GA" }, shipping: { address: ga } });
-  put("b", { paidAt: "2026-10-28T15:00:00Z", payment: { state: "captured", capturedAt: "2026-11-02T15:00:00Z" }, pricing: { total: 10.6, tax: 0.6, taxState: "GA" }, shipping: { address: ga },
+  put("a", { paidAt: "2026-11-03T15:00:00Z", payment: { state: "captured", capturedAt: "2026-11-05T15:00:00Z" }, pricing: { total: 23.18, tax: 1.68, taxState: "GA" }, shipping: { address: { ...ga, city: "Canton", postal_code: "30114-1234" } } });
+  put("b", { paidAt: "2026-10-28T15:00:00Z", payment: { state: "captured", capturedAt: "2026-11-02T15:00:00Z" }, pricing: { total: 10.6, tax: 0.6, taxState: "GA" }, shipping: { address: { ...ga, city: "Newnan", postal_code: "30263" } },
     refunds: [{ amount: 5.3, at: "2026-11-20T15:00:00Z", status: "succeeded" }] });
   put("c", { paidAt: "2026-11-10T15:00:00Z", payment: { state: "captured", capturedAt: "2026-11-11T15:00:00Z" }, pricing: { total: 14.95, tax: 0 }, shipping: { address: fl } });
   put("d", { paidAt: "2026-11-28T15:00:00Z", payment: { state: "authorized" }, pricing: { total: 30, tax: 2 }, shipping: { address: ga } });
   put("e", { paidAt: "2026-11-27T15:00:00Z", payment: { state: "captured", capturedAt: "2026-12-01T06:00:00Z" }, pricing: { total: 30, tax: 2 }, shipping: { address: ga } });
   put("f", { paidAt: "2026-11-09T15:00:00Z", status: "canceled", payment: { state: "released" }, pricing: { total: 30, tax: 2 }, shipping: { address: ga } });
+  // sold on Etsy, Amazon and TikTok: they collect and pay that tax, so it never goes on the shop's return
+  put("g", { source: "etsy", paidAt: "2026-11-12T15:00:00Z", payment: { state: "captured", capturedAt: "2026-11-12T15:00:00Z" }, pricing: { total: 25.12, tax: 2.07 }, shipping: { address: ga },
+    refunds: [{ amount: 10, at: "2026-11-20T15:00:00Z", status: "succeeded" }] });
+  put("h", { source: "amazon", paidAt: "2026-11-13T15:00:00Z", payment: { state: "captured", capturedAt: "2026-11-13T15:00:00Z" }, pricing: { total: 12.98, tax: 0 }, shipping: { address: ga } });
   const r = await st.salesTaxReminder(now);
+  assert.equal(r.marketOrders, 2);
+  assert.equal(r.marketSales, 36.03);
+  assert.deepEqual(r.places, [
+    { city: "Canton", zip: "30114", county: "028 - Cherokee", sales: 21.5, tax: 1.68 },
+    { city: "Newnan", zip: "30263", county: "", sales: 10, tax: 0.6 }]);
   assert.equal(r.orders, 3);
   assert.equal(r.gaOrders, 2);
   assert.equal(r.gaSales, 31.5);
@@ -333,8 +342,14 @@ test("sales tax reminder: last month's Georgia numbers (charged in the month), z
   assert.equal(r.gaRefundedTax, 0.3);
   const mailOut = ctx.net.emails.pop();
   assert.equal(mailOut.subject, "Sales tax de novembro de 2026: declarar $2.28 até 21 de dezembro");
-  assert.match(mailOut.text, /Stripe › Tax › Reports/);
-  assert.equal(ctx.pushed.pop().payload.title, "🧾 Sales tax de novembro de 2026");
+  assert.match(mailOut.text, /County Code: 028 - Cherokee\. Total Sales: \$21\.50/);
+  assert.match(mailOut.text, /Cliente de Newnan GA 30263/);
+  assert.match(mailOut.text, /multiple jurisdictions/);
+  assert.match(mailOut.text, /Não use Pay by Credit Card/);
+  assert.doesNotMatch(mailOut.text, /46\.45/, "the total with other states is never the number to type");
+  const note = ctx.pushed.pop().payload;
+  assert.equal(note.title, "🧾 Sales tax de novembro de 2026");
+  assert.match(note.body, /conta do banco, não com o cartão/);
 
   // a month without sales: file a zero return
   const z = await st.salesTaxReminder(Date.parse("2026-11-12T14:00:00Z"));

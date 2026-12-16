@@ -194,7 +194,7 @@ function message(kind, data) {
     case "admin_sales_tax": {
       const p = d.period || {}, s = d.summary || {};
       const zero = !(Number(s.gaSales) > 0) && !(Number(s.gaTax) > 0);
-      return { title: `🧾 Sales tax de ${p.label || "o mês passado"}`, body: zero ? `Declarar zerado até ${p.dueLabel || "dia 20"} (sem vendas na Georgia).` : `Declarar ${money(s.gaTax)} de imposto até ${p.dueLabel || "dia 20"}. Passo a passo no e-mail.`,
+      return { title: `🧾 Sales tax de ${p.label || "o mês passado"}`, body: zero ? `Declarar zerado até ${p.dueLabel || "dia 20"} (sem vendas na Georgia).` : `Declarar ${money(s.gaTax)} até ${p.dueLabel || "dia 20"}. Pague com a conta do banco, não com o cartão (cobra taxa). Passo a passo no e-mail.`,
         url: "/admin/#reports", tag: `sales-tax-${p.year}-${p.month}`, urgency: "normal" };
     }
     case "admin_return": {

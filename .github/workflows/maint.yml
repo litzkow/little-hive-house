@@ -344,7 +344,7 @@ jobs:
           NODE_PATH=functions/node_modules node tools/maint/set-label-cost.js
       - name: "Sales tax da Geórgia: os números da declaração, por condado (value = AAAA-MM; só leitura)"
         if: inputs.task == 'sales-tax-check'
-        env: { VALUE: "${{ inputs.value }}", SHAPE: "1", STRIPE_SECRET_KEY: "${{ secrets.STRIPE_SECRET_KEY }}" }
+        env: { VALUE: "${{ inputs.value }}" }
         run: |
           (cd functions && npm install --no-audit --no-fund --omit=dev >/dev/null)
           NODE_PATH=functions/node_modules node tools/maint/sales-tax-check.js

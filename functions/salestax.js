@@ -1,7 +1,7 @@
 "use strict";
 /* Monthly Georgia sales tax reminder (the owners file a Sales & Use Tax return every month, due the 20th).
    On the 12th it emails the shop (in Portuguese, for the owners) and pushes a notification with last month's numbers:
-   the site's Georgia sales by county and the sales tax the customers paid, or "file a zero return" when there was none.
+   the site's Georgia sales by place and the sales tax the customers paid, or "file a zero return" when there was none.
    A sale counts in the month the card was charged (cash basis; with charge on ship that is when the order shipped).
    Etsy, Amazon and TikTok Shop collect and pay the tax on their own sales (marketplace facilitators): those orders
    never go on the shop's return, so they are only counted apart. */
@@ -10,8 +10,6 @@ const { mailAdmin } = require("./config");
 const deps = require("./deps");
 const mail = require("./mail");
 const { cents, dollars } = require("./pricing");
-const stripe = require("./stripe");
-const { county } = require("./ga-counties");
 
 const TZ = "America/New_York";
 const MONTHS_PT = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"];
@@ -84,34 +82,23 @@ function summarize(docs, start, end) {
     refunds: dollars(refunds), gaRefundedTax: dollars(gaRefTax), marketSales: dollars(market) };
 }
 
-/** The county in a Stripe Checkout session's tax breakdown: {name, code}, or null. */
-function countyOf(session) {
-  const taxes = (((session || {}).total_details || {}).breakdown || {}).taxes || [];
-  const rates = taxes.map((t) => t.rate || {});
-  const atlanta = rates.some((r) => /^(city of )?atlanta\b/i.test(String(r.jurisdiction || "")));
-  const byLevel = rates.filter((r) => r.jurisdiction_level === "county").concat(rates.filter((r) => r.jurisdiction_level !== "county" && r.jurisdiction_level !== "state"));
-  for (const r of byLevel) { const c = county(r.jurisdiction, atlanta); if (c) return c; }
-  return null;
-}
-const sessionOf = (o) => o && o.stripe && o.stripe.sessionId
-  ? stripe.request("GET", `/checkout/sessions/${o.stripe.sessionId}`, { expand: ["total_details.breakdown"] }) : Promise.resolve(null);
+/* The county line of the return for places already looked up (ZIP -> county as the Georgia Tax Center lists it).
+   Stripe Tax only says "Georgia", so a ZIP that isn't here goes to the owners as city + ZIP with a link to look it up. */
+const COUNTY_BY_ZIP = { 30114: "028 - Cherokee" };
 
-/** The Georgia sales by county, as the return asks: [{name, code, sales, tax, places}]. The county comes from Stripe
-    Tax; when it can't be read, the line has no code and `places` (city and ZIP) tells where to look it up. */
-async function byCounty(docs, list) {
+/** Pure: the site's Georgia sales by place, as the return needs them: [{city, zip, county, sales, tax}]. */
+function byPlace(docs, list) {
   const rows = new Map();
   for (const l of list.filter((x) => x.ga)) {
     const o = (docs.find((d) => d.id === l.id) || {}).data || {};
-    const c = await sessionOf(o).then(countyOf).catch((e) => { console.warn("[salestax] county", e && e.message); return null; });
     const a = (o.shipping && o.shipping.address) || {};
-    const place = [a.city, String(a.postal_code || "").slice(0, 5)].filter(Boolean).join(" ");
-    const k = c ? c.code : `? ${place}`;
-    const r = rows.get(k) || { name: c ? c.name : "", code: c ? c.code : "", sales: 0, tax: 0, places: [] };
+    const city = String(a.city || "").trim(), zip = String(a.postal_code || "").slice(0, 5);
+    const county = COUNTY_BY_ZIP[zip] || "", k = county || zip || city.toLowerCase();   // one line per county
+    const r = rows.get(k) || { city, zip, county, sales: 0, tax: 0 };
     r.sales += cents(l.total) - cents(l.tax); r.tax += cents(l.tax);
-    if (place && !r.places.includes(place)) r.places.push(place);
     rows.set(k, r);
   }
-  return [...rows.values()].map((r) => ({ ...r, sales: dollars(r.sales), tax: dollars(r.tax) })).sort((a, b) => (a.code || "~").localeCompare(b.code || "~"));
+  return [...rows.values()].map((r) => ({ ...r, sales: dollars(r.sales), tax: dollars(r.tax) }));
 }
 
 async function monthDocs(now) {
@@ -125,7 +112,7 @@ async function monthDocs(now) {
 async function monthSummary(now = Date.now()) {
   const { period, docs } = await monthDocs(now);
   const summary = summarize(docs, period.start, period.end);
-  summary.counties = await byCounty(docs, summary.list);
+  summary.places = byPlace(docs, summary.list);
   return { period, summary };
 }
 
@@ -135,16 +122,4 @@ async function salesTaxReminder(now = Date.now()) {
   return { period: period.label, ...sum, list: undefined };
 }
 
-/** What Stripe's tax breakdown looks like for the month's Georgia sales (levels and jurisdictions only), for maintenance. */
-async function taxShapes(now) {
-  const { period, docs } = await monthDocs(now);
-  const ga = summarize(docs, period.start, period.end).list.filter((l) => l.ga), out = [];
-  for (const l of ga) {
-    const s = await sessionOf(docs.find((d) => d.id === l.id).data);
-    const taxes = (((s || {}).total_details || {}).breakdown || {}).taxes || [];
-    out.push(JSON.stringify(taxes.map((t) => ({ level: t.rate.jurisdiction_level, j: t.rate.jurisdiction, pct: t.rate.percentage, amount: t.amount }))));
-  }
-  return out;
-}
-
-module.exports = { salesTaxReminder, monthSummary, taxShapes, summarize, countyOf, isMarket, previousMonth, saleTime, nyMonthStart };
+module.exports = { salesTaxReminder, monthSummary, summarize, byPlace, isMarket, previousMonth, saleTime, nyMonthStart };
