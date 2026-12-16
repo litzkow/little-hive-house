@@ -423,7 +423,10 @@ window.LHH_LOCALE = { en: 'en-US', es: 'es-US', pt: 'pt-BR', zh: 'zh-CN', fil: '
       el.style.animationDelay = (-Math.random() * 18) + 's';
       box.appendChild(el);
     }
-    hero.insertBefore(box, hero.firstChild);
+    /* the home page: after the fridge, so the snow is drawn over the magnets (and under the words, site.css) */
+    var fridge = hero.querySelector('.hx-stage');
+    if (fridge) { box.style.zIndex = 2; fridge.parentNode.insertBefore(box, fridge.nextSibling); }
+    else hero.insertBefore(box, hero.firstChild);
   })();
 
   // day / night toggle
