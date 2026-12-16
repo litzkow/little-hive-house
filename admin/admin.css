@@ -1017,3 +1017,15 @@ table.t td.muted:nth-child(3), table.t td.muted:nth-child(2) { white-space: nowr
   .side { padding-top: calc(18px + env(safe-area-inset-top, 0px)); padding-bottom: calc(18px + env(safe-area-inset-bottom, 0px)); }
   .main { padding-top: calc(28px + env(safe-area-inset-top, 0px)); }
 }
+/* the open Duo on its side: the orders table keeps every column, with slimmer cells */
+@media (min-width: 701px) and (max-width: 1040px) {
+  table.t th, table.t td { padding-left: 7px; padding-right: 7px; }
+  table.t td.cb, table.t th.cb { width: 34px; padding-left: 12px; }
+  table.t td:last-child, table.t th:last-child { padding-right: 12px; }
+  table.t .chip { white-space: nowrap; }
+  table.t .who { max-width: 150px; }
+  table.t .who b, table.t .who > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .main { padding-left: 22px; padding-right: 22px; }
+}
+/* the top bar goes under the controls column too, its buttons don't */
+@media (max-width: 900px) { .topbar { margin-right: calc(0px - env(safe-area-inset-right, 0px)); padding-right: calc(16px + env(safe-area-inset-right, 0px)); } }

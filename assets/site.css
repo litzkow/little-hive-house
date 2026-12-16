@@ -1771,7 +1771,8 @@ html:not([data-lang="en"]) .hx h1 { font-size: clamp(28px, 4vw, 72px); }
 .drawer { padding-right: max(20px, env(safe-area-inset-right, 0px)); }
 /* short screens: one slim line on top, so the magnets show sooner */
 @media (max-width: 700px) and (max-height: 640px) {
-  .strip { padding-block: 5px; font-size: 13px; }
+  .strip { padding-block: 5px; font-size: 13px; line-height: 1.35; }
+  .strip .lang-sw { display: flex; justify-content: center; }
   .strip a.s3, .strip .strip-soc, .strip .dot { display: none !important; }
   .header-row { padding-block: 8px; }
   .hx .eyebrow { display: none; }
