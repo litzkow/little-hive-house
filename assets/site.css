@@ -1802,3 +1802,6 @@ html:not([data-lang="en"]) .hx h1 { font-size: clamp(28px, 4vw, 72px); }
   .gift-pics { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 @media (max-width: 400px) { .hx .hero-actions .btn { padding-inline: 10px; font-size: 15px; white-space: nowrap; } }
+/* header between a phone and a tablet: the Instagram button is in the menu and in the footer, so it gives its place to the cart */
+@media (max-width: 800px) { .nav a.ig-btn { display: none; } }
+@media (min-width: 521px) and (max-width: 640px) { html:not([data-lang="en"]) .menu-btn { width: 44px; padding: 0; justify-content: center; font-size: 0; gap: 0; } }
