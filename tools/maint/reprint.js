@@ -14,6 +14,17 @@ const P = require("../../functions/printsheet");
 (async () => {
   const [num, keys, border] = String(process.env.VALUE || "").split("|");
   const db = deps.db(), bucket = deps.bucket();
+  if (num.trim() === "latest") {
+    // only the newest paid order: its magnets sheet, as Hive Admin's own button makes it. Log: number, age, magnets.
+    const d = (await db.collection("orders").orderBy("createdAt", "desc").limit(10).get()).docs.find((x) => !["pending", "cancelled", "canceled", "refunded"].includes(x.data().status));
+    if (!d) throw new Error("no orders");
+    const o = d.data();
+    const A = require("../../functions/admin");
+    const res = await A.adminPrintSheet({ orderId: d.id }, { uid: "github-maint", token: { admin: true, email: "maint@littlehivehouse.com" } });
+    console.log(`sheet: ${o.number}, ${o.status}, ${((Date.now() - Date.parse(o.createdAt)) / 36e5).toFixed(1)} h old, ${res.printSheet.tiles} magnets, rebuilt ${res.rebuilt}`);
+    fs.writeFileSync("/tmp/out.pdf", (await bucket.file(res.printSheet.path).download())[0]);
+    return;
+  }
   const snap = await db.collection("orders").where("number", "==", num.trim()).limit(1).get();
   if (snap.empty) throw new Error(`${num} not found`);
   const doc = snap.docs[0], order = doc.data();
