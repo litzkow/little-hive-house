@@ -1006,7 +1006,7 @@ def page_home():
       <ul class="col-grid occ-grid col-limit lit-cols">
 {cards}
       </ul>
-      <div class="see-all"><a class="btn btn-ghost" href="collections/index.html">See all {len(top_level())} collections →</a></div>
+      <div class="see-all"><a class="btn btn-ghost" href="collections/index.html">See all {len(COLLECTIONS)} collections →</a></div>
     </div>
   </section>
 

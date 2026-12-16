@@ -30,8 +30,21 @@
     if (k in C) return C[k];
     // "2,100+ original magnets": the shop grows, the dictionary says 1,000+; the same words with today's number
     var n = /\b(\d{1,3},\d{3})\+/.exec(k), r = n && D[k.replace(n[1], "1,000")];
-    if (r) return (C[k] = r.replace(/1([.,\s\u00a0])000/, function (_, sep) { return n[1].replace(",", sep); }));
+    if (!r) r = collections(k, n);
+    if (r) return (C[k] = !n ? r : r.replace(/1([.,\s\u00a0])000/, function (_, sep) { return n[1].replace(",", sep); }));
     return (C[k] = pat(k));
+  }
+  // "57 collections": the same, when new collections come and the dictionary still has the number of before
+  var COLL = null;
+  function bare(k) { return k.replace(/\b\d{1,3},\d{3}\+/, "1,000+").replace(/\b\d+(?= collections\b)/, "#"); }
+  function collections(k, n) {
+    var c = /\b(\d+) collections\b/.exec(k);
+    if (!c) return null;
+    if (!COLL) { COLL = Object.create(null); for (var d in D) if (/\b\d+ collections\b/.test(d)) COLL[bare(d)] = d; }
+    var key = COLL[bare(k)], old = key && /\b(\d+) collections\b/.exec(key)[1];
+    if (!key) return null;
+    var out = D[key].replace(/\d+/g, function (x) { if (x !== old) return x; old = ""; return c[1]; });   // the first one only
+    return n ? out : (C[k] = out);
   }
   function pat(k) {
     for (var i = 0; i < P.length; i++) {
