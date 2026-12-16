@@ -42,6 +42,7 @@ FONTS = ("https://fonts.googleapis.com/css2?family=Anton&family=Bebas+Neue&famil
          "&family=Jost:wght@400;500;600;700&family=Playfair+Display:ital,wght@1,700"
          "&family=Caveat:wght@600&family=Dancing+Script:wght@600&family=Cormorant+Garamond:ital,wght@1,600&display=swap")
 
+from home_hero import HERO_MAGNETS, small as hero_small  # noqa: E402
 import raster  # noqa: E402
 raster.main()
 import print_art  # noqa: E402
@@ -865,34 +866,112 @@ def sale_home():
       </div>"""
 
 
+# ---------------------------------------------------------------- home page, the new look (16 Dec 2026)
+# The fridge at the top: the kitchen made with ChatGPT and eleven real magnets on its door, each one a link to its
+# page (tools/home_hero.py has the list and makes the pictures; assets/home.js lets people move them around).
+def hero_fridge(pg):
+    out = []
+    for i, (img, href, name, price, dx, dy, rot) in enumerate(HERO_MAGNETS):
+        k = i if i < 6 else i + 1           # the door's handle takes the first place of the third row
+        col, row = k % 3, k // 3
+        x, y = (764 + col * 198) / 15.36, (134 + row * 196) / 10.24            # on the wide picture (1536 x 1024)
+        tx, ty = (82 + col * 247) / 10.24, (1100 + row * 243) / 18.36          # on the tall one (1024 x 1836)
+        out.append(f"""<li{' class="hx-more"' if row > 2 else ""} style="--i:{i};--x:{x:.2f}%;--y:{y:.2f}%;--tx:{tx:.2f}%;--ty:{ty:.2f}%;--dx:{dx}%;--dy:{dy}%;--r:{rot}deg"><a href="{pg.p}{href}" draggable="false" aria-label="{E(name)}"><img src="{pg.p}{hero_small(img)}" width="400" height="400" alt="" decoding="async" draggable="false"></a><span class="hx-tag" aria-hidden="true"><span>{E(name)}</span> <b translate="no">{price}</b></span></li>""")
+    return f'<ul class="hx-door">{"".join(out)}</ul>'
+
+
+# "Your photos, on the fridge": the line that turns a photo into a magnet. (occasion, photo, where the subject is in it: x, y)
+STORY = [("pets", "dog-2", .55, .55), ("family", "grandparents-1", .49, .46), ("wedding", "wedding-1", .53, .5),
+         ("baby", "family-3", .52, .58), ("graduation", "grad-1", .6, .5), ("travel", "beach-3", .52, .55)]
+
+
+def photo_story(pg):
+    occ = {o[0]: o for o in OCCASIONS}
+    chips = "".join(
+        f'<button type="button" class="st-chip" data-photo="{pg.p}assets/stock/{ph}.webp" data-x="{x}" data-y="{y}" data-href="{pg.p}photo-magnets.html?frame={occ[o][3]}#custom" aria-pressed="{"true" if i == 0 else "false"}">'
+        f'<img src="{pg.p}assets/showcase/{o}-1.webp" width="480" height="480" alt="" loading="lazy" decoding="async"><span>{E(occ[o][1])}</span></button>'
+        for i, (o, ph, x, y) in enumerate(STORY))
+    first = f"{pg.p}assets/stock/{STORY[0][1]}.webp"
+    return f"""  <section class="story" id="occasions">
+    <div class="wrap story-grid">
+      <div class="story-copy">
+        <p class="eyebrow">Photo magnets</p>
+        <h2>Your photos, on the fridge</h2>
+        <p>Upload, pick a frame, move and zoom each photo. Any number from 1 to 100, from $4.</p>
+        <a class="btn" id="st-go" href="{pg.p}photo-magnets.html?frame={occ[STORY[0][0]][3]}#custom">Make photo magnets</a>
+      </div>
+      <div class="st" id="st">
+        <div class="st-layer st-before"><img src="{first}" alt="" decoding="async" draggable="false"></div>
+        <div class="st-layer st-after"><div class="st-mag"><img src="{first}" alt="" decoding="async" draggable="false"></div></div>
+        <span class="st-label st-l" aria-hidden="true">Your photo</span><span class="st-label st-r" aria-hidden="true">Your magnet</span>
+        <div class="st-line" aria-hidden="true"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></span></div>
+        <input type="range" min="0" max="100" value="50" step="1" aria-label="Slide to turn the photo into a magnet">
+      </div>
+      <div class="st-chips">{chips}</div>
+    </div>
+  </section>"""
+
+
+# Each collection and each favorite stands on its own soft color, with its own light.
+TINTS = {"places": "#F2CFA2", "world": "#BFD6E6", "watercolor-cities": "#EBCFD6", "ink-cities": "#D8D2C4", "city-sketches": "#E9DDBF",
+         "christmas": "#BCD0BA", "holidays": "#F1CBBE", "faith": "#DDD2E8", "heritage": "#CFDDB2", "bee-kind": "#F8DC94",
+         "furry-friends": "#C6DCCE", "kitchen-words": "#EACBB2", "bumper-stickers": "#F0C6A8", "night-sky": "#B7BEDD",
+         "great-masters": "#B9CBDD", "wise-words": "#E3D6C0", "home-notes": "#F0D3C4", "birth-flowers": "#EFCFD8", "mythology": "#D9D0BA",
+         "fairy-tales": "#D6CBE4", "storybook-classics": "#CBDCC0", "horror": "#CFC6CF", "fall": "#EFC08E", "halloween": "#EBB98C",
+         "summer": "#BFE0DF", "brasil": "#C9DFB2"}
+# eight favorites on the home page, one of each kind
+HOME_FAVORITES = [("places", "san-francisco-poster"), ("night-sky", "to-the-moon-and-back"), ("kitchen-words", "but-first-coffee-classic"),
+                  ("world", "paris-poster"), ("bee-kind", "queen-bee-classic"), ("great-masters", "the-great-wave"),
+                  ("furry-friends", "dog-mom-classic"), ("brasil", "pao-de-queijo")]
+
+
+def tint(slug):
+    return TINTS.get(slug, "#EADBBF")
+
+
+def lit(card, slug):
+    """The same card, on its collection's color."""
+    return card.replace("<li", f'<li style="--tint:{tint(slug)}"', 1)
+
+
+GIFT_ART = ["kitchen-words/but-first-coffee-classic", "world/japan-poster", "night-sky/to-the-moon-and-back", "furry-friends/dog-mom-classic",
+            "kitchen-words/just-a-pinch-painted", "brasil/saudade-classic"]
+
+
+def home_gifts(pg):
+    return "\n".join(f"""        <li style="--tint:{tint(art.split("/")[0])}"><a class="gift gift-art" href="{pg.p}{href}"><img src="{pg.p}assets/art/{art}.webp" width="600" height="600" alt="" loading="lazy" decoding="async"><span class="gift-txt"><strong>{E(t)}</strong><span>{E(line)}</span></span></a></li>"""
+                     for (t, line, href), art in zip(GIFTS, GIFT_ART))
+
+
 def page_home():
     pg = Page("")
-    cards = "\n".join(col_card(pg, c) for c in top_level())
-    feat = "\n".join(product(pg, BY_SLUG[c], s) for c, s in FEATURED)
+    cards = "\n".join(lit(col_card(pg, c), c["slug"]) for c in top_level())
+    feat = "\n".join(lit(product(pg, BY_SLUG[c], s), c) for c, s in HOME_FAVORITES)
     body = f"""{header(pg, "home")}
 <main id="main">
-  {sale_home_switch()}<section class="hero">
-    <div class="wrap hero-grid">
+  {sale_home_switch()}<section class="hero hx">
+    <div class="wrap hx-copy">
       <div>{sale_home()}<div class="hero-main">
         <p class="eyebrow">Handmade magnets &amp; photo gifts</p>
         <h1>Our designs or your photos, <em>made by hand.</em></h1>
-        <div class="hero-peek" aria-hidden="true">{"".join(f'<img src="{pg.p}assets/showcase/{o}.webp" width="480" height="480" alt="" decoding="async">' for o in ("family-1", "pets-1", "wedding-1"))}<img src="{pg.p}assets/art/places/new-york-poster.webp" width="600" height="600" alt="" decoding="async"></div>
         <p class="hero-facts">Real 2 × 2 in magnets, square corners · From $4 · Free US shipping over $35</p>
-        <p class="lede">{TOTAL_TEXT} original magnet designs, and custom magnets made from your own pictures: weddings, grandkids, pets, trips. Each one is printed, pressed and packed in our little house.</p>
         <div class="hero-actions">
           <a class="btn" href="shop.html">Shop our designs</a>
-          <a class="btn" href="photo-magnets.html">Make photo magnets</a>
+          <a class="btn btn-honey" href="photo-magnets.html">Make photo magnets</a>
         </div>
         <a class="biz-hook" href="business.html">{BRIEFCASE}<span><strong>Ordering for a business or an event?</strong> <span class="bh-more">Bulk prices and your own logo</span></span><span class="bh-arrow" aria-hidden="true">→</span></a>
+        <p class="hx-hint" aria-hidden="true">Go ahead, move them around <svg viewBox="0 0 60 26" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17c14 7 33 5 50-8M43 6l11 2-4 11"/></svg></p>
       </div></div>
-      <div class="seal">
-        {seal("hero")}
-        <div class="season-scene" aria-hidden="true"></div>
-      </div>
+    </div>
+    <div class="hx-stage">
+      <picture class="hx-scene" aria-hidden="true"><source media="(max-width: 699px)" srcset="assets/hero/kitchen-tall.webp"><img src="assets/hero/kitchen-wide.webp" alt="" width="2048" height="1365" fetchpriority="high" decoding="async"></picture>
+      {hero_fridge(pg)}
     </div>
   </section>
 
 {doors(pg)}
+
+{photo_story(pg)}
 
 {spotlight_block(pg)}
 {tabs_links(pg, None)}
@@ -905,25 +984,10 @@ def page_home():
         </div>
         <p>Travel posters, black and white skylines, seasonal favorites, star signs, great paintings and more. {deal()} {vol_badge()}</p>
       </div>
-      <ul class="col-grid occ-grid col-limit">
+      <ul class="col-grid occ-grid col-limit lit-cols">
 {cards}
       </ul>
       <div class="see-all"><a class="btn btn-ghost" href="collections/index.html">See all {len(top_level())} collections →</a></div>
-    </div>
-  </section>
-
-  <section class="tight" id="occasions">
-    <div class="wrap">
-      <div class="section-head">
-        <div>
-          <p class="eyebrow">Photo magnets</p>
-          <h2>Your photos, for every occasion</h2>
-        </div>
-        <p>Send us your favorite pictures and we turn them into glossy 2 × 2 inch magnets, with a frame and a caption if you like. Mix them with our designs in the same order.</p>
-      </div>
-      <ul class="col-grid occ-grid">
-{occasion_cards(pg)}
-      </ul>
     </div>
   </section>
 
@@ -936,11 +1000,9 @@ def page_home():
         </div>
         <a class="btn btn-ghost btn-small" href="shop.html">See all {TOTAL_TEXT} designs</a>
       </div>
-      <div class="fridge">
-        <ul class="products four">
+      <ul class="products four lit">
 {feat}
-        </ul>
-      </div>
+      </ul>
     </div>
   </section>
 
@@ -953,23 +1015,9 @@ def page_home():
         </div>
         <p>Small enough for a card, sweet enough to keep for years.</p>
       </div>
-      <ul class="gift-grid">
-{gift_cards(pg)}
+      <ul class="gift-grid gift-pics">
+{home_gifts(pg)}
       </ul>
-    </div>
-  </section>
-
-  <section class="tight">
-    <div class="wrap">
-      <div class="band honey">
-        <div>
-          <p class="eyebrow">Custom</p>
-          <h2>Your photos, on the fridge</h2>
-          <p>Upload your favorite pictures, choose a frame and move or zoom each one until it looks just right. We turn them into a set of glossy 2 × 2 inch magnets. As many as you like, from 1 to 100, and you can mix them with any of our designs.</p>
-          <div class="actions"><a class="btn" href="photo-magnets.html">Make photo magnets</a></div>
-        </div>
-        <div class="band-art" aria-hidden="true">{"".join(showcase_img(pg, o, n, cls="ph") for o, n in (("family", 1), ("travel", 1), ("pets", 2), ("graduation", 1), ("baby", 2), ("wedding", 3)))}</div>
-      </div>
     </div>
   </section>
 
@@ -1007,7 +1055,11 @@ def page_home():
   </section>
 
 {social_band(pg)}  <section class="about" id="about">
-    <div class="wrap about-grid">
+    <div class="wrap about-grid about-seal">
+      <div class="seal">
+        {seal("hero")}
+        <div class="season-scene" aria-hidden="true"></div>
+      </div>
       <div>
         <p class="eyebrow">About us</p>
         <h2 style="font-size:clamp(30px,4vw,44px);margin-top:10px">A little house that works like a hive</h2>
@@ -1031,7 +1083,7 @@ def page_home():
           '"description":"Handmade fridge magnets and gifts, designed, printed and pressed in a small family studio near Atlanta, Georgia."},'
           '{"@type":"WebSite","name":"Little Hive House","url":"https://littlehivehouse.com/","publisher":{"@id":"https://littlehivehouse.com/#org"}}]}</script>\n')
     body = ld + body
-    write("index.html", head(pg, None, f"Handmade fridge magnets: {TOTAL_TEXT} original designs in {len(COLLECTIONS)} collections, plus custom photo magnets and big orders for weddings and businesses.", "") + body + chrome_end(pg))
+    write("index.html", head(pg, None, f"Handmade fridge magnets: {TOTAL_TEXT} original designs in {len(COLLECTIONS)} collections, plus custom photo magnets and big orders for weddings and businesses.", "") + body + chrome_end(pg, ("home.js",)))
 
 
 def photo_tiles():
