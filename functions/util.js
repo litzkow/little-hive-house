@@ -67,8 +67,12 @@ async function rateLimit(action, id, max, windowS) {
 
 function clientIp(rawRequest) {
   if (!rawRequest) return "";
+  // Google's load balancer appends the real caller IP at the END of X-Forwarded-For; earlier entries can be set by the
+  // caller, so taking the first one let anyone rotate the value and slip past the abuse limits. Use the trusted last
+  // hop, the same way the access log (audit.js) does.
   const xf = rawRequest.headers && rawRequest.headers["x-forwarded-for"];
-  return (xf ? String(xf).split(",")[0] : rawRequest.ip || "").trim();
+  const list = String(Array.isArray(xf) ? xf.join(",") : (xf || "")).split(",").map((s) => s.trim()).filter(Boolean);
+  return list.length ? list[list.length - 1] : String(rawRequest.ip || "").trim();
 }
 
 module.exports = { cleanEmail, text, emailKey, isAnonymous, requireAuth, requireAccount, requireAdmin, who, rateLimit, clientIp, EMAIL_RE };
