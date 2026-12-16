@@ -1575,7 +1575,7 @@ li.product.mlang-off{display:none !important}
 .hx { padding: 0; isolation: isolate; background: #E9DAC5; --hh: min(66.6vw, max(540px, 100svh - 106px)); --hs: max(48.8vw, min(66.67vw, var(--hh) / .775)); height: var(--hh); }
 .hx-stage { position: absolute; inset: auto 0 0 auto; height: var(--hs); aspect-ratio: 2100 / 1024; }   /* from the bottom up, so the handle always shows */
 .hx-scene, .hx-scene img { position: absolute; inset: 0; width: 100%; height: 100%; }
-.hx-copy { --side: max(24px, (100vw - 1240px) / 2); position: relative; z-index: 2; max-width: none; height: 100%; padding-inline: var(--side); display: flex; align-items: center; pointer-events: none; }
+.hx-copy { --side: max(24px, (100vw - 1240px) / 2); position: relative; z-index: 3; max-width: none; height: 100%; padding-inline: var(--side); display: flex; align-items: center; pointer-events: none; }
 .hx-copy > div { width: min(640px, calc(100vw - var(--hs) * .85 - var(--side) - 26px)); padding-top: 34px; pointer-events: auto; }
 .hx h1 { font-size: clamp(28px, 4.5vw, 80px); line-height: 1.04; letter-spacing: -.015em; margin-top: 12px; }
 .hx .eyebrow { color: #6A5845; }
@@ -1586,6 +1586,8 @@ li.product.mlang-off{display:none !important}
 .hx-hint { display: flex; align-items: center; justify-content: flex-end; gap: 10px; margin: 24px 0 0; font-family: "Caveat", cursive; font-weight: 600; font-size: 26px; line-height: 1.1; color: #6A5845; }
 .hx-hint svg { width: 54px; height: 24px; flex: none; }
 .hx-door { list-style: none; margin: 0; padding: 0; position: absolute; inset: 0; z-index: 1; }
+/* the snow (leaves, petals, hearts...) falls in front of the magnets and behind the words and buttons (Thiago, 16 Dec 2026) */
+.hx > .drift { z-index: 2; }
 .hx-door li { position: absolute; left: var(--x); top: var(--y); width: 8.1%; aspect-ratio: 1; transform: translate(var(--mx, 0px), var(--my, 0px)) rotate(var(--r)); animation: hx-snap .5s cubic-bezier(.2, 1.3, .4, 1) backwards; animation-delay: calc(var(--i) * 45ms + 120ms); }
 @keyframes hx-snap { 0% { opacity: 0; scale: 1.35; } 70% { opacity: 1; scale: .98; } 100% { scale: 1; } }
 .hx-door a { display: block; position: relative; cursor: grab; touch-action: pan-y; -webkit-touch-callout: none; user-select: none; -webkit-user-select: none; transition: transform .22s ease; }
