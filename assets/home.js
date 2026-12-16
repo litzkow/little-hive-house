@@ -44,32 +44,47 @@
   (function () {
     var st = document.getElementById("st");
     if (!st) return;
-    var range = st.querySelector("input"), imgs = st.querySelectorAll("img"), mag = st.querySelector(".st-mag"), go = document.getElementById("st-go");
+    var range = st.querySelector("input"), imgs = st.querySelectorAll(".st-before img, .st-mag img"), mag = st.querySelector(".st-mag"), go = document.getElementById("st-go");
     var chips = document.querySelectorAll(".st-chip"), now = chips[0], touched = false, raf = 0;
-    function set(p) { p = Math.max(0, Math.min(100, p)); st.style.setProperty("--p", p + "%"); range.value = p; st.classList.toggle("no-l", p < 22); st.classList.toggle("no-r", p > 78); }
+    function set(p) { p = Math.max(0, Math.min(100, p)); st.style.setProperty("--p", p + "%"); range.value = p; st.classList.toggle("no-l", p < 22); st.classList.toggle("no-r", p > 78); real(p <= 14); }
+    // once the line has passed, the camera steps back: the magnet goes down to its real size, 2 x 2 inches
+    var step = 0;
+    function real(on) {
+      clearTimeout(step);
+      if (!on) { st.classList.remove("real"); return; }
+      step = setTimeout(function () { st.classList.add("real"); }, 450);
+    }
     // both pictures sit in exactly the same place, so the line turns one into the other
     function place() {
       var im = imgs[0], w = im.naturalWidth, h = im.naturalHeight, W = st.clientWidth, H = st.clientHeight;
       if (!w || !W) return;
-      var fx = +now.getAttribute("data-x"), fy = +now.getAttribute("data-y");
-      var s = Math.max(W / 2 / (fx * w), W / 2 / ((1 - fx) * w), H / 2 / (fy * h), H / 2 / ((1 - fy) * h));
-      var l = W / 2 - fx * w * s, t = H / 2 - fy * h * s, side = Math.round(Math.min(W * .78, H * .74));
-      mag.style.width = mag.style.height = side + "px";
-      [[imgs[0], 0, 0], [imgs[1], (W - side) / 2, (H - side) / 2]].forEach(function (q) {
-        q[0].style.cssText = "width:" + w * s + "px;height:" + h * s + "px;left:" + (l - q[1]) + "px;top:" + (t - q[2]) + "px;object-fit:fill;max-width:none";
+      // the square of the photo that becomes the magnet (left, top, side): it never cuts a head
+      var b = now.getAttribute("data-box").split(",").map(Number), s = Math.max(W / w, H / h), side = b[2] * s;
+      // the magnet goes as close to the middle as the photo allows, and the photo always fills the picture
+      function fit(size, from, len) { return Math.max(size - (len - from) * s, Math.min(from * s, (size - side) / 2)); }
+      var mx = fit(W, b[0], w), my = fit(H, b[1], h);
+      // how much smaller the real 2 inches are in this view (the picture behind shows about 6.5 inches)
+      st.style.setProperty("--real", (W * 2 / 6.5 / side).toFixed(3));
+      mag.style.cssText = "position:absolute;left:" + mx + "px;top:" + my + "px;width:" + side + "px;height:" + side + "px";
+      [[imgs[0], mx, my], [imgs[1], 0, 0]].forEach(function (q) {
+        q[0].style.cssText = "width:" + w * s + "px;height:" + h * s + "px;left:" + (q[1] - b[0] * s) + "px;top:" + (q[2] - b[1] * s) + "px;object-fit:fill;max-width:none";
       });
       st.classList.add("ready");
     }
-    function sway(from, to, ms) {
-      cancelAnimationFrame(raf);
+    function glide(from, to, ms, then) {
+      cancelAnimationFrame(raf); clearTimeout(rest);
       if (calm) { set(to); return; }
       var t0 = performance.now();
-      (function step(t) {
-        var k = Math.min(1, (t - t0) / ms), e = k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
+      (function next(t) {
+        if (touched) return;
+        var k = Math.min(1, Math.max(0, (t - t0) / ms)), e = k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
         set(from + (to - from) * e);
-        if (k < 1 && !touched) raf = requestAnimationFrame(step);
+        if (k < 1) raf = requestAnimationFrame(next); else if (then) rest = setTimeout(then, 1300);
       })(t0);
     }
+    var rest = 0;
+    // half photo, half magnet for a moment, then the whole magnet at its real size
+    function sway() { glide(98, 45, 1700, function () { glide(45, 7, 1300); }); }
     imgs[0].addEventListener("load", place);
     if (imgs[0].complete) place();
     if (window.ResizeObserver) new ResizeObserver(place).observe(st); else addEventListener("resize", place);
@@ -86,14 +101,14 @@
         chips.forEach(function (o) { o.setAttribute("aria-pressed", o === c ? "true" : "false"); });
         go.href = c.getAttribute("data-href");
         var pre = new Image();
-        pre.onload = function () { imgs[1].src = imgs[0].src = pre.src; place(); touched = false; sway(96, 42, 1500); };
+        pre.onload = function () { imgs[1].src = imgs[0].src = pre.src; place(); touched = false; sway(); };
         pre.src = c.getAttribute("data-photo");
       });
     });
     set(50);
     if (window.IntersectionObserver && !calm) {
       var io = new IntersectionObserver(function (es) {
-        if (es[0].isIntersecting) { io.disconnect(); if (!touched) sway(98, 46, 1900); }
+        if (es[0].isIntersecting) { io.disconnect(); if (!touched) sway(); }
       }, { threshold: .55 });
       io.observe(st);
     }

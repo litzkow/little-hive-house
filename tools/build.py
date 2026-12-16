@@ -42,7 +42,7 @@ FONTS = ("https://fonts.googleapis.com/css2?family=Anton&family=Bebas+Neue&famil
          "&family=Jost:wght@400;500;600;700&family=Playfair+Display:ital,wght@1,700"
          "&family=Caveat:wght@600&family=Dancing+Script:wght@600&family=Cormorant+Garamond:ital,wght@1,600&display=swap")
 
-from home_hero import HERO_MAGNETS, small as hero_small  # noqa: E402
+from home_hero import HERO_MAGNETS, HERO_SEASONS, STORY_PHOTOS, small as hero_small  # noqa: E402
 import raster  # noqa: E402
 raster.main()
 import print_art  # noqa: E402
@@ -868,41 +868,62 @@ def sale_home():
 
 # ---------------------------------------------------------------- home page, the new look (16 Dec 2026)
 # The fridge at the top: the kitchen made with ChatGPT and eleven real magnets on its door, each one a link to its
-# page (tools/home_hero.py has the list and makes the pictures; assets/home.js lets people move them around).
+# page, three of them for the season (tools/home_hero.py has the list and makes the pictures; assets/home.js lets people move them around).
+def hero_season_magnet(d):
+    c, sl = d.split("/")
+    return f"assets/art/{d}", f"m/{d}.html", title_for(BY_SLUG[c], sl)
+
+
 def hero_fridge(pg):
+    today = datetime.date.today().strftime("%m-%d")
+    now = next(se for se in HERO_SEASONS if in_season(today, se[0], se[1]))
     out = []
     for i, (img, href, name, price, dx, dy, rot) in enumerate(HERO_MAGNETS):
         k = i if i < 6 else i + 1           # the door's handle takes the first place of the third row
         col, row = k % 3, k // 3
         x, y = (764 + col * 198) / 15.36, (134 + row * 196) / 10.24            # on the wide picture (1536 x 1024)
-        tx, ty = (82 + col * 247) / 10.24, (1100 + row * 243) / 18.36          # on the tall one (1024 x 1836)
-        out.append(f"""<li{' class="hx-more"' if row > 2 else ""} style="--i:{i};--x:{x:.2f}%;--y:{y:.2f}%;--tx:{tx:.2f}%;--ty:{ty:.2f}%;--dx:{dx}%;--dy:{dy}%;--r:{rot}deg"><a href="{pg.p}{href}" draggable="false" aria-label="{E(name)}"><img src="{pg.p}{hero_small(img)}" width="400" height="400" alt="" decoding="async" draggable="false"></a><span class="hx-tag" aria-hidden="true"><span>{E(name)}</span> <b translate="no">{price}</b></span></li>""")
-    return f'<ul class="hx-door">{"".join(out)}</ul>'
+        tx, ty = (86 + col * 250) / 10.24, (1096 + row * 250) / 18.36          # on the tall one (1024 x 1836)
+        slot = ""
+        if img is None:
+            slot = f' data-season-slot="{href}"'
+            img, href, name = hero_season_magnet(now[3][href])
+        out.append(f"""<li{' class="hx-more"' if row > 2 else ""}{slot} style="--i:{i};--x:{x:.2f}%;--y:{y:.2f}%;--tx:{tx:.2f}%;--ty:{ty:.2f}%;--dx:{dx}%;--dy:{dy}%;--r:{rot}deg"><a href="{pg.p}{href}" draggable="false" aria-label="{E(name)}"><img src="{pg.p}{hero_small(img)}" width="400" height="400" alt="" decoding="async" draggable="false"></a><span class="hx-tag" aria-hidden="true"><span>{E(name)}</span> <b translate="no">{price}</b></span></li>""")
+    # the page is built once, the year goes on: the visitor's date picks the season's three magnets before they show
+    seasons = []
+    for a, b, sid, picks in HERO_SEASONS:
+        items = []
+        for d in picks:
+            img, href, name = hero_season_magnet(d)
+            items.append([pg.p + hero_small(img), pg.p + href, name])
+        seasons.append([int(a.replace("-", "")), int(b.replace("-", "")), sid, items])
+    js = ("<script>(function(){var S=" + json.dumps(seasons, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/") + ";"
+          "(window.LHHDoor=function(k){for(var i=0;i<S.length;i++){var s=S[i];if(s[0]<=s[1]?k>=s[0]&&k<=s[1]:k>=s[0]||k<=s[1]){"
+          "document.querySelectorAll('.hx-door [data-season-slot]').forEach(function(li){var m=s[3][+li.getAttribute('data-season-slot')],a=li.querySelector('a'),g=li.querySelector('img');"
+          "if(g.getAttribute('src')===m[0])return;g.src=m[0];a.href=m[1];a.setAttribute('aria-label',m[2]);li.querySelector('.hx-tag span').textContent=m[2]});return s[2]}}})"
+          "((new Date().getMonth()+1)*100+new Date().getDate())})()</script>")
+    return f'<ul class="hx-door">{"".join(out)}</ul>{js}'
 
 
-# "Your photos, on the fridge": the line that turns a photo into a magnet. (occasion, photo, where the subject is in it: x, y)
-STORY = [("pets", "dog-2", .55, .55), ("family", "grandparents-1", .49, .46), ("wedding", "wedding-1", .53, .5),
-         ("baby", "family-3", .52, .58), ("graduation", "grad-1", .6, .5), ("travel", "beach-3", .52, .55)]
-
-
+# "Your photos, on the fridge": the line that turns a photo into a magnet (the photos: tools/home_hero.py STORY_PHOTOS)
 def photo_story(pg):
     occ = {o[0]: o for o in OCCASIONS}
+    order = list(STORY_PHOTOS)
     chips = "".join(
-        f'<button type="button" class="st-chip" data-photo="{pg.p}assets/stock/{ph}.webp" data-x="{x}" data-y="{y}" data-href="{pg.p}photo-magnets.html?frame={occ[o][3]}#custom" aria-pressed="{"true" if i == 0 else "false"}">'
+        f'<button type="button" class="st-chip" data-photo="{pg.p}assets/hero/story-{o}.webp" data-box="{",".join(str(v) for v in STORY_PHOTOS[o][2:])}" data-href="{pg.p}photo-magnets.html?frame={occ[o][3]}#custom" aria-pressed="{"true" if i == 0 else "false"}">'
         f'<img src="{pg.p}assets/showcase/{o}-1.webp" width="480" height="480" alt="" loading="lazy" decoding="async"><span>{E(occ[o][1])}</span></button>'
-        for i, (o, ph, x, y) in enumerate(STORY))
-    first = f"{pg.p}assets/stock/{STORY[0][1]}.webp"
+        for i, o in enumerate(order))
+    first = f"{pg.p}assets/hero/story-{order[0]}.webp"
     return f"""  <section class="story" id="occasions">
     <div class="wrap story-grid">
       <div class="story-copy">
         <p class="eyebrow">Photo magnets</p>
         <h2>Your photos, on the fridge</h2>
         <p>Upload, pick a frame, move and zoom each photo. Any number from 1 to 100, from $4.</p>
-        <a class="btn" id="st-go" href="{pg.p}photo-magnets.html?frame={occ[STORY[0][0]][3]}#custom">Make photo magnets</a>
+        <a class="btn" id="st-go" href="{pg.p}photo-magnets.html?frame={occ[order[0]][3]}#custom">Make photo magnets</a>
       </div>
       <div class="st" id="st">
         <div class="st-layer st-before"><img src="{first}" alt="" decoding="async" draggable="false"></div>
-        <div class="st-layer st-after"><div class="st-mag"><img src="{first}" alt="" decoding="async" draggable="false"></div></div>
+        <div class="st-layer st-after"><div class="st-wall"></div><div class="st-mag"><div class="st-face"><img src="{first}" alt="" decoding="async" draggable="false"></div><span class="st-size st-w" translate="no" aria-hidden="true">2 in</span><span class="st-size st-h" translate="no" aria-hidden="true">2 in</span></div></div>
         <span class="st-label st-l" aria-hidden="true">Your photo</span><span class="st-label st-r" aria-hidden="true">Your magnet</span>
         <div class="st-line" aria-hidden="true"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></span></div>
         <input type="range" min="0" max="100" value="50" step="1" aria-label="Slide to turn the photo into a magnet">
