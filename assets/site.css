@@ -1807,3 +1807,5 @@ html:not([data-lang="en"]) .hx h1 { font-size: clamp(28px, 4vw, 72px); }
 /* header between a phone and a tablet: the Instagram button is in the menu and in the footer, so it gives its place to the cart */
 @media (max-width: 800px) { .nav a.ig-btn { display: none; } }
 @media (min-width: 521px) and (max-width: 640px) { html:not([data-lang="en"]) .menu-btn { width: 44px; padding: 0; justify-content: center; font-size: 0; gap: 0; } }
+/* the season band: long words (agradecimentos, pinakamahusay, Бесконечное) stay inside their column (16 Dec 2026) */
+@media (min-width: 821px) { html:not([data-lang="en"]) .spot-copy h2 { font-size: clamp(24px, 2.55vw, 36px); overflow-wrap: break-word; } }

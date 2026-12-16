@@ -891,6 +891,24 @@ document.addEventListener("click", function (e) {
     return OK.test(l) ? l : 'en';
   }
   var cur = initial();
+  /* the home page lists its magnets in English: each one becomes its version in this language, when there is one
+     (#home-versions, tools/build.py), and stays in English when there isn't. Never an empty band. */
+  (function () {
+    var box = document.getElementById('home-versions'), V = {};
+    if (!box) return;
+    try { V = JSON.parse(box.textContent); } catch (e) {}
+    document.querySelectorAll('main li.product[data-mlang="en"]').forEach(function (li) {
+      var add = li.querySelector('[data-add]'), id = add && add.getAttribute('data-add');
+      var name = cur !== 'en' && cur !== 'all' && Object.prototype.hasOwnProperty.call(V, id) && V[id][cur];
+      if (!name) { li.setAttribute('data-mlang-fb', 'pt es fr fil vi zh ko ru ar'); return; }
+      var old = add.getAttribute('data-name'), v = id + '-' + cur, a = li.querySelector('h3 a'), img = li.querySelector('img.mag'), see = li.querySelector('[data-view]');
+      img.src = img.getAttribute('src').replace(id + '.webp', v + '.webp');
+      a.setAttribute('href', 'm/' + v + '.html'); a.textContent = name;
+      add.setAttribute('data-add', v); add.setAttribute('data-name', name);
+      see.setAttribute('aria-label', see.getAttribute('aria-label').replace(old, name));
+      li.setAttribute('data-mlang', cur);
+    });
+  })();
   function apply() {
     var items = document.querySelectorAll('li.product[data-mlang]');
     for (var i = 0; i < items.length; i++) {

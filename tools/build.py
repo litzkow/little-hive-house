@@ -962,6 +962,19 @@ def home_gifts(pg):
                      for (t, line, href), art in zip(GIFTS, GIFT_ART))
 
 
+def home_versions():
+    """The magnets of the home page (season band, favorites) are in English; this tells site.js the title of each one's
+    version in the visitor's language, so the band is never empty in Portuguese, Spanish... (16 Dec 2026).
+    {"christmas/merry-christmas": {"pt": "Feliz Natal · Português", ...}}: the version's id is the same plus "-pt"."""
+    out = {}
+    for c, s in [pick for se in SEASONS for pick in se[6]] + HOME_FAVORITES:
+        col = BY_SLUG[c]
+        vs = {l: title_for(col, v) for l, v in ((col.get("alt") or {}).get(s) or {}).items() if l != "en" and v == f"{s}-{l}"}
+        if vs:
+            out[f"{c}/{s}"] = vs
+    return json.dumps(out, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
+
+
 def page_home():
     pg = Page("")
     cards = "\n".join(lit(col_card(pg, c), c["slug"]) for c in top_level())
@@ -1022,6 +1035,7 @@ def page_home():
       <ul class="products four lit">
 {feat}
       </ul>
+      <script type="application/json" id="home-versions">{home_versions()}</script>
     </div>
   </section>
 
