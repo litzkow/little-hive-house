@@ -75,6 +75,9 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: .
+      # o GitHub às vezes leva uns segundos para listar o pacote que acabou de receber ("Found 0 artifact(s)")
+      - name: Esperar o GitHub registrar o pacote
+        run: sleep 30
       - name: Publicar
         id: deploy
         uses: actions/deploy-pages@v4
