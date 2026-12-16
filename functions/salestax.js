@@ -1,8 +1,10 @@
 "use strict";
 /* Monthly Georgia sales tax reminder (the owners file a Sales & Use Tax return every month, due the 20th).
    On the 12th it emails the shop (in Portuguese, for the owners) and pushes a notification with last month's numbers:
-   sales, Georgia sales and the Georgia sales tax the customers paid, or "file a zero return" when there was none.
-   A sale counts in the month the card was charged (cash basis; with charge on ship that is when the order shipped). */
+   the site's Georgia sales by place and the sales tax the customers paid, or "file a zero return" when there was none.
+   A sale counts in the month the card was charged (cash basis; with charge on ship that is when the order shipped).
+   Etsy, Amazon and TikTok Shop collect and pay the tax on their own sales (marketplace facilitators): those orders
+   never go on the shop's return, so they are only counted apart. */
 
 const { mailAdmin } = require("./config");
 const deps = require("./deps");
@@ -48,13 +50,20 @@ const isGA = (o) => {
   return String((o.pricing && o.pricing.taxState) || a.state || "").toUpperCase() === "GA" && String(a.country || "US").toUpperCase() === "US";
 };
 
-/** Pure: the month's numbers from [{id, data}]. */
+/** Sold on a store that collects and pays the sales tax itself. */
+const isMarket = (o) => ["etsy", "amazon", "tiktok"].includes(String(o.source || ""));
+
+/** Pure: the month's numbers from [{id, data}]; only the site's own sales, the marketplaces' apart. */
 function summarize(docs, start, end) {
-  const out = { orders: 0, sales: 0, gaOrders: 0, gaSales: 0, gaTax: 0, otherSales: 0, otherTax: 0, refunds: 0, gaRefundedTax: 0, list: [] };
-  let sales = 0, gaSales = 0, gaTax = 0, otherSales = 0, otherTax = 0, refunds = 0, gaRefTax = 0;
+  const out = { marketOrders: 0, marketSales: 0, orders: 0, sales: 0, gaOrders: 0, gaSales: 0, gaTax: 0, otherSales: 0, otherTax: 0, refunds: 0, gaRefundedTax: 0, list: [] };
+  let sales = 0, gaSales = 0, gaTax = 0, otherSales = 0, otherTax = 0, refunds = 0, gaRefTax = 0, market = 0;
   for (const { id, data: o } of docs) {
     const t = saleTime(o);
     const total = cents((o.pricing && o.pricing.total) || 0), tax = cents((o.pricing && o.pricing.tax) || 0);
+    if (isMarket(o)) {
+      if (t !== null && t >= start && t < end) { out.marketOrders += 1; market += total - tax; }
+      continue;
+    }
     if (t !== null && t >= start && t < end) {
       out.orders += 1;
       sales += total - tax;
@@ -70,17 +79,47 @@ function summarize(docs, start, end) {
     }
   }
   return { ...out, sales: dollars(sales), gaSales: dollars(gaSales), gaTax: dollars(gaTax), otherSales: dollars(otherSales), otherTax: dollars(otherTax),
-    refunds: dollars(refunds), gaRefundedTax: dollars(gaRefTax) };
+    refunds: dollars(refunds), gaRefundedTax: dollars(gaRefTax), marketSales: dollars(market) };
+}
+
+/* The county line of the return for places already looked up (ZIP -> county as the Georgia Tax Center lists it).
+   Stripe Tax only says "Georgia", so a ZIP that isn't here goes to the owners as city + ZIP with a link to look it up. */
+const COUNTY_BY_ZIP = { 30114: "028 - Cherokee" };
+
+/** Pure: the site's Georgia sales by place, as the return needs them: [{city, zip, county, sales, tax}]. */
+function byPlace(docs, list) {
+  const rows = new Map();
+  for (const l of list.filter((x) => x.ga)) {
+    const o = (docs.find((d) => d.id === l.id) || {}).data || {};
+    const a = (o.shipping && o.shipping.address) || {};
+    const city = String(a.city || "").trim(), zip = String(a.postal_code || "").slice(0, 5);
+    const county = COUNTY_BY_ZIP[zip] || "", k = county || zip || city.toLowerCase();   // one line per county
+    const r = rows.get(k) || { city, zip, county, sales: 0, tax: 0 };
+    r.sales += cents(l.total) - cents(l.tax); r.tax += cents(l.tax);
+    rows.set(k, r);
+  }
+  return [...rows.values()].map((r) => ({ ...r, sales: dollars(r.sales), tax: dollars(r.tax) }));
+}
+
+async function monthDocs(now) {
+  const period = previousMonth(now);
+  // a card is charged up to some weeks after the order (hold, extra magnets), so look a little before the month
+  const since = new Date(period.start - 40 * 86400000).toISOString();
+  const q = await deps.db().collection("orders").where("paidAt", ">=", since).get();
+  return { period, docs: q.docs.map((d) => ({ id: d.id, data: d.data() })) };
+}
+/** The month before `now`: {period, summary}; nothing is sent. */
+async function monthSummary(now = Date.now()) {
+  const { period, docs } = await monthDocs(now);
+  const summary = summarize(docs, period.start, period.end);
+  summary.places = byPlace(docs, summary.list);
+  return { period, summary };
 }
 
 async function salesTaxReminder(now = Date.now()) {
-  const period = previousMonth(now);
-  // orders are authorized at most ~7 days before they are charged, so look a little before the month
-  const since = new Date(period.start - 40 * 86400000).toISOString();
-  const q = await deps.db().collection("orders").where("paidAt", ">=", since).get();
-  const sum = summarize(q.docs.map((d) => ({ id: d.id, data: d.data() })), period.start, period.end);
+  const { period, summary: sum } = await monthSummary(now);
   await mail.send({ to: mailAdmin(), kind: "admin_sales_tax", data: { period, summary: sum } });
   return { period: period.label, ...sum, list: undefined };
 }
 
-module.exports = { salesTaxReminder, summarize, previousMonth, saleTime, nyMonthStart };
+module.exports = { salesTaxReminder, monthSummary, summarize, byPlace, isMarket, previousMonth, saleTime, nyMonthStart };

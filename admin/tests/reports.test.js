@@ -223,6 +223,29 @@ test('sales tax stays out of sales and profit; refunds give tax back in proporti
   assert.equal(year.incomeTaxReserve, R.round2(year.profit * 0.3));
 });
 
+test('sales tax to pay: only the site, in the month the card was charged; Etsy, Amazon and TikTok pay their own', () => {
+  const d = (m, day) => new Date(2026, m - 1, day, 12).toISOString();
+  const o = (x) => Object.assign({ status: 'paid', items: [{ kind: 'design', price: 5, qty: 1 }], stripe: { fee: 1 } }, x);
+  const orders = [
+    o({ paidAt: d(11, 15), payment: { state: 'captured', capturedAt: d(11, 16) }, pricing: { subtotal: 40, shipping: 0, tax: 2.8, taxState: 'GA', total: 42.8 } }),
+    o({ paidAt: d(11, 27), payment: { state: 'captured', capturedAt: d(12, 3) }, pricing: { subtotal: 34.02, shipping: 0, tax: 2.38, taxState: 'GA', total: 36.4 } }),
+    o({ paidAt: d(11, 28), payment: { state: 'authorized' }, pricing: { subtotal: 10, shipping: 0, tax: 0.7, taxState: 'GA', total: 10.7 } }),
+    o({ source: 'etsy', paidAt: d(11, 29), payment: { state: 'captured', capturedAt: d(11, 29) }, pricing: { subtotal: 17.56, shipping: 5.49, tax: 2.07, total: 25.12 },
+      shipping: { address: { state: 'CO' } }, refunds: [{ amount: 25.12, at: d(11, 30), status: 'succeeded' }], refundedTotal: 25.12 }),
+  ];
+  const nov = R.monthMetrics(orders, {}, '2026-11'), dec = R.monthMetrics(orders, {}, '2026-12');
+  assert.equal(nov.taxOwed, 2.8);
+  assert.deepEqual(nov.taxByState, { GA: 2.8 });
+  assert.equal(nov.marketTax, 2.07);
+  assert.equal(nov.taxRefunded, 0);
+  assert.equal(nov.refunds, 23.05, 'the refund still leaves the sales, without its tax');
+  assert.equal(nov.orders, 4, 'sales still count in the month they were made');
+  assert.equal(dec.taxOwed, 2.38);
+  assert.equal(R.totalsOf([nov, dec]).marketTax, 2.07);
+  assert.equal(R.marketOf(orders[3]), 'Etsy');
+  assert.equal(R.marketOf(orders[0]), '');
+});
+
 test('growth plan: each product priced like the cart (bundle, volume discount, free shipping) with the Settings costs', () => {
   const catalog = require('../../functions/catalog.json');
   const s = { magnetUnitCost: 0.44, packagingCost: 1.5, defaultLabelCost: 5, stripePct: 2.9, stripeFixed: 0.3 };

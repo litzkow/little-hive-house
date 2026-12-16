@@ -141,6 +141,15 @@
     return { subtotal: subtotal, discounts: discounts, promo: promo, shipping: shipping, tax: tax, total: total,
              taxState: tax > 0 ? String(p.taxState || (o.shipping && o.shipping.address && o.shipping.address.state) || '?').toUpperCase() : '' };
   }
+  /* Etsy, Amazon and TikTok Shop collect and pay the sales tax on their own sales: it is never the shop's to file */
+  var MARKETS = { etsy: 'Etsy', amazon: 'Amazon', tiktok: 'TikTok' };
+  function marketOf(o) { return (o && MARKETS[o.source]) || ''; }
+  /* the tax goes on the return of the month the card was charged (cash basis, same as functions/salestax.js); 0 = not charged yet */
+  function taxDate(o) {
+    var pay = o.payment || {};
+    if (pay.capturedAt) return toMs(pay.capturedAt);
+    return pay.state === 'authorized' ? 0 : orderDate(o);
+  }
   function refundsOf(o) {
     /* failed or canceled Stripe refunds never reached the customer */
     var list = Array.isArray(o.refunds) ? o.refunds.filter(function (r) { return r && num(r.amount) > 0 && (!r.status || r.status === 'succeeded' || r.status === 'pending'); }) : [];
@@ -213,7 +222,7 @@
     return { orders: 0, magnets: 0, grossSales: 0, discounts: 0, shippingCharged: 0, refunds: 0, refundCount: 0, netSales: 0,
              stripeFees: 0, feesEstimated: 0, labels: 0, labelsEstimated: 0, productCosts: 0, fixedCosts: 0, adSpend: 0, costs: 0,
              profit: 0, margin: null, roi: null, aov: 0, customers: 0, returningCustomers: 0, repeatRate: null, totalCollected: 0,
-             salesTax: 0, taxRefunded: 0, taxOwed: 0, taxByState: {}, stripeTaxFees: 0, incomeTaxPct: 0, incomeTaxReserve: 0, profitAfterTax: 0 };
+             salesTax: 0, marketTax: 0, taxRefunded: 0, taxOwed: 0, taxByState: {}, stripeTaxFees: 0, incomeTaxPct: 0, incomeTaxReserve: 0, profitAfterTax: 0 };
   }
   /* range = {from, to} in ms (to exclusive); opts.months = how many months of fixed costs to count (default 1) */
   function summarize(orders, settings, range, opts) {
@@ -238,11 +247,7 @@
         m.discounts += p.discounts;
         m.shippingCharged += p.shipping;
         m.totalCollected += p.total;
-        if (p.tax > 0) {
-          m.salesTax += p.tax;
-          m.taxByState[p.taxState] = (m.taxByState[p.taxState] || 0) + p.tax;
-          m.stripeTaxFees += p.total * s.stripeTaxPct / 100;
-        }
+        if (p.tax > 0 && !marketOf(o)) m.stripeTaxFees += p.total * s.stripeTaxPct / 100;
         m.stripeFees += fee.amount;
         if (fee.estimated && fee.amount) m.feesEstimated += 1;
         m.labels += lab.amount;
@@ -251,10 +256,15 @@
         var k = customerKey(o);
         if (k) perCustomer[k] = (perCustomer[k] || 0) + 1;
       }
+      var own = pricing(o), td = taxDate(o);
+      if (own.tax > 0 && td && inRange(td)) {
+        if (marketOf(o)) m.marketTax += own.tax;
+        else { m.salesTax += own.tax; m.taxByState[own.taxState] = (m.taxByState[own.taxState] || 0) + own.tax; }
+      }
       refundsOf(o).forEach(function (r) {
         if (!inRange(r.at)) return;
         m.refunds += r.amount - r.tax; m.refundCount += 1;
-        if (r.tax) { m.taxRefunded += r.tax; var st = pricing(o).taxState; m.taxByState[st] = (m.taxByState[st] || 0) - r.tax; }
+        if (r.tax && !marketOf(o)) { m.taxRefunded += r.tax; var st = pricing(o).taxState; m.taxByState[st] = (m.taxByState[st] || 0) - r.tax; }
       });
     });
     Object.keys(perCustomer).forEach(function (k) {
@@ -270,7 +280,7 @@
     /* ads count on the day they were paid (a day belongs to the range when its noon does) */
     Object.keys(s.adSpendByDay).forEach(function (k) { var p = k.split('-'); if (inRange(new Date(+p[0], +p[1] - 1, +p[2], 12).getTime())) m.adSpend += s.adSpendByDay[k]; });
     ['grossSales', 'discounts', 'shippingCharged', 'refunds', 'stripeFees', 'labels', 'productCosts', 'fixedCosts', 'adSpend', 'totalCollected',
-     'salesTax', 'taxRefunded', 'stripeTaxFees'].forEach(function (k) { m[k] = round2(m[k]); });
+     'salesTax', 'marketTax', 'taxRefunded', 'stripeTaxFees'].forEach(function (k) { m[k] = round2(m[k]); });
     Object.keys(m.taxByState).forEach(function (k) { m.taxByState[k] = round2(m.taxByState[k]); });
     m.netSales = round2(m.grossSales - m.discounts + m.shippingCharged - m.refunds);
     m.costs = round2(m.stripeFees + m.stripeTaxFees + m.labels + m.productCosts + m.fixedCosts + m.adSpend);
@@ -306,7 +316,7 @@
   function totalsOf(rows) {
     var t = emptyMetrics();
     ['orders', 'magnets', 'grossSales', 'discounts', 'shippingCharged', 'refunds', 'refundCount', 'stripeFees', 'feesEstimated', 'labels',
-     'labelsEstimated', 'productCosts', 'fixedCosts', 'adSpend', 'totalCollected', 'salesTax', 'taxRefunded', 'stripeTaxFees'].forEach(function (k) {
+     'labelsEstimated', 'productCosts', 'fixedCosts', 'adSpend', 'totalCollected', 'salesTax', 'marketTax', 'taxRefunded', 'stripeTaxFees'].forEach(function (k) {
       t[k] = round2(rows.reduce(function (a, r) { return a + num(r[k]); }, 0));
     });
     rows.forEach(function (r) { Object.keys(r.taxByState || {}).forEach(function (k) { t.taxByState[k] = round2((t.taxByState[k] || 0) + r.taxByState[k]); }); });
@@ -500,7 +510,7 @@
     num: num, round2: round2, toMs: toMs, settingsWithDefaults: settingsWithDefaults, perSheet: perSheet,
     monthKey: monthKey, monthRange: monthRange, shiftMonth: shiftMonth, monthLabel: monthLabel, startOfDay: startOfDay,
     orderDate: orderDate, isSale: isSale, isAbandoned: isAbandoned, isPaymentLink: isPaymentLink, itemMagnets: itemMagnets, itemPrice: itemPrice, magnetsOf: magnetsOf,
-    pricing: pricing, refundsOf: refundsOf, refundedTotal: refundedTotal, refundable: refundable, stripeFee: stripeFee, labelCost: labelCost,
+    pricing: pricing, marketOf: marketOf, taxDate: taxDate, refundsOf: refundsOf, refundedTotal: refundedTotal, refundable: refundable, stripeFee: stripeFee, labelCost: labelCost,
     wasShipped: wasShipped, stage: stage, matchesTab: matchesTab, customerKey: customerKey, collectionOf: collectionOf,
     summarize: summarize, taxLines: taxLines, monthMetrics: monthMetrics, monthly: monthly, totalsOf: totalsOf, refundsByReason: refundsByReason, topItems: topItems,
     salesBetween: salesBetween, refundsBetween: refundsBetween, dailySales: dailySales, home: home, customers: customers,

@@ -83,11 +83,11 @@
       .sort(function (a, b) { return m.taxByState[b] - m.taxByState[a]; });
     var taxCard = '<section class="card gap-top"><div class="card-head"><div><h2>Sales tax · not your money</h2><p class="sub">' + esc(period) +
       ' · kept apart from sales and profit</p></div></div><table class="pl">' +
-      '<tr><td>Collected from customers<span class="why">Added on top of prices at checkout</span></td><td>' + money(m.salesTax) + '</td></tr>' +
+      '<tr><td>Collected from customers<span class="why">On the site, in the month the card was charged</span></td><td>' + money(m.salesTax) + '</td></tr>' +
       '<tr><td>Given back in refunds<span class="why">The tax part of refunds</span></td><td>' + h.signedMoney(-m.taxRefunded) + '</td></tr>' +
       '<tr class="sum big"><td>Owed to the state<span class="why">Pay this when you file sales tax</span></td><td>' + money(m.taxOwed) + '</td></tr>' +
       states.map(function (k) { return '<tr><td>' + esc(k === '?' ? 'Unknown state' : k) + '</td><td>' + money(m.taxByState[k]) + '</td></tr>'; }).join('') +
-      '</table>' + (m.salesTax ? '' : '<p class="small muted" style="margin-top:10px">No sales tax collected in this period.</p>') + '</section>';
+      '</table>' + (m.marketTax ? '<p class="small muted" style="margin-top:10px">Etsy, Amazon and TikTok collect and pay the tax on their own sales, so it is not here: you don’t file it.</p>' : '') + (m.salesTax ? '' : '<p class="small muted" style="margin-top:10px">No sales tax collected in this period.</p>') + '</section>';
     var topReason = reasons[0];
     var html = head('Reports', 'Reports', esc(period),
       '<label><span class="sr">Month</span><select class="input" id="r-month" style="width:auto">' + months.map(function (k) {
