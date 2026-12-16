@@ -44,7 +44,7 @@
   (function () {
     var st = document.getElementById("st");
     if (!st) return;
-    var range = st.querySelector("input"), imgs = st.querySelectorAll(".st-before img, .st-mag img"), mag = st.querySelector(".st-mag"), go = document.getElementById("st-go");
+    var range = st.querySelector("input"), imgs = st.querySelectorAll(".st-before img, .st-mag img"), mag = st.querySelector(".st-mag"), hand = st.querySelector(".st-hand img"), go = document.getElementById("st-go");
     var chips = document.querySelectorAll(".st-chip"), now = chips[0], touched = false, raf = 0;
     function set(p) { p = Math.max(0, Math.min(100, p)); st.style.setProperty("--p", p + "%"); range.value = p; st.classList.toggle("no-l", p < 22); st.classList.toggle("no-r", p > 78); real(p <= 14); }
     // once the line has passed, the camera steps back: the magnet goes down to its real size, 2 x 2 inches
@@ -63,8 +63,13 @@
       // the magnet goes as close to the middle as the photo allows, and the photo always fills the picture
       function fit(size, from, len) { return Math.max(size - (len - from) * s, Math.min(from * s, (size - side) / 2)); }
       var mx = fit(W, b[0], w), my = fit(H, b[1], h);
-      // how much smaller the real 2 inches are in this view (the picture behind shows about 6.5 inches)
-      st.style.setProperty("--real", (W * 2 / 6.5 / side).toFixed(3));
+      // the real size: in the picture with the hand (1536 x 1024), 2 inches are 350 px, right beside the first finger
+      var q = Math.max(W / 1536, H / 1024), hx = Math.max(W - 1536 * q, Math.min(0, W * .4 - 752 * q)), hy = (H - 1024 * q) / 2;
+      var cx = 752 * q + hx, cy = 590 * q + hy, v = st.style;
+      hand.style.width = 1536 * q + "px"; hand.style.height = 1024 * q + "px"; hand.style.left = hx + "px"; hand.style.top = hy + "px";
+      v.setProperty("--real", (350 * q / side).toFixed(4)); v.setProperty("--zoom", (side / (350 * q)).toFixed(4));
+      v.setProperty("--ox", 752 * q + "px"); v.setProperty("--oy", 590 * q + "px");
+      v.setProperty("--dx", mx + side / 2 - cx + "px"); v.setProperty("--dy", my + side / 2 - cy + "px");
       mag.style.cssText = "position:absolute;left:" + mx + "px;top:" + my + "px;width:" + side + "px;height:" + side + "px";
       [[imgs[0], mx, my], [imgs[1], 0, 0]].forEach(function (q) {
         q[0].style.cssText = "width:" + w * s + "px;height:" + h * s + "px;left:" + (q[1] - b[0] * s) + "px;top:" + (q[2] - b[1] * s) + "px;object-fit:fill;max-width:none";
