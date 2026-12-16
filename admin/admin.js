@@ -534,7 +534,9 @@
     var a = document.activeElement;
     return !!(a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName) && !/^(checkbox|radio|color|button|submit|file)$/.test(a.type));
   }
-  /* the tallest the page has been in this orientation while nothing was being typed: the real screen, on this phone */
+  /* the tallest the page has been in this orientation while nothing was being typed: the real screen, on this phone.
+     Kept per width too: a folding iPhone (iPhone Duo) has two screens, and the bar must not stay at the height of the
+     open one after it is closed (16 Dec 2026). */
   var fullH = {};
   /* iPhone/iPad installed on the Home Screen: the app covers the whole screen, so its real height is the screen's own
      (15 Nov 2026: the app opened already "short" after a PDF, so the tallest height seen was the wrong one too). */
@@ -545,7 +547,7 @@
     return Math.abs(window.innerWidth - w) <= 2 ? h : 0;   // not in split view / Slide Over
   }
   function screenHeight() {
-    var portrait = !window.matchMedia || window.matchMedia('(orientation: portrait)').matches, key = portrait ? 'p' : 'l';
+    var portrait = !window.matchMedia || window.matchMedia('(orientation: portrait)').matches, key = (portrait ? 'p' : 'l') + window.innerWidth;
     if (!typing()) fullH[key] = Math.max(fullH[key] || 0, window.innerHeight);
     return Math.max(fullH[key] || window.innerHeight, realScreen(portrait));
   }

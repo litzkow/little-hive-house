@@ -940,7 +940,7 @@ TINTS = {"places": "#F2CFA2", "world": "#BFD6E6", "watercolor-cities": "#EBCFD6"
          "summer": "#BFE0DF", "brasil": "#C9DFB2"}
 # eight favorites on the home page, one of each kind
 HOME_FAVORITES = [("places", "san-francisco-poster"), ("night-sky", "to-the-moon-and-back"), ("kitchen-words", "but-first-coffee-classic"),
-                  ("world", "paris-poster"), ("bee-kind", "queen-bee-classic"), ("great-masters", "the-great-wave"),
+                  ("world", "paris-poster"), ("home-notes", "home-sweet-home-painted"), ("great-masters", "the-great-wave"),
                   ("furry-friends", "dog-mom-classic"), ("brasil", "pao-de-queijo")]
 
 
@@ -983,7 +983,7 @@ def page_home():
       </div></div>
     </div>
     <div class="hx-stage">
-      <picture class="hx-scene" aria-hidden="true"><source media="(max-width: 699px)" srcset="assets/hero/kitchen-tall.webp"><img src="assets/hero/kitchen-wide.webp" alt="" width="2100" height="1024" fetchpriority="high" decoding="async"></picture>
+      <picture class="hx-scene" aria-hidden="true"><source media="(max-width: 699px) and (min-height: 451px), (max-width: 559px)" srcset="assets/hero/kitchen-tall.webp"><img src="assets/hero/kitchen-wide.webp" alt="" width="2100" height="1024" fetchpriority="high" decoding="async"></picture>
       {hero_fridge(pg)}
     </div>
   </section>
