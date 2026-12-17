@@ -617,7 +617,17 @@ html.studio-open { overflow: hidden; }
   .menu-btn { width: 40px; min-height: 40px; }
   .cart-btn { padding: 0 11px; min-height: 40px; gap: 6px; }
 }
-@media (max-width: 340px) { .brand span { display: none; } }
+/* the name stacks before it can touch the buttons, in every language ("Carrinho", "Корзина" are longer than "Cart") (17 Dec 2026) */
+@media (max-width: 520px) {
+  .brand span { white-space: normal; width: 5.2em; font-size: 11px; line-height: 1.08; letter-spacing: .14em; padding-top: 2px; }
+}
+@media (max-width: 390px) {
+  .wrap.header-row { gap: 4px; }
+  .nav { gap: 4px; }
+  .menu-btn, .acct-btn, .theme-btn { width: 36px; height: 36px; min-height: 36px; }
+  .cart-btn { padding: 0 9px; font-size: 13.5px; gap: 5px; }
+}
+@media (max-width: 355px) { .brand span { display: none; } }
 
 .foot-cols > div { min-width: 0; }
 .foot-cols a { overflow-wrap: break-word; }
