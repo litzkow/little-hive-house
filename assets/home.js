@@ -6,38 +6,131 @@
   var calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
   var html = document.documentElement;
 
-  // ---------- the fridge at the top: drag a magnet, or click it to open its page
+  // ---------- the fridge at the top: move the magnets anywhere on the door, or tap one to open its page (16 Dec 2026)
+  //  - with a finger: hold a magnet for a moment (it lifts) and take it in any direction, or just pull it sideways;
+  //    a quick swipe up or down is the page scrolling and never moves anything
+  //  - a magnet stays where it is put, always on the door: not on the words, the wall, the round corner or the handle
+  //  - a while after the last touch, or when the fridge leaves the screen, they all slide back to their places
   (function () {
     var door = document.querySelector(".hx-door");
     if (!door) return;
-    var top = 20;
-    door.querySelectorAll("li").forEach(function (li) {
-      var a = li.querySelector("a"), x = 0, y = 0, sx, sy, ox, oy, on = false, moved = false;
-      a.addEventListener("pointerdown", function (e) {
-        if (e.button) return;
-        on = true; moved = false; sx = e.clientX; sy = e.clientY; ox = x; oy = y;
+    var HOLD = 140, TIDY = 8000, top = 20, tidy = 0, held = null, all = [];
+
+    /* where the door is in each picture, in parts of its width and height (kitchen-tall / kitchen-wide.webp) */
+    function zone() {
+      var W = door.clientWidth, H = door.clientHeight, tall = W < H, hero = door.closest(".hx").getBoundingClientRect(), d = door.getBoundingClientRect();
+      var z = tall ? { l: .015 * W, r: .85 * W, t: .588 * H, b: .99 * H, round: [.77 * W, .67 * H] }
+                   : { l: .618 * W, r: .995 * W, t: hero.top - d.top + 52, b: .985 * H, knob: [.62 * W, .755 * H, .83 * W, .91 * H] };
+      if (document.documentElement.dir === "rtl") {
+        var l = z.l; z.l = W - z.r; z.r = W - l; z.rtl = true;
+        if (z.round) z.round[0] = W - z.round[0];
+        if (z.knob) z.knob = [W - z.knob[2], z.knob[1], W - z.knob[0], z.knob[3]];
+      }
+      return z;
+    }
+    function between(v, a, b) { return Math.max(a, Math.min(b, v)); }
+
+    function Magnet(li) {
+      var a = li.querySelector("a"), me = { x: 0, y: 0 }, sx, sy, ox, oy, off = 0, moved = false;
+      function put(x, y) { me.x = x; me.y = y; li.style.setProperty("--mx", x + "px"); li.style.setProperty("--my", y + "px"); }
+      function glide(x, y, done) {
+        clearTimeout(off); li.classList.add("back"); put(x, y);
+        off = setTimeout(function () { li.classList.remove("back"); if (done) done(); }, calm ? 0 : 620);
+      }
+      /* the nearest place on the door */
+      function fit(x, y) {
+        var z = zone(), w = li.offsetWidth, h = li.offsetHeight, L = li.offsetLeft, T = li.offsetTop, l = z.l, r = z.r;
+        y = between(T + y, z.t, z.b - h);
+        if (z.round && y < z.round[1]) {   // the round corner at the top of the phone's fridge
+          var k = (z.round[1] - y) / (z.round[1] - z.t);
+          if (z.rtl) l += (z.round[0] - l) * k; else r -= (r - z.round[0]) * k;
+        }
+        return [between(L + x, l, r - w) - L, y - T];
+      }
+      /* let go over the handle: it slides to the nearest free spot */
+      function settle() {
+        var z = zone(), k = z.knob, w = li.offsetWidth, h = li.offsetHeight, X = li.offsetLeft + me.x, Y = li.offsetTop + me.y;
+        if (!k || X >= k[2] || X + w <= k[0] || Y >= k[3] || Y + h <= k[1]) return;
+        var up = Y + h - k[1], side = z.rtl ? X + w - k[0] : k[2] - X;
+        var p = side < up ? fit(me.x + (z.rtl ? -side : side), me.y) : fit(me.x, me.y - up);
+        glide(p[0], p[1]);
+      }
+      me.home = function (wait) {
+        if (!me.x && !me.y) return;
+        setTimeout(function () { if (held !== me) glide(0, 0, function () { li.style.zIndex = ""; }); }, wait);
+      };
+      me.reset = function () { clearTimeout(off); li.classList.remove("back", "held"); li.style.zIndex = ""; put(0, 0); };
+      function start(cx, cy) { sx = cx; sy = cy; moved = false; }
+      function lift() {
+        if (held) return;
+        clearTimeout(tidy); clearTimeout(off);
+        if (li.classList.contains("back")) {   // caught on its way: it stays under the finger
+          var m = new DOMMatrix(getComputedStyle(li).transform); li.classList.remove("back"); put(m.m41, m.m42);
+        }
+        held = me; ox = me.x; oy = me.y; li.style.zIndex = ++top; li.classList.add("held");
+      }
+      function drag(cx, cy) { var p = fit(ox + cx - sx, oy + cy - sy); moved = true; put(p[0], p[1]); }
+      function drop() {
+        if (held !== me) return;
+        held = null; li.classList.remove("held"); settle(); later();
+      }
+
+      // ----- a finger (touch events: only they can tell the page not to scroll once the magnet is lifted)
+      var hold = 0, dead = false;
+      a.addEventListener("touchstart", function (e) {
+        clearTimeout(hold);
+        if (e.touches.length > 1) { dead = true; drop(); return; }
+        dead = false; start(e.touches[0].clientX, e.touches[0].clientY);
+        hold = setTimeout(lift, HOLD);
+      }, { passive: true });
+      a.addEventListener("touchmove", function (e) {
+        if (dead) return;
+        var t = e.touches[0], dx = Math.abs(t.clientX - sx), dy = Math.abs(t.clientY - sy);
+        if (held !== me) {
+          if (dx < 7 && dy < 7) return;                                     // a tap shakes a little
+          clearTimeout(hold);
+          if (dy >= dx) { dead = true; return; }                            // a quick swipe: the page scrolls
+          lift();
+        } else if (!moved && dx < 4 && dy < 4) { e.preventDefault(); return; }
+        if (!e.cancelable) { dead = true; drop(); return; }                 // the page is already scrolling
+        e.preventDefault(); drag(t.clientX, t.clientY);
+      }, { passive: false });
+      a.addEventListener("touchend", function (e) {
+        clearTimeout(hold);
+        if (held === me && moved) e.preventDefault();                       // moved, not tapped: don't open the page
+        drop();
+      }, { passive: false });
+      a.addEventListener("touchcancel", function () { clearTimeout(hold); dead = true; drop(); });
+      a.addEventListener("contextmenu", function (e) { if (held === me || e.pointerType === "touch") e.preventDefault(); });
+
+      // ----- a mouse or a pen
+      var on = false;
+      a.addEventListener("pointerdown", function (e) { if (e.pointerType === "touch" || e.button) return;
+        on = true; start(e.clientX, e.clientY);
+        try { a.setPointerCapture(e.pointerId); } catch (err) {}            // a fast mouse doesn't leave the magnet behind
       });
       a.addEventListener("pointermove", function (e) {
         if (!on) return;
-        var dx = e.clientX - sx, dy = e.clientY - sy;
-        if (!moved) {
-          if (Math.abs(dx) + Math.abs(dy) < 7) return;
-          moved = true; li.style.zIndex = ++top; li.classList.add("held");
-          try { a.setPointerCapture(e.pointerId); } catch (err) {}
+        if (held !== me) {
+          if (Math.abs(e.clientX - sx) + Math.abs(e.clientY - sy) < 6) return;
+          lift();
         }
-        // a magnet never leaves the picture
-        var h = door.closest(".hx").getBoundingClientRect(), r = li.getBoundingClientRect();
-        var bx = r.left - x, by = r.top - y;
-        x = Math.max(h.left + 6 - bx, Math.min(h.right - 6 - r.width - bx, ox + dx));
-        y = Math.max(h.top + 6 - by, Math.min(h.bottom - 6 - r.height - by, oy + dy));
-        li.style.setProperty("--mx", x + "px"); li.style.setProperty("--my", y + "px");
+        drag(e.clientX, e.clientY);
       });
-      function drop() { on = false; li.classList.remove("held"); }
-      a.addEventListener("pointerup", drop);
-      a.addEventListener("pointercancel", drop);
+      function up() { if (on) { on = false; drop(); } }
+      a.addEventListener("pointerup", up);
+      a.addEventListener("pointercancel", up);
       a.addEventListener("click", function (e) { if (moved) { e.preventDefault(); moved = false; } });
       a.addEventListener("dragstart", function (e) { e.preventDefault(); });
-    });
+      return me;
+    }
+
+    function clean() { if (!held) all.forEach(function (m, i) { m.home(i * 50); }); }
+    function later() { clearTimeout(tidy); tidy = setTimeout(clean, TIDY); }
+    door.querySelectorAll("li").forEach(function (li) { all.push(Magnet(li)); });
+    if (window.IntersectionObserver) new IntersectionObserver(function (es) { if (!es[0].isIntersecting) { clearTimeout(tidy); if (!held) all.forEach(function (m) { m.reset(); }); } }).observe(door);
+    var width = innerWidth;   // turned or folded phone: another picture, so back to the places (not when Safari's bar hides)
+    addEventListener("resize", function () { if (innerWidth !== width) { width = innerWidth; held = null; all.forEach(function (m) { m.reset(); }); } });
   })();
 
   // ---------- "Your photos, on the fridge": the photo on one side of the line, the magnet on the other

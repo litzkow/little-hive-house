@@ -1590,18 +1590,25 @@ li.product.mlang-off{display:none !important}
 .hx > .drift { z-index: 2; }
 .hx-door li { position: absolute; left: var(--x); top: var(--y); width: 8.1%; aspect-ratio: 1; transform: translate(var(--mx, 0px), var(--my, 0px)) rotate(var(--r)); animation: hx-snap .5s cubic-bezier(.2, 1.3, .4, 1) backwards; animation-delay: calc(var(--i) * 45ms + 120ms); }
 @keyframes hx-snap { 0% { opacity: 0; scale: 1.35; } 70% { opacity: 1; scale: .98; } 100% { scale: 1; } }
-.hx-door a { display: block; position: relative; cursor: grab; touch-action: pan-y; -webkit-touch-callout: none; user-select: none; -webkit-user-select: none; transition: transform .22s ease; }
+.hx-door a { display: block; position: relative; cursor: grab; touch-action: pan-y pinch-zoom; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; -webkit-user-drag: none; user-select: none; -webkit-user-select: none; transition: transform .16s ease-out; }
+.hx-door a::before { content: ""; position: absolute; inset: -8px; }   /* easier to catch: a bit around the magnet counts too */
 .hx-door img { width: 100%; height: auto; aspect-ratio: 1; display: block; border-radius: 1px; box-shadow: 0 1px 1px rgba(70, 48, 24, .42), 2px 3px 4px rgba(70, 48, 24, .26), 5px 9px 15px -3px rgba(70, 48, 24, .34); transition: box-shadow .22s ease; }
 /* the glossy front and the thickness of a real magnet */
 .hx-door a::after { content: ""; position: absolute; inset: 0; pointer-events: none; border-radius: 1px; background: linear-gradient(118deg, rgba(255, 250, 238, .3), rgba(255, 250, 238, .06) 30%, transparent 48%, rgba(70, 48, 24, .07)); box-shadow: inset 1px 1px 0 rgba(255, 255, 255, .42), inset -1px -1.5px 0 rgba(43, 33, 24, .26); }
-.hx-door li:hover { z-index: 19; }
-.hx-door li:hover a { transform: scale(1.12); }
+.hx-door li.back { transition: transform .55s cubic-bezier(.3, 1.15, .4, 1); }
+.hx-door li.held { will-change: transform; }
+/* only with a mouse: on a phone "hover" gets stuck after a tap and the magnet would stay big */
+@media (hover: hover) {
+  .hx-door li:hover { z-index: 19; }
+  .hx-door li:hover a { transform: scale(1.12); }
+  .hx-door li:hover img { box-shadow: 0 1px 1px rgba(70, 48, 24, .3), 5px 8px 10px rgba(70, 48, 24, .22), 10px 20px 28px -6px rgba(70, 48, 24, .4); }
+}
 .hx-door li.held a { cursor: grabbing; transform: scale(1.16); }
-.hx-door li:hover img { box-shadow: 0 1px 1px rgba(70, 48, 24, .3), 5px 8px 10px rgba(70, 48, 24, .22), 10px 20px 28px -6px rgba(70, 48, 24, .4); }
 .hx-door li.held img { box-shadow: 0 2px 3px rgba(70, 48, 24, .2), 14px 26px 36px -6px rgba(70, 48, 24, .42); }
+@media (prefers-reduced-motion: reduce) { .hx-door li.back, .hx-door a { transition: none; } }
 .hx-tag { position: absolute; left: 50%; bottom: -19px; z-index: 3; transform: translate(-50%, 6px) rotate(calc(var(--r) * -1)); display: flex; gap: 8px; padding: 4px 12px; border-radius: 999px; background: #2B2118; color: #FFF6E5; font-size: 13.5px; line-height: 1.5; white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity .18s ease, transform .18s ease; }
 .hx-tag b { color: #F9D88A; font-weight: 600; }
-.hx-door li:hover .hx-tag { opacity: 1; transform: translate(-50%, 0) rotate(calc(var(--r) * -1)); }
+@media (hover: hover) { .hx-door li:hover .hx-tag { opacity: 1; transform: translate(-50%, 0) rotate(calc(var(--r) * -1)); } }
 .hx-door li.held .hx-tag { opacity: 0; }
 /* the top row only where the whole picture shows, never cut by the garland */
 @media (min-width: 560px) and (min-aspect-ratio: 13 / 10) { .hx-door .hx-top { display: none; } }
