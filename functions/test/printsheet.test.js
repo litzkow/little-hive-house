@@ -525,3 +525,20 @@ test("corner marks: a small L on each corner of the 2 in face, on the fold, only
   assert.equal(P.markColour("#000000"), "#FFFFFF");
   assert.equal(P.markColour("#F3E7CF"), "#555555");
 });
+
+test("cut guides: the punch's diagonals pass through the face's corners and stop halfway to the neighbour", () => {
+  const geo = P.geometry(2.45, 2.02, 1.9), slots = P.tilePositions(2.45, 2.02);
+  const g = P.cutGuide(slots[0], geo);
+  const f = slots[0].face, cx = f.x + 72, cy = f.y + 72;
+  assert.equal(g.poly.length, 8);
+  // width flat to flat: 2.84 in
+  assert.ok(Math.abs((g.poly[2][0] - g.poly[7][0]) - 2.84 * 72) < 0.01);
+  // the bottom-right diagonal (points 2 -> 3? no: 1 -> 2) goes through the face's corner (cx + 72, cy - 72)
+  const [a, b] = [g.poly[1], g.poly[2]];
+  const cross = (b[0] - a[0]) * ((cy - 72) - a[1]) - (b[1] - a[1]) * ((cx + 72) - a[0]);
+  assert.ok(Math.abs(cross) < 0.5, "the face corner lies on the diagonal");
+  // the clip is the piece plus half the gap on each side, so two neighbours' lines meet in the middle
+  assert.ok(Math.abs(g.clip.w - (slots[0].size + geo.gapPt)) < 0.01);
+  const g2 = P.cutGuide(slots[1], geo);
+  assert.ok(Math.abs(g.clip.x + g.clip.w - g2.clip.x) < 0.01, "the two halves touch");
+});

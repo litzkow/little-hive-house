@@ -50,7 +50,7 @@ const IMAGE_MIN = 1.9, IMAGE_MAX = 2.3;
    the photo carries on past it, onto the edge (15 Nov 2026: heads with headroom on screen came out touching the edge). */
 const VISIBLE_IN = 1.9;
 /* printSheet.v: sheets made with an older layout are made again when downloaded (4: photos fitted to the visible front). */
-const SHEET_V = 12;   // 12: the gift magnets on the sheet (5 Dec 2026); 11: photos on the edge slide in instead of a mirrored strip
+const SHEET_V = 13;   // 13: the punch's cut guides (18 Dec 2026); 12: the gift magnets on the sheet (5 Dec 2026); 11: photos on the edge slide in instead of a mirrored strip
 const VISIBLE_MIN = 1.7, VISIBLE_MAX = 2.02;
 const SIDE_IN = 0.3;                                 // smallest page margin left/right
 const PAGE_PT = { w: 8.5 * 72, h: 11 * 72 };         // 612 x 792
@@ -605,6 +605,22 @@ function markColour(bg) {
   if (!c) return "#7A7A7A";
   return 0.299 * c[0] + 0.587 * c[1] + 0.114 * c[2] < 110 ? "#FFFFFF" : "#555555";
 }
+/* Cut guides (18 Dec 2026, Thiago): the punch cuts an octagon 2.84 in from flat side to flat side (his test sheet, letter
+   D), whose 4 diagonal sides pass right through the corners of the 2 in face. Each piece gets those 4 diagonals as a thin
+   grey line: laid on the punch window's diagonals, the cut comes out centred, and then the cut paper's corners sit in
+   the press mould's corners. The punch is wider than the space between two pieces, so each piece's lines stop halfway
+   to its neighbour (the diagonals of two pieces meet there, like a lattice) and the straight sides aren't drawn. */
+const PUNCH_IN = 2.84;
+const GUIDE_W = 0.4, GUIDE_COLOUR = "#9A9A9A";
+/** Pure: a piece's cut guide in points: {poly: the punch's 8 corners, clip: {x, y, w, h} the piece's half of the gaps}. */
+function cutGuide(slot, geo, punchIn = PUNCH_IN) {
+  const f = slot.face || slot, cx = f.x + f.size / 2, cy = f.y + f.size / 2;
+  const h = punchIn * 72 / 2, k = (punchIn - FACE_IN) * 72;            // diagonals through the face's corners
+  const poly = [[-h + k, -h], [h - k, -h], [h, -h + k], [h, h - k], [h - k, h], [-h + k, h], [-h, h - k], [-h, -h + k]]
+    .map(([x, y]) => [r6(cx + x), r6(cy + y)]);
+  const half = (slot.size + geo.gapPt) / 2;
+  return { poly, clip: { x: r6(cx - half), y: r6(cy - half), w: r6(2 * half), h: r6(2 * half) } };
+}
 const LABEL_ROOM_PT = 8;   /* the white band kept for an order number (5.5 pt type plus a little air) */
 /* Border = the paper around each picture, which wraps over the edge of the magnet. Any colour: Settings › Printing has the
    default, an order (printBorders {all, items: {<item index>: colour}}) or a test sheet can change it per item. */
@@ -672,6 +688,13 @@ function drawSheet(doc, F, { order, page, sheets, placed, images, date, geo, bor
     if (c !== WHITE) { const r = borderRect(slots[t.slot], geo, !!labels); doc.rect(r.x, r.y, r.w, r.h).fill(c); }
     if (img) doc.image(img, a.x, a.y, { width: a.size, height: a.size });
     if (needsMarks(c, edge)) for (const m of cornerMarks(slots[t.slot])) doc.moveTo(m[0], m[1]).lineTo(m[2], m[3]).lineWidth(MARK_W).strokeColor(markColour(c)).stroke();
+  }
+  // the punch's cut guides, on top of everything so they show on any colour
+  for (const t of placed) {
+    const g = cutGuide(slots[t.slot], geo);
+    doc.save().rect(g.clip.x, g.clip.y, g.clip.w, g.clip.h).clip();
+    doc.polygon(...g.poly).lineWidth(GUIDE_W).strokeColor(GUIDE_COLOUR).stroke();
+    doc.restore();
   }
   // "Print together": the order each piece belongs to, small, in the white space under the piece (outside the cut)
   if (labels) {
@@ -1043,7 +1066,7 @@ function renderOneForTest(tile, o) {
 }
 
 module.exports = {
-  cornerMarks, markColour, needsMarks, MARK_ARM,
+  cornerMarks, markColour, needsMarks, MARK_ARM, cutGuide, PUNCH_IN,
   _renderOne: renderOneForTest, _toPrintVisible: toPrintVisible,
   DPI, COLS, ROWS, PER_PAGE, FACE_IN, FACE_PX, VISIBLE_IN, VISIBLE_MIN, VISIBLE_MAX, visibleSize, SHEET_V, PHOTO_BORDER, fillFor, CUT_IN, CUT_MIN, CUT_MAX, IMAGE_IN, IMAGE_MIN, IMAGE_MAX, PAGE_PT, SCALE, MAX_TILES, ALIASES, ENHANCE,
   pageCount, geometry, cutSize, imageSize, tilePositions, borderRect, borderColour, itemBorder, colourName, ringMean, WHITE, AUTO, fillIndexes, windowPx, planTiles, placeTiles, frameId, fileName, storagePath, enhanceParams, printSettings,
