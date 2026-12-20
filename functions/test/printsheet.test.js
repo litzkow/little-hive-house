@@ -73,12 +73,13 @@ test("geometry: US Letter, 9 pieces of the punch size, the picture a hair over 2
   assert.equal(pt.length, 9);
   assert.ok(near(pt[0].size, 172.8) && near(pt[0].art.size, 149.76) && near(pt[0].face.size, 144));
   assert.ok(near(pt[0].x, 612 - (pt[2].x + pt[2].size)), "centred left to right");
-  assert.ok(near(pt[1].x - (pt[0].x + pt[0].size), 0.35 * 72));
+  assert.ok(near(pt[1].x - (pt[0].x + pt[0].size), g.gapX * 72) && near(g.gapX, 0.4), "columns: 0.05 in further apart than rows (20 Dec 2026)");
+  assert.ok(near(pt[3].y - (pt[0].y + pt[0].size), 0.35 * 72), "rows: as before");
   // the picture is centred in its piece, with white paper all around (0.16 in each side here)
   assert.ok(near(pt[4].art.x - pt[4].x, 0.16 * 72) && near(pt[4].art.y - pt[4].y, 0.16 * 72));
   for (const t of pt) assert.ok(t.art.x >= 0.25 * 72 && t.art.x + t.art.size <= 612 - 0.25 * 72 && t.art.y >= 36 && t.art.y + t.art.size <= 792 - 36);
   // white between two pictures: the gap plus the white of both pieces
-  assert.ok(near(pt[1].art.x - (pt[0].art.x + pt[0].art.size), (0.35 + 2 * 0.16) * 72));
+  assert.ok(near(pt[1].art.x - (pt[0].art.x + pt[0].art.size), (0.4 + 2 * 0.16) * 72));
   // defaults and limits
   assert.equal(P.imageSize(undefined), 2.02);
   assert.equal(P.imageSize(2.2), 2.2);
@@ -499,7 +500,7 @@ test("borderRect: on labelled sheets the colour stays out of the white band unde
     assert.ok(free >= 7.9, `cut ${cut}: ${free} pt of white between rows`);
     const plain = P.borderRect(pt[0], g);
     assert.equal(top.w, plain.size, "sideways the colour still goes into the gap");
-    assert.equal(plain.w, plain.h);
+    assert.ok(plain.w <= plain.h + 1e-6, "sideways the colour never reaches further than up and down");
   }
 });
 
@@ -538,7 +539,29 @@ test("cut guides: the punch's diagonals pass through the face's corners and stop
   const cross = (b[0] - a[0]) * ((cy - 72) - a[1]) - (b[1] - a[1]) * ((cx + 72) - a[0]);
   assert.ok(Math.abs(cross) < 0.5, "the face corner lies on the diagonal");
   // the clip is the piece plus half the gap on each side, so two neighbours' lines meet in the middle
-  assert.ok(Math.abs(g.clip.w - (slots[0].size + geo.gapPt)) < 0.01);
+  assert.ok(Math.abs(g.clip.w - (slots[0].size + geo.gapXPt)) < 0.01);
+  assert.ok(Math.abs(g.clip.h - (slots[0].size + geo.gapPt)) < 0.01);
   const g2 = P.cutGuide(slots[1], geo);
   assert.ok(Math.abs(g.clip.x + g.clip.w - g2.clip.x) < 0.01, "the two halves touch");
+});
+
+test("20 Dec 2026: a white line of at least 0.1 in between two columns, the columns further apart, the rows as before", () => {
+  for (const cut of [2.1, 2.3, 2.45, 2.55, 2.8, 2.95]) {
+    for (const labels of [false, true]) {
+      const g = P.geometry(cut, 2.02), pt = P.tilePositions(cut, 2.02);
+      if (g.cols < 2) continue;
+      const a = P.borderRect(pt[0], g, labels), b = P.borderRect(pt[1], g, labels);
+      assert.ok(b.x - (a.x + a.w) >= 0.1 * 72 - 1e-6, `cut ${cut}: ${(b.x - (a.x + a.w)) / 72} in of white between columns`);
+      // their 2.45 in punch and smaller: the colour still reaches 0.1 in past the cut sideways; bigger pieces have less room
+      if (cut <= 2.45) assert.ok(a.x - pt[0].x <= -0.1 * 72 + 1e-6, `cut ${cut}: the colour still reaches 0.1 in past the cut sideways`);
+      else assert.ok(a.x < pt[0].x, `cut ${cut}: the colour still goes past the cut sideways`);
+      const last = P.borderRect(pt[g.cols - 1], g, labels);
+      assert.ok(a.x >= 0.1 * 72 && last.x + last.w <= 612 - 0.1 * 72, `cut ${cut}: inside the printable page`);
+      assert.ok(g.gapX >= g.gap, "columns never closer than rows");
+    }
+  }
+  const g = P.geometry(2.45, 2.02);
+  assert.ok(Math.abs(g.gap - 0.275) < 1e-6, "rows: same spacing as before");
+  assert.ok(Math.abs(g.gapX - 0.325) < 1e-6, "columns: 0.05 in further apart");
+  assert.ok(Math.abs(g.left - 18) < 1e-6, "0.25 in page margin");
 });

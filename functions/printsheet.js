@@ -50,9 +50,15 @@ const IMAGE_MIN = 1.9, IMAGE_MAX = 2.3;
    the photo carries on past it, onto the edge (15 Nov 2026: heads with headroom on screen came out touching the edge). */
 const VISIBLE_IN = 1.9;
 /* printSheet.v: sheets made with an older layout are made again when downloaded (4: photos fitted to the visible front). */
-const SHEET_V = 13;   // 13: the punch's cut guides (18 Dec 2026); 12: the gift magnets on the sheet (5 Dec 2026); 11: photos on the edge slide in instead of a mirrored strip
+const SHEET_V = 14;   // 14: wider white line between the columns (20 Dec 2026); 13: the punch's cut guides (18 Dec 2026); 12: the gift magnets on the sheet (5 Dec 2026); 11: photos on the edge slide in instead of a mirrored strip
 const VISIBLE_MIN = 1.7, VISIBLE_MAX = 2.02;
-const SIDE_IN = 0.3;                                 // smallest page margin left/right
+const SIDE_IN = 0.3;                                 // page margin left/right the rows' spacing is worked out with (unchanged)
+/* 20 Dec 2026, Thiago: the white line between two columns was too thin (about 1 mm) to cut along precisely. The columns
+   now sit a little further apart (page margin 0.25 in instead of 0.3 in, still inside the Canon's printable area) and
+   the colour around each piece stops 0.05 in before the middle of that gap, so a white line of 0.1 in (2.5 mm) stays
+   between two columns. The rows stay as they were. */
+const COL_SIDE_IN = 0.25;
+const COL_WHITE_IN = 0.1;
 const PAGE_PT = { w: 8.5 * 72, h: 11 * 72 };         // 612 x 792
 const SVG_UNITS = 600;                               // the frames' coordinate system = the 2 in face
 const SCALE = FACE_PX / SVG_UNITS;                   // 2 px per unit
@@ -90,10 +96,13 @@ function geometry(cutIn, imageIn, visibleIn) {
   const cols = Math.max(1, Math.min(COLS, Math.floor((USE_W_IN + MIN_GAP_IN) / (cut + MIN_GAP_IN))));
   const rows = Math.max(1, Math.min(ROWS, Math.floor((USE_H_IN + MIN_GAP_IN) / (cut + MIN_GAP_IN))));
   const gx = cols > 1 ? (8.5 - 2 * SIDE_IN - cols * cut) / (cols - 1) : 0.5, gy = rows > 1 ? (USE_H_IN - rows * cut) / (rows - 1) : 0.5;
-  const gap = Math.min(0.5, gx, gy);
-  const cutPt = cut * 72, gapPt = gap * 72, artPt = artPx / DPI * 72;
-  const gridW = cols * cutPt + (cols - 1) * gapPt, gridH = rows * cutPt + (rows - 1) * gapPt;
-  return { cut, image: r6(artPx / DPI), face: FACE_IN, visible: r6(visPx / DPI), visPx, gap: r6(gap), cutPt: r6(cutPt), artPt: r6(artPt), artPx, gapPt: r6(gapPt),
+  const gap = Math.min(0.5, gx, gy);                 // between two rows (and the columns' smallest)
+  // between two columns: as wide as the narrower side margins allow, never less than between two rows
+  const gxCol = cols > 1 ? (8.5 - 2 * COL_SIDE_IN - cols * cut) / (cols - 1) : 0.5;
+  const gapX = Math.max(gap, Math.min(0.5, gxCol));
+  const cutPt = cut * 72, gapPt = gap * 72, gapXPt = gapX * 72, artPt = artPx / DPI * 72;
+  const gridW = cols * cutPt + (cols - 1) * gapXPt, gridH = rows * cutPt + (rows - 1) * gapPt;
+  return { cut, image: r6(artPx / DPI), face: FACE_IN, visible: r6(visPx / DPI), visPx, gap: r6(gap), gapX: r6(gapX), cutPt: r6(cutPt), artPt: r6(artPt), artPx, gapPt: r6(gapPt), gapXPt: r6(gapXPt),
     cols, rows, perPage: cols * rows, left: r6((PAGE_PT.w - gridW) / 2), top: r6((PAGE_PT.h - gridH) / 2 + 6) };
 }
 
@@ -116,7 +125,7 @@ function tilePositions(cutIn, imageIn) {
   const out = [];
   for (let i = 0; i < g.perPage; i++) {
     const col = i % g.cols, row = Math.floor(i / g.cols);
-    const x = g.left + col * (g.cutPt + g.gapPt), y = g.top + row * (g.cutPt + g.gapPt);
+    const x = g.left + col * (g.cutPt + g.gapXPt), y = g.top + row * (g.cutPt + g.gapPt);
     out.push({ i, col, row, x: r6(x), y: r6(y), size: g.cutPt,
       art: { x: r6(x - b), y: r6(y - b), size: g.artPt }, face: { x: r6(x + f), y: r6(y + f), size: FACE_IN * 72 } });
   }
@@ -569,11 +578,14 @@ function registerFonts(doc) {
 function borderRect(slot, geo, labels = false) {
   // as far into the white between two pieces as it goes (a thin line stays), so a punch well off centre still cuts colour
   const extra = Math.max(0, Math.min(0.2 * 72, geo.gapPt / 2 - 0.02 * 72));
+  // sideways it stops earlier, so a wider white line stays between two columns to cut along (20 Dec 2026)
+  const gapX = geo.gapXPt || geo.gapPt;
+  const ex = Math.max(0, Math.min(0.2 * 72, gapX / 2 - COL_WHITE_IN * 72 / 2));
   // sheets with order numbers under the pieces ("Print together"): the colour stops at the cut above and below, so the
   // white between two rows stays free for the number (29 Nov 2026: it was printing on top of the colour)
   const ey = labels ? Math.max(0, Math.min(extra, geo.gapPt / 2 - LABEL_ROOM_PT / 2)) : extra;
-  const w = r6(slot.size + 2 * extra), h = r6(slot.size + 2 * ey);
-  return { x: r6(slot.x - extra), y: r6(slot.y - ey), size: w, w, h };
+  const w = r6(slot.size + 2 * ex), h = r6(slot.size + 2 * ey);
+  return { x: r6(slot.x - ex), y: r6(slot.y - ey), size: w, w, h };
 }
 /* Where the front of the magnet starts (5 Dec 2026, Thiago): a tiny corner mark on each corner of the 2 in face, the
    line between what goes on the front and the paper that rolls over the edge to the back. Each mark is an "L" whose
@@ -618,8 +630,8 @@ function cutGuide(slot, geo, punchIn = PUNCH_IN) {
   const h = punchIn * 72 / 2, k = (punchIn - FACE_IN) * 72;            // diagonals through the face's corners
   const poly = [[-h + k, -h], [h - k, -h], [h, -h + k], [h, h - k], [h - k, h], [-h + k, h], [-h, h - k], [-h, -h + k]]
     .map(([x, y]) => [r6(cx + x), r6(cy + y)]);
-  const half = (slot.size + geo.gapPt) / 2;
-  return { poly, clip: { x: r6(cx - half), y: r6(cy - half), w: r6(2 * half), h: r6(2 * half) } };
+  const hx = (slot.size + (geo.gapXPt || geo.gapPt)) / 2, hy = (slot.size + geo.gapPt) / 2;
+  return { poly, clip: { x: r6(cx - hx), y: r6(cy - hy), w: r6(2 * hx), h: r6(2 * hy) } };
 }
 const LABEL_ROOM_PT = 8;   /* the white band kept for an order number (5.5 pt type plus a little air) */
 /* Border = the paper around each picture, which wraps over the edge of the magnet. Any colour: Settings › Printing has the
