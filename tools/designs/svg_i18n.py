@@ -311,9 +311,11 @@ def localize(svg, T, lang, grow=1.1):
         fs = TP.fit(t, font, size * (0.92 if r == "arabic" else 1), room, ls, w)
         if r == "arabic":
             fs = min(fs, max(arabic_cap(x, y, size), size * 0.6))
-        # a line that would become tiny is a sign the translation is too long: keep it readable, it may touch the edge
+        # a line that would become tiny is a sign the translation is too long: keep it as readable as the room allows,
+        # but never past the safe margin (20 Dec 2026: Russian and Filipino lines ran off the magnet and the press cut them)
         if fs < size * 0.55:
-            fs = TP.fit(t, font, size * 0.55, max(room, edge + 40), ls, w)
+            fs = TP.fit(t, font, size * 0.55, max(room, edge), ls, w)
+            fs = min(fs, TP.fit(t, font, fs, max(edge, 40), ls, w))
         if "x" in a and anchor == "middle" and ls:
             x -= ls / 2   # SVG adds the spacing after the last letter too; textpath doesn't
         n += 1

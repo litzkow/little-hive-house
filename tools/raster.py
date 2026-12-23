@@ -79,7 +79,8 @@ def main(force=False):
         print("art up to date")
     else:
         with tempfile.TemporaryDirectory() as tmp:
-            for (svg, webp), png in zip(jobs, _rasterize([s for s, _ in jobs], tmp)):
+            import beirada   # designs drawn 6% further in from the edge (20 Dec 2026)
+            for (svg, webp), png in zip(jobs, beirada.render([s for s, _ in jobs], tmp, _rasterize)):
                 Image.open(png).convert("RGB").save(webp, "WEBP", quality=86, method=6)
         print(f"rendered {len(jobs)} designs")
     email_thumbs(force)

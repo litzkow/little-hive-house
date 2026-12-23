@@ -28,13 +28,18 @@ def main(force=False):
     if not jobs:
         print("print art up to date")
         return
-    with tempfile.TemporaryDirectory() as tmp:
-        spec = [(str(s), os.path.join(tmp, f"{i}.png")) for i, (s, _) in enumerate(jobs)]
+    def rasterize(svgs, tmp):
+        spec = [(str(s), os.path.join(tmp, f"{i}.png")) for i, s in enumerate(svgs)]
         pathlib.Path(tmp, "jobs.json").write_text(json.dumps(spec))
         npm_root = subprocess.check_output(["npm", "root", "-g"]).decode().strip()
         subprocess.run(["node", str(ROOT / "tools" / "raster.js"), os.path.join(tmp, "jobs.json"), str(FONTS), "2"],
                        check=True, env={**os.environ, "NODE_PATH": npm_root})
-        for (_, jpg), (_, png) in zip(jobs, spec):
+        return [png for _, png in spec]
+
+    import beirada   # designs drawn 6% further in from the edge (20 Dec 2026)
+    with tempfile.TemporaryDirectory() as tmp:
+        pngs = beirada.render([s for s, _ in jobs], tmp, rasterize)
+        for (_, jpg), png in zip(jobs, pngs):
             jpg.parent.mkdir(parents=True, exist_ok=True)
             Image.open(png).convert("RGB").save(jpg, "JPEG", quality=90, optimize=True, progressive=True)
     print(f"rendered {len(jobs)} print files")
