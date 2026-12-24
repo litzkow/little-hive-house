@@ -74,7 +74,7 @@
       }).join('') +
       row(T('Still to come', 'Falta cair'), T('Already without each store’s fees', 'Já sem as taxas de cada loja'), money(f.waiting + f.held), 'sum') +
       used.filter(function (x) { return x.key !== 'amazon'; }).map(function (x) {
-        var why = x.error ? noRead : x.key === 'etsy' ? T('Etsy already took ', 'O Etsy já tirou ') + money(x.ads) + T(' in ads and ', ' de anúncios e ') + money(x.listings) + T(' in listings from this balance', ' de publicação dos produtos deste saldo')
+        var why = x.error ? noRead : x.key === 'etsy' ? T('Etsy already charged ', 'O Etsy já cobrou ') + money(x.ads) + T(' in ads and ', ' de anúncios e ') + money(x.listings) + T(' in listings', ' de publicação dos produtos')
           : x.waiting ? T('On the way to the bank', 'A caminho do banco') : T('Nothing waiting', 'Nada parado');
         return row(NAME[x.key], why, x.error ? '–' : h.signedMoney(x.waiting));
       }).join('') +
