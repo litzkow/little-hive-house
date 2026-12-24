@@ -155,6 +155,8 @@ exports.adminTikTokPost = callable("adminTikTokPost", () => require("./tiktok-po
 exports.adminSocial = callable("adminSocial", social, null, { timeoutSeconds: 300, memory: "512MiB" });
 exports.adminAds = callable("adminAds", ads, null, { timeoutSeconds: 300, memory: "512MiB" });
 exports.adminAnalytics = callable("adminAnalytics", analytics, null, { timeoutSeconds: 60 });
+// "From the sale to your bank" in Reports: what each shop deposited and what it still holds (payouts.js)
+exports.adminPayouts = callable("adminPayouts", () => require("./payouts"), null, { timeoutSeconds: 120 });
 exports.adminAnalyticsLive = callable("adminAnalyticsLive", analytics, null, { timeoutSeconds: 30 });
 
 /* ---------- problems customers hit on the site (clientlog.js), sent by navigator.sendBeacon ---------- */

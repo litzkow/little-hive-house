@@ -13,7 +13,7 @@ const { nowIso } = require("./config");
 const KEEP_DAYS = 400;
 const WAIT_MS = 1500;                     // the record never holds an owner's tap for longer than this
 const DENIED_PER_HOUR = 20;               // refused tries kept per network and hour (all of them are in Cloud Logging)
-const QUIET = new Set(["adminAnalytics", "adminAnalyticsLive", "adminPush:check", "adminPush:log"]);
+const QUIET = new Set(["adminAnalytics", "adminAnalyticsLive", "adminPayouts", "adminPush:check", "adminPush:log"]);
 const DENIED = new Set(["permission-denied", "unauthenticated"]);
 
 const clip = (v, n) => String(v == null ? "" : v).replace(/[\u0000-\u001f]+/g, " ").trim().slice(0, n);

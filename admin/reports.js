@@ -8,8 +8,8 @@
      September order refunded in October lowers October.
    - Gross sales = the price of everything sold, before discounts and shipping.
    - Net sales = what customers paid (gross - discounts + shipping charged) minus refunds.
-   - Stripe fees: the real fee saved on the order when Stripe sent it, otherwise an estimate
-     (total x Stripe % + fixed fee from Settings).
+   - Card and store fees: the real fee saved on the order when Stripe sent it, otherwise an estimate (total x Stripe % +
+     fixed fee from Settings). Etsy, Amazon and TikTok Shop orders: that shop's own fees (stripeFee below).
    - Shipping labels: the label cost typed when shipping, or the default label cost for shipped orders without one.
    - Product costs: magnet cost x magnets + packaging cost per order.
    - Ads: what Instagram/Facebook and Etsy charged for ads, plus spend logged by hand (Anúncios page, settings adSpendByDay).
@@ -172,9 +172,40 @@
     var t = pricing(o).total;
     // TikTok Shop keeps its referral fee (8% of what the buyer paid, tax out; it includes the card fee) instead of Stripe
     if (o.source === 'tiktok') return { amount: t > 0 ? round2(t * 0.08) : 0, estimated: true };
+    // Etsy: 6.5% of the items and shipping, 3% + $0.25 of everything the buyer paid (tax too), and $0.20 for each unit
+    // sold (the listing renews). Checked against Etsy's own statement: right to the cent on every sale so far.
+    if (o.source === 'etsy') {
+      var pe = pricing(o), units = (o.items || []).reduce(function (a, it) { return a + qtyOf(it); }, 0);
+      return { amount: t > 0 ? round2(round2((pe.subtotal - pe.discounts + pe.shipping) * 0.065) + round2(t * 0.03 + 0.25) + units * 0.2) : 0, estimated: true };
+    }
     // Amazon Handmade keeps 15% of the sale (item and shipping), at least $1 a magnet; no card fee on top
     if (o.source === 'amazon') return { amount: t > 0 ? round2(Math.max(t * 0.15, magnetsOf(o) * 1)) : 0, estimated: true };
     return { amount: t > 0 ? round2(t * s.stripePct / 100 + s.stripeFixed) : 0, estimated: true };
+  }
+  /* From the sale to the bank, since the shop opened. shops = functions/payouts.js (null while it loads). Amazon doesn't
+     let the app read its deposits: what should come from it is worked out from the orders (its 15% and the labels,
+     which it takes from the sales balance), and is kept out of the sure totals. */
+  function moneyFlow(orders, settings, shops) {
+    var sold = { site: 0, etsy: 0, amazon: 0, tiktok: 0 }, n = { site: 0, etsy: 0, amazon: 0, tiktok: 0 }, held = 0, amazon = 0;
+    (orders || []).filter(isSale).forEach(function (o) {
+      var k = marketOf(o) ? o.source : 'site', p = pricing(o);
+      var net = p.subtotal - p.discounts + p.shipping - refundsOf(o).reduce(function (a, r) { return a + r.amount - r.tax; }, 0);
+      sold[k] += net; n[k] += 1;
+      if (o.payment && o.payment.state === 'authorized') held += p.total;
+      if (k === 'amazon') amazon += net - stripeFee(o, settings).amount - labelCost(o, settings).amount;
+    });
+    var out = { sold: 0, deposited: 0, waiting: 0, held: round2(held), amazonEstimate: round2(Math.max(0, amazon)), missing: false, rows: [] };
+    ['site', 'etsy', 'tiktok', 'amazon'].forEach(function (k) {
+      var s = shops && shops[k];
+      var ok = k !== 'amazon' && s && !s.error;
+      out.sold += sold[k];
+      if (ok) { out.deposited += num(s.deposited); out.waiting += num(s.waiting); }
+      else if (k !== 'amazon' && s && s.error) out.missing = true;
+      out.rows.push({ key: k, orders: n[k], sold: round2(sold[k]), known: !!ok, error: !!(s && s.error), deposited: ok ? num(s.deposited) : 0, count: ok ? num(s.count) : 0,
+        last: ok ? s.last || '' : '', waiting: ok ? num(s.waiting) : 0, ads: ok ? num(s.ads) : 0, listings: ok ? num(s.listings) : 0 });
+    });
+    ['sold', 'deposited', 'waiting'].forEach(function (k) { out[k] = round2(out[k]); });
+    return out;
   }
   function wasShipped(o) {
     var f = o.fulfillment || {};
@@ -510,7 +541,7 @@
     num: num, round2: round2, toMs: toMs, settingsWithDefaults: settingsWithDefaults, perSheet: perSheet,
     monthKey: monthKey, monthRange: monthRange, shiftMonth: shiftMonth, monthLabel: monthLabel, startOfDay: startOfDay,
     orderDate: orderDate, isSale: isSale, isAbandoned: isAbandoned, isPaymentLink: isPaymentLink, itemMagnets: itemMagnets, itemPrice: itemPrice, magnetsOf: magnetsOf,
-    pricing: pricing, marketOf: marketOf, taxDate: taxDate, refundsOf: refundsOf, refundedTotal: refundedTotal, refundable: refundable, stripeFee: stripeFee, labelCost: labelCost,
+    pricing: pricing, marketOf: marketOf, taxDate: taxDate, refundsOf: refundsOf, refundedTotal: refundedTotal, refundable: refundable, stripeFee: stripeFee, moneyFlow: moneyFlow, labelCost: labelCost,
     wasShipped: wasShipped, stage: stage, matchesTab: matchesTab, customerKey: customerKey, collectionOf: collectionOf,
     summarize: summarize, taxLines: taxLines, monthMetrics: monthMetrics, monthly: monthly, totalsOf: totalsOf, refundsByReason: refundsByReason, topItems: topItems,
     salesBetween: salesBetween, refundsBetween: refundsBetween, dailySales: dailySales, home: home, customers: customers,

@@ -282,3 +282,22 @@ test('photos the customer removed before shipping are not counted as sold (funct
   assert.equal(p.discounts, 11);
   assert.equal(Math.round((p.subtotal - p.discounts + p.shipping + p.tax) * 100) / 100, p.total);
 });
+
+test('Etsy fees match Etsy’s own statement to the cent', () => {
+  const R = require('../reports.js');
+  const o = (subtotal, shipping, tax, total, items) => ({ source: 'etsy', status: 'paid', paidAt: '2026-12-09T00:00:00Z', items, pricing: { subtotal, shipping, tax, total } });
+  const d = (qty) => ({ kind: 'design', unit: 5.75, qty });
+  assert.equal(R.stripeFee(o(17.25, 5.49, 2.07, 25.12, [d(1), d(1), d(1), d(1)]), {}).amount, 3.28);
+  assert.equal(R.stripeFee(o(11.5, 6.99, 0.69, 19.18, [d(2)]), {}).amount, 2.43);
+  assert.equal(R.stripeFee(o(40.25, 0, 3.12, 43.37, [d(7)]), {}).amount, 5.57);
+});
+
+test('from the sale to the bank: Amazon is only an estimate, and a store that failed says so', () => {
+  const R = require('../reports.js');
+  const orders = [
+    { status: 'paid', paidAt: '2026-12-01T00:00:00Z', items: [], pricing: { subtotal: 40, tax: 2.8, total: 42.8 }, payment: { state: 'authorized' } },
+    { source: 'amazon', status: 'shipped', paidAt: '2026-12-05T00:00:00Z', items: [{ kind: 'design', unit: 5.99, qty: 1 }], pricing: { subtotal: 5.99, shipping: 6.99, total: 12.98 } }];
+  const f = R.moneyFlow(orders, { defaultLabelCost: 6.2 }, { site: { deposited: 10, count: 1, last: '2026-12-07', waiting: 5 }, etsy: { error: true }, tiktok: null });
+  assert.equal(f.sold, 52.98); assert.equal(f.deposited, 10); assert.equal(f.waiting, 5); assert.equal(f.held, 42.8);
+  assert.equal(f.amazonEstimate, 4.83); assert.equal(f.missing, true);
+});

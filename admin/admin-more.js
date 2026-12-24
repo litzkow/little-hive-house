@@ -31,13 +31,59 @@
   }
   var REPORT_COLS = [
     ['Orders', 'orders', 'int'], ['Magnets sold', 'magnets', 'int'], ['Gross sales', 'grossSales', 'money'], ['Discounts', 'discounts', 'money'],
-    ['Shipping charged', 'shippingCharged', 'money'], ['Refunds', 'refunds', 'money'], ['Net sales', 'netSales', 'money'], ['Stripe fees', 'stripeFees', 'money'],
+    ['Shipping charged', 'shippingCharged', 'money'], ['Refunds', 'refunds', 'money'], ['Net sales', 'netSales', 'money'], ['Card and store fees', 'stripeFees', 'money'],
     ['Shipping labels', 'labels', 'money'], ['Product costs', 'productCosts', 'money'], ['Fixed costs', 'fixedCosts', 'money'], ['Ads', 'adSpend', 'money'], ['Total costs', 'costs', 'money'],
     ['Profit', 'profit', 'money'], ['Margin', 'margin', 'pct'], ['ROI', 'roi', 'pct'], ['Avg order', 'aov', 'money'], ['Repeat customers', 'repeatRate', 'pct'],
     ['Stripe Tax fees', 'stripeTaxFees', 'money'], ['Income tax reserve', 'incomeTaxReserve', 'money'], ['Profit after tax reserve', 'profitAfterTax', 'money'],
     ['Sales tax collected', 'salesTax', 'money'], ['Sales tax refunded', 'taxRefunded', 'money'], ['Sales tax owed', 'taxOwed', 'money']
   ];
   function fmtCell(v, kind) { return kind === 'int' ? h.int(v) : kind === 'pct' ? h.pct(v) : h.signedMoney(v); }
+  /* From the sale to the bank (functions/payouts.js): what each store deposited and what it still holds */
+  var bank = { data: null, err: null, loading: false, at: 0 };
+  function loadBank(refresh) {
+    if (bank.loading) return;
+    bank.loading = true; bank.err = null;
+    h.call('adminPayouts', { refresh: !!refresh }).then(function (d) { bank.data = d; bank.at = Date.now(); })
+      .catch(function (e) { bank.err = h.friendlyError(e); })
+      .then(function () { bank.loading = false; var el = document.getElementById('r-bank'); if (el) el.outerHTML = bankCard(); });
+  }
+  ACT.bankRefresh = function () { loadBank(true); var el = document.getElementById('r-bank'); if (el) el.outerHTML = bankCard(); };
+  function bankCard() {
+    var pt = h.LANG() === 'pt', T = function (en, p) { return pt ? p : en; };
+    var top = '<section class="card gap-top" id="r-bank" translate="no" style="margin-bottom:16px"><div class="card-head"><div><h2>' + T('From the sale to your bank', 'Da venda até a sua conta') + '</h2><p class="sub">' +
+      T('All sales so far, whatever the period above', 'Todas as vendas até hoje, sem depender do período acima') + '</p></div>' +
+      '<button type="button" class="btn btn-ghost btn-sm" data-act="bankRefresh"' + (bank.loading ? ' disabled' : '') + '>' + T('Update', 'Atualizar') + '</button></div>';
+    if (!bank.data) {
+      return top + (bank.err ? '<p class="small muted">' + T('Couldn’t read the deposits now. Tap Update.', 'Não deu para ler os depósitos agora. Toque em Atualizar.') + '</p>'
+        : '<p class="small muted">' + T('Asking each store…', 'Perguntando para cada loja…') + '</p>') + '</section>';
+    }
+    var f = R.moneyFlow(S.orders, S.settings, bank.data.shops);
+    var NAME = { site: T('Site (Stripe)', 'Site (Stripe)'), etsy: 'Etsy', tiktok: 'TikTok Shop', amazon: 'Amazon' };
+    var day = function (d) { var p = String(d).split('-'); return pt ? p[2] + '/' + p[1] + '/' + p[0] : p[1] + '/' + p[2] + '/' + p[0]; };
+    var row = function (a, why, b, cls) { return '<tr class="' + (cls || '') + '"><td>' + esc(a) + (why ? '<span class="why">' + esc(why) + '</span>' : '') + '</td><td>' + b + '</td></tr>'; };
+    var used = f.rows.filter(function (x) { return x.orders || x.deposited || x.waiting; });
+    var orders = function (k) { return k + ' ' + (pt ? (k === 1 ? 'pedido' : 'pedidos') : (k === 1 ? 'order' : 'orders')); };
+    var noRead = T('Couldn’t read it now', 'Não deu para ler agora');
+    var html = top + '<table class="pl">' +
+      row(T('Sold', 'Vendido'), T('What customers paid, without sales tax', 'O que os clientes pagaram, sem o imposto'), money(f.sold), 'sum') +
+      used.map(function (x) { return row(NAME[x.key], orders(x.orders), money(x.sold)); }).join('') +
+      row(T('Already in your bank', 'Já caiu na conta'), '', money(f.deposited), 'sum') +
+      used.filter(function (x) { return x.key !== 'amazon'; }).map(function (x) {
+        return row(NAME[x.key], x.error ? noRead : x.count ? x.count + ' ' + (pt ? (x.count === 1 ? 'depósito' : 'depósitos') : (x.count === 1 ? 'deposit' : 'deposits')) + T(', last on ', ', o último em ') + day(x.last)
+          : T('No deposit yet', 'Nenhum depósito ainda'), x.error ? '–' : money(x.deposited));
+      }).join('') +
+      row(T('Still to come', 'Falta cair'), T('Already without each store’s fees', 'Já sem as taxas de cada loja'), money(f.waiting + f.held), 'sum') +
+      used.filter(function (x) { return x.key !== 'amazon'; }).map(function (x) {
+        var why = x.error ? noRead : x.key === 'etsy' ? T('Etsy already took ', 'O Etsy já tirou ') + money(x.ads) + T(' in ads and ', ' de anúncios e ') + money(x.listings) + T(' in listings from this balance', ' de publicação dos produtos deste saldo')
+          : x.waiting ? T('On the way to the bank', 'A caminho do banco') : T('Nothing waiting', 'Nada parado');
+        return row(NAME[x.key], why, x.error ? '–' : h.signedMoney(x.waiting));
+      }).join('') +
+      (f.held ? row(T('Cards not charged yet', 'Cartões ainda não cobrados'), T('Charged when the order ships', 'Cobrados quando o pedido é enviado'), money(f.held)) : '') + '</table>';
+    var am = f.rows.filter(function (x) { return x.key === 'amazon' && x.orders; })[0];
+    if (am) html += '<p class="small muted" style="margin-top:10px">' + T('Amazon doesn’t let the Hive Admin see its deposits. From ', 'A Amazon não deixa o Hive Admin ver os depósitos dela. Dos ') + money(am.sold) + T(' sold there, about ', ' vendidos lá, devem sobrar uns ') +
+      money(f.amazonEstimate) + T(' should be left after its 15% and the labels, before ads and the monthly plan. The exact amount is in Seller Central, under Payments.', ' depois dos 15% dela e das etiquetas, antes de anúncios e mensalidade. O valor certo está no Seller Central, em Payments.') + '</p>';
+    return html + '</section>';
+  }
   V.reports = function (r) {
     var u = S.ui.reports, months = monthOptions();
     if (r.q.get('month')) u.month = r.q.get('month');
@@ -60,7 +106,7 @@
       return '<span class="' + (good ? 'pos' : 'neg') + '">' + (up ? '▲ ' : '▼ ') + h.moneyShort(Math.abs(d)).replace('−', '') + '</span> vs last month';
     };
     var estNote = m.feesEstimated || m.labelsEstimated ? '<div class="callout calm">' + icon('info') + '<p class="small">' +
-      (m.feesEstimated ? '<span>' + h.plural(m.feesEstimated, 'order') + ' had no Stripe fee saved, so the fee is estimated (' + S.settings.stripePct + '% + ' + money(S.settings.stripeFixed) + ').</span> ' : '') +
+      (m.feesEstimated ? '<span>' + h.plural(m.feesEstimated, 'order') + ' had the fee worked out from the store’s rates (Etsy, Amazon, TikTok or Stripe).</span> ' : '') +
       (m.labelsEstimated ? '<span>' + h.plural(m.labelsEstimated, 'shipped order') + ' had no label cost, so ' + money(S.settings.defaultLabelCost) + ' each is used.</span> ' : '') +
       'Change these in <a href="#settings">Settings</a>.</p></div>' : '';
     var pl = [
@@ -68,8 +114,8 @@
       ['Discounts', -m.discounts, 'Bundles, volume discounts and codes'],
       ['Shipping charged', m.shippingCharged, 'What customers paid for shipping'],
       ['Refunds', -m.refunds, h.plural(m.refundCount, 'refund') + ' paid back in this period'],
-      ['Net sales', m.netSales, 'What you really took in', 'sum'],
-      ['Stripe fees', -m.stripeFees, m.feesEstimated ? 'Some estimated' : 'From Stripe'],
+      ['Net sales', m.netSales, 'What customers paid, before the stores take their fees', 'sum'],
+      ['Card and store fees', -m.stripeFees, 'Stripe, Etsy, Amazon and TikTok'],
       ['Stripe Tax fees', -m.stripeTaxFees, S.settings.stripeTaxPct + '% of orders with sales tax (estimate)'],
       ['Shipping labels', -m.labels, ''],
       ['Product costs', -m.productCosts, h.int(m.magnets) + ' magnets × ' + money(S.settings.magnetUnitCost) + ' + ' + money(S.settings.packagingCost) + ' packaging per order'],
@@ -105,7 +151,7 @@
       h.tile('Repeat customers', h.pct(m.repeatRate), h.int(m.returningCustomers || 0) + ' of ' + h.plural(m.customers || 0, 'customer')) +
       h.tile('Sales tax to pay', money(m.taxOwed), 'Collected for the state, not yours') +
       h.tile('Income tax reserve', money(m.incomeTaxReserve), m.incomeTaxPct + '% of profit · keep ' + h.signedMoney(m.profitAfterTax)) +
-      '</div>' + estNote +
+      '</div>' + bankCard() + estNote +
       '<div class="two"><section class="card"><div class="card-head"><div><h2>Where the money went</h2><p class="sub">' + esc(period) + '</p></div></div><table class="pl">' + pl.map(function (x) {
         return '<tr class="' + (x[3] || '') + '"><td>' + esc(x[0]) + (x[2] ? '<span class="why">' + esc(x[2]) + '</span>' : '') + '</td><td class="' + (x[1] < 0 && /sum/.test(x[3] || '') ? 'neg' : '') + '">' + h.signedMoney(x[1]) + '</td></tr>';
       }).join('') + '</table></section>' +
@@ -140,9 +186,10 @@
         t.repeatRate = yr.repeatRate;
         return REPORT_COLS.map(function (c) { return '<td class="num">' + fmtCell(t[c[1]], c[2]) + '</td>'; }).join('');
       })() + '</tr></tfoot></table></div></section>' +
-      '<p class="tiny faint gap-top">How it’s counted: an order belongs to the month it was paid; a refund to the month the money went back. Profit = net sales − (Stripe fees + labels + product costs + fixed costs). ROI = profit ÷ costs.</p>';
+      '<p class="tiny faint gap-top">How it’s counted: an order belongs to the month it was paid; a refund to the month the money went back. Profit = net sales − (card and store fees + labels + product costs + fixed costs + ads). ROI = profit ÷ costs.</p>';
     return {
       title: 'Reports', html: html, after: function () {
+        if (!bank.loading && (!bank.data || Date.now() - bank.at > 30 * 60 * 1000)) loadBank();
         $('#r-month').addEventListener('change', function () { u.month = this.value; history.replaceState(null, '', '#reports'); h.route(); });
       }
     };
@@ -162,7 +209,7 @@
     var range = u.scope === 'year' ? { from: R.monthRange(R.shiftMonth(u.month, -11)).from, to: R.monthRange(u.month).to } : R.monthRange(u.month);
     var pl = [
       ['Gross sales', m.grossSales], ['Discounts', -m.discounts], ['Shipping charged', m.shippingCharged], ['Refunds', -m.refunds],
-      ['Net sales', m.netSales, 'sum'], ['Stripe fees', -m.stripeFees], ['Stripe Tax fees', -m.stripeTaxFees], ['Shipping labels', -m.labels],
+      ['Net sales', m.netSales, 'sum'], ['Card and store fees', -m.stripeFees], ['Stripe Tax fees', -m.stripeTaxFees], ['Shipping labels', -m.labels],
       ['Product costs', -m.productCosts], ['Fixed costs', -m.fixedCosts], ['Ads', -m.adSpend], ['Profit', m.profit, 'sum'],
       ['Set aside for income tax (' + m.incomeTaxPct + '%)', -m.incomeTaxReserve], ['Yours to keep', m.profitAfterTax, 'sum']
     ];

@@ -355,7 +355,7 @@ jobs:
           NODE_PATH=functions/node_modules node tools/maint/profit-probe.js
       - name: "Depósitos das lojas: o que já caiu e o que falta (só leitura; value = chave pública em base64)"
         if: inputs.task == 'payouts-probe'
-        env: { VALUE: "${{ inputs.value }}", ETSY_KEYSTRING: "${{ secrets.ETSY_KEYSTRING }}", ETSY_SHARED_SECRET: "${{ secrets.ETSY_SHARED_SECRET }}" }
+        env: { VALUE: "${{ inputs.value }}", STRIPE_SECRET_KEY: "${{ secrets.STRIPE_SECRET_KEY }}", ETSY_KEYSTRING: "${{ secrets.ETSY_KEYSTRING }}", ETSY_SHARED_SECRET: "${{ secrets.ETSY_SHARED_SECRET }}" }
         run: |
           (cd functions && npm install --no-audit --no-fund --omit=dev >/dev/null)
           NODE_PATH=functions/node_modules node tools/maint/payouts-probe.js

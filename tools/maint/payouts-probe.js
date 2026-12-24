@@ -21,6 +21,8 @@ const step = async (name, fn) => { try { out[name] = await fn(); console.log(`${
   out.orders = sales.map((o) => ({ id: o.id, number: o.number, source: o.source || "site", status: o.status, paidAt: o.paidAt, payment: o.payment, stripe: o.stripe && { fee: o.stripe.fee, pi: o.stripe.paymentIntentId },
     pricing: R.pricing(o), buyerPaid: o.pricing && o.pricing.buyerPaid, magnets: R.magnetsOf(o), fee: R.stripeFee(o, s), label: R.labelCost(o, s), refunded: R.refundedTotal(o),
     shippedAt: o.fulfillment && o.fulfillment.shippedAt, deliveredAt: o.fulfillment && o.fulfillment.deliveredAt, etsy: o.etsy && o.etsy.receiptId, tt: o.tiktok && o.tiktok.orderId, amz: o.amazon && o.amazon.orderId }));
+  await step("quadro", () => require("../../functions/payouts").read());   // o que o quadro "Da venda até a sua conta" mostra
+  out.flow = R.moneyFlow(orders, s, out.quadro);
   const E = require("../../functions/etsy")._internal, A = require("../../functions/amazon")._internal, T = require("../../functions/tiktok")._internal;
   const shop = ((await E.readAuth()) || {}).shopId;
   const now = Math.floor(Date.now() / 1000);
