@@ -353,6 +353,16 @@ jobs:
         run: |
           (cd functions && npm install --no-audit --no-fund --omit=dev >/dev/null)
           NODE_PATH=functions/node_modules node tools/maint/profit-probe.js
+      - name: "Depósitos das lojas: o que já caiu e o que falta (só leitura; value = chave pública em base64)"
+        if: inputs.task == 'payouts-probe'
+        env: { VALUE: "${{ inputs.value }}", ETSY_KEYSTRING: "${{ secrets.ETSY_KEYSTRING }}", ETSY_SHARED_SECRET: "${{ secrets.ETSY_SHARED_SECRET }}" }
+        run: |
+          (cd functions && npm install --no-audit --no-fund --omit=dev >/dev/null)
+          NODE_PATH=functions/node_modules node tools/maint/payouts-probe.js
+      - name: "Depósitos das lojas: guardar criptografado (1 dia)"
+        if: inputs.task == 'payouts-probe'
+        uses: actions/upload-artifact@v4
+        with: { name: payouts, path: handoff/, retention-days: 1 }
       - name: "Folha de teste dos ímãs de presente"
         if: inputs.task == 'gift-sheet-test'
         run: |
@@ -523,7 +533,7 @@ jobs:
             ads-next-reel) node tools/maint/ads-next-reel.js ;;
             ads-check-ad) node tools/maint/ads-check-ad.js ;;
             check-ads) echo "(feito nos passos acima)" ;;
-            client-errors|fix-crops|autocrop-check|check-order|check-shippo|check-analytics|addon-allow|batch-check|reprint|ads-state|ads-tune|stripe-wallets|ads-relink|ads-run|market-probe|amazon-probe|amazon-check|amazon-queue|amazon-status|fn-logs|ads-owner-boost|ads-pause-all|set-ads|tiktok-probe|amazon-orders-now|costs-probe|gift-sheet-test|amazon-asins|amazon-kits|amazon-packages|amazon-watch|etsy-off|label-probe|profit-probe|sales-tax-check|set-label-cost) echo "(done in its own steps above)" ;;
+            client-errors|fix-crops|autocrop-check|check-order|check-shippo|check-analytics|addon-allow|batch-check|reprint|ads-state|ads-tune|stripe-wallets|ads-relink|ads-run|market-probe|amazon-probe|amazon-check|amazon-queue|amazon-status|fn-logs|ads-owner-boost|ads-pause-all|set-ads|tiktok-probe|amazon-orders-now|costs-probe|gift-sheet-test|amazon-asins|amazon-kits|amazon-packages|amazon-watch|etsy-off|label-probe|profit-probe|payouts-probe|sales-tax-check|set-label-cost) echo "(done in its own steps above)" ;;
             *) echo "::error::Unknown task $TASK"; exit 1 ;;
           esac
 
