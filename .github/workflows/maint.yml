@@ -359,10 +359,6 @@ jobs:
         run: |
           (cd functions && npm install --no-audit --no-fund --omit=dev >/dev/null)
           NODE_PATH=functions/node_modules node tools/maint/payouts-probe.js
-      - name: "Depósitos das lojas: guardar criptografado (1 dia)"
-        if: inputs.task == 'payouts-probe'
-        uses: actions/upload-artifact@v4
-        with: { name: payouts, path: handoff/, retention-days: 1 }
       - name: "Folha de teste dos ímãs de presente"
         if: inputs.task == 'gift-sheet-test'
         run: |

@@ -1,8 +1,8 @@
 "use strict";
 /* 24 Dec 2026: o que cada loja já depositou e o que ainda segura (Etsy, Amazon, TikTok Shop) ao lado dos pedidos.
-   Só leitura. O repositório é público: o resultado sai criptografado em handoff/ com a chave pública dada em VALUE
+   Só leitura. O repositório é público: o resultado sai criptografado nos avisos com a chave pública dada em VALUE
    (PEM em base64) e nada de dinheiro ou de cliente vai para o registro. maint.yml task payouts-probe. */
-const fs = require("fs"), crypto = require("crypto");
+const crypto = require("crypto");
 process.env.SITE_URL = process.env.SITE_URL || "https://littlehivehouse.com";
 const { Firestore } = require("@google-cloud/firestore");
 const db = new Firestore({ projectId: process.env.PROJECT || "little-hive-house", ignoreUndefinedProperties: true });
@@ -49,7 +49,9 @@ const step = async (name, fn) => { try { out[name] = await fn(); console.log(`${
     await step("ttTx-" + o.number, () => T.call("GET", `/finance/202501/orders/${o.tiktok.orderId}/statement_transactions`));
   }
   const key = crypto.randomBytes(32), iv = crypto.randomBytes(12), c = crypto.createCipheriv("aes-256-gcm", key, iv);
-  const body = Buffer.concat([c.update(JSON.stringify(out)), c.final()]);
-  fs.mkdirSync("handoff", { recursive: true });
-  fs.writeFileSync("handoff/payouts.json", JSON.stringify({ k: crypto.publicEncrypt(pub, key).toString("base64"), iv: iv.toString("base64"), t: c.getAuthTag().toString("base64"), b: body.toString("base64") }));
+  const body = Buffer.concat([c.update(require("zlib").gzipSync(JSON.stringify(out))), c.final()]);
+  const box = JSON.stringify({ k: crypto.publicEncrypt(pub, key).toString("base64"), iv: iv.toString("base64"), t: c.getAuthTag().toString("base64"), b: body.toString("base64") });
+  const parts = box.match(/[^]{1,3800}/g);
+  if (parts.length > 20) throw new Error(`resultado grande demais (${parts.length} partes)`);
+  parts.forEach((x, n) => console.log(`::${n < 10 ? "warning" : "notice"} title=depositos::${String(n).padStart(2, "0")}|${x}`));
 })().catch((e) => { console.log(`::error::${e.message}`); process.exit(1); });
