@@ -510,7 +510,7 @@
       '<header class="topbar"><img src="../assets/favicon.svg" alt=""><span class="t" id="top-title">Hive Admin</span>' +
       '<button type="button" data-act="refresh" aria-label="Refresh">' + icon('refresh') + '</button></header>' +
       '<main class="main" id="main" tabindex="-1"></main>' +
-      '<nav class="tabbar" aria-label="Admin sections">' +
+      '<nav class="tabbar" data-lado-menu aria-label="Admin sections">' +
       ['home', 'orders', 'reports', 'messages'].map(function (k) {
         var n = NAV.find(function (x) { return x[0] === k; });
         return '<a href="#' + k + '" data-nav="' + k + '">' + icon(n[2]) + '<span>' + (k === 'messages' ? 'Inbox' : n[1]) + '</span><span class="count" data-count="' + k + '" hidden></span></a>';
@@ -555,6 +555,7 @@
   function placeBar() {
     var bar = document.querySelector('.tabbar'), vv = window.visualViewport;
     if (!bar || getComputedStyle(bar).display === 'none') return;
+    if (document.documentElement.hasAttribute('data-lado')) { shift = 0; bar.style.transform = ''; return; }   // the menu is in the Duo's clock column (lado.js)
     var bottom = vv ? vv.offsetTop + vv.height : window.innerHeight;
     if (STANDALONE && !typing()) bottom = Math.max(bottom, screenHeight());
     /* measure where the bar really is and move it by what is missing, so a wrong guess of the page height can't strand it */
