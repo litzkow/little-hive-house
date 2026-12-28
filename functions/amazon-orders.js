@@ -5,7 +5,8 @@
    collection (amazon-listings.js, the same SKUs as Etsy and TikTok).
    The buyer is Amazon's customer: no email from us, and no name or address here (the app reads no buyer data; Amazon
    talks to the buyer). The label is bought in Seller Central (Buy Shipping), so Amazon gets the tracking by itself;
-   when Amazon says the order shipped, it is marked shipped here.
+   when Amazon says the order shipped, it is marked shipped here, and when it was canceled there before shipping, it is
+   canceled here too (28 Dec 2026): out of the work list, the sales and the materials.
    Order docs: orders/amazon-<Amazon order id>. */
 
 const { nowIso } = require("./config");
@@ -103,23 +104,40 @@ function toOrder(a, lines, number, at = nowIso()) {
   };
 }
 
+/** Canceled on Amazon before it shipped: canceled here too, once. Amazon only charges the buyer when the order ships, so
+    the payment is "released" (never charged): that keeps it out of the sales, the profit and the materials used.
+    An order that never came in here, or already shipped, is left alone. */
+async function cancelHere(ref) {
+  return deps.db().runTransaction(async (tx) => {
+    const snap = await tx.get(ref);
+    const o = snap.exists ? snap.data() : null;
+    if (!o || (o.status !== "paid" && o.status !== "in_production")) return false;
+    const at = nowIso();
+    tx.update(ref, { status: "canceled", "amazon.status": "Canceled", updatedAt: at,
+      payment: { ...(o.payment || {}), state: "released", capturedAt: null, releasedAt: at },
+      timeline: (o.timeline || []).concat([{ at, status: "canceled", text: O.TIMELINE_TEXT.canceled }]) });
+    return true;
+  });
+}
+
 /** The paid Amazon orders of the last `days` days into Hive Admin (each once), and the ones already here marked
     shipped when Amazon says so. Amazon allows about one order list a minute: one page per run is plenty. */
 async function importOrders({ days = 30 } = {}) {
   const st = await A().status();
   if (!st.connected) return { connected: false };
   const db = deps.db();
-  const sum = { checked: 0, added: 0, shipped: 0 };
+  const sum = { checked: 0, added: 0, shipped: 0, canceled: 0 };
   const after = new Date(Date.now() - days * 864e5).toISOString();
   let next = "";
   for (let page = 0; page < 3; page++) {
     const d = await A().call("GET", "/orders/v0/orders", { query: next ? { MarketplaceIds: A().US, NextToken: next }
-      : { MarketplaceIds: A().US, CreatedAfter: after, OrderStatuses: "Unshipped,PartiallyShipped,Shipped" } });
+      : { MarketplaceIds: A().US, CreatedAfter: after, OrderStatuses: "Unshipped,PartiallyShipped,Shipped,Canceled" } });
     const p = (d && d.payload) || {};
     for (const a of p.Orders || []) {
       sum.checked++;
-      if (!READY.has(String(a.OrderStatus))) continue;
       const ref = db.collection("orders").doc(`amazon-${a.AmazonOrderId}`);
+      if (a.OrderStatus === "Canceled") { if (await cancelHere(ref)) sum.canceled++; continue; }
+      if (!READY.has(String(a.OrderStatus))) continue;
       const have = await ref.get();
       if (have.exists) {
         const o = have.data();

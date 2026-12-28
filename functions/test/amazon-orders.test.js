@@ -136,3 +136,30 @@ test("buyer name: kept when Amazon gives it (shipping role), else 'Amazon custom
   assert.equal(o.name, "Maria Souza");
   assert.equal(o.shipping.name, "Maria Souza");
 });
+
+test("canceled on Amazon: canceled here once, out of the sales and the materials; a shipped one is left alone (28 Dec 2026)", async () => {
+  let status = "Unshipped";
+  const { db, calls } = setup(() => [ORDER(status), { ...ORDER("Canceled"), AmazonOrderId: "never-here" }]);
+  const { importOrders } = require("../amazon-orders");
+  const R = require("../../admin/reports.js");
+  const ID = "orders/amazon-113-1234567-1234567";
+  await importOrders();
+  assert.match(calls[0].q.OrderStatuses, /Canceled/);
+  assert.equal(db.get("orders/amazon-never-here"), undefined);
+  assert.equal(R.isSale(db.get(ID)), true);
+  status = "Canceled";
+  assert.equal((await importOrders()).canceled, 1);
+  const o = db.get(ID);
+  assert.equal(o.status, "canceled");
+  assert.equal(o.amazon.status, "Canceled");
+  assert.equal(o.amazon.orderId, "113-1234567-1234567");
+  assert.equal(o.timeline[o.timeline.length - 1].status, "canceled");
+  assert.equal(R.isSale(o), false);
+  assert.equal(R.stage(o), "canceled");
+  assert.equal(require("../supplies").usageList([o]).length, 0);
+  assert.equal((await importOrders()).canceled, 0);
+  assert.equal(db.get(ID).timeline.length, o.timeline.length);
+  db.docs.set(ID, { ...o, status: "shipped" });
+  assert.equal((await importOrders()).canceled, 0);
+  assert.equal(db.get(ID).status, "shipped");
+});
