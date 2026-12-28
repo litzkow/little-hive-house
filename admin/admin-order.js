@@ -658,7 +658,7 @@
       return '<section class="card tint">' + head('Card hold ended', 'It wasn’t shipped or charged in time, so nothing was charged and the order was canceled.') +
         '<p class="small">Still want to make it? Send ' + esc(h.custName(o)) + ' a <a href="#links' + h.qs({ email: o.email, title: 'Order ' + h.orderNo(o), amount: R.pricing(o).total }) + '">payment link</a> for ' + money(R.pricing(o).total) + '. When they pay, it becomes a new order.</p></section>';
     }
-    if (st === 'canceled') return '<section class="card">' + head('Canceled', o.payment && o.payment.state === 'released' ? 'Canceled before it was charged: the card hold was released, nothing was charged.' : 'This order was canceled. Nothing to make or ship.') + '</section>';
+    if (st === 'canceled') return '<section class="card">' + head('Canceled', o.payment && o.payment.state === 'released' && !R.marketOf(o) ? 'Canceled before it was charged: the card hold was released, nothing was charged.' : 'This order was canceled. Nothing to make or ship.') + '</section>';
     if (st === 'refunded') return '<section class="card">' + head('Fully refunded', 'Nothing left to do.') + (R.wasShipped(o) ? trackBox(o) : '') + '</section>';
     if (st === 'to_fulfil') {
       return '<section class="card tint"><div class="card-head"><div><h2>Make &amp; ship</h2><p class="sub">Paid ' + esc(h.ago(R.orderDate(o))) + ' · ' + h.plural(R.magnetsOf(o), 'magnet') + '</p></div>' +
@@ -1212,7 +1212,7 @@
     return pay.state === 'released' || pay.state === 'expired';
   }
   function deleteCard(o) {
-    if (!deletable(o)) return '';
+    if (!deletable(o) || (o.status === 'canceled' && R.marketOf(o))) return '';
     return '<section class="card"><div class="card-head"><h2>Test order?</h2></div><p class="small muted">This order was never charged' +
       (R.pricing(o).total <= 0 ? ' (it was free)' : '') + ', so you can delete it. It disappears from orders and reports for good.</p>' +
       '<div class="row end gap-top"><button class="btn btn-danger btn-sm" data-act="deleteOrder">' + icon('trash') + 'Delete this order</button></div></section>';

@@ -110,3 +110,17 @@ test("pack SKUs: a photo pack or a Personalize / business package, waiting for t
   const o = O.toOrder(ORDER("AWAITING_SHIPMENT"), 1050, "S1");
   assert.equal(o.tiktokCustom, undefined);
 });
+
+test("canceled on TikTok: canceled here once, out of the sales; one that never came in stays out (28 Dec 2026)", async () => {
+  const list = [ORDER("AWAITING_SHIPMENT"), ORDER("CANCELLED", { id: "5779999" })];
+  const { db } = setup(list);
+  const O = require("../tiktok-orders");
+  await O.importOrders();
+  assert.equal(db.docs.has("orders/tiktok-5779999"), false);
+  list[0] = ORDER("CANCELLED");
+  assert.equal((await O.importOrders()).canceled, 1);
+  const o = db.docs.get("orders/tiktok-5770001");
+  assert.equal(o.status, "canceled"); assert.equal(o.tiktok.status, "CANCELLED"); assert.equal(o.tiktok.orderId, "5770001");
+  assert.equal(require("../../admin/reports.js").isSale(o), false);
+  assert.equal((await O.importOrders()).canceled, 0);
+});

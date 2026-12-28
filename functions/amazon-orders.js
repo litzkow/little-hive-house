@@ -12,6 +12,7 @@
 const { nowIso } = require("./config");
 const deps = require("./deps");
 const O = require("./orders");
+const { cancelHere } = require("./market-cancel");
 const A = () => require("./amazon")._internal;
 
 const READY = new Set(["Unshipped", "PartiallyShipped", "Shipped"]);
@@ -104,22 +105,6 @@ function toOrder(a, lines, number, at = nowIso()) {
   };
 }
 
-/** Canceled on Amazon before it shipped: canceled here too, once. Amazon only charges the buyer when the order ships, so
-    the payment is "released" (never charged): that keeps it out of the sales, the profit and the materials used.
-    An order that never came in here, or already shipped, is left alone. */
-async function cancelHere(ref) {
-  return deps.db().runTransaction(async (tx) => {
-    const snap = await tx.get(ref);
-    const o = snap.exists ? snap.data() : null;
-    if (!o || (o.status !== "paid" && o.status !== "in_production")) return false;
-    const at = nowIso();
-    tx.update(ref, { status: "canceled", "amazon.status": "Canceled", updatedAt: at,
-      payment: { ...(o.payment || {}), state: "released", capturedAt: null, releasedAt: at },
-      timeline: (o.timeline || []).concat([{ at, status: "canceled", text: O.TIMELINE_TEXT.canceled }]) });
-    return true;
-  });
-}
-
 /** The paid Amazon orders of the last `days` days into Hive Admin (each once), and the ones already here marked
     shipped when Amazon says so. Amazon allows about one order list a minute: one page per run is plenty. */
 async function importOrders({ days = 30 } = {}) {
@@ -136,7 +121,7 @@ async function importOrders({ days = 30 } = {}) {
     for (const a of p.Orders || []) {
       sum.checked++;
       const ref = db.collection("orders").doc(`amazon-${a.AmazonOrderId}`);
-      if (a.OrderStatus === "Canceled") { if (await cancelHere(ref)) sum.canceled++; continue; }
+      if (a.OrderStatus === "Canceled") { if (await cancelHere(ref, "amazon", "Canceled")) sum.canceled++; continue; }
       if (!READY.has(String(a.OrderStatus))) continue;
       const have = await ref.get();
       if (have.exists) {

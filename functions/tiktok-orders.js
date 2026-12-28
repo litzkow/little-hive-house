@@ -21,6 +21,7 @@ const crypto = require("crypto");
 const { nowIso, fail } = require("./config");
 const deps = require("./deps");
 const O = require("./orders");
+const { cancelHere } = require("./market-cancel");
 const T = () => require("./tiktok")._internal;
 
 const READY = new Set(["AWAITING_SHIPMENT", "AWAITING_COLLECTION", "IN_TRANSIT", "DELIVERED", "COMPLETED"]);
@@ -129,12 +130,12 @@ function carrierOf(name) {
   return /usps/.test(n) ? "usps" : /fedex/.test(n) ? "fedex" : /ups/.test(n) ? "ups" : /dhl/.test(n) ? "dhl" : "other";
 }
 
-/** The ready TikTok orders of the last `days` days into Hive Admin (each once). */
+/** The ready TikTok orders of the last `days` days into Hive Admin (each once), and the ones canceled there canceled here. */
 async function importOrders({ days = 30 } = {}) {
   const a = await T().readAuth();
   if (!a || !a.shopCipher) return { connected: false };
   const db = deps.db();
-  const sum = { checked: 0, added: 0 };
+  const sum = { checked: 0, added: 0, canceled: 0 };
   let token = "";
   for (let page = 0; page < 10; page++) {
     const d = await T().call("POST", "/order/202309/orders/search", {
@@ -143,8 +144,9 @@ async function importOrders({ days = 30 } = {}) {
     });
     for (const t of d.orders || []) {
       sum.checked++;
-      if (!READY.has(String(t.status))) continue;
       const ref = db.collection("orders").doc(`tiktok-${t.id}`);
+      if (t.status === "CANCELLED") { if (await cancelHere(ref, "tiktok", "CANCELLED")) sum.canceled++; continue; }
+      if (!READY.has(String(t.status))) continue;
       if ((await ref.get()).exists) continue;
       const order = await db.runTransaction(async (tx) => {
         const cRef = db.collection("meta").doc("counters");

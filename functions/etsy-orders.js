@@ -12,6 +12,7 @@
 const { nowIso } = require("./config");
 const deps = require("./deps");
 const O = require("./orders");
+const { cancelHere } = require("./market-cancel");
 const E = () => require("./etsy")._internal;
 
 const DAY = 86400000;
@@ -102,7 +103,7 @@ async function importOrders({ days = 30 } = {}) {
   const find = await listingMap();
   const db = deps.db();
   const since = Math.floor((Date.now() - days * DAY) / 1000);
-  const sum = { checked: 0, added: 0 };
+  const sum = { checked: 0, added: 0, canceled: 0 };
   let offset = 0;
   for (let page = 0; page < 5; page++) {
     const j = await E().call("GET", `/shops/${a.shopId}/receipts?was_paid=true&min_created=${since}&limit=50&offset=${offset}`);
@@ -153,6 +154,15 @@ async function importOrders({ days = 30 } = {}) {
     if (list.length < 50) break;
     offset += 50;
   }
+  // Etsy leaves the canceled ones out of the list above unless they are asked for. A failure here never stops the import.
+  try {
+    for (let page = 0; page < 5; page++) {
+      const j = await E().call("GET", `/shops/${a.shopId}/receipts?was_canceled=true&min_created=${since}&limit=50&offset=${page * 50}`);
+      const list = (j.results || []).filter((r) => /^cancell?ed$/i.test(String(r.status || "")));
+      for (const r of list) if (await cancelHere(db.collection("orders").doc(`etsy-${r.receipt_id}`), "etsy", "canceled")) sum.canceled++;
+      if ((j.results || []).length < 50) break;
+    }
+  } catch (e) { console.warn("[etsyOrders] canceled", e.message); }
   console.log("[etsyOrders]", JSON.stringify(sum));
   return sum;
 }

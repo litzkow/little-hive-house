@@ -60,3 +60,29 @@ test("importOrders: an Etsy receipt becomes a paid order with the designs filled
   await EO.shipToEtsy(o, "usps", "9400111");
   assert.ok(posts.some((p) => p.path.endsWith("/shops/777/receipts/9001/tracking") && /tracking_code=9400111/.test(p.body) && /carrier_name=usps/.test(p.body)));
 });
+
+test("canceled on Etsy: canceled here once, out of the sales; a shipped one is left alone; a failure doesn't stop the import (28 Dec 2026)", async () => {
+  const db = new FakeDB();
+  deps.set({ db, auth: new FakeAuth(), bucket: new FakeBucket() });
+  db.docs.set("etsy/auth", { access: "tok", refresh: "r", expiresAt: Date.now() + 3600000, shopId: "777" });
+  const base = { source: "etsy", paidAt: "2026-12-20T00:00:00Z", payment: { state: "captured", capturedAt: "2026-12-20T00:00:00Z", by: "etsy" }, items: [], timeline: [], pricing: { total: 5 } };
+  db.docs.set("orders/etsy-1", { ...base, status: "in_production", etsy: { receiptId: "1" } });
+  db.docs.set("orders/etsy-2", { ...base, status: "shipped", etsy: { receiptId: "2" } });
+  db.docs.set("orders/etsy-3", { ...base, status: "paid", etsy: { receiptId: "3" } });
+  let broken = false;
+  globalThis.fetch = async (url) => {
+    const c = new URL(url).searchParams.get("was_canceled") === "true";
+    if (c && broken) return { ok: false, status: 400, json: async () => ({ error: "no" }) };
+    return { ok: true, status: 200, json: async () => ({ results: c ? [{ receipt_id: 1, status: "Canceled" }, { receipt_id: 2, status: "Canceled" }, { receipt_id: 3, status: "Paid" }, { receipt_id: 4, status: "Canceled" }] : [] }) };
+  };
+  assert.equal((await EO.importOrders()).canceled, 1);
+  const o = db.get("orders/etsy-1");
+  assert.equal(o.status, "canceled"); assert.equal(o.etsy.receiptId, "1"); assert.equal(o.etsy.status, "canceled");
+  assert.equal(require("../../admin/reports.js").isSale(o), false);
+  assert.equal(db.get("orders/etsy-2").status, "shipped");
+  assert.equal(db.get("orders/etsy-3").status, "paid");
+  assert.equal(db.get("orders/etsy-4"), undefined);
+  assert.equal((await EO.importOrders()).canceled, 0);
+  broken = true;
+  assert.equal((await EO.importOrders()).added, 0);
+});
