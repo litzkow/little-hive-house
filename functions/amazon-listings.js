@@ -57,8 +57,9 @@ const styleSafe = (s) => String(s).replace(/moby[\s-]*dick/gi, "Moby, the White 
    companies' trademarks (Disney's films, the Conan Doyle estate, Warner's Oz...) and Amazon matches them in the text.
    Designs with one of them are never sent to Amazon (they stay on the site, Etsy and TikTok) and the words leave the
    texts and search terms. */
-const TRADEMARKS = /endless summer|happy camper|good vibes|wicked good|taco tuesday|contigo|kraken|winnie|\bpooh\b|tigger|cinderella|snow white|sleeping beauty|little mermaid|beauty and the beast|rapunzel|aladdin|peter pan|tinker ?bell|pinocchio|jungle book|\balice\b|wonderland|puss in boots|sherlock|wizard of oz|\boz\b|anne of green gables|dracula|frankenstein|gatsby|disney/i;
-const BLOCKED_TAGS = new RegExp(`\\bsatnam\\b|${TRADEMARKS.source}`, "i");
+const TRADEMARKS = /endless summer|happy camper|good vibes|wicked good|taco tuesday|contigo|kraken|winnie|\bpooh\b|tigger|cinderella|snow white|sleeping beauty|little mermaid|beauty and the beast|rapunzel|aladdin|peter pan|tinker ?bell|pinocchio|jungle book|\balice\b|wonderland|puss in boots|sherlock|wizard of oz|\boz\b|anne of green gables|dracula|frankenstein|gatsby|disney|\bxoxo\b/i;
+// 29 Dec 2026: Amazon refused "XOXO" and "Próxima" in the search terms too
+const BLOCKED_TAGS = new RegExp(`\\bsatnam\\b|xoxo|pr[oó]xima|${TRADEMARKS.source}`, "i");
 /** The text without its sentences that name a trademark. */
 function untrademarked(text, fallback) {
   const paras = String(text || "").split(/\n{2,}/).map((p) => p.split(/(?<=[.!?])\s+/).filter((x) => !TRADEMARKS.test(x)).join(" ").trim());
@@ -74,6 +75,18 @@ function translatedName(title, langWord) {
     .replace(/\p{Lu}{2,}/gu, (w) => w[0] + w.slice(1).toLocaleLowerCase()).replace(/\s+/g, " ").trim();
 }
 
+/* The design's whole name, from the catalog (29 Dec 2026). The menus (Etsy's 20 characters) cut the names ("Little Red
+   Riding", "The Wonderful"), and on Amazon the cut name was the title: nobody could find it, and a trademark could hide
+   in the part that was cut ("The Wonderful" Wizard of Oz). */
+function fullName(slug, langName) {
+  const t = String((CATALOG().designs[slug] || {}).title || "");
+  if (!t) return "";
+  return translatedName(t.replace(/\s*·\s*[^·]+$/, (m) => (langName && langName !== "English" ? "" : m)), "").replace(/\s*\(Vintage\)$/i, "").trim();
+}
+/** A trademark in the cut name or in the whole one ("contigo" is a plain Spanish and Portuguese word: only its own
+    title goes without it). */
+const named = (name, slug) => TRADEMARKS.test(name) || TRADEMARKS.test(fullName(slug).replace(/contigo/gi, ""));
+
 /** The designs of a collection that go on Amazon, with their SKU number (the same as Etsy's and TikTok's). */
 function rows(l) {
   const v = l.variations[0], w = l.variations[1];
@@ -82,7 +95,7 @@ function rows(l) {
     // never on Amazon: a name that is also a trademark (TRADEMARKS) or a design taken off the shop ("retired");
     // every other design, and each of its translations, keeps its own number (r.n), whatever is left out before it
     const base = v.options.map((o, i) => ({ n: i + 1, slug: designs[i], name: plain(o), style: styleSafe(optionLabel(o)) }))
-      .filter((r) => !TRADEMARKS.test(r.name) && !(l.retired || []).includes(r.n));
+      .filter((r) => !named(r.name, r.slug) && !(l.retired || []).includes(r.n));
     if (!AMAZON.phraseCollections.includes(l.id)) return base;
     const cat = CATALOG().designs;
     const out = [];
@@ -116,7 +129,48 @@ function fit(parts) {
   }
   return parts[0].slice(0, AMAZON.titleMax).replace(/\s+\S*$/, "");
 }
-const childTitle = (l, r) => fit([`${r.name} Fridge Magnet`, ...(r.lang && r.lang !== "English" ? [r.lang] : []), "2x2 Inch Square", "Handmade", l.name]);
+/* Titles (29 Dec 2026): what buyers type, not the same "2x2 Inch Square, Handmade" on every one (the size and the
+   handmade part are in the bullets, the facts and Amazon's own Handmade badge). Amazon's rules: 75 characters, none of
+   ! $ ? _ { } ^ ¬ ¦, and no word more than twice. The words are in amazon-titles.json. */
+const TITLES = () => require("./amazon-titles.json");
+const cleanName = (s) => String(s).replace(/(\p{L})¢/gu, "$1c").replace(/’/g, "'").replace(/[!?¡¿"$_{}^¬¦()]/g, "").replace(/\s*:\s*/g, " ").replace(/\.{2,}/g, "").replace(/\s+/g, " ").replace(/^[\s,]+|[\s,]+$/g, "").trim();
+/** The name as the title shows it: whole, clean, with the place a buyer would type. */
+function titleName(l, r) {
+  const f = fullName(r.slug, r.lang);
+  const n = cleanName(f && !TRADEMARKS.test(f) ? f : r.name);
+  // English names in title case (the Faith verses come in sentence case); no word three times ("Ho Ho Ho": Amazon's rule)
+  const seen = {};
+  const u = n.split(" ").filter((w) => { const k = w.toLowerCase().replace(/[^\p{L}\p{N}]/gu, ""); seen[k] = (seen[k] || 0) + 1; return !k || seen[k] <= 2; })
+    .map((w, i) => (!i || (!(r.lang && r.lang !== "English") && !/^(a|an|and|the|of|for|in|on|to|by|at|but|as|with|or|de|del|do|da|dos|di|du|la|le|el|y|e|ka|ke|po|na|que|no|nicht)$/.test(w)) ? w.charAt(0).toLocaleUpperCase() + w.slice(1) : w))
+    .join(" ").replace(/[\s,]+$/, "");
+  return TRAVEL.has(l.id) || /places|cities|travel/i.test(l.section || "") ? TITLES().place[u] || u : u;
+}
+const wordsOf = (t) => t.toLowerCase().split(/[^\p{L}\p{N}'-]+/u).filter((w) => w && !/^(and|the|of|for|in|a|to|de|da|do|e|la|le|el|y|o|os|as|um|uma)$/.test(w));
+const addsUp = (t) => { const n = {}; return wordsOf(t).every((w) => (n[w] = (n[w] || 0) + 1) <= 2); };
+function childTitle(l, r) {
+  const T = TITLES(), name = titleName(l, r);
+  const other = r.lang && r.lang !== "English";
+  const first = T.first[l.id] || "Kitchen Decor", more = T.more[l.id] || ["Small Gift"];
+  const i = (Number(String(r.n).split("-")[0]) || 0) % more.length;
+  const gloss = !other && (T.gloss[l.id] || {})[name];
+  const parts = [gloss, other ? `${r.lang} ${first}` : first, ...more.slice(i), ...more.slice(0, i), "2x2 Inch"].filter(Boolean);
+  const kind = /\bfridge$/i.test(name) ? "Magnet" : "Fridge Magnet";
+  let t = `${name} ${kind}`;
+  if (t.length > AMAZON.titleMax) t = `${name.slice(0, AMAZON.titleMax - 14).replace(/\s+\S*$/, "").replace(/[\s,]+$/, "")} Fridge Magnet`;
+  // at most three after the name, each only if it fits whole
+  let k = 0;
+  for (const p of parts) {
+    const next = `${t}, ${p}`;
+    if (k >= 3 || next.length > AMAZON.titleMax || !addsUp(next)) continue;
+    t = next; k++;
+  }
+  // a long verse in another language: at least say the language and that it's a gift
+  if (other && !t.includes(r.lang)) for (const p of [`${r.lang} Gift`, r.lang]) {
+    const next = `${name} ${kind}, ${p}`;
+    if (next.length <= AMAZON.titleMax) return next;
+  }
+  return t;
+}
 const parentTitle = (l) => fit([`${l.name} Fridge Magnets`, "2x2 Inch Square", "Handmade"]);
 
 /** The Etsy text, for Amazon: no Etsy menus or messages, no shipping promise (Amazon shows its own and refuses
@@ -141,7 +195,8 @@ function bullets(l) {
     "2 x 2 inch square magnet with square corners, a glossy wipe-clean front and a strong magnet back that holds notes and photos.",
     "Handmade to order by Little Hive House: designed by us, then printed, pressed and packed by hand in our small studio in the USA.",
     "Arrives in a protective sleeve, ready to give: a little gift for a birthday, a housewarming, a teacher or a friend.",
-    `Part of our ${l.name} collection: mix and match designs to make a fridge that feels like home.`,
+    // 29 Dec 2026: most orders were one magnet and nobody saw the kits (no prices or shipping here: Amazon refuses them)
+    `Want more than one? This collection also comes as a set of 3, 7, 10 or 20 magnets, and you choose the designs. Look for "Little Hive House ${l.name.replace(/\s*·\s*/g, " ")} Pick Your Own Set".`,
   ].map((s) => s.slice(0, 700));
 }
 /** Search words: the Etsy tags, under Amazon's 250 bytes. */
@@ -159,8 +214,10 @@ function childKeywords(l, r) {
     }
     return true;
   };
+  add(cleanName(fullName(r.slug, r.lang) || r.name));
   add(r.name);
   if (r.en) add(r.en);
+  add(((TITLES().gloss[l.id] || {})[titleName(l, r)]) || "");
   add((KW().where || {})[r.en || r.name]);
   if (r.lang) add(r.lang);
   if (TRAVEL.has(l.id) || /places|cities|travel/i.test(l.section || "")) add("souvenir travel gift");
@@ -197,13 +254,16 @@ const designImg = (slug) => `${imageFn()}?d=${encodeURIComponent(slug)}&v=${phot
 /** The collection's square photos: 2 = the collection, then the last two (actual size, good to know). */
 /* 8 Dec 2026 (Thiago: "fácil de entender, das pessoas acharem as coisas"): one last photo on every listing, kits and
    packs too, showing the shop's five kinds of magnets (tools/amazon_choose.py; no Brand Store without Brand Registry) */
-const CHOOSE_V = 1;
+const CHOOSE_V = 2;   // 2: says to tap the seller name; the brand name opens a search with other shops' things (29 Dec 2026)
 const chooseImg = () => `${siteUrl()}/assets/feed/amazon/choose-your-magnets.jpg?v=${CHOOSE_V}`;
+/** The collection's designs together, "also as a set" (29 Dec 2026, tools/amazon_set_photo.py): right after the main photo. */
+const SET_V = 1;
+const setImg = (id) => `${siteUrl()}/assets/feed/amazon/set-${id}.jpg?v=${SET_V}`;
 function collectionImgs(l) {
   const n = Math.min(9, Number(PHOTOS().photos[l.id]) || 0);
-  if (!n) return [chooseImg()];
+  if (!n) return [setImg(l.id), chooseImg()];
   const pick = [...new Set([2, n - 1, n].filter((k) => k >= 1 && k <= n))];
-  return [...pick.map((k) => `${siteUrl()}/tiktok/img/${l.id}/${k}.jpg?v=${photoV(l)}`), chooseImg()];
+  return [setImg(l.id), ...pick.map((k) => `${siteUrl()}/tiktok/img/${l.id}/${k}.jpg?v=${photoV(l)}`), chooseImg()];
 }
 
 /* ---------- the listing ---------- */
@@ -258,7 +318,7 @@ function childBody(l, r) {
       child_parent_sku_relationship: [{ child_relationship_type: "variation", parent_sku: l.id, marketplace_id: MP() }],
       style: lang(r.style),
       generic_keyword: lang(childKeywords(l, r)),
-      model_name: lang(r.name.slice(0, 160)),
+      model_name: lang(titleName(l, r).slice(0, 160)),
       model_number: val(`${l.id}-${r.n}`),
       part_number: val(`${l.id}-${r.n}`),
       manufacturer: lang("Little Hive House"),
@@ -330,7 +390,7 @@ function trademarkSkus(l) {
   const out = [];
   v.options.forEach((o, i) => {
     const n = i + 1, slug = (l.designs || [])[i];
-    const gone = TRADEMARKS.test(plain(o)) || (l.retired || []).includes(n);
+    const gone = named(plain(o), slug) || (l.retired || []).includes(n);
     if (gone) out.push(`${l.id}-${n}`);
     if (!AMAZON.phraseCollections.includes(l.id)) return;
     for (const [code, , word] of AMAZON.phraseLanguages) {
@@ -530,4 +590,4 @@ async function status() {
   };
 }
 
-module.exports = { cleanTrademarks, cleanTrademarksIfNew, send, refresh, refreshPending, status, enqueue, work, setPause, _internal: { PRODUCT_LOOK, chooseImg, TRADEMARKS, trademarkSkus, untrademarked, fit, translatedName, childKeywords, isReview, fixReview, price, rows, childTitle, parentTitle, description, bullets, keywords, bodies, childBody, parentBody, collectionImgs, AMAZON } };
+module.exports = { cleanTrademarks, cleanTrademarksIfNew, send, refresh, refreshPending, status, enqueue, work, setPause, _internal: { fullName, titleName, addsUp, setImg, PRODUCT_LOOK, chooseImg, TRADEMARKS, trademarkSkus, untrademarked, fit, translatedName, childKeywords, isReview, fixReview, price, rows, childTitle, parentTitle, description, bullets, keywords, bodies, childBody, parentBody, collectionImgs, AMAZON } };

@@ -178,7 +178,7 @@ def choose(occ):
         d.text((tx, cy - 78), title, font=SERIF(84), fill=INK)
         d.text((tx, cy + 22), sub, font=JOST(48, 400), fill=MUTED)
     f = JOST(46, 500)
-    t = "See them all: tap the Little Hive House brand name on this page"
+    t = "See them all: tap Little Hive House, our seller name, on this page"
     d.text(((W - d.textlength(t, font=f)) / 2, W - 150), t, font=f, fill=INK)
     im.convert("RGB").save(OUT / "choose-your-magnets.jpg", quality=88)
 

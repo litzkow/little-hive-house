@@ -42,20 +42,46 @@ test("rows: every design with the Etsy/TikTok SKU number; Faith only in English,
   for (const l of LISTINGS) { const s = rows(l).map((r) => r.style); assert.equal(new Set(s).size, s.length, l.id); }
 });
 
-test("titles: 75 characters at most, the design's name first, Handmade when it fits", () => {
-  const { rows, childTitle, parentTitle } = require("../amazon-listings")._internal;
-  for (const l of LISTINGS) {
+test("titles: 75 characters at most, the whole name first, what buyers type, Amazon's own rules", () => {
+  const { rows, childTitle, parentTitle, titleName, addsUp, TRADEMARKS } = require("../amazon-listings")._internal;
+  const T = require("../amazon-titles.json");
+  for (const l of ON) {
     assert.ok(parentTitle(l).length <= 75, parentTitle(l));
+    assert.ok(T.first[l.id] && T.more[l.id].length === 3, `${l.id} has no words in amazon-titles.json`);
     for (const r of rows(l)) {
       const t = childTitle(l, r);
-      assert.ok(t.length <= 75 && t.startsWith(r.name), t);
+      assert.ok(t.length <= 75 && t.startsWith(titleName(l, r)), t);
+      assert.match(t, / Magnet/, t);
+      assert.doesNotMatch(t, /[!?¡¿$_{}^¬¦]|Fridge Fridge|\bClassic, |undefined/, t);
+      assert.ok(addsUp(t), `a word more than twice: ${t}`);
+      assert.doesNotMatch(t, TRADEMARKS, t);
     }
   }
-  const b = byId("brasil");
-  assert.equal(childTitle(b, rows(b)[0]), "Saudade Classic Fridge Magnet, 2x2 Inch Square, Handmade, Brasil");
-  assert.equal(rows(byId("birth-flowers"))[1].name, "February Violet");
+  const title = (id, name) => { const l = byId(id); return childTitle(l, rows(l).find((r) => r.name === name)); };
+  assert.match(title("india", "Dosa"), /^Dosa Fridge Magnet, South Indian Food, Indian Gift/);
+  assert.match(title("fairy-tales", "Little Red Riding"), /^Little Red Riding Hood Fridge Magnet, Fairy Tale Gift/);
+  assert.match(title("places-painted", "Savannah"), /^Savannah Georgia Fridge Magnet, Travel Souvenir/);
   const f = rows(byId("faith-christian")).find((r) => r.lang === "Spanish");
-  assert.match(childTitle(byId("faith-christian"), f), /Fridge Magnet, Spanish, 2x2 Inch Square/);
+  assert.equal(childTitle(byId("faith-christian"), f).slice(0, 54), "El Señor es mi pastor Fridge Magnet, Spanish Christian");
+});
+
+test("trademarks: also the ones hidden in the part of the name the menu cut; plain 'contigo' stays", () => {
+  const { rows, trademarkSkus } = require("../amazon-listings")._internal;
+  const oz = byId("storybook-classics"), ft = byId("fairy-tales");
+  assert.deepEqual(rows(oz).filter((r) => /wonderful|anne of green/i.test(r.name)), []);
+  assert.ok(trademarkSkus(oz).includes("storybook-classics-15"));
+  assert.ok(trademarkSkus(ft).includes("fairy-tales-40"));
+  assert.equal(rows(byId("faith-islamic")).length, 45);
+});
+
+test("the kit is on every single magnet: in the bullets and in the photo right after the main one", () => {
+  const { bullets, bodies } = require("../amazon-listings")._internal;
+  for (const l of ON) {
+    const b = bullets(l)[4];
+    assert.match(b, /set of 3, 7, 10 or 20 magnets/);
+    assert.doesNotMatch(b, /free|\$|shipping/i);   // Amazon refuses prices and shipping in the text
+    for (const x of bodies(l)) assert.match(x.body.attributes.other_product_image_locator_1[0].media_location, new RegExp(`/assets/feed/amazon/set-${l.id}\\.jpg`));
+  }
 });
 
 test("text: no Etsy menus, messages, USPS or mockup words; five bullets; search words under 250 bytes", () => {
@@ -85,7 +111,7 @@ test("bodies: parent first, children point to it, the offer and the photos", () 
   assert.equal(c.fulfillment_availability[0].quantity, 99);
   assert.equal(c.supplier_declared_has_product_identifier_exemption[0].value, true);
   assert.match(c.main_product_image_locator[0].media_location, /cloudfunctions\.net\/amazonImage\?d=places%2Fgrand-canyon-classic/);
-  assert.match(c.other_product_image_locator_1[0].media_location, /\/tiktok\/img\/places\/2\.jpg/);
+  assert.match(c.other_product_image_locator_2[0].media_location, /\/tiktok\/img\/places\/2\.jpg/);
   assert.equal(all[0].body.productType, "DECORATIVE_MAGNET");
 });
 
