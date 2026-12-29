@@ -650,11 +650,17 @@ async function adminPrintExtras(data, auth) {
  * adminGiftSwap({orderId, index, slug}) -> {printGifts}
  * The order page's "Swap" on a gift magnet (6 Dec 2026): the owner picks another of the gift designs for that spot.
  * The order's Magnets PDF is made again on the next download. A design already among the order's gifts is refused.
+ * With {orderId, look: true} it only chooses the order's gifts if they weren't yet (so the owner sees them before
+ * printing) and returns {printGifts, used: {id: times it went out on other orders}} for the picker.
  */
 async function adminGiftSwap(data, auth) {
   U.requireAdmin(auth);
   const G = require("./gifts");
-  const { ref, order } = await loadOrder(data && data.orderId);
+  const { ref, id: orderId, order } = await loadOrder(data && data.orderId);
+  if (data && data.look) {
+    const o = await G.ensure(ref, orderId, order);
+    return { ok: true, printGifts: Array.isArray(o.printGifts) ? o.printGifts : [], used: G.usedCount(await G.usedGifts(require("./deps").db(), orderId)) };
+  }
   const list = Array.isArray(order.printGifts) ? order.printGifts.slice() : [];
   const i = Math.floor(Number(data && data.index));
   if (!(i >= 0 && i < list.length)) fail("invalid-argument", "That gift magnet isn't on this order any more. Open the order again.");

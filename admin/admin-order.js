@@ -789,6 +789,7 @@
     if (!ps) return '<span class="small muted">Not made yet: the button makes it (about a minute for big orders).</span>';
     if (!ps.path && !ps.slipPath) return '<span class="small neg">Could not be made automatically' + (ps.error ? ': ' + esc(ps.error) : '') + '. Tap the button to try again, or use the ZIP under More.</span>';
     if (ps.stale === 'extras') return '<span class="small muted">The extra magnets changed: tapping a button makes the sheets again with them.</span>';
+    if (ps.stale === 'gifts') return '<span class="small muted">' + esc(T('The gift magnet changed: tapping a button makes the sheets again with it.', 'O ímã de presente mudou: ao tocar no botão, a folha sai de novo com ele.')) + '</span>';
     if (ps.stale === 'framing') return '<span class="small muted">A photo’s framing changed: tapping a button makes the sheets again.</span>';
     if (ps.v !== 7) return '<span class="small muted">Made with an older layout. Tapping a button makes the new one (white border around each picture).</span>';
     var w = Array.isArray(ps.warnings) ? ps.warnings.length : 0;
@@ -840,13 +841,29 @@
      order's magnets; a customer who comes back gets designs they haven't had */
   function giftsPanel(o) {
     var list = (Array.isArray(o.printGifts) ? o.printGifts : []).filter(function (g) { return g && g.id; });
-    if (!list.length) return '';
+    if (!list.length) {
+      // not chosen yet: the server chooses now, so the owner sees it (and can change it) before printing (29 Dec 2026)
+      if (Array.isArray(o.printGifts) || ['paid', 'in_production'].indexOf(o.status) < 0) return '';
+      setTimeout(function () { giftLook(o); }, 0);
+      return '<div id="gift-panel" hidden></div>';
+    }
     return '<div class="panel ex-panel" id="gift-panel"><div class="ex-head"><b>Gift magnets</b> <span class="small muted">' + h.plural(list.length, 'magnet') + ' · at the end of the sheet, only on the print sheets</span></div>' +
       list.map(function (g, i) {
         return '<div class="ex-item"><div class="pb-row"><img src="../assets/art/' + esc(g.id) + '.webp" alt="" width="44" height="44" loading="lazy">' +
           '<span class="pb-name"><b>' + esc(String(g.title || g.id)) + '</b><span class="tiny muted">Gift</span></span>' +
-          '<button type="button" class="btn btn-ghost btn-sm" data-act="giftSwap" data-i="' + i + '">Swap</button></div></div>';
+          '<button type="button" class="btn btn-ghost btn-sm" data-act="giftSwap" data-i="' + i + '">' + esc(T('Choose another', 'Escolher outro')) + '</button></div></div>';
       }).join('') + '</div>';
+  }
+  var giftUsed = {}, giftAsked = {};
+  function giftLook(o) {
+    if (giftAsked[o.id]) return;
+    giftAsked[o.id] = 1;
+    h.call('adminGiftSwap', { orderId: o.id, look: true }).then(function (res) {
+      o.printGifts = res.printGifts || [];
+      if (!current || current.id !== o.id) return;
+      current.printGifts = o.printGifts;
+      var p = document.getElementById('gift-panel'); if (p) p.outerHTML = giftsPanel(current);
+    }).catch(function () { delete giftAsked[o.id]; /* the sheet chooses it later, as before */ });
   }
   /* "Swap" (6 Dec 2026): pick another of the 100 gift designs for that spot; the sheet is made again */
   var giftList = null;
@@ -866,14 +883,20 @@
     if (!list[i]) return;
     var taken = {};
     list.forEach(function (g, k) { if (g && k !== i) taken[g.id] = 1; });
-    giftDesigns().then(function (all) {
+    h.busy(b, true, T('Opening…', 'Abrindo…'));
+    Promise.all([giftDesigns(), h.call('adminGiftSwap', { orderId: o.id, look: true }).then(function (r) { giftUsed = r.used || {}; }).catch(function () { giftUsed = {}; })]).then(function (r) {
+      h.busy(b, false);
       giftPick = '';
+      var times = function (d) { return giftUsed['_gift/' + d.slug] || 0; };
+      // the ones that never went out come first
+      var all = r[0].slice().sort(function (x, y) { return times(x) - times(y); });
       var grid = '<p class="small muted">' + esc(T('Tap the one you want instead of “' + list[i].title + '”.', 'Toque no que você quer no lugar de “' + list[i].title + '”.')) + '</p>' +
         '<div class="gift-grid">' + all.filter(function (d) { return !taken['_gift/' + d.slug] && '_gift/' + d.slug !== list[i].id; }).map(function (d) {
           return '<label class="gift-opt" title="' + esc(d.title) + '"><input type="radio" name="giftpick" value="' + esc(d.slug) + '">' +
-            '<img src="../assets/art/_gift/' + esc(d.slug) + '.webp" alt="' + esc(d.title) + '" width="96" height="96" loading="lazy"></label>';
+            '<img src="../assets/art/_gift/' + esc(d.slug) + '.webp" alt="' + esc(d.title) + '" width="96" height="96" loading="lazy">' +
+            (times(d) ? '<span class="gift-used">' + esc(T('Sent ', 'Já saiu ') + times(d) + '×') + '</span>' : '') + '</label>';
         }).join('') + '</div>';
-      return h.dialog({ title: T('Swap the gift magnet', 'Trocar o ímã de presente'), html: grid, ok: T('Swap', 'Trocar'), cancel: T('Cancel', 'Cancelar') });
+      return h.dialog({ title: T('Choose the gift magnet', 'Escolher o ímã de presente'), html: grid, ok: T('Use this one', 'Usar este'), cancel: T('Cancel', 'Cancelar') });
     }).then(function (ok) {
       if (!ok || !giftPick) return;
       return h.call('adminGiftSwap', { orderId: o.id, index: i, slug: giftPick }).then(function (res) {
@@ -883,7 +906,7 @@
         var st = document.getElementById('sheet-status'); if (st) st.innerHTML = sheetStatus(o);
         h.toast(T('Swapped. The sheet will be made again with it.', 'Trocado. A folha vai sair de novo com ele.'));
       });
-    }).catch(function (e) { h.toast(h.friendlyError(e), true); });
+    }).catch(function (e) { h.busy(b, false); h.toast(h.friendlyError(e), true); });
   };
   function extrasPanel(o) {
     var list = savedExtras(o);

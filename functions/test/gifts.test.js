@@ -52,6 +52,38 @@ test("pick: different designs, new ones first for a customer who comes back, the
   assert.equal(a[0].border, G.DESIGNS.find((d) => `_gift/${d.slug}` === a[0].id).bg);
 });
 
+test("pick: nothing repeats in the shop until all 100 went out; the least used come next; the background changes", () => {
+  let used = [];
+  for (let i = 0; i < 100; i++) {
+    const [g] = G.pick(1, [], `amazon-${i}`, G.DESIGNS, used);
+    assert.ok(!used.includes(g.id), `order ${i} repeats ${g.id}`);
+    if (i < 40) assert.ok(!used.slice(0, 4).some((id) => G.DESIGNS.find((d) => `_gift/${d.slug}` === id).bg === g.border), `order ${i}: same background as a recent one`);
+    used = [g.id].concat(used);
+  }
+  const [again] = G.pick(1, [], "101", G.DESIGNS, used.concat(used.slice(1)));
+  assert.equal(again.id, used[0], "the one that went out only once");
+});
+
+test("ensure: Amazon orders (no customer data) never get a design another order had; look shows them before printing", async () => {
+  const A = require("../admin");
+  const db = new FakeDB();
+  deps.set({ db });
+  try {
+    const seen = new Set();
+    for (let i = 0; i < 60; i++) {
+      db.docs.set(`orders/a${i}`, { number: `LHH-${i}`, status: "paid", source: "amazon", createdAt: `2026-12-29T10:${String(i).padStart(2, "0")}:00Z`, items: [design(1)] });
+      const r = await A.adminGiftSwap({ orderId: `a${i}`, look: true }, { uid: "admin1", token: { admin: true, email: "o@lhh.com" } });
+      assert.equal(r.printGifts.length, 1);
+      assert.deepEqual(db.docs.get(`orders/a${i}`).printGifts, r.printGifts, "saved");
+      assert.ok(!seen.has(r.printGifts[0].id), "never repeated");
+      assert.equal(Object.keys(r.used).length, seen.size);
+      seen.add(r.printGifts[0].id);
+    }
+  } finally {
+    deps.reset();
+  }
+});
+
 test("planTiles: the saved gifts go at the end of the sheet, not on the slip; in Print together they carry the order number", () => {
   const order = { number: "LHH-1001", items: [design(4)], printGifts: G.pick(1, [], "x") };
   const p = P.planTiles(order);

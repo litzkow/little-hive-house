@@ -4,12 +4,15 @@
    Settings › Supplies (settings/supplies: giftMagnets per order, plus one more every giftEvery magnets, at most
    giftMax): by default 1 to 9 magnets -> 1, 10 to 19 -> 2, 20 or more -> 3. They replace the old logo magnet.
    A customer who orders again gets designs they haven't had yet (same email, else same name and ZIP code).
+   No design repeats, whoever the customer is, until all of them went out (29 Dec 2026: "Thanks a bunch" came out twice in
+   three orders, because each order was drawn on its own), and the background differs from the last few.
    The choice is saved on the order (printGifts) the first time its sheet is made, so it never changes after that;
    they appear only on the print sheet, never on the packing slip or anywhere the customer sees. */
 const deps = require("./deps");
 const DESIGNS = require("./gift-designs.json");
 
 const RULE = { base: 1, every: 10, max: 3 };
+const RECENT = 4;   // the last gifts whose background colour a new one avoids
 const OPEN = new Set(["paid", "in_production"]);
 
 const num = (v, d) => (Number.isFinite(Number(v)) && v !== null && v !== "" ? Number(v) : d);
@@ -62,13 +65,44 @@ function shuffled(list, seed) {
   return a;
 }
 
-/** Pure: n different designs, ones this customer hasn't had first. [{id, title, border}] */
-function pick(n, had = [], seed = "", designs = DESIGNS) {
+/**
+ * Pure: n different designs: ones this customer hasn't had first, then the ones that went out the fewest times in the
+ * shop (`used`: ids of every gift given, newest first), then a background unlike the last few. [{id, title, border}]
+ */
+function pick(n, had = [], seed = "", designs = DESIGNS, used = []) {
   const seen = new Set(had);
-  const all = shuffled(designs, seed);
-  const fresh = all.filter((d) => !seen.has(`_gift/${d.slug}`));
-  const order = fresh.concat(all.filter((d) => seen.has(`_gift/${d.slug}`)));
-  return order.slice(0, Math.max(0, n)).map((d) => ({ id: `_gift/${d.slug}`, title: d.title, border: d.bg }));
+  const times = usedCount(used);
+  const bgOf = new Map(designs.map((d) => [`_gift/${d.slug}`, d.bg]));
+  const recent = used.slice(0, RECENT).map((id) => bgOf.get(id));
+  let left = shuffled(designs, seed);
+  const out = [];
+  while (out.length < n && left.length) {
+    const score = (d) => {
+      const id = `_gift/${d.slug}`;
+      return (seen.has(id) ? 1e6 : 0) + (times[id] || 0) * 10 + (recent.includes(d.bg) ? 1 : 0);
+    };
+    const best = left.reduce((a, d) => (score(d) < score(a) ? d : a));
+    out.push(best);
+    recent.unshift(best.bg);
+    left = left.filter((d) => d !== best);
+  }
+  return out.map((d) => ({ id: `_gift/${d.slug}`, title: d.title, border: d.bg }));
+}
+
+/** Pure: {id: times} from a list of gift ids. */
+function usedCount(ids) {
+  const c = {};
+  for (const id of ids) c[id] = (c[id] || 0) + 1;
+  return c;
+}
+
+/** Every gift id on the shop's other orders, newest first (the last 500 orders; canceled ones never went out). */
+async function usedGifts(db, exceptId) {
+  const q = await db.collection("orders").orderBy("createdAt", "desc").limit(500).get();
+  return q.docs.filter((d) => d.id !== exceptId).map((d) => d.data())
+    .filter((o) => Array.isArray(o.printGifts) && o.status !== "canceled")
+    .sort((a, b) => String(b.createdAt || "").localeCompare(String(a.createdAt || "")))
+    .flatMap((o) => o.printGifts.filter((g) => g && g.id).map((g) => g.id));
 }
 
 /** Pure: the tiles the print sheet adds for an order's saved gifts. */
@@ -101,7 +135,8 @@ async function ensure(ref, orderId, order) {
       const q = await db.collection("orders").where("giftKey", "==", key).limit(40).get();
       q.docs.forEach((d) => { if (d.id !== orderId) (d.data().printGifts || []).forEach((g) => g && g.id && had.push(g.id)); });
     }
-    const gifts = pick(n, had, orderId || order.number || "");
+    const used = n ? await usedGifts(db, orderId) : [];
+    const gifts = pick(n, had, orderId || order.number || "", DESIGNS, used);
     const saved = await db.runTransaction(async (tx) => {
       const snap = await tx.get(ref);
       const cur = snap.exists ? snap.data() : {};
@@ -116,4 +151,4 @@ async function ensure(ref, orderId, order) {
   }
 }
 
-module.exports = { DESIGNS, RULE, ruleOf, giftCount, customerKey, pick, tilesOf, ensure };
+module.exports = { DESIGNS, RULE, ruleOf, giftCount, customerKey, pick, usedCount, usedGifts, tilesOf, ensure };
