@@ -1,5 +1,6 @@
 """Cartões 5 × 7 dobrados (30/dez/2026), no padrão do cartão de Natal que o Thiago fez para a Maria Clara e a Gabi: papel com cor
-em todos os lados, um desenho só, a frase dentro da arte, e por dentro a mesma cor com moldura fina, uma frase e linhas para escrever.
+só na capa. Por dentro e atrás é papel branco, com pouca tinta (aprovado em 30/dez/2026): à esquerda um desenho pequeno da capa,
+à direita a frase e um enfeite no pé, e atrás só o nome da loja.
 Frente: pintura (ChatGPT, gpt/ct) ou desenho meu (coroa de folhas, árvore). C[nome] = um cartão; imagens() faz frente, dentro e verso."""
 import base64,html,io,math,pathlib,random,re
 from PIL import Image
@@ -63,14 +64,6 @@ TREE={'christmas-tree':('season','season','noel','#F8F2E8','#F8F2E8','#A8322D','
 ordem=['birthday-blush','cozy-cat','wedding-eucalyptus','thank-you-sage','birthday-night','thinking-of-you','love-burgundy','get-well-tea','birthday-marigold','anniversary-gold','teacher-pear','christmas-tree','mom-coral','graduation-books','dad-kraft','christmas-wreath','baby-stars','sympathy-lilies','new-home-olive','easter-nest','christmas-window','thanksgiving-pears','halloween-porch','communion-chalice','baptism-shell','confirmation-dove','risen-lilies','feast-candle']
 tema=lambda s:(P[s][1] if s in P else W[s][0] if s in W else TREE[s][0]); frase=lambda s:(P[s][2] if s in P else W[s][1] if s in W else TREE[s][1]); _tk=lambda s:(P[s][3] if s in P else W[s][2] if s in W else TREE[s][2])
 def titulo(s,l): return T[_tk(s)][LG.index(l)]
-def dentro_img(s):
-    f=D/(P[s][0]+'-DENTRO.png') if s in P else None
-    return f if f and f.exists() else None
-def papel(s):
-    if s in P:
-        if P[s][6]: return P[s][6]
-        im=Image.open(dentro_img(s)).convert('RGB'); w,h=im.size; r=im.crop((0,0,w,h//3)).resize((1,1),Image.BOX).getpixel((0,0)); return '#%02X%02X%02X'%r
-    return W[s][4] if s in W else TREE[s][4]
 _c={}
 def b64(f,corta=0):
     if f not in _c:
@@ -143,43 +136,41 @@ def svg(s,l):
         o,(x,y,w,h)=arte_folhas(s); return abre+f'<rect width="1000" height="1400" fill="{W[s][3]}"/>'+('' if FORMA[s]=='quadro' else moldura(W[s][8]))+o+cabe(t,l,x,y,w,h,W[s][7],132)+'</svg>'
     _,_,_,bg,_,c1,c2=TREE[s]; return abre+f'<rect width="1000" height="1400" fill="{bg}"/>'+moldura(c2)+arvore()+cabe(t,l,500,1040,800,220,c1,118)+f'<g fill="none" stroke="{c2}" stroke-width="3"><path d="M400 1210H478M522 1210H600"/></g><circle cx="500" cy="1210" r="8" fill="#C9A24A"/></svg>'
 def cor_dentro(s): return ('#6b4a3a' if s in P and P[s][5] in('#F3DFA6','#FFF4E2') else P[s][5]) if s in P else (W[s][7] if W[s][3] not in('#1F2F4F','#24483C','#6B2230','#A8322D') else W[s][3]) if s in W else TREE[s][6]
+FOLHAS_DE={'graduation-books':('#5d6b45','#7d8a5e','#454f33'),'get-well-tea':('#5f7d4b','#86a06c','#46603a'),'christmas-window':('#4c6a4a','#6f8a63','#35503a'),'thinking-of-you':('#6f9a6f','#93b58c','#547a56'),'sympathy-lilies':('#6d8f5c','#91ad7e','#507043'),'teacher-pear':('#77824a','#98a266','#5b6538'),'thanksgiving-pears':('#8a7d3c','#a99a58','#6b612e'),'halloween-porch':('#6f7a3a','#8f9a55','#535c2b'),'easter-nest':('#7a9a55','#9bb676','#5d7a3f'),'baptism-shell':('#a89a78','#c2b697','#8c7f60'),'communion-chalice':('#b08a34','#c9a653','#8f6e25'),'confirmation-dove':('#cf7a4a','#e09a6a','#b4602f'),'risen-lilies':('#1f4f86','#4a76a8','#163c68'),'feast-candle':('#6f8048','#8f9d66','#556434')}
+def _pal(s):
+    """As folhas do raminho de dentro, nas cores da capa (no papel branco não vai folha branca)."""
+    if s in W: v=list(W[s]); esc={'wedding-eucalyptus':None}; v[3]='#ffffff'; return v
+    f=FOLHAS_DE.get(s,('#6d8a68','#93ab8c','#4d6a50')); return ['','','','#ffffff','',f,(f[2],f[1]),'','','olive',0]
+BRANCAS={'love-burgundy':(('#8d3b4a','#b0606d','#6B2230'),('#d98a86','#6B2230')),'christmas-wreath':(('#5d7a55','#7f9a74','#45613f'),('#A8322D','#c9a24a')),'christmas-tree':(('#2F4A3A','#4f6d5a','#213629'),('#A8322D','#C9A24A'))}
+def _com(s,f):
+    """Desenha com as folhas de s em papel branco."""
+    v=_pal(s)
+    if s in BRANCAS: v[5],v[6]=BRANCAS[s]
+    v[6]=tuple('#d9b98a' if c.lower() in('#ffffff','#fff3d6','#fff3e8','#fff8ea','#fff1e0','#fff6e0','#f3e6c4','#f5ead0','#f4e6cb') else c for c in v[6])
+    old=W.get(s); W[s]=tuple(v)
+    try: return f()
+    finally:
+        if old: W[s]=old
+        else: del W[s]
+def pata(x,y,r,e=1): return f'<g transform="translate({x} {y}) rotate({r}) scale({e})" fill="#b98a72"><path d="M0 6C-9 6 -17 17 -15 25C-13 33 -5 30 0 30C5 30 13 33 15 25C17 17 9 6 0 6Z"/><ellipse cx="-17" cy="4" rx="5.6" ry="8" transform="rotate(-24 -17 4)"/><ellipse cx="-6.5" cy="-6" rx="5.8" ry="8.6" transform="rotate(-7 -6.5 -6)"/><ellipse cx="6.5" cy="-6" rx="5.8" ry="8.6" transform="rotate(7 6.5 -6)"/><ellipse cx="17" cy="4" rx="5.6" ry="8" transform="rotate(24 17 4)"/></g>'
+def pe(s):
+    """O enfeite pequeno no pé da página de escrever."""
+    if s=='cozy-cat': return pata(438,1256,62)+pata(500,1216,74)+pata(566,1250,66)
+    r=random.Random(s+'in'); return _com(s,lambda:_folhas(s,_curva((492,1240),(430,1262),(345,1230)),r,19,.5)+_folhas(s,_curva((508,1240),(570,1262),(655,1230)),r,19,.5))
 def miolo(s,l):
-    """Por dentro, do lado direito: a frase em cima, linhas para escrever, e o enfeite no pé."""
-    c=cor_dentro(s); im=dentro_img(s); o=abre+f'<rect width="1000" height="1400" fill="{papel(s)}"/>'
-    if im: o+=f'<image href="{b64(im)}" width="1000" height="1400"/>'
-    o+=moldura(c,.55)+cabe(N.linhas(N.M[frase(s)][l],l),l,500,265,740,270,c,60).replace('data-t=','data-fixo="1" data-t=')
-    if s in W: o+=raminho(s)
-    fim=1010 if im else 1130 if s in W else 1200
-    for y in range(500,fim+1,70): o+=f'<path d="M150 {y}H850" stroke="{c}" stroke-width="1.6" opacity=".34"/>'
-    return o+'</svg>'
+    """Por dentro, à direita: papel branco, a frase em cima, um enfeite pequeno no pé, e o resto livre para escrever à mão."""
+    return abre+'<rect width="1000" height="1400" fill="#fff"/>'+cabe(N.linhas(N.M[frase(s)][l],l),l,500,300,760,300,cor_dentro(s),62).replace('data-t=','data-fixo="1" data-t=')+pe(s)+'</svg>'
 def esquerda(s):
-    """Por dentro, do lado esquerdo: a arte do ChatGPT quando existe; senão um detalhe da pintura da capa, ou uma estampa com as folhas dela."""
-    f=D/(P[s][0]+'-ESQUERDA.png') if s in P else None
-    if f and f.exists(): return abre+f'<image href="{b64(f)}" width="1000" height="1400"/></svg>'
-    if s in P:   # a parte de baixo da pintura, mais de perto, que vai sumindo no papel
-        p=papel(s); z,dx=PERTO.get(s,(1.45,.5)); w=1000*z; h=1400*z
-        return abre+f'<defs><linearGradient id="g{s}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{p}"/><stop offset=".16" stop-color="{p}"/><stop offset=".46" stop-color="{p}" stop-opacity="0"/></linearGradient></defs><rect width="1000" height="1400" fill="{p}"/><image href="{b64(D/(P[s][0]+".png"),22 if s=="teacher-pear" else 0)}" x="{-(w-1000)*dx:.0f}" y="{1400-h:.0f}" width="{w:.0f}" height="{h:.0f}"/><rect width="1000" height="1400" fill="{"none" if s in CHEIO else f"url(#g{s})"}"/></svg>'
-    r=random.Random(s+'e')
+    """Por dentro, à esquerda: papel branco e um desenho pequeno da capa no meio (desenho/<cartão>.webp, tools/papel/recorta.py)."""
+    o=abre+'<rect width="1000" height="1400" fill="#fff"/>'; f=S/'desenho'/f'{s}.webp'
+    if s in P:
+        im=Image.open(f); w,h=im.size; e=min(380/w,330/h); w,h=w*e,h*e
+        return o+f'<image href="data:image/webp;base64,{base64.b64encode(f.read_bytes()).decode()}" x="{500-w/2:.0f}" y="{700-h/2:.0f}" width="{w:.0f}" height="{h:.0f}"/></svg>'
     if s in W:
-        o=abre+f'<rect width="1000" height="1400" fill="{W[s][3]}"/>'
-        for j in range(8):
-            for i in range(6):
-                x=-30+i*200+(100 if j%2 else 0)+r.uniform(-12,12); y=70+j*184+r.uniform(-10,10); a=math.radians(-90+(34 if (i+j)%2 else -34)+r.uniform(-9,9)); L=128
-                x0,y0=x-L/2*math.cos(a),y-L/2*math.sin(a); b=a+.5*(1 if i%2 else -1)
-                o+=_folhas(s,_curva((x0,y0),(x0+L*.55*math.cos(b),y0+L*.55*math.sin(b)),(x0+L*math.cos(a),y0+L*math.sin(a)),12),r,17,.5,.5,(i+j)%3==0)
-        if W[s][10]: o+=_estrelas(s,r,[(20,20,980,1380,46)])
-        return o+'</svg>'
-    o=abre+f'<rect width="1000" height="1400" fill="{TREE[s][6]}"/>'
-    for j in range(8):
-        for i in range(6):
-            x=i*200+(100 if j%2 else 0); y=60+j*184
-            if (i+j)%3==2: o+=f'<path d="M{x} {y-34}L{x+9} {y-9}L{x+34} {y}L{x+9} {y+9}L{x} {y+34}L{x-9} {y+9}L{x-34} {y}L{x-9} {y-9}Z" fill="#C9A24A"/>'
-            else: c=('#F8F2E8','#D9C08A','#A8322D')[(i+2*j)%3]; o+=f'<g fill="{c}"><path d="M{x} {y-62}L{x+30} {y-12}H{x-30}Z"/><path d="M{x} {y-34}L{x+40} {y+24}H{x-40}Z"/><path d="M{x} {y-2}L{x+50} {y+58}H{x-50}Z"/><rect x="{x-6}" y="{y+58}" width="12" height="16"/></g>'
-    return o+'</svg>'
-CHEIO={'communion-chalice','confirmation-dove','risen-lilies','feast-candle','baptism-shell'}
-PERTO={'graduation-books':(1.35,.5),'get-well-tea':(1.6,.62),'christmas-window':(1.5,.3),'thinking-of-you':(1.5,.05),'sympathy-lilies':(1.35,.6),'cozy-cat':(1.5,.85),'teacher-pear':(1.5,.9),'thanksgiving-pears':(1.35,.4),'halloween-porch':(1.6,.65),'easter-nest':(1.4,.5),'baptism-shell':(1.35,.9),'communion-chalice':(1.3,.95),'confirmation-dove':(1.3,.5),'risen-lilies':(1.5,.0),'feast-candle':(1.35,.2)}
+        r=random.Random(s+'esq'); return o+_com(s,lambda:_folhas(s,_curva((500,860),(488,720),(512,545)),r,24,.95)+_folhas(s,_curva((497,800),(455,730),(405,665)),r,22,.7)+_folhas(s,_curva((501,770),(548,705),(598,650)),r,22,.7))+'</svg>'
+    return o+f'<g transform="translate(500 700) scale(.42) translate(-500 -430)">{arvore()}</g></svg>'
 def verso(s):
-    c=cor_dentro(s); return abre+f'<rect width="1000" height="1400" fill="{papel(s)}"/>'+moldura(c,.55)+f'<text x="500" y="1268" text-anchor="middle" font-family="jos" font-size="27" font-weight="600" letter-spacing="7" fill="{c}">LITTLE HIVE HOUSE</text><text x="500" y="1304" text-anchor="middle" font-family="jos" font-size="22" letter-spacing="1.5" fill="{c}" opacity=".8">littlehivehouse.com</text></svg>'
+    return abre+'<rect width="1000" height="1400" fill="#fff"/><text x="500" y="1282" text-anchor="middle" font-family="jos" font-size="25" font-weight="600" letter-spacing="7" fill="#6a5845">LITTLE HIVE HOUSE</text><text x="500" y="1316" text-anchor="middle" font-family="jos" font-size="21" letter-spacing="1.5" fill="#6a5845">littlehivehouse.com</text></svg>'
 def imagens(so=None):
     R=N.R; tmp=f'/tmp/carta-{__import__("os").getpid()}.png'; tudo=[]
     for s in ordem:

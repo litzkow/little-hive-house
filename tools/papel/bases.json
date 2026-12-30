@@ -1,0 +1,837 @@
+{
+"bookmark": [
+{
+"s": "bloom",
+"g": "Painted",
+"t": [
+300,
+330,
+450,
+320
+],
+"c": "#43411d"
+},
+{
+"s": "grow-slowly",
+"g": "Painted",
+"t": [
+300,
+330,
+450,
+320
+],
+"c": "#26271d"
+},
+{
+"s": "wild-and-free",
+"g": "Painted",
+"t": [
+300,
+330,
+450,
+320
+],
+"c": "#4d310e"
+},
+{
+"s": "this-too-shall-pass",
+"g": "Painted",
+"t": [
+300,
+330,
+450,
+320
+],
+"c": "#fff1d6"
+},
+{
+"s": "for-you-mom",
+"g": "Painted",
+"t": [
+300,
+330,
+450,
+320
+],
+"c": "#fff1d6"
+},
+{
+"s": "thank-you-teacher",
+"g": "Painted",
+"t": [
+300,
+330,
+450,
+320
+],
+"c": "#fff1d6"
+},
+{
+"s": "grandma-garden",
+"g": "Painted",
+"t": [
+300,
+330,
+450,
+320
+],
+"c": "#fff1d6"
+},
+{
+"s": "breathe",
+"g": "Painted",
+"t": [
+300,
+330,
+450,
+320
+],
+"c": "#29251c"
+},
+{
+"s": "leaf-birthday-night",
+"g": "Leaves",
+"t": [
+300,
+430,
+470,
+520
+],
+"c": "#F6E7C1"
+},
+{
+"s": "leaf-thank-you-sage",
+"g": "Leaves",
+"t": [
+300,
+430,
+470,
+520
+],
+"c": "#2f4534"
+},
+{
+"s": "leaf-love-burgundy",
+"g": "Leaves",
+"t": [
+300,
+430,
+470,
+520
+],
+"c": "#FBE6D3"
+},
+{
+"s": "leaf-wedding-eucalyptus",
+"g": "Leaves",
+"t": [
+300,
+430,
+470,
+520
+],
+"c": "#4d5f55"
+},
+{
+"s": "leaf-dad-kraft",
+"g": "Leaves",
+"t": [
+300,
+430,
+470,
+520
+],
+"c": "#2b2a22"
+},
+{
+"s": "leaf-mom-coral",
+"g": "Leaves",
+"t": [
+300,
+430,
+470,
+520
+],
+"c": "#7b2f34"
+},
+{
+"s": "photo-birthday-blush",
+"g": "Your photo",
+"f": [
+80,
+120,
+440,
+760,
+220
+],
+"t": [
+300,
+1250,
+460,
+480
+],
+"k": "#c98d7d",
+"c": "#7a3b34"
+},
+{
+"s": "photo-anniversary-gold",
+"g": "Your photo",
+"f": [
+80,
+120,
+440,
+760,
+220
+],
+"t": [
+300,
+1250,
+460,
+480
+],
+"k": "#c9a45c",
+"c": "#F3E3B8"
+},
+{
+"s": "photo-new-home-olive",
+"g": "Your photo",
+"f": [
+80,
+120,
+440,
+760,
+220
+],
+"t": [
+300,
+1250,
+460,
+480
+],
+"k": "#a9986a",
+"c": "#4b4a2c"
+},
+{
+"s": "photo-baby-stars",
+"g": "Your photo",
+"f": [
+80,
+120,
+440,
+760,
+220
+],
+"t": [
+300,
+1250,
+460,
+480
+],
+"k": "#8fb0bf",
+"c": "#3d5a69"
+},
+{
+"s": "photo-birthday-night",
+"g": "Your photo",
+"f": [
+80,
+120,
+440,
+760,
+220
+],
+"t": [
+300,
+1250,
+460,
+480
+],
+"k": "#c9a45c",
+"c": "#F6E7C1"
+}
+],
+"sticker": [
+{
+"s": "wreath-wedding-eucalyptus",
+"g": "Leaves",
+"t": [
+500,
+500,
+570,
+470
+],
+"c": "#4d5f55"
+},
+{
+"s": "wreath-birthday-night",
+"g": "Leaves",
+"t": [
+500,
+500,
+570,
+470
+],
+"c": "#F6E7C1"
+},
+{
+"s": "wreath-birthday-blush",
+"g": "Leaves",
+"t": [
+500,
+500,
+570,
+470
+],
+"c": "#7a3b34"
+},
+{
+"s": "wreath-anniversary-gold",
+"g": "Leaves",
+"t": [
+500,
+500,
+570,
+470
+],
+"c": "#F3E3B8"
+},
+{
+"s": "wreath-thank-you-sage",
+"g": "Leaves",
+"t": [
+500,
+500,
+570,
+470
+],
+"c": "#2f4534"
+},
+{
+"s": "wreath-love-burgundy",
+"g": "Leaves",
+"t": [
+500,
+500,
+570,
+470
+],
+"c": "#FBE6D3"
+},
+{
+"s": "wreath-birthday-marigold",
+"g": "Leaves",
+"t": [
+500,
+500,
+570,
+470
+],
+"c": "#4a2c17"
+},
+{
+"s": "wreath-christmas-wreath",
+"g": "Leaves",
+"t": [
+500,
+500,
+570,
+470
+],
+"c": "#FFF1DA"
+},
+{
+"s": "photo-wedding-eucalyptus",
+"g": "Your photo",
+"f": [
+0,
+0,
+1000,
+790,
+0
+],
+"t": [
+500,
+893,
+860,
+150
+],
+"c": "#4d5f55"
+},
+{
+"s": "photo-birthday-night",
+"g": "Your photo",
+"f": [
+0,
+0,
+1000,
+790,
+0
+],
+"t": [
+500,
+893,
+860,
+150
+],
+"c": "#F6E7C1"
+},
+{
+"s": "photo-birthday-blush",
+"g": "Your photo",
+"f": [
+0,
+0,
+1000,
+790,
+0
+],
+"t": [
+500,
+893,
+860,
+150
+],
+"c": "#7a3b34"
+},
+{
+"s": "photo-anniversary-gold",
+"g": "Your photo",
+"f": [
+0,
+0,
+1000,
+790,
+0
+],
+"t": [
+500,
+893,
+860,
+150
+],
+"c": "#F3E3B8"
+},
+{
+"s": "photo-thank-you-sage",
+"g": "Your photo",
+"f": [
+0,
+0,
+1000,
+790,
+0
+],
+"t": [
+500,
+893,
+860,
+150
+],
+"c": "#2f4534"
+},
+{
+"s": "photo-dad-kraft",
+"g": "Your photo",
+"f": [
+0,
+0,
+1000,
+790,
+0
+],
+"t": [
+500,
+893,
+860,
+150
+],
+"c": "#2b2a22"
+}
+],
+"card": [
+{
+"s": "birthday-blush",
+"g": "Leaves",
+"t": [
+500,
+860,
+760,
+340
+],
+"c": "#7a3b34"
+},
+{
+"s": "cozy-cat",
+"g": "Painted",
+"t": [
+440,
+300,
+560,
+300
+],
+"c": "#5a3d33"
+},
+{
+"s": "wedding-eucalyptus",
+"g": "Leaves",
+"t": [
+500,
+690,
+590,
+420
+],
+"c": "#4d5f55"
+},
+{
+"s": "thank-you-sage",
+"g": "Leaves",
+"t": [
+500,
+380,
+780,
+330
+],
+"c": "#2f4534"
+},
+{
+"s": "birthday-night",
+"g": "Leaves",
+"t": [
+500,
+380,
+780,
+330
+],
+"c": "#F6E7C1"
+},
+{
+"s": "thinking-of-you",
+"g": "Painted",
+"t": [
+480,
+330,
+500,
+300
+],
+"c": "#29484a"
+},
+{
+"s": "love-burgundy",
+"g": "Leaves",
+"t": [
+500,
+660,
+500,
+400
+],
+"c": "#FBE6D3"
+},
+{
+"s": "get-well-tea",
+"g": "Painted",
+"t": [
+455,
+290,
+540,
+320
+],
+"c": "#3f4f33"
+},
+{
+"s": "birthday-marigold",
+"g": "Leaves",
+"t": [
+500,
+660,
+500,
+400
+],
+"c": "#4a2c17"
+},
+{
+"s": "anniversary-gold",
+"g": "Leaves",
+"t": [
+500,
+660,
+500,
+400
+],
+"c": "#F3E3B8"
+},
+{
+"s": "teacher-pear",
+"g": "Painted",
+"t": [
+420,
+290,
+560,
+300
+],
+"c": "#4f4030"
+},
+{
+"s": "christmas-tree",
+"g": "Leaves",
+"t": [
+500,
+1070,
+800,
+230
+],
+"c": "#A8322D"
+},
+{
+"s": "mom-coral",
+"g": "Leaves",
+"t": [
+500,
+380,
+780,
+330
+],
+"c": "#7b2f34"
+},
+{
+"s": "graduation-books",
+"g": "Painted",
+"t": [
+500,
+235,
+820,
+300
+],
+"c": "#26313f"
+},
+{
+"s": "dad-kraft",
+"g": "Leaves",
+"t": [
+500,
+690,
+590,
+420
+],
+"c": "#2b2a22"
+},
+{
+"s": "christmas-wreath",
+"g": "Leaves",
+"t": [
+500,
+660,
+500,
+400
+],
+"c": "#FFF1DA"
+},
+{
+"s": "baby-stars",
+"g": "Leaves",
+"t": [
+500,
+860,
+760,
+340
+],
+"c": "#3d5a69"
+},
+{
+"s": "sympathy-lilies",
+"g": "Painted",
+"t": [
+580,
+235,
+600,
+280
+],
+"c": "#2c4460"
+},
+{
+"s": "new-home-olive",
+"g": "Leaves",
+"t": [
+500,
+860,
+760,
+340
+],
+"c": "#4b4a2c"
+},
+{
+"s": "easter-nest",
+"g": "Painted",
+"t": [
+500,
+270,
+820,
+320
+],
+"c": "#3d5232"
+},
+{
+"s": "christmas-window",
+"g": "Painted",
+"t": [
+400,
+230,
+640,
+300
+],
+"c": "#24465a"
+},
+{
+"s": "thanksgiving-pears",
+"g": "Painted",
+"t": [
+505,
+340,
+520,
+300
+],
+"c": "#4a3a22"
+},
+{
+"s": "halloween-porch",
+"g": "Painted",
+"t": [
+400,
+300,
+560,
+300
+],
+"c": "#5a2f18"
+},
+{
+"s": "communion-chalice",
+"g": "Painted",
+"t": [
+500,
+240,
+800,
+280
+],
+"c": "#F3DFA6"
+},
+{
+"s": "baptism-shell",
+"g": "Painted",
+"t": [
+400,
+235,
+620,
+280
+],
+"c": "#6b5638"
+},
+{
+"s": "confirmation-dove",
+"g": "Painted",
+"t": [
+500,
+290,
+820,
+280
+],
+"c": "#FFF4E2"
+},
+{
+"s": "risen-lilies",
+"g": "Painted",
+"t": [
+500,
+230,
+820,
+280
+],
+"c": "#1f4474"
+},
+{
+"s": "feast-candle",
+"g": "Painted",
+"t": [
+480,
+290,
+780,
+280
+],
+"c": "#5f3b34"
+},
+{
+"s": "photo-wedding-eucalyptus",
+"g": "Your photo",
+"f": [
+150,
+140,
+700,
+700,
+24
+],
+"t": [
+500,
+1025,
+760,
+250
+],
+"k": "#b7a77f",
+"c": "#4d5f55"
+},
+{
+"s": "photo-birthday-blush",
+"g": "Your photo",
+"f": [
+150,
+140,
+700,
+700,
+24
+],
+"t": [
+500,
+1025,
+760,
+250
+],
+"k": "#c98d7d",
+"c": "#7a3b34"
+},
+{
+"s": "photo-anniversary-gold",
+"g": "Your photo",
+"f": [
+150,
+140,
+700,
+700,
+24
+],
+"t": [
+500,
+1025,
+760,
+250
+],
+"k": "#c9a45c",
+"c": "#F3E3B8"
+},
+{
+"s": "photo-birthday-night",
+"g": "Your photo",
+"f": [
+150,
+140,
+700,
+700,
+24
+],
+"t": [
+500,
+1025,
+760,
+250
+],
+"k": "#c9a45c",
+"c": "#F6E7C1"
+}
+]
+}

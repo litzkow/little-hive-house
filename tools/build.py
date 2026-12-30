@@ -2223,6 +2223,7 @@ def page_personalize():
 <main id="main" class="occ" data-occasion="personalize">
   <div class="wrap page-head">
     <ol class="crumbs"><li><a href="index.html">Home</a></li><li aria-current="page">Personalize</li></ol>
+    {paper_pages.make_tabs()}
     <div class="occ-hero">
       <div>
         <p class="eyebrow">Personalize · just for you</p>
@@ -2355,7 +2356,7 @@ def write_sitemap():
         return (f"\n    <image:image><image:loc>{site}assets/art/{col_slug}/{slug}.webp</image:loc>"
                 f"<image:title>{E(title)} magnet</image:title></image:image>")
     entries = [("", "1.0", ""), ("shop.html", "0.9", ""), ("collections/", "0.9", ""),
-               ("photo-magnets.html", "0.8", ""), ("personalize.html", "0.8", ""), ("bookmarks.html", "0.9", ""), ("stickers.html", "0.9", ""), ("cards.html", "0.9", ""), ("faith.html", "0.9", ""), ("big-orders.html", "0.8", "")] + [(f'{o["slug"]}.html', "0.8", "") for o in BULK_PAGES]
+               ("photo-magnets.html", "0.8", ""), ("personalize.html", "0.8", ""), ("make.html", "0.8", ""), ("bookmarks.html", "0.9", ""), ("stickers.html", "0.9", ""), ("cards.html", "0.9", ""), ("faith.html", "0.9", ""), ("big-orders.html", "0.8", "")] + [(f'{o["slug"]}.html', "0.8", "") for o in BULK_PAGES]
     for g in GROUPS:
         entries.append((f"collections/{g['slug']}.html", "0.8", ""))
     for c in COLLECTIONS + MORE_COLLECTIONS:

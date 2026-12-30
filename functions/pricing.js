@@ -256,7 +256,12 @@ function priceCart(cart, catalog = loadCatalog(), now = Date.now()) {
       if (own) {
         // the piece drawn at print size by the customer's browser, and what they wrote (to read it back and to remake it)
         if (!UPLOAD.test(String(raw.file || "")) || !/\.png$/i.test(raw.file)) throw bad("Your design didn't upload. Please try again.");
-        item.custom = true; item.file = raw.file; item.words = str(raw.words, 200);
+        item.custom = true; item.file = raw.file; item.words = str(raw.words, 400);
+        if (/^[a-z0-9-]{2,40}$/.test(String(raw.base || ""))) item.base = raw.base;   // which of our designs it was made on: the back and the drawing inside
+        if (own[1] === "card" && raw.inside) {   // the message inside the card, drawn the same way
+          if (!UPLOAD.test(String(raw.inside)) || !/\.png$/i.test(raw.inside)) throw bad("Your design didn't upload. Please try again.");
+          item.inside = raw.inside;
+        }
       } else if (paperIndex.has(id)) {
         const k = paperIndex.get(id);
         lines[k].qty += qty; items[k].qty += qty;

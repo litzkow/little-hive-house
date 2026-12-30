@@ -9032,2520 +9032,1960 @@
    "title": "Happy Birthday",
    "theme": "birthday",
    "lang": "en",
-   "base": "birthday-blush",
-   "paper": "#FCF1EC",
-   "ink": "#7a3b34"
+   "base": "birthday-blush"
   },
   "card/birthday-blush-pt": {
    "type": "card",
    "title": "Feliz aniversário",
    "theme": "birthday",
    "lang": "pt",
-   "base": "birthday-blush",
-   "paper": "#FCF1EC",
-   "ink": "#7a3b34"
+   "base": "birthday-blush"
   },
   "card/birthday-blush-es": {
    "type": "card",
    "title": "Feliz cumpleaños",
    "theme": "birthday",
    "lang": "es",
-   "base": "birthday-blush",
-   "paper": "#FCF1EC",
-   "ink": "#7a3b34"
+   "base": "birthday-blush"
   },
   "card/birthday-blush-fr": {
    "type": "card",
    "title": "Joyeux anniversaire",
    "theme": "birthday",
    "lang": "fr",
-   "base": "birthday-blush",
-   "paper": "#FCF1EC",
-   "ink": "#7a3b34"
+   "base": "birthday-blush"
   },
   "card/birthday-blush-fil": {
    "type": "card",
    "title": "Maligayang kaarawan",
    "theme": "birthday",
    "lang": "fil",
-   "base": "birthday-blush",
-   "paper": "#FCF1EC",
-   "ink": "#7a3b34"
+   "base": "birthday-blush"
   },
   "card/birthday-blush-vi": {
    "type": "card",
    "title": "Chúc mừng sinh nhật",
    "theme": "birthday",
    "lang": "vi",
-   "base": "birthday-blush",
-   "paper": "#FCF1EC",
-   "ink": "#7a3b34"
+   "base": "birthday-blush"
   },
   "card/birthday-blush-zh": {
    "type": "card",
    "title": "生日快乐",
    "theme": "birthday",
    "lang": "zh",
-   "base": "birthday-blush",
-   "paper": "#FCF1EC",
-   "ink": "#7a3b34"
+   "base": "birthday-blush"
   },
   "card/birthday-blush-ko": {
    "type": "card",
    "title": "생일 축하해요",
    "theme": "birthday",
    "lang": "ko",
-   "base": "birthday-blush",
-   "paper": "#FCF1EC",
-   "ink": "#7a3b34"
+   "base": "birthday-blush"
   },
   "card/birthday-blush-ru": {
    "type": "card",
    "title": "С днём рождения",
    "theme": "birthday",
    "lang": "ru",
-   "base": "birthday-blush",
-   "paper": "#FCF1EC",
-   "ink": "#7a3b34"
+   "base": "birthday-blush"
   },
   "card/birthday-blush-ar": {
    "type": "card",
    "title": "عيد ميلاد سعيد",
    "theme": "birthday",
    "lang": "ar",
-   "base": "birthday-blush",
-   "paper": "#FCF1EC",
-   "ink": "#7a3b34"
+   "base": "birthday-blush"
   },
   "card/cozy-cat": {
    "type": "card",
    "title": "Home is where the cat is",
    "theme": "kind",
    "lang": "en",
-   "base": "cozy-cat",
-   "paper": "#FAEDEA",
-   "ink": "#5a3d33"
+   "base": "cozy-cat"
   },
   "card/cozy-cat-pt": {
    "type": "card",
    "title": "Lar é onde o gato está",
    "theme": "kind",
    "lang": "pt",
-   "base": "cozy-cat",
-   "paper": "#FAEDEA",
-   "ink": "#5a3d33"
+   "base": "cozy-cat"
   },
   "card/cozy-cat-es": {
    "type": "card",
    "title": "Mi hogar es donde está el gato",
    "theme": "kind",
    "lang": "es",
-   "base": "cozy-cat",
-   "paper": "#FAEDEA",
-   "ink": "#5a3d33"
+   "base": "cozy-cat"
   },
   "card/cozy-cat-fr": {
    "type": "card",
    "title": "Ma maison, c’est là où est le chat",
    "theme": "kind",
    "lang": "fr",
-   "base": "cozy-cat",
-   "paper": "#FAEDEA",
-   "ink": "#5a3d33"
+   "base": "cozy-cat"
   },
   "card/cozy-cat-fil": {
    "type": "card",
    "title": "Ang tahanan ay kung nasaan ang pusa",
    "theme": "kind",
    "lang": "fil",
-   "base": "cozy-cat",
-   "paper": "#FAEDEA",
-   "ink": "#5a3d33"
+   "base": "cozy-cat"
   },
   "card/cozy-cat-vi": {
    "type": "card",
    "title": "Nơi nào có mèo, nơi đó là nhà",
    "theme": "kind",
    "lang": "vi",
-   "base": "cozy-cat",
-   "paper": "#FAEDEA",
-   "ink": "#5a3d33"
+   "base": "cozy-cat"
   },
   "card/cozy-cat-zh": {
    "type": "card",
    "title": "有猫的地方就是家",
    "theme": "kind",
    "lang": "zh",
-   "base": "cozy-cat",
-   "paper": "#FAEDEA",
-   "ink": "#5a3d33"
+   "base": "cozy-cat"
   },
   "card/cozy-cat-ko": {
    "type": "card",
    "title": "고양이가 있는 곳이 집이에요",
    "theme": "kind",
    "lang": "ko",
-   "base": "cozy-cat",
-   "paper": "#FAEDEA",
-   "ink": "#5a3d33"
+   "base": "cozy-cat"
   },
   "card/cozy-cat-ru": {
    "type": "card",
    "title": "Дом там, где кот",
    "theme": "kind",
    "lang": "ru",
-   "base": "cozy-cat",
-   "paper": "#FAEDEA",
-   "ink": "#5a3d33"
+   "base": "cozy-cat"
   },
   "card/cozy-cat-ar": {
    "type": "card",
    "title": "البيت حيث تكون القطة",
    "theme": "kind",
    "lang": "ar",
-   "base": "cozy-cat",
-   "paper": "#FAEDEA",
-   "ink": "#5a3d33"
+   "base": "cozy-cat"
   },
   "card/wedding-eucalyptus": {
    "type": "card",
    "title": "To the two of you",
    "theme": "family",
    "lang": "en",
-   "base": "wedding-eucalyptus",
-   "paper": "#FAF7F0",
-   "ink": "#4d5f55"
+   "base": "wedding-eucalyptus"
   },
   "card/wedding-eucalyptus-pt": {
    "type": "card",
    "title": "Para vocês dois",
    "theme": "family",
    "lang": "pt",
-   "base": "wedding-eucalyptus",
-   "paper": "#FAF7F0",
-   "ink": "#4d5f55"
+   "base": "wedding-eucalyptus"
   },
   "card/wedding-eucalyptus-es": {
    "type": "card",
    "title": "Para ustedes dos",
    "theme": "family",
    "lang": "es",
-   "base": "wedding-eucalyptus",
-   "paper": "#FAF7F0",
-   "ink": "#4d5f55"
+   "base": "wedding-eucalyptus"
   },
   "card/wedding-eucalyptus-fr": {
    "type": "card",
    "title": "À vous deux",
    "theme": "family",
    "lang": "fr",
-   "base": "wedding-eucalyptus",
-   "paper": "#FAF7F0",
-   "ink": "#4d5f55"
+   "base": "wedding-eucalyptus"
   },
   "card/wedding-eucalyptus-fil": {
    "type": "card",
    "title": "Para sa inyong dalawa",
    "theme": "family",
    "lang": "fil",
-   "base": "wedding-eucalyptus",
-   "paper": "#FAF7F0",
-   "ink": "#4d5f55"
+   "base": "wedding-eucalyptus"
   },
   "card/wedding-eucalyptus-vi": {
    "type": "card",
    "title": "Gửi hai bạn",
    "theme": "family",
    "lang": "vi",
-   "base": "wedding-eucalyptus",
-   "paper": "#FAF7F0",
-   "ink": "#4d5f55"
+   "base": "wedding-eucalyptus"
   },
   "card/wedding-eucalyptus-zh": {
    "type": "card",
    "title": "献给你们",
    "theme": "family",
    "lang": "zh",
-   "base": "wedding-eucalyptus",
-   "paper": "#FAF7F0",
-   "ink": "#4d5f55"
+   "base": "wedding-eucalyptus"
   },
   "card/wedding-eucalyptus-ko": {
    "type": "card",
    "title": "두 분께",
    "theme": "family",
    "lang": "ko",
-   "base": "wedding-eucalyptus",
-   "paper": "#FAF7F0",
-   "ink": "#4d5f55"
+   "base": "wedding-eucalyptus"
   },
   "card/wedding-eucalyptus-ru": {
    "type": "card",
    "title": "Вам двоим",
    "theme": "family",
    "lang": "ru",
-   "base": "wedding-eucalyptus",
-   "paper": "#FAF7F0",
-   "ink": "#4d5f55"
+   "base": "wedding-eucalyptus"
   },
   "card/wedding-eucalyptus-ar": {
    "type": "card",
    "title": "إليكما",
    "theme": "family",
    "lang": "ar",
-   "base": "wedding-eucalyptus",
-   "paper": "#FAF7F0",
-   "ink": "#4d5f55"
+   "base": "wedding-eucalyptus"
   },
   "card/thank-you-sage": {
    "type": "card",
    "title": "Thank you",
    "theme": "thanks",
    "lang": "en",
-   "base": "thank-you-sage",
-   "paper": "#F2F5EE",
-   "ink": "#2f4534"
+   "base": "thank-you-sage"
   },
   "card/thank-you-sage-pt": {
    "type": "card",
    "title": "Obrigado",
    "theme": "thanks",
    "lang": "pt",
-   "base": "thank-you-sage",
-   "paper": "#F2F5EE",
-   "ink": "#2f4534"
+   "base": "thank-you-sage"
   },
   "card/thank-you-sage-es": {
    "type": "card",
    "title": "Gracias",
    "theme": "thanks",
    "lang": "es",
-   "base": "thank-you-sage",
-   "paper": "#F2F5EE",
-   "ink": "#2f4534"
+   "base": "thank-you-sage"
   },
   "card/thank-you-sage-fr": {
    "type": "card",
    "title": "Merci",
    "theme": "thanks",
    "lang": "fr",
-   "base": "thank-you-sage",
-   "paper": "#F2F5EE",
-   "ink": "#2f4534"
+   "base": "thank-you-sage"
   },
   "card/thank-you-sage-fil": {
    "type": "card",
    "title": "Salamat",
    "theme": "thanks",
    "lang": "fil",
-   "base": "thank-you-sage",
-   "paper": "#F2F5EE",
-   "ink": "#2f4534"
+   "base": "thank-you-sage"
   },
   "card/thank-you-sage-vi": {
    "type": "card",
    "title": "Cảm ơn",
    "theme": "thanks",
    "lang": "vi",
-   "base": "thank-you-sage",
-   "paper": "#F2F5EE",
-   "ink": "#2f4534"
+   "base": "thank-you-sage"
   },
   "card/thank-you-sage-zh": {
    "type": "card",
    "title": "谢谢你",
    "theme": "thanks",
    "lang": "zh",
-   "base": "thank-you-sage",
-   "paper": "#F2F5EE",
-   "ink": "#2f4534"
+   "base": "thank-you-sage"
   },
   "card/thank-you-sage-ko": {
    "type": "card",
    "title": "고마워요",
    "theme": "thanks",
    "lang": "ko",
-   "base": "thank-you-sage",
-   "paper": "#F2F5EE",
-   "ink": "#2f4534"
+   "base": "thank-you-sage"
   },
   "card/thank-you-sage-ru": {
    "type": "card",
    "title": "Спасибо",
    "theme": "thanks",
    "lang": "ru",
-   "base": "thank-you-sage",
-   "paper": "#F2F5EE",
-   "ink": "#2f4534"
+   "base": "thank-you-sage"
   },
   "card/thank-you-sage-ar": {
    "type": "card",
    "title": "شكرًا",
    "theme": "thanks",
    "lang": "ar",
-   "base": "thank-you-sage",
-   "paper": "#F2F5EE",
-   "ink": "#2f4534"
+   "base": "thank-you-sage"
   },
   "card/birthday-night": {
    "type": "card",
    "title": "Happy Birthday",
    "theme": "birthday",
    "lang": "en",
-   "base": "birthday-night",
-   "paper": "#EDF0F5",
-   "ink": "#1F2F4F"
+   "base": "birthday-night"
   },
   "card/birthday-night-pt": {
    "type": "card",
    "title": "Feliz aniversário",
    "theme": "birthday",
    "lang": "pt",
-   "base": "birthday-night",
-   "paper": "#EDF0F5",
-   "ink": "#1F2F4F"
+   "base": "birthday-night"
   },
   "card/birthday-night-es": {
    "type": "card",
    "title": "Feliz cumpleaños",
    "theme": "birthday",
    "lang": "es",
-   "base": "birthday-night",
-   "paper": "#EDF0F5",
-   "ink": "#1F2F4F"
+   "base": "birthday-night"
   },
   "card/birthday-night-fr": {
    "type": "card",
    "title": "Joyeux anniversaire",
    "theme": "birthday",
    "lang": "fr",
-   "base": "birthday-night",
-   "paper": "#EDF0F5",
-   "ink": "#1F2F4F"
+   "base": "birthday-night"
   },
   "card/birthday-night-fil": {
    "type": "card",
    "title": "Maligayang kaarawan",
    "theme": "birthday",
    "lang": "fil",
-   "base": "birthday-night",
-   "paper": "#EDF0F5",
-   "ink": "#1F2F4F"
+   "base": "birthday-night"
   },
   "card/birthday-night-vi": {
    "type": "card",
    "title": "Chúc mừng sinh nhật",
    "theme": "birthday",
    "lang": "vi",
-   "base": "birthday-night",
-   "paper": "#EDF0F5",
-   "ink": "#1F2F4F"
+   "base": "birthday-night"
   },
   "card/birthday-night-zh": {
    "type": "card",
    "title": "生日快乐",
    "theme": "birthday",
    "lang": "zh",
-   "base": "birthday-night",
-   "paper": "#EDF0F5",
-   "ink": "#1F2F4F"
+   "base": "birthday-night"
   },
   "card/birthday-night-ko": {
    "type": "card",
    "title": "생일 축하해요",
    "theme": "birthday",
    "lang": "ko",
-   "base": "birthday-night",
-   "paper": "#EDF0F5",
-   "ink": "#1F2F4F"
+   "base": "birthday-night"
   },
   "card/birthday-night-ru": {
    "type": "card",
    "title": "С днём рождения",
    "theme": "birthday",
    "lang": "ru",
-   "base": "birthday-night",
-   "paper": "#EDF0F5",
-   "ink": "#1F2F4F"
+   "base": "birthday-night"
   },
   "card/birthday-night-ar": {
    "type": "card",
    "title": "عيد ميلاد سعيد",
    "theme": "birthday",
    "lang": "ar",
-   "base": "birthday-night",
-   "paper": "#EDF0F5",
-   "ink": "#1F2F4F"
+   "base": "birthday-night"
   },
   "card/thinking-of-you": {
    "type": "card",
    "title": "Thinking of you",
    "theme": "kind",
    "lang": "en",
-   "base": "thinking-of-you",
-   "paper": "#FBEFEA",
-   "ink": "#29484a"
+   "base": "thinking-of-you"
   },
   "card/thinking-of-you-pt": {
    "type": "card",
    "title": "Pensando em você",
    "theme": "kind",
    "lang": "pt",
-   "base": "thinking-of-you",
-   "paper": "#FBEFEA",
-   "ink": "#29484a"
+   "base": "thinking-of-you"
   },
   "card/thinking-of-you-es": {
    "type": "card",
    "title": "Pensando en ti",
    "theme": "kind",
    "lang": "es",
-   "base": "thinking-of-you",
-   "paper": "#FBEFEA",
-   "ink": "#29484a"
+   "base": "thinking-of-you"
   },
   "card/thinking-of-you-fr": {
    "type": "card",
    "title": "Je pense à toi",
    "theme": "kind",
    "lang": "fr",
-   "base": "thinking-of-you",
-   "paper": "#FBEFEA",
-   "ink": "#29484a"
+   "base": "thinking-of-you"
   },
   "card/thinking-of-you-fil": {
    "type": "card",
    "title": "Iniisip kita",
    "theme": "kind",
    "lang": "fil",
-   "base": "thinking-of-you",
-   "paper": "#FBEFEA",
-   "ink": "#29484a"
+   "base": "thinking-of-you"
   },
   "card/thinking-of-you-vi": {
    "type": "card",
    "title": "Nhớ đến bạn",
    "theme": "kind",
    "lang": "vi",
-   "base": "thinking-of-you",
-   "paper": "#FBEFEA",
-   "ink": "#29484a"
+   "base": "thinking-of-you"
   },
   "card/thinking-of-you-zh": {
    "type": "card",
    "title": "想念你",
    "theme": "kind",
    "lang": "zh",
-   "base": "thinking-of-you",
-   "paper": "#FBEFEA",
-   "ink": "#29484a"
+   "base": "thinking-of-you"
   },
   "card/thinking-of-you-ko": {
    "type": "card",
    "title": "당신을 생각하며",
    "theme": "kind",
    "lang": "ko",
-   "base": "thinking-of-you",
-   "paper": "#FBEFEA",
-   "ink": "#29484a"
+   "base": "thinking-of-you"
   },
   "card/thinking-of-you-ru": {
    "type": "card",
    "title": "Думаю о тебе",
    "theme": "kind",
    "lang": "ru",
-   "base": "thinking-of-you",
-   "paper": "#FBEFEA",
-   "ink": "#29484a"
+   "base": "thinking-of-you"
   },
   "card/thinking-of-you-ar": {
    "type": "card",
    "title": "أفكّر فيك",
    "theme": "kind",
    "lang": "ar",
-   "base": "thinking-of-you",
-   "paper": "#FBEFEA",
-   "ink": "#29484a"
+   "base": "thinking-of-you"
   },
   "card/love-burgundy": {
    "type": "card",
    "title": "I love you",
    "theme": "love",
    "lang": "en",
-   "base": "love-burgundy",
-   "paper": "#FAEEEC",
-   "ink": "#6B2230"
+   "base": "love-burgundy"
   },
   "card/love-burgundy-pt": {
    "type": "card",
    "title": "Eu te amo",
    "theme": "love",
    "lang": "pt",
-   "base": "love-burgundy",
-   "paper": "#FAEEEC",
-   "ink": "#6B2230"
+   "base": "love-burgundy"
   },
   "card/love-burgundy-es": {
    "type": "card",
    "title": "Te amo",
    "theme": "love",
    "lang": "es",
-   "base": "love-burgundy",
-   "paper": "#FAEEEC",
-   "ink": "#6B2230"
+   "base": "love-burgundy"
   },
   "card/love-burgundy-fr": {
    "type": "card",
    "title": "Je t’aime",
    "theme": "love",
    "lang": "fr",
-   "base": "love-burgundy",
-   "paper": "#FAEEEC",
-   "ink": "#6B2230"
+   "base": "love-burgundy"
   },
   "card/love-burgundy-fil": {
    "type": "card",
    "title": "Mahal kita",
    "theme": "love",
    "lang": "fil",
-   "base": "love-burgundy",
-   "paper": "#FAEEEC",
-   "ink": "#6B2230"
+   "base": "love-burgundy"
   },
   "card/love-burgundy-vi": {
    "type": "card",
    "title": "Anh yêu em",
    "theme": "love",
    "lang": "vi",
-   "base": "love-burgundy",
-   "paper": "#FAEEEC",
-   "ink": "#6B2230"
+   "base": "love-burgundy"
   },
   "card/love-burgundy-zh": {
    "type": "card",
    "title": "我爱你",
    "theme": "love",
    "lang": "zh",
-   "base": "love-burgundy",
-   "paper": "#FAEEEC",
-   "ink": "#6B2230"
+   "base": "love-burgundy"
   },
   "card/love-burgundy-ko": {
    "type": "card",
    "title": "사랑해",
    "theme": "love",
    "lang": "ko",
-   "base": "love-burgundy",
-   "paper": "#FAEEEC",
-   "ink": "#6B2230"
+   "base": "love-burgundy"
   },
   "card/love-burgundy-ru": {
    "type": "card",
    "title": "Я тебя люблю",
    "theme": "love",
    "lang": "ru",
-   "base": "love-burgundy",
-   "paper": "#FAEEEC",
-   "ink": "#6B2230"
+   "base": "love-burgundy"
   },
   "card/love-burgundy-ar": {
    "type": "card",
    "title": "أحبك",
    "theme": "love",
    "lang": "ar",
-   "base": "love-burgundy",
-   "paper": "#FAEEEC",
-   "ink": "#6B2230"
+   "base": "love-burgundy"
   },
   "card/get-well-tea": {
    "type": "card",
    "title": "Get well soon",
    "theme": "kind",
    "lang": "en",
-   "base": "get-well-tea",
-   "paper": "#FBF3DC",
-   "ink": "#3f4f33"
+   "base": "get-well-tea"
   },
   "card/get-well-tea-pt": {
    "type": "card",
    "title": "Melhoras!",
    "theme": "kind",
    "lang": "pt",
-   "base": "get-well-tea",
-   "paper": "#FBF3DC",
-   "ink": "#3f4f33"
+   "base": "get-well-tea"
   },
   "card/get-well-tea-es": {
    "type": "card",
    "title": "Que te mejores pronto",
    "theme": "kind",
    "lang": "es",
-   "base": "get-well-tea",
-   "paper": "#FBF3DC",
-   "ink": "#3f4f33"
+   "base": "get-well-tea"
   },
   "card/get-well-tea-fr": {
    "type": "card",
    "title": "Bon rétablissement",
    "theme": "kind",
    "lang": "fr",
-   "base": "get-well-tea",
-   "paper": "#FBF3DC",
-   "ink": "#3f4f33"
+   "base": "get-well-tea"
   },
   "card/get-well-tea-fil": {
    "type": "card",
    "title": "Magpagaling ka",
    "theme": "kind",
    "lang": "fil",
-   "base": "get-well-tea",
-   "paper": "#FBF3DC",
-   "ink": "#3f4f33"
+   "base": "get-well-tea"
   },
   "card/get-well-tea-vi": {
    "type": "card",
    "title": "Mau khỏe nhé",
    "theme": "kind",
    "lang": "vi",
-   "base": "get-well-tea",
-   "paper": "#FBF3DC",
-   "ink": "#3f4f33"
+   "base": "get-well-tea"
   },
   "card/get-well-tea-zh": {
    "type": "card",
    "title": "早日康复",
    "theme": "kind",
    "lang": "zh",
-   "base": "get-well-tea",
-   "paper": "#FBF3DC",
-   "ink": "#3f4f33"
+   "base": "get-well-tea"
   },
   "card/get-well-tea-ko": {
    "type": "card",
    "title": "얼른 나으세요",
    "theme": "kind",
    "lang": "ko",
-   "base": "get-well-tea",
-   "paper": "#FBF3DC",
-   "ink": "#3f4f33"
+   "base": "get-well-tea"
   },
   "card/get-well-tea-ru": {
    "type": "card",
    "title": "Выздоравливай!",
    "theme": "kind",
    "lang": "ru",
-   "base": "get-well-tea",
-   "paper": "#FBF3DC",
-   "ink": "#3f4f33"
+   "base": "get-well-tea"
   },
   "card/get-well-tea-ar": {
    "type": "card",
    "title": "سلامتك",
    "theme": "kind",
    "lang": "ar",
-   "base": "get-well-tea",
-   "paper": "#FBF3DC",
-   "ink": "#3f4f33"
+   "base": "get-well-tea"
   },
   "card/birthday-marigold": {
    "type": "card",
    "title": "Happy Birthday",
    "theme": "birthday",
    "lang": "en",
-   "base": "birthday-marigold",
-   "paper": "#FDF4E0",
-   "ink": "#4a2c17"
+   "base": "birthday-marigold"
   },
   "card/birthday-marigold-pt": {
    "type": "card",
    "title": "Feliz aniversário",
    "theme": "birthday",
    "lang": "pt",
-   "base": "birthday-marigold",
-   "paper": "#FDF4E0",
-   "ink": "#4a2c17"
+   "base": "birthday-marigold"
   },
   "card/birthday-marigold-es": {
    "type": "card",
    "title": "Feliz cumpleaños",
    "theme": "birthday",
    "lang": "es",
-   "base": "birthday-marigold",
-   "paper": "#FDF4E0",
-   "ink": "#4a2c17"
+   "base": "birthday-marigold"
   },
   "card/birthday-marigold-fr": {
    "type": "card",
    "title": "Joyeux anniversaire",
    "theme": "birthday",
    "lang": "fr",
-   "base": "birthday-marigold",
-   "paper": "#FDF4E0",
-   "ink": "#4a2c17"
+   "base": "birthday-marigold"
   },
   "card/birthday-marigold-fil": {
    "type": "card",
    "title": "Maligayang kaarawan",
    "theme": "birthday",
    "lang": "fil",
-   "base": "birthday-marigold",
-   "paper": "#FDF4E0",
-   "ink": "#4a2c17"
+   "base": "birthday-marigold"
   },
   "card/birthday-marigold-vi": {
    "type": "card",
    "title": "Chúc mừng sinh nhật",
    "theme": "birthday",
    "lang": "vi",
-   "base": "birthday-marigold",
-   "paper": "#FDF4E0",
-   "ink": "#4a2c17"
+   "base": "birthday-marigold"
   },
   "card/birthday-marigold-zh": {
    "type": "card",
    "title": "生日快乐",
    "theme": "birthday",
    "lang": "zh",
-   "base": "birthday-marigold",
-   "paper": "#FDF4E0",
-   "ink": "#4a2c17"
+   "base": "birthday-marigold"
   },
   "card/birthday-marigold-ko": {
    "type": "card",
    "title": "생일 축하해요",
    "theme": "birthday",
    "lang": "ko",
-   "base": "birthday-marigold",
-   "paper": "#FDF4E0",
-   "ink": "#4a2c17"
+   "base": "birthday-marigold"
   },
   "card/birthday-marigold-ru": {
    "type": "card",
    "title": "С днём рождения",
    "theme": "birthday",
    "lang": "ru",
-   "base": "birthday-marigold",
-   "paper": "#FDF4E0",
-   "ink": "#4a2c17"
+   "base": "birthday-marigold"
   },
   "card/birthday-marigold-ar": {
    "type": "card",
    "title": "عيد ميلاد سعيد",
    "theme": "birthday",
    "lang": "ar",
-   "base": "birthday-marigold",
-   "paper": "#FDF4E0",
-   "ink": "#4a2c17"
+   "base": "birthday-marigold"
   },
   "card/anniversary-gold": {
    "type": "card",
    "title": "Happy Anniversary",
    "theme": "family",
    "lang": "en",
-   "base": "anniversary-gold",
-   "paper": "#EEF3EE",
-   "ink": "#24483C"
+   "base": "anniversary-gold"
   },
   "card/anniversary-gold-pt": {
    "type": "card",
    "title": "Feliz aniversário de casamento",
    "theme": "family",
    "lang": "pt",
-   "base": "anniversary-gold",
-   "paper": "#EEF3EE",
-   "ink": "#24483C"
+   "base": "anniversary-gold"
   },
   "card/anniversary-gold-es": {
    "type": "card",
    "title": "Feliz aniversario de bodas",
    "theme": "family",
    "lang": "es",
-   "base": "anniversary-gold",
-   "paper": "#EEF3EE",
-   "ink": "#24483C"
+   "base": "anniversary-gold"
   },
   "card/anniversary-gold-fr": {
    "type": "card",
    "title": "Joyeux anniversaire de mariage",
    "theme": "family",
    "lang": "fr",
-   "base": "anniversary-gold",
-   "paper": "#EEF3EE",
-   "ink": "#24483C"
+   "base": "anniversary-gold"
   },
   "card/anniversary-gold-fil": {
    "type": "card",
    "title": "Maligayang anibersaryo",
    "theme": "family",
    "lang": "fil",
-   "base": "anniversary-gold",
-   "paper": "#EEF3EE",
-   "ink": "#24483C"
+   "base": "anniversary-gold"
   },
   "card/anniversary-gold-vi": {
    "type": "card",
    "title": "Mừng kỷ niệm ngày cưới",
    "theme": "family",
    "lang": "vi",
-   "base": "anniversary-gold",
-   "paper": "#EEF3EE",
-   "ink": "#24483C"
+   "base": "anniversary-gold"
   },
   "card/anniversary-gold-zh": {
    "type": "card",
    "title": "结婚纪念日快乐",
    "theme": "family",
    "lang": "zh",
-   "base": "anniversary-gold",
-   "paper": "#EEF3EE",
-   "ink": "#24483C"
+   "base": "anniversary-gold"
   },
   "card/anniversary-gold-ko": {
    "type": "card",
    "title": "결혼기념일을 축하해요",
    "theme": "family",
    "lang": "ko",
-   "base": "anniversary-gold",
-   "paper": "#EEF3EE",
-   "ink": "#24483C"
+   "base": "anniversary-gold"
   },
   "card/anniversary-gold-ru": {
    "type": "card",
    "title": "С годовщиной свадьбы",
    "theme": "family",
    "lang": "ru",
-   "base": "anniversary-gold",
-   "paper": "#EEF3EE",
-   "ink": "#24483C"
+   "base": "anniversary-gold"
   },
   "card/anniversary-gold-ar": {
    "type": "card",
    "title": "ذكرى زواج سعيدة",
    "theme": "family",
    "lang": "ar",
-   "base": "anniversary-gold",
-   "paper": "#EEF3EE",
-   "ink": "#24483C"
+   "base": "anniversary-gold"
   },
   "card/teacher-pear": {
    "type": "card",
    "title": "Thank you, teacher",
    "theme": "thanks",
    "lang": "en",
-   "base": "teacher-pear",
-   "paper": "#F8F0E0",
-   "ink": "#4f4030"
+   "base": "teacher-pear"
   },
   "card/teacher-pear-pt": {
    "type": "card",
    "title": "Obrigado por ensinar",
    "theme": "thanks",
    "lang": "pt",
-   "base": "teacher-pear",
-   "paper": "#F8F0E0",
-   "ink": "#4f4030"
+   "base": "teacher-pear"
   },
   "card/teacher-pear-es": {
    "type": "card",
    "title": "Gracias por enseñar",
    "theme": "thanks",
    "lang": "es",
-   "base": "teacher-pear",
-   "paper": "#F8F0E0",
-   "ink": "#4f4030"
+   "base": "teacher-pear"
   },
   "card/teacher-pear-fr": {
    "type": "card",
    "title": "Merci de m’avoir appris",
    "theme": "thanks",
    "lang": "fr",
-   "base": "teacher-pear",
-   "paper": "#F8F0E0",
-   "ink": "#4f4030"
+   "base": "teacher-pear"
   },
   "card/teacher-pear-fil": {
    "type": "card",
    "title": "Salamat po, guro",
    "theme": "thanks",
    "lang": "fil",
-   "base": "teacher-pear",
-   "paper": "#F8F0E0",
-   "ink": "#4f4030"
+   "base": "teacher-pear"
   },
   "card/teacher-pear-vi": {
    "type": "card",
    "title": "Cảm ơn thầy cô",
    "theme": "thanks",
    "lang": "vi",
-   "base": "teacher-pear",
-   "paper": "#F8F0E0",
-   "ink": "#4f4030"
+   "base": "teacher-pear"
   },
   "card/teacher-pear-zh": {
    "type": "card",
    "title": "谢谢老师",
    "theme": "thanks",
    "lang": "zh",
-   "base": "teacher-pear",
-   "paper": "#F8F0E0",
-   "ink": "#4f4030"
+   "base": "teacher-pear"
   },
   "card/teacher-pear-ko": {
    "type": "card",
    "title": "선생님, 감사합니다",
    "theme": "thanks",
    "lang": "ko",
-   "base": "teacher-pear",
-   "paper": "#F8F0E0",
-   "ink": "#4f4030"
+   "base": "teacher-pear"
   },
   "card/teacher-pear-ru": {
    "type": "card",
    "title": "Спасибо, учитель",
    "theme": "thanks",
    "lang": "ru",
-   "base": "teacher-pear",
-   "paper": "#F8F0E0",
-   "ink": "#4f4030"
+   "base": "teacher-pear"
   },
   "card/teacher-pear-ar": {
    "type": "card",
    "title": "شكرًا يا معلّمي",
    "theme": "thanks",
    "lang": "ar",
-   "base": "teacher-pear",
-   "paper": "#F8F0E0",
-   "ink": "#4f4030"
+   "base": "teacher-pear"
   },
   "card/christmas-tree": {
    "type": "card",
    "title": "Merry Christmas",
    "theme": "season",
    "lang": "en",
-   "base": "christmas-tree",
-   "paper": "#F8F2E8",
-   "ink": "#2F4A3A"
+   "base": "christmas-tree"
   },
   "card/christmas-tree-pt": {
    "type": "card",
    "title": "Feliz Natal",
    "theme": "season",
    "lang": "pt",
-   "base": "christmas-tree",
-   "paper": "#F8F2E8",
-   "ink": "#2F4A3A"
+   "base": "christmas-tree"
   },
   "card/christmas-tree-es": {
    "type": "card",
    "title": "Feliz Navidad",
    "theme": "season",
    "lang": "es",
-   "base": "christmas-tree",
-   "paper": "#F8F2E8",
-   "ink": "#2F4A3A"
+   "base": "christmas-tree"
   },
   "card/christmas-tree-fr": {
    "type": "card",
    "title": "Joyeux Noël",
    "theme": "season",
    "lang": "fr",
-   "base": "christmas-tree",
-   "paper": "#F8F2E8",
-   "ink": "#2F4A3A"
+   "base": "christmas-tree"
   },
   "card/christmas-tree-fil": {
    "type": "card",
    "title": "Maligayang Pasko",
    "theme": "season",
    "lang": "fil",
-   "base": "christmas-tree",
-   "paper": "#F8F2E8",
-   "ink": "#2F4A3A"
+   "base": "christmas-tree"
   },
   "card/christmas-tree-vi": {
    "type": "card",
    "title": "Giáng sinh an lành",
    "theme": "season",
    "lang": "vi",
-   "base": "christmas-tree",
-   "paper": "#F8F2E8",
-   "ink": "#2F4A3A"
+   "base": "christmas-tree"
   },
   "card/christmas-tree-zh": {
    "type": "card",
    "title": "圣诞快乐",
    "theme": "season",
    "lang": "zh",
-   "base": "christmas-tree",
-   "paper": "#F8F2E8",
-   "ink": "#2F4A3A"
+   "base": "christmas-tree"
   },
   "card/christmas-tree-ko": {
    "type": "card",
    "title": "메리 크리스마스",
    "theme": "season",
    "lang": "ko",
-   "base": "christmas-tree",
-   "paper": "#F8F2E8",
-   "ink": "#2F4A3A"
+   "base": "christmas-tree"
   },
   "card/christmas-tree-ru": {
    "type": "card",
    "title": "С Рождеством",
    "theme": "season",
    "lang": "ru",
-   "base": "christmas-tree",
-   "paper": "#F8F2E8",
-   "ink": "#2F4A3A"
+   "base": "christmas-tree"
   },
   "card/christmas-tree-ar": {
    "type": "card",
    "title": "عيد ميلاد مجيد",
    "theme": "season",
    "lang": "ar",
-   "base": "christmas-tree",
-   "paper": "#F8F2E8",
-   "ink": "#2F4A3A"
+   "base": "christmas-tree"
   },
   "card/mom-coral": {
    "type": "card",
    "title": "I love you, Mom",
    "theme": "family",
    "lang": "en",
-   "base": "mom-coral",
-   "paper": "#FCF0EC",
-   "ink": "#7b2f34"
+   "base": "mom-coral"
   },
   "card/mom-coral-pt": {
    "type": "card",
    "title": "Eu te amo, mãe",
    "theme": "family",
    "lang": "pt",
-   "base": "mom-coral",
-   "paper": "#FCF0EC",
-   "ink": "#7b2f34"
+   "base": "mom-coral"
   },
   "card/mom-coral-es": {
    "type": "card",
    "title": "Te quiero, mamá",
    "theme": "family",
    "lang": "es",
-   "base": "mom-coral",
-   "paper": "#FCF0EC",
-   "ink": "#7b2f34"
+   "base": "mom-coral"
   },
   "card/mom-coral-fr": {
    "type": "card",
    "title": "Je t’aime, maman",
    "theme": "family",
    "lang": "fr",
-   "base": "mom-coral",
-   "paper": "#FCF0EC",
-   "ink": "#7b2f34"
+   "base": "mom-coral"
   },
   "card/mom-coral-fil": {
    "type": "card",
    "title": "Mahal kita, Nanay",
    "theme": "family",
    "lang": "fil",
-   "base": "mom-coral",
-   "paper": "#FCF0EC",
-   "ink": "#7b2f34"
+   "base": "mom-coral"
   },
   "card/mom-coral-vi": {
    "type": "card",
    "title": "Con yêu mẹ",
    "theme": "family",
    "lang": "vi",
-   "base": "mom-coral",
-   "paper": "#FCF0EC",
-   "ink": "#7b2f34"
+   "base": "mom-coral"
   },
   "card/mom-coral-zh": {
    "type": "card",
    "title": "妈妈，我爱你",
    "theme": "family",
    "lang": "zh",
-   "base": "mom-coral",
-   "paper": "#FCF0EC",
-   "ink": "#7b2f34"
+   "base": "mom-coral"
   },
   "card/mom-coral-ko": {
    "type": "card",
    "title": "엄마, 사랑해요",
    "theme": "family",
    "lang": "ko",
-   "base": "mom-coral",
-   "paper": "#FCF0EC",
-   "ink": "#7b2f34"
+   "base": "mom-coral"
   },
   "card/mom-coral-ru": {
    "type": "card",
    "title": "Мама, я тебя люблю",
    "theme": "family",
    "lang": "ru",
-   "base": "mom-coral",
-   "paper": "#FCF0EC",
-   "ink": "#7b2f34"
+   "base": "mom-coral"
   },
   "card/mom-coral-ar": {
    "type": "card",
    "title": "أحبك يا أمي",
    "theme": "family",
    "lang": "ar",
-   "base": "mom-coral",
-   "paper": "#FCF0EC",
-   "ink": "#7b2f34"
+   "base": "mom-coral"
   },
   "card/graduation-books": {
    "type": "card",
    "title": "Congratulations, graduate!",
    "theme": "family",
    "lang": "en",
-   "base": "graduation-books",
-   "paper": "#EEF5F6",
-   "ink": "#26313f"
+   "base": "graduation-books"
   },
   "card/graduation-books-pt": {
    "type": "card",
    "title": "Parabéns pela formatura!",
    "theme": "family",
    "lang": "pt",
-   "base": "graduation-books",
-   "paper": "#EEF5F6",
-   "ink": "#26313f"
+   "base": "graduation-books"
   },
   "card/graduation-books-es": {
    "type": "card",
    "title": "¡Felicidades por tu graduación!",
    "theme": "family",
    "lang": "es",
-   "base": "graduation-books",
-   "paper": "#EEF5F6",
-   "ink": "#26313f"
+   "base": "graduation-books"
   },
   "card/graduation-books-fr": {
    "type": "card",
    "title": "Félicitations pour ton diplôme !",
    "theme": "family",
    "lang": "fr",
-   "base": "graduation-books",
-   "paper": "#EEF5F6",
-   "ink": "#26313f"
+   "base": "graduation-books"
   },
   "card/graduation-books-fil": {
    "type": "card",
    "title": "Maligayang pagtatapos!",
    "theme": "family",
    "lang": "fil",
-   "base": "graduation-books",
-   "paper": "#EEF5F6",
-   "ink": "#26313f"
+   "base": "graduation-books"
   },
   "card/graduation-books-vi": {
    "type": "card",
    "title": "Chúc mừng tốt nghiệp!",
    "theme": "family",
    "lang": "vi",
-   "base": "graduation-books",
-   "paper": "#EEF5F6",
-   "ink": "#26313f"
+   "base": "graduation-books"
   },
   "card/graduation-books-zh": {
    "type": "card",
    "title": "毕业快乐！",
    "theme": "family",
    "lang": "zh",
-   "base": "graduation-books",
-   "paper": "#EEF5F6",
-   "ink": "#26313f"
+   "base": "graduation-books"
   },
   "card/graduation-books-ko": {
    "type": "card",
    "title": "졸업을 축하해요!",
    "theme": "family",
    "lang": "ko",
-   "base": "graduation-books",
-   "paper": "#EEF5F6",
-   "ink": "#26313f"
+   "base": "graduation-books"
   },
   "card/graduation-books-ru": {
    "type": "card",
    "title": "С выпуском!",
    "theme": "family",
    "lang": "ru",
-   "base": "graduation-books",
-   "paper": "#EEF5F6",
-   "ink": "#26313f"
+   "base": "graduation-books"
   },
   "card/graduation-books-ar": {
    "type": "card",
    "title": "مبارك التخرّج!",
    "theme": "family",
    "lang": "ar",
-   "base": "graduation-books",
-   "paper": "#EEF5F6",
-   "ink": "#26313f"
+   "base": "graduation-books"
   },
   "card/dad-kraft": {
    "type": "card",
    "title": "Thank you, Dad",
    "theme": "family",
    "lang": "en",
-   "base": "dad-kraft",
-   "paper": "#F6EDE0",
-   "ink": "#2b2a22"
+   "base": "dad-kraft"
   },
   "card/dad-kraft-pt": {
    "type": "card",
    "title": "Obrigado, pai",
    "theme": "family",
    "lang": "pt",
-   "base": "dad-kraft",
-   "paper": "#F6EDE0",
-   "ink": "#2b2a22"
+   "base": "dad-kraft"
   },
   "card/dad-kraft-es": {
    "type": "card",
    "title": "Gracias, papá",
    "theme": "family",
    "lang": "es",
-   "base": "dad-kraft",
-   "paper": "#F6EDE0",
-   "ink": "#2b2a22"
+   "base": "dad-kraft"
   },
   "card/dad-kraft-fr": {
    "type": "card",
    "title": "Merci, papa",
    "theme": "family",
    "lang": "fr",
-   "base": "dad-kraft",
-   "paper": "#F6EDE0",
-   "ink": "#2b2a22"
+   "base": "dad-kraft"
   },
   "card/dad-kraft-fil": {
    "type": "card",
    "title": "Salamat, Tatay",
    "theme": "family",
    "lang": "fil",
-   "base": "dad-kraft",
-   "paper": "#F6EDE0",
-   "ink": "#2b2a22"
+   "base": "dad-kraft"
   },
   "card/dad-kraft-vi": {
    "type": "card",
    "title": "Cảm ơn ba",
    "theme": "family",
    "lang": "vi",
-   "base": "dad-kraft",
-   "paper": "#F6EDE0",
-   "ink": "#2b2a22"
+   "base": "dad-kraft"
   },
   "card/dad-kraft-zh": {
    "type": "card",
    "title": "谢谢你，爸爸",
    "theme": "family",
    "lang": "zh",
-   "base": "dad-kraft",
-   "paper": "#F6EDE0",
-   "ink": "#2b2a22"
+   "base": "dad-kraft"
   },
   "card/dad-kraft-ko": {
    "type": "card",
    "title": "아빠, 고마워요",
    "theme": "family",
    "lang": "ko",
-   "base": "dad-kraft",
-   "paper": "#F6EDE0",
-   "ink": "#2b2a22"
+   "base": "dad-kraft"
   },
   "card/dad-kraft-ru": {
    "type": "card",
    "title": "Спасибо, папа",
    "theme": "family",
    "lang": "ru",
-   "base": "dad-kraft",
-   "paper": "#F6EDE0",
-   "ink": "#2b2a22"
+   "base": "dad-kraft"
   },
   "card/dad-kraft-ar": {
    "type": "card",
    "title": "شكرًا يا أبي",
    "theme": "family",
    "lang": "ar",
-   "base": "dad-kraft",
-   "paper": "#F6EDE0",
-   "ink": "#2b2a22"
+   "base": "dad-kraft"
   },
   "card/christmas-wreath": {
    "type": "card",
    "title": "Merry Christmas",
    "theme": "season",
    "lang": "en",
-   "base": "christmas-wreath",
-   "paper": "#FBEFEB",
-   "ink": "#A8322D"
+   "base": "christmas-wreath"
   },
   "card/christmas-wreath-pt": {
    "type": "card",
    "title": "Feliz Natal",
    "theme": "season",
    "lang": "pt",
-   "base": "christmas-wreath",
-   "paper": "#FBEFEB",
-   "ink": "#A8322D"
+   "base": "christmas-wreath"
   },
   "card/christmas-wreath-es": {
    "type": "card",
    "title": "Feliz Navidad",
    "theme": "season",
    "lang": "es",
-   "base": "christmas-wreath",
-   "paper": "#FBEFEB",
-   "ink": "#A8322D"
+   "base": "christmas-wreath"
   },
   "card/christmas-wreath-fr": {
    "type": "card",
    "title": "Joyeux Noël",
    "theme": "season",
    "lang": "fr",
-   "base": "christmas-wreath",
-   "paper": "#FBEFEB",
-   "ink": "#A8322D"
+   "base": "christmas-wreath"
   },
   "card/christmas-wreath-fil": {
    "type": "card",
    "title": "Maligayang Pasko",
    "theme": "season",
    "lang": "fil",
-   "base": "christmas-wreath",
-   "paper": "#FBEFEB",
-   "ink": "#A8322D"
+   "base": "christmas-wreath"
   },
   "card/christmas-wreath-vi": {
    "type": "card",
    "title": "Giáng sinh an lành",
    "theme": "season",
    "lang": "vi",
-   "base": "christmas-wreath",
-   "paper": "#FBEFEB",
-   "ink": "#A8322D"
+   "base": "christmas-wreath"
   },
   "card/christmas-wreath-zh": {
    "type": "card",
    "title": "圣诞快乐",
    "theme": "season",
    "lang": "zh",
-   "base": "christmas-wreath",
-   "paper": "#FBEFEB",
-   "ink": "#A8322D"
+   "base": "christmas-wreath"
   },
   "card/christmas-wreath-ko": {
    "type": "card",
    "title": "메리 크리스마스",
    "theme": "season",
    "lang": "ko",
-   "base": "christmas-wreath",
-   "paper": "#FBEFEB",
-   "ink": "#A8322D"
+   "base": "christmas-wreath"
   },
   "card/christmas-wreath-ru": {
    "type": "card",
    "title": "С Рождеством",
    "theme": "season",
    "lang": "ru",
-   "base": "christmas-wreath",
-   "paper": "#FBEFEB",
-   "ink": "#A8322D"
+   "base": "christmas-wreath"
   },
   "card/christmas-wreath-ar": {
    "type": "card",
    "title": "عيد ميلاد مجيد",
    "theme": "season",
    "lang": "ar",
-   "base": "christmas-wreath",
-   "paper": "#FBEFEB",
-   "ink": "#A8322D"
+   "base": "christmas-wreath"
   },
   "card/baby-stars": {
    "type": "card",
    "title": "Welcome, little one",
    "theme": "family",
    "lang": "en",
-   "base": "baby-stars",
-   "paper": "#F1F6F8",
-   "ink": "#3d5a69"
+   "base": "baby-stars"
   },
   "card/baby-stars-pt": {
    "type": "card",
    "title": "Bem-vindo, pequenino",
    "theme": "family",
    "lang": "pt",
-   "base": "baby-stars",
-   "paper": "#F1F6F8",
-   "ink": "#3d5a69"
+   "base": "baby-stars"
   },
   "card/baby-stars-es": {
    "type": "card",
    "title": "Bienvenido, pequeñito",
    "theme": "family",
    "lang": "es",
-   "base": "baby-stars",
-   "paper": "#F1F6F8",
-   "ink": "#3d5a69"
+   "base": "baby-stars"
   },
   "card/baby-stars-fr": {
    "type": "card",
    "title": "Bienvenue, petit trésor",
    "theme": "family",
    "lang": "fr",
-   "base": "baby-stars",
-   "paper": "#F1F6F8",
-   "ink": "#3d5a69"
+   "base": "baby-stars"
   },
   "card/baby-stars-fil": {
    "type": "card",
    "title": "Maligayang pagdating, munti",
    "theme": "family",
    "lang": "fil",
-   "base": "baby-stars",
-   "paper": "#F1F6F8",
-   "ink": "#3d5a69"
+   "base": "baby-stars"
   },
   "card/baby-stars-vi": {
    "type": "card",
    "title": "Chào bé yêu",
    "theme": "family",
    "lang": "vi",
-   "base": "baby-stars",
-   "paper": "#F1F6F8",
-   "ink": "#3d5a69"
+   "base": "baby-stars"
   },
   "card/baby-stars-zh": {
    "type": "card",
    "title": "欢迎你，小宝贝",
    "theme": "family",
    "lang": "zh",
-   "base": "baby-stars",
-   "paper": "#F1F6F8",
-   "ink": "#3d5a69"
+   "base": "baby-stars"
   },
   "card/baby-stars-ko": {
    "type": "card",
    "title": "반가워, 아가야",
    "theme": "family",
    "lang": "ko",
-   "base": "baby-stars",
-   "paper": "#F1F6F8",
-   "ink": "#3d5a69"
+   "base": "baby-stars"
   },
   "card/baby-stars-ru": {
    "type": "card",
    "title": "С рождением, малыш",
    "theme": "family",
    "lang": "ru",
-   "base": "baby-stars",
-   "paper": "#F1F6F8",
-   "ink": "#3d5a69"
+   "base": "baby-stars"
   },
   "card/baby-stars-ar": {
    "type": "card",
    "title": "أهلًا أيها الصغير",
    "theme": "family",
    "lang": "ar",
-   "base": "baby-stars",
-   "paper": "#F1F6F8",
-   "ink": "#3d5a69"
+   "base": "baby-stars"
   },
   "card/sympathy-lilies": {
    "type": "card",
    "title": "With love and sympathy",
    "theme": "kind",
    "lang": "en",
-   "base": "sympathy-lilies",
-   "paper": "#F0F3F1",
-   "ink": "#2c4460"
+   "base": "sympathy-lilies"
   },
   "card/sympathy-lilies-pt": {
    "type": "card",
    "title": "Com carinho e pesar",
    "theme": "kind",
    "lang": "pt",
-   "base": "sympathy-lilies",
-   "paper": "#F0F3F1",
-   "ink": "#2c4460"
+   "base": "sympathy-lilies"
   },
   "card/sympathy-lilies-es": {
    "type": "card",
    "title": "Con cariño y consuelo",
    "theme": "kind",
    "lang": "es",
-   "base": "sympathy-lilies",
-   "paper": "#F0F3F1",
-   "ink": "#2c4460"
+   "base": "sympathy-lilies"
   },
   "card/sympathy-lilies-fr": {
    "type": "card",
    "title": "Avec toute notre affection",
    "theme": "kind",
    "lang": "fr",
-   "base": "sympathy-lilies",
-   "paper": "#F0F3F1",
-   "ink": "#2c4460"
+   "base": "sympathy-lilies"
   },
   "card/sympathy-lilies-fil": {
    "type": "card",
    "title": "Taos-pusong pakikiramay",
    "theme": "kind",
    "lang": "fil",
-   "base": "sympathy-lilies",
-   "paper": "#F0F3F1",
-   "ink": "#2c4460"
+   "base": "sympathy-lilies"
   },
   "card/sympathy-lilies-vi": {
    "type": "card",
    "title": "Xin chia buồn cùng bạn",
    "theme": "kind",
    "lang": "vi",
-   "base": "sympathy-lilies",
-   "paper": "#F0F3F1",
-   "ink": "#2c4460"
+   "base": "sympathy-lilies"
   },
   "card/sympathy-lilies-zh": {
    "type": "card",
    "title": "深切慰问",
    "theme": "kind",
    "lang": "zh",
-   "base": "sympathy-lilies",
-   "paper": "#F0F3F1",
-   "ink": "#2c4460"
+   "base": "sympathy-lilies"
   },
   "card/sympathy-lilies-ko": {
    "type": "card",
    "title": "깊은 위로를 전합니다",
    "theme": "kind",
    "lang": "ko",
-   "base": "sympathy-lilies",
-   "paper": "#F0F3F1",
-   "ink": "#2c4460"
+   "base": "sympathy-lilies"
   },
   "card/sympathy-lilies-ru": {
    "type": "card",
    "title": "С любовью и сочувствием",
    "theme": "kind",
    "lang": "ru",
-   "base": "sympathy-lilies",
-   "paper": "#F0F3F1",
-   "ink": "#2c4460"
+   "base": "sympathy-lilies"
   },
   "card/sympathy-lilies-ar": {
    "type": "card",
    "title": "مع المحبة والمواساة",
    "theme": "kind",
    "lang": "ar",
-   "base": "sympathy-lilies",
-   "paper": "#F0F3F1",
-   "ink": "#2c4460"
+   "base": "sympathy-lilies"
   },
   "card/new-home-olive": {
    "type": "card",
    "title": "Home, sweet new home",
    "theme": "family",
    "lang": "en",
-   "base": "new-home-olive",
-   "paper": "#FBF6EA",
-   "ink": "#4b4a2c"
+   "base": "new-home-olive"
   },
   "card/new-home-olive-pt": {
    "type": "card",
    "title": "Lar, novo e doce lar",
    "theme": "family",
    "lang": "pt",
-   "base": "new-home-olive",
-   "paper": "#FBF6EA",
-   "ink": "#4b4a2c"
+   "base": "new-home-olive"
   },
   "card/new-home-olive-es": {
    "type": "card",
    "title": "Hogar, nuevo y dulce hogar",
    "theme": "family",
    "lang": "es",
-   "base": "new-home-olive",
-   "paper": "#FBF6EA",
-   "ink": "#4b4a2c"
+   "base": "new-home-olive"
   },
   "card/new-home-olive-fr": {
    "type": "card",
    "title": "Un nouveau chez-toi",
    "theme": "family",
    "lang": "fr",
-   "base": "new-home-olive",
-   "paper": "#FBF6EA",
-   "ink": "#4b4a2c"
+   "base": "new-home-olive"
   },
   "card/new-home-olive-fil": {
    "type": "card",
    "title": "Bagong tahanan, bagong saya",
    "theme": "family",
    "lang": "fil",
-   "base": "new-home-olive",
-   "paper": "#FBF6EA",
-   "ink": "#4b4a2c"
+   "base": "new-home-olive"
   },
   "card/new-home-olive-vi": {
    "type": "card",
    "title": "Mừng nhà mới",
    "theme": "family",
    "lang": "vi",
-   "base": "new-home-olive",
-   "paper": "#FBF6EA",
-   "ink": "#4b4a2c"
+   "base": "new-home-olive"
   },
   "card/new-home-olive-zh": {
    "type": "card",
    "title": "乔迁之喜",
    "theme": "family",
    "lang": "zh",
-   "base": "new-home-olive",
-   "paper": "#FBF6EA",
-   "ink": "#4b4a2c"
+   "base": "new-home-olive"
   },
   "card/new-home-olive-ko": {
    "type": "card",
    "title": "새 보금자리를 축하해요",
    "theme": "family",
    "lang": "ko",
-   "base": "new-home-olive",
-   "paper": "#FBF6EA",
-   "ink": "#4b4a2c"
+   "base": "new-home-olive"
   },
   "card/new-home-olive-ru": {
    "type": "card",
    "title": "С новосельем",
    "theme": "family",
    "lang": "ru",
-   "base": "new-home-olive",
-   "paper": "#FBF6EA",
-   "ink": "#4b4a2c"
+   "base": "new-home-olive"
   },
   "card/new-home-olive-ar": {
    "type": "card",
    "title": "بيت جديد مبارك",
    "theme": "family",
    "lang": "ar",
-   "base": "new-home-olive",
-   "paper": "#FBF6EA",
-   "ink": "#4b4a2c"
+   "base": "new-home-olive"
   },
   "card/easter-nest": {
    "type": "card",
    "title": "Happy Easter",
    "theme": "season",
    "lang": "en",
-   "base": "easter-nest",
-   "paper": "#FBF6DA",
-   "ink": "#3d5232"
+   "base": "easter-nest"
   },
   "card/easter-nest-pt": {
    "type": "card",
    "title": "Feliz Páscoa",
    "theme": "season",
    "lang": "pt",
-   "base": "easter-nest",
-   "paper": "#FBF6DA",
-   "ink": "#3d5232"
+   "base": "easter-nest"
   },
   "card/easter-nest-es": {
    "type": "card",
    "title": "Felices Pascuas",
    "theme": "season",
    "lang": "es",
-   "base": "easter-nest",
-   "paper": "#FBF6DA",
-   "ink": "#3d5232"
+   "base": "easter-nest"
   },
   "card/easter-nest-fr": {
    "type": "card",
    "title": "Joyeuses Pâques",
    "theme": "season",
    "lang": "fr",
-   "base": "easter-nest",
-   "paper": "#FBF6DA",
-   "ink": "#3d5232"
+   "base": "easter-nest"
   },
   "card/easter-nest-fil": {
    "type": "card",
    "title": "Maligayang Pasko ng Pagkabuhay",
    "theme": "season",
    "lang": "fil",
-   "base": "easter-nest",
-   "paper": "#FBF6DA",
-   "ink": "#3d5232"
+   "base": "easter-nest"
   },
   "card/easter-nest-vi": {
    "type": "card",
    "title": "Phục sinh vui vẻ",
    "theme": "season",
    "lang": "vi",
-   "base": "easter-nest",
-   "paper": "#FBF6DA",
-   "ink": "#3d5232"
+   "base": "easter-nest"
   },
   "card/easter-nest-zh": {
    "type": "card",
    "title": "复活节快乐",
    "theme": "season",
    "lang": "zh",
-   "base": "easter-nest",
-   "paper": "#FBF6DA",
-   "ink": "#3d5232"
+   "base": "easter-nest"
   },
   "card/easter-nest-ko": {
    "type": "card",
    "title": "부활절을 축하해요",
    "theme": "season",
    "lang": "ko",
-   "base": "easter-nest",
-   "paper": "#FBF6DA",
-   "ink": "#3d5232"
+   "base": "easter-nest"
   },
   "card/easter-nest-ru": {
    "type": "card",
    "title": "Счастливой Пасхи",
    "theme": "season",
    "lang": "ru",
-   "base": "easter-nest",
-   "paper": "#FBF6DA",
-   "ink": "#3d5232"
+   "base": "easter-nest"
   },
   "card/easter-nest-ar": {
    "type": "card",
    "title": "فصح سعيد",
    "theme": "season",
    "lang": "ar",
-   "base": "easter-nest",
-   "paper": "#FBF6DA",
-   "ink": "#3d5232"
+   "base": "easter-nest"
   },
   "card/christmas-window": {
    "type": "card",
    "title": "Merry Christmas",
    "theme": "season",
    "lang": "en",
-   "base": "christmas-window",
-   "paper": "#EDF3F4",
-   "ink": "#24465a"
+   "base": "christmas-window"
   },
   "card/christmas-window-pt": {
    "type": "card",
    "title": "Feliz Natal",
    "theme": "season",
    "lang": "pt",
-   "base": "christmas-window",
-   "paper": "#EDF3F4",
-   "ink": "#24465a"
+   "base": "christmas-window"
   },
   "card/christmas-window-es": {
    "type": "card",
    "title": "Feliz Navidad",
    "theme": "season",
    "lang": "es",
-   "base": "christmas-window",
-   "paper": "#EDF3F4",
-   "ink": "#24465a"
+   "base": "christmas-window"
   },
   "card/christmas-window-fr": {
    "type": "card",
    "title": "Joyeux Noël",
    "theme": "season",
    "lang": "fr",
-   "base": "christmas-window",
-   "paper": "#EDF3F4",
-   "ink": "#24465a"
+   "base": "christmas-window"
   },
   "card/christmas-window-fil": {
    "type": "card",
    "title": "Maligayang Pasko",
    "theme": "season",
    "lang": "fil",
-   "base": "christmas-window",
-   "paper": "#EDF3F4",
-   "ink": "#24465a"
+   "base": "christmas-window"
   },
   "card/christmas-window-vi": {
    "type": "card",
    "title": "Giáng sinh an lành",
    "theme": "season",
    "lang": "vi",
-   "base": "christmas-window",
-   "paper": "#EDF3F4",
-   "ink": "#24465a"
+   "base": "christmas-window"
   },
   "card/christmas-window-zh": {
    "type": "card",
    "title": "圣诞快乐",
    "theme": "season",
    "lang": "zh",
-   "base": "christmas-window",
-   "paper": "#EDF3F4",
-   "ink": "#24465a"
+   "base": "christmas-window"
   },
   "card/christmas-window-ko": {
    "type": "card",
    "title": "메리 크리스마스",
    "theme": "season",
    "lang": "ko",
-   "base": "christmas-window",
-   "paper": "#EDF3F4",
-   "ink": "#24465a"
+   "base": "christmas-window"
   },
   "card/christmas-window-ru": {
    "type": "card",
    "title": "С Рождеством",
    "theme": "season",
    "lang": "ru",
-   "base": "christmas-window",
-   "paper": "#EDF3F4",
-   "ink": "#24465a"
+   "base": "christmas-window"
   },
   "card/christmas-window-ar": {
    "type": "card",
    "title": "عيد ميلاد مجيد",
    "theme": "season",
    "lang": "ar",
-   "base": "christmas-window",
-   "paper": "#EDF3F4",
-   "ink": "#24465a"
+   "base": "christmas-window"
   },
   "card/thanksgiving-pears": {
    "type": "card",
    "title": "Happy Thanksgiving",
    "theme": "season",
    "lang": "en",
-   "base": "thanksgiving-pears",
-   "paper": "#FAF1DC",
-   "ink": "#4a3a22"
+   "base": "thanksgiving-pears"
   },
   "card/thanksgiving-pears-pt": {
    "type": "card",
    "title": "Feliz Ação de Graças",
    "theme": "season",
    "lang": "pt",
-   "base": "thanksgiving-pears",
-   "paper": "#FAF1DC",
-   "ink": "#4a3a22"
+   "base": "thanksgiving-pears"
   },
   "card/thanksgiving-pears-es": {
    "type": "card",
    "title": "Feliz Acción de Gracias",
    "theme": "season",
    "lang": "es",
-   "base": "thanksgiving-pears",
-   "paper": "#FAF1DC",
-   "ink": "#4a3a22"
+   "base": "thanksgiving-pears"
   },
   "card/thanksgiving-pears-fr": {
    "type": "card",
    "title": "Joyeux Thanksgiving",
    "theme": "season",
    "lang": "fr",
-   "base": "thanksgiving-pears",
-   "paper": "#FAF1DC",
-   "ink": "#4a3a22"
+   "base": "thanksgiving-pears"
   },
   "card/thanksgiving-pears-fil": {
    "type": "card",
    "title": "Maligayang Thanksgiving",
    "theme": "season",
    "lang": "fil",
-   "base": "thanksgiving-pears",
-   "paper": "#FAF1DC",
-   "ink": "#4a3a22"
+   "base": "thanksgiving-pears"
   },
   "card/thanksgiving-pears-vi": {
    "type": "card",
    "title": "Mừng Lễ Tạ ơn",
    "theme": "season",
    "lang": "vi",
-   "base": "thanksgiving-pears",
-   "paper": "#FAF1DC",
-   "ink": "#4a3a22"
+   "base": "thanksgiving-pears"
   },
   "card/thanksgiving-pears-zh": {
    "type": "card",
    "title": "感恩节快乐",
    "theme": "season",
    "lang": "zh",
-   "base": "thanksgiving-pears",
-   "paper": "#FAF1DC",
-   "ink": "#4a3a22"
+   "base": "thanksgiving-pears"
   },
   "card/thanksgiving-pears-ko": {
    "type": "card",
    "title": "추수감사절을 축하해요",
    "theme": "season",
    "lang": "ko",
-   "base": "thanksgiving-pears",
-   "paper": "#FAF1DC",
-   "ink": "#4a3a22"
+   "base": "thanksgiving-pears"
   },
   "card/thanksgiving-pears-ru": {
    "type": "card",
    "title": "С Днём благодарения",
    "theme": "season",
    "lang": "ru",
-   "base": "thanksgiving-pears",
-   "paper": "#FAF1DC",
-   "ink": "#4a3a22"
+   "base": "thanksgiving-pears"
   },
   "card/thanksgiving-pears-ar": {
    "type": "card",
    "title": "عيد شكر سعيد",
    "theme": "season",
    "lang": "ar",
-   "base": "thanksgiving-pears",
-   "paper": "#FAF1DC",
-   "ink": "#4a3a22"
+   "base": "thanksgiving-pears"
   },
   "card/halloween-porch": {
    "type": "card",
    "title": "Happy Halloween",
    "theme": "season",
    "lang": "en",
-   "base": "halloween-porch",
-   "paper": "#FBEBDB",
-   "ink": "#5a2f18"
+   "base": "halloween-porch"
   },
   "card/halloween-porch-pt": {
    "type": "card",
    "title": "Feliz Halloween",
    "theme": "season",
    "lang": "pt",
-   "base": "halloween-porch",
-   "paper": "#FBEBDB",
-   "ink": "#5a2f18"
+   "base": "halloween-porch"
   },
   "card/halloween-porch-es": {
    "type": "card",
    "title": "Feliz Halloween",
    "theme": "season",
    "lang": "es",
-   "base": "halloween-porch",
-   "paper": "#FBEBDB",
-   "ink": "#5a2f18"
+   "base": "halloween-porch"
   },
   "card/halloween-porch-fr": {
    "type": "card",
    "title": "Joyeux Halloween",
    "theme": "season",
    "lang": "fr",
-   "base": "halloween-porch",
-   "paper": "#FBEBDB",
-   "ink": "#5a2f18"
+   "base": "halloween-porch"
   },
   "card/halloween-porch-fil": {
    "type": "card",
    "title": "Maligayang Halloween",
    "theme": "season",
    "lang": "fil",
-   "base": "halloween-porch",
-   "paper": "#FBEBDB",
-   "ink": "#5a2f18"
+   "base": "halloween-porch"
   },
   "card/halloween-porch-vi": {
    "type": "card",
    "title": "Halloween vui vẻ",
    "theme": "season",
    "lang": "vi",
-   "base": "halloween-porch",
-   "paper": "#FBEBDB",
-   "ink": "#5a2f18"
+   "base": "halloween-porch"
   },
   "card/halloween-porch-zh": {
    "type": "card",
    "title": "万圣节快乐",
    "theme": "season",
    "lang": "zh",
-   "base": "halloween-porch",
-   "paper": "#FBEBDB",
-   "ink": "#5a2f18"
+   "base": "halloween-porch"
   },
   "card/halloween-porch-ko": {
    "type": "card",
    "title": "해피 핼러윈",
    "theme": "season",
    "lang": "ko",
-   "base": "halloween-porch",
-   "paper": "#FBEBDB",
-   "ink": "#5a2f18"
+   "base": "halloween-porch"
   },
   "card/halloween-porch-ru": {
    "type": "card",
    "title": "Счастливого Хэллоуина",
    "theme": "season",
    "lang": "ru",
-   "base": "halloween-porch",
-   "paper": "#FBEBDB",
-   "ink": "#5a2f18"
+   "base": "halloween-porch"
   },
   "card/halloween-porch-ar": {
    "type": "card",
    "title": "هالوين سعيد",
    "theme": "season",
    "lang": "ar",
-   "base": "halloween-porch",
-   "paper": "#FBEBDB",
-   "ink": "#5a2f18"
+   "base": "halloween-porch"
   },
   "card/communion-chalice": {
    "type": "card",
    "title": "On your First Communion",
    "theme": "faith",
    "lang": "en",
-   "base": "communion-chalice",
-   "paper": "#FEFBF6",
-   "ink": "#6b4a3a"
+   "base": "communion-chalice"
   },
   "card/communion-chalice-pt": {
    "type": "card",
    "title": "Na sua Primeira Comunhão",
    "theme": "faith",
    "lang": "pt",
-   "base": "communion-chalice",
-   "paper": "#FEFBF6",
-   "ink": "#6b4a3a"
+   "base": "communion-chalice"
   },
   "card/communion-chalice-es": {
    "type": "card",
    "title": "En tu Primera Comunión",
    "theme": "faith",
    "lang": "es",
-   "base": "communion-chalice",
-   "paper": "#FEFBF6",
-   "ink": "#6b4a3a"
+   "base": "communion-chalice"
   },
   "card/communion-chalice-fr": {
    "type": "card",
    "title": "Pour ta première communion",
    "theme": "faith",
    "lang": "fr",
-   "base": "communion-chalice",
-   "paper": "#FEFBF6",
-   "ink": "#6b4a3a"
+   "base": "communion-chalice"
   },
   "card/communion-chalice-fil": {
    "type": "card",
    "title": "Sa iyong Unang Komunyon",
    "theme": "faith",
    "lang": "fil",
-   "base": "communion-chalice",
-   "paper": "#FEFBF6",
-   "ink": "#6b4a3a"
+   "base": "communion-chalice"
   },
   "card/communion-chalice-vi": {
    "type": "card",
    "title": "Mừng Rước lễ lần đầu",
    "theme": "faith",
    "lang": "vi",
-   "base": "communion-chalice",
-   "paper": "#FEFBF6",
-   "ink": "#6b4a3a"
+   "base": "communion-chalice"
   },
   "card/communion-chalice-zh": {
    "type": "card",
    "title": "初领圣体之喜",
    "theme": "faith",
    "lang": "zh",
-   "base": "communion-chalice",
-   "paper": "#FEFBF6",
-   "ink": "#6b4a3a"
+   "base": "communion-chalice"
   },
   "card/communion-chalice-ko": {
    "type": "card",
    "title": "첫영성체를 축하합니다",
    "theme": "faith",
    "lang": "ko",
-   "base": "communion-chalice",
-   "paper": "#FEFBF6",
-   "ink": "#6b4a3a"
+   "base": "communion-chalice"
   },
   "card/communion-chalice-ru": {
    "type": "card",
    "title": "С Первым Причастием",
    "theme": "faith",
    "lang": "ru",
-   "base": "communion-chalice",
-   "paper": "#FEFBF6",
-   "ink": "#6b4a3a"
+   "base": "communion-chalice"
   },
   "card/communion-chalice-ar": {
    "type": "card",
    "title": "في يوم مناولتك الأولى",
    "theme": "faith",
    "lang": "ar",
-   "base": "communion-chalice",
-   "paper": "#FEFBF6",
-   "ink": "#6b4a3a"
+   "base": "communion-chalice"
   },
   "card/baptism-shell": {
    "type": "card",
    "title": "On your Baptism",
    "theme": "faith",
    "lang": "en",
-   "base": "baptism-shell",
-   "paper": "#FEF9F1",
-   "ink": "#6b5638"
+   "base": "baptism-shell"
   },
   "card/baptism-shell-pt": {
    "type": "card",
    "title": "No seu batizado",
    "theme": "faith",
    "lang": "pt",
-   "base": "baptism-shell",
-   "paper": "#FEF9F1",
-   "ink": "#6b5638"
+   "base": "baptism-shell"
   },
   "card/baptism-shell-es": {
    "type": "card",
    "title": "En tu bautizo",
    "theme": "faith",
    "lang": "es",
-   "base": "baptism-shell",
-   "paper": "#FEF9F1",
-   "ink": "#6b5638"
+   "base": "baptism-shell"
   },
   "card/baptism-shell-fr": {
    "type": "card",
    "title": "Pour ton baptême",
    "theme": "faith",
    "lang": "fr",
-   "base": "baptism-shell",
-   "paper": "#FEF9F1",
-   "ink": "#6b5638"
+   "base": "baptism-shell"
   },
   "card/baptism-shell-fil": {
    "type": "card",
    "title": "Sa iyong binyag",
    "theme": "faith",
    "lang": "fil",
-   "base": "baptism-shell",
-   "paper": "#FEF9F1",
-   "ink": "#6b5638"
+   "base": "baptism-shell"
   },
   "card/baptism-shell-vi": {
    "type": "card",
    "title": "Mừng ngày rửa tội",
    "theme": "faith",
    "lang": "vi",
-   "base": "baptism-shell",
-   "paper": "#FEF9F1",
-   "ink": "#6b5638"
+   "base": "baptism-shell"
   },
   "card/baptism-shell-zh": {
    "type": "card",
    "title": "受洗之喜",
    "theme": "faith",
    "lang": "zh",
-   "base": "baptism-shell",
-   "paper": "#FEF9F1",
-   "ink": "#6b5638"
+   "base": "baptism-shell"
   },
   "card/baptism-shell-ko": {
    "type": "card",
    "title": "세례를 축하합니다",
    "theme": "faith",
    "lang": "ko",
-   "base": "baptism-shell",
-   "paper": "#FEF9F1",
-   "ink": "#6b5638"
+   "base": "baptism-shell"
   },
   "card/baptism-shell-ru": {
    "type": "card",
    "title": "С крещением",
    "theme": "faith",
    "lang": "ru",
-   "base": "baptism-shell",
-   "paper": "#FEF9F1",
-   "ink": "#6b5638"
+   "base": "baptism-shell"
   },
   "card/baptism-shell-ar": {
    "type": "card",
    "title": "في يوم معموديتك",
    "theme": "faith",
    "lang": "ar",
-   "base": "baptism-shell",
-   "paper": "#FEF9F1",
-   "ink": "#6b5638"
+   "base": "baptism-shell"
   },
   "card/confirmation-dove": {
    "type": "card",
    "title": "On your Confirmation",
    "theme": "faith",
    "lang": "en",
-   "base": "confirmation-dove",
-   "paper": "#FDFAF8",
-   "ink": "#6b4a3a"
+   "base": "confirmation-dove"
   },
   "card/confirmation-dove-pt": {
    "type": "card",
    "title": "Na sua Crisma",
    "theme": "faith",
    "lang": "pt",
-   "base": "confirmation-dove",
-   "paper": "#FDFAF8",
-   "ink": "#6b4a3a"
+   "base": "confirmation-dove"
   },
   "card/confirmation-dove-es": {
    "type": "card",
    "title": "En tu Confirmación",
    "theme": "faith",
    "lang": "es",
-   "base": "confirmation-dove",
-   "paper": "#FDFAF8",
-   "ink": "#6b4a3a"
+   "base": "confirmation-dove"
   },
   "card/confirmation-dove-fr": {
    "type": "card",
    "title": "Pour ta confirmation",
    "theme": "faith",
    "lang": "fr",
-   "base": "confirmation-dove",
-   "paper": "#FDFAF8",
-   "ink": "#6b4a3a"
+   "base": "confirmation-dove"
   },
   "card/confirmation-dove-fil": {
    "type": "card",
    "title": "Sa iyong Kumpil",
    "theme": "faith",
    "lang": "fil",
-   "base": "confirmation-dove",
-   "paper": "#FDFAF8",
-   "ink": "#6b4a3a"
+   "base": "confirmation-dove"
   },
   "card/confirmation-dove-vi": {
    "type": "card",
    "title": "Mừng ngày Thêm sức",
    "theme": "faith",
    "lang": "vi",
-   "base": "confirmation-dove",
-   "paper": "#FDFAF8",
-   "ink": "#6b4a3a"
+   "base": "confirmation-dove"
   },
   "card/confirmation-dove-zh": {
    "type": "card",
    "title": "坚振之喜",
    "theme": "faith",
    "lang": "zh",
-   "base": "confirmation-dove",
-   "paper": "#FDFAF8",
-   "ink": "#6b4a3a"
+   "base": "confirmation-dove"
   },
   "card/confirmation-dove-ko": {
    "type": "card",
    "title": "견진성사를 축하합니다",
    "theme": "faith",
    "lang": "ko",
-   "base": "confirmation-dove",
-   "paper": "#FDFAF8",
-   "ink": "#6b4a3a"
+   "base": "confirmation-dove"
   },
   "card/confirmation-dove-ru": {
    "type": "card",
    "title": "С Миропомазанием",
    "theme": "faith",
    "lang": "ru",
-   "base": "confirmation-dove",
-   "paper": "#FDFAF8",
-   "ink": "#6b4a3a"
+   "base": "confirmation-dove"
   },
   "card/confirmation-dove-ar": {
    "type": "card",
    "title": "في يوم تثبيتك",
    "theme": "faith",
    "lang": "ar",
-   "base": "confirmation-dove",
-   "paper": "#FDFAF8",
-   "ink": "#6b4a3a"
+   "base": "confirmation-dove"
   },
   "card/risen-lilies": {
    "type": "card",
    "title": "He is risen",
    "theme": "faith",
    "lang": "en",
-   "base": "risen-lilies",
-   "paper": "#FEF7E7",
-   "ink": "#1f4474"
+   "base": "risen-lilies"
   },
   "card/risen-lilies-pt": {
    "type": "card",
    "title": "Ele ressuscitou",
    "theme": "faith",
    "lang": "pt",
-   "base": "risen-lilies",
-   "paper": "#FEF7E7",
-   "ink": "#1f4474"
+   "base": "risen-lilies"
   },
   "card/risen-lilies-es": {
    "type": "card",
    "title": "Ha resucitado",
    "theme": "faith",
    "lang": "es",
-   "base": "risen-lilies",
-   "paper": "#FEF7E7",
-   "ink": "#1f4474"
+   "base": "risen-lilies"
   },
   "card/risen-lilies-fr": {
    "type": "card",
    "title": "Il est ressuscité",
    "theme": "faith",
    "lang": "fr",
-   "base": "risen-lilies",
-   "paper": "#FEF7E7",
-   "ink": "#1f4474"
+   "base": "risen-lilies"
   },
   "card/risen-lilies-fil": {
    "type": "card",
    "title": "Siya ay nabuhay",
    "theme": "faith",
    "lang": "fil",
-   "base": "risen-lilies",
-   "paper": "#FEF7E7",
-   "ink": "#1f4474"
+   "base": "risen-lilies"
   },
   "card/risen-lilies-vi": {
    "type": "card",
    "title": "Người đã sống lại",
    "theme": "faith",
    "lang": "vi",
-   "base": "risen-lilies",
-   "paper": "#FEF7E7",
-   "ink": "#1f4474"
+   "base": "risen-lilies"
   },
   "card/risen-lilies-zh": {
    "type": "card",
    "title": "他已复活",
    "theme": "faith",
    "lang": "zh",
-   "base": "risen-lilies",
-   "paper": "#FEF7E7",
-   "ink": "#1f4474"
+   "base": "risen-lilies"
   },
   "card/risen-lilies-ko": {
    "type": "card",
    "title": "그가 부활하셨네",
    "theme": "faith",
    "lang": "ko",
-   "base": "risen-lilies",
-   "paper": "#FEF7E7",
-   "ink": "#1f4474"
+   "base": "risen-lilies"
   },
   "card/risen-lilies-ru": {
    "type": "card",
    "title": "Христос воскрес",
    "theme": "faith",
    "lang": "ru",
-   "base": "risen-lilies",
-   "paper": "#FEF7E7",
-   "ink": "#1f4474"
+   "base": "risen-lilies"
   },
   "card/risen-lilies-ar": {
    "type": "card",
    "title": "المسيح قام",
    "theme": "faith",
    "lang": "ar",
-   "base": "risen-lilies",
-   "paper": "#FEF7E7",
-   "ink": "#1f4474"
+   "base": "risen-lilies"
   },
   "card/feast-candle": {
    "type": "card",
    "title": "Happy Feast Day",
    "theme": "faith",
    "lang": "en",
-   "base": "feast-candle",
-   "paper": "#FDF9F8",
-   "ink": "#5f3b34"
+   "base": "feast-candle"
   },
   "card/feast-candle-pt": {
    "type": "card",
    "title": "Feliz dia do seu santo",
    "theme": "faith",
    "lang": "pt",
-   "base": "feast-candle",
-   "paper": "#FDF9F8",
-   "ink": "#5f3b34"
+   "base": "feast-candle"
   },
   "card/feast-candle-es": {
    "type": "card",
    "title": "Feliz día de tu santo",
    "theme": "faith",
    "lang": "es",
-   "base": "feast-candle",
-   "paper": "#FDF9F8",
-   "ink": "#5f3b34"
+   "base": "feast-candle"
   },
   "card/feast-candle-fr": {
    "type": "card",
    "title": "Bonne fête",
    "theme": "faith",
    "lang": "fr",
-   "base": "feast-candle",
-   "paper": "#FDF9F8",
-   "ink": "#5f3b34"
+   "base": "feast-candle"
   },
   "card/feast-candle-fil": {
    "type": "card",
    "title": "Maligayang kapistahan",
    "theme": "faith",
    "lang": "fil",
-   "base": "feast-candle",
-   "paper": "#FDF9F8",
-   "ink": "#5f3b34"
+   "base": "feast-candle"
   },
   "card/feast-candle-vi": {
    "type": "card",
    "title": "Mừng lễ bổn mạng",
    "theme": "faith",
    "lang": "vi",
-   "base": "feast-candle",
-   "paper": "#FDF9F8",
-   "ink": "#5f3b34"
+   "base": "feast-candle"
   },
   "card/feast-candle-zh": {
    "type": "card",
    "title": "主保瞻礼快乐",
    "theme": "faith",
    "lang": "zh",
-   "base": "feast-candle",
-   "paper": "#FDF9F8",
-   "ink": "#5f3b34"
+   "base": "feast-candle"
   },
   "card/feast-candle-ko": {
    "type": "card",
    "title": "축일을 축하합니다",
    "theme": "faith",
    "lang": "ko",
-   "base": "feast-candle",
-   "paper": "#FDF9F8",
-   "ink": "#5f3b34"
+   "base": "feast-candle"
   },
   "card/feast-candle-ru": {
    "type": "card",
    "title": "С днём ангела",
    "theme": "faith",
    "lang": "ru",
-   "base": "feast-candle",
-   "paper": "#FDF9F8",
-   "ink": "#5f3b34"
+   "base": "feast-candle"
   },
   "card/feast-candle-ar": {
    "type": "card",
    "title": "عيد شفيع مبارك",
    "theme": "faith",
    "lang": "ar",
-   "base": "feast-candle",
-   "paper": "#FDF9F8",
-   "ink": "#5f3b34"
+   "base": "feast-candle"
   }
  },
  "off": [

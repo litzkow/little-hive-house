@@ -21,7 +21,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="manifest" href="https://littlehivehouse.com/site.webmanifest">
 <script>(function(){var h=new Date().getHours(),t=(h>=6&&h<19)?'light':'dark';try{var m=JSON.parse(localStorage.getItem('lhh-theme2')||'null');if(m&&m.until>Date.now()&&(m.t==='light'||m.t==='dark'))t=m.t;localStorage.removeItem('lhh-theme')}catch(e){}document.documentElement.setAttribute('data-theme',t);var d=new Date(),k=(d.getMonth()+1)*100+d.getDate(),z='winter',T=[[1226,1231,'newyear'],[101,103,'newyear'],[104,131,'winter'],[201,214,'valentine'],[215,229,'winter'],[301,317,'stpatricks'],[318,531,'spring'],[601,621,'summer'],[622,704,'july4'],[705,831,'summer'],[901,1014,'fall'],[1015,1031,'halloween'],[1101,1127,'thanksgiving'],[1128,1225,'christmas']];for(var i=0;i<T.length;i++)if(k>=T[i][0]&&k<=T[i][1])z=T[i][2];document.documentElement.setAttribute('data-season',z)})();</script>
-<script>(function(){var L={"en":"en","es":"es","pt":"pt-BR","zh":"zh-Hans","fil":"fil","vi":"vi","fr":"fr","ko":"ko","ru":"ru","ar":"ar"};window.LHH_LANGS={"en":"English","es":"Español","pt":"Português","zh":"中文","fil":"Tagalog","vi":"Tiếng Việt","fr":"Français","ko":"한국어","ru":"Русский","ar":"العربية"};var a=navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||'en'],ph='en';for(var i=0;i<a.length;i++){var c=String(a[i]).toLowerCase().split('-')[0];if(c==='tl')c='fil';if(c==='en'||L[c]){ph=c;break}}var l;try{l=localStorage.getItem('lhh-lang')}catch(e){}if(!L[l])l=ph;window.LHH_LANG=l;window.LHH_PHONE_LANG=ph;var h=document.documentElement;h.setAttribute('data-lang',l);h.setAttribute('data-phone-lang',ph);if(l!=='en'){h.lang=L[l];if(l==='ar')h.dir='rtl';setTimeout(function(){h.classList.add('i18n-ready')},3000);document.write('<script src="assets/i18n.js?v=a45f9167"><\/script><script src="assets/i18n-'+l+'.js?v=a45f9167"><\/script>')}})();</script>
+<script>(function(){var L={"en":"en","es":"es","pt":"pt-BR","zh":"zh-Hans","fil":"fil","vi":"vi","fr":"fr","ko":"ko","ru":"ru","ar":"ar"};window.LHH_LANGS={"en":"English","es":"Español","pt":"Português","zh":"中文","fil":"Tagalog","vi":"Tiếng Việt","fr":"Français","ko":"한국어","ru":"Русский","ar":"العربية"};var a=navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||'en'],ph='en';for(var i=0;i<a.length;i++){var c=String(a[i]).toLowerCase().split('-')[0];if(c==='tl')c='fil';if(c==='en'||L[c]){ph=c;break}}var l;try{l=localStorage.getItem('lhh-lang')}catch(e){}if(!L[l])l=ph;window.LHH_LANG=l;window.LHH_PHONE_LANG=ph;var h=document.documentElement;h.setAttribute('data-lang',l);h.setAttribute('data-phone-lang',ph);if(l!=='en'){h.lang=L[l];if(l==='ar')h.dir='rtl';setTimeout(function(){h.classList.add('i18n-ready')},3000);document.write('<script src="assets/i18n.js?v=8cc2700b"><\/script><script src="assets/i18n-'+l+'.js?v=8cc2700b"><\/script>')}})();</script>
 <style>html:not([data-lang=en]):not(.i18n-ready) body{visibility:hidden}</style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -163,6 +163,7 @@
       <p class="lede">For birthdays, thank-yous and just because. A few words inside, room for yours, and a white envelope.</p>
       <p class="paper-price"><strong>$5.99</strong> <span>each</span> <b class="deal">5 for $20</b></p>
       <p class="paper-facts"><span>5 × 7 inches folded</span><span>Room to write inside</span><span>White envelope included</span></p>
+      <p class="paper-own"><a class="btn btn-ghost" href="make.html?type=card">Make your own card</a></p>
       <label class="mlang"><span class="mlang-label">Language of the card:</span><select class="mlang-sel" data-mlang-select><option value="en" lang="en" translate="no">English</option><option value="pt" lang="pt" translate="no">Português</option><option value="es" lang="es" translate="no">Español</option><option value="fr" lang="fr" translate="no">Français</option><option value="fil" lang="fil" translate="no">Tagalog</option><option value="vi" lang="vi" translate="no">Tiếng Việt</option><option value="zh" lang="zh" translate="no">中文</option><option value="ko" lang="ko" translate="no">한국어</option><option value="ru" lang="ru" translate="no">Русский</option><option value="ar" lang="ar" translate="no">العربية</option></select></label>
     </div>
     <div class="paper-hero-art" aria-hidden="true"><span class="ph-card"><img src="assets/art/_paper/card/cozy-cat.webp" width="600" height="840" class="full" alt="" decoding="async"></span><span class="ph-card"><img src="assets/art/_paper/card/birthday-night.webp" width="600" height="840" class="full" alt="" decoding="async"></span><span class="ph-card"><img src="assets/art/_paper/card/communion-chalice.webp" width="600" height="840" class="full" alt="" decoding="async"></span></div>
@@ -189,141 +190,169 @@
   <button type="button" class="paper-art" data-paper-view="card/birthday-blush" aria-label="See the inside"><img src="assets/art/_paper/card/birthday-blush.webp" width="600" height="840" class="full" alt="" loading="lazy" decoding="async"></button>
   <div class="product-info"><h3 translate="no">Happy Birthday</h3><p class="price">$5.99</p></div>
   <button type="button" class="btn btn-small" data-paper-add="card/birthday-blush" data-type="card" data-price="5.99" data-size="5 × 7 in" data-kind="Card" data-name="Happy Birthday">Add to cart</button>
+  <a class="mk-link" href="make.html?type=card&amp;design=birthday-blush">Put your words on it</a>
 </li>
 <li class="product paper paper-card" data-theme="thanks" data-base="card/thank-you-sage" data-search="thank you obrigado gracias merci salamat cảm ơn 谢谢你 고마워요 спасибо شكرًا thank you sage">
   <button type="button" class="paper-art" data-paper-view="card/thank-you-sage" aria-label="See the inside"><img src="assets/art/_paper/card/thank-you-sage.webp" width="600" height="840" class="full" alt="" loading="lazy" decoding="async"></button>
   <div class="product-info"><h3 translate="no">Thank you</h3><p class="price">$5.99</p></div>
   <button type="button" class="btn btn-small" data-paper-add="card/thank-you-sage" data-type="card" data-price="5.99" data-size="5 × 7 in" data-kind="Card" data-name="Thank you">Add to cart</button>
+  <a class="mk-link" href="make.html?type=card&amp;design=thank-you-sage">Put your words on it</a>
 </li>
 <li class="product paper paper-card" data-theme="love" data-base="card/love-burgundy" data-search="i love you eu te amo te amo je t’aime mahal kita anh yêu em 我爱你 사랑해 я тебя люблю أحبك love burgundy">
   <button type="button" class="paper-art" data-paper-view="card/love-burgundy" aria-label="See the inside"><img src="assets/art/_paper/card/love-burgundy.webp" width="600" height="840" class="full" alt="" loading="lazy" decoding="async"></button>
   <div class="product-info"><h3 translate="no">I love you</h3><p class="price">$5.99</p></div>
   <button type="button" class="btn btn-small" data-paper-add="card/love-burgundy" data-type="card" data-price="5.99" data-size="5 × 7 in" data-kind="Card" data-name="I love you">Add to cart</button>
+  <a class="mk-link" href="make.html?type=card&amp;design=love-burgundy">Put your words on it</a>
 </li>
 <li class="product paper paper-card" data-theme="family" data-base="card/wedding-eucalyptus" data-search="to the two of you para vocês dois para ustedes dos à vous deux para sa inyong dalawa gửi hai bạn 献给你们 두 분께 вам двоим إليكما wedding eucalyptus">
   <button type="button" class="paper-art" data-paper-view="card/wedding-eucalyptus" aria-label="See the inside"><img src="assets/art/_paper/card/wedding-eucalyptus.webp" width="600" height="840" class="full" alt="" loading="lazy" decoding="async"></button>
   <div class="product-info"><h3 translate="no">To the two of you</h3><p class="price">$5.99</p></div>
   <button type="button" class="btn btn-small" data-paper-add="card/wedding-eucalyptus" data-type="card" data-price="5.99" data-size="5 × 7 in" data-kind="Card" data-name="To the two of you">Add to cart</button>
+  <a class="mk-link" href="make.html?type=card&amp;design=wedding-eucalyptus">Put your words on it</a>
 </li>
 <li class="product paper paper-card" data-theme="kind" data-base="card/cozy-cat" data-search="home is where the cat is lar é onde o gato está mi hogar es donde está el gato ma maison, c’est là où est le chat ang tahanan ay kung nasaan ang pusa nơi nào có mèo, nơi đó là nhà 有猫的地方就是家 고양이가 있는 곳이 집이에요 дом там, где кот البيت حيث تكون القطة cozy cat">
   <button type="button" class="paper-art" data-paper-view="card/cozy-cat" aria-label="See the inside"><img src="assets/art/_paper/card/cozy-cat.webp" width="600" height="840" class="full" alt="" loading="lazy" decoding="async"></button>
   <div class="product-info"><h3 translate="no">Home is where the cat is</h3><p class="price">$5.99</p></div>
   <button type="button" class="btn btn-small" data-paper-add="card/cozy-cat" data-type="card" data-price="5.99" data-size="5 × 7 in" data-kind="Card" data-name="Home is where the cat is">Add to cart</button>
+  <a class="mk-link" href="make.html?type=card&amp;design=cozy-cat">Put your words on it</a>
 </li>
 <li class="product paper paper-card" data-theme="season" data-base="card/christmas-tree" data-search="merry christmas feliz natal feliz navidad joyeux noël maligayang pasko giáng sinh an lành 圣诞快乐 메리 크리스마스 с рождеством عيد ميلاد مجيد christmas tree">
   <button type="button" class="paper-art" data-paper-view="card/christmas-tree" aria-label="See the inside"><img src="assets/art/_paper/card/christmas-tree.webp" width="600" height="840" class="full" alt="" loading="lazy" decoding="async"></button>
   <div class="product-info"><h3 translate="no">Merry Christmas</h3><p class="price">$5.99</p></div>
   <button type="button" class="btn btn-small" data-paper-add="card/christmas-tree" data-type="card" data-price="5.99" data-size="5 × 7 in" data-kind="Card" data-name="Merry Christmas">Add to cart</button>
+  <a class="mk-link" href="make.html?type=card&amp;design=christmas-tree">Put your words on it</a>
 </li>
 <li class="product paper paper-card" data-theme="faith" data-base="card/communion-chalice" data-search="on your first communion na sua primeira comunhão en tu primera comunión pour ta première communion sa iyong unang komunyon mừng rước lễ lần đầu 初领圣体之喜 첫영성체를 축하합니다 с первым причастием في يوم مناولتك الأولى communion chalice">
   <button type="button" class="paper-art" data-paper-view="card/communion-chalice" aria-label="See the inside"><img src="assets/art/_paper/card/communion-chalice.webp" width="600" height="840" class="full" alt="" loading="lazy" decoding="async"></button>
   <div class="product-info"><h3 translate="no">On your First Communion</h3><p class="price">$5.99</p></div>
   <button type="button" class="btn btn-small" data-paper-add="card/communion-chalice" data-type="card" data-price="5.99" data-size="5 × 7 in" data-kind="Card" data-name="On your First Communion">Add to cart</button>
+  <a class="mk-link" href="make.html?type=card&amp;design=communion-chalice">Put your words on it</a>
 </li>
 <li class="product paper paper-card" data-theme="birthday" data-base="card/birthday-night" data-search="happy birthday feliz aniversário feliz cumpleaños joyeux anniversaire maligayang kaarawan chúc mừng sinh nhật 生日快乐 생일 축하해요 с днём рождения عيد ميلاد سعيد birthday night">
   <button type="button" class="paper-art" data-paper-view="card/birthday-night" aria-label="See the inside"><img src="assets/art/_paper/card/birthday-night.webp" width="600" height="840" class="full" alt="" loading="lazy" decoding="async"></button>
   <div class="product-info"><h3 translate="no">Happy Birthday</h3><p class="price">$5.99</p></div>
   <button type="button" class="btn btn-small" data-paper-add="card/birthday-night" data-type="card" data-price="5.99" data-size="5 × 7 in" data-kind="Card" data-name="Happy Birthday">Add to cart</button>
+  <a class="mk-link" href="make.html?type=card&amp;design=birthday-night">Put your words on it</a>
 </li>
 <li class="product paper paper-card" data-theme="thanks" data-base="card/teacher-pear" data-search="thank you, teacher obrigado por ensinar gracias por enseñar merci de m’avoir appris salamat po, guro cảm ơn thầy cô 谢谢老师 선생님, 감사합니다 спасибо, учитель شكرًا يا معلّمي teacher pear">
   <button type="button" class="paper-art" data-paper-view="card/teacher-pear" aria-label="See the inside"><img src="assets/art/_paper/card/teacher-pear.webp" width="600" height="840" class="full" alt="" loading="lazy" decoding="async"></button>
   <div class="product-info"><h3 translate="no">Thank you, teacher</h3><p class="price">$5.99</p></div>
   <button type="button" class="btn btn-small" data-paper-add="card/teacher-pear" data-type="card" data-price="5.99" data-size="5 × 7 in" data-kind="Card" data-name="Thank you, teacher">Add to cart</button>
+  <a class="mk-link" href="make.html?type=card&amp;design=teacher-pear">Put your words on it</a>
 </li>
 <li class="product paper paper-card" data-theme="family" data-base="card/anniversary-gold" data-search="happy anniversary feliz aniversário de casamento feliz aniversario de bodas joyeux anniversaire de mariage maligayang anibersaryo mừng kỷ niệm ngày cưới 结婚纪念日快乐 결혼기념일을 축하해요 с годовщиной свадьбы ذكرى زواج سعيدة anniversary gold">
   <button type="button" class="paper-art" data-paper-view="card/anniversary-gold" aria-label="See the inside"><img src="assets/art/_paper/card/anniversary-gold.webp" width="600" height="840" class="full" alt="" loading="lazy" decoding="async"></button>
   <div class="product-info"><h3 translate="no">Happy Anniversary</h3><p class="price">$5.99</p></div>
   <button type="button" class="btn btn-small" data-paper-add="card/anniversary-gold" data-type="card" data-price="5.99" data-size="5 × 7 in" data-kind="Card" data-name="Happy Anniversary">Add to cart</button>
+  <a class="mk-link" href="make.html?type=card&amp;design=anniversary-gold">Put your words on it</a>
 </li>
 <li class="product paper paper-card" data-theme="kind" data-base="card/thinking-of-you" data-search="thinking of you pensando em você pensando en ti je pense à toi iniisip kita nhớ đến bạn 想念你 당신을 생각하며 думаю о тебе أفكّر فيك thinking of you">
   <button type="button" class="paper-art" data-paper-view="card/thinking-of-you" aria-label="See the inside"><img src="assets/art/_paper/card/thinking-of-you.webp" width="600" height="840" class="full" alt="" loading="lazy" decoding="async"></button>
   <div class="product-info"><h3 translate="no">Thinking of you</h3><p class="price">$5.99</p></div>
   <button type="button" class="btn btn-small" data-paper-add="card/thinking-of-you" data-type="card" data-price="5.99" data-size="5 × 7 in" data-kind="Card" data-name="Thinking of you">Add to cart</button>
+  <a class="mk-link" href="make.html?type=card&amp;design=thinking-of-you">Put your words on it</a>
 </li>
 <li class="product paper paper-card" data-theme="season" data-base="card/christmas-wreath" data-search="merry christmas feliz natal feliz navidad joyeux noël maligayang pasko giáng sinh an lành 圣诞快乐 메리 크리스마스 с рождеством عيد ميلاد مجيد christmas wreath">
   <button type="button" class="paper-art" data-paper-view="card/christmas-wreath" aria-label="See the inside"><img src="assets/art/_paper/card/christmas-wreath.webp" width="600" height="840" class="full" alt="" loading="lazy" decoding="async"></button>
   <div class="product-info"><h3 translate="no">Merry Christmas</h3><p class="price">$5.99</p></div>
   <button type="button" class="btn btn-small" data-paper-add="card/christmas-wreath" data-type="card" data-price="5.99" data-size="5 × 7 in" data-kind="Card" data-name="Merry Christmas">Add to cart</button>
+  <a class="mk-link" href="make.html?type=card&amp;design=christmas-wreath">Put your words on it</a>
 </li>
 <li class="product paper paper-card" data-theme="faith" data-base="card/baptism-shell" data-search="on your baptism no seu batizado en tu bautizo pour ton baptême sa iyong binyag mừng ngày rửa tội 受洗之喜 세례를 축하합니다 с крещением في يوم معموديتك baptism shell">
   <button type="button" class="paper-art" data-paper-view="card/baptism-shell" aria-label="See the inside"><img src="assets/art/_paper/card/baptism-shell.webp" width="600" height="840" class="full" alt="" loading="lazy" decoding="async"></button>
   <div class="product-info"><h3 translate="no">On your Baptism</h3><p class="price">$5.99</p></div>
   <button type="button" class="btn btn-small" data-paper-add="card/baptism-shell" data-type="card" data-price="5.99" data-size="5 × 7 in" data-kind="Card" data-name="On your Baptism">Add to cart</button>
+  <a class="mk-link" href="make.html?type=card&amp;design=baptism-shell">Put your words on it</a>
 </li>
 <li class="product paper paper-card" data-theme="birthday" data-base="card/birthday-marigold" data-search="happy birthday feliz aniversário feliz cumpleaños joyeux anniversaire maligayang kaarawan chúc mừng sinh nhật 生日快乐 생일 축하해요 с днём рождения عيد ميلاد سعيد birthday marigold">
   <button type="button" class="paper-art" data-paper-view="card/birthday-marigold" aria-label="See the inside"><img src="assets/art/_paper/card/birthday-marigold.webp" width="600" height="840" class="full" alt="" loading="lazy" decoding="async"></button>
   <div class="product-info"><h3 translate="no">Happy Birthday</h3><p class="price">$5.99</p></div>
   <button type="button" class="btn btn-small" data-paper-add="card/birthday-marigold" data-type="card" data-price="5.99" data-size="5 × 7 in" data-kind="Card" data-name="Happy Birthday">Add to cart</button>
+  <a class="mk-link" href="make.html?type=card&amp;design=birthday-marigold">Put your words on it</a>
 </li>
 <li class="product paper paper-card" data-theme="family" data-base="card/mom-coral" data-search="i love you, mom eu te amo, mãe te quiero, mamá je t’aime, maman mahal kita, nanay con yêu mẹ 妈妈，我爱你 엄마, 사랑해요 мама, я тебя люблю أحبك يا أمي mom coral">
   <button type="button" class="paper-art" data-paper-view="card/mom-coral" aria-label="See the inside"><img src="assets/art/_paper/card/mom-coral.webp" width="600" height="840" class="full" alt="" loading="lazy" decoding="async"></button>
   <div class="product-info"><h3 translate="no">I love you, Mom</h3><p class="price">$5.99</p></div>
   <button type="button" class="btn btn-small" data-paper-add="card/mom-coral" data-type="card" data-price="5.99" data-size="5 × 7 in" data-kind="Card" data-name="I love you, Mom">Add to cart</button>
+  <a class="mk-link" href="make.html?type=card&amp;design=mom-coral">Put your words on it</a>
 </li>
 <li class="product paper paper-card" data-theme="kind" data-base="card/get-well-tea" data-search="get well soon melhoras! que te mejores pronto bon rétablissement magpagaling ka mau khỏe nhé 早日康复 얼른 나으세요 выздоравливай! سلامتك get well tea">
   <button type="button" class="paper-art" data-paper-view="card/get-well-tea" aria-label="See the inside"><img src="assets/art/_paper/card/get-well-tea.webp" width="600" height="840" class="full" alt="" loading="lazy" decoding="async"></button>
   <div class="product-info"><h3 translate="no">Get well soon</h3><p class="price">$5.99</p></div>
   <button type="button" class="btn btn-small" data-paper-add="card/get-well-tea" data-type="card" data-price="5.99" data-size="5 × 7 in" data-kind="Card" data-name="Get well soon">Add to cart</button>
+  <a class="mk-link" href="make.html?type=card&amp;design=get-well-tea">Put your words on it</a>
 </li>
 <li class="product paper paper-card" data-theme="season" data-base="card/easter-nest" data-search="happy easter feliz páscoa felices pascuas joyeuses pâques maligayang pasko ng pagkabuhay phục sinh vui vẻ 复活节快乐 부활절을 축하해요 счастливой пасхи فصح سعيد easter nest">
   <button type="button" class="paper-art" data-paper-view="card/easter-nest" aria-label="See the inside"><img src="assets/art/_paper/card/easter-nest.webp" width="600" height="840" class="full" alt="" loading="lazy" decoding="async"></button>
   <div class="product-info"><h3 translate="no">Happy Easter</h3><p class="price">$5.99</p></div>
   <button type="button" class="btn btn-small" data-paper-add="card/easter-nest" data-type="card" data-price="5.99" data-size="5 × 7 in" data-kind="Card" data-name="Happy Easter">Add to cart</button>
+  <a class="mk-link" href="make.html?type=card&amp;design=easter-nest">Put your words on it</a>
 </li>
 <li class="product paper paper-card" data-theme="faith" data-base="card/confirmation-dove" data-search="on your confirmation na sua crisma en tu confirmación pour ta confirmation sa iyong kumpil mừng ngày thêm sức 坚振之喜 견진성사를 축하합니다 с миропомазанием في يوم تثبيتك confirmation dove">
   <button type="button" class="paper-art" data-paper-view="card/confirmation-dove" aria-label="See the inside"><img src="assets/art/_paper/card/confirmation-dove.webp" width="600" height="840" class="full" alt="" loading="lazy" decoding="async"></button>
   <div class="product-info"><h3 translate="no">On your Confirmation</h3><p class="price">$5.99</p></div>
   <button type="button" class="btn btn-small" data-paper-add="card/confirmation-dove" data-type="card" data-price="5.99" data-size="5 × 7 in" data-kind="Card" data-name="On your Confirmation">Add to cart</button>
+  <a class="mk-link" href="make.html?type=card&amp;design=confirmation-dove">Put your words on it</a>
 </li>
 <li class="product paper paper-card" data-theme="family" data-base="card/graduation-books" data-search="congratulations, graduate! parabéns pela formatura! ¡felicidades por tu graduación! félicitations pour ton diplôme ! maligayang pagtatapos! chúc mừng tốt nghiệp! 毕业快乐！ 졸업을 축하해요! с выпуском! مبارك التخرّج! graduation books">
   <button type="button" class="paper-art" data-paper-view="card/graduation-books" aria-label="See the inside"><img src="assets/art/_paper/card/graduation-books.webp" width="600" height="840" class="full" alt="" loading="lazy" decoding="async"></button>
   <div class="product-info"><h3 translate="no">Congratulations, graduate!</h3><p class="price">$5.99</p></div>
   <button type="button" class="btn btn-small" data-paper-add="card/graduation-books" data-type="card" data-price="5.99" data-size="5 × 7 in" data-kind="Card" data-name="Congratulations, graduate!">Add to cart</button>
+  <a class="mk-link" href="make.html?type=card&amp;design=graduation-books">Put your words on it</a>
 </li>
 <li class="product paper paper-card" data-theme="kind" data-base="card/sympathy-lilies" data-search="with love and sympathy com carinho e pesar con cariño y consuelo avec toute notre affection taos-pusong pakikiramay xin chia buồn cùng bạn 深切慰问 깊은 위로를 전합니다 с любовью и сочувствием مع المحبة والمواساة sympathy lilies">
   <button type="button" class="paper-art" data-paper-view="card/sympathy-lilies" aria-label="See the inside"><img src="assets/art/_paper/card/sympathy-lilies.webp" width="600" height="840" class="full" alt="" loading="lazy" decoding="async"></button>
   <div class="product-info"><h3 translate="no">With love and sympathy</h3><p class="price">$5.99</p></div>
   <button type="button" class="btn btn-small" data-paper-add="card/sympathy-lilies" data-type="card" data-price="5.99" data-size="5 × 7 in" data-kind="Card" data-name="With love and sympathy">Add to cart</button>
+  <a class="mk-link" href="make.html?type=card&amp;design=sympathy-lilies">Put your words on it</a>
 </li>
 <li class="product paper paper-card" data-theme="season" data-base="card/christmas-window" data-search="merry christmas feliz natal feliz navidad joyeux noël maligayang pasko giáng sinh an lành 圣诞快乐 메리 크리스마스 с рождеством عيد ميلاد مجيد christmas window">
   <button type="button" class="paper-art" data-paper-view="card/christmas-window" aria-label="See the inside"><img src="assets/art/_paper/card/christmas-window.webp" width="600" height="840" class="full" alt="" loading="lazy" decoding="async"></button>
   <div class="product-info"><h3 translate="no">Merry Christmas</h3><p class="price">$5.99</p></div>
   <button type="button" class="btn btn-small" data-paper-add="card/christmas-window" data-type="card" data-price="5.99" data-size="5 × 7 in" data-kind="Card" data-name="Merry Christmas">Add to cart</button>
+  <a class="mk-link" href="make.html?type=card&amp;design=christmas-window">Put your words on it</a>
 </li>
 <li class="product paper paper-card" data-theme="faith" data-base="card/risen-lilies" data-search="he is risen ele ressuscitou ha resucitado il est ressuscité siya ay nabuhay người đã sống lại 他已复活 그가 부활하셨네 христос воскрес المسيح قام risen lilies">
   <button type="button" class="paper-art" data-paper-view="card/risen-lilies" aria-label="See the inside"><img src="assets/art/_paper/card/risen-lilies.webp" width="600" height="840" class="full" alt="" loading="lazy" decoding="async"></button>
   <div class="product-info"><h3 translate="no">He is risen</h3><p class="price">$5.99</p></div>
   <button type="button" class="btn btn-small" data-paper-add="card/risen-lilies" data-type="card" data-price="5.99" data-size="5 × 7 in" data-kind="Card" data-name="He is risen">Add to cart</button>
+  <a class="mk-link" href="make.html?type=card&amp;design=risen-lilies">Put your words on it</a>
 </li>
 <li class="product paper paper-card" data-theme="family" data-base="card/dad-kraft" data-search="thank you, dad obrigado, pai gracias, papá merci, papa salamat, tatay cảm ơn ba 谢谢你，爸爸 아빠, 고마워요 спасибо, папа شكرًا يا أبي dad kraft">
   <button type="button" class="paper-art" data-paper-view="card/dad-kraft" aria-label="See the inside"><img src="assets/art/_paper/card/dad-kraft.webp" width="600" height="840" class="full" alt="" loading="lazy" decoding="async"></button>
   <div class="product-info"><h3 translate="no">Thank you, Dad</h3><p class="price">$5.99</p></div>
   <button type="button" class="btn btn-small" data-paper-add="card/dad-kraft" data-type="card" data-price="5.99" data-size="5 × 7 in" data-kind="Card" data-name="Thank you, Dad">Add to cart</button>
+  <a class="mk-link" href="make.html?type=card&amp;design=dad-kraft">Put your words on it</a>
 </li>
 <li class="product paper paper-card" data-theme="season" data-base="card/thanksgiving-pears" data-search="happy thanksgiving feliz ação de graças feliz acción de gracias joyeux thanksgiving maligayang thanksgiving mừng lễ tạ ơn 感恩节快乐 추수감사절을 축하해요 с днём благодарения عيد شكر سعيد thanksgiving pears">
   <button type="button" class="paper-art" data-paper-view="card/thanksgiving-pears" aria-label="See the inside"><img src="assets/art/_paper/card/thanksgiving-pears.webp" width="600" height="840" class="full" alt="" loading="lazy" decoding="async"></button>
   <div class="product-info"><h3 translate="no">Happy Thanksgiving</h3><p class="price">$5.99</p></div>
   <button type="button" class="btn btn-small" data-paper-add="card/thanksgiving-pears" data-type="card" data-price="5.99" data-size="5 × 7 in" data-kind="Card" data-name="Happy Thanksgiving">Add to cart</button>
+  <a class="mk-link" href="make.html?type=card&amp;design=thanksgiving-pears">Put your words on it</a>
 </li>
 <li class="product paper paper-card" data-theme="faith" data-base="card/feast-candle" data-search="happy feast day feliz dia do seu santo feliz día de tu santo bonne fête maligayang kapistahan mừng lễ bổn mạng 主保瞻礼快乐 축일을 축하합니다 с днём ангела عيد شفيع مبارك feast candle">
   <button type="button" class="paper-art" data-paper-view="card/feast-candle" aria-label="See the inside"><img src="assets/art/_paper/card/feast-candle.webp" width="600" height="840" class="full" alt="" loading="lazy" decoding="async"></button>
   <div class="product-info"><h3 translate="no">Happy Feast Day</h3><p class="price">$5.99</p></div>
   <button type="button" class="btn btn-small" data-paper-add="card/feast-candle" data-type="card" data-price="5.99" data-size="5 × 7 in" data-kind="Card" data-name="Happy Feast Day">Add to cart</button>
+  <a class="mk-link" href="make.html?type=card&amp;design=feast-candle">Put your words on it</a>
 </li>
 <li class="product paper paper-card" data-theme="family" data-base="card/baby-stars" data-search="welcome, little one bem-vindo, pequenino bienvenido, pequeñito bienvenue, petit trésor maligayang pagdating, munti chào bé yêu 欢迎你，小宝贝 반가워, 아가야 с рождением, малыш أهلًا أيها الصغير baby stars">
   <button type="button" class="paper-art" data-paper-view="card/baby-stars" aria-label="See the inside"><img src="assets/art/_paper/card/baby-stars.webp" width="600" height="840" class="full" alt="" loading="lazy" decoding="async"></button>
   <div class="product-info"><h3 translate="no">Welcome, little one</h3><p class="price">$5.99</p></div>
   <button type="button" class="btn btn-small" data-paper-add="card/baby-stars" data-type="card" data-price="5.99" data-size="5 × 7 in" data-kind="Card" data-name="Welcome, little one">Add to cart</button>
+  <a class="mk-link" href="make.html?type=card&amp;design=baby-stars">Put your words on it</a>
 </li>
 <li class="product paper paper-card" data-theme="season" data-base="card/halloween-porch" data-search="happy halloween feliz halloween feliz halloween joyeux halloween maligayang halloween halloween vui vẻ 万圣节快乐 해피 핼러윈 счастливого хэллоуина هالوين سعيد halloween porch">
   <button type="button" class="paper-art" data-paper-view="card/halloween-porch" aria-label="See the inside"><img src="assets/art/_paper/card/halloween-porch.webp" width="600" height="840" class="full" alt="" loading="lazy" decoding="async"></button>
   <div class="product-info"><h3 translate="no">Happy Halloween</h3><p class="price">$5.99</p></div>
   <button type="button" class="btn btn-small" data-paper-add="card/halloween-porch" data-type="card" data-price="5.99" data-size="5 × 7 in" data-kind="Card" data-name="Happy Halloween">Add to cart</button>
+  <a class="mk-link" href="make.html?type=card&amp;design=halloween-porch">Put your words on it</a>
 </li>
 <li class="product paper paper-card" data-theme="family" data-base="card/new-home-olive" data-search="home, sweet new home lar, novo e doce lar hogar, nuevo y dulce hogar un nouveau chez-toi bagong tahanan, bagong saya mừng nhà mới 乔迁之喜 새 보금자리를 축하해요 с новосельем بيت جديد مبارك new home olive">
   <button type="button" class="paper-art" data-paper-view="card/new-home-olive" aria-label="See the inside"><img src="assets/art/_paper/card/new-home-olive.webp" width="600" height="840" class="full" alt="" loading="lazy" decoding="async"></button>
   <div class="product-info"><h3 translate="no">Home, sweet new home</h3><p class="price">$5.99</p></div>
   <button type="button" class="btn btn-small" data-paper-add="card/new-home-olive" data-type="card" data-price="5.99" data-size="5 × 7 in" data-kind="Card" data-name="Home, sweet new home">Add to cart</button>
+  <a class="mk-link" href="make.html?type=card&amp;design=new-home-olive">Put your words on it</a>
 </li>
       </ul>
       <p class="paper-none" id="paper-none" hidden>Nothing with that name yet.</p>

@@ -242,7 +242,7 @@ function emailItems(o) {
       return { ...it, lineTotal: dollars(cents(it.unit) * it.qty), thumb: `${base}/assets/email/thumbs/${it.collection}/${slug}.jpg` };
     }
     if (it.kind === "paper") {
-      return { ...it, file: undefined, lineTotal: dollars(cents(it.unit) * it.qty), thumb: it.custom ? "" : `${base}/${paperMail(it)}` };
+      return { ...it, file: undefined, inside: undefined, lineTotal: dollars(cents(it.unit) * it.qty), thumb: it.custom ? "" : `${base}/${paperMail(it)}` };
     }
     if (it.kind === "photos") {
       const first = (it.photos && it.photos[0] && it.photos[0].frame) || "none";
