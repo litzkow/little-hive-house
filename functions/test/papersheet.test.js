@@ -35,9 +35,9 @@ test("paper sheets: everything fits on the paper and a bookmark's back falls beh
   }
 });
 
-test("cards: outside and inside on two pages, in the card's language, and sets bring theirs", () => {
+test("cards: outside and inside on two pages, in the card's language", () => {
   const P = require("../pricing"), c = require("../catalog.json");
-  const { items } = P.priceCart([{ kind: "paper", id: "card/cozy-cat-pt", qty: 2 }, { kind: "paper", id: "card-set/occasions-fr", qty: 1 }, { kind: "paper", id: "sticker-pack/6", set: ["sticker/cute-love-06", "sticker/cute-dino-01", "sticker/places/new-york-poster", "sticker/furry-friends/walk-time-painted", "sticker/night-sky/to-the-moon-and-back", "sticker/cute-love-06"], qty: 1 }], c);
+  const { items } = P.priceCart([{ kind: "paper", id: "card/cozy-cat-pt", qty: 2 }, { kind: "paper", id: "card/love-burgundy-fr", qty: 5 }, { kind: "paper", id: "sticker-pack/6", set: ["sticker/cute-love-06", "sticker/cute-dino-01", "sticker/places/new-york-poster", "sticker/furry-friends/walk-time-painted", "sticker/night-sky/to-the-moon-and-back", "sticker/cute-love-06"], qty: 1 }], c);
   assert.equal(S.plan({ items }, "sticker")[0].front.url, "assets/print/_paper/sticker/cute-love-06.jpg");
   const p = S.plan({ items }, "card");
   assert.equal(p.length, 7);
@@ -60,5 +60,6 @@ test("made by the customer: the back matches the front, and a card keeps its mes
   assert.deepEqual([items[2].base, items[3].inside, S.plan({ items }, "sticker").length, S.plan({ items }, "sticker")[0].w], [undefined, undefined, 12, 3]);
   assert.throws(() => P.priceCart([{ kind: "paper", id: "custom/card", file: f(1), inside: "prints/x/y.png", qty: 1 }], c));
   const used = Object.values(require("../../tools/papel/bases.json").bookmark).map((x) => x.s);
-  assert.equal(new Set(used).size, 19);
+  assert.ok(new Set(used).size === used.length && used.length > 160);
+  for (const b of used) { const o = S.plan({ items: P.priceCart([{ kind: "paper", id: "custom/bookmark", file: f(1), base: b, qty: 1 }], c).items }, "bookmark"); assert.ok(c.paper.items[o[0].back.url.slice(20, -6)], o[0].back.url); }
 });

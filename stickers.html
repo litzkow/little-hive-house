@@ -21,7 +21,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="manifest" href="https://littlehivehouse.com/site.webmanifest">
 <script>(function(){var h=new Date().getHours(),t=(h>=6&&h<19)?'light':'dark';try{var m=JSON.parse(localStorage.getItem('lhh-theme2')||'null');if(m&&m.until>Date.now()&&(m.t==='light'||m.t==='dark'))t=m.t;localStorage.removeItem('lhh-theme')}catch(e){}document.documentElement.setAttribute('data-theme',t);var d=new Date(),k=(d.getMonth()+1)*100+d.getDate(),z='winter',T=[[1226,1231,'newyear'],[101,103,'newyear'],[104,131,'winter'],[201,214,'valentine'],[215,229,'winter'],[301,317,'stpatricks'],[318,531,'spring'],[601,621,'summer'],[622,704,'july4'],[705,831,'summer'],[901,1014,'fall'],[1015,1031,'halloween'],[1101,1127,'thanksgiving'],[1128,1225,'christmas']];for(var i=0;i<T.length;i++)if(k>=T[i][0]&&k<=T[i][1])z=T[i][2];document.documentElement.setAttribute('data-season',z)})();</script>
-<script>(function(){var L={"en":"en","es":"es","pt":"pt-BR","zh":"zh-Hans","fil":"fil","vi":"vi","fr":"fr","ko":"ko","ru":"ru","ar":"ar"};window.LHH_LANGS={"en":"English","es":"Español","pt":"Português","zh":"中文","fil":"Tagalog","vi":"Tiếng Việt","fr":"Français","ko":"한국어","ru":"Русский","ar":"العربية"};var a=navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||'en'],ph='en';for(var i=0;i<a.length;i++){var c=String(a[i]).toLowerCase().split('-')[0];if(c==='tl')c='fil';if(c==='en'||L[c]){ph=c;break}}var l;try{l=localStorage.getItem('lhh-lang')}catch(e){}if(!L[l])l=ph;window.LHH_LANG=l;window.LHH_PHONE_LANG=ph;var h=document.documentElement;h.setAttribute('data-lang',l);h.setAttribute('data-phone-lang',ph);if(l!=='en'){h.lang=L[l];if(l==='ar')h.dir='rtl';setTimeout(function(){h.classList.add('i18n-ready')},3000);document.write('<script src="assets/i18n.js?v=0f5578c0"><\/script><script src="assets/i18n-'+l+'.js?v=0f5578c0"><\/script>')}})();</script>
+<script>(function(){var L={"en":"en","es":"es","pt":"pt-BR","zh":"zh-Hans","fil":"fil","vi":"vi","fr":"fr","ko":"ko","ru":"ru","ar":"ar"};window.LHH_LANGS={"en":"English","es":"Español","pt":"Português","zh":"中文","fil":"Tagalog","vi":"Tiếng Việt","fr":"Français","ko":"한국어","ru":"Русский","ar":"العربية"};var a=navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||'en'],ph='en';for(var i=0;i<a.length;i++){var c=String(a[i]).toLowerCase().split('-')[0];if(c==='tl')c='fil';if(c==='en'||L[c]){ph=c;break}}var l;try{l=localStorage.getItem('lhh-lang')}catch(e){}if(!L[l])l=ph;window.LHH_LANG=l;window.LHH_PHONE_LANG=ph;var h=document.documentElement;h.setAttribute('data-lang',l);h.setAttribute('data-phone-lang',ph);if(l!=='en'){h.lang=L[l];if(l==='ar')h.dir='rtl';setTimeout(function(){h.classList.add('i18n-ready')},3000);document.write('<script src="assets/i18n.js?v=96805a6d"><\/script><script src="assets/i18n-'+l+'.js?v=96805a6d"><\/script>')}})();</script>
 <style>html:not([data-lang=en]):not(.i18n-ready) body{visibility:hidden}</style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -173,67 +173,79 @@
       <div class="section-head" id="all"><h2>Pick your own pack</h2>
         <label class="search"><span class="visually-hidden">Search</span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6"/><path d="M13 13l5 5"/></svg><input type="search" id="paper-q" placeholder="Search" autocomplete="off"></label></div>
       <div class="pack-size"><p>Choose the size, then tap the ones you love. You can repeat.</p><div class="mk-row" role="group" aria-label="Size of the pack"><button type="button" class="mk-b" data-pack-size="6" aria-pressed="true"><span>6 stickers</span> · $12</button><button type="button" class="mk-b" data-pack-size="12" aria-pressed="false"><span>12 stickers</span> · $18</button><button type="button" class="mk-b" data-pack-size="20" aria-pressed="false"><span>20 stickers</span> · $28</button></div></div>
-      <div class="chips paper-chips" role="group" aria-label="Themes"><button type="button" class="chip" data-paper-theme="" aria-pressed="true">All</button><button type="button" class="chip" data-paper-theme="cute" aria-pressed="false">Cute and fun</button><button type="button" class="chip" data-paper-theme="places" aria-pressed="false">Places</button><button type="button" class="chip" data-paper-theme="home" aria-pressed="false">Food and home</button><button type="button" class="chip" data-paper-theme="pets" aria-pressed="false">Pets</button><button type="button" class="chip" data-paper-theme="words" aria-pressed="false">Kind words</button><button type="button" class="chip" data-paper-theme="season" aria-pressed="false">Seasons</button><button type="button" class="chip" data-paper-theme="art" aria-pressed="false">Art and stories</button><button type="button" class="chip" data-paper-theme="sky" aria-pressed="false">Stars and flowers</button><button type="button" class="chip" data-paper-theme="world" aria-pressed="false">Around the world</button><button type="button" class="chip" data-paper-theme="faith" aria-pressed="false">Faith</button></div>
+      <div class="chips paper-chips" role="group" aria-label="Themes"><button type="button" class="chip" data-paper-theme="" aria-pressed="true">All</button><button type="button" class="chip" data-paper-theme="cute" aria-pressed="false">Cute and fun</button><button type="button" class="chip" data-paper-theme="places" aria-pressed="false">Places</button><button type="button" class="chip" data-paper-theme="home" aria-pressed="false">Food and home</button><button type="button" class="chip" data-paper-theme="pets" aria-pressed="false">Pets</button><button type="button" class="chip" data-paper-theme="words" aria-pressed="false">Kind words</button><button type="button" class="chip" data-paper-theme="season" aria-pressed="false">Seasons</button><button type="button" class="chip" data-paper-theme="art" aria-pressed="false">Art and stories</button><button type="button" class="chip" data-paper-theme="sky" aria-pressed="false">Stars and flowers</button><button type="button" class="chip" data-paper-theme="world" aria-pressed="false">Around the world</button><button type="button" class="chip" data-paper-theme="saints" aria-pressed="false">Saints</button><button type="button" class="chip" data-paper-theme="faith" aria-pressed="false">Faith</button></div>
       <ul class="products paper-grid grid-sticker">
 <li class="product paper paper-sticker" data-theme="cute" data-base="sticker/cute-love-01" data-search="lovebirds cute love 01">
   <button type="button" class="paper-art" data-paper-view="sticker/cute-love-01" aria-label="See it larger"><img src="assets/art/_paper/sticker/cute-love-01.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
   <div class="product-info"><h3>Lovebirds</h3></div>
   <button type="button" class="btn btn-small" data-pick="sticker/cute-love-01">Add to pack</button>
+  <a class="mk-link" href="make.html?type=sticker&amp;design=cute-love-01">Put your words on it</a>
 </li>
 <li class="product paper paper-sticker" data-theme="cute" data-base="sticker/cute-dino-01" data-search="t-rex with coffee cute dino 01">
   <button type="button" class="paper-art" data-paper-view="sticker/cute-dino-01" aria-label="See it larger"><img src="assets/art/_paper/sticker/cute-dino-01.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
   <div class="product-info"><h3>T-Rex with coffee</h3></div>
   <button type="button" class="btn btn-small" data-pick="sticker/cute-dino-01">Add to pack</button>
+  <a class="mk-link" href="make.html?type=sticker&amp;design=cute-dino-01">Put your words on it</a>
 </li>
 <li class="product paper paper-sticker" data-theme="cute" data-base="sticker/cute-cat-01" data-search="cat in a box cute cat 01">
   <button type="button" class="paper-art" data-paper-view="sticker/cute-cat-01" aria-label="See it larger"><img src="assets/art/_paper/sticker/cute-cat-01.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
   <div class="product-info"><h3>Cat in a box</h3></div>
   <button type="button" class="btn btn-small" data-pick="sticker/cute-cat-01">Add to pack</button>
+  <a class="mk-link" href="make.html?type=sticker&amp;design=cute-cat-01">Put your words on it</a>
 </li>
 <li class="product paper paper-sticker" data-theme="cute" data-base="sticker/cute-dog-01" data-search="golden retriever cute dog 01">
   <button type="button" class="paper-art" data-paper-view="sticker/cute-dog-01" aria-label="See it larger"><img src="assets/art/_paper/sticker/cute-dog-01.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
   <div class="product-info"><h3>Golden retriever</h3></div>
   <button type="button" class="btn btn-small" data-pick="sticker/cute-dog-01">Add to pack</button>
+  <a class="mk-link" href="make.html?type=sticker&amp;design=cute-dog-01">Put your words on it</a>
 </li>
 <li class="product paper paper-sticker" data-theme="cute" data-base="sticker/cute-book-01" data-search="cat on a book pile cute book 01">
   <button type="button" class="paper-art" data-paper-view="sticker/cute-book-01" aria-label="See it larger"><img src="assets/art/_paper/sticker/cute-book-01.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
   <div class="product-info"><h3>Cat on a book pile</h3></div>
   <button type="button" class="btn btn-small" data-pick="sticker/cute-book-01">Add to pack</button>
+  <a class="mk-link" href="make.html?type=sticker&amp;design=cute-book-01">Put your words on it</a>
 </li>
 <li class="product paper paper-sticker" data-theme="cute" data-base="sticker/cute-cafe-01" data-search="happy cappuccino cute cafe 01">
   <button type="button" class="paper-art" data-paper-view="sticker/cute-cafe-01" aria-label="See it larger"><img src="assets/art/_paper/sticker/cute-cafe-01.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
   <div class="product-info"><h3>Happy cappuccino</h3></div>
   <button type="button" class="btn btn-small" data-pick="sticker/cute-cafe-01">Add to pack</button>
+  <a class="mk-link" href="make.html?type=sticker&amp;design=cute-cafe-01">Put your words on it</a>
 </li>
 <li class="product paper paper-sticker" data-theme="cute" data-base="sticker/cute-forest-01" data-search="happy fox cute forest 01">
   <button type="button" class="paper-art" data-paper-view="sticker/cute-forest-01" aria-label="See it larger"><img src="assets/art/_paper/sticker/cute-forest-01.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
   <div class="product-info"><h3>Happy fox</h3></div>
   <button type="button" class="btn btn-small" data-pick="sticker/cute-forest-01">Add to pack</button>
+  <a class="mk-link" href="make.html?type=sticker&amp;design=cute-forest-01">Put your words on it</a>
 </li>
 <li class="product paper paper-sticker" data-theme="cute" data-base="sticker/cute-sea-01" data-search="happy octopus cute sea 01">
   <button type="button" class="paper-art" data-paper-view="sticker/cute-sea-01" aria-label="See it larger"><img src="assets/art/_paper/sticker/cute-sea-01.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
   <div class="product-info"><h3>Happy octopus</h3></div>
   <button type="button" class="btn btn-small" data-pick="sticker/cute-sea-01">Add to pack</button>
+  <a class="mk-link" href="make.html?type=sticker&amp;design=cute-sea-01">Put your words on it</a>
 </li>
 <li class="product paper paper-sticker" data-theme="cute" data-base="sticker/cute-space-01" data-search="astronaut cat cute space 01">
   <button type="button" class="paper-art" data-paper-view="sticker/cute-space-01" aria-label="See it larger"><img src="assets/art/_paper/sticker/cute-space-01.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
   <div class="product-info"><h3>Astronaut cat</h3></div>
   <button type="button" class="btn btn-small" data-pick="sticker/cute-space-01">Add to pack</button>
+  <a class="mk-link" href="make.html?type=sticker&amp;design=cute-space-01">Put your words on it</a>
 </li>
 <li class="product paper paper-sticker" data-theme="cute" data-base="sticker/cute-farm-01" data-search="little cow cute farm 01">
   <button type="button" class="paper-art" data-paper-view="sticker/cute-farm-01" aria-label="See it larger"><img src="assets/art/_paper/sticker/cute-farm-01.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
   <div class="product-info"><h3>Little cow</h3></div>
   <button type="button" class="btn btn-small" data-pick="sticker/cute-farm-01">Add to pack</button>
+  <a class="mk-link" href="make.html?type=sticker&amp;design=cute-farm-01">Put your words on it</a>
 </li>
 <li class="product paper paper-sticker" data-theme="cute" data-base="sticker/cute-plant-01" data-search="blooming cactus cute plant 01">
   <button type="button" class="paper-art" data-paper-view="sticker/cute-plant-01" aria-label="See it larger"><img src="assets/art/_paper/sticker/cute-plant-01.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
   <div class="product-info"><h3>Blooming cactus</h3></div>
   <button type="button" class="btn btn-small" data-pick="sticker/cute-plant-01">Add to pack</button>
+  <a class="mk-link" href="make.html?type=sticker&amp;design=cute-plant-01">Put your words on it</a>
 </li>
 <li class="product paper paper-sticker" data-theme="cute" data-base="sticker/cute-frog-01" data-search="happy frog cute frog 01">
   <button type="button" class="paper-art" data-paper-view="sticker/cute-frog-01" aria-label="See it larger"><img src="assets/art/_paper/sticker/cute-frog-01.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
   <div class="product-info"><h3>Happy frog</h3></div>
   <button type="button" class="btn btn-small" data-pick="sticker/cute-frog-01">Add to pack</button>
+  <a class="mk-link" href="make.html?type=sticker&amp;design=cute-frog-01">Put your words on it</a>
 </li>
 <li class="product paper paper-sticker" data-theme="places" data-base="sticker/places/new-york-poster" data-search="new york nova york nueva york new york new york new york 纽约 뉴욕 нью-йорк نيويورك places new york poster">
   <button type="button" class="paper-art" data-paper-view="sticker/places/new-york-poster" aria-label="See it larger"><img src="assets/art/places/new-york-poster.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
@@ -465,6 +477,12 @@
   <div class="product-info"><h3 translate="no">Croissant</h3></div>
   <button type="button" class="btn btn-small" data-pick="sticker/saveurs-de-france/croissant-painted">Add to pack</button>
 </li>
+<li class="product paper paper-sticker" data-theme="saints" data-base="sticker/saint-agnes" data-search="saint agnes santa inês santa inés sainte agnès santa agnes thánh anê 圣依搦斯 성녀 아녜스 святая агнесса القديسة أغنيس saint agnes" hidden>
+  <button type="button" class="paper-art" data-paper-view="sticker/saint-agnes" aria-label="See it larger"><img src="assets/art/_paper/sticker/saint-agnes.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
+  <div class="product-info"><h3 translate="no">Saint Agnes</h3></div>
+  <button type="button" class="btn btn-small" data-pick="sticker/saint-agnes">Add to pack</button>
+  <a class="mk-link" href="make.html?type=sticker&amp;design=saint-agnes">Put your words on it</a>
+</li>
 <li class="product paper paper-sticker" data-theme="faith" data-base="sticker/faith-christian/the-lord-is-my-shepherd" data-search="the lord is my shepherd o senhor é o meu pastor el señor es mi pastor l&#x27;éternel est mon berger ang panginoon ay aking pastor đức giê-hô-va là đấng chăn giữ tôi 耶和华是我的牧者 여호와는 나의 목자시니 господь — пастырь мой الرب راعيّ faith christian the lord is my shepherd" hidden>
   <button type="button" class="paper-art" data-paper-view="sticker/faith-christian/the-lord-is-my-shepherd" aria-label="See it larger"><img src="assets/art/faith-christian/the-lord-is-my-shepherd.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
   <div class="product-info"><h3 translate="no">The Lord is my shepherd</h3></div>
@@ -519,61 +537,73 @@
   <button type="button" class="paper-art" data-paper-view="sticker/cute-magic-01" aria-label="See it larger"><img src="assets/art/_paper/sticker/cute-magic-01.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
   <div class="product-info"><h3>Wizard bunny</h3></div>
   <button type="button" class="btn btn-small" data-pick="sticker/cute-magic-01">Add to pack</button>
+  <a class="mk-link" href="make.html?type=sticker&amp;design=cute-magic-01">Put your words on it</a>
 </li>
 <li class="product paper paper-sticker" data-theme="cute" data-base="sticker/cute-faith-01" data-search="sleeping angel cute faith 01" hidden>
   <button type="button" class="paper-art" data-paper-view="sticker/cute-faith-01" aria-label="See it larger"><img src="assets/art/_paper/sticker/cute-faith-01.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
   <div class="product-info"><h3>Sleeping angel</h3></div>
   <button type="button" class="btn btn-small" data-pick="sticker/cute-faith-01">Add to pack</button>
+  <a class="mk-link" href="make.html?type=sticker&amp;design=cute-faith-01">Put your words on it</a>
 </li>
 <li class="product paper paper-sticker" data-theme="cute" data-base="sticker/cute-love-02" data-search="love letter cute love 02" hidden>
   <button type="button" class="paper-art" data-paper-view="sticker/cute-love-02" aria-label="See it larger"><img src="assets/art/_paper/sticker/cute-love-02.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
   <div class="product-info"><h3>Love letter</h3></div>
   <button type="button" class="btn btn-small" data-pick="sticker/cute-love-02">Add to pack</button>
+  <a class="mk-link" href="make.html?type=sticker&amp;design=cute-love-02">Put your words on it</a>
 </li>
 <li class="product paper paper-sticker" data-theme="cute" data-base="sticker/cute-dino-02" data-search="reading stegosaurus cute dino 02" hidden>
   <button type="button" class="paper-art" data-paper-view="sticker/cute-dino-02" aria-label="See it larger"><img src="assets/art/_paper/sticker/cute-dino-02.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
   <div class="product-info"><h3>Reading stegosaurus</h3></div>
   <button type="button" class="btn btn-small" data-pick="sticker/cute-dino-02">Add to pack</button>
+  <a class="mk-link" href="make.html?type=sticker&amp;design=cute-dino-02">Put your words on it</a>
 </li>
 <li class="product paper paper-sticker" data-theme="cute" data-base="sticker/cute-cat-02" data-search="reading cat cute cat 02" hidden>
   <button type="button" class="paper-art" data-paper-view="sticker/cute-cat-02" aria-label="See it larger"><img src="assets/art/_paper/sticker/cute-cat-02.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
   <div class="product-info"><h3>Reading cat</h3></div>
   <button type="button" class="btn btn-small" data-pick="sticker/cute-cat-02">Add to pack</button>
+  <a class="mk-link" href="make.html?type=sticker&amp;design=cute-cat-02">Put your words on it</a>
 </li>
 <li class="product paper paper-sticker" data-theme="cute" data-base="sticker/cute-dog-02" data-search="beagle cute dog 02" hidden>
   <button type="button" class="paper-art" data-paper-view="sticker/cute-dog-02" aria-label="See it larger"><img src="assets/art/_paper/sticker/cute-dog-02.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
   <div class="product-info"><h3>Beagle</h3></div>
   <button type="button" class="btn btn-small" data-pick="sticker/cute-dog-02">Add to pack</button>
+  <a class="mk-link" href="make.html?type=sticker&amp;design=cute-dog-02">Put your words on it</a>
 </li>
 <li class="product paper paper-sticker" data-theme="cute" data-base="sticker/cute-book-02" data-search="book with wings cute book 02" hidden>
   <button type="button" class="paper-art" data-paper-view="sticker/cute-book-02" aria-label="See it larger"><img src="assets/art/_paper/sticker/cute-book-02.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
   <div class="product-info"><h3>Book with wings</h3></div>
   <button type="button" class="btn btn-small" data-pick="sticker/cute-book-02">Add to pack</button>
+  <a class="mk-link" href="make.html?type=sticker&amp;design=cute-book-02">Put your words on it</a>
 </li>
 <li class="product paper paper-sticker" data-theme="cute" data-base="sticker/cute-cafe-02" data-search="happy croissant cute cafe 02" hidden>
   <button type="button" class="paper-art" data-paper-view="sticker/cute-cafe-02" aria-label="See it larger"><img src="assets/art/_paper/sticker/cute-cafe-02.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
   <div class="product-info"><h3>Happy croissant</h3></div>
   <button type="button" class="btn btn-small" data-pick="sticker/cute-cafe-02">Add to pack</button>
+  <a class="mk-link" href="make.html?type=sticker&amp;design=cute-cafe-02">Put your words on it</a>
 </li>
 <li class="product paper paper-sticker" data-theme="cute" data-base="sticker/cute-forest-02" data-search="little bear cute forest 02" hidden>
   <button type="button" class="paper-art" data-paper-view="sticker/cute-forest-02" aria-label="See it larger"><img src="assets/art/_paper/sticker/cute-forest-02.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
   <div class="product-info"><h3>Little bear</h3></div>
   <button type="button" class="btn btn-small" data-pick="sticker/cute-forest-02">Add to pack</button>
+  <a class="mk-link" href="make.html?type=sticker&amp;design=cute-forest-02">Put your words on it</a>
 </li>
 <li class="product paper paper-sticker" data-theme="cute" data-base="sticker/cute-sea-02" data-search="happy whale cute sea 02" hidden>
   <button type="button" class="paper-art" data-paper-view="sticker/cute-sea-02" aria-label="See it larger"><img src="assets/art/_paper/sticker/cute-sea-02.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
   <div class="product-info"><h3>Happy whale</h3></div>
   <button type="button" class="btn btn-small" data-pick="sticker/cute-sea-02">Add to pack</button>
+  <a class="mk-link" href="make.html?type=sticker&amp;design=cute-sea-02">Put your words on it</a>
 </li>
 <li class="product paper paper-sticker" data-theme="cute" data-base="sticker/cute-space-02" data-search="happy planet cute space 02" hidden>
   <button type="button" class="paper-art" data-paper-view="sticker/cute-space-02" aria-label="See it larger"><img src="assets/art/_paper/sticker/cute-space-02.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
   <div class="product-info"><h3>Happy planet</h3></div>
   <button type="button" class="btn btn-small" data-pick="sticker/cute-space-02">Add to pack</button>
+  <a class="mk-link" href="make.html?type=sticker&amp;design=cute-space-02">Put your words on it</a>
 </li>
 <li class="product paper paper-sticker" data-theme="cute" data-base="sticker/cute-farm-02" data-search="happy pig cute farm 02" hidden>
   <button type="button" class="paper-art" data-paper-view="sticker/cute-farm-02" aria-label="See it larger"><img src="assets/art/_paper/sticker/cute-farm-02.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
   <div class="product-info"><h3>Happy pig</h3></div>
   <button type="button" class="btn btn-small" data-pick="sticker/cute-farm-02">Add to pack</button>
+  <a class="mk-link" href="make.html?type=sticker&amp;design=cute-farm-02">Put your words on it</a>
 </li>
 <li class="product paper paper-sticker" data-theme="places" data-base="sticker/places/statue-of-liberty-poster" data-search="statue of liberty estátua da liberdade estatua de la libertad statue de la liberté estatwa ng kalayaan tượng nữ thần tự do 自由女神像 자유의 여신상 статуя свободы تمثال الحرية places statue of liberty poster" hidden>
   <button type="button" class="paper-art" data-paper-view="sticker/places/statue-of-liberty-poster" aria-label="See it larger"><img src="assets/art/places/statue-of-liberty-poster.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
@@ -805,6 +835,12 @@
   <div class="product-info"><h3 translate="no">Pain au Chocolat</h3></div>
   <button type="button" class="btn btn-small" data-pick="sticker/saveurs-de-france/pain-au-chocolat-painted">Add to pack</button>
 </li>
+<li class="product paper paper-sticker" data-theme="saints" data-base="sticker/saint-anthony-abbot" data-search="saint anthony the abbot santo antão san antonio abad saint antoine le grand san antonio abad thánh antôn viện phụ 圣安当院长 성 안토니오 아빠스 святой антоний великий القديس أنطونيوس الكبير saint anthony abbot" hidden>
+  <button type="button" class="paper-art" data-paper-view="sticker/saint-anthony-abbot" aria-label="See it larger"><img src="assets/art/_paper/sticker/saint-anthony-abbot.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
+  <div class="product-info"><h3 translate="no">Saint Anthony the Abbot</h3></div>
+  <button type="button" class="btn btn-small" data-pick="sticker/saint-anthony-abbot">Add to pack</button>
+  <a class="mk-link" href="make.html?type=sticker&amp;design=saint-anthony-abbot">Put your words on it</a>
+</li>
 <li class="product paper paper-sticker" data-theme="faith" data-base="sticker/faith-christian/a-lamp-unto-my-feet" data-search="thy word is a lamp unto my feet lâmpada para os meus pés é a tua palavra lámpara es a mis pies tu palabra ta parole est une lampe à mes pieds ang salita mo&#x27;y ilawan sa aking mga paa lời chúa là ngọn đèn cho chân tôi 你的话是我脚前的灯 주의 말씀은 내 발에 등이요 слово твоё — светильник ноге моей سراج لرجلي كلامك faith christian a lamp unto my feet" hidden>
   <button type="button" class="paper-art" data-paper-view="sticker/faith-christian/a-lamp-unto-my-feet" aria-label="See it larger"><img src="assets/art/faith-christian/a-lamp-unto-my-feet.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
   <div class="product-info"><h3 translate="no">Thy word is a lamp unto my feet</h3></div>
@@ -859,61 +895,73 @@
   <button type="button" class="paper-art" data-paper-view="sticker/cute-plant-02" aria-label="See it larger"><img src="assets/art/_paper/sticker/cute-plant-02.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
   <div class="product-info"><h3>Monstera</h3></div>
   <button type="button" class="btn btn-small" data-pick="sticker/cute-plant-02">Add to pack</button>
+  <a class="mk-link" href="make.html?type=sticker&amp;design=cute-plant-02">Put your words on it</a>
 </li>
 <li class="product paper paper-sticker" data-theme="cute" data-base="sticker/cute-frog-02" data-search="frog with an umbrella cute frog 02" hidden>
   <button type="button" class="paper-art" data-paper-view="sticker/cute-frog-02" aria-label="See it larger"><img src="assets/art/_paper/sticker/cute-frog-02.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
   <div class="product-info"><h3>Frog with an umbrella</h3></div>
   <button type="button" class="btn btn-small" data-pick="sticker/cute-frog-02">Add to pack</button>
+  <a class="mk-link" href="make.html?type=sticker&amp;design=cute-frog-02">Put your words on it</a>
 </li>
 <li class="product paper paper-sticker" data-theme="cute" data-base="sticker/cute-magic-02" data-search="magic wand cute magic 02" hidden>
   <button type="button" class="paper-art" data-paper-view="sticker/cute-magic-02" aria-label="See it larger"><img src="assets/art/_paper/sticker/cute-magic-02.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
   <div class="product-info"><h3>Magic wand</h3></div>
   <button type="button" class="btn btn-small" data-pick="sticker/cute-magic-02">Add to pack</button>
+  <a class="mk-link" href="make.html?type=sticker&amp;design=cute-magic-02">Put your words on it</a>
 </li>
 <li class="product paper paper-sticker" data-theme="cute" data-base="sticker/cute-faith-02" data-search="noah’s ark cute faith 02" hidden>
   <button type="button" class="paper-art" data-paper-view="sticker/cute-faith-02" aria-label="See it larger"><img src="assets/art/_paper/sticker/cute-faith-02.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
   <div class="product-info"><h3>Noah’s ark</h3></div>
   <button type="button" class="btn btn-small" data-pick="sticker/cute-faith-02">Add to pack</button>
+  <a class="mk-link" href="make.html?type=sticker&amp;design=cute-faith-02">Put your words on it</a>
 </li>
 <li class="product paper paper-sticker" data-theme="cute" data-base="sticker/cute-love-03" data-search="bear hug cute love 03" hidden>
   <button type="button" class="paper-art" data-paper-view="sticker/cute-love-03" aria-label="See it larger"><img src="assets/art/_paper/sticker/cute-love-03.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
   <div class="product-info"><h3>Bear hug</h3></div>
   <button type="button" class="btn btn-small" data-pick="sticker/cute-love-03">Add to pack</button>
+  <a class="mk-link" href="make.html?type=sticker&amp;design=cute-love-03">Put your words on it</a>
 </li>
 <li class="product paper paper-sticker" data-theme="cute" data-base="sticker/cute-dino-03" data-search="long neck with a scarf cute dino 03" hidden>
   <button type="button" class="paper-art" data-paper-view="sticker/cute-dino-03" aria-label="See it larger"><img src="assets/art/_paper/sticker/cute-dino-03.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
   <div class="product-info"><h3>Long neck with a scarf</h3></div>
   <button type="button" class="btn btn-small" data-pick="sticker/cute-dino-03">Add to pack</button>
+  <a class="mk-link" href="make.html?type=sticker&amp;design=cute-dino-03">Put your words on it</a>
 </li>
 <li class="product paper paper-sticker" data-theme="cute" data-base="sticker/cute-cat-03" data-search="cat in a teacup cute cat 03" hidden>
   <button type="button" class="paper-art" data-paper-view="sticker/cute-cat-03" aria-label="See it larger"><img src="assets/art/_paper/sticker/cute-cat-03.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
   <div class="product-info"><h3>Cat in a teacup</h3></div>
   <button type="button" class="btn btn-small" data-pick="sticker/cute-cat-03">Add to pack</button>
+  <a class="mk-link" href="make.html?type=sticker&amp;design=cute-cat-03">Put your words on it</a>
 </li>
 <li class="product paper paper-sticker" data-theme="cute" data-base="sticker/cute-dog-03" data-search="dachshund cute dog 03" hidden>
   <button type="button" class="paper-art" data-paper-view="sticker/cute-dog-03" aria-label="See it larger"><img src="assets/art/_paper/sticker/cute-dog-03.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
   <div class="product-info"><h3>Dachshund</h3></div>
   <button type="button" class="btn btn-small" data-pick="sticker/cute-dog-03">Add to pack</button>
+  <a class="mk-link" href="make.html?type=sticker&amp;design=cute-dog-03">Put your words on it</a>
 </li>
 <li class="product paper paper-sticker" data-theme="cute" data-base="sticker/cute-book-03" data-search="reading owl cute book 03" hidden>
   <button type="button" class="paper-art" data-paper-view="sticker/cute-book-03" aria-label="See it larger"><img src="assets/art/_paper/sticker/cute-book-03.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
   <div class="product-info"><h3>Reading owl</h3></div>
   <button type="button" class="btn btn-small" data-pick="sticker/cute-book-03">Add to pack</button>
+  <a class="mk-link" href="make.html?type=sticker&amp;design=cute-book-03">Put your words on it</a>
 </li>
 <li class="product paper paper-sticker" data-theme="cute" data-base="sticker/cute-cafe-03" data-search="happy donut cute cafe 03" hidden>
   <button type="button" class="paper-art" data-paper-view="sticker/cute-cafe-03" aria-label="See it larger"><img src="assets/art/_paper/sticker/cute-cafe-03.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
   <div class="product-info"><h3>Happy donut</h3></div>
   <button type="button" class="btn btn-small" data-pick="sticker/cute-cafe-03">Add to pack</button>
+  <a class="mk-link" href="make.html?type=sticker&amp;design=cute-cafe-03">Put your words on it</a>
 </li>
 <li class="product paper paper-sticker" data-theme="cute" data-base="sticker/cute-forest-03" data-search="hedgehog with a leaf cute forest 03" hidden>
   <button type="button" class="paper-art" data-paper-view="sticker/cute-forest-03" aria-label="See it larger"><img src="assets/art/_paper/sticker/cute-forest-03.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
   <div class="product-info"><h3>Hedgehog with a leaf</h3></div>
   <button type="button" class="btn btn-small" data-pick="sticker/cute-forest-03">Add to pack</button>
+  <a class="mk-link" href="make.html?type=sticker&amp;design=cute-forest-03">Put your words on it</a>
 </li>
 <li class="product paper paper-sticker" data-theme="cute" data-base="sticker/cute-sea-03" data-search="sea turtle cute sea 03" hidden>
   <button type="button" class="paper-art" data-paper-view="sticker/cute-sea-03" aria-label="See it larger"><img src="assets/art/_paper/sticker/cute-sea-03.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
   <div class="product-info"><h3>Sea turtle</h3></div>
   <button type="button" class="btn btn-small" data-pick="sticker/cute-sea-03">Add to pack</button>
+  <a class="mk-link" href="make.html?type=sticker&amp;design=cute-sea-03">Put your words on it</a>
 </li>
 <li class="product paper paper-sticker" data-theme="places" data-base="sticker/places/san-francisco-poster" data-search="san francisco são francisco san francisco san francisco san francisco san francisco 旧金山 샌프란시스코 сан-франциско سان فرانسيسكو places san francisco poster" hidden>
   <button type="button" class="paper-art" data-paper-view="sticker/places/san-francisco-poster" aria-label="See it larger"><img src="assets/art/places/san-francisco-poster.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
@@ -1145,6 +1193,12 @@
   <div class="product-info"><h3 translate="no">Croque-Monsieur</h3></div>
   <button type="button" class="btn btn-small" data-pick="sticker/saveurs-de-france/croque-monsieur-painted">Add to pack</button>
 </li>
+<li class="product paper paper-sticker" data-theme="saints" data-base="sticker/saint-francis-de-sales" data-search="saint francis de sales são francisco de sales san francisco de sales saint françois de sales san francisco de sales thánh phanxicô salê 圣方济各·沙雷氏 성 프란치스코 살레시오 святой франциск сальский القديس فرنسيس دي سال saint francis de sales" hidden>
+  <button type="button" class="paper-art" data-paper-view="sticker/saint-francis-de-sales" aria-label="See it larger"><img src="assets/art/_paper/sticker/saint-francis-de-sales.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
+  <div class="product-info"><h3 translate="no">Saint Francis de Sales</h3></div>
+  <button type="button" class="btn btn-small" data-pick="sticker/saint-francis-de-sales">Add to pack</button>
+  <a class="mk-link" href="make.html?type=sticker&amp;design=saint-francis-de-sales">Put your words on it</a>
+</li>
 <li class="product paper paper-sticker" data-theme="faith" data-base="sticker/faith-christian/be-strong-and-courageous" data-search="be strong &amp; courageous seja forte e corajoso esfuérzate y sé valiente fortifie-toi et prends courage magpakalakas ka at magpakatapang hãy vững lòng bền chí 你当刚强壮胆 강하고 담대하라 будь твёрд и мужествен تشدّد وتشجّع faith christian be strong and courageous" hidden>
   <button type="button" class="paper-art" data-paper-view="sticker/faith-christian/be-strong-and-courageous" aria-label="See it larger"><img src="assets/art/faith-christian/be-strong-and-courageous.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
   <div class="product-info"><h3 translate="no">Be strong &amp; courageous</h3></div>
@@ -1199,61 +1253,73 @@
   <button type="button" class="paper-art" data-paper-view="sticker/cute-space-03" aria-label="See it larger"><img src="assets/art/_paper/sticker/cute-space-03.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
   <div class="product-info"><h3>Little rocket</h3></div>
   <button type="button" class="btn btn-small" data-pick="sticker/cute-space-03">Add to pack</button>
+  <a class="mk-link" href="make.html?type=sticker&amp;design=cute-space-03">Put your words on it</a>
 </li>
 <li class="product paper paper-sticker" data-theme="cute" data-base="sticker/cute-farm-03" data-search="speckled hen cute farm 03" hidden>
   <button type="button" class="paper-art" data-paper-view="sticker/cute-farm-03" aria-label="See it larger"><img src="assets/art/_paper/sticker/cute-farm-03.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
   <div class="product-info"><h3>Speckled hen</h3></div>
   <button type="button" class="btn btn-small" data-pick="sticker/cute-farm-03">Add to pack</button>
+  <a class="mk-link" href="make.html?type=sticker&amp;design=cute-farm-03">Put your words on it</a>
 </li>
 <li class="product paper paper-sticker" data-theme="cute" data-base="sticker/cute-plant-03" data-search="succulent cute plant 03" hidden>
   <button type="button" class="paper-art" data-paper-view="sticker/cute-plant-03" aria-label="See it larger"><img src="assets/art/_paper/sticker/cute-plant-03.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
   <div class="product-info"><h3>Succulent</h3></div>
   <button type="button" class="btn btn-small" data-pick="sticker/cute-plant-03">Add to pack</button>
+  <a class="mk-link" href="make.html?type=sticker&amp;design=cute-plant-03">Put your words on it</a>
 </li>
 <li class="product paper paper-sticker" data-theme="cute" data-base="sticker/cute-frog-03" data-search="frog in rain boots cute frog 03" hidden>
   <button type="button" class="paper-art" data-paper-view="sticker/cute-frog-03" aria-label="See it larger"><img src="assets/art/_paper/sticker/cute-frog-03.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
   <div class="product-info"><h3>Frog in rain boots</h3></div>
   <button type="button" class="btn btn-small" data-pick="sticker/cute-frog-03">Add to pack</button>
+  <a class="mk-link" href="make.html?type=sticker&amp;design=cute-frog-03">Put your words on it</a>
 </li>
 <li class="product paper paper-sticker" data-theme="cute" data-base="sticker/cute-magic-03" data-search="magic cauldron cute magic 03" hidden>
   <button type="button" class="paper-art" data-paper-view="sticker/cute-magic-03" aria-label="See it larger"><img src="assets/art/_paper/sticker/cute-magic-03.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
   <div class="product-info"><h3>Magic cauldron</h3></div>
   <button type="button" class="btn btn-small" data-pick="sticker/cute-magic-03">Add to pack</button>
+  <a class="mk-link" href="make.html?type=sticker&amp;design=cute-magic-03">Put your words on it</a>
 </li>
 <li class="product paper paper-sticker" data-theme="cute" data-base="sticker/cute-faith-03" data-search="dove of peace cute faith 03" hidden>
   <button type="button" class="paper-art" data-paper-view="sticker/cute-faith-03" aria-label="See it larger"><img src="assets/art/_paper/sticker/cute-faith-03.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
   <div class="product-info"><h3>Dove of peace</h3></div>
   <button type="button" class="btn btn-small" data-pick="sticker/cute-faith-03">Add to pack</button>
+  <a class="mk-link" href="make.html?type=sticker&amp;design=cute-faith-03">Put your words on it</a>
 </li>
 <li class="product paper paper-sticker" data-theme="cute" data-base="sticker/cute-love-04" data-search="otters holding hands cute love 04" hidden>
   <button type="button" class="paper-art" data-paper-view="sticker/cute-love-04" aria-label="See it larger"><img src="assets/art/_paper/sticker/cute-love-04.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
   <div class="product-info"><h3>Otters holding hands</h3></div>
   <button type="button" class="btn btn-small" data-pick="sticker/cute-love-04">Add to pack</button>
+  <a class="mk-link" href="make.html?type=sticker&amp;design=cute-love-04">Put your words on it</a>
 </li>
 <li class="product paper paper-sticker" data-theme="cute" data-base="sticker/cute-dino-04" data-search="triceratops with a flower cute dino 04" hidden>
   <button type="button" class="paper-art" data-paper-view="sticker/cute-dino-04" aria-label="See it larger"><img src="assets/art/_paper/sticker/cute-dino-04.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
   <div class="product-info"><h3>Triceratops with a flower</h3></div>
   <button type="button" class="btn btn-small" data-pick="sticker/cute-dino-04">Add to pack</button>
+  <a class="mk-link" href="make.html?type=sticker&amp;design=cute-dino-04">Put your words on it</a>
 </li>
 <li class="product paper paper-sticker" data-theme="cute" data-base="sticker/cute-cat-04" data-search="potted cat cute cat 04" hidden>
   <button type="button" class="paper-art" data-paper-view="sticker/cute-cat-04" aria-label="See it larger"><img src="assets/art/_paper/sticker/cute-cat-04.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
   <div class="product-info"><h3>Potted cat</h3></div>
   <button type="button" class="btn btn-small" data-pick="sticker/cute-cat-04">Add to pack</button>
+  <a class="mk-link" href="make.html?type=sticker&amp;design=cute-cat-04">Put your words on it</a>
 </li>
 <li class="product paper paper-sticker" data-theme="cute" data-base="sticker/cute-dog-04" data-search="white poodle cute dog 04" hidden>
   <button type="button" class="paper-art" data-paper-view="sticker/cute-dog-04" aria-label="See it larger"><img src="assets/art/_paper/sticker/cute-dog-04.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
   <div class="product-info"><h3>White poodle</h3></div>
   <button type="button" class="btn btn-small" data-pick="sticker/cute-dog-04">Add to pack</button>
+  <a class="mk-link" href="make.html?type=sticker&amp;design=cute-dog-04">Put your words on it</a>
 </li>
 <li class="product paper paper-sticker" data-theme="cute" data-base="sticker/cute-book-04" data-search="tea and a book cute book 04" hidden>
   <button type="button" class="paper-art" data-paper-view="sticker/cute-book-04" aria-label="See it larger"><img src="assets/art/_paper/sticker/cute-book-04.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
   <div class="product-info"><h3>Tea and a book</h3></div>
   <button type="button" class="btn btn-small" data-pick="sticker/cute-book-04">Add to pack</button>
+  <a class="mk-link" href="make.html?type=sticker&amp;design=cute-book-04">Put your words on it</a>
 </li>
 <li class="product paper paper-sticker" data-theme="cute" data-base="sticker/cute-cafe-04" data-search="happy avocado cute cafe 04" hidden>
   <button type="button" class="paper-art" data-paper-view="sticker/cute-cafe-04" aria-label="See it larger"><img src="assets/art/_paper/sticker/cute-cafe-04.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
   <div class="product-info"><h3>Happy avocado</h3></div>
   <button type="button" class="btn btn-small" data-pick="sticker/cute-cafe-04">Add to pack</button>
+  <a class="mk-link" href="make.html?type=sticker&amp;design=cute-cafe-04">Put your words on it</a>
 </li>
 <li class="product paper paper-sticker" data-theme="places" data-base="sticker/places/nashville-poster" data-search="nashville nashville nashville nashville nashville nashville 纳什维尔 내슈빌 нэшвилл ناشفيل places nashville poster" hidden>
   <button type="button" class="paper-art" data-paper-view="sticker/places/nashville-poster" aria-label="See it larger"><img src="assets/art/places/nashville-poster.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
@@ -1485,6 +1551,12 @@
   <div class="product-info"><h3 translate="no">Quiche Lorraine</h3></div>
   <button type="button" class="btn btn-small" data-pick="sticker/saveurs-de-france/quiche-lorraine-painted">Add to pack</button>
 </li>
+<li class="product paper paper-sticker" data-theme="saints" data-base="sticker/saint-sebastian" data-search="saint sebastian são sebastião san sebastián saint sébastien san sebastian thánh sêbastianô 圣巴斯弟盎 성 세바스티아노 святой себастьян القديس سيباستيان saint sebastian" hidden>
+  <button type="button" class="paper-art" data-paper-view="sticker/saint-sebastian" aria-label="See it larger"><img src="assets/art/_paper/sticker/saint-sebastian.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
+  <div class="product-info"><h3 translate="no">Saint Sebastian</h3></div>
+  <button type="button" class="btn btn-small" data-pick="sticker/saint-sebastian">Add to pack</button>
+  <a class="mk-link" href="make.html?type=sticker&amp;design=saint-sebastian">Put your words on it</a>
+</li>
 <li class="product paper paper-sticker" data-theme="faith" data-base="sticker/faith-christian/for-god-so-loved-the-world" data-search="for god so loved the world porque deus amou o mundo porque de tal manera amó dios al mundo car dieu a tant aimé le monde gayon na lamang ang pagsinta ng dios vì đức chúa trời yêu thương thế gian 神爱世人 하나님이 세상을 이처럼 사랑하사 так возлюбил бог мир هكذا أحب الله العالم faith christian for god so loved the world" hidden>
   <button type="button" class="paper-art" data-paper-view="sticker/faith-christian/for-god-so-loved-the-world" aria-label="See it larger"><img src="assets/art/faith-christian/for-god-so-loved-the-world.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
   <div class="product-info"><h3 translate="no">For God so loved the world</h3></div>
@@ -1539,61 +1611,73 @@
   <button type="button" class="paper-art" data-paper-view="sticker/cute-forest-04" aria-label="See it larger"><img src="assets/art/_paper/sticker/cute-forest-04.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
   <div class="product-info"><h3>Bunny with berries</h3></div>
   <button type="button" class="btn btn-small" data-pick="sticker/cute-forest-04">Add to pack</button>
+  <a class="mk-link" href="make.html?type=sticker&amp;design=cute-forest-04">Put your words on it</a>
 </li>
 <li class="product paper paper-sticker" data-theme="cute" data-base="sticker/cute-sea-04" data-search="jellyfish cute sea 04" hidden>
   <button type="button" class="paper-art" data-paper-view="sticker/cute-sea-04" aria-label="See it larger"><img src="assets/art/_paper/sticker/cute-sea-04.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
   <div class="product-info"><h3>Jellyfish</h3></div>
   <button type="button" class="btn btn-small" data-pick="sticker/cute-sea-04">Add to pack</button>
+  <a class="mk-link" href="make.html?type=sticker&amp;design=cute-sea-04">Put your words on it</a>
 </li>
 <li class="product paper paper-sticker" data-theme="cute" data-base="sticker/cute-space-04" data-search="sleepy moon cute space 04" hidden>
   <button type="button" class="paper-art" data-paper-view="sticker/cute-space-04" aria-label="See it larger"><img src="assets/art/_paper/sticker/cute-space-04.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
   <div class="product-info"><h3>Sleepy moon</h3></div>
   <button type="button" class="btn btn-small" data-pick="sticker/cute-space-04">Add to pack</button>
+  <a class="mk-link" href="make.html?type=sticker&amp;design=cute-space-04">Put your words on it</a>
 </li>
 <li class="product paper paper-sticker" data-theme="cute" data-base="sticker/cute-farm-04" data-search="fluffy sheep cute farm 04" hidden>
   <button type="button" class="paper-art" data-paper-view="sticker/cute-farm-04" aria-label="See it larger"><img src="assets/art/_paper/sticker/cute-farm-04.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
   <div class="product-info"><h3>Fluffy sheep</h3></div>
   <button type="button" class="btn btn-small" data-pick="sticker/cute-farm-04">Add to pack</button>
+  <a class="mk-link" href="make.html?type=sticker&amp;design=cute-farm-04">Put your words on it</a>
 </li>
 <li class="product paper paper-sticker" data-theme="cute" data-base="sticker/cute-plant-04" data-search="bonsai in bloom cute plant 04" hidden>
   <button type="button" class="paper-art" data-paper-view="sticker/cute-plant-04" aria-label="See it larger"><img src="assets/art/_paper/sticker/cute-plant-04.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
   <div class="product-info"><h3>Bonsai in bloom</h3></div>
   <button type="button" class="btn btn-small" data-pick="sticker/cute-plant-04">Add to pack</button>
+  <a class="mk-link" href="make.html?type=sticker&amp;design=cute-plant-04">Put your words on it</a>
 </li>
 <li class="product paper paper-sticker" data-theme="cute" data-base="sticker/cute-frog-04" data-search="flute frog cute frog 04" hidden>
   <button type="button" class="paper-art" data-paper-view="sticker/cute-frog-04" aria-label="See it larger"><img src="assets/art/_paper/sticker/cute-frog-04.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
   <div class="product-info"><h3>Flute frog</h3></div>
   <button type="button" class="btn btn-small" data-pick="sticker/cute-frog-04">Add to pack</button>
+  <a class="mk-link" href="make.html?type=sticker&amp;design=cute-frog-04">Put your words on it</a>
 </li>
 <li class="product paper paper-sticker" data-theme="cute" data-base="sticker/cute-magic-04" data-search="little dragon cute magic 04" hidden>
   <button type="button" class="paper-art" data-paper-view="sticker/cute-magic-04" aria-label="See it larger"><img src="assets/art/_paper/sticker/cute-magic-04.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
   <div class="product-info"><h3>Little dragon</h3></div>
   <button type="button" class="btn btn-small" data-pick="sticker/cute-magic-04">Add to pack</button>
+  <a class="mk-link" href="make.html?type=sticker&amp;design=cute-magic-04">Put your words on it</a>
 </li>
 <li class="product paper paper-sticker" data-theme="cute" data-base="sticker/cute-faith-04" data-search="lamb with lilies cute faith 04" hidden>
   <button type="button" class="paper-art" data-paper-view="sticker/cute-faith-04" aria-label="See it larger"><img src="assets/art/_paper/sticker/cute-faith-04.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
   <div class="product-info"><h3>Lamb with lilies</h3></div>
   <button type="button" class="btn btn-small" data-pick="sticker/cute-faith-04">Add to pack</button>
+  <a class="mk-link" href="make.html?type=sticker&amp;design=cute-faith-04">Put your words on it</a>
 </li>
 <li class="product paper paper-sticker" data-theme="cute" data-base="sticker/cute-love-05" data-search="two strawberries cute love 05" hidden>
   <button type="button" class="paper-art" data-paper-view="sticker/cute-love-05" aria-label="See it larger"><img src="assets/art/_paper/sticker/cute-love-05.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
   <div class="product-info"><h3>Two strawberries</h3></div>
   <button type="button" class="btn btn-small" data-pick="sticker/cute-love-05">Add to pack</button>
+  <a class="mk-link" href="make.html?type=sticker&amp;design=cute-love-05">Put your words on it</a>
 </li>
 <li class="product paper paper-sticker" data-theme="cute" data-base="sticker/cute-dino-05" data-search="roller skating raptor cute dino 05" hidden>
   <button type="button" class="paper-art" data-paper-view="sticker/cute-dino-05" aria-label="See it larger"><img src="assets/art/_paper/sticker/cute-dino-05.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
   <div class="product-info"><h3>Roller skating raptor</h3></div>
   <button type="button" class="btn btn-small" data-pick="sticker/cute-dino-05">Add to pack</button>
+  <a class="mk-link" href="make.html?type=sticker&amp;design=cute-dino-05">Put your words on it</a>
 </li>
 <li class="product paper paper-sticker" data-theme="cute" data-base="sticker/cute-cat-05" data-search="bread basket cat cute cat 05" hidden>
   <button type="button" class="paper-art" data-paper-view="sticker/cute-cat-05" aria-label="See it larger"><img src="assets/art/_paper/sticker/cute-cat-05.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
   <div class="product-info"><h3>Bread basket cat</h3></div>
   <button type="button" class="btn btn-small" data-pick="sticker/cute-cat-05">Add to pack</button>
+  <a class="mk-link" href="make.html?type=sticker&amp;design=cute-cat-05">Put your words on it</a>
 </li>
 <li class="product paper paper-sticker" data-theme="cute" data-base="sticker/cute-dog-05" data-search="french bulldog cute dog 05" hidden>
   <button type="button" class="paper-art" data-paper-view="sticker/cute-dog-05" aria-label="See it larger"><img src="assets/art/_paper/sticker/cute-dog-05.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
   <div class="product-info"><h3>French bulldog</h3></div>
   <button type="button" class="btn btn-small" data-pick="sticker/cute-dog-05">Add to pack</button>
+  <a class="mk-link" href="make.html?type=sticker&amp;design=cute-dog-05">Put your words on it</a>
 </li>
 <li class="product paper paper-sticker" data-theme="places" data-base="sticker/places/yellowstone-poster" data-search="yellowstone yellowstone yellowstone yellowstone yellowstone yellowstone 黄石 옐로스톤 йеллоустоун يلوستون places yellowstone poster" hidden>
   <button type="button" class="paper-art" data-paper-view="sticker/places/yellowstone-poster" aria-label="See it larger"><img src="assets/art/places/yellowstone-poster.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
@@ -1825,6 +1909,12 @@
   <div class="product-info"><h3 translate="no">Ratatouille</h3></div>
   <button type="button" class="btn btn-small" data-pick="sticker/saveurs-de-france/ratatouille-painted">Add to pack</button>
 </li>
+<li class="product paper paper-sticker" data-theme="saints" data-base="sticker/saint-thomas-aquinas" data-search="saint thomas aquinas são tomás de aquino santo tomás de aquino saint thomas d’aquin santo tomas de aquino thánh tôma aquinô 圣多玛斯·阿奎那 성 토마스 아퀴나스 святой фома аквинский القديس توما الأكويني saint thomas aquinas" hidden>
+  <button type="button" class="paper-art" data-paper-view="sticker/saint-thomas-aquinas" aria-label="See it larger"><img src="assets/art/_paper/sticker/saint-thomas-aquinas.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
+  <div class="product-info"><h3 translate="no">Saint Thomas Aquinas</h3></div>
+  <button type="button" class="btn btn-small" data-pick="sticker/saint-thomas-aquinas">Add to pack</button>
+  <a class="mk-link" href="make.html?type=sticker&amp;design=saint-thomas-aquinas">Put your words on it</a>
+</li>
 <li class="product paper paper-sticker" data-theme="faith" data-base="sticker/faith-christian/rejoice-in-the-lord" data-search="rejoice in the lord always alegrai-vos sempre no senhor regocijaos en el señor siempre réjouissez-vous dans le seigneur mangagalak kayo sa panginoon kailan man hãy vui mừng trong chúa luôn luôn 你们要靠主常常喜乐 주 안에서 항상 기뻐하라 радуйтесь всегда в господе افرحوا في الرب كل حين faith christian rejoice in the lord" hidden>
   <button type="button" class="paper-art" data-paper-view="sticker/faith-christian/rejoice-in-the-lord" aria-label="See it larger"><img src="assets/art/faith-christian/rejoice-in-the-lord.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
   <div class="product-info"><h3 translate="no">Rejoice in the Lord always</h3></div>
@@ -1879,61 +1969,73 @@
   <button type="button" class="paper-art" data-paper-view="sticker/cute-book-05" aria-label="See it larger"><img src="assets/art/_paper/sticker/cute-book-05.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
   <div class="product-info"><h3>Bedtime book</h3></div>
   <button type="button" class="btn btn-small" data-pick="sticker/cute-book-05">Add to pack</button>
+  <a class="mk-link" href="make.html?type=sticker&amp;design=cute-book-05">Put your words on it</a>
 </li>
 <li class="product paper paper-sticker" data-theme="cute" data-base="sticker/cute-cafe-05" data-search="happy strawberry cute cafe 05" hidden>
   <button type="button" class="paper-art" data-paper-view="sticker/cute-cafe-05" aria-label="See it larger"><img src="assets/art/_paper/sticker/cute-cafe-05.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
   <div class="product-info"><h3>Happy strawberry</h3></div>
   <button type="button" class="btn btn-small" data-pick="sticker/cute-cafe-05">Add to pack</button>
+  <a class="mk-link" href="make.html?type=sticker&amp;design=cute-cafe-05">Put your words on it</a>
 </li>
 <li class="product paper paper-sticker" data-theme="cute" data-base="sticker/cute-forest-05" data-search="little fawn cute forest 05" hidden>
   <button type="button" class="paper-art" data-paper-view="sticker/cute-forest-05" aria-label="See it larger"><img src="assets/art/_paper/sticker/cute-forest-05.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
   <div class="product-info"><h3>Little fawn</h3></div>
   <button type="button" class="btn btn-small" data-pick="sticker/cute-forest-05">Add to pack</button>
+  <a class="mk-link" href="make.html?type=sticker&amp;design=cute-forest-05">Put your words on it</a>
 </li>
 <li class="product paper paper-sticker" data-theme="cute" data-base="sticker/cute-sea-05" data-search="seahorse cute sea 05" hidden>
   <button type="button" class="paper-art" data-paper-view="sticker/cute-sea-05" aria-label="See it larger"><img src="assets/art/_paper/sticker/cute-sea-05.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
   <div class="product-info"><h3>Seahorse</h3></div>
   <button type="button" class="btn btn-small" data-pick="sticker/cute-sea-05">Add to pack</button>
+  <a class="mk-link" href="make.html?type=sticker&amp;design=cute-sea-05">Put your words on it</a>
 </li>
 <li class="product paper paper-sticker" data-theme="cute" data-base="sticker/cute-space-05" data-search="shooting star cute space 05" hidden>
   <button type="button" class="paper-art" data-paper-view="sticker/cute-space-05" aria-label="See it larger"><img src="assets/art/_paper/sticker/cute-space-05.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
   <div class="product-info"><h3>Shooting star</h3></div>
   <button type="button" class="btn btn-small" data-pick="sticker/cute-space-05">Add to pack</button>
+  <a class="mk-link" href="make.html?type=sticker&amp;design=cute-space-05">Put your words on it</a>
 </li>
 <li class="product paper paper-sticker" data-theme="cute" data-base="sticker/cute-farm-05" data-search="little horse cute farm 05" hidden>
   <button type="button" class="paper-art" data-paper-view="sticker/cute-farm-05" aria-label="See it larger"><img src="assets/art/_paper/sticker/cute-farm-05.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
   <div class="product-info"><h3>Little horse</h3></div>
   <button type="button" class="btn btn-small" data-pick="sticker/cute-farm-05">Add to pack</button>
+  <a class="mk-link" href="make.html?type=sticker&amp;design=cute-farm-05">Put your words on it</a>
 </li>
 <li class="product paper paper-sticker" data-theme="cute" data-base="sticker/cute-plant-05" data-search="potted lavender cute plant 05" hidden>
   <button type="button" class="paper-art" data-paper-view="sticker/cute-plant-05" aria-label="See it larger"><img src="assets/art/_paper/sticker/cute-plant-05.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
   <div class="product-info"><h3>Potted lavender</h3></div>
   <button type="button" class="btn btn-small" data-pick="sticker/cute-plant-05">Add to pack</button>
+  <a class="mk-link" href="make.html?type=sticker&amp;design=cute-plant-05">Put your words on it</a>
 </li>
 <li class="product paper paper-sticker" data-theme="cute" data-base="sticker/cute-frog-05" data-search="frog with a flower crown cute frog 05" hidden>
   <button type="button" class="paper-art" data-paper-view="sticker/cute-frog-05" aria-label="See it larger"><img src="assets/art/_paper/sticker/cute-frog-05.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
   <div class="product-info"><h3>Frog with a flower crown</h3></div>
   <button type="button" class="btn btn-small" data-pick="sticker/cute-frog-05">Add to pack</button>
+  <a class="mk-link" href="make.html?type=sticker&amp;design=cute-frog-05">Put your words on it</a>
 </li>
 <li class="product paper paper-sticker" data-theme="cute" data-base="sticker/cute-magic-05" data-search="unicorn cute magic 05" hidden>
   <button type="button" class="paper-art" data-paper-view="sticker/cute-magic-05" aria-label="See it larger"><img src="assets/art/_paper/sticker/cute-magic-05.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
   <div class="product-info"><h3>Unicorn</h3></div>
   <button type="button" class="btn btn-small" data-pick="sticker/cute-magic-05">Add to pack</button>
+  <a class="mk-link" href="make.html?type=sticker&amp;design=cute-magic-05">Put your words on it</a>
 </li>
 <li class="product paper paper-sticker" data-theme="cute" data-base="sticker/cute-faith-05" data-search="candlelight cute faith 05" hidden>
   <button type="button" class="paper-art" data-paper-view="sticker/cute-faith-05" aria-label="See it larger"><img src="assets/art/_paper/sticker/cute-faith-05.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
   <div class="product-info"><h3>Candlelight</h3></div>
   <button type="button" class="btn btn-small" data-pick="sticker/cute-faith-05">Add to pack</button>
+  <a class="mk-link" href="make.html?type=sticker&amp;design=cute-faith-05">Put your words on it</a>
 </li>
 <li class="product paper paper-sticker" data-theme="cute" data-base="sticker/cute-love-06" data-search="cats in love cute love 06" hidden>
   <button type="button" class="paper-art" data-paper-view="sticker/cute-love-06" aria-label="See it larger"><img src="assets/art/_paper/sticker/cute-love-06.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
   <div class="product-info"><h3>Cats in love</h3></div>
   <button type="button" class="btn btn-small" data-pick="sticker/cute-love-06">Add to pack</button>
+  <a class="mk-link" href="make.html?type=sticker&amp;design=cute-love-06">Put your words on it</a>
 </li>
 <li class="product paper paper-sticker" data-theme="cute" data-base="sticker/cute-dino-06" data-search="backpack ankylosaurus cute dino 06" hidden>
   <button type="button" class="paper-art" data-paper-view="sticker/cute-dino-06" aria-label="See it larger"><img src="assets/art/_paper/sticker/cute-dino-06.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
   <div class="product-info"><h3>Backpack ankylosaurus</h3></div>
   <button type="button" class="btn btn-small" data-pick="sticker/cute-dino-06">Add to pack</button>
+  <a class="mk-link" href="make.html?type=sticker&amp;design=cute-dino-06">Put your words on it</a>
 </li>
 <li class="product paper paper-sticker" data-theme="places" data-base="sticker/places/las-vegas-poster" data-search="las vegas las vegas las vegas las vegas las vegas las vegas 拉斯维加斯 라스베이거스 лас-вегас لاس فيغاس places las vegas poster" hidden>
   <button type="button" class="paper-art" data-paper-view="sticker/places/las-vegas-poster" aria-label="See it larger"><img src="assets/art/places/las-vegas-poster.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
@@ -2165,6 +2267,12 @@
   <div class="product-info"><h3 translate="no">Bœuf Bourguignon</h3></div>
   <button type="button" class="btn btn-small" data-pick="sticker/saveurs-de-france/buf-bourguignon-painted">Add to pack</button>
 </li>
+<li class="product paper paper-sticker" data-theme="saints" data-base="sticker/saint-joseph" data-search="saint joseph são josé san josé saint joseph san jose thánh giuse 圣若瑟 성 요셉 святой иосиф القديس يوسف saint joseph" hidden>
+  <button type="button" class="paper-art" data-paper-view="sticker/saint-joseph" aria-label="See it larger"><img src="assets/art/_paper/sticker/saint-joseph.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
+  <div class="product-info"><h3 translate="no">Saint Joseph</h3></div>
+  <button type="button" class="btn btn-small" data-pick="sticker/saint-joseph">Add to pack</button>
+  <a class="mk-link" href="make.html?type=sticker&amp;design=saint-joseph">Put your words on it</a>
+</li>
 <li class="product paper paper-sticker" data-theme="faith" data-base="sticker/faith-christian/i-can-do-all-things" data-search="i can do all things tudo posso todo lo puedo je puis tout magagawa ko ang lahat tôi làm được mọi sự 凡事都能做 모든 것을 할 수 있느니라 всё могу أستطيع كل شيء faith christian i can do all things" hidden>
   <button type="button" class="paper-art" data-paper-view="sticker/faith-christian/i-can-do-all-things" aria-label="See it larger"><img src="assets/art/faith-christian/i-can-do-all-things.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
   <div class="product-info"><h3 translate="no">I can do all things</h3></div>
@@ -2219,61 +2327,73 @@
   <button type="button" class="paper-art" data-paper-view="sticker/cute-cat-06" aria-label="See it larger"><img src="assets/art/_paper/sticker/cute-cat-06.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
   <div class="product-info"><h3>Yarn cat</h3></div>
   <button type="button" class="btn btn-small" data-pick="sticker/cute-cat-06">Add to pack</button>
+  <a class="mk-link" href="make.html?type=sticker&amp;design=cute-cat-06">Put your words on it</a>
 </li>
 <li class="product paper paper-sticker" data-theme="cute" data-base="sticker/cute-dog-06" data-search="german shepherd cute dog 06" hidden>
   <button type="button" class="paper-art" data-paper-view="sticker/cute-dog-06" aria-label="See it larger"><img src="assets/art/_paper/sticker/cute-dog-06.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
   <div class="product-info"><h3>German shepherd</h3></div>
   <button type="button" class="btn btn-small" data-pick="sticker/cute-dog-06">Add to pack</button>
+  <a class="mk-link" href="make.html?type=sticker&amp;design=cute-dog-06">Put your words on it</a>
 </li>
 <li class="product paper paper-sticker" data-theme="cute" data-base="sticker/cute-book-06" data-search="reading mouse cute book 06" hidden>
   <button type="button" class="paper-art" data-paper-view="sticker/cute-book-06" aria-label="See it larger"><img src="assets/art/_paper/sticker/cute-book-06.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
   <div class="product-info"><h3>Reading mouse</h3></div>
   <button type="button" class="btn btn-small" data-pick="sticker/cute-book-06">Add to pack</button>
+  <a class="mk-link" href="make.html?type=sticker&amp;design=cute-book-06">Put your words on it</a>
 </li>
 <li class="product paper paper-sticker" data-theme="cute" data-base="sticker/cute-cafe-06" data-search="happy cookie cute cafe 06" hidden>
   <button type="button" class="paper-art" data-paper-view="sticker/cute-cafe-06" aria-label="See it larger"><img src="assets/art/_paper/sticker/cute-cafe-06.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
   <div class="product-info"><h3>Happy cookie</h3></div>
   <button type="button" class="btn btn-small" data-pick="sticker/cute-cafe-06">Add to pack</button>
+  <a class="mk-link" href="make.html?type=sticker&amp;design=cute-cafe-06">Put your words on it</a>
 </li>
 <li class="product paper paper-sticker" data-theme="cute" data-base="sticker/cute-forest-06" data-search="little raccoon cute forest 06" hidden>
   <button type="button" class="paper-art" data-paper-view="sticker/cute-forest-06" aria-label="See it larger"><img src="assets/art/_paper/sticker/cute-forest-06.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
   <div class="product-info"><h3>Little raccoon</h3></div>
   <button type="button" class="btn btn-small" data-pick="sticker/cute-forest-06">Add to pack</button>
+  <a class="mk-link" href="make.html?type=sticker&amp;design=cute-forest-06">Put your words on it</a>
 </li>
 <li class="product paper paper-sticker" data-theme="cute" data-base="sticker/cute-sea-06" data-search="otter with a shell cute sea 06" hidden>
   <button type="button" class="paper-art" data-paper-view="sticker/cute-sea-06" aria-label="See it larger"><img src="assets/art/_paper/sticker/cute-sea-06.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
   <div class="product-info"><h3>Otter with a shell</h3></div>
   <button type="button" class="btn btn-small" data-pick="sticker/cute-sea-06">Add to pack</button>
+  <a class="mk-link" href="make.html?type=sticker&amp;design=cute-sea-06">Put your words on it</a>
 </li>
 <li class="product paper paper-sticker" data-theme="cute" data-base="sticker/cute-space-06" data-search="frog in a flying saucer cute space 06" hidden>
   <button type="button" class="paper-art" data-paper-view="sticker/cute-space-06" aria-label="See it larger"><img src="assets/art/_paper/sticker/cute-space-06.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
   <div class="product-info"><h3>Frog in a flying saucer</h3></div>
   <button type="button" class="btn btn-small" data-pick="sticker/cute-space-06">Add to pack</button>
+  <a class="mk-link" href="make.html?type=sticker&amp;design=cute-space-06">Put your words on it</a>
 </li>
 <li class="product paper paper-sticker" data-theme="cute" data-base="sticker/cute-farm-06" data-search="white duck cute farm 06" hidden>
   <button type="button" class="paper-art" data-paper-view="sticker/cute-farm-06" aria-label="See it larger"><img src="assets/art/_paper/sticker/cute-farm-06.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
   <div class="product-info"><h3>White duck</h3></div>
   <button type="button" class="btn btn-small" data-pick="sticker/cute-farm-06">Add to pack</button>
+  <a class="mk-link" href="make.html?type=sticker&amp;design=cute-farm-06">Put your words on it</a>
 </li>
 <li class="product paper paper-sticker" data-theme="cute" data-base="sticker/cute-plant-06" data-search="potted sunflower cute plant 06" hidden>
   <button type="button" class="paper-art" data-paper-view="sticker/cute-plant-06" aria-label="See it larger"><img src="assets/art/_paper/sticker/cute-plant-06.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
   <div class="product-info"><h3>Potted sunflower</h3></div>
   <button type="button" class="btn btn-small" data-pick="sticker/cute-plant-06">Add to pack</button>
+  <a class="mk-link" href="make.html?type=sticker&amp;design=cute-plant-06">Put your words on it</a>
 </li>
 <li class="product paper paper-sticker" data-theme="cute" data-base="sticker/cute-frog-06" data-search="little tadpoles cute frog 06" hidden>
   <button type="button" class="paper-art" data-paper-view="sticker/cute-frog-06" aria-label="See it larger"><img src="assets/art/_paper/sticker/cute-frog-06.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
   <div class="product-info"><h3>Little tadpoles</h3></div>
   <button type="button" class="btn btn-small" data-pick="sticker/cute-frog-06">Add to pack</button>
+  <a class="mk-link" href="make.html?type=sticker&amp;design=cute-frog-06">Put your words on it</a>
 </li>
 <li class="product paper paper-sticker" data-theme="cute" data-base="sticker/cute-magic-06" data-search="spell book cute magic 06" hidden>
   <button type="button" class="paper-art" data-paper-view="sticker/cute-magic-06" aria-label="See it larger"><img src="assets/art/_paper/sticker/cute-magic-06.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
   <div class="product-info"><h3>Spell book</h3></div>
   <button type="button" class="btn btn-small" data-pick="sticker/cute-magic-06">Add to pack</button>
+  <a class="mk-link" href="make.html?type=sticker&amp;design=cute-magic-06">Put your words on it</a>
 </li>
 <li class="product paper paper-sticker" data-theme="cute" data-base="sticker/cute-faith-06" data-search="little church cute faith 06" hidden>
   <button type="button" class="paper-art" data-paper-view="sticker/cute-faith-06" aria-label="See it larger"><img src="assets/art/_paper/sticker/cute-faith-06.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
   <div class="product-info"><h3>Little church</h3></div>
   <button type="button" class="btn btn-small" data-pick="sticker/cute-faith-06">Add to pack</button>
+  <a class="mk-link" href="make.html?type=sticker&amp;design=cute-faith-06">Put your words on it</a>
 </li>
 <li class="product paper paper-sticker" data-theme="places" data-base="sticker/places/chicago-poster" data-search="chicago chicago chicago chicago chicago chicago 芝加哥 시카고 чикаго شيكاغو places chicago poster" hidden>
   <button type="button" class="paper-art" data-paper-view="sticker/places/chicago-poster" aria-label="See it larger"><img src="assets/art/places/chicago-poster.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
@@ -2505,6 +2625,12 @@
   <div class="product-info"><h3 translate="no">Coq au Vin</h3></div>
   <button type="button" class="btn btn-small" data-pick="sticker/saveurs-de-france/coq-au-vin-painted">Add to pack</button>
 </li>
+<li class="product paper paper-sticker" data-theme="saints" data-base="sticker/saint-benedict" data-search="saint benedict são bento san benito saint benoît san benito thánh biển đức 圣本笃 성 베네딕토 святой бенедикт القديس بندكتس saint benedict" hidden>
+  <button type="button" class="paper-art" data-paper-view="sticker/saint-benedict" aria-label="See it larger"><img src="assets/art/_paper/sticker/saint-benedict.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
+  <div class="product-info"><h3 translate="no">Saint Benedict</h3></div>
+  <button type="button" class="btn btn-small" data-pick="sticker/saint-benedict">Add to pack</button>
+  <a class="mk-link" href="make.html?type=sticker&amp;design=saint-benedict">Put your words on it</a>
+</li>
 <li class="product paper paper-sticker" data-theme="faith" data-base="sticker/faith-christian/be-still-and-know" data-search="be still aquietai-vos estad quietos arrêtez, et sachez magsitigil kayo hãy yên lặng 你们要休息 가만히 있어 остановитесь كفّوا faith christian be still and know" hidden>
   <button type="button" class="paper-art" data-paper-view="sticker/faith-christian/be-still-and-know" aria-label="See it larger"><img src="assets/art/faith-christian/be-still-and-know.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
   <div class="product-info"><h3 translate="no">Be still</h3></div>
@@ -2559,61 +2685,73 @@
   <button type="button" class="paper-art" data-paper-view="sticker/cute-love-07" aria-label="See it larger"><img src="assets/art/_paper/sticker/cute-love-07.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
   <div class="product-info"><h3>Heart full of chocolates</h3></div>
   <button type="button" class="btn btn-small" data-pick="sticker/cute-love-07">Add to pack</button>
+  <a class="mk-link" href="make.html?type=sticker&amp;design=cute-love-07">Put your words on it</a>
 </li>
 <li class="product paper paper-sticker" data-theme="cute" data-base="sticker/cute-dino-07" data-search="sleepy dino cute dino 07" hidden>
   <button type="button" class="paper-art" data-paper-view="sticker/cute-dino-07" aria-label="See it larger"><img src="assets/art/_paper/sticker/cute-dino-07.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
   <div class="product-info"><h3>Sleepy dino</h3></div>
   <button type="button" class="btn btn-small" data-pick="sticker/cute-dino-07">Add to pack</button>
+  <a class="mk-link" href="make.html?type=sticker&amp;design=cute-dino-07">Put your words on it</a>
 </li>
 <li class="product paper paper-sticker" data-theme="cute" data-base="sticker/cute-cat-07" data-search="donut cat cute cat 07" hidden>
   <button type="button" class="paper-art" data-paper-view="sticker/cute-cat-07" aria-label="See it larger"><img src="assets/art/_paper/sticker/cute-cat-07.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
   <div class="product-info"><h3>Donut cat</h3></div>
   <button type="button" class="btn btn-small" data-pick="sticker/cute-cat-07">Add to pack</button>
+  <a class="mk-link" href="make.html?type=sticker&amp;design=cute-cat-07">Put your words on it</a>
 </li>
 <li class="product paper paper-sticker" data-theme="cute" data-base="sticker/cute-dog-07" data-search="corgi cute dog 07" hidden>
   <button type="button" class="paper-art" data-paper-view="sticker/cute-dog-07" aria-label="See it larger"><img src="assets/art/_paper/sticker/cute-dog-07.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
   <div class="product-info"><h3>Corgi</h3></div>
   <button type="button" class="btn btn-small" data-pick="sticker/cute-dog-07">Add to pack</button>
+  <a class="mk-link" href="make.html?type=sticker&amp;design=cute-dog-07">Put your words on it</a>
 </li>
 <li class="product paper paper-sticker" data-theme="cute" data-base="sticker/cute-book-07" data-search="book with a bow cute book 07" hidden>
   <button type="button" class="paper-art" data-paper-view="sticker/cute-book-07" aria-label="See it larger"><img src="assets/art/_paper/sticker/cute-book-07.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
   <div class="product-info"><h3>Book with a bow</h3></div>
   <button type="button" class="btn btn-small" data-pick="sticker/cute-book-07">Add to pack</button>
+  <a class="mk-link" href="make.html?type=sticker&amp;design=cute-book-07">Put your words on it</a>
 </li>
 <li class="product paper paper-sticker" data-theme="cute" data-base="sticker/cute-cafe-07" data-search="happy cheese bread cute cafe 07" hidden>
   <button type="button" class="paper-art" data-paper-view="sticker/cute-cafe-07" aria-label="See it larger"><img src="assets/art/_paper/sticker/cute-cafe-07.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
   <div class="product-info"><h3>Happy cheese bread</h3></div>
   <button type="button" class="btn btn-small" data-pick="sticker/cute-cafe-07">Add to pack</button>
+  <a class="mk-link" href="make.html?type=sticker&amp;design=cute-cafe-07">Put your words on it</a>
 </li>
 <li class="product paper paper-sticker" data-theme="cute" data-base="sticker/cute-forest-07" data-search="happy mushroom cute forest 07" hidden>
   <button type="button" class="paper-art" data-paper-view="sticker/cute-forest-07" aria-label="See it larger"><img src="assets/art/_paper/sticker/cute-forest-07.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
   <div class="product-info"><h3>Happy mushroom</h3></div>
   <button type="button" class="btn btn-small" data-pick="sticker/cute-forest-07">Add to pack</button>
+  <a class="mk-link" href="make.html?type=sticker&amp;design=cute-forest-07">Put your words on it</a>
 </li>
 <li class="product paper paper-sticker" data-theme="cute" data-base="sticker/cute-sea-07" data-search="happy crab cute sea 07" hidden>
   <button type="button" class="paper-art" data-paper-view="sticker/cute-sea-07" aria-label="See it larger"><img src="assets/art/_paper/sticker/cute-sea-07.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
   <div class="product-info"><h3>Happy crab</h3></div>
   <button type="button" class="btn btn-small" data-pick="sticker/cute-sea-07">Add to pack</button>
+  <a class="mk-link" href="make.html?type=sticker&amp;design=cute-sea-07">Put your words on it</a>
 </li>
 <li class="product paper paper-sticker" data-theme="cute" data-base="sticker/cute-space-07" data-search="little robot cute space 07" hidden>
   <button type="button" class="paper-art" data-paper-view="sticker/cute-space-07" aria-label="See it larger"><img src="assets/art/_paper/sticker/cute-space-07.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
   <div class="product-info"><h3>Little robot</h3></div>
   <button type="button" class="btn btn-small" data-pick="sticker/cute-space-07">Add to pack</button>
+  <a class="mk-link" href="make.html?type=sticker&amp;design=cute-space-07">Put your words on it</a>
 </li>
 <li class="product paper paper-sticker" data-theme="cute" data-base="sticker/cute-farm-07" data-search="baby goat cute farm 07" hidden>
   <button type="button" class="paper-art" data-paper-view="sticker/cute-farm-07" aria-label="See it larger"><img src="assets/art/_paper/sticker/cute-farm-07.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
   <div class="product-info"><h3>Baby goat</h3></div>
   <button type="button" class="btn btn-small" data-pick="sticker/cute-farm-07">Add to pack</button>
+  <a class="mk-link" href="make.html?type=sticker&amp;design=cute-farm-07">Put your words on it</a>
 </li>
 <li class="product paper paper-sticker" data-theme="cute" data-base="sticker/cute-plant-07" data-search="hanging pothos cute plant 07" hidden>
   <button type="button" class="paper-art" data-paper-view="sticker/cute-plant-07" aria-label="See it larger"><img src="assets/art/_paper/sticker/cute-plant-07.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
   <div class="product-info"><h3>Hanging pothos</h3></div>
   <button type="button" class="btn btn-small" data-pick="sticker/cute-plant-07">Add to pack</button>
+  <a class="mk-link" href="make.html?type=sticker&amp;design=cute-plant-07">Put your words on it</a>
 </li>
 <li class="product paper paper-sticker" data-theme="cute" data-base="sticker/cute-frog-07" data-search="reading frog cute frog 07" hidden>
   <button type="button" class="paper-art" data-paper-view="sticker/cute-frog-07" aria-label="See it larger"><img src="assets/art/_paper/sticker/cute-frog-07.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
   <div class="product-info"><h3>Reading frog</h3></div>
   <button type="button" class="btn btn-small" data-pick="sticker/cute-frog-07">Add to pack</button>
+  <a class="mk-link" href="make.html?type=sticker&amp;design=cute-frog-07">Put your words on it</a>
 </li>
 <li class="product paper paper-sticker" data-theme="places" data-base="sticker/places/grand-canyon-poster" data-search="grand canyon grand canyon gran cañón grand canyon grand canyon grand canyon 大峡谷 그랜드캐니언 гранд-каньон الأخدود العظيم places grand canyon poster" hidden>
   <button type="button" class="paper-art" data-paper-view="sticker/places/grand-canyon-poster" aria-label="See it larger"><img src="assets/art/places/grand-canyon-poster.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
@@ -2845,6 +2983,12 @@
   <div class="product-info"><h3 translate="no">Bouillabaisse</h3></div>
   <button type="button" class="btn btn-small" data-pick="sticker/saveurs-de-france/bouillabaisse-painted">Add to pack</button>
 </li>
+<li class="product paper paper-sticker" data-theme="saints" data-base="sticker/saint-rita" data-search="saint rita santa rita santa rita sainte rita santa rita thánh rita 圣丽达 성녀 리타 святая рита القديسة ريتا saint rita" hidden>
+  <button type="button" class="paper-art" data-paper-view="sticker/saint-rita" aria-label="See it larger"><img src="assets/art/_paper/sticker/saint-rita.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
+  <div class="product-info"><h3 translate="no">Saint Rita</h3></div>
+  <button type="button" class="btn btn-small" data-pick="sticker/saint-rita">Add to pack</button>
+  <a class="mk-link" href="make.html?type=sticker&amp;design=saint-rita">Put your words on it</a>
+</li>
 <li class="product paper paper-sticker" data-theme="faith" data-base="sticker/faith-christian/as-for-me-and-my-house" data-search="as for me and my house eu e a minha casa yo y mi casa moi et ma maison ako at ang aking sangbahayan ta và nhà ta 至于我和我家 오직 나와 내 집은 я и дом мой أما أنا وبيتي faith christian as for me and my house" hidden>
   <button type="button" class="paper-art" data-paper-view="sticker/faith-christian/as-for-me-and-my-house" aria-label="See it larger"><img src="assets/art/faith-christian/as-for-me-and-my-house.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
   <div class="product-info"><h3 translate="no">As for me and my house</h3></div>
@@ -2899,61 +3043,73 @@
   <button type="button" class="paper-art" data-paper-view="sticker/cute-magic-07" aria-label="See it larger"><img src="assets/art/_paper/sticker/cute-magic-07.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
   <div class="product-info"><h3>Mermaid</h3></div>
   <button type="button" class="btn btn-small" data-pick="sticker/cute-magic-07">Add to pack</button>
+  <a class="mk-link" href="make.html?type=sticker&amp;design=cute-magic-07">Put your words on it</a>
 </li>
 <li class="product paper paper-sticker" data-theme="cute" data-base="sticker/cute-faith-07" data-search="cross with a flower cute faith 07" hidden>
   <button type="button" class="paper-art" data-paper-view="sticker/cute-faith-07" aria-label="See it larger"><img src="assets/art/_paper/sticker/cute-faith-07.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
   <div class="product-info"><h3>Cross with a flower</h3></div>
   <button type="button" class="btn btn-small" data-pick="sticker/cute-faith-07">Add to pack</button>
+  <a class="mk-link" href="make.html?type=sticker&amp;design=cute-faith-07">Put your words on it</a>
 </li>
 <li class="product paper paper-sticker" data-theme="cute" data-base="sticker/cute-love-08" data-search="happy tulips cute love 08" hidden>
   <button type="button" class="paper-art" data-paper-view="sticker/cute-love-08" aria-label="See it larger"><img src="assets/art/_paper/sticker/cute-love-08.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
   <div class="product-info"><h3>Happy tulips</h3></div>
   <button type="button" class="btn btn-small" data-pick="sticker/cute-love-08">Add to pack</button>
+  <a class="mk-link" href="make.html?type=sticker&amp;design=cute-love-08">Put your words on it</a>
 </li>
 <li class="product paper paper-sticker" data-theme="cute" data-base="sticker/cute-dino-08" data-search="ukulele dino cute dino 08" hidden>
   <button type="button" class="paper-art" data-paper-view="sticker/cute-dino-08" aria-label="See it larger"><img src="assets/art/_paper/sticker/cute-dino-08.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
   <div class="product-info"><h3>Ukulele dino</h3></div>
   <button type="button" class="btn btn-small" data-pick="sticker/cute-dino-08">Add to pack</button>
+  <a class="mk-link" href="make.html?type=sticker&amp;design=cute-dino-08">Put your words on it</a>
 </li>
 <li class="product paper paper-sticker" data-theme="cute" data-base="sticker/cute-cat-08" data-search="music cat cute cat 08" hidden>
   <button type="button" class="paper-art" data-paper-view="sticker/cute-cat-08" aria-label="See it larger"><img src="assets/art/_paper/sticker/cute-cat-08.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
   <div class="product-info"><h3>Music cat</h3></div>
   <button type="button" class="btn btn-small" data-pick="sticker/cute-cat-08">Add to pack</button>
+  <a class="mk-link" href="make.html?type=sticker&amp;design=cute-cat-08">Put your words on it</a>
 </li>
 <li class="product paper paper-sticker" data-theme="cute" data-base="sticker/cute-dog-08" data-search="dalmatian cute dog 08" hidden>
   <button type="button" class="paper-art" data-paper-view="sticker/cute-dog-08" aria-label="See it larger"><img src="assets/art/_paper/sticker/cute-dog-08.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
   <div class="product-info"><h3>Dalmatian</h3></div>
   <button type="button" class="btn btn-small" data-pick="sticker/cute-dog-08">Add to pack</button>
+  <a class="mk-link" href="make.html?type=sticker&amp;design=cute-dog-08">Put your words on it</a>
 </li>
 <li class="product paper paper-sticker" data-theme="cute" data-base="sticker/cute-book-08" data-search="reading fox cute book 08" hidden>
   <button type="button" class="paper-art" data-paper-view="sticker/cute-book-08" aria-label="See it larger"><img src="assets/art/_paper/sticker/cute-book-08.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
   <div class="product-info"><h3>Reading fox</h3></div>
   <button type="button" class="btn btn-small" data-pick="sticker/cute-book-08">Add to pack</button>
+  <a class="mk-link" href="make.html?type=sticker&amp;design=cute-book-08">Put your words on it</a>
 </li>
 <li class="product paper paper-sticker" data-theme="cute" data-base="sticker/cute-cafe-08" data-search="happy cupcake cute cafe 08" hidden>
   <button type="button" class="paper-art" data-paper-view="sticker/cute-cafe-08" aria-label="See it larger"><img src="assets/art/_paper/sticker/cute-cafe-08.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
   <div class="product-info"><h3>Happy cupcake</h3></div>
   <button type="button" class="btn btn-small" data-pick="sticker/cute-cafe-08">Add to pack</button>
+  <a class="mk-link" href="make.html?type=sticker&amp;design=cute-cafe-08">Put your words on it</a>
 </li>
 <li class="product paper paper-sticker" data-theme="cute" data-base="sticker/cute-forest-08" data-search="squirrel with an acorn cute forest 08" hidden>
   <button type="button" class="paper-art" data-paper-view="sticker/cute-forest-08" aria-label="See it larger"><img src="assets/art/_paper/sticker/cute-forest-08.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
   <div class="product-info"><h3>Squirrel with an acorn</h3></div>
   <button type="button" class="btn btn-small" data-pick="sticker/cute-forest-08">Add to pack</button>
+  <a class="mk-link" href="make.html?type=sticker&amp;design=cute-forest-08">Put your words on it</a>
 </li>
 <li class="product paper paper-sticker" data-theme="cute" data-base="sticker/cute-sea-08" data-search="starfish cute sea 08" hidden>
   <button type="button" class="paper-art" data-paper-view="sticker/cute-sea-08" aria-label="See it larger"><img src="assets/art/_paper/sticker/cute-sea-08.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
   <div class="product-info"><h3>Starfish</h3></div>
   <button type="button" class="btn btn-small" data-pick="sticker/cute-sea-08">Add to pack</button>
+  <a class="mk-link" href="make.html?type=sticker&amp;design=cute-sea-08">Put your words on it</a>
 </li>
 <li class="product paper paper-sticker" data-theme="cute" data-base="sticker/cute-space-08" data-search="happy earth cute space 08" hidden>
   <button type="button" class="paper-art" data-paper-view="sticker/cute-space-08" aria-label="See it larger"><img src="assets/art/_paper/sticker/cute-space-08.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
   <div class="product-info"><h3>Happy Earth</h3></div>
   <button type="button" class="btn btn-small" data-pick="sticker/cute-space-08">Add to pack</button>
+  <a class="mk-link" href="make.html?type=sticker&amp;design=cute-space-08">Put your words on it</a>
 </li>
 <li class="product paper paper-sticker" data-theme="cute" data-base="sticker/cute-farm-08" data-search="little chick cute farm 08" hidden>
   <button type="button" class="paper-art" data-paper-view="sticker/cute-farm-08" aria-label="See it larger"><img src="assets/art/_paper/sticker/cute-farm-08.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
   <div class="product-info"><h3>Little chick</h3></div>
   <button type="button" class="btn btn-small" data-pick="sticker/cute-farm-08">Add to pack</button>
+  <a class="mk-link" href="make.html?type=sticker&amp;design=cute-farm-08">Put your words on it</a>
 </li>
 <li class="product paper paper-sticker" data-theme="places" data-base="sticker/places/washington-dc-poster" data-search="washington, dc washington, dc washington d. c. washington washington, dc washington, dc 华盛顿 워싱턴 d.c. вашингтон واشنطن places washington dc poster" hidden>
   <button type="button" class="paper-art" data-paper-view="sticker/places/washington-dc-poster" aria-label="See it larger"><img src="assets/art/places/washington-dc-poster.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
@@ -3185,6 +3341,12 @@
   <div class="product-info"><h3 translate="no">Soupe à l&#x27;Oignon</h3></div>
   <button type="button" class="btn btn-small" data-pick="sticker/saveurs-de-france/soupe-a-loignon-painted">Add to pack</button>
 </li>
+<li class="product paper paper-sticker" data-theme="saints" data-base="sticker/saint-jude" data-search="saint jude thaddeus são judas tadeu san judas tadeo saint jude thaddée san judas tadeo thánh giuđa tađêô 圣犹达·达陡 성 유다 타대오 святой иуда фаддей القديس يهوذا تداوس saint jude" hidden>
+  <button type="button" class="paper-art" data-paper-view="sticker/saint-jude" aria-label="See it larger"><img src="assets/art/_paper/sticker/saint-jude.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
+  <div class="product-info"><h3 translate="no">Saint Jude Thaddeus</h3></div>
+  <button type="button" class="btn btn-small" data-pick="sticker/saint-jude">Add to pack</button>
+  <a class="mk-link" href="make.html?type=sticker&amp;design=saint-jude">Put your words on it</a>
+</li>
 <li class="product paper paper-sticker" data-theme="faith" data-base="sticker/faith-christian/this-is-the-day" data-search="this is the day este é o dia este es el día c&#x27;est ici la journée ito ang araw nầy là ngày 这是耶和华所定的日子 이 날은 сей день هذا هو اليوم faith christian this is the day" hidden>
   <button type="button" class="paper-art" data-paper-view="sticker/faith-christian/this-is-the-day" aria-label="See it larger"><img src="assets/art/faith-christian/this-is-the-day.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
   <div class="product-info"><h3 translate="no">This is the day</h3></div>
@@ -3239,61 +3401,73 @@
   <button type="button" class="paper-art" data-paper-view="sticker/cute-plant-08" aria-label="See it larger"><img src="assets/art/_paper/sticker/cute-plant-08.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
   <div class="product-info"><h3>Peace lily</h3></div>
   <button type="button" class="btn btn-small" data-pick="sticker/cute-plant-08">Add to pack</button>
+  <a class="mk-link" href="make.html?type=sticker&amp;design=cute-plant-08">Put your words on it</a>
 </li>
 <li class="product paper paper-sticker" data-theme="cute" data-base="sticker/cute-frog-08" data-search="frog in a teacup cute frog 08" hidden>
   <button type="button" class="paper-art" data-paper-view="sticker/cute-frog-08" aria-label="See it larger"><img src="assets/art/_paper/sticker/cute-frog-08.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
   <div class="product-info"><h3>Frog in a teacup</h3></div>
   <button type="button" class="btn btn-small" data-pick="sticker/cute-frog-08">Add to pack</button>
+  <a class="mk-link" href="make.html?type=sticker&amp;design=cute-frog-08">Put your words on it</a>
 </li>
 <li class="product paper paper-sticker" data-theme="cute" data-base="sticker/cute-magic-08" data-search="crystal tower cute magic 08" hidden>
   <button type="button" class="paper-art" data-paper-view="sticker/cute-magic-08" aria-label="See it larger"><img src="assets/art/_paper/sticker/cute-magic-08.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
   <div class="product-info"><h3>Crystal tower</h3></div>
   <button type="button" class="btn btn-small" data-pick="sticker/cute-magic-08">Add to pack</button>
+  <a class="mk-link" href="make.html?type=sticker&amp;design=cute-magic-08">Put your words on it</a>
 </li>
 <li class="product paper paper-sticker" data-theme="cute" data-base="sticker/cute-faith-08" data-search="praying hands cute faith 08" hidden>
   <button type="button" class="paper-art" data-paper-view="sticker/cute-faith-08" aria-label="See it larger"><img src="assets/art/_paper/sticker/cute-faith-08.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
   <div class="product-info"><h3>Praying hands</h3></div>
   <button type="button" class="btn btn-small" data-pick="sticker/cute-faith-08">Add to pack</button>
+  <a class="mk-link" href="make.html?type=sticker&amp;design=cute-faith-08">Put your words on it</a>
 </li>
 <li class="product paper paper-sticker" data-theme="cute" data-base="sticker/cute-love-09" data-search="mushrooms in love cute love 09" hidden>
   <button type="button" class="paper-art" data-paper-view="sticker/cute-love-09" aria-label="See it larger"><img src="assets/art/_paper/sticker/cute-love-09.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
   <div class="product-info"><h3>Mushrooms in love</h3></div>
   <button type="button" class="btn btn-small" data-pick="sticker/cute-love-09">Add to pack</button>
+  <a class="mk-link" href="make.html?type=sticker&amp;design=cute-love-09">Put your words on it</a>
 </li>
 <li class="product paper paper-sticker" data-theme="cute" data-base="sticker/cute-dino-09" data-search="photographer t-rex cute dino 09" hidden>
   <button type="button" class="paper-art" data-paper-view="sticker/cute-dino-09" aria-label="See it larger"><img src="assets/art/_paper/sticker/cute-dino-09.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
   <div class="product-info"><h3>Photographer T-Rex</h3></div>
   <button type="button" class="btn btn-small" data-pick="sticker/cute-dino-09">Add to pack</button>
+  <a class="mk-link" href="make.html?type=sticker&amp;design=cute-dino-09">Put your words on it</a>
 </li>
 <li class="product paper paper-sticker" data-theme="cute" data-base="sticker/cute-cat-09" data-search="chef cat cute cat 09" hidden>
   <button type="button" class="paper-art" data-paper-view="sticker/cute-cat-09" aria-label="See it larger"><img src="assets/art/_paper/sticker/cute-cat-09.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
   <div class="product-info"><h3>Chef cat</h3></div>
   <button type="button" class="btn btn-small" data-pick="sticker/cute-cat-09">Add to pack</button>
+  <a class="mk-link" href="make.html?type=sticker&amp;design=cute-cat-09">Put your words on it</a>
 </li>
 <li class="product paper paper-sticker" data-theme="cute" data-base="sticker/cute-dog-09" data-search="husky cute dog 09" hidden>
   <button type="button" class="paper-art" data-paper-view="sticker/cute-dog-09" aria-label="See it larger"><img src="assets/art/_paper/sticker/cute-dog-09.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
   <div class="product-info"><h3>Husky</h3></div>
   <button type="button" class="btn btn-small" data-pick="sticker/cute-dog-09">Add to pack</button>
+  <a class="mk-link" href="make.html?type=sticker&amp;design=cute-dog-09">Put your words on it</a>
 </li>
 <li class="product paper paper-sticker" data-theme="cute" data-base="sticker/cute-book-09" data-search="reading lamp cute book 09" hidden>
   <button type="button" class="paper-art" data-paper-view="sticker/cute-book-09" aria-label="See it larger"><img src="assets/art/_paper/sticker/cute-book-09.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
   <div class="product-info"><h3>Reading lamp</h3></div>
   <button type="button" class="btn btn-small" data-pick="sticker/cute-book-09">Add to pack</button>
+  <a class="mk-link" href="make.html?type=sticker&amp;design=cute-book-09">Put your words on it</a>
 </li>
 <li class="product paper paper-sticker" data-theme="cute" data-base="sticker/cute-cafe-09" data-search="happy macaron cute cafe 09" hidden>
   <button type="button" class="paper-art" data-paper-view="sticker/cute-cafe-09" aria-label="See it larger"><img src="assets/art/_paper/sticker/cute-cafe-09.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
   <div class="product-info"><h3>Happy macaron</h3></div>
   <button type="button" class="btn btn-small" data-pick="sticker/cute-cafe-09">Add to pack</button>
+  <a class="mk-link" href="make.html?type=sticker&amp;design=cute-cafe-09">Put your words on it</a>
 </li>
 <li class="product paper paper-sticker" data-theme="cute" data-base="sticker/cute-forest-09" data-search="little owl cute forest 09" hidden>
   <button type="button" class="paper-art" data-paper-view="sticker/cute-forest-09" aria-label="See it larger"><img src="assets/art/_paper/sticker/cute-forest-09.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
   <div class="product-info"><h3>Little owl</h3></div>
   <button type="button" class="btn btn-small" data-pick="sticker/cute-forest-09">Add to pack</button>
+  <a class="mk-link" href="make.html?type=sticker&amp;design=cute-forest-09">Put your words on it</a>
 </li>
 <li class="product paper paper-sticker" data-theme="cute" data-base="sticker/cute-sea-09" data-search="clownfish cute sea 09" hidden>
   <button type="button" class="paper-art" data-paper-view="sticker/cute-sea-09" aria-label="See it larger"><img src="assets/art/_paper/sticker/cute-sea-09.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
   <div class="product-info"><h3>Clownfish</h3></div>
   <button type="button" class="btn btn-small" data-pick="sticker/cute-sea-09">Add to pack</button>
+  <a class="mk-link" href="make.html?type=sticker&amp;design=cute-sea-09">Put your words on it</a>
 </li>
 <li class="product paper paper-sticker" data-theme="places" data-base="sticker/places/new-orleans-poster" data-search="new orleans nova orleans nueva orleans la nouvelle-orléans new orleans new orleans 新奥尔良 뉴올리언스 новый орлеан نيو أورلينز places new orleans poster" hidden>
   <button type="button" class="paper-art" data-paper-view="sticker/places/new-orleans-poster" aria-label="See it larger"><img src="assets/art/places/new-orleans-poster.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
@@ -3525,6 +3699,12 @@
   <div class="product-info"><h3 translate="no">Cassoulet</h3></div>
   <button type="button" class="btn btn-small" data-pick="sticker/saveurs-de-france/cassoulet-painted">Add to pack</button>
 </li>
+<li class="product paper paper-sticker" data-theme="saints" data-base="sticker/saint-therese" data-search="saint thérèse santa teresinha santa teresita sainte thérèse santa teresita thánh têrêsa 圣女小德兰 성녀 데레사 святая тереза القديسة تريزا saint therese" hidden>
+  <button type="button" class="paper-art" data-paper-view="sticker/saint-therese" aria-label="See it larger"><img src="assets/art/_paper/sticker/saint-therese.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
+  <div class="product-info"><h3 translate="no">Saint Thérèse</h3></div>
+  <button type="button" class="btn btn-small" data-pick="sticker/saint-therese">Add to pack</button>
+  <a class="mk-link" href="make.html?type=sticker&amp;design=saint-therese">Put your words on it</a>
+</li>
 <li class="product paper paper-sticker" data-theme="faith" data-base="sticker/faith-christian/love-never-fails" data-search="love never fails o amor nunca falha el amor nunca deja de ser l&#x27;amour ne périt jamais ang pag-ibig ay hindi nagkukulang tình yêu thương chẳng hề hư mất 爱是永不止息 사랑은 언제까지든지 떨어지지 아니하나 любовь никогда не перестаёт المحبة لا تسقط أبداً faith christian love never fails" hidden>
   <button type="button" class="paper-art" data-paper-view="sticker/faith-christian/love-never-fails" aria-label="See it larger"><img src="assets/art/faith-christian/love-never-fails.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
   <div class="product-info"><h3 translate="no">Love never fails</h3></div>
@@ -3579,61 +3759,73 @@
   <button type="button" class="paper-art" data-paper-view="sticker/cute-space-09" aria-label="See it larger"><img src="assets/art/_paper/sticker/cute-space-09.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
   <div class="product-info"><h3>Astronaut dog</h3></div>
   <button type="button" class="btn btn-small" data-pick="sticker/cute-space-09">Add to pack</button>
+  <a class="mk-link" href="make.html?type=sticker&amp;design=cute-space-09">Put your words on it</a>
 </li>
 <li class="product paper paper-sticker" data-theme="cute" data-base="sticker/cute-farm-09" data-search="little donkey cute farm 09" hidden>
   <button type="button" class="paper-art" data-paper-view="sticker/cute-farm-09" aria-label="See it larger"><img src="assets/art/_paper/sticker/cute-farm-09.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
   <div class="product-info"><h3>Little donkey</h3></div>
   <button type="button" class="btn btn-small" data-pick="sticker/cute-farm-09">Add to pack</button>
+  <a class="mk-link" href="make.html?type=sticker&amp;design=cute-farm-09">Put your words on it</a>
 </li>
 <li class="product paper paper-sticker" data-theme="cute" data-base="sticker/cute-plant-09" data-search="begonia cute plant 09" hidden>
   <button type="button" class="paper-art" data-paper-view="sticker/cute-plant-09" aria-label="See it larger"><img src="assets/art/_paper/sticker/cute-plant-09.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
   <div class="product-info"><h3>Begonia</h3></div>
   <button type="button" class="btn btn-small" data-pick="sticker/cute-plant-09">Add to pack</button>
+  <a class="mk-link" href="make.html?type=sticker&amp;design=cute-plant-09">Put your words on it</a>
 </li>
 <li class="product paper paper-sticker" data-theme="cute" data-base="sticker/cute-frog-09" data-search="frog with a water lily cute frog 09" hidden>
   <button type="button" class="paper-art" data-paper-view="sticker/cute-frog-09" aria-label="See it larger"><img src="assets/art/_paper/sticker/cute-frog-09.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
   <div class="product-info"><h3>Frog with a water lily</h3></div>
   <button type="button" class="btn btn-small" data-pick="sticker/cute-frog-09">Add to pack</button>
+  <a class="mk-link" href="make.html?type=sticker&amp;design=cute-frog-09">Put your words on it</a>
 </li>
 <li class="product paper paper-sticker" data-theme="cute" data-base="sticker/cute-magic-09" data-search="potion bottle cute magic 09" hidden>
   <button type="button" class="paper-art" data-paper-view="sticker/cute-magic-09" aria-label="See it larger"><img src="assets/art/_paper/sticker/cute-magic-09.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
   <div class="product-info"><h3>Potion bottle</h3></div>
   <button type="button" class="btn btn-small" data-pick="sticker/cute-magic-09">Add to pack</button>
+  <a class="mk-link" href="make.html?type=sticker&amp;design=cute-magic-09">Put your words on it</a>
 </li>
 <li class="product paper paper-sticker" data-theme="cute" data-base="sticker/cute-faith-09" data-search="heart with a star cute faith 09" hidden>
   <button type="button" class="paper-art" data-paper-view="sticker/cute-faith-09" aria-label="See it larger"><img src="assets/art/_paper/sticker/cute-faith-09.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
   <div class="product-info"><h3>Heart with a star</h3></div>
   <button type="button" class="btn btn-small" data-pick="sticker/cute-faith-09">Add to pack</button>
+  <a class="mk-link" href="make.html?type=sticker&amp;design=cute-faith-09">Put your words on it</a>
 </li>
 <li class="product paper paper-sticker" data-theme="cute" data-base="sticker/cute-love-10" data-search="tea for two cute love 10" hidden>
   <button type="button" class="paper-art" data-paper-view="sticker/cute-love-10" aria-label="See it larger"><img src="assets/art/_paper/sticker/cute-love-10.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
   <div class="product-info"><h3>Tea for two</h3></div>
   <button type="button" class="btn btn-small" data-pick="sticker/cute-love-10">Add to pack</button>
+  <a class="mk-link" href="make.html?type=sticker&amp;design=cute-love-10">Put your words on it</a>
 </li>
 <li class="product paper paper-sticker" data-theme="cute" data-base="sticker/cute-dino-10" data-search="ramen dino cute dino 10" hidden>
   <button type="button" class="paper-art" data-paper-view="sticker/cute-dino-10" aria-label="See it larger"><img src="assets/art/_paper/sticker/cute-dino-10.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
   <div class="product-info"><h3>Ramen dino</h3></div>
   <button type="button" class="btn btn-small" data-pick="sticker/cute-dino-10">Add to pack</button>
+  <a class="mk-link" href="make.html?type=sticker&amp;design=cute-dino-10">Put your words on it</a>
 </li>
 <li class="product paper paper-sticker" data-theme="cute" data-base="sticker/cute-cat-10" data-search="cat with a flower cute cat 10" hidden>
   <button type="button" class="paper-art" data-paper-view="sticker/cute-cat-10" aria-label="See it larger"><img src="assets/art/_paper/sticker/cute-cat-10.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
   <div class="product-info"><h3>Cat with a flower</h3></div>
   <button type="button" class="btn btn-small" data-pick="sticker/cute-cat-10">Add to pack</button>
+  <a class="mk-link" href="make.html?type=sticker&amp;design=cute-cat-10">Put your words on it</a>
 </li>
 <li class="product paper paper-sticker" data-theme="cute" data-base="sticker/cute-dog-10" data-search="cavalier spaniel cute dog 10" hidden>
   <button type="button" class="paper-art" data-paper-view="sticker/cute-dog-10" aria-label="See it larger"><img src="assets/art/_paper/sticker/cute-dog-10.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
   <div class="product-info"><h3>Cavalier spaniel</h3></div>
   <button type="button" class="btn btn-small" data-pick="sticker/cute-dog-10">Add to pack</button>
+  <a class="mk-link" href="make.html?type=sticker&amp;design=cute-dog-10">Put your words on it</a>
 </li>
 <li class="product paper paper-sticker" data-theme="cute" data-base="sticker/cute-book-10" data-search="bookish ghost cute book 10" hidden>
   <button type="button" class="paper-art" data-paper-view="sticker/cute-book-10" aria-label="See it larger"><img src="assets/art/_paper/sticker/cute-book-10.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
   <div class="product-info"><h3>Bookish ghost</h3></div>
   <button type="button" class="btn btn-small" data-pick="sticker/cute-book-10">Add to pack</button>
+  <a class="mk-link" href="make.html?type=sticker&amp;design=cute-book-10">Put your words on it</a>
 </li>
 <li class="product paper paper-sticker" data-theme="cute" data-base="sticker/cute-cafe-10" data-search="happy pretzel cute cafe 10" hidden>
   <button type="button" class="paper-art" data-paper-view="sticker/cute-cafe-10" aria-label="See it larger"><img src="assets/art/_paper/sticker/cute-cafe-10.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
   <div class="product-info"><h3>Happy pretzel</h3></div>
   <button type="button" class="btn btn-small" data-pick="sticker/cute-cafe-10">Add to pack</button>
+  <a class="mk-link" href="make.html?type=sticker&amp;design=cute-cafe-10">Put your words on it</a>
 </li>
 <li class="product paper paper-sticker" data-theme="places" data-base="sticker/places/miami-beach-poster" data-search="miami beach miami beach miami beach miami beach miami beach miami beach 迈阿密海滩 마이애미 비치 майами-бич ميامي بيتش places miami beach poster" hidden>
   <button type="button" class="paper-art" data-paper-view="sticker/places/miami-beach-poster" aria-label="See it larger"><img src="assets/art/places/miami-beach-poster.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
@@ -3865,6 +4057,12 @@
   <div class="product-info"><h3 translate="no">Tartiflette</h3></div>
   <button type="button" class="btn btn-small" data-pick="sticker/saveurs-de-france/tartiflette-painted">Add to pack</button>
 </li>
+<li class="product paper paper-sticker" data-theme="saints" data-base="sticker/saint-george" data-search="saint george são jorge san jorge saint georges san jorge thánh giorgiô 圣乔治 성 제오르지오 святой георгий القديس جرجس saint george" hidden>
+  <button type="button" class="paper-art" data-paper-view="sticker/saint-george" aria-label="See it larger"><img src="assets/art/_paper/sticker/saint-george.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
+  <div class="product-info"><h3 translate="no">Saint George</h3></div>
+  <button type="button" class="btn btn-small" data-pick="sticker/saint-george">Add to pack</button>
+  <a class="mk-link" href="make.html?type=sticker&amp;design=saint-george">Put your words on it</a>
+</li>
 <li class="product paper paper-sticker" data-theme="faith" data-base="sticker/faith-christian/faith-hope-love" data-search="faith hope love fé esperança amor fe esperanza amor foi espérance amour pananalig pag-asa pag-ibig đức tin hy vọng yêu thương 信望爱 믿음 소망 사랑 вера надежда любовь الإيمان الرجاء المحبة faith christian faith hope love" hidden>
   <button type="button" class="paper-art" data-paper-view="sticker/faith-christian/faith-hope-love" aria-label="See it larger"><img src="assets/art/faith-christian/faith-hope-love.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
   <div class="product-info"><h3 translate="no">faith hope love</h3></div>
@@ -3919,61 +4117,73 @@
   <button type="button" class="paper-art" data-paper-view="sticker/cute-forest-10" aria-label="See it larger"><img src="assets/art/_paper/sticker/cute-forest-10.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
   <div class="product-info"><h3>Little badger</h3></div>
   <button type="button" class="btn btn-small" data-pick="sticker/cute-forest-10">Add to pack</button>
+  <a class="mk-link" href="make.html?type=sticker&amp;design=cute-forest-10">Put your words on it</a>
 </li>
 <li class="product paper paper-sticker" data-theme="cute" data-base="sticker/cute-sea-10" data-search="baby seal cute sea 10" hidden>
   <button type="button" class="paper-art" data-paper-view="sticker/cute-sea-10" aria-label="See it larger"><img src="assets/art/_paper/sticker/cute-sea-10.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
   <div class="product-info"><h3>Baby seal</h3></div>
   <button type="button" class="btn btn-small" data-pick="sticker/cute-sea-10">Add to pack</button>
+  <a class="mk-link" href="make.html?type=sticker&amp;design=cute-sea-10">Put your words on it</a>
 </li>
 <li class="product paper paper-sticker" data-theme="cute" data-base="sticker/cute-space-10" data-search="happy meteor cute space 10" hidden>
   <button type="button" class="paper-art" data-paper-view="sticker/cute-space-10" aria-label="See it larger"><img src="assets/art/_paper/sticker/cute-space-10.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
   <div class="product-info"><h3>Happy meteor</h3></div>
   <button type="button" class="btn btn-small" data-pick="sticker/cute-space-10">Add to pack</button>
+  <a class="mk-link" href="make.html?type=sticker&amp;design=cute-space-10">Put your words on it</a>
 </li>
 <li class="product paper paper-sticker" data-theme="cute" data-base="sticker/cute-farm-10" data-search="red tractor cute farm 10" hidden>
   <button type="button" class="paper-art" data-paper-view="sticker/cute-farm-10" aria-label="See it larger"><img src="assets/art/_paper/sticker/cute-farm-10.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
   <div class="product-info"><h3>Red tractor</h3></div>
   <button type="button" class="btn btn-small" data-pick="sticker/cute-farm-10">Add to pack</button>
+  <a class="mk-link" href="make.html?type=sticker&amp;design=cute-farm-10">Put your words on it</a>
 </li>
 <li class="product paper paper-sticker" data-theme="cute" data-base="sticker/cute-plant-10" data-search="fern cute plant 10" hidden>
   <button type="button" class="paper-art" data-paper-view="sticker/cute-plant-10" aria-label="See it larger"><img src="assets/art/_paper/sticker/cute-plant-10.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
   <div class="product-info"><h3>Fern</h3></div>
   <button type="button" class="btn btn-small" data-pick="sticker/cute-plant-10">Add to pack</button>
+  <a class="mk-link" href="make.html?type=sticker&amp;design=cute-plant-10">Put your words on it</a>
 </li>
 <li class="product paper paper-sticker" data-theme="cute" data-base="sticker/cute-frog-10" data-search="backpack frog cute frog 10" hidden>
   <button type="button" class="paper-art" data-paper-view="sticker/cute-frog-10" aria-label="See it larger"><img src="assets/art/_paper/sticker/cute-frog-10.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
   <div class="product-info"><h3>Backpack frog</h3></div>
   <button type="button" class="btn btn-small" data-pick="sticker/cute-frog-10">Add to pack</button>
+  <a class="mk-link" href="make.html?type=sticker&amp;design=cute-frog-10">Put your words on it</a>
 </li>
 <li class="product paper paper-sticker" data-theme="cute" data-base="sticker/cute-magic-10" data-search="phoenix cute magic 10" hidden>
   <button type="button" class="paper-art" data-paper-view="sticker/cute-magic-10" aria-label="See it larger"><img src="assets/art/_paper/sticker/cute-magic-10.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
   <div class="product-info"><h3>Phoenix</h3></div>
   <button type="button" class="btn btn-small" data-pick="sticker/cute-magic-10">Add to pack</button>
+  <a class="mk-link" href="make.html?type=sticker&amp;design=cute-magic-10">Put your words on it</a>
 </li>
 <li class="product paper paper-sticker" data-theme="cute" data-base="sticker/cute-faith-10" data-search="rainbow of hope cute faith 10" hidden>
   <button type="button" class="paper-art" data-paper-view="sticker/cute-faith-10" aria-label="See it larger"><img src="assets/art/_paper/sticker/cute-faith-10.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
   <div class="product-info"><h3>Rainbow of hope</h3></div>
   <button type="button" class="btn btn-small" data-pick="sticker/cute-faith-10">Add to pack</button>
+  <a class="mk-link" href="make.html?type=sticker&amp;design=cute-faith-10">Put your words on it</a>
 </li>
 <li class="product paper paper-sticker" data-theme="cute" data-base="sticker/cute-love-11" data-search="bunny with a heart cute love 11" hidden>
   <button type="button" class="paper-art" data-paper-view="sticker/cute-love-11" aria-label="See it larger"><img src="assets/art/_paper/sticker/cute-love-11.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
   <div class="product-info"><h3>Bunny with a heart</h3></div>
   <button type="button" class="btn btn-small" data-pick="sticker/cute-love-11">Add to pack</button>
+  <a class="mk-link" href="make.html?type=sticker&amp;design=cute-love-11">Put your words on it</a>
 </li>
 <li class="product paper paper-sticker" data-theme="cute" data-base="sticker/cute-dino-11" data-search="rainy day triceratops cute dino 11" hidden>
   <button type="button" class="paper-art" data-paper-view="sticker/cute-dino-11" aria-label="See it larger"><img src="assets/art/_paper/sticker/cute-dino-11.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
   <div class="product-info"><h3>Rainy day triceratops</h3></div>
   <button type="button" class="btn btn-small" data-pick="sticker/cute-dino-11">Add to pack</button>
+  <a class="mk-link" href="make.html?type=sticker&amp;design=cute-dino-11">Put your words on it</a>
 </li>
 <li class="product paper paper-sticker" data-theme="cute" data-base="sticker/cute-cat-11" data-search="cat hugging a fish cute cat 11" hidden>
   <button type="button" class="paper-art" data-paper-view="sticker/cute-cat-11" aria-label="See it larger"><img src="assets/art/_paper/sticker/cute-cat-11.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
   <div class="product-info"><h3>Cat hugging a fish</h3></div>
   <button type="button" class="btn btn-small" data-pick="sticker/cute-cat-11">Add to pack</button>
+  <a class="mk-link" href="make.html?type=sticker&amp;design=cute-cat-11">Put your words on it</a>
 </li>
 <li class="product paper paper-sticker" data-theme="cute" data-base="sticker/cute-dog-11" data-search="chihuahua cute dog 11" hidden>
   <button type="button" class="paper-art" data-paper-view="sticker/cute-dog-11" aria-label="See it larger"><img src="assets/art/_paper/sticker/cute-dog-11.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
   <div class="product-info"><h3>Chihuahua</h3></div>
   <button type="button" class="btn btn-small" data-pick="sticker/cute-dog-11">Add to pack</button>
+  <a class="mk-link" href="make.html?type=sticker&amp;design=cute-dog-11">Put your words on it</a>
 </li>
 <li class="product paper paper-sticker" data-theme="places" data-base="sticker/places/savannah-poster" data-search="savannah savannah savannah savannah savannah savannah 萨凡纳 서배너 саванна سافانا places savannah poster" hidden>
   <button type="button" class="paper-art" data-paper-view="sticker/places/savannah-poster" aria-label="See it larger"><img src="assets/art/places/savannah-poster.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
@@ -4205,6 +4415,12 @@
   <div class="product-info"><h3 translate="no">Raclette</h3></div>
   <button type="button" class="btn btn-small" data-pick="sticker/saveurs-de-france/raclette-painted">Add to pack</button>
 </li>
+<li class="product paper paper-sticker" data-theme="saints" data-base="sticker/saint-michael" data-search="saint michael são miguel san miguel saint michel san miguel thánh micae 圣弥额尔 성 미카엘 святой михаил الملاك ميخائيل saint michael" hidden>
+  <button type="button" class="paper-art" data-paper-view="sticker/saint-michael" aria-label="See it larger"><img src="assets/art/_paper/sticker/saint-michael.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
+  <div class="product-info"><h3 translate="no">Saint Michael</h3></div>
+  <button type="button" class="btn btn-small" data-pick="sticker/saint-michael">Add to pack</button>
+  <a class="mk-link" href="make.html?type=sticker&amp;design=saint-michael">Put your words on it</a>
+</li>
 <li class="product paper paper-sticker" data-theme="faith" data-base="sticker/faith-christian/give-thanks" data-search="give thanks to the lord louvai ao senhor alabad al señor louez l&#x27;éternel magpasalamat sa panginoon hãy cảm tạ đức giê-hô-va 你们要称谢耶和华 여호와께 감사하라 славьте господа احمدوا الرب faith christian give thanks" hidden>
   <button type="button" class="paper-art" data-paper-view="sticker/faith-christian/give-thanks" aria-label="See it larger"><img src="assets/art/faith-christian/give-thanks.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
   <div class="product-info"><h3 translate="no">Give thanks to the Lord</h3></div>
@@ -4259,61 +4475,73 @@
   <button type="button" class="paper-art" data-paper-view="sticker/cute-book-11" aria-label="See it larger"><img src="assets/art/_paper/sticker/cute-book-11.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
   <div class="product-info"><h3>Bookworm turtle</h3></div>
   <button type="button" class="btn btn-small" data-pick="sticker/cute-book-11">Add to pack</button>
+  <a class="mk-link" href="make.html?type=sticker&amp;design=cute-book-11">Put your words on it</a>
 </li>
 <li class="product paper paper-sticker" data-theme="cute" data-base="sticker/cute-cafe-11" data-search="hot cocoa friends cute cafe 11" hidden>
   <button type="button" class="paper-art" data-paper-view="sticker/cute-cafe-11" aria-label="See it larger"><img src="assets/art/_paper/sticker/cute-cafe-11.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
   <div class="product-info"><h3>Hot cocoa friends</h3></div>
   <button type="button" class="btn btn-small" data-pick="sticker/cute-cafe-11">Add to pack</button>
+  <a class="mk-link" href="make.html?type=sticker&amp;design=cute-cafe-11">Put your words on it</a>
 </li>
 <li class="product paper paper-sticker" data-theme="cute" data-base="sticker/cute-forest-11" data-search="little wolf cute forest 11" hidden>
   <button type="button" class="paper-art" data-paper-view="sticker/cute-forest-11" aria-label="See it larger"><img src="assets/art/_paper/sticker/cute-forest-11.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
   <div class="product-info"><h3>Little wolf</h3></div>
   <button type="button" class="btn btn-small" data-pick="sticker/cute-forest-11">Add to pack</button>
+  <a class="mk-link" href="make.html?type=sticker&amp;design=cute-forest-11">Put your words on it</a>
 </li>
 <li class="product paper paper-sticker" data-theme="cute" data-base="sticker/cute-sea-11" data-search="manta ray cute sea 11" hidden>
   <button type="button" class="paper-art" data-paper-view="sticker/cute-sea-11" aria-label="See it larger"><img src="assets/art/_paper/sticker/cute-sea-11.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
   <div class="product-info"><h3>Manta ray</h3></div>
   <button type="button" class="btn btn-small" data-pick="sticker/cute-sea-11">Add to pack</button>
+  <a class="mk-link" href="make.html?type=sticker&amp;design=cute-sea-11">Put your words on it</a>
 </li>
 <li class="product paper paper-sticker" data-theme="cute" data-base="sticker/cute-space-11" data-search="flying saucer cute space 11" hidden>
   <button type="button" class="paper-art" data-paper-view="sticker/cute-space-11" aria-label="See it larger"><img src="assets/art/_paper/sticker/cute-space-11.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
   <div class="product-info"><h3>Flying saucer</h3></div>
   <button type="button" class="btn btn-small" data-pick="sticker/cute-space-11">Add to pack</button>
+  <a class="mk-link" href="make.html?type=sticker&amp;design=cute-space-11">Put your words on it</a>
 </li>
 <li class="product paper paper-sticker" data-theme="cute" data-base="sticker/cute-farm-11" data-search="bunny with a carrot cute farm 11" hidden>
   <button type="button" class="paper-art" data-paper-view="sticker/cute-farm-11" aria-label="See it larger"><img src="assets/art/_paper/sticker/cute-farm-11.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
   <div class="product-info"><h3>Bunny with a carrot</h3></div>
   <button type="button" class="btn btn-small" data-pick="sticker/cute-farm-11">Add to pack</button>
+  <a class="mk-link" href="make.html?type=sticker&amp;design=cute-farm-11">Put your words on it</a>
 </li>
 <li class="product paper paper-sticker" data-theme="cute" data-base="sticker/cute-plant-11" data-search="pilea cute plant 11" hidden>
   <button type="button" class="paper-art" data-paper-view="sticker/cute-plant-11" aria-label="See it larger"><img src="assets/art/_paper/sticker/cute-plant-11.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
   <div class="product-info"><h3>Pilea</h3></div>
   <button type="button" class="btn btn-small" data-pick="sticker/cute-plant-11">Add to pack</button>
+  <a class="mk-link" href="make.html?type=sticker&amp;design=cute-plant-11">Put your words on it</a>
 </li>
 <li class="product paper paper-sticker" data-theme="cute" data-base="sticker/cute-frog-11" data-search="frog on the moon cute frog 11" hidden>
   <button type="button" class="paper-art" data-paper-view="sticker/cute-frog-11" aria-label="See it larger"><img src="assets/art/_paper/sticker/cute-frog-11.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
   <div class="product-info"><h3>Frog on the moon</h3></div>
   <button type="button" class="btn btn-small" data-pick="sticker/cute-frog-11">Add to pack</button>
+  <a class="mk-link" href="make.html?type=sticker&amp;design=cute-frog-11">Put your words on it</a>
 </li>
 <li class="product paper paper-sticker" data-theme="cute" data-base="sticker/cute-magic-11" data-search="forest fairy cute magic 11" hidden>
   <button type="button" class="paper-art" data-paper-view="sticker/cute-magic-11" aria-label="See it larger"><img src="assets/art/_paper/sticker/cute-magic-11.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
   <div class="product-info"><h3>Forest fairy</h3></div>
   <button type="button" class="btn btn-small" data-pick="sticker/cute-magic-11">Add to pack</button>
+  <a class="mk-link" href="make.html?type=sticker&amp;design=cute-magic-11">Put your words on it</a>
 </li>
 <li class="product paper paper-sticker" data-theme="cute" data-base="sticker/cute-faith-11" data-search="olive branch cute faith 11" hidden>
   <button type="button" class="paper-art" data-paper-view="sticker/cute-faith-11" aria-label="See it larger"><img src="assets/art/_paper/sticker/cute-faith-11.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
   <div class="product-info"><h3>Olive branch</h3></div>
   <button type="button" class="btn btn-small" data-pick="sticker/cute-faith-11">Add to pack</button>
+  <a class="mk-link" href="make.html?type=sticker&amp;design=cute-faith-11">Put your words on it</a>
 </li>
 <li class="product paper paper-sticker" data-theme="cute" data-base="sticker/cute-love-12" data-search="a pair of cherries cute love 12" hidden>
   <button type="button" class="paper-art" data-paper-view="sticker/cute-love-12" aria-label="See it larger"><img src="assets/art/_paper/sticker/cute-love-12.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
   <div class="product-info"><h3>A pair of cherries</h3></div>
   <button type="button" class="btn btn-small" data-pick="sticker/cute-love-12">Add to pack</button>
+  <a class="mk-link" href="make.html?type=sticker&amp;design=cute-love-12">Put your words on it</a>
 </li>
 <li class="product paper paper-sticker" data-theme="cute" data-base="sticker/cute-dino-12" data-search="star-blowing dino cute dino 12" hidden>
   <button type="button" class="paper-art" data-paper-view="sticker/cute-dino-12" aria-label="See it larger"><img src="assets/art/_paper/sticker/cute-dino-12.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
   <div class="product-info"><h3>Star-blowing dino</h3></div>
   <button type="button" class="btn btn-small" data-pick="sticker/cute-dino-12">Add to pack</button>
+  <a class="mk-link" href="make.html?type=sticker&amp;design=cute-dino-12">Put your words on it</a>
 </li>
 <li class="product paper paper-sticker" data-theme="places" data-base="sticker/places/atlanta-poster" data-search="atlanta atlanta atlanta atlanta atlanta atlanta 亚特兰大 애틀랜타 атланта أتلانتا places atlanta poster" hidden>
   <button type="button" class="paper-art" data-paper-view="sticker/places/atlanta-poster" aria-label="See it larger"><img src="assets/art/places/atlanta-poster.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
@@ -4545,6 +4773,12 @@
   <div class="product-info"><h3 translate="no">Steak Frites</h3></div>
   <button type="button" class="btn btn-small" data-pick="sticker/saveurs-de-france/steak-frites-painted">Add to pack</button>
 </li>
+<li class="product paper paper-sticker" data-theme="saints" data-base="sticker/saint-lucy" data-search="saint lucy santa luzia santa lucía sainte lucie santa lucia thánh lucia 圣路济亚 성녀 루치아 святая луция القديسة لوسيا saint lucy" hidden>
+  <button type="button" class="paper-art" data-paper-view="sticker/saint-lucy" aria-label="See it larger"><img src="assets/art/_paper/sticker/saint-lucy.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
+  <div class="product-info"><h3 translate="no">Saint Lucy</h3></div>
+  <button type="button" class="btn btn-small" data-pick="sticker/saint-lucy">Add to pack</button>
+  <a class="mk-link" href="make.html?type=sticker&amp;design=saint-lucy">Put your words on it</a>
+</li>
 <li class="product paper paper-sticker" data-theme="faith" data-base="sticker/faith-christian/in-the-beginning-was-the-word" data-search="in the beginning was the word no princípio era o verbo en el principio era el verbo au commencement était la parole nang pasimula siya ang verbo ban đầu có ngôi lời 太初有道 태초에 말씀이 계시니라 в начале было слово في البدء كان الكلمة faith christian in the beginning was the word" hidden>
   <button type="button" class="paper-art" data-paper-view="sticker/faith-christian/in-the-beginning-was-the-word" aria-label="See it larger"><img src="assets/art/faith-christian/in-the-beginning-was-the-word.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
   <div class="product-info"><h3 translate="no">In the beginning was the Word</h3></div>
@@ -4599,61 +4833,73 @@
   <button type="button" class="paper-art" data-paper-view="sticker/cute-cat-12" aria-label="See it larger"><img src="assets/art/_paper/sticker/cute-cat-12.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
   <div class="product-info"><h3>Goodnight cat</h3></div>
   <button type="button" class="btn btn-small" data-pick="sticker/cute-cat-12">Add to pack</button>
+  <a class="mk-link" href="make.html?type=sticker&amp;design=cute-cat-12">Put your words on it</a>
 </li>
 <li class="product paper paper-sticker" data-theme="cute" data-base="sticker/cute-dog-12" data-search="schnauzer cute dog 12" hidden>
   <button type="button" class="paper-art" data-paper-view="sticker/cute-dog-12" aria-label="See it larger"><img src="assets/art/_paper/sticker/cute-dog-12.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
   <div class="product-info"><h3>Schnauzer</h3></div>
   <button type="button" class="btn btn-small" data-pick="sticker/cute-dog-12">Add to pack</button>
+  <a class="mk-link" href="make.html?type=sticker&amp;design=cute-dog-12">Put your words on it</a>
 </li>
 <li class="product paper paper-sticker" data-theme="cute" data-base="sticker/cute-book-12" data-search="glasses and lavender cute book 12" hidden>
   <button type="button" class="paper-art" data-paper-view="sticker/cute-book-12" aria-label="See it larger"><img src="assets/art/_paper/sticker/cute-book-12.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
   <div class="product-info"><h3>Glasses and lavender</h3></div>
   <button type="button" class="btn btn-small" data-pick="sticker/cute-book-12">Add to pack</button>
+  <a class="mk-link" href="make.html?type=sticker&amp;design=cute-book-12">Put your words on it</a>
 </li>
 <li class="product paper paper-sticker" data-theme="cute" data-base="sticker/cute-cafe-12" data-search="happy moka pot cute cafe 12" hidden>
   <button type="button" class="paper-art" data-paper-view="sticker/cute-cafe-12" aria-label="See it larger"><img src="assets/art/_paper/sticker/cute-cafe-12.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
   <div class="product-info"><h3>Happy moka pot</h3></div>
   <button type="button" class="btn btn-small" data-pick="sticker/cute-cafe-12">Add to pack</button>
+  <a class="mk-link" href="make.html?type=sticker&amp;design=cute-cafe-12">Put your words on it</a>
 </li>
 <li class="product paper paper-sticker" data-theme="cute" data-base="sticker/cute-forest-12" data-search="kingfisher cute forest 12" hidden>
   <button type="button" class="paper-art" data-paper-view="sticker/cute-forest-12" aria-label="See it larger"><img src="assets/art/_paper/sticker/cute-forest-12.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
   <div class="product-info"><h3>Kingfisher</h3></div>
   <button type="button" class="btn btn-small" data-pick="sticker/cute-forest-12">Add to pack</button>
+  <a class="mk-link" href="make.html?type=sticker&amp;design=cute-forest-12">Put your words on it</a>
 </li>
 <li class="product paper paper-sticker" data-theme="cute" data-base="sticker/cute-sea-12" data-search="happy dolphin cute sea 12" hidden>
   <button type="button" class="paper-art" data-paper-view="sticker/cute-sea-12" aria-label="See it larger"><img src="assets/art/_paper/sticker/cute-sea-12.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
   <div class="product-info"><h3>Happy dolphin</h3></div>
   <button type="button" class="btn btn-small" data-pick="sticker/cute-sea-12">Add to pack</button>
+  <a class="mk-link" href="make.html?type=sticker&amp;design=cute-sea-12">Put your words on it</a>
 </li>
 <li class="product paper paper-sticker" data-theme="cute" data-base="sticker/cute-space-12" data-search="happy telescope cute space 12" hidden>
   <button type="button" class="paper-art" data-paper-view="sticker/cute-space-12" aria-label="See it larger"><img src="assets/art/_paper/sticker/cute-space-12.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
   <div class="product-info"><h3>Happy telescope</h3></div>
   <button type="button" class="btn btn-small" data-pick="sticker/cute-space-12">Add to pack</button>
+  <a class="mk-link" href="make.html?type=sticker&amp;design=cute-space-12">Put your words on it</a>
 </li>
 <li class="product paper paper-sticker" data-theme="cute" data-base="sticker/cute-farm-12" data-search="red barn cute farm 12" hidden>
   <button type="button" class="paper-art" data-paper-view="sticker/cute-farm-12" aria-label="See it larger"><img src="assets/art/_paper/sticker/cute-farm-12.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
   <div class="product-info"><h3>Red barn</h3></div>
   <button type="button" class="btn btn-small" data-pick="sticker/cute-farm-12">Add to pack</button>
+  <a class="mk-link" href="make.html?type=sticker&amp;design=cute-farm-12">Put your words on it</a>
 </li>
 <li class="product paper paper-sticker" data-theme="cute" data-base="sticker/cute-plant-12" data-search="potted mint cute plant 12" hidden>
   <button type="button" class="paper-art" data-paper-view="sticker/cute-plant-12" aria-label="See it larger"><img src="assets/art/_paper/sticker/cute-plant-12.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
   <div class="product-info"><h3>Potted mint</h3></div>
   <button type="button" class="btn btn-small" data-pick="sticker/cute-plant-12">Add to pack</button>
+  <a class="mk-link" href="make.html?type=sticker&amp;design=cute-plant-12">Put your words on it</a>
 </li>
 <li class="product paper paper-sticker" data-theme="cute" data-base="sticker/cute-frog-12" data-search="frog on a bike cute frog 12" hidden>
   <button type="button" class="paper-art" data-paper-view="sticker/cute-frog-12" aria-label="See it larger"><img src="assets/art/_paper/sticker/cute-frog-12.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
   <div class="product-info"><h3>Frog on a bike</h3></div>
   <button type="button" class="btn btn-small" data-pick="sticker/cute-frog-12">Add to pack</button>
+  <a class="mk-link" href="make.html?type=sticker&amp;design=cute-frog-12">Put your words on it</a>
 </li>
 <li class="product paper paper-sticker" data-theme="cute" data-base="sticker/cute-magic-12" data-search="wizard cat cute magic 12" hidden>
   <button type="button" class="paper-art" data-paper-view="sticker/cute-magic-12" aria-label="See it larger"><img src="assets/art/_paper/sticker/cute-magic-12.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
   <div class="product-info"><h3>Wizard cat</h3></div>
   <button type="button" class="btn btn-small" data-pick="sticker/cute-magic-12">Add to pack</button>
+  <a class="mk-link" href="make.html?type=sticker&amp;design=cute-magic-12">Put your words on it</a>
 </li>
 <li class="product paper paper-sticker" data-theme="cute" data-base="sticker/cute-faith-12" data-search="holy book cute faith 12" hidden>
   <button type="button" class="paper-art" data-paper-view="sticker/cute-faith-12" aria-label="See it larger"><img src="assets/art/_paper/sticker/cute-faith-12.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
   <div class="product-info"><h3>Holy book</h3></div>
   <button type="button" class="btn btn-small" data-pick="sticker/cute-faith-12">Add to pack</button>
+  <a class="mk-link" href="make.html?type=sticker&amp;design=cute-faith-12">Put your words on it</a>
 </li>
 <li class="product paper paper-sticker" data-theme="places" data-base="sticker/places/honolulu-poster" data-search="honolulu honolulu honolulu honolulu honolulu honolulu 檀香山 호놀룰루 гонолулу هونولولو places honolulu poster" hidden>
   <button type="button" class="paper-art" data-paper-view="sticker/places/honolulu-poster" aria-label="See it larger"><img src="assets/art/places/honolulu-poster.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
@@ -4845,6 +5091,12 @@
   <div class="product-info"><h3 translate="no">Moules-Frites</h3></div>
   <button type="button" class="btn btn-small" data-pick="sticker/saveurs-de-france/moules-frites-painted">Add to pack</button>
 </li>
+<li class="product paper paper-sticker" data-theme="saints" data-base="sticker/saint-aparecida" data-search="our lady of aparecida nossa senhora aparecida nuestra señora aparecida notre-dame d’aparecida our lady of aparecida đức mẹ aparecida 阿帕雷西达圣母 아파레시다의 성모 божья матерь апаресида سيدة أباريسيدا saint aparecida" hidden>
+  <button type="button" class="paper-art" data-paper-view="sticker/saint-aparecida" aria-label="See it larger"><img src="assets/art/_paper/sticker/saint-aparecida.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
+  <div class="product-info"><h3 translate="no">Our Lady of Aparecida</h3></div>
+  <button type="button" class="btn btn-small" data-pick="sticker/saint-aparecida">Add to pack</button>
+  <a class="mk-link" href="make.html?type=sticker&amp;design=saint-aparecida">Put your words on it</a>
+</li>
 <li class="product paper paper-sticker" data-theme="faith" data-base="sticker/faith-christian/the-joy-of-the-lord" data-search="the joy of the lord a alegria do senhor el gozo del señor la joie de l&#x27;éternel ang kagalakan sa panginoon sự vui vẻ của đức giê-hô-va 靠耶和华而得的喜乐 여호와를 기뻐하는 것이 радость пред господом فرح الرب faith christian the joy of the lord" hidden>
   <button type="button" class="paper-art" data-paper-view="sticker/faith-christian/the-joy-of-the-lord" aria-label="See it larger"><img src="assets/art/faith-christian/the-joy-of-the-lord.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
   <div class="product-info"><h3 translate="no">The joy of the Lord</h3></div>
@@ -4894,6 +5146,12 @@
   <button type="button" class="paper-art" data-paper-view="sticker/faith-taoist/the-tao-that-can-be-told" aria-label="See it larger"><img src="assets/art/faith-taoist/the-tao-that-can-be-told.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
   <div class="product-info"><h3 translate="no">The Tao that can be told</h3></div>
   <button type="button" class="btn btn-small" data-pick="sticker/faith-taoist/the-tao-that-can-be-told">Add to pack</button>
+</li>
+<li class="product paper paper-sticker" data-theme="saints" data-base="sticker/saint-christopher" data-search="saint christopher são cristóvão san cristóbal saint christophe san cristobal thánh christophe 圣基多福 성 크리스토포로 святой христофор القديس كريستوفر saint christopher" hidden>
+  <button type="button" class="paper-art" data-paper-view="sticker/saint-christopher" aria-label="See it larger"><img src="assets/art/_paper/sticker/saint-christopher.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
+  <div class="product-info"><h3 translate="no">Saint Christopher</h3></div>
+  <button type="button" class="btn btn-small" data-pick="sticker/saint-christopher">Add to pack</button>
+  <a class="mk-link" href="make.html?type=sticker&amp;design=saint-christopher">Put your words on it</a>
 </li>
       </ul>
       <p class="paper-none" id="paper-none" hidden>Nothing with that name yet.</p>
@@ -5020,7 +5278,7 @@
   </div>
   <div class="totals" id="totals" hidden>
     <div><span>Subtotal</span><span id="t-sub">$0</span></div>
-    <div class="discount" id="t-disc-row" hidden><span>Any 3 designs for $12</span><span id="t-disc">−$0</span></div>
+    <div class="discount" id="t-disc-row" hidden><span>Any 3 magnets for $12</span><span id="t-disc">−$0</span></div>
     <div class="discount" id="t-vol-row" hidden><span id="t-vol-label">Big order discount</span><span id="t-vol">−$0</span></div>
     <div class="discount sale-row" id="t-sale-row" hidden><span id="t-sale-label">Sale</span><span id="t-sale">−$0</span></div>
     <div><span>Shipping</span><span id="t-ship">$5.49</span></div>
@@ -5067,7 +5325,7 @@
         <li>Glossy, scratch-resistant front and a strong magnet back</li>
         <li>Made by hand and shipped in 1–2 business days</li>
         <li class="qv-eta">Order today, it arrives <strong data-eta>in about a week</strong> in the US · <a href="shipping.html">Shipping details</a></li>
-        <li>Any 3 designs for $12, mix any collections</li>
+        <li>Any 3 magnets for $12, mix any collections</li>
       </ul>
       <button type="button" class="btn btn-honey" id="qv-add">Add to cart</button>
     </div>

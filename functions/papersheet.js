@@ -17,8 +17,10 @@ const LANG = new RegExp(`-(${LANGS.join("|")})$`);
 /* a bookmark the customer made (make.html): the back in the colors of its front */
 const BACKS = { "leaf-birthday-night": "for-you-mom", "photo-birthday-night": "for-you-mom", "leaf-thank-you-sage": "grandma-garden", "photo-anniversary-gold": "grandma-garden", "leaf-wedding-eucalyptus": "grandma-garden",
   "leaf-love-burgundy": "grow-slowly", "leaf-dad-kraft": "wild-and-free", "photo-new-home-olive": "wild-and-free", "leaf-mom-coral": "bloom", "photo-birthday-blush": "bloom", "photo-baby-stars": "this-too-shall-pass" };
-const PAINTED = ["bloom", "grow-slowly", "wild-and-free", "this-too-shall-pass", "for-you-mom", "thank-you-teacher", "grandma-garden", "breathe"];
-const backOf = (base) => BACKS[base] || (PAINTED.includes(base) ? base : "page-by-page");
+const backOf = (base) => {   // our own bookmarks bring their back; the photo and leaf ones, the back in their colors
+  const b = String(base || "").replace(/^garden-/, "").replace(/^full-/, "photo-");
+  return BACKS[b] || (isCard(`bookmark/${b}`) ? b : "page-by-page");
+};
 const isCard = (id) => Object.prototype.hasOwnProperty.call(require("./pricing").loadCatalog().paper.items || {}, id);
 const kindOf = (type) => (type === "sticker-big" ? "sticker" : type);
 const inches = (size) => { const m = /([\d.]+)\s*×\s*([\d.]+)/.exec(String(size || "")); return m ? [Number(m[1]), Number(m[2])] : null; };
@@ -35,7 +37,7 @@ function plan(order, kind = "bookmark") {
       const p = { front: it.custom ? { path: it.file } : { url, ...(shop ? { or: `assets/art/${shop[1]}.webp` } : {}) }, w, h, title: it.words || it.title };
       if (kind === "bookmark") p.back = { url: it.custom ? `assets/print/_paper/bookmark/${backOf(it.base)}${lang}_v.jpg` : `assets/print/_paper/${id}_v.jpg` };
       if (kind === "card" && it.custom) {   // made by the customer: our small drawing on the left, their message (or white) on the right
-        const base = String(it.base || "").replace(/^photo-/, "");
+        const base = String(it.base || "").replace(/^(photo|full)-/, "");
         if (isCard(`card/${base}`)) p.left = { url: `assets/print/_paper/card-left/${base}.jpg` };
         if (it.inside) p.inside = { path: it.inside };
       } else if (kind === "card") {   // the two inside pages; the back is drawn here, white with the shop's name

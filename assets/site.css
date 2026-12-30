@@ -1977,3 +1977,18 @@ a.take { text-decoration: none; color: inherit; }
 @media (max-width: 760px) and (max-height: 480px) { .tray.n12 .tray-row { grid-template-columns: repeat(6, minmax(0, 1fr)); max-width: 210px; } .tray { padding: 6px 0; } }
 .tray.n20 .tray-row { grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 4px; max-width: 340px; } @media (max-width: 639px) and (min-height: 481px) { .tray.n20 .tray-row { grid-template-columns: repeat(10, minmax(0, 1fr)); max-width: 360px; } } @media (max-width: 760px) and (max-height: 480px) { .tray.n20 .tray-row { grid-template-columns: repeat(10, minmax(0, 1fr)); max-width: 300px; } }
 @media (max-width: 760px) and (max-height: 480px) and (orientation: landscape) { .story-grid { grid-template-columns: minmax(0, 1fr) min(66dvh, 46vw); align-items: center; gap: 12px 22px; } .story-copy { display: block; } .story-copy h2 { font-size: 27px; margin-top: 6px; } .story-copy .eyebrow { margin: 0; } .story-copy p:not(.eyebrow) { font-size: 15px; margin-top: 8px; } .story-copy .btn { margin-top: 12px; } .st { aspect-ratio: 1; width: 100%; } .st-chips { grid-column: 1 / -1; } }
+
+/* 30 Dec 2026: every price step in sight, seasons with every product, saints, eight doors */
+.paper-steps { margin: 10px 0 0; color: var(--muted); max-width: 34em; }
+.paper-price .deal { display: inline-block; margin: 2px 0; }
+.steps-bar .wrap { grid-template-columns: minmax(0, 1fr) auto !important; align-items: center; } .steps-bar p { margin: 0; font-size: 16px; line-height: 1.3; } .steps-bar strong { display: block; font-size: 17px; } .has-steps { padding-bottom: 84px; }
+.spot .spot-products { grid-template-columns: repeat(3, minmax(0, 1fr)); } .spot-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; } .spot-links .spot-btn { margin: 0; }
+.spot .mix .product-info h3 { color: inherit; }
+.saints-row { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.door-eight { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.door-faith .fan::before { background-image: url(hero/table-wide.webp); background-size: 190%; background-position: 60% 10%; } .door-funny .fan::before { background-image: url(hero/scene-business.webp); }
+.door.door-faith .fan .m { width: 21%; padding: 0; background: none; } .door.door-faith .fan .m:nth-child(1) { left: 14%; top: 12%; width: 15%; } .door.door-faith .fan .m:nth-child(2) { left: 34%; top: 15%; width: 32%; } .door.door-faith .fan .m:nth-child(3) { left: 71%; top: 12%; width: 15%; }
+.door.door-faith .fan .m img { aspect-ratio: 2 / 7; object-fit: cover; height: auto; } .door.door-faith .fan .m img.full { aspect-ratio: 5 / 7; }
+.door.door-funny .fan .m { width: 34%; aspect-ratio: 5 / 7; background: #FFFDF8; padding: 0; } .door.door-funny .fan .m img { height: auto; } .door.door-funny .fan .m:nth-child(1) { left: 14%; top: 14%; } .door.door-funny .fan .m:nth-child(2) { left: 52%; top: 17%; }
+@media (max-width: 1100px) { .door-eight { grid-template-columns: repeat(2, minmax(0, 1fr)); } .saints-row { grid-template-columns: repeat(4, minmax(0, 1fr)); } .saints-row > li:nth-child(n+9) { display: none; } }
+@media (max-width: 760px) { .spot .spot-products { grid-template-columns: repeat(2, minmax(0, 1fr)); } .saints-row { display: flex; overflow-x: auto; scroll-snap-type: x proximity; padding-bottom: 10px; } .saints-row > li, .saints-row > li:nth-child(n+9) { display: flex; flex: 0 0 172px; scroll-snap-align: start; } }

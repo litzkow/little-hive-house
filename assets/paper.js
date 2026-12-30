@@ -20,6 +20,18 @@
     if (b.getAttribute(at) === id) return;
     li.querySelector('img').src = art(id); h.textContent = title; b.setAttribute(at, id); b.setAttribute('data-name', title); if (v) v.setAttribute('data-paper-view', id);
   }
+  /* bookmarks.html and cards.html: how many they have in the cart, and the next price */
+  var strip = document.querySelector('[data-strip]');
+  if (strip) (function () {
+    var k = strip.getAttribute('data-strip'), D = JSON.parse(strip.getAttribute('data-steps'));
+    function tell() {
+      var n = 0; L.cart().forEach(function (l) { if (l.kind === 'paper' && l.type === k && !l.set) n += l.qty; });
+      var next = D.filter(function (d) { return d[0] > n; })[0];
+      strip.hidden = !n; document.body.classList.toggle('has-steps', n > 0); if (!n) return;
+      strip.querySelector('[data-strip-n]').textContent = n + ' in your cart'; strip.querySelector('[data-strip-next]').textContent = next ? 'Add ' + (next[0] - n) + ' more: ' + next[0] + ' for $' + next[1] : '';
+    }
+    document.addEventListener('lhh:cart', function () { setTimeout(tell, 0); }); tell();
+  })();
   if (!main) {   /* the home page speaks the site's language */
     var g = window.LHH_LANG || 'en';
     if (LG.test(g)) document.querySelectorAll('[data-langs]').forEach(function (li) { var t = JSON.parse(li.getAttribute('data-langs')); if (t[g]) put(li, t[g], g); });
@@ -116,5 +128,7 @@
   more.addEventListener('click', function () { shown += STEP; apply(); });
   q.addEventListener('input', function () { shown = STEP; apply(); });
   document.addEventListener('lhh-mlang', language);
-  apply(); language();
+  var first = document.querySelector('[data-paper-theme="' + (new URLSearchParams(location.search).get('theme') || '').replace(/[^a-z-]/g, '') + '"]');
+  if (first && first.getAttribute('data-paper-theme')) { first.click(); setTimeout(function () { first.parentNode.scrollLeft = first.offsetLeft - first.parentNode.offsetLeft - 60; document.getElementById('all').scrollIntoView(); }, 350); } else apply();
+  language();
 })();

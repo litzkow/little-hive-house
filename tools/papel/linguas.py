@@ -44,12 +44,17 @@ REF={'be-still':t('SALMO 46:10','SALMO 46:10','PSAUME 46:10','AWIT 46:10','THI T
 # "tudo-posso" era português: agora é a versão em inglês do desenho, com as outras línguas ao lado
 B.V['tudo-posso']=('be-still',[(a,b) for a,b in B.V['tudo-posso'][1] if not a.startswith('>')]+[B.tx('Be still','I can do'),B.tx('and know','all things through'),B.tx('that I am God','Christ'),B.tx('PSALM 46:10','PHILIPPIANS 4:13')])
 B.V['tudo-posso']=('be-still',[x for x in B.V['tudo-posso'][1] if not x[0].startswith('font-size')]+[('font-size="96"','font-size="86"'),('font-size="60"','font-size="46"'),('font-size="56"','font-size="64"')])
+# a coleção da noite também com um cachorrinho em cima dos livros (Thiago, 30/dez/2026)
+CAO=['one-more-chapter','dream-a-little','good-night-stories','one-page-at-a-time','stay-up-late']
+for _k in CAO:
+    FR[_k+'-dog']=FR[_k]
+    if _k in B.V: B.V[_k+'-dog']=('one-more-chapter-dog',B.V[_k][1])
 SO_EMPRESA=[k for k in B.K if k=='bee-still' or (k in B.V and B.V[k][0]=='bee-still')]
 REPETE=['so-mais-um-capitulo','un-capitulo-mas','para-minha-mae','o-senhor-e-o-meu-pastor']   # já são línguas de outro desenho
 PALAVRAS=[k for k in B.K if k=='saudade' or (k in B.V and B.V[k][0]=='saudade')]+['waheguru','ganbatte']
 BASE=list(FR)
 VENDA=BASE+PALAVRAS
-NO={'one-more-chapter':(300,985,430,330),'bloom':(300,300,430,300),'lost-in-a-book':(300,300,480,320),'page-by-page':(300,1555,320,280),'be-still':(300,1348,365,230)}
+NO={'one-more-chapter':(300,985,430,330),'one-more-chapter-dog':(300,985,430,330),'bloom':(300,300,430,300),'lost-in-a-book':(300,300,480,320),'page-by-page':(300,1555,320,280),'be-still':(300,1348,365,230)}
 FON={'zh':'nsc','ko':'nkr','ar':'ami'}
 TEXTO=re.compile(r'<text [^>]*>[^<]*</text>')
 def base(k): return B.V[k][0] if k in B.V else k
@@ -61,6 +66,10 @@ def corpo(k,l):
     s+=f'<g class="cabe" data-w="{w}" data-h="{h}" data-x="{x}" data-y="{y}" data-l="{l}" font-family="{f}" font-style="{est}" font-weight="{600 if f=="play" else 700}" fill="{c}" text-anchor="middle" {"direction=rtl" if l=="ar" else ""} data-t="{html.escape(FR[k][l])}"></g>'
     if k in REF: s+=f'<g class="ref" data-t="{html.escape(REF[k][l])}" data-l="{l}" fill="{ref}" font-family="{ {"zh":"nsc","ko":"nkr","ar":"ami","ru":"jost"}.get(l,"jos")}" text-anchor="middle" font-weight="600"></g>'
     return s
+def sem_palavras(k):
+    """A mesma arte sem a frase, para o personalizador: (svg, [x,y,largura,altura], cor da letra)."""
+    s=B.out(k); c=(re.search(r'<text [^>]*font-family="(?:play|cor)"[^>]*fill="(#\w+)"',s) or re.search(r'<text [^>]*fill="(#\w+)"',s)).group(1); u='b-'+k
+    return TEXTO.sub('',s).replace('id="','id="'+u+'_').replace('url(#','url(#'+u+'_'),list(NO[base(k)]),c
 def svg(k,l):
     if l=='en' or k not in FR: return B.svgk(k)
     u=f'{k}-{l}'; return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 2100" width="100%" height="100%" style="display:block">'+corpo(k,l).replace('id="','id="'+u+'_').replace('url(#','url(#'+u+'_')+'</svg>'

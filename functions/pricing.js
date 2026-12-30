@@ -31,8 +31,8 @@ function rulesOf(catalog) {
     freeShippingAt: cents(r.freeShippingAt),
     currency: r.currency || "usd",
     sale: r.sale || null,
-    // the paper line (30 Dec 2026): each type has its price and its own "N for $X"
-    paper: Object.fromEntries(Object.entries((catalog.paper && catalog.paper.types) || {}).map(([k, t]) => [k, { price: cents(t.price), size: t.bundle ? t.bundle.size : 0, bundlePrice: t.bundle ? cents(t.bundle.price) : 0 }])),
+    // the paper line (30 Dec 2026): each type has its price and its own "N for $X" steps
+    paper: Object.fromEntries(Object.entries((catalog.paper && catalog.paper.types) || {}).map(([k, t]) => [k, { price: cents(t.price), deals: (t.deals || []).map(([n, p]) => [n, cents(p)]) }])),
   };
 }
 
@@ -72,13 +72,21 @@ function packOf(type, n) {
   return p ? p[1] : null;
 }
 
+/* n pieces at the best mix of the steps (3 for $12, 6 for $22...) and the price of one, in cents. Same as site.js bestOf(). */
+function bestOf(n, one, deals) {
+  const c = [0];
+  for (let i = 1; i <= n; i++) c[i] = Math.min(c[i - 1] + one, ...(deals || []).map((d) => c[Math.max(0, i - d[0])] + d[1]));   // 19 never cost more than 20
+  return c[n];
+}
+
 /* Paper pieces: what each type saves with its "N for $X", {bookmark: cents}. Ready-made sets already have their price. */
 function paperBundles(lines, paper) {
   const n = {}, out = {};
   for (const l of lines) if (l.kind === "paper" && !l.set) n[l.type] = (n[l.type] || 0) + l.qty;
   for (const k of Object.keys(n)) {
     const t = paper && paper[k];
-    if (t && t.size && n[k] >= t.size) out[k] = Math.floor(n[k] / t.size) * (t.size * t.price - t.bundlePrice);
+    const off = t ? n[k] * t.price - bestOf(n[k], t.price, t.deals) : 0;
+    if (off > 0) out[k] = off;
   }
   return out;
 }

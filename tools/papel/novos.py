@@ -208,7 +208,27 @@ P={
 'grandchild-bunnies':('ANIVERSARIO-NETOS-08','birthday','child2','hooray',(640, 350, 540, 340),'#6b4420')}
 
 # a frase de dentro, no papel branco, dos cartões que têm letra clara na capa: um tom escuro do fundo
-DENTRO={'son-kite': '#163d61',
+DENTRO={'just-because-midnight': '#243856',
+ 'st-patrick-midnight': '#172a45',
+ 'teacher-lagoon': '#30594e',
+ 'teacher-midnight': '#243759',
+ 'pets-midnight': '#293b57',
+ 'sympathy-midnight': '#2f4359',
+ 'thinking-midnight': '#304059',
+ 'easter-midnight': '#142b4c',
+ 'dad-midnight': '#23344f',
+ 'christmas-midnight': '#182840',
+ 'get-well-midnight': '#304059',
+ 'halloween-midnight': '#1c2b46',
+ 'graduation-midnight': '#273558',
+ 'new-home-midnight': '#273a58',
+ 'anniversary-midnight': '#2b3d5b',
+ 'new-year-midnight': '#12203e',
+ 'dad-birthday-midnight': '#1f3046',
+ 'mom-birthday-midnight': '#233349',
+ 'thanksgiving-midnight': '#13243b',
+ 'july4-midnight': '#13274d',
+ 'son-kite': '#163d61',
  'mom-golden-daisies': '#06092a',
  'mom-hand-in-hand': '#304759',
  'mom-rose-tea': '#07331b',
@@ -242,3 +262,5 @@ DENTRO={'son-kite': '#163d61',
  'love-kittens': '#692028',
  'love-swallows': '#0d235c',
  'love-stitched-hearts': '#6e2f1b'}
+import lote9 as _L; T.update(_L.T); M.update(_L.M); P.update(_L.P)
+import humor as _H, lote10 as _X, lote11; _H.capas(__import__('sys').modules[__name__]); _X.poe(__import__('sys').modules[__name__])

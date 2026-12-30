@@ -29,7 +29,7 @@ def leaf(x,y,l,rot,c): return f'<g transform="translate({x},{y}) rotate({rot})">
 
 D={}
 # 1 noite
-def noite():
+def noite(bicho='cat'):
     r=random.Random(4); o=f'<defs>{G("n",[(0,"#1d2945"),(.62,"#3c4a6e"),(1,"#8d7f92")])}</defs>'+R(0,0,W,H,'url(#n)')
     for _ in range(70):
         x,y=r.randint(30,570),r.randint(60,1420)
@@ -37,10 +37,11 @@ def noite():
         o+=C(x,y,r.choice([1.6,2.2,3]),'#fdf0cf',f'opacity="{r.uniform(.4,1):.2f}"')
     o+=C(300,550,150,'#f7e3b0')+C(300,550,190,'#f7e3b0','opacity=".10"')+C(300,550,240,'#f7e3b0','opacity=".06"')+C(250,510,22,'#ecd292')+C(345,600,30,'#ecd292')+C(330,485,13,'#ecd292')
     b,y=books(H,['#a9604a','#e0b46a','#6f8a82','#d9cdb8','#8c4f55'],300,440,3)
-    o+=frame('#f7e3b0',3)+b+cat(300,y+3,1.05,'#1a2238')
+    o+=frame('#f7e3b0',3)+b+(cat if bicho=='cat' else dog)(300,y+3,1.05 if bicho=='cat' else 1.12,'#1a2238')
     o+=T(300,910,'just one','play',92,'#fdf3dc')+T(300,1010,'more','play',92,'#fdf3dc')+T(300,1110,'chapter','play',92,'#fdf3dc')
     return o
 D['one-more-chapter']=noite
+D['one-more-chapter-dog']=lambda: noite('dog')   # a mesma noite com um cachorrinho (Thiago, 30/dez/2026)
 # 2 abelha
 def abelha():
     o=R(0,0,W,H,'#fbeed2'); r=random.Random(8)
@@ -175,7 +176,7 @@ def shot(htmls,out,w,h,scale=1):
     p=pathlib.Path(f'/tmp/arte-{__import__("os").getpid()}.html'); p.write_text(f'<meta charset=utf-8><style>{CSS}*{{margin:0;box-sizing:border-box}}</style>'+htmls)
     subprocess.run(['google-chrome','--headless=new','--no-sandbox','--disable-gpu','--hide-scrollbars','--allow-file-access-from-files',f'--force-device-scale-factor={scale}',f'--window-size={w},{h}','--virtual-time-budget=4000',f'--screenshot={out}',f'file://{p}'],check=True,capture_output=True)
 
-VERSO={'one-more-chapter':('#fdf3dc','#1d2945'),'bee-still':('#fdf5e0','#8a5a12'),'saudade':('#f6efdf','#2f568f'),'waheguru':('#f7eccf','#1c2c55'),'page-by-page':('#f8ebdb','#2f4b6e'),'bloom':('#eef0e4','#46573f'),'be-still':('#fbf4e4','#4a3a4c'),'lost-in-a-book':('#eceadb','#3f5a4b')}
+VERSO={'one-more-chapter':('#fdf3dc','#1d2945'),'one-more-chapter-dog':('#fdf3dc','#1d2945'),'bee-still':('#fdf5e0','#8a5a12'),'saudade':('#f6efdf','#2f568f'),'waheguru':('#f7eccf','#1c2c55'),'page-by-page':('#f8ebdb','#2f4b6e'),'bloom':('#eef0e4','#46573f'),'be-still':('#fbf4e4','#4a3a4c'),'lost-in-a-book':('#eceadb','#3f5a4b')}
 def verso(k):
     bg,c=VERSO.get(k) or (P_[k][2],P_[k][3])
     o=R(0,0,W,H,bg)+T(300,240,'books','play',96,c)+T(300,330,'I loved','play',84,c)

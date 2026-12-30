@@ -259,7 +259,7 @@ COLLECTIONS = [
                  "creep-it-real", "full-moon-club", "ghouls-night-out"],
     },
     {
-        "slug": "christmas", "name": "Christmas", "tag": "Merry little magnets",
+        "slug": "christmas", "name": "Christmas", "tag": "Merry little gifts",
         "blurb": "Stocking stuffers and gift toppers for the merriest time of the year, including a little Feliz Natal.",
         "titles": {"merry-and-bright": "Merry & Bright", "ho-ho-ho": "Ho Ho Ho!", "tis-the-season": "'Tis the Season",
                   "seasons-greetings": "Season's Greetings", "peace-on-earth": "Peace on Earth",
@@ -477,11 +477,11 @@ GROUPS = [
 
 # The home page spotlight changes with the calendar. (start MM-DD, end MM-DD), first match wins.
 SEASONS = [
-    ("12-26", "01-03", "Cheers to a new year", "New Year", "Start the year with a little sparkle on the fridge.", "holidays",
+    ("12-26", "01-03", "Cheers to a new year", "New Year", "Start the year with a little sparkle: magnets, cards, bookmarks and stickers.", "holidays",
      [("holidays", "happy-new-year"), ("holidays", "cheers"), ("christmas", "merry-and-bright-classic"), ("night-sky", "to-the-moon-and-back")], ("#1D2B44", "#F6EFE0", "#E2B857")),
-    ("01-04", "02-14", "Little love notes", "Valentine's Day", "Sweet little magnets for the people you love, from XOXO to Bee Mine.", "holidays",
+    ("01-04", "02-14", "Little love notes", "Valentine's Day", "Sweet little things for the people you love: magnets, cards, bookmarks and stickers.", "holidays",
      [("holidays", "be-my-valentine"), ("holidays", "xoxo"), ("holidays", "happy-galentines"), ("bee-kind", "bee-mine-classic")], ("#F4C7C3", "#3A2E2A", "#C2343A")),
-    ("02-15", "03-17", "Dreaming of somewhere warm", "Late winter", "Beat the last cold weeks with a little sunshine on the fridge.", "world",
+    ("02-15", "03-17", "Dreaming of somewhere warm", "Late winter", "Beat the last cold weeks with a little sunshine.", "world",
      [("world", "santorini-poster"), ("places", "honolulu-poster"), ("world", "bora-bora-poster"), ("places", "san-diego-poster")], ("#2E7D4F", "#F6EFE0", "#F3D27A")),
     ("03-18", "04-20", "Hello, spring", "Easter & spring", "Bunnies, daisies and daffodils for the first warm days.", "holidays",
      [("holidays", "happy-easter"), ("bee-kind", "bee-happy-classic"), ("great-masters", "almond-blossoms"), ("great-masters", "irises")], ("#E8E1F5", "#2B2118", "#7A5BB5")),
@@ -493,17 +493,34 @@ SEASONS = [
      [("holidays", "reel-cool-dad"), ("bumper-stickers", "running-on-dad-jokes"), ("kitchen-words", "but-first-coffee-classic"), ("bumper-stickers", "gone-fishing")], ("#1F2F4D", "#F6EFE0", "#E9B949")),
     ("06-22", "07-04", "Land of the free", "4th of July", "Stars, stripes and the American places we love.", "holidays",
      [("americana", "land-of-the-free"), ("places", "statue-of-liberty-poster"), ("places", "washington-dc-poster"), ("americana", "small-town-big-heart")], ("#F6EFE0", "#1F2F4D", "#B23A3A")),
-    ("07-05", "08-31", "Endless summer", "Summer", "Bright, beachy magnets for long days and salty hair.", "summer",
+    ("07-05", "08-31", "Endless summer", "Summer", "Bright, beachy things for long days and salty hair.", "summer",
      [("summer", "salty-air-sandy-hair-classic"), ("summer", "lifes-a-beach-classic"), ("summer", "vitamin-sea-classic"), ("summer", "beach-please")], ("#FF6F59", "#FFFFFF", "#FFC93C")),
     ("09-01", "10-14", "Hello, fall", "Fall", "Pumpkins, falling leaves and sweater weather. Our coziest collection is here.", "fall",
      [("fall", "pumpkin-spice-classic"), ("fall", "falling-for-you-classic"), ("fall", "hello-fall"), ("fall", "pumpkin-patch")], ("#4A2F1E", "#F6EDE0", "#D9A23B")),
     ("10-15", "10-31", "Spooky season is here", "Halloween", "Ghosts, bats and black cats. Spooky, never scary.", "halloween",
      [("halloween", "witch-please-classic"), ("halloween", "stay-spooky-classic"), ("halloween", "happy-halloween"), ("halloween", "whooos-there")], ("#151515", "#F6EFE0", "#E8833A")),
-    ("11-01", "11-27", "Gather & give thanks", "Thanksgiving", "Cozy magnets for the table, the hosts and the people we are thankful for.", "fall",
+    ("11-01", "11-27", "Gather & give thanks", "Thanksgiving", "Cozy little gifts for the table, the hosts and the people we are thankful for.", "fall",
      [("fall", "give-thanks"), ("fall", "pumpkin-patch"), ("fall", "happy-fall-yall"), ("kitchen-words", "eat-well-laugh-often-love-much")], ("#B4532A", "#F6EDE0", "#F3D27A")),
-    ("11-28", "12-25", "Merry little magnets", "Christmas", "Stocking stuffers and gift toppers for the merriest time of the year.", "christmas",
+    ("11-28", "12-25", "Merry little gifts", "Christmas", "Stocking stuffers and gift toppers for the merriest time of the year.", "christmas",
      [("christmas", "merry-and-bright-classic"), ("christmas", "naughty-or-nice-classic"), ("christmas", "home-for-christmas"), ("christmas", "merry-christmas")], ("#1E4D3A", "#F6EFE0", "#E9B949")),
 ]
+
+# What each season shows next to its magnets on the home page: cards, a bookmark and stickers (Thiago, 30 Dec 2026)
+SEASON_PAPER = {
+    "12-26": [("card", "new-year-toast"), ("bookmark", "one-more-chapter"), ("sticker-pack", ['_paper/sticker/cute-space-04', '_paper/sticker/cute-space-05', '_paper/sticker/cute-love-10', '_paper/sticker/cute-cafe-11']), ("card", "new-year-midnight")],
+    "01-04": [("card", "valentine-roses"), ("bookmark", "dream-a-little"), ("sticker-pack", ['_paper/sticker/cute-love-06', '_paper/sticker/cute-love-01', '_paper/sticker/cute-love-08', '_paper/sticker/cute-love-11']), ("card", "love-kittens")],
+    "02-15": [("card", "st-patrick-clovers"), ("bookmark", "honolulu"), ("sticker-pack", ['_paper/sticker/cute-sea-03', '_paper/sticker/cute-sea-12', '_paper/sticker/cute-plant-01', '_paper/sticker/cute-plant-02']), ("card", "thinking-sunshine")],
+    "03-18": [("card", "easter-nest"), ("bookmark", "bloom"), ("sticker-pack", ['_paper/sticker/cute-farm-08', '_paper/sticker/cute-farm-11', '_paper/sticker/cute-love-08', '_paper/sticker/cute-frog-05']), ("card", "easter-meadow")],
+    "04-21": [("card", "mom-peonies"), ("bookmark", "for-you-mom"), ("sticker-pack", ['_paper/sticker/cute-love-08', '_paper/sticker/cute-plant-05', '_paper/sticker/cute-farm-03', '_paper/sticker/cute-love-10']), ("card", "mom-little-nest")],
+    "05-12": [("card", "graduation-books"), ("bookmark", "thank-you-teacher"), ("sticker-pack", ['_paper/sticker/cute-book-03', '_paper/sticker/cute-book-02', '_paper/sticker/cute-love-07', '_paper/sticker/cute-love-01']), ("card", "wedding-swans")],
+    "06-01": [("card", "dad-kraft"), ("bookmark", "yosemite"), ("sticker-pack", ['_paper/sticker/cute-dino-01', '_paper/sticker/cute-cafe-12', '_paper/sticker/cute-farm-10', '_paper/sticker/cute-dog-01']), ("card", "dad-morning-coffee")],
+    "06-22": [("card", "fourth-of-july-stars"), ("bookmark", "statue-of-liberty"), ("sticker-pack", ['_paper/sticker/cute-dog-01', '_paper/sticker/cute-farm-12', '_paper/sticker/cute-farm-10', '_paper/sticker/cute-space-03']), ("card", "july4-meadow")],
+    "07-05": [("card", "birthday-friend"), ("bookmark", "florida-keys"), ("sticker-pack", ['_paper/sticker/cute-sea-01', '_paper/sticker/cute-sea-07', '_paper/sticker/cute-sea-10', '_paper/sticker/cute-cafe-05']), ("card", "thinking-lagoon")],
+    "09-01": [("card", "thinking-terracotta"), ("bookmark", "into-the-woods"), ("sticker-pack", ['_paper/sticker/cute-forest-01', '_paper/sticker/cute-forest-08', '_paper/sticker/cute-forest-07', '_paper/sticker/cute-book-08']), ("card", "teacher-pear")],
+    "10-15": [("card", "halloween-porch"), ("bookmark", "stay-up-late"), ("sticker-pack", ['_paper/sticker/cute-magic-03', '_paper/sticker/cute-magic-12', '_paper/sticker/cute-book-10', '_paper/sticker/cute-forest-09']), ("card", "halloween-midnight")],
+    "11-01": [("card", "thanksgiving-pears"), ("bookmark", "blue-ridge-parkway"), ("sticker-pack", ['_paper/sticker/cute-forest-03', '_paper/sticker/cute-forest-08', '_paper/sticker/cute-cafe-02', '_paper/sticker/cute-farm-03']), ("card", "thank-you-wheat")],
+    "11-28": [("card", "christmas-wreath"), ("bookmark", "winter-reading"), ("sticker-pack", ['_paper/sticker/cute-cafe-11', '_paper/sticker/cute-faith-06', '_paper/sticker/cute-forest-05', '_paper/sticker/cute-faith-05']), ("card", "christmas-window")],
+}
 
 # Gift guide cards on the home page: (title, line, link inside the site)
 GIFTS = [

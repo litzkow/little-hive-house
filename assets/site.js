@@ -4,7 +4,7 @@ window.LHH_LOCALE = { en: 'en-US', es: 'es-US', pt: 'pt-BR', zh: 'zh-CN', fil: '
   var PRICE = 5, BUNDLE_N = 3, BUNDLE_PRICE = 12;
   var SHIPPING = 5.49, FREE_SHIP_AT = 35;
   var VOLUME = [[100, 25], [50, 20], [20, 10]];
-  var PAPER = {"bookmark":[4.99,3,12],"sticker":[12],"sticker-big":[21],"card":[5.99,5,20]};   /* price, N for $X; the stickers: the smallest pack, they are never sold one by one (tools/papel/catalogo.py) */
+  var PAPER = {"bookmark":[4.99,[[3,12],[6,22],[12,40],[24,72]]],"sticker":[12],"sticker-big":[21],"card":[5.99,[[5,20],[10,36],[20,64],[50,140]]]};   /* price, [N, $X] steps; the stickers: the smallest pack, they are never sold one by one (tools/papel/catalogo.py) */
   var SALE = {"name":"Black Friday","start":"2026-11-20T05:00:00Z","end":"2026-12-01T05:00:00Z","pct":20,"free":[[10,6],[6,3],[3,1]],"days":[{"name":"Black Friday","start":"2026-11-27T05:00:00Z","end":"2026-11-28T05:00:00Z","pct":30,"freeShipping":true}]};   /* the store-wide sale (tools/catalog.py SALE = catalog.json rules.sale): the server prices it the same way */
   /* when an order placed today arrives (assets/delivery.js), shown in the quick view, the cart and the shipping page */
   var ETA = '';
@@ -171,6 +171,13 @@ window.LHH_LOCALE = { en: 'en-US', es: 'es-US', pt: 'pt-BR', zh: 'zh-CN', fil: '
     clearTimeout(toastTimer); toastTimer = setTimeout(function () { t.hidden = true; }, Math.max(2200, Math.min(7000, String(msg).length * 55)));   /* long messages stay long enough to read */
   }
 
+  /* n pieces at the best mix of the steps and the price of one, in cents (same as functions/pricing.js bestOf) */
+  function bestOf(n, one, deals) {
+    var c = [0];
+    for (var i = 1; i <= n; i++) { c[i] = c[i - 1] + one; (deals || []).forEach(function (d) { c[i] = Math.min(c[i], c[Math.max(0, i - d[0])] + Math.round(d[1] * 100)); }); }
+    return c[n];
+  }
+
   function totals(now) {
     var sub = 0, designs = 0, own = 0, paperN = {}, paperDisc = 0;
     /* own: lines with their own quantity price (packages, paper), left out of the volume discount */
@@ -181,7 +188,7 @@ window.LHH_LOCALE = { en: 'en-US', es: 'es-US', pt: 'pt-BR', zh: 'zh-CN', fil: '
     });
     Object.keys(paperN).forEach(function (k) {   /* bookmarks 3 for $12, cards 5 for $20... each type on its own */
       var p = PAPER[k];
-      if (p && p[1]) paperDisc += Math.floor(paperN[k] / p[1]) * (p[1] * Math.round(p[0] * 100) - p[2] * 100);
+      if (p) paperDisc += paperN[k] * Math.round(p[0] * 100) - bestOf(paperN[k], Math.round(p[0] * 100), p[1]);
     });
     paperDisc = Math.round(paperDisc) / 100;
     var bundleOf = function (n) { return Math.floor(n / BUNDLE_N) * (BUNDLE_N * PRICE - BUNDLE_PRICE); };
@@ -520,7 +527,7 @@ window.LHH_LOCALE = { en: 'en-US', es: 'es-US', pt: 'pt-BR', zh: 'zh-CN', fil: '
       });
       tabs.forEach(function (t) { t.setAttribute('aria-pressed', String(t.getAttribute('data-filter') === current)); });
       showCurrent();
-      countEl.textContent = current === 'all' && !term && countEl.getAttribute('data-all') ? countEl.getAttribute('data-all') : shown + (shown === 1 ? ' design' : ' designs');
+      countEl.textContent = current === 'all' && !term && countEl.getAttribute('data-all') ? countEl.getAttribute('data-all') : shown + (shown === 1 ? ' magnet' : ' magnets');
       none.hidden = shown !== 0;
       if (moreBtn && !expanded) moreBtn.parentNode.hidden = !!term || current !== 'all';
       var ask = $('no-results-idea');
@@ -542,7 +549,7 @@ window.LHH_LOCALE = { en: 'en-US', es: 'es-US', pt: 'pt-BR', zh: 'zh-CN', fil: '
     }
     function showCurrent() {
       var t = tabs.find(function (x) { return x.getAttribute('data-filter') === current; });
-      if (titleEl) titleEl.textContent = current === 'all' || !t ? 'All designs' : chipName(t);
+      if (titleEl) titleEl.textContent = current === 'all' || !t ? 'All magnets' : chipName(t);
       if (nowEl) nowEl.hidden = current === 'all';
       var row = t && t.parentNode;
       if (row && row.scrollWidth > row.clientWidth) {

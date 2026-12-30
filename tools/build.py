@@ -9,8 +9,9 @@ import pathlib
 import re
 
 import datetime
+import sys
 
-from catalog import ALL_COLLECTIONS, BUNDLE, COLLECTIONS, SECTIONS, SECTION_OF, FEATURED, GIFTS, GROUPS, HERITAGE_ALL, MORE_COLLECTIONS, PRICE, SALE, SEASONAL, SEASONS, VOLUME, title_for
+from catalog import SEASON_PAPER, ALL_COLLECTIONS, BUNDLE, COLLECTIONS, SECTIONS, SECTION_OF, FEATURED, GIFTS, GROUPS, HERITAGE_ALL, MORE_COLLECTIONS, PRICE, SALE, SEASONAL, SEASONS, VOLUME, title_for
 BY_SLUG = {c["slug"]: c for c in COLLECTIONS}
 PARENT = {ch: g for g in GROUPS for ch in g["children"]}
 
@@ -451,7 +452,7 @@ def col_card(pg, col):
   <div class="fan" aria-hidden="true">{fan}</div>
   <div class="col-body">
     <h3>{E(col["name"])}</h3>
-    <p>{E(col["tag"])} · {len(kids)} {col.get("unit", "countries")} · {n} designs</p>
+    <p>{E(col["tag"])} · {len(kids)} {col.get("unit", "countries")} · {n} magnets</p>
     <span class="more">{E(", ".join(k["name"] for k in kids))} →</span>
   </div>
 </a></li>"""
@@ -461,7 +462,7 @@ def col_card(pg, col):
   <div class="fan" aria-hidden="true">{fan}</div>
   <div class="col-body">
     <h3>{E(col["name"])}</h3>
-    <p>{E(col["tag"])} · {shown_count(col)} designs</p>
+    <p>{E(col["tag"])} · {shown_count(col)} magnets</p>
     <span class="more">Shop the collection →</span>
   </div>
 </a></li>"""
@@ -487,7 +488,7 @@ def more_button(n, what="designs"):
 
 
 def deal():
-    return f'<span class="deal">Any {BUNDLE[0]} designs for ${BUNDLE[1]}</span>'
+    return f'<span class="deal">Any {BUNDLE[0]} magnets for ${BUNDLE[1]}</span>'
 
 
 def vol_badge():
@@ -646,7 +647,7 @@ def chrome_end(pg, extra_js=()):
   </div>
   <div class="totals" id="totals" hidden>
     <div><span>Subtotal</span><span id="t-sub">$0</span></div>
-    <div class="discount" id="t-disc-row" hidden><span>Any {BUNDLE[0]} designs for ${BUNDLE[1]}</span><span id="t-disc">−$0</span></div>
+    <div class="discount" id="t-disc-row" hidden><span>Any {BUNDLE[0]} magnets for ${BUNDLE[1]}</span><span id="t-disc">−$0</span></div>
     <div class="discount" id="t-vol-row" hidden><span id="t-vol-label">Big order discount</span><span id="t-vol">−$0</span></div>
     <div class="discount sale-row" id="t-sale-row" hidden><span id="t-sale-label">Sale</span><span id="t-sale">−$0</span></div>
     <div><span>Shipping</span><span id="t-ship">$5.49</span></div>
@@ -732,7 +733,8 @@ def contrast_text(bg, a, b):
 def spotlight(pg, season, sid):
     start, end, title, eyebrow, blurb, colslug, picks, (bg, fg, acc) = season
     col = BY_SLUG[colslug]
-    items = "\n".join(product(pg, BY_SLUG[c], s) for c, s in picks)
+    paper = SEASON_PAPER[start]
+    items = paper_pages.pieces_row(sys.modules[__name__], pg, [("magnet", "/".join(picks[0])), *paper[:3], ("magnet", "/".join(picks[1])), *paper[3:]])
     btn_fg = contrast_text(acc, bg, fg)
     return f"""<section class="spot" id="spotlight" data-season="{start}_{end}" style="--spot-bg:{bg};--spot-fg:{fg};--spot-acc:{acc};--spot-btn:{btn_fg}" aria-labelledby="{sid}">
   <div class="wrap spot-grid">
@@ -740,9 +742,9 @@ def spotlight(pg, season, sid):
       <p class="eyebrow">In season now · {E(eyebrow)}</p>
       <h2 id="{sid}">{E(title)}</h2>
       <p>{E(blurb)}</p>
-      <a class="btn spot-btn" href="{pg.p}collections/{colslug}.html">Shop {E(col["name"])}</a>
+      <div class="spot-links"><a class="btn spot-btn" href="{pg.p}collections/{colslug}.html">Magnets</a><a class="btn spot-btn" href="{pg.p}cards.html">Cards</a><a class="btn spot-btn" href="{pg.p}bookmarks.html">Bookmarks</a><a class="btn spot-btn" href="{pg.p}stickers.html">Stickers</a></div>
     </div>
-    <ul class="products spot-products">
+    <ul class="products lit spot-products">
 {items}
     </ul>
   </div>
@@ -991,15 +993,15 @@ def page_home():
     <div class="wrap">
       <div class="section-head">
         <div>
-          <p class="eyebrow">Shop by collection</p>
-          <h2>Find your kind of design</h2>
+          <p class="eyebrow">Magnets by collection</p>
+          <h2>Find your kind of magnet</h2>
         </div>
         <p>Travel posters, black and white skylines, seasonal favorites, star signs, great paintings and more. {deal()} {vol_badge()}</p>
       </div>
       <ul class="col-grid occ-grid col-limit lit-cols">
 {cards}
       </ul>
-      <div class="see-all"><a class="btn btn-ghost" href="collections/index.html">See all {len(COLLECTIONS)} collections →</a></div>
+      <div class="see-all"><a class="btn btn-ghost" href="collections/index.html">See all {len(COLLECTIONS)} magnet collections →</a></div>
     </div>
   </section>
 
@@ -1103,7 +1105,7 @@ def page_shop():
 <main id="main">
   <div class="wrap page-head">
     <ol class="crumbs"><li><a href="index.html">Home</a></li><li aria-current="page">Shop all</li></ol>
-    <h1 id="shop-title">All designs</h1>
+    <h1 id="shop-title">All magnets</h1>
     <p class="lede">Every magnet in the shop, {TOTAL_TEXT} designs in {len(COLLECTIONS)} collections. Pick a collection or search for a city, a sign or a saying.</p>
     <div class="head-row">
       <label class="search"><span class="visually-hidden">Search designs</span>
@@ -1111,14 +1113,14 @@ def page_shop():
         <input type="search" id="search" placeholder="Search designs" autocomplete="off">
       </label>
       {deal()} {vol_badge()}
-      <span class="count" id="result-count" aria-live="polite" data-all="{TOTAL_TEXT} designs">{TOTAL_TEXT} designs</span>
+      <span class="count" id="result-count" aria-live="polite" data-all="{TOTAL_TEXT} magnets">{TOTAL_TEXT} magnets</span>
     </div>
     {mlang_picker()}
   </div>
 {tabs_filters()}
   <section class="tight">
     <div class="wrap">
-      <p class="filter-now" id="filter-now" hidden><button type="button" class="btn btn-ghost btn-sm" data-filter-all><span aria-hidden="true">←</span> <span>All designs</span></button></p>
+      <p class="filter-now" id="filter-now" hidden><button type="button" class="btn btn-ghost btn-sm" data-filter-all><span aria-hidden="true">←</span> <span>All magnets</span></button></p>
       <div class="fridge">
         <ul class="products four" id="all-products">
 {items}
@@ -1423,7 +1425,7 @@ def page_collections_index():
   <div class="wrap page-head">
     <ol class="crumbs"><li><a href="../index.html">Home</a></li><li aria-current="page">Collections</li></ol>
     <h1>Collections</h1>
-    <p class="lede">{len(COLLECTIONS)} collections, from colorful travel posters to black and white skylines. Mix any of them: {BUNDLE[0]} designs for ${BUNDLE[1]}.</p>
+    <p class="lede">{len(COLLECTIONS)} magnet collections, from colorful travel posters to black and white skylines. Mix any of them: {BUNDLE[0]} magnets for ${BUNDLE[1]}.</p>
   </div>
 {tabs_links(pg, None)}
   <section class="tight">
@@ -1475,7 +1477,7 @@ def page_group(g):
     <p class="eyebrow">{E(g["tag"])}</p>
     <h1>{E(g["name"])}</h1>
     <p class="lede">{E(g["blurb"])}</p>
-    <div class="head-row">{deal()} {vol_badge()}<span class="count">{len(kids)} {g.get("unit", "countries")} · {n} designs · ${PRICE} each</span></div>
+    <div class="head-row">{deal()} {vol_badge()}<span class="count">{len(kids)} {g.get("unit", "countries")} · {n} magnets · ${PRICE} each</span></div>
     {mlang_picker() if multi else ""}
   </div>
 <div class="tabs-bar">
@@ -1543,7 +1545,7 @@ def page_collection(col):
     <p class="eyebrow">{E(col["tag"])}</p>
     <h1>{E(col["name"])}</h1>
     <p class="lede">{E(col["blurb"])}</p>
-    <div class="head-row">{deal()} {vol_badge()}<span class="count">{shown_count(col) + sum(shown_count(s) for s in secs)} designs · ${PRICE} each</span></div>
+    <div class="head-row">{deal()} {vol_badge()}<span class="count">{shown_count(col) + sum(shown_count(s) for s in secs)} magnets · ${PRICE} each</span></div>
     {mlang_picker() if col.get("langs") else ""}
   </div>
 {tabs_links(pg, col["slug"])}
@@ -1865,7 +1867,7 @@ def page_big():
           <p>One from the bees, one from the cities, a few from Christmas and a stack of your own photos. Put any mix of designs and photo packs in your cart and the discount is applied automatically.</p>
           <div class="actions"><a class="btn" href="shop.html">Shop designs</a><a class="btn btn-ghost" style="color:inherit;border-color:currentColor" href="photo-magnets.html">Add your photos</a></div>
         </div>
-        <ul class="occasions">{vol_rows}<li><strong>Any 3 designs</strong><span>for $12, always</span></li></ul>
+        <ul class="occasions">{vol_rows}<li><strong>Any 3 magnets</strong><span>for $12, always</span></li></ul>
       </div>
       <ul class="pkg-grid">
         {chr(10).join(cards)}

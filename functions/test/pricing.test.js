@@ -26,7 +26,8 @@ function loadSiteTotals() {
     if (src[i] === "{") depth++;
     else if (src[i] === "}") { depth--; if (depth === 0) { end = i + 1; break; } }
   }
-  const code = `${decls.join("\n")}\nvar cart = [];\n${src.slice(start, end)}\nthis.run = function (c, now) { cart = c; return totals(now); };\nthis.SALE = SALE;`;
+  const best = src.slice(src.indexOf("function bestOf("), src.indexOf("function totals("));
+  const code = `${decls.join("\n")}\nvar cart = [];\n${best}\n${src.slice(start, end)}\nthis.run = function (c, now) { cart = c; return totals(now); };\nthis.SALE = SALE;`;
   const ctx = {};
   vm.runInNewContext(code, ctx);
   ctx.run.SALE = ctx.SALE;
@@ -350,14 +351,14 @@ test("buy N, get M free: the biggest deal first", () => {
   assert.deepEqual([3, 4, 8, 9, 12, 13, 16, 25, 32].map((n) => freeOf(n, tiers)), [0, 1, 2, 3, 3, 4, 6, 9, 12]);
 });
 
-/* ---- the paper line (30 Dec 2026): bookmarks $4.99 or 3 for $12, ready-made sets, and pieces the customer made ---- */
+/* ---- the paper line (30 Dec 2026): bookmarks $4.99, 3 for $12, 6 for $22..., no ready-made sets, and pieces the customer made ---- */
 test("paper: the site and the server have the same prices per type", () => {
   const src = fs.readFileSync(SITE_JS, "utf8"), P2 = JSON.parse(/var PAPER = (\{.*?\});/.exec(src)[1]);
-  assert.deepEqual(P2, Object.fromEntries(Object.entries(catalog.paper.types).map(([k, t]) => [k, t.bundle ? [t.price, t.bundle.size, t.bundle.price] : [t.price]])));
+  assert.deepEqual(P2, Object.fromEntries(Object.entries(catalog.paper.types).map(([k, t]) => [k, t.deals ? [t.price, t.deals] : [t.price]])));
 });
 
-test("paper: 3 for $12 mixes designs, never mixes with magnets, and a set keeps its price", () => {
-  const siteTotals = loadSiteTotals(), one = "bookmark/one-more-chapter", two = "bookmark/bloom-pt", set = "bookmark-set/readers";
+test("paper: the steps mix designs, never mix with magnets, and always give the best price", () => {
+  const siteTotals = loadSiteTotals(), one = "bookmark/one-more-chapter", two = "bookmark/bloom-pt", card = "card/cozy-cat";
   const total = (cart) => {
     const site = cart.map((l) => (l.kind === "paper" ? paperLine(l.id, l.qty) : { ...l, price: 5 }));
     const t = priceCart(cart, catalog).totals;
@@ -367,8 +368,10 @@ test("paper: 3 for $12 mixes designs, never mixes with magnets, and a set keeps 
   assert.equal(total([{ kind: "paper", id: one, qty: 1 }]), 499);
   assert.equal(total([{ kind: "paper", id: one, qty: 2 }, { kind: "paper", id: two, qty: 1 }]), 1200);
   assert.equal(total([{ kind: "paper", id: one, qty: 2 }, { kind: "design", id: designIds[0], qty: 1 }]), 1498);
-  assert.equal(total([{ kind: "paper", id: set, qty: 1 }, { kind: "paper", id: one, qty: 2 }]), 1200 + 998);
-  assert.equal(total([{ kind: "paper", id: one, qty: 30 }]), 12000);   // no big-order % on top
+  assert.equal(total([{ kind: "paper", id: one, qty: 7 }]), 2200 + 499);
+  assert.equal(total([{ kind: "paper", id: one, qty: 9 }, { kind: "paper", id: card, qty: 6 }]), 3400 + 2000 + 599);
+  assert.equal(total([{ kind: "paper", id: one, qty: 30 }]), 7200 + 2200);   // no big-order % on top
+  for (let n = 1; n < 60; n++) assert.ok(total([{ kind: "paper", id: card, qty: n }]) <= total([{ kind: "paper", id: card, qty: n + 1 }]), String(n));
   const t = priceCart([{ kind: "paper", id: one, qty: 30 }, { kind: "design", id: designIds[0], qty: 3 }], catalog);
   assert.equal(t.totals.magnets, 3);
   assert.equal(allocate(t.lines, t.totals).reduce((a, x) => a + x.net, 0), t.totals.goods);
@@ -394,5 +397,5 @@ test("stickers are sold in packs only: picked one by one, or the customer's own"
   assert.deepEqual([own.totals.goods, own.items[0].count, own.items[0].title, big.totals.goods], [1800, 12, "12 personalized stickers", 2100]);
   assert.equal(priceCart([{ kind: "paper", id: "sticker-pack/6", set: six, qty: 1 }, { kind: "paper", id: "sticker-pack/6", set: six.slice().reverse(), qty: 1 }], catalog).items.length, 2);
   for (const l of [{ id: one }, { id: one, qty: 12 }, { id: "sticker-pack/6", set: six.slice(1) }, { id: "sticker-pack/6" }, { id: "sticker-pack/3", set: six.slice(3) }, { id: "sticker-pack/6", set: six.slice(1).concat("bookmark/bloom") },
-    { id: "sticker-pack/6", set: six.slice(1).concat("card-set/occasions") }, { id: "custom/sticker", file }, { id: "custom/sticker", file, count: 5 }, { id: "custom/sticker", file, count: 24 }]) assert.throws(() => go(l), (e) => e.code === "invalid-argument", JSON.stringify(l));
+    { id: "sticker-pack/6", set: six.slice(1).concat("card/cozy-cat") }, { id: "custom/sticker", file }, { id: "custom/sticker", file, count: 5 }, { id: "custom/sticker", file, count: 24 }]) assert.throws(() => go(l), (e) => e.code === "invalid-argument", JSON.stringify(l));
 });
