@@ -53,6 +53,7 @@ export default {
     try {
       const key = decodeURIComponent(new URL(req.url).pathname.replace(/^\/+/, ""));
       if (!key || key.includes("..")) return fetch(req);
+      if (key.startsWith("m/")) { const page = key.endsWith(".html") ? await env.BUCKET.get(key) : null; return page ? serve(page, req) : fetch(req); }
       let obj = await env.BUCKET.get(key);
       if (obj) {
         ctx.waitUntil(checkLater(env, key, obj).catch(() => {}));

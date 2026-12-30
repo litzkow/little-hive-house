@@ -14,6 +14,10 @@ name: "R2: enviar imagens"
 on:
   push:
     branches: [r2-inbox]
+  workflow_run:            # depois de cada publicação do site: as páginas dos ímãs que mudaram
+    workflows: ["Publicar o site"]
+    types: [completed]
+    branches: [main]
   workflow_dispatch:
     inputs:
       mode:
@@ -38,10 +42,11 @@ env:
   AWS_RESPONSE_CHECKSUM_VALIDATION: WHEN_REQUIRED
   R2: ${{ secrets.R2_ENDPOINT }}
   BUCKET: s3://lhh-assets
-  MODE: ${{ github.event_name == 'push' && 'inbox' || inputs.mode }}
+  MODE: ${{ github.event_name == 'push' && 'inbox' || github.event_name == 'workflow_run' && 'paginas' || inputs.mode }}
 
 jobs:
   sync:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     timeout-minutes: 180
     steps:
@@ -62,7 +67,9 @@ jobs:
         with:
           ref: ${{ env.MODE == 'inbox' && 'r2-inbox' || (env.MODE == 'raw' && 'raw-assets' || 'main') }}
           sparse-checkout-cone-mode: false
-          sparse-checkout: ${{ env.MODE == 'paginas' && '/m/' || '/*' }}
+          sparse-checkout: |
+            ${{ env.MODE == 'paginas' && '/m/' || '/*' }}
+            /tools/r2/
           fetch-depth: 1
           lfs: false
 
@@ -81,11 +88,8 @@ jobs:
                 [ -d "$d" ] && { echo "== $d ($(find "$d" -type f | wc -l) arquivos)"; up "$d" "$d"; }
               done ;;
             paginas)
-              # as páginas dos ímãs (29 dez 2026): saem do GitHub Pages para o R2, para o catálogo poder crescer
-              echo "== m ($(find m -type f | wc -l) páginas)"
-              aws s3 sync m "$BUCKET/m" --endpoint-url "$R2" --no-progress --only-show-errors \
-                --content-type "text/html; charset=utf-8" --cache-control "public, max-age=600"
-              echo "No R2: $(aws s3 ls "$BUCKET/m/" --recursive --summarize --endpoint-url "$R2" | tail -2 | tr '\n' ' ')" ;;
+              # as páginas dos ímãs (29 dez 2026): o Worker as serve do R2, para o catálogo poder crescer
+              python3 tools/r2/paginas.py ;;
             raw)
               mkdir -p /tmp/orig && find . -maxdepth 1 -type f ! -name '.*' -exec mv {} /tmp/orig/ \;
               echo "== originais ($(ls /tmp/orig | wc -l))"; up /tmp/orig originals ;;
