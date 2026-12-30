@@ -222,7 +222,7 @@ window.LHH_LOCALE = { en: 'en-US', es: 'es-US', pt: 'pt-BR', zh: 'zh-CN', fil: '
   function lineThumb(l) {
     var src = '';
     if (l.kind === 'design' && /^[a-z0-9-]+\/[a-z0-9-]+$/.test(l.id || '')) src = ROOT + 'assets/art/' + l.id + '.webp';
-    else if (l.kind === 'paper' && l.thumb && /^(assets\/art\/_paper\/|data:image\/)/.test(l.thumb)) src = /^data:/.test(l.thumb) ? l.thumb : ROOT + l.thumb;
+    else if (l.kind === 'paper' && l.thumb && /^(assets\/art\/|data:image\/)/.test(l.thumb)) src = /^data:/.test(l.thumb) ? l.thumb : ROOT + l.thumb;
     else if (l.photos && l.photos.length && /^[a-z0-9-]+$/.test(l.photos[0].frame || '')) src = ROOT + 'assets/email/thumbs/frames/' + l.photos[0].frame + '.jpg';
     else if (l.kind === 'package' && /^[a-z0-9-]{2,40}$/.test(l.style || '') && l.style !== 'own' && l.style !== 'qr') src = ROOT + 'assets/occasions/' + l.style + '.webp';
     else src = ROOT + 'assets/favicon.svg';
@@ -732,7 +732,7 @@ window.LHH_LOCALE = { en: 'en-US', es: 'es-US', pt: 'pt-BR', zh: 'zh-CN', fil: '
       (r && r.lines || []).forEach(function (l) {
         if (cart.some(function (c) { return c.kind === l.kind && c.id === l.id; })) return;   /* already in this cart */
         if (l.kind === 'design') addLine({ id: l.id, kind: 'design', name: l.title + ' magnet', detail: '2 × 2 in · ' + l.collection, price: l.price, qty: l.qty }, true);
-        else if (l.kind === 'paper') addLine({ id: l.id, kind: 'paper', type: l.type, typeName: l.typeName, name: l.title, detail: l.typeName + ' · ' + l.size, price: l.price, qty: l.qty, set: l.set || undefined, thumb: l.set ? undefined : 'assets/art/_paper/' + l.id + '.webp' }, true);
+        else if (l.kind === 'paper') addLine({ id: l.id, kind: 'paper', type: l.type, typeName: l.typeName, name: l.title, detail: l.typeName + ' · ' + l.size, price: l.price, qty: l.qty, set: l.set || undefined, thumb: l.art }, true);
         else addLine({ id: l.id, kind: 'package', name: l.title, count: l.size, price: l.price, qty: l.qty, style: l.style || undefined, detail: l.size + ' magnets · we plan the design with you by email after checkout' }, true);
       });
       clean(); openCart();
@@ -879,10 +879,12 @@ document.addEventListener("click", function (e) {
     return out;
   }
   function fit() {
-    h.classList.remove('nav-tight', 'nav-squeeze');
+    h.classList.remove('nav-less', 'nav-tight', 'nav-squeeze');
     if (!over()) return;   /* English too since the Bookmarks link (30 Dec 2026) */
+    h.classList.add('nav-less');   /* first without the extra links, then closer together */
+    if (!over()) return;
     h.classList.add('nav-tight');
-    if (over()) { h.classList.remove('nav-tight'); h.classList.add('nav-squeeze'); }
+    if (over()) { h.classList.remove('nav-less', 'nav-tight'); h.classList.add('nav-squeeze'); }
   }
   var t;
   window.addEventListener('resize', function () { clearTimeout(t); t = setTimeout(fit, 120); });

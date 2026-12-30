@@ -76,7 +76,7 @@
     }
     if (it.kind === 'paper') {
       return { title: it.title, detail: [it.typeName, it.size, it.set ? 'Set of ' + it.set.length : ''].filter(Boolean).join(' · '), qty: q, amount: (it.unit || 0) * q,
-               art: it.custom ? HIVE_ART : 'img', src: it.custom ? '' : BASE + 'assets/art/_paper/' + (it.set ? it.set[0] : it.id) + '.webp' };
+               art: it.custom ? HIVE_ART : 'img', src: it.custom ? '' : BASE + 'assets/art/' + String(it.set ? it.set[0] : it.id).replace(/^(?:(?:sticker|card)\/(?=[a-z0-9-]+\/)|)/, function (m) { return m ? '' : '_paper/'; }) + '.webp' };
     }
     if (it.kind === 'photos') {
       var n = it.photoCount || (it.photos || it.frames || []).length;

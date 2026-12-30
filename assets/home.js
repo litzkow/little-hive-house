@@ -3,6 +3,7 @@
    plain links, the line stays in the middle, and nothing is hidden. */
 (function () {
   "use strict";
+  if (/^(pt|es|fr|fil|vi|zh|ko|ru|ar)$/.test(window.LHH_LANG || "")) document.querySelectorAll("[data-hero]").forEach(function (i) { i.src = i.getAttribute("data-hero") + "-" + window.LHH_LANG + ".webp"; });
   var calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
   var html = document.documentElement;
 
@@ -17,10 +18,10 @@
     var HOLD = 140, TIDY = 8000, top = 20, tidy = 0, held = null, all = [];
 
     /* where the door is in each picture, in parts of its width and height (kitchen-tall / kitchen-wide.webp) */
-    function zone() {
+    function zone() {   /* the table (30 Dec 2026): anywhere on it, never on the words */
       var W = door.clientWidth, H = door.clientHeight, tall = W < H, hero = door.closest(".hx").getBoundingClientRect(), d = door.getBoundingClientRect();
-      var z = tall ? { l: .015 * W, r: .85 * W, t: .588 * H, b: .99 * H, round: [.77 * W, .67 * H] }
-                   : { l: .618 * W, r: .995 * W, t: hero.top - d.top + 52, b: .985 * H, knob: [.62 * W, .755 * H, .83 * W, .91 * H] };
+      var z = tall ? { l: .02 * W, r: .98 * W, t: .56 * H, b: .99 * H }
+                   : { l: .575 * W, r: .99 * W, t: hero.top - d.top + 30, b: .985 * H };
       if (document.documentElement.dir === "rtl") {
         var l = z.l; z.l = W - z.r; z.r = W - l; z.rtl = true;
         if (z.round) z.round[0] = W - z.round[0];

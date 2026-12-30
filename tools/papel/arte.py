@@ -172,7 +172,7 @@ P_={'pet-luna':('Luna','cat','#f7e4d8','#5b3f4b','#d98c74','IS SAVING YOUR PAGE'
 for k,a in P_.items(): D[k]=(lambda a=a: pet(*a))
 def svg(k): return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="100%" height="100%" style="display:block">'+D[k]().replace('id="','id="'+k+'_').replace('url(#','url(#'+k+'_')+'</svg>'
 def shot(htmls,out,w,h,scale=1):
-    p=pathlib.Path('/tmp/arte.html'); p.write_text(f'<meta charset=utf-8><style>{CSS}*{{margin:0;box-sizing:border-box}}</style>'+htmls)
+    p=pathlib.Path(f'/tmp/arte-{__import__("os").getpid()}.html'); p.write_text(f'<meta charset=utf-8><style>{CSS}*{{margin:0;box-sizing:border-box}}</style>'+htmls)
     subprocess.run(['google-chrome','--headless=new','--no-sandbox','--disable-gpu','--hide-scrollbars','--allow-file-access-from-files',f'--force-device-scale-factor={scale}',f'--window-size={w},{h}','--virtual-time-budget=4000',f'--screenshot={out}',f'file://{p}'],check=True,capture_output=True)
 
 VERSO={'one-more-chapter':('#fdf3dc','#1d2945'),'bee-still':('#fdf5e0','#8a5a12'),'saudade':('#f6efdf','#2f568f'),'waheguru':('#f7eccf','#1c2c55'),'page-by-page':('#f8ebdb','#2f4b6e'),'bloom':('#eef0e4','#46573f'),'be-still':('#fbf4e4','#4a3a4c'),'lost-in-a-book':('#eceadb','#3f5a4b')}

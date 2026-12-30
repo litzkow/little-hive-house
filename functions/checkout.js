@@ -77,7 +77,7 @@ function stripeLineItems(priced, base = siteUrl(), tax = false, lang = "en") {
     } else if (l.kind === "photos") {
       product.description = pt ? `${l.count} ímãs com foto personalizados, 2 × 2 pol. (5 cm)` : T(`${l.count} custom photo magnets, 2 × 2 in`);
     } else if (l.kind === "paper") {
-      if (!l.custom && !l.set) product.images = [`${base}/assets/email/paper/${l.id}.jpg`];
+      if (!l.custom && !l.set) product.images = [`${base}/${require("./orders").paperMail(l)}`];
       const what = `${l.typeName}, ${l.size}`;
       if (pt) { const I = require("./emails/i18n"); I.set("pt"); try { product.description = I.tx(what); } finally { I.set("en"); } } else product.description = T(what);
     } else if (l.kind === "package" && l.digital) {

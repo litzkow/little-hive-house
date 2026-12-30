@@ -1,95 +1,155 @@
 "use strict";
-/* The print sheets of the paper line (30 Dec 2026): bookmarks, 2 x 7 in, four on a US Letter page, printed on both sides.
-   Page 1 is the front of the first four, page 2 their backs, and so on: print with 2-Sided on and Long Edge binding.
-   Front and back sit in the same place, both with the picture going past the cut, so a small shift of the paper leaves
-   no white line. The cut marks are only on the front. Same measures as tools/papel/folhas.py. */
+/* The print sheets of the paper line (30 Dec 2026), US Letter, one PDF per kind of paper:
+     bookmark  2 x 7 in, four a page, both sides: page 1 is the fronts, page 2 their backs (2-Sided on, Long Edge)
+     sticker   2 x 2 in, twelve a page on sticker paper; the rectangles (3 x 2 in) eight a page
+     card      5 x 7 in folded, one a page (Landscape): cut 10 x 7, fold in the middle. Page 1 is the outside, page 2 the inside: a line
+             and room to write (2-Sided on, Long Edge, like the bookmarks)
+   Every picture goes a little past the cut, so a small shift leaves no white line, and there is white paper between the
+   pieces, so each straight cut is only one piece's. Same measures as tools/papel/folhas.py. */
 const { siteUrl, nowIso, AppError } = require("./config");
 const deps = require("./deps");
 
-const IN = 72, DPI = 450, W = 2, H = 7, LEFT = 0.75, TOP = 0.75, STEP = 2.5, PER = 4, BLEED = 0.14;
+const IN = 72, DPI = 450, PER = 4, GAP = 0.3;
 const LANGS = ["pt", "es", "fr", "fil", "vi", "zh", "ko", "ru", "ar"];
-const ID = /^bookmark\/[a-z0-9-]{2,80}$/;
+const KINDS = { bookmark: "bookmarks", sticker: "stickers", card: "cards" };
+const OF_SHOP = /^(?:sticker|card)\/([a-z0-9-]+\/[a-z0-9-]+)$/;
+const kindOf = (type) => (type === "sticker-big" ? "sticker" : type);
+const inches = (size) => { const m = /([\d.]+)\s*×\s*([\d.]+)/.exec(String(size || "")); return m ? [Number(m[1]), Number(m[2])] : null; };
 
-/** Pure: the pieces to print, one entry per bookmark: [{front, back, title}] (addresses on the site or a Storage path). */
-function plan(order) {
-  const out = [], skipped = [];
-  const lang = LANGS.includes(order && order.lang) ? `-${order.lang}` : "";
+/** Pure: the pieces of one kind to print, one entry per copy: [{front, back?, w, h, title}]. */
+function plan(order, kind = "bookmark") {
+  const out = [], lang = LANGS.includes(order && order.lang) ? `-${order.lang}` : "";
   (order && Array.isArray(order.items) ? order.items : []).forEach((it) => {
-    if (!it || it.kind !== "paper") return;
-    if (it.type !== "bookmark") { skipped.push(it.title || it.id); return; }
-    const one = it.custom
-      ? [{ front: { path: it.file }, back: { url: `assets/print/_paper/bookmark/page-by-page${lang}_v.jpg` }, title: it.words || it.title }]
-      : (it.set || [it.id]).filter((id) => ID.test(String(id))).map((id) => ({ front: { url: `assets/print/_paper/${id}.jpg` }, back: { url: `assets/print/_paper/${id}_v.jpg` }, title: it.title }));
+    if (!it || it.kind !== "paper" || kindOf(it.type) !== kind) return;
+    const [w, h] = kind === "bookmark" ? [2, 7] : kind === "card" ? [5, 7] : inches(it.size) || [2, 2];
+    const ids = it.custom ? [""] : it.set || [it.id];
+    const one = ids.map((id, i) => {
+      const shop = OF_SHOP.exec(id), url = shop ? `assets/print/${shop[1]}.jpg` : `assets/print/_paper/${id}.jpg`;
+      const p = { front: it.custom ? { path: it.file } : { url, ...(shop ? { or: `assets/art/${shop[1]}.webp` } : {}) }, w, h, title: it.words || it.title };
+      if (kind === "bookmark") p.back = { url: it.custom ? `assets/print/_paper/bookmark/page-by-page${lang}_v.jpg` : `assets/print/_paper/${id}_v.jpg` };
+      if (kind === "card") {
+        const l = it.inside ? it.inside + (it.lang && it.lang !== "en" ? `-${it.lang}` : "") : (it.insides || [])[i];
+        if (l) p.inside = { url: `assets/print/_paper/card-in/${l}.jpg` };
+      }
+      if (kind === "card" && shop) p.mat = true;   // a square painting on a white card, with paper around it
+      return p;
+    });
     for (let q = 0; q < Math.max(1, Number(it.qty) || 1); q++) out.push(...one);
   });
-  return { pieces: out, sheets: Math.ceil(out.length / PER), skipped };
+  return out;
 }
 
-/** Pure: where the piece in place n of a page goes, in points (the same for front and back). */
-const spot = (n) => ({ x: LEFT * IN, y: (TOP + n * STEP) * IN, w: H * IN, h: W * IN });
+/** Pure: the pages of one kind: [{land, back, at: [{n, x, y, w, h}]}] in inches (n: which piece). */
+function pages(pieces, kind) {
+  const out = [];
+  if (kind === "bookmark") {
+    for (let s = 0; s < pieces.length; s += PER) {
+      const at = pieces.slice(s, s + PER).map((p, i) => ({ n: s + i, x: 0.75, y: 0.75 + i * 2.5, w: 7, h: 2 }));
+      out.push({ at }, { at, back: true });
+    }
+  } else if (kind === "card") {
+    const any = pieces.some((p) => p.inside);   // then every card has its second page, so the two sides never get out of step
+    pieces.forEach((p, n) => { const at = [{ n, x: 0.5, y: 0.75, w: 10, h: 7 }]; out.push({ land: true, at }); if (any) out.push({ land: true, at, back: true }); });
+  } else {
+    const by = {};
+    pieces.forEach((p, n) => { (by[`${p.w}x${p.h}`] = by[`${p.w}x${p.h}`] || []).push(n); });
+    Object.values(by).forEach((ns) => {
+      const { w, h } = pieces[ns[0]], cols = Math.floor((7.7 + GAP) / (w + GAP)), rows = Math.floor((10.2 + GAP) / (h + GAP));
+      const x0 = (8.5 - cols * w - (cols - 1) * GAP) / 2, y0 = (11 - rows * h - (rows - 1) * GAP) / 2;
+      for (let s = 0; s < ns.length; s += cols * rows) {
+        out.push({ at: ns.slice(s, s + cols * rows).map((n, i) => ({ n, x: x0 + (i % cols) * (w + GAP), y: y0 + Math.floor(i / cols) * (h + GAP), w, h })) });
+      }
+    });
+  }
+  return out;
+}
 
-async function build(order, { fetchImpl, readFile } = {}) {
-  const { pieces, sheets, skipped } = plan(order);
-  if (!pieces.length) throw new AppError("failed-precondition", skipped.length ? "Only bookmarks have a print sheet for now." : "There are no bookmarks in this order.");
-  const sharp = require("sharp"), PDFDocument = require("pdfkit");
-  const b = Math.round(BLEED * DPI), done = new Map();
-  const load = async (src) => {
-    if (src.path) return readFile(src.path);
-    const res = await (fetchImpl || fetch)(`${siteUrl()}/${src.url}`, { headers: { "User-Agent": "LittleHiveHouse-papersheet/1" } });
-    if (!res.ok) throw new Error(`HTTP ${res.status} for ${src.url}`);
+async function build(order, { kind = "bookmark", fetchImpl, readFile } = {}) {
+  const pieces = plan(order, kind);
+  if (!pieces.length) throw new AppError("failed-precondition", `There are no ${KINDS[kind] || "paper pieces"} in this order.`);
+  const sharp = require("sharp"), PDFDocument = require("pdfkit"), done = new Map();
+  const get = async (url) => {
+    const res = await (fetchImpl || fetch)(`${siteUrl()}/${url}`, { headers: { "User-Agent": "LittleHiveHouse-papersheet/1" } });
+    if (!res.ok) throw new Error(`HTTP ${res.status} for ${url}`);
     return Buffer.from(await res.arrayBuffer());
   };
-  // turned on its side, with the picture mirrored a little past the cut; each different picture is made once
-  const picture = (src, back) => {
-    const k = `${src.path || src.url}|${back}`;
+  const load = (src) => (src.path ? readFile(src.path) : get(src.url).catch((e) => { if (src.or) return get(src.or); throw e; }));
+  // the picture at its size, mirrored a little past the cut, turned if needed; each different one is made once
+  const picture = (src, w, h, bleed, turn = 0) => {
+    const k = [src.path || src.url, w, h, bleed, turn].join("|"), b = Math.round(bleed * DPI);
     if (!done.has(k)) {
-      done.set(k, load(src).then((buf) => sharp(buf).flatten({ background: "#ffffff" }).resize(W * DPI, H * DPI, { fit: "cover" }).toBuffer())
-        .then((buf) => sharp(buf).extend({ top: b, bottom: b, left: b, right: b, extendWith: "mirror" }).toBuffer())
-        .then((buf) => sharp(buf).rotate(back ? 90 : 270).jpeg({ quality: 92, chromaSubsampling: "4:4:4" }).toBuffer()));
+      done.set(k, (async () => {
+        let buf = await sharp(await load(src)).flatten({ background: "#ffffff" }).resize(Math.round(w * DPI), Math.round(h * DPI), { fit: "cover", kernel: "lanczos3" }).toBuffer();
+        if (b) buf = await sharp(buf).extend({ top: b, bottom: b, left: b, right: b, extendWith: "mirror" }).toBuffer();
+        return sharp(buf).rotate(turn).jpeg({ quality: 92, chromaSubsampling: "4:4:4" }).toBuffer();
+      })());
     }
     return done.get(k);
   };
-  const doc = new PDFDocument({ size: "LETTER", margin: 0, autoFirstPage: false, info: { Title: `Bookmarks ${order.number || ""}`.trim() } });
+  const doc = new PDFDocument({ size: "LETTER", margin: 0, autoFirstPage: false, info: { Title: `${KINDS[kind]} ${order.number || ""}`.trim() } });
   const chunks = [];
   doc.on("data", (c) => chunks.push(c));
   const end = new Promise((ok, no) => { doc.on("end", ok); doc.on("error", no); });
-  const bl = BLEED * IN;
-  for (let s = 0; s < sheets; s++) {
-    const group = pieces.slice(s * PER, s * PER + PER);
-    for (const back of [false, true]) {
-      doc.addPage();
-      for (let n = 0; n < group.length; n++) {
-        const p = spot(n);
-        doc.image(await picture(back ? group[n].back : group[n].front, back), p.x - bl, p.y - bl, { width: p.w + 2 * bl, height: p.h + 2 * bl });
-      }
-      if (!back) {
-        doc.lineWidth(0.5).strokeColor("#777777");
-        for (let n = 0; n < group.length; n++) {
-          const p = spot(n);
-          for (const [x, sx] of [[p.x, -1], [p.x + p.w, 1]]) for (const [y, sy] of [[p.y, -1], [p.y + p.h, 1]]) {
-            doc.moveTo(x + sx * 0.19 * IN, y).lineTo(x + sx * 0.36 * IN, y).stroke();
-            doc.moveTo(x, y + sy * 0.17 * IN).lineTo(x, y + sy * 0.24 * IN).stroke();
-          }
+  const put = (buf, x, y, w, h) => doc.image(buf, x * IN, y * IN, { width: w * IN, height: h * IN });
+  const tick = (x1, y1, x2, y2) => doc.moveTo(x1 * IN, y1 * IN).lineTo(x2 * IN, y2 * IN).stroke();
+  const list = pages(pieces, kind);
+  for (const pg of list) {
+    doc.addPage({ size: "LETTER", margin: 0, layout: pg.land ? "landscape" : "portrait" });
+    for (const s of pg.at) {
+      const p = pieces[s.n], B = kind === "bookmark" ? 0.14 : 0.1;
+      if (kind === "bookmark") put(await picture(pg.back ? p.back : p.front, 2, 7, B, pg.back ? 90 : 270), s.x - B, s.y - B, s.w + 2 * B, s.h + 2 * B);
+      else if (kind === "card" && pg.back) {
+        if (!p.inside) continue;
+        doc.save().rotate(180, { origin: [5.5 * IN, 4.25 * IN] });   // upright once the sheet is turned on its long edge and the card opened
+        put(await picture(p.inside, 5, 7, 0), s.x + 5, s.y, 5, 7);
+        doc.restore();
+      } else if (kind === "card") {
+        if (p.mat) {
+          put(await picture(p.front, 4.2, 4.2, 0), s.x + 5.4, s.y + 1.05, 4.2, 4.2);
+          doc.lineWidth(0.6).strokeColor("#c9b98f").rect((s.x + 5.32) * IN, (s.y + 0.97) * IN, 4.36 * IN, 4.36 * IN).stroke();
+        } else {
+          const full = await picture(p.front, 5, 7, B);   // the painting on the whole front; it stops at the fold
+          doc.save().rect((s.x + 5) * IN, (s.y - B) * IN, (5 + B) * IN, (7 + 2 * B) * IN).clip();
+          put(full, s.x + 5 - B, s.y - B, 5 + 2 * B, 7 + 2 * B);
+          doc.restore();
         }
+        doc.font("Helvetica").fontSize(7).fillColor("#6a5845").text("LITTLE HIVE HOUSE", s.x * IN, (s.y + 6.35) * IN, { width: 5 * IN, align: "center", characterSpacing: 1.6, lineBreak: false });
+        doc.fontSize(6.5).text("littlehivehouse.com", s.x * IN, (s.y + 6.5) * IN, { width: 5 * IN, align: "center", lineBreak: false });
+      } else put(await picture(p.front, p.w, p.h, B), s.x - B, s.y - B, s.w + 2 * B, s.h + 2 * B);
+    }
+    if (pg.back) continue;
+    doc.lineWidth(0.5).strokeColor("#777777");
+    for (const s of pg.at) {
+      const [a, c] = kind === "bookmark" ? [0.19, 0.36] : kind === "card" ? [0.14, 0.32] : [0.11, 0.15], v = kind === "bookmark" ? [0.17, 0.24] : [a, c];
+      for (const [x, sx] of [[s.x, -1], [s.x + s.w, 1]]) for (const [y, sy] of [[s.y, -1], [s.y + s.h, 1]]) {
+        tick(x + sx * a, y, x + sx * c, y);
+        tick(x, y + sy * v[0], x, y + sy * v[1]);
+      }
+      if (kind === "card") {   // where to fold
+        doc.dash(2, { space: 2 });
+        tick(s.x + 5, s.y - 0.36, s.x + 5, s.y - 0.14);
+        tick(s.x + 5, s.y + 7.14, s.x + 5, s.y + 7.36);
+        doc.undash();
       }
     }
   }
   doc.end();
   await end;
-  return { pdf: Buffer.concat(chunks), sheets, pieces: pieces.length, skipped };
+  return { pdf: Buffer.concat(chunks), sheets: list.filter((p) => !p.back).length, pieces: pieces.length };
 }
 
 let builder = build;
 function setBuilder(fn) { builder = fn || build; }   // tests: no sharp there
 
-/** Makes the order's bookmark sheets, keeps them next to the other PDFs and gives a link to open. */
-async function forOrder(ref, id, order, by) {
-  const bucket = deps.bucket(), path = `orders/${id}/paper-sheet.pdf`;
-  const out = await builder(order, { readFile: async (p) => (await bucket.file(p).download())[0] });
+/** Makes the order's sheets of one kind, keeps them next to the other PDFs and gives a link to open. */
+async function forOrder(ref, id, order, by, kind = "bookmark") {
+  if (!KINDS[kind]) throw new AppError("invalid-argument", "Unknown kind of paper.");
+  const bucket = deps.bucket(), path = `orders/${id}/${KINDS[kind]}.pdf`;
+  const out = await builder(order, { kind, readFile: async (p) => (await bucket.file(p).download())[0] });
   await bucket.file(path).save(out.pdf, { contentType: "application/pdf", resumable: false, metadata: { cacheControl: "private, max-age=0", metadata: { orderId: id, by } } });
   const meta = { path, sheets: out.sheets, pieces: out.pieces, at: nowIso(), by };
-  if (ref) await ref.update({ paperSheet: meta, updatedAt: nowIso() });
-  return { meta, link: await require("./printsheet").downloadUrl(path, `${order.number || id}-bookmarks.pdf`) };
+  if (ref) await ref.update({ [`paperSheet.${kind}`]: meta, updatedAt: nowIso() });
+  return { meta, link: await require("./printsheet").downloadUrl(path, `${order.number || id}-${KINDS[kind]}.pdf`) };
 }
 
-module.exports = { plan, spot, build, forOrder, setBuilder, PER };
+module.exports = { plan, pages, build, forOrder, setBuilder, KINDS };

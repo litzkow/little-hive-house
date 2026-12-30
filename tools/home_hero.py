@@ -29,6 +29,22 @@ HERO_MAGNETS = [
     (_A + "home-notes/welcome-home-painted", "m/home-notes/welcome-home-painted.html", "Welcome Home", "$5", (1024, 112), -1.6),
     (_A + "brasil/cafune-painted", "m/brasil/cafune-painted.html", "Cafuné", "$5", (1251, 117), 1.3),
 ]
+# 30 Dec 2026: the shop is a little paper shop now, so the first picture is a table with a bit of everything (the scenes:
+# ChatGPT, table-wide.webp 2100 x 1024 and table-tall.webp 1024 x 1836). Kinds: card 5 x 7, bm 2 x 7, sq 2 x 2, all to the
+# same scale. (kind, picture, page, name, price, place in % of the wide picture, place in % of the tall one, tilt)
+_B = "assets/art/_paper/bookmark/"
+HERO_TABLE = [
+    ("card", _A + "birth-flowers/june-rose-painted", "cards.html", "Card", "$5.99", (59, 25), (5, 57.2), -2.2),
+    ("bm", _B + "one-more-chapter", "bookmarks.html", "Bookmark", "$4.99", (76.6, 24.5), (46.5, 57.2), 1.6),
+    ("bm", _B + "bloom", "bookmarks.html", "Bookmark", "$4.99", (84, 26), (63.5, 57.8), -1.4),
+    ("sq", _A + "places/new-york-poster", "shop.html", "Magnet", "$5", (91.8, 25), (81, 57.2), 2),
+    ("sq", _S + "family-1", "photo-magnets.html", "Your photos", "$4", (91.6, 41.5), (80.6, 67.8), -2),
+    ("sq", _A + "great-masters/the-great-wave-painted", "stickers.html", "Sticker", "$3.50", (92, 58), (81.2, 78.4), 1.4),
+    ("sq", None, "", "", "$5", (59.4, 77.5), (5, 89.4), 1.8),
+    ("sq", _A + "world/santorini-poster", "stickers.html", "Sticker", "$3.50", (67.4, 78.3), (24, 90), -1.6),
+    ("sq", _S + "pets-1", "photo-magnets.html", "Your photos", "$4", (75.4, 77.6), (43, 89.3), 2.2),
+    ("sq", _A + "kitchen-words/just-a-pinch-painted", "shop.html", "Magnet", "$5", (83.4, 78.4), (62, 90), -1.8),
+]
 # (first day, last day, id, the magnet). Every day of the year is in exactly one of them.
 HERO_SEASONS = [
     ("12-26", "01-03", "newyear", ["holidays/happy-new-year-painted"]),
@@ -55,7 +71,7 @@ def small(img):
 
 def magnets():
     OUT.mkdir(exist_ok=True)
-    for img in [m[0] for m in HERO_MAGNETS if m[0]] + [_A + d for se in HERO_SEASONS for d in se[3]]:
+    for img in [m[0] for m in HERO_MAGNETS if m[0]] + [m[1] for m in HERO_TABLE if m[0] == 'sq' and m[1]] + [_A + d for se in HERO_SEASONS for d in se[3]]:
         with Image.open(ROOT / (img + ".webp")) as im:
             im.convert("RGB").resize((400, 400), Image.LANCZOS).save(ROOT / small(img), quality=80, method=6)
 

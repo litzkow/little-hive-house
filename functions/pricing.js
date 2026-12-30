@@ -54,6 +54,20 @@ function freeOf(n, tiers) {
   return free;
 }
 
+/* A paper piece by its id, or null: what's in the catalog (bookmarks, sets, the new art), or any design of the shop as a
+   sticker ("sticker/places/new-york") or, the ones chosen for it, as a card ("card/holidays/happy-birthday-pt"). */
+const PAPER_OF = /^(sticker|card)\/([a-z0-9-]+)\/([a-z0-9-]+)$/;
+function paperItem(id, catalog = loadCatalog()) {
+  const paper = catalog.paper || { types: {}, items: {} };
+  if (Object.prototype.hasOwnProperty.call(paper.items, id)) return paper.items[id];
+  const m = PAPER_OF.exec(String(id || "")), design = m && `${m[2]}/${m[3]}`, d = m && catalog.designs[design];
+  if (!d || !paper.types[m[1]] || (paper.off || []).includes(m[2])) return null;
+  const base = design.replace(/-(pt|es|fr|fil|vi|zh|ko|ru|ar)$/, "");
+  if (m[1] === "card" && !(paper.cards || []).includes(base)) return null;
+  const inside = m[1] === "card" && (paper.cardIn || {})[base];   // the line printed inside the card (tools/papel/dentro.py)
+  return { type: m[1], title: String(d.title).split(" · ")[0], design, ...(inside ? { in: inside, lang: design === base ? "en" : design.slice(base.length + 1) } : {}) };
+}
+
 /* Paper pieces: what each type saves with its "N for $X", {bookmark: cents}. Ready-made sets already have their price. */
 function paperBundles(lines, paper) {
   const n = {}, out = {};
@@ -233,13 +247,16 @@ function priceCart(cart, catalog = loadCatalog(), now = Date.now()) {
       // bookmarks, stickers and cards (30 Dec 2026): ready-made, a ready-made set, or made by the customer (custom/<type>)
       const id = str(raw.id, 120), paper = catalog.paper || { types: {}, items: {} };
       const own = /^custom\/([a-z0-9-]{2,30})$/.exec(id);
-      const it = own ? (paper.types[own[1]] ? { type: own[1], title: `Personalized ${paper.types[own[1]].name.toLowerCase()}` } : null) : paper.items[id];
+      const it = own ? (paper.types[own[1]] ? { type: own[1], title: `Personalized ${paper.types[own[1]].name.toLowerCase()}` } : null) : paperItem(id, catalog);
       if (!it) throw bad(`We couldn't find "${id || "that item"}". Please remove it from your cart and add it again.`);
       const type = paper.types[it.type], qty = intQty(raw.qty, MAX_QTY, it.title);
       const unit = cents(it.set ? it.price : type.price);
-      const item = { kind: "paper", id, type: it.type, typeName: type.name, size: type.size, title: it.title, qty, unit: dollars(unit) };
+      const item = { kind: "paper", id, type: it.type, typeName: type.name, size: it.size || type.size, title: it.title, qty, unit: dollars(unit) };
+      if (it.design) item.design = it.design;
       if (it.lang) item.lang = it.lang;
       if (it.set) item.set = it.set.slice();
+      if (it.in) item.inside = it.in;
+      if (it.type === "card" && it.set) item.insides = it.set.map((x) => { const c = paperItem(x, catalog) || {}; return c.in ? c.in + (c.lang && c.lang !== "en" ? `-${c.lang}` : "") : ""; });
       if (own) {
         // the piece drawn at print size by the customer's browser, and what they wrote (to read it back and to remake it)
         if (!UPLOAD.test(String(raw.file || "")) || !/\.png$/i.test(raw.file)) throw bad("Your design didn't upload. Please try again.");
@@ -251,7 +268,7 @@ function priceCart(cart, catalog = loadCatalog(), now = Date.now()) {
         return;
       } else paperIndex.set(id, items.length);
       items.push(item);
-      lines.push({ kind: "paper", type: it.type, typeName: type.name, size: type.size, unit, qty, count: 0, name: it.set ? it.title : `${it.title} ${own ? "" : type.name.toLowerCase()}`.trim(), id, ...(it.set ? { set: it.set.length } : {}), ...(own ? { custom: true } : {}) });
+      lines.push({ kind: "paper", type: it.type, typeName: type.name, size: it.size || type.size, unit, qty, count: 0, name: it.set ? it.title : `${it.title} ${own ? "" : type.name.toLowerCase()}`.trim(), id, ...(it.design ? { design: it.design } : {}), ...(it.set ? { set: it.set.length } : {}), ...(own ? { custom: true } : {}) });
     } else {
       throw bad(`Cart line ${i + 1} has an unknown kind "${String(raw.kind)}".`);
     }
@@ -333,4 +350,4 @@ function allocate(lines, totals) {
 }
 
 module.exports = {
-  photoPrice, priceCart, computeTotals, allocate, rulesOf, loadCatalog, cents, dollars, MAX_LINES, cleanDesign, cleanPhoto, UPLOAD, saleNow, freeOf };
+  paperItem, photoPrice, priceCart, computeTotals, allocate, rulesOf, loadCatalog, cents, dollars, MAX_LINES, cleanDesign, cleanPhoto, UPLOAD, saleNow, freeOf };

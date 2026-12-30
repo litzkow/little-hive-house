@@ -42,7 +42,7 @@ FONTS = ("https://fonts.googleapis.com/css2?family=Anton&family=Bebas+Neue&famil
          "&family=Jost:wght@400;500;600;700&family=Playfair+Display:ital,wght@1,700"
          "&family=Caveat:wght@600&family=Dancing+Script:wght@600&family=Cormorant+Garamond:ital,wght@1,600&display=swap")
 
-from home_hero import HERO_MAGNETS, HERO_SEASONS, STORY_PHOTOS, small as hero_small  # noqa: E402
+from home_hero import HERO_TABLE, HERO_SEASONS, STORY_PHOTOS, small as hero_small  # noqa: E402
 import raster  # noqa: E402
 raster.main()
 import print_art  # noqa: E402
@@ -149,9 +149,9 @@ def seal(idp):
         </svg>"""
 
 
-NAV = [("shop.html", "Shop all", "shop"), ("collections/index.html", "Collections", "collections"),
-       ("photo-magnets.html", "Photo magnets", "photo"), ("personalize.html", "Personalize", "personalize"), ("bookmarks.html", "Bookmarks", "paper"), ("business.html", "For business", "business"), ("big-orders.html", "Bulk orders", "big"),
-       ("shipping.html", "Shipping", "shipping"), ("suggestions.html", "Share an idea", "ideas")]
+NAV = [("shop.html", "Magnets", "shop"), ("bookmarks.html", "Bookmarks", "bookmark"), ("stickers.html", "Stickers", "sticker"), ("cards.html", "Cards", "card"), ("faith.html", "Faith", "faith"),
+       ("photo-magnets.html", "Photo magnets", "photo"), ("personalize.html", "Personalize", "personalize"), ("business.html", "For business", "business"),
+       ("collections/index.html", "Collections", "collections"), ("big-orders.html", "Bulk orders", "big"), ("shipping.html", "Shipping", "shipping"), ("suggestions.html", "Share an idea", "ideas")]
 
 
 BIZ_LINKS = (("business.html", "Your business", "clean-word"), ("weddings.html", "Weddings", "wed-arch"),
@@ -246,7 +246,7 @@ def lang_menu():
 
 
 def head(pg, title, desc, path):
-    full = "Little Hive House · Handmade Fridge Magnets" if title is None else f"{title} · Little Hive House"
+    full = "Little Hive House · Handmade Magnets, Bookmarks, Stickers & Cards" if title is None else f"{title} · Little Hive House"
     return f"""<!doctype html>
 <html lang="en">
 <head>
@@ -283,7 +283,7 @@ def head(pg, title, desc, path):
 
 def header(pg, active):
     links = "\n".join(
-        f'      <a href="{pg.p}{href}"{" class=" + chr(34) + ("minor" if key in ("shipping", "ideas", "big") else "biz") + chr(34) if key in ("shipping", "ideas", "big", "business") else ""}{CUR if key == active else ""}>{label}</a>'
+        f'      <a href="{pg.p}{href}"{" class=" + chr(34) + ("minor" if key in ("shipping", "ideas", "big", "collections") else "biz") + chr(34) if key in ("shipping", "ideas", "big", "collections", "business") else ""}{CUR if key == active else ""}>{label}</a>'
         for href, label, key in NAV)   # "biz": a pill, still shown on tablets   # "minor": only on wide screens (the strip, the menu and the footer have them too)
     mobile = []
     for href, label, key in NAV:
@@ -581,16 +581,20 @@ def footer(pg):
     <div class="foot-cols">
       <div class="brandcol">
         {LOGO.replace('aria-hidden="true"', 'aria-hidden="true" class="foot-logo"')}
-        <p>Handmade fridge magnets and little gifts, printed and pressed by hand in small batches.</p>
+        <p>Magnets, bookmarks, stickers, cards and little gifts, made by hand in small batches.</p>
         {social_links()}
       </div>
       <div>
         <h2>Shop</h2>
         <ul>
-          <li><a href="{pg.p}shop.html">All designs</a></li>
-          <li><a href="{pg.p}collections/index.html">Collections</a></li>
-          <li><a href="{pg.p}photo-magnets.html">Photo magnets</a></li>
+          <li><a href="{pg.p}shop.html">Magnets</a></li>
           <li><a href="{pg.p}bookmarks.html">Bookmarks</a></li>
+          <li><a href="{pg.p}stickers.html">Stickers</a></li>
+          <li><a href="{pg.p}cards.html">Cards</a></li>
+          <li><a href="{pg.p}faith.html">Faith</a></li>
+          <li><a href="{pg.p}photo-magnets.html">Photo magnets</a></li>
+          <li><a href="{pg.p}personalize.html">Personalize</a></li>
+          <li><a href="{pg.p}collections/index.html">Collections</a></li>
           <li><a href="{pg.p}big-orders.html">Big orders</a></li>
           <li><a href="https://www.amazon.com/s?me=AOOYLNV4NSVZU" target="_blank" rel="noopener">Our Amazon store</a></li>
         </ul>
@@ -793,43 +797,9 @@ def occasion_cards(pg):
 
 
 def doors(pg):
-    """The two halves of the shop, side by side: our designs and the customer's own photos."""
-    ours = "".join(f'<span class="m">{pg.svg(c, s, cls="fan-svg")}</span>' for c, s in FEATURED[:3])
-    theirs = "".join(f'<span class="m">{showcase_img(pg, o, n, lazy=False)}</span>' for o, n in (("pets", 3), ("wedding", 1), ("baby", 1)))
-    return f"""  <section class="tight doors" aria-label="Two ways to shop">
-    <div class="wrap">
-      <ul class="door-grid">
-        <li><a class="col-card door door-designs" href="{pg.p}shop.html">
-          <div class="fan" aria-hidden="true">{ours}</div>
-          <div class="col-body">
-            <p class="eyebrow">Our designs</p>
-            <h2>{TOTAL_TEXT} original magnets</h2>
-            <p>Travel posters, skylines, seasons, star signs and more, drawn by us. ${PRICE} each.</p>
-            <span class="btn">Shop our designs</span>
-          </div>
-        </a></li>
-        <li><a class="col-card door door-photos" href="{pg.p}photo-magnets.html">
-          <div class="fan" aria-hidden="true">{theirs}</div>
-          <div class="col-body">
-            <p class="eyebrow">Your photos</p>
-            <h2>Magnets from your pictures</h2>
-            <p>Upload, pick a frame, move and zoom each photo. Any number from 1 to 100, from $4.</p>
-            <span class="btn">Make photo magnets</span>
-          </div>
-        </a></li>
-        <li><a class="col-card door door-personalize" href="{pg.p}personalize.html">
-          <div class="fan" aria-hidden="true">{"".join(f'<span class="m"><img src="{pg.p}assets/occasions/{sl}.webp" alt="" width="360" height="360" loading="lazy" decoding="async"></span>' for sl in ("p-family-2", "p-pets-1", "p-baby-2"))}</div>
-          <div class="col-body">
-            <p class="eyebrow">Personalize</p>
-            <h2>Your name, your pet, your family</h2>
-            <p>Hundreds of designs to make yours: change the words and colors, add a photo. From ${PERSONAL[3][0][1]}.</p>
-            <span class="btn">Make yours</span>
-          </div>
-        </a></li>
-      </ul>
-{biz_row(pg)}
-    </div>
-  </section>"""
+    """The ways into the shop, one next to the other (tools/paper_pages.py)."""
+    import sys as _s
+    return paper_pages.doors(_s.modules[__name__], pg)
 
 
 # ---------------------------------------------------------------- pages
@@ -880,14 +850,13 @@ def hero_fridge(pg):
     today = datetime.date.today().strftime("%m-%d")
     now = next(se for se in HERO_SEASONS if in_season(today, se[0], se[1]))
     out = []
-    for i, (img, href, name, price, (px, py), rot) in enumerate(HERO_MAGNETS):
-        x, y = (564 + px) / 21, py / 10.24                                     # on the wide picture (2100 x 1024, 564 more of wall)
-        tx, ty = (66 + i % 3 * 258) / 10.24, (1164 + i // 3 * 222) / 18.36     # on the tall one (1024 x 1836), three by three
+    for i, (kind, img, href, name, price, (x, y), (tx, ty), rot) in enumerate(HERO_TABLE):
         slot = ""
         if img is None:
-            slot = f' data-season-slot="{href}"'
-            img, href, name = hero_season_magnet(now[3][href])
-        out.append(f"""<li{f' class="hx-top{" hx-more" if i > 8 else ""}"' if i > 6 else ""}{slot} style="--i:{i};--x:{x:.2f}%;--y:{y:.2f}%;--tx:{tx:.2f}%;--ty:{ty:.2f}%;--r:{rot}deg"><a href="{pg.p}{href}" draggable="false" aria-label="{E(name)}"><img src="{pg.p}{hero_small(img)}" width="400" height="400" alt="" decoding="async" draggable="false"></a><span class="hx-tag" aria-hidden="true"><span>{E(name)}</span> <b translate="no">{price}</b></span></li>""")
+            slot, (img, href, name) = ' data-season-slot="0"', hero_season_magnet(now[3][0])
+        src = hero_small(img) if kind == "sq" and img.startswith("assets/art/") else img + ".webp"
+        lang = f' data-hero="{src[:-5]}"' if kind == "bm" else ""
+        out.append(f"""<li class="hx-{kind}"{slot} style="--i:{i};--x:{x}%;--y:{y}%;--tx:{tx}%;--ty:{ty}%;--r:{rot}deg"><a href="{pg.p}{href}" draggable="false" aria-label="{E(name)}"><img src="{pg.p}{src}"{lang} width="400" height="{1400 if kind == "bm" else 400}" alt="" decoding="async" draggable="false"></a><span class="hx-tag" aria-hidden="true"><span>{E(name)}</span> <b translate="no">{price}</b></span></li>""")
     # the page is built once, the year goes on: the visitor's date picks the season's magnet before it shows
     seasons = []
     for a, b, sid, picks in HERO_SEASONS:
@@ -980,30 +949,39 @@ def home_versions():
 def page_home():
     pg = Page("")
     cards = "\n".join(lit(col_card(pg, c), c["slug"]) for c in top_level())
-    feat = "\n".join(lit(product(pg, BY_SLUG[c], s), c) for c, s in HOME_FAVORITES)
     body = f"""{header(pg, "home")}
 <main id="main">
   {sale_home_switch()}<section class="hero hx">
     <div class="wrap hx-copy">
       <div>{sale_home()}<div class="hero-main">
-        <p class="eyebrow">Handmade magnets &amp; photo gifts</p>
-        <h1>Our designs or your photos, <em>made by hand.</em></h1>
-        <p class="hero-facts">Real 2 × 2 in magnets, square corners · From $4 · Free US shipping over $35</p>
+        <p class="eyebrow">Magnets · Bookmarks · Stickers · Cards</p>
+        <h1>Lovely little things, <em>made by hand.</em></h1>
+        <p class="hero-facts">Our own art, or your names and photos. Free US shipping over $35.</p>
         <div class="hero-actions">
-          <a class="btn" href="shop.html">Shop our designs</a>
-          <a class="btn btn-honey" href="photo-magnets.html">Make photo magnets</a>
+          <a class="btn" href="#everything">See everything</a>
+          <a class="btn btn-honey" href="personalize.html">Make it yours</a>
         </div>
         <a class="biz-hook" href="business.html">{BRIEFCASE}<span><strong>Ordering for a business or an event?</strong> <span class="bh-more">Bulk prices and your own logo</span></span><span class="bh-arrow" aria-hidden="true">→</span></a>
         <p class="hx-hint" aria-hidden="true">Go ahead, move them around <svg viewBox="0 0 60 26" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17c14 7 33 5 50-8M43 6l11 2-4 11"/></svg></p>
       </div></div>
     </div>
     <div class="hx-stage">
-      <picture class="hx-scene" aria-hidden="true"><source media="(max-width: 699px) and (min-height: 451px), (max-width: 559px)" srcset="assets/hero/kitchen-tall.webp"><img src="assets/hero/kitchen-wide.webp" alt="" width="2100" height="1024" fetchpriority="high" decoding="async"></picture>
+      <picture class="hx-scene" aria-hidden="true"><source media="(max-width: 699px) and (min-height: 451px), (max-width: 559px)" srcset="assets/hero/table-tall.webp"><img src="assets/hero/table-wide.webp" alt="" width="2100" height="1024" fetchpriority="high" decoding="async"></picture>
       {hero_fridge(pg)}
     </div>
   </section>
 
 {doors(pg)}
+
+  <section class="tight">
+    <div class="wrap">
+      <div class="section-head"><h2>A little of everything</h2></div>
+      <ul class="products four lit mix-row">
+{paper_pages.mix(__import__("sys").modules[__name__], pg)}
+      </ul>
+      <script type="application/json" id="home-versions">{home_versions()}</script>
+    </div>
+  </section>
 
 {photo_story(pg)}
 
@@ -1014,7 +992,7 @@ def page_home():
       <div class="section-head">
         <div>
           <p class="eyebrow">Shop by collection</p>
-          <h2>Find your kind of magnet</h2>
+          <h2>Find your kind of design</h2>
         </div>
         <p>Travel posters, black and white skylines, seasonal favorites, star signs, great paintings and more. {deal()} {vol_badge()}</p>
       </div>
@@ -1022,22 +1000,6 @@ def page_home():
 {cards}
       </ul>
       <div class="see-all"><a class="btn btn-ghost" href="collections/index.html">See all {len(COLLECTIONS)} collections →</a></div>
-    </div>
-  </section>
-
-  <section class="tight">
-    <div class="wrap">
-      <div class="section-head">
-        <div>
-          <p class="eyebrow">Fresh from the hive</p>
-          <h2>A few of our favorites</h2>
-        </div>
-        <a class="btn btn-ghost btn-small" href="shop.html">See all {TOTAL_TEXT} designs</a>
-      </div>
-      <ul class="products four lit">
-{feat}
-      </ul>
-      <script type="application/json" id="home-versions">{home_versions()}</script>
     </div>
   </section>
 
@@ -1115,10 +1077,10 @@ def page_home():
           '{"@type":"Organization","@id":"https://littlehivehouse.com/#org","name":"Little Hive House","url":"https://littlehivehouse.com/",'
           '"logo":"https://littlehivehouse.com/assets/icon-512.png","email":"support@littlehivehouse.com",'
           '"sameAs":' + json.dumps([u for _, u, _, _ in SOCIAL]) + ','
-          '"description":"Handmade fridge magnets and gifts, designed, printed and pressed in a small family studio near Atlanta, Georgia."},'
+          '"description":"Handmade magnets, bookmarks, stickers, cards and gifts, designed, printed and pressed in a small family studio near Atlanta, Georgia."},'
           '{"@type":"WebSite","name":"Little Hive House","url":"https://littlehivehouse.com/","publisher":{"@id":"https://littlehivehouse.com/#org"}}]}</script>\n')
     body = ld + body
-    write("index.html", head(pg, None, f"Handmade fridge magnets: {TOTAL_TEXT} original designs in {len(COLLECTIONS)} collections, plus custom photo magnets and big orders for weddings and businesses.", "") + body + chrome_end(pg, ("home.js",)))
+    write("index.html", head(pg, None, f"Handmade magnets, laminated bookmarks, vinyl stickers and greeting cards with our own art, plus photo magnets and gifts you can personalize.", "") + body + chrome_end(pg, ("home.js", "paper.js")))
 
 
 def photo_tiles():
@@ -1172,72 +1134,8 @@ def page_shop():
     write("shop.html", head(pg, "Shop all designs", f"All {TOTAL_TEXT} Little Hive House magnet designs. Filter by collection or search.", "shop.html") + body + chrome_end(pg))
 
 
-PAPER = __import__("json").loads((ROOT / "tools" / "papel" / "catalogo.json").read_text(encoding="utf-8"))   # tools/papel/catalogo.py
-PAPER_THEMES = [("places", "Places"), ("reading", "For readers"), ("nature", "Nature and calm"), ("faith", "Faith"), ("gifts", "Gifts"), ("words", "Words of the world")]
-
-
-def paper_card(pg, pid, it):
-    """One bookmark or ready-made set: the front (tap to see both sides) and its own Add to cart (assets/paper.js)."""
-    kind = PAPER["types"][it["type"]]
-    price = it.get("price") or kind["price"]
-    ml = "" if it["lang"] == "*" else f' data-mlang="{it["lang"]}"'
-    pics = it.get("set") or [pid]
-    img = "".join(f'<img src="{pg.p}assets/art/_paper/{p}.webp" width="400" height="1400" alt="" loading="lazy" decoding="async">' for p in pics)
-    t = E(it["title"])
-    en = PAPER["items"][pid.rsplit("-" + it["lang"], 1)[0]]["title"] if it["lang"] not in ("en", "*") else it["title"]
-    return f"""<li class="product paper{" paper-set" if it.get("set") else ""}" data-theme="{it["theme"]}" data-search="{E((it["title"] + " " + en).lower())}"{ml}>
-  <button type="button" class="paper-art" data-paper-view="{" ".join(pics)}" aria-label="See both sides">{img}</button>
-  <div class="product-info">
-    <h3{"" if it.get("set") else ' translate="no"'}>{t}</h3>
-    <p class="price">${price:g}</p>
-  </div>
-  <button type="button" class="btn btn-small" data-paper-add="{pid}" data-type="{it["type"]}" data-price="{price}" data-size="{kind["size"]}" data-kind="{kind["name"]}"{f' data-set="{len(pics)}"' if it.get("set") else ""} data-name="{t}">Add to cart</button>
-</li>"""
-
-
-def page_bookmarks():
-    """bookmarks.html (30 Dec 2026): the paper line starts with bookmarks, every phrase in the 10 languages."""
-    pg = Page("")
-    sets = "\n".join(paper_card(pg, k, v) for k, v in PAPER["items"].items() if v.get("set"))
-    rows = "\n".join(paper_card(pg, k, v) for th, _ in PAPER_THEMES for k, v in PAPER["items"].items() if not v.get("set") and v["theme"] == th)
-    chips = "".join(f'<button type="button" class="chip" data-paper-theme="{k}" aria-pressed="false">{E(n)}</button>' for k, n in PAPER_THEMES)
-    k = PAPER["types"]["bookmark"]
-    hero = "".join(f'<img src="assets/art/_paper/bookmark/{s}.webp" width="400" height="1400" alt="">' for s in ("one-more-chapter", "new-york", "bloom", "page-by-page"))
-    body = f"""{header(pg, "paper")}
-<main id="main">
-  <div class="wrap page-head paper-hero">
-    <div class="paper-hero-txt">
-      <ol class="crumbs"><li><a href="index.html">Home</a></li><li aria-current="page">Bookmarks</li></ol>
-      <h1>Bookmarks</h1>
-      <p class="lede">For the page you’ll come back to. Printed on both sides, laminated and cut by hand, with room on the back for the books you loved.</p>
-      <p class="paper-price"><strong>${k["price"]}</strong> <span>each</span> <b class="deal">{k["bundle"]["size"]} for ${k["bundle"]["price"]}</b></p>
-      <p class="paper-facts"><span>2 × 7 inches</span><span>Laminated</span><span>Printed on both sides</span></p>
-      {mlang_picker("bookmark")}
-    </div>
-    <div class="paper-hero-art" aria-hidden="true">{hero}</div>
-  </div>
-  <section class="tight">
-    <div class="wrap">
-      <div class="section-head"><h2>Ready-made sets</h2></div>
-      <ul class="products paper-sets">
-{sets}
-      </ul>
-    </div>
-  </section>
-  <section class="tight">
-    <div class="wrap">
-      <div class="section-head"><h2>All bookmarks</h2></div>
-      <div class="chips paper-chips" role="group" aria-label="Themes"><button type="button" class="chip" data-paper-theme="" aria-pressed="true">All</button>{chips}</div>
-      <ul class="products paper-grid">
-{rows}
-      </ul>
-    </div>
-  </section>
-</main>
-<dialog class="paper-dlg" id="paper-dlg" aria-label="Both sides"><button type="button" class="paper-x" data-paper-close aria-label="Close">×</button><div class="paper-sides" id="paper-sides"></div></dialog>
-{footer(pg)}"""
-    write("bookmarks.html", head(pg, "Bookmarks, laminated and printed on both sides", "Laminated 2 x 7 inch bookmarks for readers: places, nature, faith and kind words, in 10 languages. $4.99 each, 3 for $12.", "bookmarks.html")
-          + body + chrome_end(pg, ("paper.js",)))
+import paper_pages  # noqa: E402   bookmarks, stickers and cards
+PAPER = paper_pages.CAT
 
 
 def shop_designs():
@@ -2434,7 +2332,7 @@ def export_store_catalog():
                     | {f"mailing-{n}": {"title": f"Mailed to your list, {n} addresses", "group": "mailing", "size": 0, "addresses": n, "price": p}
                        for n, p in MAILING[3]}
                     | {"digital-file": {"title": DIGITAL_TITLE, "group": "digital", "size": 0, "price": DIGITAL_PRICE, "digital": True}},
-        "paper": {"types": PAPER["types"], "items": {k: {x: v[x] for x in ("type", "title", "lang", "price", "set") if x in v} for k, v in PAPER["items"].items()}},
+        "paper": {"types": PAPER["types"], "cards": PAPER["cards"], "cardIn": PAPER["cardIn"], "off": PAPER["off"], "items": {k: {x: v[x] for x in ("type", "title", "lang", "price", "set", "size", "in") if x in v} for k, v in PAPER["items"].items()}},
         "rules": {"designPrice": PRICE, "bundle": {"size": BUNDLE[0], "price": BUNDLE[1]},
                   "volume": [{"min": n, "pct": pct} for n, pct in VOLUME], "shipping": STORE_SHIPPING,
                   "freeShippingAt": STORE_FREE_SHIP_AT, "currency": "usd", "sale": SALE},
@@ -2457,7 +2355,7 @@ def write_sitemap():
         return (f"\n    <image:image><image:loc>{site}assets/art/{col_slug}/{slug}.webp</image:loc>"
                 f"<image:title>{E(title)} magnet</image:title></image:image>")
     entries = [("", "1.0", ""), ("shop.html", "0.9", ""), ("collections/", "0.9", ""),
-               ("photo-magnets.html", "0.8", ""), ("personalize.html", "0.8", ""), ("bookmarks.html", "0.8", ""), ("big-orders.html", "0.8", "")] + [(f'{o["slug"]}.html', "0.8", "") for o in BULK_PAGES]
+               ("photo-magnets.html", "0.8", ""), ("personalize.html", "0.8", ""), ("bookmarks.html", "0.9", ""), ("stickers.html", "0.9", ""), ("cards.html", "0.9", ""), ("faith.html", "0.9", ""), ("big-orders.html", "0.8", "")] + [(f'{o["slug"]}.html', "0.8", "") for o in BULK_PAGES]
     for g in GROUPS:
         entries.append((f"collections/{g['slug']}.html", "0.8", ""))
     for c in COLLECTIONS + MORE_COLLECTIONS:
@@ -2503,7 +2401,6 @@ if __name__ == "__main__":
     page_big()
     page_occasions()        # business.html, weddings.html, graduation.html, parties.html
     page_personalize()      # personalize.html
-    page_bookmarks()        # bookmarks.html
     page_sale()             # black-friday.html (the sale bar's link)
     page_404()
     page_cart()             # cart.html: checkout link for the Facebook/Instagram shop
@@ -2512,6 +2409,7 @@ if __name__ == "__main__":
     import store_pages
     store_pages.build(_sys.modules[__name__])
     export_store_catalog()   # store backend prices -> functions/catalog.json
+    paper_pages.build(_sys.modules[__name__])   # bookmarks.html, stickers.html, cards.html
     write_archived_redirects()
     page_products()          # m/<collection>/<slug>.html: a page for every design
     write_google_feed()      # google-products.xml for Google Merchant Center

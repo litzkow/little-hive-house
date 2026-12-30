@@ -735,14 +735,14 @@ async function adminPrintSheet(data, auth) {
   const printsheet = require("./printsheet");
   const { ref, id, order } = await loadOrder(data && data.orderId);
   if (order.status === "pending") fail("failed-precondition", "This order hasn't been paid yet, so there is nothing to print.");
-  if (data && data.which === "paper") {   // bookmarks: their own two-sided sheets (papersheet.js)
+  if (data && data.which === "paper") {   // bookmarks, stickers, cards: each kind has its own sheets (papersheet.js)
     try {
-      const r = await require("./papersheet").forOrder(ref, id, order, U.who(auth));
+      const r = await require("./papersheet").forOrder(ref, id, order, U.who(auth), String(data.paper || "bookmark"));
       return { ok: true, url: r.link.url, expiresAt: r.link.expiresAt, signed: r.link.signed, rebuilt: true, which: "paper", paperSheet: r.meta };
     } catch (err) {
       if (err && err.code === "failed-precondition") throw err;
-      console.error("[adminPrintSheet] bookmarks failed", id, err);
-      fail("unavailable", `The bookmark sheets could not be made (${(err && err.message) || "unknown error"}). Try again in a minute.`);
+      console.error("[adminPrintSheet] paper failed", id, err);
+      fail("unavailable", `These sheets could not be made (${(err && err.message) || "unknown error"}). Try again in a minute.`);
     }
   }
   let rebuild = !!(data && data.rebuild);

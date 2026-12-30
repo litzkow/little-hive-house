@@ -83737,6 +83737,430 @@
     }
    }
   },
+  "cards": [
+   "holidays/happy-birthday",
+   "birth-flowers/january-carnation-painted",
+   "birth-flowers/february-violet-painted",
+   "birth-flowers/march-daffodil-painted",
+   "birth-flowers/april-daisy-painted",
+   "birth-flowers/may-lily-of-the-valley-painted",
+   "birth-flowers/june-rose-painted",
+   "birth-flowers/july-larkspur-painted",
+   "birth-flowers/august-poppy-painted",
+   "birth-flowers/september-aster-painted",
+   "birth-flowers/october-cosmos-painted",
+   "birth-flowers/november-chrysanthemum-painted",
+   "birth-flowers/december-holly-painted",
+   "holidays/thank-you-teacher",
+   "home-notes/thank-you-for-being-you",
+   "holidays/grateful",
+   "holidays/thankful",
+   "holidays/be-mine-painted",
+   "night-sky/to-the-moon-and-back",
+   "holidays/xoxo",
+   "holidays/be-my-valentine",
+   "wise-words/better-together-painted",
+   "home-notes/you-are-my-sunshine",
+   "home-notes/love-you-more",
+   "holidays/best-mom-ever",
+   "holidays/best-dad-ever",
+   "holidays/welcome-baby",
+   "holidays/new-home",
+   "holidays/just-married",
+   "holidays/happy-anniversary",
+   "holidays/congrats-grad",
+   "furry-friends/dog-mom-classic",
+   "furry-friends/cat-mom-classic",
+   "wise-words/you-are-enough-painted",
+   "home-notes/hugs-are-free-painted",
+   "wise-words/take-a-breath-painted",
+   "home-notes/youve-got-this",
+   "wise-words/this-too-shall-pass-painted",
+   "wise-words/look-for-the-light-painted",
+   "home-notes/you-are-loved",
+   "christmas/merry-christmas-painted",
+   "christmas/santas-workshop-painted",
+   "holidays/happy-new-year-painted",
+   "holidays/happy-easter-painted",
+   "halloween/happy-halloween-painted",
+   "holidays/give-thanks-painted",
+   "christmas/warm-wishes-painted",
+   "christmas/the-nutcracker-painted",
+   "christmas/noel-painted",
+   "christmas/seasons-greetings-painted",
+   "christmas/let-it-snow-painted",
+   "christmas/silent-night-painted",
+   "holidays/happy-hanukkah",
+   "holidays/happy-fourth-painted",
+   "faith-christian/the-lord-bless-thee",
+   "faith-jewish/shalom",
+   "faith-islamic/eid-mubarak",
+   "faith-hindu/happy-diwali",
+   "faith-buddhist/like-the-lotus",
+   "faith-sikh/happy-gurpurab",
+   "faith-umbanda-candomble/odoya-iemanja",
+   "faith-bahai/happy-naw-ruz",
+   "faith-taoist/harmony",
+   "faith-spiritist/peace-and-light",
+   "faith-christian/love-never-fails",
+   "faith-jewish/happy-hanukkah",
+   "faith-islamic/ramadan-kareem",
+   "faith-hindu/namaste",
+   "faith-buddhist/happy-vesak",
+   "faith-sikh/happy-vaisakhi",
+   "faith-umbanda-candomble/ora-ye-ye-o-oxum",
+   "faith-bahai/happy-ridvan",
+   "faith-taoist/blessings",
+   "faith-spiritist/gratitude",
+   "faith-christian/faith-hope-love",
+   "faith-christian/be-still-and-know",
+   "faith-christian/the-lord-is-my-shepherd",
+   "faith-christian/a-lamp-unto-my-feet",
+   "faith-christian/be-strong-and-courageous",
+   "faith-christian/for-god-so-loved-the-world",
+   "faith-christian/rejoice-in-the-lord",
+   "faith-christian/i-can-do-all-things",
+   "faith-christian/as-for-me-and-my-house",
+   "faith-christian/this-is-the-day",
+   "faith-christian/give-thanks",
+   "faith-christian/in-the-beginning-was-the-word",
+   "faith-christian/the-joy-of-the-lord",
+   "faith-christian/god-is-love",
+   "faith-christian/trust-in-the-lord",
+   "faith-christian/the-lord-is-my-shepherd-vintage",
+   "faith-christian/be-still-vintage",
+   "faith-jewish/shabbat-shalom",
+   "faith-jewish/lchaim",
+   "faith-jewish/shema-yisrael",
+   "faith-jewish/mazel-tov",
+   "faith-jewish/baruch-haba",
+   "faith-jewish/shanah-tovah",
+   "faith-jewish/tikkun-olam",
+   "faith-jewish/hinei-ma-tov",
+   "faith-jewish/love-your-neighbor",
+   "faith-jewish/yevarechecha",
+   "faith-jewish/chai",
+   "faith-jewish/let-there-be-light",
+   "faith-jewish/bless-this-home",
+   "faith-islamic/bismillah",
+   "faith-islamic/assalamu-alaikum",
+   "faith-islamic/alhamdulillah",
+   "faith-islamic/subhanallah",
+   "faith-islamic/inshallah",
+   "faith-islamic/mashallah",
+   "faith-islamic/with-hardship-comes-ease",
+   "faith-islamic/he-is-with-you",
+   "faith-islamic/god-is-with-the-patient",
+   "faith-islamic/remember-me",
+   "faith-islamic/god-is-the-light",
+   "faith-islamic/bless-this-home",
+   "faith-islamic/my-mercy",
+   "faith-hindu/om-shanti",
+   "faith-hindu/om",
+   "faith-hindu/lead-me-to-light",
+   "faith-hindu/the-world-is-one-family",
+   "faith-hindu/do-your-duty",
+   "faith-hindu/the-soul-is-never-born",
+   "faith-hindu/truth-alone-triumphs",
+   "faith-hindu/shubh-labh",
+   "faith-hindu/the-guest-is-god",
+   "faith-hindu/happy-holi",
+   "faith-hindu/may-all-be-happy",
+   "faith-hindu/lift-yourself-up",
+   "faith-hindu/jai-shri-krishna",
+   "faith-buddhist/may-all-beings-be-happy",
+   "faith-buddhist/hatred-ceases-by-love",
+   "faith-buddhist/all-that-we-are",
+   "faith-buddhist/overcome-anger-with-love",
+   "faith-buddhist/om-mani-padme-hum",
+   "faith-buddhist/be-a-lamp-unto-yourself",
+   "faith-buddhist/avoid-evil-do-good",
+   "faith-buddhist/namo-buddhaya",
+   "faith-buddhist/may-you-be-well",
+   "faith-buddhist/contentment",
+   "faith-buddhist/one-word-of-peace",
+   "faith-buddhist/treasure-this-moment",
+   "faith-buddhist/awaken",
+   "faith-spiritist/without-charity",
+   "faith-spiritist/be-born-die-be-reborn",
+   "faith-spiritist/love-one-another-and-learn",
+   "faith-spiritist/unshakable-faith",
+   "faith-spiritist/moral-transformation",
+   "faith-spiritist/god-is-supreme-intelligence",
+   "faith-spiritist/work-solidarity-tolerance",
+   "faith-spiritist/do-good",
+   "faith-spiritist/no-effect-without-cause",
+   "faith-spiritist/life-goes-on",
+   "faith-spiritist/home-of-peace-and-light",
+   "faith-spiritist/forgive",
+   "faith-spiritist/god-our-father",
+   "faith-sikh/ik-onkar",
+   "faith-sikh/waheguru",
+   "faith-sikh/sat-sri-akal",
+   "faith-sikh/chardi-kala",
+   "faith-sikh/sarbat-da-bhala",
+   "faith-sikh/three-pillars",
+   "faith-sikh/khalsa-fateh",
+   "faith-sikh/all-humanity-as-one",
+   "faith-sikh/welcome-to-our-table",
+   "faith-sikh/truthful-living",
+   "faith-sikh/seva",
+   "faith-sikh/fear-no-one",
+   "faith-sikh/nanak-naam-chardi-kala",
+   "faith-umbanda-candomble/axe",
+   "faith-umbanda-candomble/sarava",
+   "faith-umbanda-candomble/ogunhe-ogum",
+   "faith-umbanda-candomble/kao-kabecile-xango",
+   "faith-umbanda-candomble/oke-aro-oxossi",
+   "faith-umbanda-candomble/eparrei-iansa",
+   "faith-umbanda-candomble/epa-baba-oxala",
+   "faith-umbanda-candomble/saluba-nana",
+   "faith-umbanda-candomble/atoto-obaluae",
+   "faith-umbanda-candomble/ibeji",
+   "faith-umbanda-candomble/arroboboi-oxumare",
+   "faith-umbanda-candomble/laroye-exu",
+   "faith-umbanda-candomble/ewe-o-ossain",
+   "faith-bahai/one-country",
+   "faith-bahai/light-of-unity",
+   "faith-bahai/fruits-of-one-tree",
+   "faith-bahai/world-embracing",
+   "faith-bahai/generous-and-thankful",
+   "faith-bahai/justice",
+   "faith-bahai/ya-baha-ul-abha",
+   "faith-bahai/friendliness-and-fellowship",
+   "faith-bahai/mine-of-gems",
+   "faith-bahai/unity-in-diversity",
+   "faith-bahai/allah-u-abha",
+   "faith-bahai/blessed-is-the-house",
+   "faith-bahai/a-pure-heart",
+   "faith-taoist/the-way",
+   "faith-taoist/a-journey-of-a-thousand-miles",
+   "faith-taoist/softest-water",
+   "faith-taoist/know-yourself",
+   "faith-taoist/like-water",
+   "faith-taoist/balance",
+   "faith-taoist/content-is-rich",
+   "faith-taoist/wu-wei",
+   "faith-taoist/return-to-stillness",
+   "faith-taoist/know-when-to-stop",
+   "faith-taoist/three-treasures",
+   "faith-taoist/small-deeds",
+   "faith-taoist/the-tao-that-can-be-told"
+  ],
+  "cardIn": {
+   "holidays/happy-birthday": "birthday",
+   "birth-flowers/january-carnation-painted": "birthday",
+   "birth-flowers/february-violet-painted": "birthday",
+   "birth-flowers/march-daffodil-painted": "birthday",
+   "birth-flowers/april-daisy-painted": "birthday",
+   "birth-flowers/may-lily-of-the-valley-painted": "birthday",
+   "birth-flowers/june-rose-painted": "birthday",
+   "birth-flowers/july-larkspur-painted": "birthday",
+   "birth-flowers/august-poppy-painted": "birthday",
+   "birth-flowers/september-aster-painted": "birthday",
+   "birth-flowers/october-cosmos-painted": "birthday",
+   "birth-flowers/november-chrysanthemum-painted": "birthday",
+   "birth-flowers/december-holly-painted": "birthday",
+   "holidays/thank-you-teacher": "thanks",
+   "home-notes/thank-you-for-being-you": "thanks",
+   "holidays/grateful": "thanks",
+   "holidays/thankful": "thanks",
+   "holidays/be-mine-painted": "love",
+   "night-sky/to-the-moon-and-back": "love",
+   "holidays/xoxo": "love",
+   "holidays/be-my-valentine": "love",
+   "wise-words/better-together-painted": "love",
+   "home-notes/you-are-my-sunshine": "love",
+   "home-notes/love-you-more": "love",
+   "holidays/best-mom-ever": "mom",
+   "holidays/best-dad-ever": "dad",
+   "holidays/welcome-baby": "baby",
+   "holidays/new-home": "home",
+   "holidays/just-married": "wedding",
+   "holidays/happy-anniversary": "anniversary",
+   "holidays/congrats-grad": "grad",
+   "furry-friends/dog-mom-classic": "pet",
+   "furry-friends/cat-mom-classic": "pet",
+   "wise-words/you-are-enough-painted": "kind",
+   "home-notes/hugs-are-free-painted": "kind",
+   "wise-words/take-a-breath-painted": "kind",
+   "home-notes/youve-got-this": "kind",
+   "wise-words/this-too-shall-pass-painted": "kind",
+   "wise-words/look-for-the-light-painted": "kind",
+   "home-notes/you-are-loved": "kind",
+   "christmas/merry-christmas-painted": "season",
+   "christmas/santas-workshop-painted": "season",
+   "holidays/happy-new-year-painted": "season",
+   "holidays/happy-easter-painted": "season",
+   "halloween/happy-halloween-painted": "season",
+   "holidays/give-thanks-painted": "season",
+   "christmas/warm-wishes-painted": "season",
+   "christmas/the-nutcracker-painted": "season",
+   "christmas/noel-painted": "season",
+   "christmas/seasons-greetings-painted": "season",
+   "christmas/let-it-snow-painted": "season",
+   "christmas/silent-night-painted": "season",
+   "holidays/happy-hanukkah": "peace",
+   "holidays/happy-fourth-painted": "season",
+   "faith-christian/the-lord-bless-thee": "faith",
+   "faith-jewish/shalom": "peace",
+   "faith-islamic/eid-mubarak": "season",
+   "faith-hindu/happy-diwali": "season",
+   "faith-buddhist/like-the-lotus": "peace",
+   "faith-sikh/happy-gurpurab": "season",
+   "faith-umbanda-candomble/odoya-iemanja": "peace",
+   "faith-bahai/happy-naw-ruz": "peace",
+   "faith-taoist/harmony": "peace",
+   "faith-spiritist/peace-and-light": "peace",
+   "faith-christian/love-never-fails": "faith",
+   "faith-jewish/happy-hanukkah": "peace",
+   "faith-islamic/ramadan-kareem": "peace",
+   "faith-hindu/namaste": "peace",
+   "faith-buddhist/happy-vesak": "peace",
+   "faith-sikh/happy-vaisakhi": "season",
+   "faith-umbanda-candomble/ora-ye-ye-o-oxum": "peace",
+   "faith-bahai/happy-ridvan": "peace",
+   "faith-taoist/blessings": "peace",
+   "faith-spiritist/gratitude": "peace",
+   "faith-christian/faith-hope-love": "faith",
+   "faith-christian/be-still-and-know": "faith",
+   "faith-christian/the-lord-is-my-shepherd": "faith",
+   "faith-christian/a-lamp-unto-my-feet": "faith",
+   "faith-christian/be-strong-and-courageous": "faith",
+   "faith-christian/for-god-so-loved-the-world": "faith",
+   "faith-christian/rejoice-in-the-lord": "faith",
+   "faith-christian/i-can-do-all-things": "faith",
+   "faith-christian/as-for-me-and-my-house": "faith",
+   "faith-christian/this-is-the-day": "faith",
+   "faith-christian/give-thanks": "faith",
+   "faith-christian/in-the-beginning-was-the-word": "faith",
+   "faith-christian/the-joy-of-the-lord": "faith",
+   "faith-christian/god-is-love": "faith",
+   "faith-christian/trust-in-the-lord": "faith",
+   "faith-christian/the-lord-is-my-shepherd-vintage": "faith",
+   "faith-christian/be-still-vintage": "faith",
+   "faith-jewish/shabbat-shalom": "peace",
+   "faith-jewish/lchaim": "peace",
+   "faith-jewish/shema-yisrael": "peace",
+   "faith-jewish/mazel-tov": "peace",
+   "faith-jewish/baruch-haba": "peace",
+   "faith-jewish/shanah-tovah": "peace",
+   "faith-jewish/tikkun-olam": "peace",
+   "faith-jewish/hinei-ma-tov": "peace",
+   "faith-jewish/love-your-neighbor": "peace",
+   "faith-jewish/yevarechecha": "peace",
+   "faith-jewish/chai": "peace",
+   "faith-jewish/let-there-be-light": "peace",
+   "faith-jewish/bless-this-home": "peace",
+   "faith-islamic/bismillah": "peace",
+   "faith-islamic/assalamu-alaikum": "peace",
+   "faith-islamic/alhamdulillah": "peace",
+   "faith-islamic/subhanallah": "peace",
+   "faith-islamic/inshallah": "peace",
+   "faith-islamic/mashallah": "peace",
+   "faith-islamic/with-hardship-comes-ease": "peace",
+   "faith-islamic/he-is-with-you": "peace",
+   "faith-islamic/god-is-with-the-patient": "peace",
+   "faith-islamic/remember-me": "peace",
+   "faith-islamic/god-is-the-light": "peace",
+   "faith-islamic/bless-this-home": "peace",
+   "faith-islamic/my-mercy": "peace",
+   "faith-hindu/om-shanti": "peace",
+   "faith-hindu/om": "peace",
+   "faith-hindu/lead-me-to-light": "peace",
+   "faith-hindu/the-world-is-one-family": "peace",
+   "faith-hindu/do-your-duty": "peace",
+   "faith-hindu/the-soul-is-never-born": "peace",
+   "faith-hindu/truth-alone-triumphs": "peace",
+   "faith-hindu/shubh-labh": "peace",
+   "faith-hindu/the-guest-is-god": "peace",
+   "faith-hindu/happy-holi": "peace",
+   "faith-hindu/may-all-be-happy": "peace",
+   "faith-hindu/lift-yourself-up": "peace",
+   "faith-hindu/jai-shri-krishna": "peace",
+   "faith-buddhist/may-all-beings-be-happy": "peace",
+   "faith-buddhist/hatred-ceases-by-love": "peace",
+   "faith-buddhist/all-that-we-are": "peace",
+   "faith-buddhist/overcome-anger-with-love": "peace",
+   "faith-buddhist/om-mani-padme-hum": "peace",
+   "faith-buddhist/be-a-lamp-unto-yourself": "peace",
+   "faith-buddhist/avoid-evil-do-good": "peace",
+   "faith-buddhist/namo-buddhaya": "peace",
+   "faith-buddhist/may-you-be-well": "peace",
+   "faith-buddhist/contentment": "peace",
+   "faith-buddhist/one-word-of-peace": "peace",
+   "faith-buddhist/treasure-this-moment": "peace",
+   "faith-buddhist/awaken": "peace",
+   "faith-spiritist/without-charity": "peace",
+   "faith-spiritist/be-born-die-be-reborn": "peace",
+   "faith-spiritist/love-one-another-and-learn": "peace",
+   "faith-spiritist/unshakable-faith": "peace",
+   "faith-spiritist/moral-transformation": "peace",
+   "faith-spiritist/god-is-supreme-intelligence": "peace",
+   "faith-spiritist/work-solidarity-tolerance": "peace",
+   "faith-spiritist/do-good": "peace",
+   "faith-spiritist/no-effect-without-cause": "peace",
+   "faith-spiritist/life-goes-on": "peace",
+   "faith-spiritist/home-of-peace-and-light": "peace",
+   "faith-spiritist/forgive": "peace",
+   "faith-spiritist/god-our-father": "peace",
+   "faith-sikh/ik-onkar": "peace",
+   "faith-sikh/waheguru": "peace",
+   "faith-sikh/sat-sri-akal": "peace",
+   "faith-sikh/chardi-kala": "peace",
+   "faith-sikh/sarbat-da-bhala": "peace",
+   "faith-sikh/three-pillars": "peace",
+   "faith-sikh/khalsa-fateh": "peace",
+   "faith-sikh/all-humanity-as-one": "peace",
+   "faith-sikh/welcome-to-our-table": "peace",
+   "faith-sikh/truthful-living": "peace",
+   "faith-sikh/seva": "peace",
+   "faith-sikh/fear-no-one": "peace",
+   "faith-sikh/nanak-naam-chardi-kala": "peace",
+   "faith-umbanda-candomble/axe": "peace",
+   "faith-umbanda-candomble/sarava": "peace",
+   "faith-umbanda-candomble/ogunhe-ogum": "peace",
+   "faith-umbanda-candomble/kao-kabecile-xango": "peace",
+   "faith-umbanda-candomble/oke-aro-oxossi": "peace",
+   "faith-umbanda-candomble/eparrei-iansa": "peace",
+   "faith-umbanda-candomble/epa-baba-oxala": "peace",
+   "faith-umbanda-candomble/saluba-nana": "peace",
+   "faith-umbanda-candomble/atoto-obaluae": "peace",
+   "faith-umbanda-candomble/ibeji": "peace",
+   "faith-umbanda-candomble/arroboboi-oxumare": "peace",
+   "faith-umbanda-candomble/laroye-exu": "peace",
+   "faith-umbanda-candomble/ewe-o-ossain": "peace",
+   "faith-bahai/one-country": "peace",
+   "faith-bahai/light-of-unity": "peace",
+   "faith-bahai/fruits-of-one-tree": "peace",
+   "faith-bahai/world-embracing": "peace",
+   "faith-bahai/generous-and-thankful": "peace",
+   "faith-bahai/justice": "peace",
+   "faith-bahai/ya-baha-ul-abha": "peace",
+   "faith-bahai/friendliness-and-fellowship": "peace",
+   "faith-bahai/mine-of-gems": "peace",
+   "faith-bahai/unity-in-diversity": "peace",
+   "faith-bahai/allah-u-abha": "peace",
+   "faith-bahai/blessed-is-the-house": "peace",
+   "faith-bahai/a-pure-heart": "peace",
+   "faith-taoist/the-way": "peace",
+   "faith-taoist/a-journey-of-a-thousand-miles": "peace",
+   "faith-taoist/softest-water": "peace",
+   "faith-taoist/know-yourself": "peace",
+   "faith-taoist/like-water": "peace",
+   "faith-taoist/balance": "peace",
+   "faith-taoist/content-is-rich": "peace",
+   "faith-taoist/wu-wei": "peace",
+   "faith-taoist/return-to-stillness": "peace",
+   "faith-taoist/know-when-to-stop": "peace",
+   "faith-taoist/three-treasures": "peace",
+   "faith-taoist/small-deeds": "peace",
+   "faith-taoist/the-tao-that-can-be-told": "peace"
+  },
+  "off": [
+   "bee-kind",
+   "_gift"
+  ],
   "items": {
    "bookmark/new-york": {
     "type": "bookmark",
@@ -83888,254 +84312,3854 @@
     "title": "ناشفيل",
     "lang": "ar"
    },
-   "bookmark/one-more-chapter": {
+   "bookmark/statue-of-liberty": {
     "type": "bookmark",
-    "title": "Just one more chapter",
+    "title": "Statue of Liberty",
     "lang": "en"
    },
-   "bookmark/one-more-chapter-pt": {
+   "bookmark/statue-of-liberty-pt": {
     "type": "bookmark",
-    "title": "Só mais um capítulo",
+    "title": "Estátua da Liberdade",
     "lang": "pt"
    },
-   "bookmark/one-more-chapter-es": {
+   "bookmark/statue-of-liberty-es": {
     "type": "bookmark",
-    "title": "Un capítulo más",
+    "title": "Estatua de la Libertad",
     "lang": "es"
    },
-   "bookmark/one-more-chapter-fr": {
+   "bookmark/statue-of-liberty-fr": {
     "type": "bookmark",
-    "title": "Encore un chapitre",
+    "title": "Statue de la Liberté",
     "lang": "fr"
    },
-   "bookmark/one-more-chapter-fil": {
+   "bookmark/statue-of-liberty-fil": {
     "type": "bookmark",
-    "title": "Isang kabanata na lang",
+    "title": "Estatwa ng Kalayaan",
     "lang": "fil"
    },
-   "bookmark/one-more-chapter-vi": {
+   "bookmark/statue-of-liberty-vi": {
     "type": "bookmark",
-    "title": "Thêm một chương nữa",
+    "title": "Tượng Nữ thần Tự do",
     "lang": "vi"
    },
-   "bookmark/one-more-chapter-zh": {
+   "bookmark/statue-of-liberty-zh": {
     "type": "bookmark",
-    "title": "再看一章",
+    "title": "自由女神像",
     "lang": "zh"
    },
-   "bookmark/one-more-chapter-ko": {
+   "bookmark/statue-of-liberty-ko": {
     "type": "bookmark",
-    "title": "딱 한 장만 더",
+    "title": "자유의 여신상",
     "lang": "ko"
    },
-   "bookmark/one-more-chapter-ru": {
+   "bookmark/statue-of-liberty-ru": {
     "type": "bookmark",
-    "title": "Ещё одна глава",
+    "title": "Статуя Свободы",
     "lang": "ru"
    },
-   "bookmark/one-more-chapter-ar": {
+   "bookmark/statue-of-liberty-ar": {
     "type": "bookmark",
-    "title": "فصل واحد بعد",
+    "title": "تمثال الحرية",
     "lang": "ar"
    },
-   "bookmark/dream-a-little": {
+   "bookmark/yellowstone": {
     "type": "bookmark",
-    "title": "Dream a little longer",
+    "title": "Yellowstone",
     "lang": "en"
    },
-   "bookmark/dream-a-little-pt": {
+   "bookmark/yellowstone-pt": {
     "type": "bookmark",
-    "title": "Sonhe mais um pouquinho",
+    "title": "Yellowstone",
     "lang": "pt"
    },
-   "bookmark/dream-a-little-es": {
+   "bookmark/yellowstone-es": {
     "type": "bookmark",
-    "title": "Sueña un poco más",
+    "title": "Yellowstone",
     "lang": "es"
    },
-   "bookmark/dream-a-little-fr": {
+   "bookmark/yellowstone-fr": {
     "type": "bookmark",
-    "title": "Rêve encore un peu",
+    "title": "Yellowstone",
     "lang": "fr"
    },
-   "bookmark/dream-a-little-fil": {
+   "bookmark/yellowstone-fil": {
     "type": "bookmark",
-    "title": "Mangarap pa nang kaunti",
+    "title": "Yellowstone",
     "lang": "fil"
    },
-   "bookmark/dream-a-little-vi": {
+   "bookmark/yellowstone-vi": {
     "type": "bookmark",
-    "title": "Mơ thêm chút nữa",
+    "title": "Yellowstone",
     "lang": "vi"
    },
-   "bookmark/dream-a-little-zh": {
+   "bookmark/yellowstone-zh": {
     "type": "bookmark",
-    "title": "再多做一会儿梦",
+    "title": "黄石",
     "lang": "zh"
    },
-   "bookmark/dream-a-little-ko": {
+   "bookmark/yellowstone-ko": {
     "type": "bookmark",
-    "title": "조금만 더 꿈꿔요",
+    "title": "옐로스톤",
     "lang": "ko"
    },
-   "bookmark/dream-a-little-ru": {
+   "bookmark/yellowstone-ru": {
     "type": "bookmark",
-    "title": "Помечтай ещё немного",
+    "title": "Йеллоустоун",
     "lang": "ru"
    },
-   "bookmark/dream-a-little-ar": {
+   "bookmark/yellowstone-ar": {
     "type": "bookmark",
-    "title": "احلم قليلًا بعد",
+    "title": "يلوستون",
     "lang": "ar"
    },
-   "bookmark/good-night-stories": {
+   "bookmark/las-vegas": {
     "type": "bookmark",
-    "title": "Good night stories",
+    "title": "Las Vegas",
     "lang": "en"
    },
-   "bookmark/good-night-stories-pt": {
+   "bookmark/las-vegas-pt": {
     "type": "bookmark",
-    "title": "Histórias de boa-noite",
+    "title": "Las Vegas",
     "lang": "pt"
    },
-   "bookmark/good-night-stories-es": {
+   "bookmark/las-vegas-es": {
     "type": "bookmark",
-    "title": "Cuentos de buenas noches",
+    "title": "Las Vegas",
     "lang": "es"
    },
-   "bookmark/good-night-stories-fr": {
+   "bookmark/las-vegas-fr": {
     "type": "bookmark",
-    "title": "Histoires du soir",
+    "title": "Las Vegas",
     "lang": "fr"
    },
-   "bookmark/good-night-stories-fil": {
+   "bookmark/las-vegas-fil": {
     "type": "bookmark",
-    "title": "Mga kuwento bago matulog",
+    "title": "Las Vegas",
     "lang": "fil"
    },
-   "bookmark/good-night-stories-vi": {
+   "bookmark/las-vegas-vi": {
     "type": "bookmark",
-    "title": "Chuyện kể trước giờ ngủ",
+    "title": "Las Vegas",
     "lang": "vi"
    },
-   "bookmark/good-night-stories-zh": {
+   "bookmark/las-vegas-zh": {
     "type": "bookmark",
-    "title": "睡前故事",
+    "title": "拉斯维加斯",
     "lang": "zh"
    },
-   "bookmark/good-night-stories-ko": {
+   "bookmark/las-vegas-ko": {
     "type": "bookmark",
-    "title": "잠자리 이야기",
+    "title": "라스베이거스",
     "lang": "ko"
    },
-   "bookmark/good-night-stories-ru": {
+   "bookmark/las-vegas-ru": {
     "type": "bookmark",
-    "title": "Сказки на ночь",
+    "title": "Лас-Вегас",
     "lang": "ru"
    },
-   "bookmark/good-night-stories-ar": {
+   "bookmark/las-vegas-ar": {
     "type": "bookmark",
-    "title": "حكايات قبل النوم",
+    "title": "لاس فيغاس",
     "lang": "ar"
    },
-   "bookmark/one-page-at-a-time": {
+   "bookmark/chicago": {
     "type": "bookmark",
-    "title": "One page at a time",
+    "title": "Chicago",
     "lang": "en"
    },
-   "bookmark/one-page-at-a-time-pt": {
+   "bookmark/chicago-pt": {
     "type": "bookmark",
-    "title": "Uma página de cada vez",
+    "title": "Chicago",
     "lang": "pt"
    },
-   "bookmark/one-page-at-a-time-es": {
+   "bookmark/chicago-es": {
     "type": "bookmark",
-    "title": "Una página a la vez",
+    "title": "Chicago",
     "lang": "es"
    },
-   "bookmark/one-page-at-a-time-fr": {
+   "bookmark/chicago-fr": {
     "type": "bookmark",
-    "title": "Une page à la fois",
+    "title": "Chicago",
     "lang": "fr"
    },
-   "bookmark/one-page-at-a-time-fil": {
+   "bookmark/chicago-fil": {
     "type": "bookmark",
-    "title": "Isa-isang pahina",
+    "title": "Chicago",
     "lang": "fil"
    },
-   "bookmark/one-page-at-a-time-vi": {
+   "bookmark/chicago-vi": {
     "type": "bookmark",
-    "title": "Từng trang một",
+    "title": "Chicago",
     "lang": "vi"
    },
-   "bookmark/one-page-at-a-time-zh": {
+   "bookmark/chicago-zh": {
     "type": "bookmark",
-    "title": "一页一页慢慢读",
+    "title": "芝加哥",
     "lang": "zh"
    },
-   "bookmark/one-page-at-a-time-ko": {
+   "bookmark/chicago-ko": {
     "type": "bookmark",
-    "title": "한 번에 한 쪽씩",
+    "title": "시카고",
     "lang": "ko"
    },
-   "bookmark/one-page-at-a-time-ru": {
+   "bookmark/chicago-ru": {
     "type": "bookmark",
-    "title": "Страница за страницей",
+    "title": "Чикаго",
     "lang": "ru"
    },
-   "bookmark/one-page-at-a-time-ar": {
+   "bookmark/chicago-ar": {
     "type": "bookmark",
-    "title": "صفحة بعد صفحة",
+    "title": "شيكاغو",
     "lang": "ar"
    },
-   "bookmark/stay-up-late": {
+   "bookmark/grand-canyon": {
     "type": "bookmark",
-    "title": "Stay up, read late",
+    "title": "Grand Canyon",
     "lang": "en"
    },
-   "bookmark/stay-up-late-pt": {
+   "bookmark/grand-canyon-pt": {
     "type": "bookmark",
-    "title": "Durma tarde, leia mais",
+    "title": "Grand Canyon",
     "lang": "pt"
    },
-   "bookmark/stay-up-late-es": {
+   "bookmark/grand-canyon-es": {
     "type": "bookmark",
-    "title": "Trasnocha leyendo",
+    "title": "Gran Cañón",
     "lang": "es"
    },
-   "bookmark/stay-up-late-fr": {
+   "bookmark/grand-canyon-fr": {
     "type": "bookmark",
-    "title": "Veille tard, lis encore",
+    "title": "Grand Canyon",
     "lang": "fr"
    },
-   "bookmark/stay-up-late-fil": {
+   "bookmark/grand-canyon-fil": {
     "type": "bookmark",
-    "title": "Magpuyat sa pagbabasa",
+    "title": "Grand Canyon",
     "lang": "fil"
    },
-   "bookmark/stay-up-late-vi": {
+   "bookmark/grand-canyon-vi": {
     "type": "bookmark",
-    "title": "Thức khuya đọc sách",
+    "title": "Grand Canyon",
     "lang": "vi"
    },
-   "bookmark/stay-up-late-zh": {
+   "bookmark/grand-canyon-zh": {
     "type": "bookmark",
-    "title": "熬夜看书",
+    "title": "大峡谷",
     "lang": "zh"
    },
-   "bookmark/stay-up-late-ko": {
+   "bookmark/grand-canyon-ko": {
     "type": "bookmark",
-    "title": "밤늦도록 책 읽기",
+    "title": "그랜드캐니언",
     "lang": "ko"
    },
-   "bookmark/stay-up-late-ru": {
+   "bookmark/grand-canyon-ru": {
     "type": "bookmark",
-    "title": "Читай допоздна",
+    "title": "Гранд-Каньон",
     "lang": "ru"
    },
-   "bookmark/stay-up-late-ar": {
+   "bookmark/grand-canyon-ar": {
     "type": "bookmark",
-    "title": "اسهر مع كتاب",
+    "title": "الأخدود العظيم",
+    "lang": "ar"
+   },
+   "bookmark/washington-dc": {
+    "type": "bookmark",
+    "title": "Washington, DC",
+    "lang": "en"
+   },
+   "bookmark/washington-dc-pt": {
+    "type": "bookmark",
+    "title": "Washington, DC",
+    "lang": "pt"
+   },
+   "bookmark/washington-dc-es": {
+    "type": "bookmark",
+    "title": "Washington D. C.",
+    "lang": "es"
+   },
+   "bookmark/washington-dc-fr": {
+    "type": "bookmark",
+    "title": "Washington",
+    "lang": "fr"
+   },
+   "bookmark/washington-dc-fil": {
+    "type": "bookmark",
+    "title": "Washington, DC",
+    "lang": "fil"
+   },
+   "bookmark/washington-dc-vi": {
+    "type": "bookmark",
+    "title": "Washington, DC",
+    "lang": "vi"
+   },
+   "bookmark/washington-dc-zh": {
+    "type": "bookmark",
+    "title": "华盛顿",
+    "lang": "zh"
+   },
+   "bookmark/washington-dc-ko": {
+    "type": "bookmark",
+    "title": "워싱턴 D.C.",
+    "lang": "ko"
+   },
+   "bookmark/washington-dc-ru": {
+    "type": "bookmark",
+    "title": "Вашингтон",
+    "lang": "ru"
+   },
+   "bookmark/washington-dc-ar": {
+    "type": "bookmark",
+    "title": "واشنطن",
+    "lang": "ar"
+   },
+   "bookmark/new-orleans": {
+    "type": "bookmark",
+    "title": "New Orleans",
+    "lang": "en"
+   },
+   "bookmark/new-orleans-pt": {
+    "type": "bookmark",
+    "title": "Nova Orleans",
+    "lang": "pt"
+   },
+   "bookmark/new-orleans-es": {
+    "type": "bookmark",
+    "title": "Nueva Orleans",
+    "lang": "es"
+   },
+   "bookmark/new-orleans-fr": {
+    "type": "bookmark",
+    "title": "La Nouvelle-Orléans",
+    "lang": "fr"
+   },
+   "bookmark/new-orleans-fil": {
+    "type": "bookmark",
+    "title": "New Orleans",
+    "lang": "fil"
+   },
+   "bookmark/new-orleans-vi": {
+    "type": "bookmark",
+    "title": "New Orleans",
+    "lang": "vi"
+   },
+   "bookmark/new-orleans-zh": {
+    "type": "bookmark",
+    "title": "新奥尔良",
+    "lang": "zh"
+   },
+   "bookmark/new-orleans-ko": {
+    "type": "bookmark",
+    "title": "뉴올리언스",
+    "lang": "ko"
+   },
+   "bookmark/new-orleans-ru": {
+    "type": "bookmark",
+    "title": "Новый Орлеан",
+    "lang": "ru"
+   },
+   "bookmark/new-orleans-ar": {
+    "type": "bookmark",
+    "title": "نيو أورلينز",
+    "lang": "ar"
+   },
+   "bookmark/miami-beach": {
+    "type": "bookmark",
+    "title": "Miami Beach",
+    "lang": "en"
+   },
+   "bookmark/miami-beach-pt": {
+    "type": "bookmark",
+    "title": "Miami Beach",
+    "lang": "pt"
+   },
+   "bookmark/miami-beach-es": {
+    "type": "bookmark",
+    "title": "Miami Beach",
+    "lang": "es"
+   },
+   "bookmark/miami-beach-fr": {
+    "type": "bookmark",
+    "title": "Miami Beach",
+    "lang": "fr"
+   },
+   "bookmark/miami-beach-fil": {
+    "type": "bookmark",
+    "title": "Miami Beach",
+    "lang": "fil"
+   },
+   "bookmark/miami-beach-vi": {
+    "type": "bookmark",
+    "title": "Miami Beach",
+    "lang": "vi"
+   },
+   "bookmark/miami-beach-zh": {
+    "type": "bookmark",
+    "title": "迈阿密海滩",
+    "lang": "zh"
+   },
+   "bookmark/miami-beach-ko": {
+    "type": "bookmark",
+    "title": "마이애미 비치",
+    "lang": "ko"
+   },
+   "bookmark/miami-beach-ru": {
+    "type": "bookmark",
+    "title": "Майами-Бич",
+    "lang": "ru"
+   },
+   "bookmark/miami-beach-ar": {
+    "type": "bookmark",
+    "title": "ميامي بيتش",
+    "lang": "ar"
+   },
+   "bookmark/savannah": {
+    "type": "bookmark",
+    "title": "Savannah",
+    "lang": "en"
+   },
+   "bookmark/savannah-pt": {
+    "type": "bookmark",
+    "title": "Savannah",
+    "lang": "pt"
+   },
+   "bookmark/savannah-es": {
+    "type": "bookmark",
+    "title": "Savannah",
+    "lang": "es"
+   },
+   "bookmark/savannah-fr": {
+    "type": "bookmark",
+    "title": "Savannah",
+    "lang": "fr"
+   },
+   "bookmark/savannah-fil": {
+    "type": "bookmark",
+    "title": "Savannah",
+    "lang": "fil"
+   },
+   "bookmark/savannah-vi": {
+    "type": "bookmark",
+    "title": "Savannah",
+    "lang": "vi"
+   },
+   "bookmark/savannah-zh": {
+    "type": "bookmark",
+    "title": "萨凡纳",
+    "lang": "zh"
+   },
+   "bookmark/savannah-ko": {
+    "type": "bookmark",
+    "title": "서배너",
+    "lang": "ko"
+   },
+   "bookmark/savannah-ru": {
+    "type": "bookmark",
+    "title": "Саванна",
+    "lang": "ru"
+   },
+   "bookmark/savannah-ar": {
+    "type": "bookmark",
+    "title": "سافانا",
+    "lang": "ar"
+   },
+   "bookmark/atlanta": {
+    "type": "bookmark",
+    "title": "Atlanta",
+    "lang": "en"
+   },
+   "bookmark/atlanta-pt": {
+    "type": "bookmark",
+    "title": "Atlanta",
+    "lang": "pt"
+   },
+   "bookmark/atlanta-es": {
+    "type": "bookmark",
+    "title": "Atlanta",
+    "lang": "es"
+   },
+   "bookmark/atlanta-fr": {
+    "type": "bookmark",
+    "title": "Atlanta",
+    "lang": "fr"
+   },
+   "bookmark/atlanta-fil": {
+    "type": "bookmark",
+    "title": "Atlanta",
+    "lang": "fil"
+   },
+   "bookmark/atlanta-vi": {
+    "type": "bookmark",
+    "title": "Atlanta",
+    "lang": "vi"
+   },
+   "bookmark/atlanta-zh": {
+    "type": "bookmark",
+    "title": "亚特兰大",
+    "lang": "zh"
+   },
+   "bookmark/atlanta-ko": {
+    "type": "bookmark",
+    "title": "애틀랜타",
+    "lang": "ko"
+   },
+   "bookmark/atlanta-ru": {
+    "type": "bookmark",
+    "title": "Атланта",
+    "lang": "ru"
+   },
+   "bookmark/atlanta-ar": {
+    "type": "bookmark",
+    "title": "أتلانتا",
+    "lang": "ar"
+   },
+   "bookmark/honolulu": {
+    "type": "bookmark",
+    "title": "Honolulu",
+    "lang": "en"
+   },
+   "bookmark/honolulu-pt": {
+    "type": "bookmark",
+    "title": "Honolulu",
+    "lang": "pt"
+   },
+   "bookmark/honolulu-es": {
+    "type": "bookmark",
+    "title": "Honolulu",
+    "lang": "es"
+   },
+   "bookmark/honolulu-fr": {
+    "type": "bookmark",
+    "title": "Honolulu",
+    "lang": "fr"
+   },
+   "bookmark/honolulu-fil": {
+    "type": "bookmark",
+    "title": "Honolulu",
+    "lang": "fil"
+   },
+   "bookmark/honolulu-vi": {
+    "type": "bookmark",
+    "title": "Honolulu",
+    "lang": "vi"
+   },
+   "bookmark/honolulu-zh": {
+    "type": "bookmark",
+    "title": "檀香山",
+    "lang": "zh"
+   },
+   "bookmark/honolulu-ko": {
+    "type": "bookmark",
+    "title": "호놀룰루",
+    "lang": "ko"
+   },
+   "bookmark/honolulu-ru": {
+    "type": "bookmark",
+    "title": "Гонолулу",
+    "lang": "ru"
+   },
+   "bookmark/honolulu-ar": {
+    "type": "bookmark",
+    "title": "هونولولو",
+    "lang": "ar"
+   },
+   "bookmark/seattle": {
+    "type": "bookmark",
+    "title": "Seattle",
+    "lang": "en"
+   },
+   "bookmark/seattle-pt": {
+    "type": "bookmark",
+    "title": "Seattle",
+    "lang": "pt"
+   },
+   "bookmark/seattle-es": {
+    "type": "bookmark",
+    "title": "Seattle",
+    "lang": "es"
+   },
+   "bookmark/seattle-fr": {
+    "type": "bookmark",
+    "title": "Seattle",
+    "lang": "fr"
+   },
+   "bookmark/seattle-fil": {
+    "type": "bookmark",
+    "title": "Seattle",
+    "lang": "fil"
+   },
+   "bookmark/seattle-vi": {
+    "type": "bookmark",
+    "title": "Seattle",
+    "lang": "vi"
+   },
+   "bookmark/seattle-zh": {
+    "type": "bookmark",
+    "title": "西雅图",
+    "lang": "zh"
+   },
+   "bookmark/seattle-ko": {
+    "type": "bookmark",
+    "title": "시애틀",
+    "lang": "ko"
+   },
+   "bookmark/seattle-ru": {
+    "type": "bookmark",
+    "title": "Сиэтл",
+    "lang": "ru"
+   },
+   "bookmark/seattle-ar": {
+    "type": "bookmark",
+    "title": "سياتل",
+    "lang": "ar"
+   },
+   "bookmark/boston": {
+    "type": "bookmark",
+    "title": "Boston",
+    "lang": "en"
+   },
+   "bookmark/boston-pt": {
+    "type": "bookmark",
+    "title": "Boston",
+    "lang": "pt"
+   },
+   "bookmark/boston-es": {
+    "type": "bookmark",
+    "title": "Boston",
+    "lang": "es"
+   },
+   "bookmark/boston-fr": {
+    "type": "bookmark",
+    "title": "Boston",
+    "lang": "fr"
+   },
+   "bookmark/boston-fil": {
+    "type": "bookmark",
+    "title": "Boston",
+    "lang": "fil"
+   },
+   "bookmark/boston-vi": {
+    "type": "bookmark",
+    "title": "Boston",
+    "lang": "vi"
+   },
+   "bookmark/boston-zh": {
+    "type": "bookmark",
+    "title": "波士顿",
+    "lang": "zh"
+   },
+   "bookmark/boston-ko": {
+    "type": "bookmark",
+    "title": "보스턴",
+    "lang": "ko"
+   },
+   "bookmark/boston-ru": {
+    "type": "bookmark",
+    "title": "Бостон",
+    "lang": "ru"
+   },
+   "bookmark/boston-ar": {
+    "type": "bookmark",
+    "title": "بوسطن",
+    "lang": "ar"
+   },
+   "bookmark/charleston": {
+    "type": "bookmark",
+    "title": "Charleston",
+    "lang": "en"
+   },
+   "bookmark/charleston-pt": {
+    "type": "bookmark",
+    "title": "Charleston",
+    "lang": "pt"
+   },
+   "bookmark/charleston-es": {
+    "type": "bookmark",
+    "title": "Charleston",
+    "lang": "es"
+   },
+   "bookmark/charleston-fr": {
+    "type": "bookmark",
+    "title": "Charleston",
+    "lang": "fr"
+   },
+   "bookmark/charleston-fil": {
+    "type": "bookmark",
+    "title": "Charleston",
+    "lang": "fil"
+   },
+   "bookmark/charleston-vi": {
+    "type": "bookmark",
+    "title": "Charleston",
+    "lang": "vi"
+   },
+   "bookmark/charleston-zh": {
+    "type": "bookmark",
+    "title": "查尔斯顿",
+    "lang": "zh"
+   },
+   "bookmark/charleston-ko": {
+    "type": "bookmark",
+    "title": "찰스턴",
+    "lang": "ko"
+   },
+   "bookmark/charleston-ru": {
+    "type": "bookmark",
+    "title": "Чарлстон",
+    "lang": "ru"
+   },
+   "bookmark/charleston-ar": {
+    "type": "bookmark",
+    "title": "تشارلستون",
+    "lang": "ar"
+   },
+   "bookmark/philadelphia": {
+    "type": "bookmark",
+    "title": "Philadelphia",
+    "lang": "en"
+   },
+   "bookmark/philadelphia-pt": {
+    "type": "bookmark",
+    "title": "Filadélfia",
+    "lang": "pt"
+   },
+   "bookmark/philadelphia-es": {
+    "type": "bookmark",
+    "title": "Filadelfia",
+    "lang": "es"
+   },
+   "bookmark/philadelphia-fr": {
+    "type": "bookmark",
+    "title": "Philadelphie",
+    "lang": "fr"
+   },
+   "bookmark/philadelphia-fil": {
+    "type": "bookmark",
+    "title": "Philadelphia",
+    "lang": "fil"
+   },
+   "bookmark/philadelphia-vi": {
+    "type": "bookmark",
+    "title": "Philadelphia",
+    "lang": "vi"
+   },
+   "bookmark/philadelphia-zh": {
+    "type": "bookmark",
+    "title": "费城",
+    "lang": "zh"
+   },
+   "bookmark/philadelphia-ko": {
+    "type": "bookmark",
+    "title": "필라델피아",
+    "lang": "ko"
+   },
+   "bookmark/philadelphia-ru": {
+    "type": "bookmark",
+    "title": "Филадельфия",
+    "lang": "ru"
+   },
+   "bookmark/philadelphia-ar": {
+    "type": "bookmark",
+    "title": "فيلادلفيا",
+    "lang": "ar"
+   },
+   "bookmark/yosemite": {
+    "type": "bookmark",
+    "title": "Yosemite",
+    "lang": "en"
+   },
+   "bookmark/yosemite-pt": {
+    "type": "bookmark",
+    "title": "Yosemite",
+    "lang": "pt"
+   },
+   "bookmark/yosemite-es": {
+    "type": "bookmark",
+    "title": "Yosemite",
+    "lang": "es"
+   },
+   "bookmark/yosemite-fr": {
+    "type": "bookmark",
+    "title": "Yosemite",
+    "lang": "fr"
+   },
+   "bookmark/yosemite-fil": {
+    "type": "bookmark",
+    "title": "Yosemite",
+    "lang": "fil"
+   },
+   "bookmark/yosemite-vi": {
+    "type": "bookmark",
+    "title": "Yosemite",
+    "lang": "vi"
+   },
+   "bookmark/yosemite-zh": {
+    "type": "bookmark",
+    "title": "优胜美地",
+    "lang": "zh"
+   },
+   "bookmark/yosemite-ko": {
+    "type": "bookmark",
+    "title": "요세미티",
+    "lang": "ko"
+   },
+   "bookmark/yosemite-ru": {
+    "type": "bookmark",
+    "title": "Йосемити",
+    "lang": "ru"
+   },
+   "bookmark/yosemite-ar": {
+    "type": "bookmark",
+    "title": "يوسميتي",
+    "lang": "ar"
+   },
+   "bookmark/napa-valley": {
+    "type": "bookmark",
+    "title": "Napa Valley",
+    "lang": "en"
+   },
+   "bookmark/napa-valley-pt": {
+    "type": "bookmark",
+    "title": "Vale do Napa",
+    "lang": "pt"
+   },
+   "bookmark/napa-valley-es": {
+    "type": "bookmark",
+    "title": "Valle de Napa",
+    "lang": "es"
+   },
+   "bookmark/napa-valley-fr": {
+    "type": "bookmark",
+    "title": "Vallée de Napa",
+    "lang": "fr"
+   },
+   "bookmark/napa-valley-fil": {
+    "type": "bookmark",
+    "title": "Napa Valley",
+    "lang": "fil"
+   },
+   "bookmark/napa-valley-vi": {
+    "type": "bookmark",
+    "title": "Thung lũng Napa",
+    "lang": "vi"
+   },
+   "bookmark/napa-valley-zh": {
+    "type": "bookmark",
+    "title": "纳帕谷",
+    "lang": "zh"
+   },
+   "bookmark/napa-valley-ko": {
+    "type": "bookmark",
+    "title": "나파 밸리",
+    "lang": "ko"
+   },
+   "bookmark/napa-valley-ru": {
+    "type": "bookmark",
+    "title": "Долина Напа",
+    "lang": "ru"
+   },
+   "bookmark/napa-valley-ar": {
+    "type": "bookmark",
+    "title": "وادي نابا",
+    "lang": "ar"
+   },
+   "bookmark/rocky-mountains": {
+    "type": "bookmark",
+    "title": "Rocky Mountains",
+    "lang": "en"
+   },
+   "bookmark/rocky-mountains-pt": {
+    "type": "bookmark",
+    "title": "Montanhas Rochosas",
+    "lang": "pt"
+   },
+   "bookmark/rocky-mountains-es": {
+    "type": "bookmark",
+    "title": "Montañas Rocosas",
+    "lang": "es"
+   },
+   "bookmark/rocky-mountains-fr": {
+    "type": "bookmark",
+    "title": "Montagnes Rocheuses",
+    "lang": "fr"
+   },
+   "bookmark/rocky-mountains-fil": {
+    "type": "bookmark",
+    "title": "Rocky Mountains",
+    "lang": "fil"
+   },
+   "bookmark/rocky-mountains-vi": {
+    "type": "bookmark",
+    "title": "Dãy núi Rocky",
+    "lang": "vi"
+   },
+   "bookmark/rocky-mountains-zh": {
+    "type": "bookmark",
+    "title": "落基山",
+    "lang": "zh"
+   },
+   "bookmark/rocky-mountains-ko": {
+    "type": "bookmark",
+    "title": "로키산맥",
+    "lang": "ko"
+   },
+   "bookmark/rocky-mountains-ru": {
+    "type": "bookmark",
+    "title": "Скалистые горы",
+    "lang": "ru"
+   },
+   "bookmark/rocky-mountains-ar": {
+    "type": "bookmark",
+    "title": "جبال روكي",
+    "lang": "ar"
+   },
+   "bookmark/big-sur": {
+    "type": "bookmark",
+    "title": "Big Sur",
+    "lang": "en"
+   },
+   "bookmark/big-sur-pt": {
+    "type": "bookmark",
+    "title": "Big Sur",
+    "lang": "pt"
+   },
+   "bookmark/big-sur-es": {
+    "type": "bookmark",
+    "title": "Big Sur",
+    "lang": "es"
+   },
+   "bookmark/big-sur-fr": {
+    "type": "bookmark",
+    "title": "Big Sur",
+    "lang": "fr"
+   },
+   "bookmark/big-sur-fil": {
+    "type": "bookmark",
+    "title": "Big Sur",
+    "lang": "fil"
+   },
+   "bookmark/big-sur-vi": {
+    "type": "bookmark",
+    "title": "Big Sur",
+    "lang": "vi"
+   },
+   "bookmark/big-sur-zh": {
+    "type": "bookmark",
+    "title": "大瑟尔",
+    "lang": "zh"
+   },
+   "bookmark/big-sur-ko": {
+    "type": "bookmark",
+    "title": "빅서",
+    "lang": "ko"
+   },
+   "bookmark/big-sur-ru": {
+    "type": "bookmark",
+    "title": "Биг-Сур",
+    "lang": "ru"
+   },
+   "bookmark/big-sur-ar": {
+    "type": "bookmark",
+    "title": "بيغ سور",
+    "lang": "ar"
+   },
+   "bookmark/florida-keys": {
+    "type": "bookmark",
+    "title": "Florida Keys",
+    "lang": "en"
+   },
+   "bookmark/florida-keys-pt": {
+    "type": "bookmark",
+    "title": "Florida Keys",
+    "lang": "pt"
+   },
+   "bookmark/florida-keys-es": {
+    "type": "bookmark",
+    "title": "Cayos de Florida",
+    "lang": "es"
+   },
+   "bookmark/florida-keys-fr": {
+    "type": "bookmark",
+    "title": "Keys de Floride",
+    "lang": "fr"
+   },
+   "bookmark/florida-keys-fil": {
+    "type": "bookmark",
+    "title": "Florida Keys",
+    "lang": "fil"
+   },
+   "bookmark/florida-keys-vi": {
+    "type": "bookmark",
+    "title": "Florida Keys",
+    "lang": "vi"
+   },
+   "bookmark/florida-keys-zh": {
+    "type": "bookmark",
+    "title": "佛罗里达群岛",
+    "lang": "zh"
+   },
+   "bookmark/florida-keys-ko": {
+    "type": "bookmark",
+    "title": "플로리다 키스",
+    "lang": "ko"
+   },
+   "bookmark/florida-keys-ru": {
+    "type": "bookmark",
+    "title": "Флорида-Кис",
+    "lang": "ru"
+   },
+   "bookmark/florida-keys-ar": {
+    "type": "bookmark",
+    "title": "فلوريدا كيز",
+    "lang": "ar"
+   },
+   "bookmark/key-west": {
+    "type": "bookmark",
+    "title": "Key West",
+    "lang": "en"
+   },
+   "bookmark/key-west-pt": {
+    "type": "bookmark",
+    "title": "Key West",
+    "lang": "pt"
+   },
+   "bookmark/key-west-es": {
+    "type": "bookmark",
+    "title": "Cayo Hueso",
+    "lang": "es"
+   },
+   "bookmark/key-west-fr": {
+    "type": "bookmark",
+    "title": "Key West",
+    "lang": "fr"
+   },
+   "bookmark/key-west-fil": {
+    "type": "bookmark",
+    "title": "Key West",
+    "lang": "fil"
+   },
+   "bookmark/key-west-vi": {
+    "type": "bookmark",
+    "title": "Key West",
+    "lang": "vi"
+   },
+   "bookmark/key-west-zh": {
+    "type": "bookmark",
+    "title": "基韦斯特",
+    "lang": "zh"
+   },
+   "bookmark/key-west-ko": {
+    "type": "bookmark",
+    "title": "키웨스트",
+    "lang": "ko"
+   },
+   "bookmark/key-west-ru": {
+    "type": "bookmark",
+    "title": "Ки-Уэст",
+    "lang": "ru"
+   },
+   "bookmark/key-west-ar": {
+    "type": "bookmark",
+    "title": "كي ويست",
+    "lang": "ar"
+   },
+   "bookmark/outer-banks": {
+    "type": "bookmark",
+    "title": "Outer Banks",
+    "lang": "en"
+   },
+   "bookmark/outer-banks-pt": {
+    "type": "bookmark",
+    "title": "Outer Banks",
+    "lang": "pt"
+   },
+   "bookmark/outer-banks-es": {
+    "type": "bookmark",
+    "title": "Outer Banks",
+    "lang": "es"
+   },
+   "bookmark/outer-banks-fr": {
+    "type": "bookmark",
+    "title": "Outer Banks",
+    "lang": "fr"
+   },
+   "bookmark/outer-banks-fil": {
+    "type": "bookmark",
+    "title": "Outer Banks",
+    "lang": "fil"
+   },
+   "bookmark/outer-banks-vi": {
+    "type": "bookmark",
+    "title": "Outer Banks",
+    "lang": "vi"
+   },
+   "bookmark/outer-banks-zh": {
+    "type": "bookmark",
+    "title": "外滩群岛",
+    "lang": "zh"
+   },
+   "bookmark/outer-banks-ko": {
+    "type": "bookmark",
+    "title": "아우터 뱅크스",
+    "lang": "ko"
+   },
+   "bookmark/outer-banks-ru": {
+    "type": "bookmark",
+    "title": "Аутер-Бэнкс",
+    "lang": "ru"
+   },
+   "bookmark/outer-banks-ar": {
+    "type": "bookmark",
+    "title": "أوتر بانكس",
+    "lang": "ar"
+   },
+   "bookmark/maine-coast": {
+    "type": "bookmark",
+    "title": "Maine Coast",
+    "lang": "en"
+   },
+   "bookmark/maine-coast-pt": {
+    "type": "bookmark",
+    "title": "Costa do Maine",
+    "lang": "pt"
+   },
+   "bookmark/maine-coast-es": {
+    "type": "bookmark",
+    "title": "Costa de Maine",
+    "lang": "es"
+   },
+   "bookmark/maine-coast-fr": {
+    "type": "bookmark",
+    "title": "Côte du Maine",
+    "lang": "fr"
+   },
+   "bookmark/maine-coast-fil": {
+    "type": "bookmark",
+    "title": "Baybayin ng Maine",
+    "lang": "fil"
+   },
+   "bookmark/maine-coast-vi": {
+    "type": "bookmark",
+    "title": "Bờ biển Maine",
+    "lang": "vi"
+   },
+   "bookmark/maine-coast-zh": {
+    "type": "bookmark",
+    "title": "缅因海岸",
+    "lang": "zh"
+   },
+   "bookmark/maine-coast-ko": {
+    "type": "bookmark",
+    "title": "메인 해안",
+    "lang": "ko"
+   },
+   "bookmark/maine-coast-ru": {
+    "type": "bookmark",
+    "title": "Побережье Мэна",
+    "lang": "ru"
+   },
+   "bookmark/maine-coast-ar": {
+    "type": "bookmark",
+    "title": "ساحل مين",
+    "lang": "ar"
+   },
+   "bookmark/tybee-island": {
+    "type": "bookmark",
+    "title": "Tybee Island",
+    "lang": "en"
+   },
+   "bookmark/tybee-island-pt": {
+    "type": "bookmark",
+    "title": "Ilha Tybee",
+    "lang": "pt"
+   },
+   "bookmark/tybee-island-es": {
+    "type": "bookmark",
+    "title": "Isla Tybee",
+    "lang": "es"
+   },
+   "bookmark/tybee-island-fr": {
+    "type": "bookmark",
+    "title": "Île Tybee",
+    "lang": "fr"
+   },
+   "bookmark/tybee-island-fil": {
+    "type": "bookmark",
+    "title": "Isla ng Tybee",
+    "lang": "fil"
+   },
+   "bookmark/tybee-island-vi": {
+    "type": "bookmark",
+    "title": "Đảo Tybee",
+    "lang": "vi"
+   },
+   "bookmark/tybee-island-zh": {
+    "type": "bookmark",
+    "title": "泰碧岛",
+    "lang": "zh"
+   },
+   "bookmark/tybee-island-ko": {
+    "type": "bookmark",
+    "title": "타이비 섬",
+    "lang": "ko"
+   },
+   "bookmark/tybee-island-ru": {
+    "type": "bookmark",
+    "title": "Остров Тайби",
+    "lang": "ru"
+   },
+   "bookmark/tybee-island-ar": {
+    "type": "bookmark",
+    "title": "جزيرة تايبي",
+    "lang": "ar"
+   },
+   "bookmark/cape-cod": {
+    "type": "bookmark",
+    "title": "Cape Cod",
+    "lang": "en"
+   },
+   "bookmark/cape-cod-pt": {
+    "type": "bookmark",
+    "title": "Cape Cod",
+    "lang": "pt"
+   },
+   "bookmark/cape-cod-es": {
+    "type": "bookmark",
+    "title": "Cabo Cod",
+    "lang": "es"
+   },
+   "bookmark/cape-cod-fr": {
+    "type": "bookmark",
+    "title": "Cap Cod",
+    "lang": "fr"
+   },
+   "bookmark/cape-cod-fil": {
+    "type": "bookmark",
+    "title": "Cape Cod",
+    "lang": "fil"
+   },
+   "bookmark/cape-cod-vi": {
+    "type": "bookmark",
+    "title": "Cape Cod",
+    "lang": "vi"
+   },
+   "bookmark/cape-cod-zh": {
+    "type": "bookmark",
+    "title": "科德角",
+    "lang": "zh"
+   },
+   "bookmark/cape-cod-ko": {
+    "type": "bookmark",
+    "title": "케이프코드",
+    "lang": "ko"
+   },
+   "bookmark/cape-cod-ru": {
+    "type": "bookmark",
+    "title": "Кейп-Код",
+    "lang": "ru"
+   },
+   "bookmark/cape-cod-ar": {
+    "type": "bookmark",
+    "title": "كيب كود",
+    "lang": "ar"
+   },
+   "bookmark/niagara-falls": {
+    "type": "bookmark",
+    "title": "Niagara Falls",
+    "lang": "en"
+   },
+   "bookmark/niagara-falls-pt": {
+    "type": "bookmark",
+    "title": "Cataratas do Niágara",
+    "lang": "pt"
+   },
+   "bookmark/niagara-falls-es": {
+    "type": "bookmark",
+    "title": "Cataratas del Niágara",
+    "lang": "es"
+   },
+   "bookmark/niagara-falls-fr": {
+    "type": "bookmark",
+    "title": "Chutes du Niagara",
+    "lang": "fr"
+   },
+   "bookmark/niagara-falls-fil": {
+    "type": "bookmark",
+    "title": "Talon ng Niagara",
+    "lang": "fil"
+   },
+   "bookmark/niagara-falls-vi": {
+    "type": "bookmark",
+    "title": "Thác Niagara",
+    "lang": "vi"
+   },
+   "bookmark/niagara-falls-zh": {
+    "type": "bookmark",
+    "title": "尼亚加拉瀑布",
+    "lang": "zh"
+   },
+   "bookmark/niagara-falls-ko": {
+    "type": "bookmark",
+    "title": "나이아가라 폭포",
+    "lang": "ko"
+   },
+   "bookmark/niagara-falls-ru": {
+    "type": "bookmark",
+    "title": "Ниагарский водопад",
+    "lang": "ru"
+   },
+   "bookmark/niagara-falls-ar": {
+    "type": "bookmark",
+    "title": "شلالات نياغارا",
+    "lang": "ar"
+   },
+   "bookmark/cape-canaveral": {
+    "type": "bookmark",
+    "title": "Cape Canaveral",
+    "lang": "en"
+   },
+   "bookmark/cape-canaveral-pt": {
+    "type": "bookmark",
+    "title": "Cabo Canaveral",
+    "lang": "pt"
+   },
+   "bookmark/cape-canaveral-es": {
+    "type": "bookmark",
+    "title": "Cabo Cañaveral",
+    "lang": "es"
+   },
+   "bookmark/cape-canaveral-fr": {
+    "type": "bookmark",
+    "title": "Cap Canaveral",
+    "lang": "fr"
+   },
+   "bookmark/cape-canaveral-fil": {
+    "type": "bookmark",
+    "title": "Cape Canaveral",
+    "lang": "fil"
+   },
+   "bookmark/cape-canaveral-vi": {
+    "type": "bookmark",
+    "title": "Mũi Canaveral",
+    "lang": "vi"
+   },
+   "bookmark/cape-canaveral-zh": {
+    "type": "bookmark",
+    "title": "卡纳维拉尔角",
+    "lang": "zh"
+   },
+   "bookmark/cape-canaveral-ko": {
+    "type": "bookmark",
+    "title": "케이프커내버럴",
+    "lang": "ko"
+   },
+   "bookmark/cape-canaveral-ru": {
+    "type": "bookmark",
+    "title": "Мыс Канаверал",
+    "lang": "ru"
+   },
+   "bookmark/cape-canaveral-ar": {
+    "type": "bookmark",
+    "title": "كيب كانافيرال",
+    "lang": "ar"
+   },
+   "bookmark/austin": {
+    "type": "bookmark",
+    "title": "Austin",
+    "lang": "en"
+   },
+   "bookmark/austin-pt": {
+    "type": "bookmark",
+    "title": "Austin",
+    "lang": "pt"
+   },
+   "bookmark/austin-es": {
+    "type": "bookmark",
+    "title": "Austin",
+    "lang": "es"
+   },
+   "bookmark/austin-fr": {
+    "type": "bookmark",
+    "title": "Austin",
+    "lang": "fr"
+   },
+   "bookmark/austin-fil": {
+    "type": "bookmark",
+    "title": "Austin",
+    "lang": "fil"
+   },
+   "bookmark/austin-vi": {
+    "type": "bookmark",
+    "title": "Austin",
+    "lang": "vi"
+   },
+   "bookmark/austin-zh": {
+    "type": "bookmark",
+    "title": "奥斯汀",
+    "lang": "zh"
+   },
+   "bookmark/austin-ko": {
+    "type": "bookmark",
+    "title": "오스틴",
+    "lang": "ko"
+   },
+   "bookmark/austin-ru": {
+    "type": "bookmark",
+    "title": "Остин",
+    "lang": "ru"
+   },
+   "bookmark/austin-ar": {
+    "type": "bookmark",
+    "title": "أوستن",
+    "lang": "ar"
+   },
+   "bookmark/san-antonio": {
+    "type": "bookmark",
+    "title": "San Antonio",
+    "lang": "en"
+   },
+   "bookmark/san-antonio-pt": {
+    "type": "bookmark",
+    "title": "San Antonio",
+    "lang": "pt"
+   },
+   "bookmark/san-antonio-es": {
+    "type": "bookmark",
+    "title": "San Antonio",
+    "lang": "es"
+   },
+   "bookmark/san-antonio-fr": {
+    "type": "bookmark",
+    "title": "San Antonio",
+    "lang": "fr"
+   },
+   "bookmark/san-antonio-fil": {
+    "type": "bookmark",
+    "title": "San Antonio",
+    "lang": "fil"
+   },
+   "bookmark/san-antonio-vi": {
+    "type": "bookmark",
+    "title": "San Antonio",
+    "lang": "vi"
+   },
+   "bookmark/san-antonio-zh": {
+    "type": "bookmark",
+    "title": "圣安东尼奥",
+    "lang": "zh"
+   },
+   "bookmark/san-antonio-ko": {
+    "type": "bookmark",
+    "title": "샌안토니오",
+    "lang": "ko"
+   },
+   "bookmark/san-antonio-ru": {
+    "type": "bookmark",
+    "title": "Сан-Антонио",
+    "lang": "ru"
+   },
+   "bookmark/san-antonio-ar": {
+    "type": "bookmark",
+    "title": "سان أنطونيو",
+    "lang": "ar"
+   },
+   "bookmark/santa-fe": {
+    "type": "bookmark",
+    "title": "Santa Fe",
+    "lang": "en"
+   },
+   "bookmark/santa-fe-pt": {
+    "type": "bookmark",
+    "title": "Santa Fé",
+    "lang": "pt"
+   },
+   "bookmark/santa-fe-es": {
+    "type": "bookmark",
+    "title": "Santa Fe",
+    "lang": "es"
+   },
+   "bookmark/santa-fe-fr": {
+    "type": "bookmark",
+    "title": "Santa Fe",
+    "lang": "fr"
+   },
+   "bookmark/santa-fe-fil": {
+    "type": "bookmark",
+    "title": "Santa Fe",
+    "lang": "fil"
+   },
+   "bookmark/santa-fe-vi": {
+    "type": "bookmark",
+    "title": "Santa Fe",
+    "lang": "vi"
+   },
+   "bookmark/santa-fe-zh": {
+    "type": "bookmark",
+    "title": "圣菲",
+    "lang": "zh"
+   },
+   "bookmark/santa-fe-ko": {
+    "type": "bookmark",
+    "title": "샌타페이",
+    "lang": "ko"
+   },
+   "bookmark/santa-fe-ru": {
+    "type": "bookmark",
+    "title": "Санта-Фе",
+    "lang": "ru"
+   },
+   "bookmark/santa-fe-ar": {
+    "type": "bookmark",
+    "title": "سانتا في",
+    "lang": "ar"
+   },
+   "bookmark/sedona": {
+    "type": "bookmark",
+    "title": "Sedona",
+    "lang": "en"
+   },
+   "bookmark/sedona-pt": {
+    "type": "bookmark",
+    "title": "Sedona",
+    "lang": "pt"
+   },
+   "bookmark/sedona-es": {
+    "type": "bookmark",
+    "title": "Sedona",
+    "lang": "es"
+   },
+   "bookmark/sedona-fr": {
+    "type": "bookmark",
+    "title": "Sedona",
+    "lang": "fr"
+   },
+   "bookmark/sedona-fil": {
+    "type": "bookmark",
+    "title": "Sedona",
+    "lang": "fil"
+   },
+   "bookmark/sedona-vi": {
+    "type": "bookmark",
+    "title": "Sedona",
+    "lang": "vi"
+   },
+   "bookmark/sedona-zh": {
+    "type": "bookmark",
+    "title": "塞多纳",
+    "lang": "zh"
+   },
+   "bookmark/sedona-ko": {
+    "type": "bookmark",
+    "title": "세도나",
+    "lang": "ko"
+   },
+   "bookmark/sedona-ru": {
+    "type": "bookmark",
+    "title": "Седона",
+    "lang": "ru"
+   },
+   "bookmark/sedona-ar": {
+    "type": "bookmark",
+    "title": "سيدونا",
+    "lang": "ar"
+   },
+   "bookmark/arches": {
+    "type": "bookmark",
+    "title": "Arches",
+    "lang": "en"
+   },
+   "bookmark/arches-pt": {
+    "type": "bookmark",
+    "title": "Arches",
+    "lang": "pt"
+   },
+   "bookmark/arches-es": {
+    "type": "bookmark",
+    "title": "Arches",
+    "lang": "es"
+   },
+   "bookmark/arches-fr": {
+    "type": "bookmark",
+    "title": "Arches",
+    "lang": "fr"
+   },
+   "bookmark/arches-fil": {
+    "type": "bookmark",
+    "title": "Arches",
+    "lang": "fil"
+   },
+   "bookmark/arches-vi": {
+    "type": "bookmark",
+    "title": "Arches",
+    "lang": "vi"
+   },
+   "bookmark/arches-zh": {
+    "type": "bookmark",
+    "title": "拱门",
+    "lang": "zh"
+   },
+   "bookmark/arches-ko": {
+    "type": "bookmark",
+    "title": "아치스",
+    "lang": "ko"
+   },
+   "bookmark/arches-ru": {
+    "type": "bookmark",
+    "title": "Арчес",
+    "lang": "ru"
+   },
+   "bookmark/arches-ar": {
+    "type": "bookmark",
+    "title": "آرتشز",
+    "lang": "ar"
+   },
+   "bookmark/monument-valley": {
+    "type": "bookmark",
+    "title": "Monument Valley",
+    "lang": "en"
+   },
+   "bookmark/monument-valley-pt": {
+    "type": "bookmark",
+    "title": "Monument Valley",
+    "lang": "pt"
+   },
+   "bookmark/monument-valley-es": {
+    "type": "bookmark",
+    "title": "Monument Valley",
+    "lang": "es"
+   },
+   "bookmark/monument-valley-fr": {
+    "type": "bookmark",
+    "title": "Monument Valley",
+    "lang": "fr"
+   },
+   "bookmark/monument-valley-fil": {
+    "type": "bookmark",
+    "title": "Monument Valley",
+    "lang": "fil"
+   },
+   "bookmark/monument-valley-vi": {
+    "type": "bookmark",
+    "title": "Monument Valley",
+    "lang": "vi"
+   },
+   "bookmark/monument-valley-zh": {
+    "type": "bookmark",
+    "title": "纪念碑谷",
+    "lang": "zh"
+   },
+   "bookmark/monument-valley-ko": {
+    "type": "bookmark",
+    "title": "모뉴먼트 밸리",
+    "lang": "ko"
+   },
+   "bookmark/monument-valley-ru": {
+    "type": "bookmark",
+    "title": "Долина монументов",
+    "lang": "ru"
+   },
+   "bookmark/monument-valley-ar": {
+    "type": "bookmark",
+    "title": "وادي النصب",
+    "lang": "ar"
+   },
+   "bookmark/memphis": {
+    "type": "bookmark",
+    "title": "Memphis",
+    "lang": "en"
+   },
+   "bookmark/memphis-pt": {
+    "type": "bookmark",
+    "title": "Memphis",
+    "lang": "pt"
+   },
+   "bookmark/memphis-es": {
+    "type": "bookmark",
+    "title": "Memphis",
+    "lang": "es"
+   },
+   "bookmark/memphis-fr": {
+    "type": "bookmark",
+    "title": "Memphis",
+    "lang": "fr"
+   },
+   "bookmark/memphis-fil": {
+    "type": "bookmark",
+    "title": "Memphis",
+    "lang": "fil"
+   },
+   "bookmark/memphis-vi": {
+    "type": "bookmark",
+    "title": "Memphis",
+    "lang": "vi"
+   },
+   "bookmark/memphis-zh": {
+    "type": "bookmark",
+    "title": "孟菲斯",
+    "lang": "zh"
+   },
+   "bookmark/memphis-ko": {
+    "type": "bookmark",
+    "title": "멤피스",
+    "lang": "ko"
+   },
+   "bookmark/memphis-ru": {
+    "type": "bookmark",
+    "title": "Мемфис",
+    "lang": "ru"
+   },
+   "bookmark/memphis-ar": {
+    "type": "bookmark",
+    "title": "ممفيس",
+    "lang": "ar"
+   },
+   "bookmark/lake-tahoe": {
+    "type": "bookmark",
+    "title": "Lake Tahoe",
+    "lang": "en"
+   },
+   "bookmark/lake-tahoe-pt": {
+    "type": "bookmark",
+    "title": "Lago Tahoe",
+    "lang": "pt"
+   },
+   "bookmark/lake-tahoe-es": {
+    "type": "bookmark",
+    "title": "Lago Tahoe",
+    "lang": "es"
+   },
+   "bookmark/lake-tahoe-fr": {
+    "type": "bookmark",
+    "title": "Lac Tahoe",
+    "lang": "fr"
+   },
+   "bookmark/lake-tahoe-fil": {
+    "type": "bookmark",
+    "title": "Lawa ng Tahoe",
+    "lang": "fil"
+   },
+   "bookmark/lake-tahoe-vi": {
+    "type": "bookmark",
+    "title": "Hồ Tahoe",
+    "lang": "vi"
+   },
+   "bookmark/lake-tahoe-zh": {
+    "type": "bookmark",
+    "title": "太浩湖",
+    "lang": "zh"
+   },
+   "bookmark/lake-tahoe-ko": {
+    "type": "bookmark",
+    "title": "타호 호수",
+    "lang": "ko"
+   },
+   "bookmark/lake-tahoe-ru": {
+    "type": "bookmark",
+    "title": "Озеро Тахо",
+    "lang": "ru"
+   },
+   "bookmark/lake-tahoe-ar": {
+    "type": "bookmark",
+    "title": "بحيرة تاهو",
+    "lang": "ar"
+   },
+   "bookmark/glacier-national-park": {
+    "type": "bookmark",
+    "title": "Glacier National Park",
+    "lang": "en"
+   },
+   "bookmark/glacier-national-park-pt": {
+    "type": "bookmark",
+    "title": "Glacier National Park",
+    "lang": "pt"
+   },
+   "bookmark/glacier-national-park-es": {
+    "type": "bookmark",
+    "title": "Glacier National Park",
+    "lang": "es"
+   },
+   "bookmark/glacier-national-park-fr": {
+    "type": "bookmark",
+    "title": "Glacier National Park",
+    "lang": "fr"
+   },
+   "bookmark/glacier-national-park-fil": {
+    "type": "bookmark",
+    "title": "Glacier National Park",
+    "lang": "fil"
+   },
+   "bookmark/glacier-national-park-vi": {
+    "type": "bookmark",
+    "title": "Glacier National Park",
+    "lang": "vi"
+   },
+   "bookmark/glacier-national-park-zh": {
+    "type": "bookmark",
+    "title": "冰川国家公园",
+    "lang": "zh"
+   },
+   "bookmark/glacier-national-park-ko": {
+    "type": "bookmark",
+    "title": "글레이셔 국립공원",
+    "lang": "ko"
+   },
+   "bookmark/glacier-national-park-ru": {
+    "type": "bookmark",
+    "title": "Глейшер",
+    "lang": "ru"
+   },
+   "bookmark/glacier-national-park-ar": {
+    "type": "bookmark",
+    "title": "متنزه غليشر",
+    "lang": "ar"
+   },
+   "bookmark/grand-teton": {
+    "type": "bookmark",
+    "title": "Grand Teton",
+    "lang": "en"
+   },
+   "bookmark/grand-teton-pt": {
+    "type": "bookmark",
+    "title": "Grand Teton",
+    "lang": "pt"
+   },
+   "bookmark/grand-teton-es": {
+    "type": "bookmark",
+    "title": "Grand Teton",
+    "lang": "es"
+   },
+   "bookmark/grand-teton-fr": {
+    "type": "bookmark",
+    "title": "Grand Teton",
+    "lang": "fr"
+   },
+   "bookmark/grand-teton-fil": {
+    "type": "bookmark",
+    "title": "Grand Teton",
+    "lang": "fil"
+   },
+   "bookmark/grand-teton-vi": {
+    "type": "bookmark",
+    "title": "Grand Teton",
+    "lang": "vi"
+   },
+   "bookmark/grand-teton-zh": {
+    "type": "bookmark",
+    "title": "大提顿",
+    "lang": "zh"
+   },
+   "bookmark/grand-teton-ko": {
+    "type": "bookmark",
+    "title": "그랜드 티턴",
+    "lang": "ko"
+   },
+   "bookmark/grand-teton-ru": {
+    "type": "bookmark",
+    "title": "Гранд-Титон",
+    "lang": "ru"
+   },
+   "bookmark/grand-teton-ar": {
+    "type": "bookmark",
+    "title": "غراند تيتون",
+    "lang": "ar"
+   },
+   "bookmark/denali": {
+    "type": "bookmark",
+    "title": "Denali",
+    "lang": "en"
+   },
+   "bookmark/denali-pt": {
+    "type": "bookmark",
+    "title": "Denali",
+    "lang": "pt"
+   },
+   "bookmark/denali-es": {
+    "type": "bookmark",
+    "title": "Denali",
+    "lang": "es"
+   },
+   "bookmark/denali-fr": {
+    "type": "bookmark",
+    "title": "Denali",
+    "lang": "fr"
+   },
+   "bookmark/denali-fil": {
+    "type": "bookmark",
+    "title": "Denali",
+    "lang": "fil"
+   },
+   "bookmark/denali-vi": {
+    "type": "bookmark",
+    "title": "Denali",
+    "lang": "vi"
+   },
+   "bookmark/denali-zh": {
+    "type": "bookmark",
+    "title": "迪纳利",
+    "lang": "zh"
+   },
+   "bookmark/denali-ko": {
+    "type": "bookmark",
+    "title": "디날리",
+    "lang": "ko"
+   },
+   "bookmark/denali-ru": {
+    "type": "bookmark",
+    "title": "Денали",
+    "lang": "ru"
+   },
+   "bookmark/denali-ar": {
+    "type": "bookmark",
+    "title": "دينالي",
+    "lang": "ar"
+   },
+   "bookmark/great-smoky-mountains": {
+    "type": "bookmark",
+    "title": "Great Smoky Mountains",
+    "lang": "en"
+   },
+   "bookmark/great-smoky-mountains-pt": {
+    "type": "bookmark",
+    "title": "Great Smoky Mountains",
+    "lang": "pt"
+   },
+   "bookmark/great-smoky-mountains-es": {
+    "type": "bookmark",
+    "title": "Montañas Great Smoky",
+    "lang": "es"
+   },
+   "bookmark/great-smoky-mountains-fr": {
+    "type": "bookmark",
+    "title": "Great Smoky Mountains",
+    "lang": "fr"
+   },
+   "bookmark/great-smoky-mountains-fil": {
+    "type": "bookmark",
+    "title": "Great Smoky Mountains",
+    "lang": "fil"
+   },
+   "bookmark/great-smoky-mountains-vi": {
+    "type": "bookmark",
+    "title": "Dãy núi Great Smoky",
+    "lang": "vi"
+   },
+   "bookmark/great-smoky-mountains-zh": {
+    "type": "bookmark",
+    "title": "大雾山",
+    "lang": "zh"
+   },
+   "bookmark/great-smoky-mountains-ko": {
+    "type": "bookmark",
+    "title": "그레이트스모키산맥",
+    "lang": "ko"
+   },
+   "bookmark/great-smoky-mountains-ru": {
+    "type": "bookmark",
+    "title": "Грейт-Смоки-Маунтинс",
+    "lang": "ru"
+   },
+   "bookmark/great-smoky-mountains-ar": {
+    "type": "bookmark",
+    "title": "جبال سموكي العظمى",
+    "lang": "ar"
+   },
+   "bookmark/blue-ridge-parkway": {
+    "type": "bookmark",
+    "title": "Blue Ridge Parkway",
+    "lang": "en"
+   },
+   "bookmark/blue-ridge-parkway-pt": {
+    "type": "bookmark",
+    "title": "Blue Ridge Parkway",
+    "lang": "pt"
+   },
+   "bookmark/blue-ridge-parkway-es": {
+    "type": "bookmark",
+    "title": "Blue Ridge Parkway",
+    "lang": "es"
+   },
+   "bookmark/blue-ridge-parkway-fr": {
+    "type": "bookmark",
+    "title": "Blue Ridge Parkway",
+    "lang": "fr"
+   },
+   "bookmark/blue-ridge-parkway-fil": {
+    "type": "bookmark",
+    "title": "Blue Ridge Parkway",
+    "lang": "fil"
+   },
+   "bookmark/blue-ridge-parkway-vi": {
+    "type": "bookmark",
+    "title": "Blue Ridge Parkway",
+    "lang": "vi"
+   },
+   "bookmark/blue-ridge-parkway-zh": {
+    "type": "bookmark",
+    "title": "蓝岭公路",
+    "lang": "zh"
+   },
+   "bookmark/blue-ridge-parkway-ko": {
+    "type": "bookmark",
+    "title": "블루리지 파크웨이",
+    "lang": "ko"
+   },
+   "bookmark/blue-ridge-parkway-ru": {
+    "type": "bookmark",
+    "title": "Блу-Ридж-Паркуэй",
+    "lang": "ru"
+   },
+   "bookmark/blue-ridge-parkway-ar": {
+    "type": "bookmark",
+    "title": "طريق بلو ريدج",
+    "lang": "ar"
+   },
+   "bookmark/los-angeles": {
+    "type": "bookmark",
+    "title": "Los Angeles",
+    "lang": "en"
+   },
+   "bookmark/los-angeles-pt": {
+    "type": "bookmark",
+    "title": "Los Angeles",
+    "lang": "pt"
+   },
+   "bookmark/los-angeles-es": {
+    "type": "bookmark",
+    "title": "Los Ángeles",
+    "lang": "es"
+   },
+   "bookmark/los-angeles-fr": {
+    "type": "bookmark",
+    "title": "Los Angeles",
+    "lang": "fr"
+   },
+   "bookmark/los-angeles-fil": {
+    "type": "bookmark",
+    "title": "Los Angeles",
+    "lang": "fil"
+   },
+   "bookmark/los-angeles-vi": {
+    "type": "bookmark",
+    "title": "Los Angeles",
+    "lang": "vi"
+   },
+   "bookmark/los-angeles-zh": {
+    "type": "bookmark",
+    "title": "洛杉矶",
+    "lang": "zh"
+   },
+   "bookmark/los-angeles-ko": {
+    "type": "bookmark",
+    "title": "로스앤젤레스",
+    "lang": "ko"
+   },
+   "bookmark/los-angeles-ru": {
+    "type": "bookmark",
+    "title": "Лос-Анджелес",
+    "lang": "ru"
+   },
+   "bookmark/los-angeles-ar": {
+    "type": "bookmark",
+    "title": "لوس أنجلوس",
+    "lang": "ar"
+   },
+   "bookmark/san-diego": {
+    "type": "bookmark",
+    "title": "San Diego",
+    "lang": "en"
+   },
+   "bookmark/san-diego-pt": {
+    "type": "bookmark",
+    "title": "San Diego",
+    "lang": "pt"
+   },
+   "bookmark/san-diego-es": {
+    "type": "bookmark",
+    "title": "San Diego",
+    "lang": "es"
+   },
+   "bookmark/san-diego-fr": {
+    "type": "bookmark",
+    "title": "San Diego",
+    "lang": "fr"
+   },
+   "bookmark/san-diego-fil": {
+    "type": "bookmark",
+    "title": "San Diego",
+    "lang": "fil"
+   },
+   "bookmark/san-diego-vi": {
+    "type": "bookmark",
+    "title": "San Diego",
+    "lang": "vi"
+   },
+   "bookmark/san-diego-zh": {
+    "type": "bookmark",
+    "title": "圣地亚哥",
+    "lang": "zh"
+   },
+   "bookmark/san-diego-ko": {
+    "type": "bookmark",
+    "title": "샌디에이고",
+    "lang": "ko"
+   },
+   "bookmark/san-diego-ru": {
+    "type": "bookmark",
+    "title": "Сан-Диего",
+    "lang": "ru"
+   },
+   "bookmark/san-diego-ar": {
+    "type": "bookmark",
+    "title": "سان دييغو",
+    "lang": "ar"
+   },
+   "bookmark/portland": {
+    "type": "bookmark",
+    "title": "Portland",
+    "lang": "en"
+   },
+   "bookmark/portland-pt": {
+    "type": "bookmark",
+    "title": "Portland",
+    "lang": "pt"
+   },
+   "bookmark/portland-es": {
+    "type": "bookmark",
+    "title": "Portland",
+    "lang": "es"
+   },
+   "bookmark/portland-fr": {
+    "type": "bookmark",
+    "title": "Portland",
+    "lang": "fr"
+   },
+   "bookmark/portland-fil": {
+    "type": "bookmark",
+    "title": "Portland",
+    "lang": "fil"
+   },
+   "bookmark/portland-vi": {
+    "type": "bookmark",
+    "title": "Portland",
+    "lang": "vi"
+   },
+   "bookmark/portland-zh": {
+    "type": "bookmark",
+    "title": "波特兰",
+    "lang": "zh"
+   },
+   "bookmark/portland-ko": {
+    "type": "bookmark",
+    "title": "포틀랜드",
+    "lang": "ko"
+   },
+   "bookmark/portland-ru": {
+    "type": "bookmark",
+    "title": "Портленд",
+    "lang": "ru"
+   },
+   "bookmark/portland-ar": {
+    "type": "bookmark",
+    "title": "بورتلاند",
+    "lang": "ar"
+   },
+   "bookmark/brooklyn": {
+    "type": "bookmark",
+    "title": "Brooklyn",
+    "lang": "en"
+   },
+   "bookmark/brooklyn-pt": {
+    "type": "bookmark",
+    "title": "Brooklyn",
+    "lang": "pt"
+   },
+   "bookmark/brooklyn-es": {
+    "type": "bookmark",
+    "title": "Brooklyn",
+    "lang": "es"
+   },
+   "bookmark/brooklyn-fr": {
+    "type": "bookmark",
+    "title": "Brooklyn",
+    "lang": "fr"
+   },
+   "bookmark/brooklyn-fil": {
+    "type": "bookmark",
+    "title": "Brooklyn",
+    "lang": "fil"
+   },
+   "bookmark/brooklyn-vi": {
+    "type": "bookmark",
+    "title": "Brooklyn",
+    "lang": "vi"
+   },
+   "bookmark/brooklyn-zh": {
+    "type": "bookmark",
+    "title": "布鲁克林",
+    "lang": "zh"
+   },
+   "bookmark/brooklyn-ko": {
+    "type": "bookmark",
+    "title": "브루클린",
+    "lang": "ko"
+   },
+   "bookmark/brooklyn-ru": {
+    "type": "bookmark",
+    "title": "Бруклин",
+    "lang": "ru"
+   },
+   "bookmark/brooklyn-ar": {
+    "type": "bookmark",
+    "title": "بروكلين",
+    "lang": "ar"
+   },
+   "bookmark/annapolis": {
+    "type": "bookmark",
+    "title": "Annapolis",
+    "lang": "en"
+   },
+   "bookmark/annapolis-pt": {
+    "type": "bookmark",
+    "title": "Annapolis",
+    "lang": "pt"
+   },
+   "bookmark/annapolis-es": {
+    "type": "bookmark",
+    "title": "Annapolis",
+    "lang": "es"
+   },
+   "bookmark/annapolis-fr": {
+    "type": "bookmark",
+    "title": "Annapolis",
+    "lang": "fr"
+   },
+   "bookmark/annapolis-fil": {
+    "type": "bookmark",
+    "title": "Annapolis",
+    "lang": "fil"
+   },
+   "bookmark/annapolis-vi": {
+    "type": "bookmark",
+    "title": "Annapolis",
+    "lang": "vi"
+   },
+   "bookmark/annapolis-zh": {
+    "type": "bookmark",
+    "title": "安纳波利斯",
+    "lang": "zh"
+   },
+   "bookmark/annapolis-ko": {
+    "type": "bookmark",
+    "title": "애나폴리스",
+    "lang": "ko"
+   },
+   "bookmark/annapolis-ru": {
+    "type": "bookmark",
+    "title": "Аннаполис",
+    "lang": "ru"
+   },
+   "bookmark/annapolis-ar": {
+    "type": "bookmark",
+    "title": "أنابوليس",
+    "lang": "ar"
+   },
+   "bookmark/badlands": {
+    "type": "bookmark",
+    "title": "Badlands",
+    "lang": "en"
+   },
+   "bookmark/badlands-pt": {
+    "type": "bookmark",
+    "title": "Badlands",
+    "lang": "pt"
+   },
+   "bookmark/badlands-es": {
+    "type": "bookmark",
+    "title": "Badlands",
+    "lang": "es"
+   },
+   "bookmark/badlands-fr": {
+    "type": "bookmark",
+    "title": "Badlands",
+    "lang": "fr"
+   },
+   "bookmark/badlands-fil": {
+    "type": "bookmark",
+    "title": "Badlands",
+    "lang": "fil"
+   },
+   "bookmark/badlands-vi": {
+    "type": "bookmark",
+    "title": "Badlands",
+    "lang": "vi"
+   },
+   "bookmark/badlands-zh": {
+    "type": "bookmark",
+    "title": "恶地",
+    "lang": "zh"
+   },
+   "bookmark/badlands-ko": {
+    "type": "bookmark",
+    "title": "배드랜즈",
+    "lang": "ko"
+   },
+   "bookmark/badlands-ru": {
+    "type": "bookmark",
+    "title": "Бедлендс",
+    "lang": "ru"
+   },
+   "bookmark/badlands-ar": {
+    "type": "bookmark",
+    "title": "بادلاندز",
+    "lang": "ar"
+   },
+   "bookmark/acadia": {
+    "type": "bookmark",
+    "title": "Acadia",
+    "lang": "en"
+   },
+   "bookmark/acadia-pt": {
+    "type": "bookmark",
+    "title": "Acadia",
+    "lang": "pt"
+   },
+   "bookmark/acadia-es": {
+    "type": "bookmark",
+    "title": "Acadia",
+    "lang": "es"
+   },
+   "bookmark/acadia-fr": {
+    "type": "bookmark",
+    "title": "Acadia",
+    "lang": "fr"
+   },
+   "bookmark/acadia-fil": {
+    "type": "bookmark",
+    "title": "Acadia",
+    "lang": "fil"
+   },
+   "bookmark/acadia-vi": {
+    "type": "bookmark",
+    "title": "Acadia",
+    "lang": "vi"
+   },
+   "bookmark/acadia-zh": {
+    "type": "bookmark",
+    "title": "阿卡迪亚",
+    "lang": "zh"
+   },
+   "bookmark/acadia-ko": {
+    "type": "bookmark",
+    "title": "아카디아",
+    "lang": "ko"
+   },
+   "bookmark/acadia-ru": {
+    "type": "bookmark",
+    "title": "Акадия",
+    "lang": "ru"
+   },
+   "bookmark/acadia-ar": {
+    "type": "bookmark",
+    "title": "أكاديا",
+    "lang": "ar"
+   },
+   "bookmark/crater-lake": {
+    "type": "bookmark",
+    "title": "Crater Lake",
+    "lang": "en"
+   },
+   "bookmark/crater-lake-pt": {
+    "type": "bookmark",
+    "title": "Crater Lake",
+    "lang": "pt"
+   },
+   "bookmark/crater-lake-es": {
+    "type": "bookmark",
+    "title": "Lago del Cráter",
+    "lang": "es"
+   },
+   "bookmark/crater-lake-fr": {
+    "type": "bookmark",
+    "title": "Crater Lake",
+    "lang": "fr"
+   },
+   "bookmark/crater-lake-fil": {
+    "type": "bookmark",
+    "title": "Crater Lake",
+    "lang": "fil"
+   },
+   "bookmark/crater-lake-vi": {
+    "type": "bookmark",
+    "title": "Crater Lake",
+    "lang": "vi"
+   },
+   "bookmark/crater-lake-zh": {
+    "type": "bookmark",
+    "title": "火山口湖",
+    "lang": "zh"
+   },
+   "bookmark/crater-lake-ko": {
+    "type": "bookmark",
+    "title": "크레이터 호수",
+    "lang": "ko"
+   },
+   "bookmark/crater-lake-ru": {
+    "type": "bookmark",
+    "title": "Озеро Крейтер",
+    "lang": "ru"
+   },
+   "bookmark/crater-lake-ar": {
+    "type": "bookmark",
+    "title": "بحيرة كريتر",
+    "lang": "ar"
+   },
+   "bookmark/everglades": {
+    "type": "bookmark",
+    "title": "Everglades",
+    "lang": "en"
+   },
+   "bookmark/everglades-pt": {
+    "type": "bookmark",
+    "title": "Everglades",
+    "lang": "pt"
+   },
+   "bookmark/everglades-es": {
+    "type": "bookmark",
+    "title": "Everglades",
+    "lang": "es"
+   },
+   "bookmark/everglades-fr": {
+    "type": "bookmark",
+    "title": "Everglades",
+    "lang": "fr"
+   },
+   "bookmark/everglades-fil": {
+    "type": "bookmark",
+    "title": "Everglades",
+    "lang": "fil"
+   },
+   "bookmark/everglades-vi": {
+    "type": "bookmark",
+    "title": "Everglades",
+    "lang": "vi"
+   },
+   "bookmark/everglades-zh": {
+    "type": "bookmark",
+    "title": "大沼泽地",
+    "lang": "zh"
+   },
+   "bookmark/everglades-ko": {
+    "type": "bookmark",
+    "title": "에버글레이즈",
+    "lang": "ko"
+   },
+   "bookmark/everglades-ru": {
+    "type": "bookmark",
+    "title": "Эверглейдс",
+    "lang": "ru"
+   },
+   "bookmark/everglades-ar": {
+    "type": "bookmark",
+    "title": "إيفرغليدز",
+    "lang": "ar"
+   },
+   "bookmark/orlando": {
+    "type": "bookmark",
+    "title": "Orlando",
+    "lang": "en"
+   },
+   "bookmark/orlando-pt": {
+    "type": "bookmark",
+    "title": "Orlando",
+    "lang": "pt"
+   },
+   "bookmark/orlando-es": {
+    "type": "bookmark",
+    "title": "Orlando",
+    "lang": "es"
+   },
+   "bookmark/orlando-fr": {
+    "type": "bookmark",
+    "title": "Orlando",
+    "lang": "fr"
+   },
+   "bookmark/orlando-fil": {
+    "type": "bookmark",
+    "title": "Orlando",
+    "lang": "fil"
+   },
+   "bookmark/orlando-vi": {
+    "type": "bookmark",
+    "title": "Orlando",
+    "lang": "vi"
+   },
+   "bookmark/orlando-zh": {
+    "type": "bookmark",
+    "title": "奥兰多",
+    "lang": "zh"
+   },
+   "bookmark/orlando-ko": {
+    "type": "bookmark",
+    "title": "올랜도",
+    "lang": "ko"
+   },
+   "bookmark/orlando-ru": {
+    "type": "bookmark",
+    "title": "Орландо",
+    "lang": "ru"
+   },
+   "bookmark/orlando-ar": {
+    "type": "bookmark",
+    "title": "أورلاندو",
+    "lang": "ar"
+   },
+   "bookmark/tampa": {
+    "type": "bookmark",
+    "title": "Tampa",
+    "lang": "en"
+   },
+   "bookmark/tampa-pt": {
+    "type": "bookmark",
+    "title": "Tampa",
+    "lang": "pt"
+   },
+   "bookmark/tampa-es": {
+    "type": "bookmark",
+    "title": "Tampa",
+    "lang": "es"
+   },
+   "bookmark/tampa-fr": {
+    "type": "bookmark",
+    "title": "Tampa",
+    "lang": "fr"
+   },
+   "bookmark/tampa-fil": {
+    "type": "bookmark",
+    "title": "Tampa",
+    "lang": "fil"
+   },
+   "bookmark/tampa-vi": {
+    "type": "bookmark",
+    "title": "Tampa",
+    "lang": "vi"
+   },
+   "bookmark/tampa-zh": {
+    "type": "bookmark",
+    "title": "坦帕",
+    "lang": "zh"
+   },
+   "bookmark/tampa-ko": {
+    "type": "bookmark",
+    "title": "탬파",
+    "lang": "ko"
+   },
+   "bookmark/tampa-ru": {
+    "type": "bookmark",
+    "title": "Тампа",
+    "lang": "ru"
+   },
+   "bookmark/tampa-ar": {
+    "type": "bookmark",
+    "title": "تامبا",
+    "lang": "ar"
+   },
+   "bookmark/naples": {
+    "type": "bookmark",
+    "title": "Naples",
+    "lang": "en"
+   },
+   "bookmark/naples-pt": {
+    "type": "bookmark",
+    "title": "Naples",
+    "lang": "pt"
+   },
+   "bookmark/naples-es": {
+    "type": "bookmark",
+    "title": "Naples",
+    "lang": "es"
+   },
+   "bookmark/naples-fr": {
+    "type": "bookmark",
+    "title": "Naples",
+    "lang": "fr"
+   },
+   "bookmark/naples-fil": {
+    "type": "bookmark",
+    "title": "Naples",
+    "lang": "fil"
+   },
+   "bookmark/naples-vi": {
+    "type": "bookmark",
+    "title": "Naples",
+    "lang": "vi"
+   },
+   "bookmark/naples-zh": {
+    "type": "bookmark",
+    "title": "那不勒斯",
+    "lang": "zh"
+   },
+   "bookmark/naples-ko": {
+    "type": "bookmark",
+    "title": "네이플스",
+    "lang": "ko"
+   },
+   "bookmark/naples-ru": {
+    "type": "bookmark",
+    "title": "Нейплс",
+    "lang": "ru"
+   },
+   "bookmark/naples-ar": {
+    "type": "bookmark",
+    "title": "نيبلز",
+    "lang": "ar"
+   },
+   "bookmark/pensacola": {
+    "type": "bookmark",
+    "title": "Pensacola",
+    "lang": "en"
+   },
+   "bookmark/pensacola-pt": {
+    "type": "bookmark",
+    "title": "Pensacola",
+    "lang": "pt"
+   },
+   "bookmark/pensacola-es": {
+    "type": "bookmark",
+    "title": "Pensacola",
+    "lang": "es"
+   },
+   "bookmark/pensacola-fr": {
+    "type": "bookmark",
+    "title": "Pensacola",
+    "lang": "fr"
+   },
+   "bookmark/pensacola-fil": {
+    "type": "bookmark",
+    "title": "Pensacola",
+    "lang": "fil"
+   },
+   "bookmark/pensacola-vi": {
+    "type": "bookmark",
+    "title": "Pensacola",
+    "lang": "vi"
+   },
+   "bookmark/pensacola-zh": {
+    "type": "bookmark",
+    "title": "彭萨科拉",
+    "lang": "zh"
+   },
+   "bookmark/pensacola-ko": {
+    "type": "bookmark",
+    "title": "펜서콜라",
+    "lang": "ko"
+   },
+   "bookmark/pensacola-ru": {
+    "type": "bookmark",
+    "title": "Пенсакола",
+    "lang": "ru"
+   },
+   "bookmark/pensacola-ar": {
+    "type": "bookmark",
+    "title": "بنساكولا",
+    "lang": "ar"
+   },
+   "bookmark/jacksonville": {
+    "type": "bookmark",
+    "title": "Jacksonville",
+    "lang": "en"
+   },
+   "bookmark/jacksonville-pt": {
+    "type": "bookmark",
+    "title": "Jacksonville",
+    "lang": "pt"
+   },
+   "bookmark/jacksonville-es": {
+    "type": "bookmark",
+    "title": "Jacksonville",
+    "lang": "es"
+   },
+   "bookmark/jacksonville-fr": {
+    "type": "bookmark",
+    "title": "Jacksonville",
+    "lang": "fr"
+   },
+   "bookmark/jacksonville-fil": {
+    "type": "bookmark",
+    "title": "Jacksonville",
+    "lang": "fil"
+   },
+   "bookmark/jacksonville-vi": {
+    "type": "bookmark",
+    "title": "Jacksonville",
+    "lang": "vi"
+   },
+   "bookmark/jacksonville-zh": {
+    "type": "bookmark",
+    "title": "杰克逊维尔",
+    "lang": "zh"
+   },
+   "bookmark/jacksonville-ko": {
+    "type": "bookmark",
+    "title": "잭슨빌",
+    "lang": "ko"
+   },
+   "bookmark/jacksonville-ru": {
+    "type": "bookmark",
+    "title": "Джексонвилл",
+    "lang": "ru"
+   },
+   "bookmark/jacksonville-ar": {
+    "type": "bookmark",
+    "title": "جاكسونفيل",
+    "lang": "ar"
+   },
+   "bookmark/houston": {
+    "type": "bookmark",
+    "title": "Houston",
+    "lang": "en"
+   },
+   "bookmark/houston-pt": {
+    "type": "bookmark",
+    "title": "Houston",
+    "lang": "pt"
+   },
+   "bookmark/houston-es": {
+    "type": "bookmark",
+    "title": "Houston",
+    "lang": "es"
+   },
+   "bookmark/houston-fr": {
+    "type": "bookmark",
+    "title": "Houston",
+    "lang": "fr"
+   },
+   "bookmark/houston-fil": {
+    "type": "bookmark",
+    "title": "Houston",
+    "lang": "fil"
+   },
+   "bookmark/houston-vi": {
+    "type": "bookmark",
+    "title": "Houston",
+    "lang": "vi"
+   },
+   "bookmark/houston-zh": {
+    "type": "bookmark",
+    "title": "休斯敦",
+    "lang": "zh"
+   },
+   "bookmark/houston-ko": {
+    "type": "bookmark",
+    "title": "휴스턴",
+    "lang": "ko"
+   },
+   "bookmark/houston-ru": {
+    "type": "bookmark",
+    "title": "Хьюстон",
+    "lang": "ru"
+   },
+   "bookmark/houston-ar": {
+    "type": "bookmark",
+    "title": "هيوستن",
+    "lang": "ar"
+   },
+   "bookmark/el-paso": {
+    "type": "bookmark",
+    "title": "El Paso",
+    "lang": "en"
+   },
+   "bookmark/el-paso-pt": {
+    "type": "bookmark",
+    "title": "El Paso",
+    "lang": "pt"
+   },
+   "bookmark/el-paso-es": {
+    "type": "bookmark",
+    "title": "El Paso",
+    "lang": "es"
+   },
+   "bookmark/el-paso-fr": {
+    "type": "bookmark",
+    "title": "El Paso",
+    "lang": "fr"
+   },
+   "bookmark/el-paso-fil": {
+    "type": "bookmark",
+    "title": "El Paso",
+    "lang": "fil"
+   },
+   "bookmark/el-paso-vi": {
+    "type": "bookmark",
+    "title": "El Paso",
+    "lang": "vi"
+   },
+   "bookmark/el-paso-zh": {
+    "type": "bookmark",
+    "title": "埃尔帕索",
+    "lang": "zh"
+   },
+   "bookmark/el-paso-ko": {
+    "type": "bookmark",
+    "title": "엘패소",
+    "lang": "ko"
+   },
+   "bookmark/el-paso-ru": {
+    "type": "bookmark",
+    "title": "Эль-Пасо",
+    "lang": "ru"
+   },
+   "bookmark/el-paso-ar": {
+    "type": "bookmark",
+    "title": "إل باسو",
+    "lang": "ar"
+   },
+   "bookmark/tucson": {
+    "type": "bookmark",
+    "title": "Tucson",
+    "lang": "en"
+   },
+   "bookmark/tucson-pt": {
+    "type": "bookmark",
+    "title": "Tucson",
+    "lang": "pt"
+   },
+   "bookmark/tucson-es": {
+    "type": "bookmark",
+    "title": "Tucson",
+    "lang": "es"
+   },
+   "bookmark/tucson-fr": {
+    "type": "bookmark",
+    "title": "Tucson",
+    "lang": "fr"
+   },
+   "bookmark/tucson-fil": {
+    "type": "bookmark",
+    "title": "Tucson",
+    "lang": "fil"
+   },
+   "bookmark/tucson-vi": {
+    "type": "bookmark",
+    "title": "Tucson",
+    "lang": "vi"
+   },
+   "bookmark/tucson-zh": {
+    "type": "bookmark",
+    "title": "图森",
+    "lang": "zh"
+   },
+   "bookmark/tucson-ko": {
+    "type": "bookmark",
+    "title": "투손",
+    "lang": "ko"
+   },
+   "bookmark/tucson-ru": {
+    "type": "bookmark",
+    "title": "Тусон",
+    "lang": "ru"
+   },
+   "bookmark/tucson-ar": {
+    "type": "bookmark",
+    "title": "توسان",
+    "lang": "ar"
+   },
+   "bookmark/denver": {
+    "type": "bookmark",
+    "title": "Denver",
+    "lang": "en"
+   },
+   "bookmark/denver-pt": {
+    "type": "bookmark",
+    "title": "Denver",
+    "lang": "pt"
+   },
+   "bookmark/denver-es": {
+    "type": "bookmark",
+    "title": "Denver",
+    "lang": "es"
+   },
+   "bookmark/denver-fr": {
+    "type": "bookmark",
+    "title": "Denver",
+    "lang": "fr"
+   },
+   "bookmark/denver-fil": {
+    "type": "bookmark",
+    "title": "Denver",
+    "lang": "fil"
+   },
+   "bookmark/denver-vi": {
+    "type": "bookmark",
+    "title": "Denver",
+    "lang": "vi"
+   },
+   "bookmark/denver-zh": {
+    "type": "bookmark",
+    "title": "丹佛",
+    "lang": "zh"
+   },
+   "bookmark/denver-ko": {
+    "type": "bookmark",
+    "title": "덴버",
+    "lang": "ko"
+   },
+   "bookmark/denver-ru": {
+    "type": "bookmark",
+    "title": "Денвер",
+    "lang": "ru"
+   },
+   "bookmark/denver-ar": {
+    "type": "bookmark",
+    "title": "دنفر",
+    "lang": "ar"
+   },
+   "bookmark/aspen": {
+    "type": "bookmark",
+    "title": "Aspen",
+    "lang": "en"
+   },
+   "bookmark/aspen-pt": {
+    "type": "bookmark",
+    "title": "Aspen",
+    "lang": "pt"
+   },
+   "bookmark/aspen-es": {
+    "type": "bookmark",
+    "title": "Aspen",
+    "lang": "es"
+   },
+   "bookmark/aspen-fr": {
+    "type": "bookmark",
+    "title": "Aspen",
+    "lang": "fr"
+   },
+   "bookmark/aspen-fil": {
+    "type": "bookmark",
+    "title": "Aspen",
+    "lang": "fil"
+   },
+   "bookmark/aspen-vi": {
+    "type": "bookmark",
+    "title": "Aspen",
+    "lang": "vi"
+   },
+   "bookmark/aspen-zh": {
+    "type": "bookmark",
+    "title": "阿斯彭",
+    "lang": "zh"
+   },
+   "bookmark/aspen-ko": {
+    "type": "bookmark",
+    "title": "애스펀",
+    "lang": "ko"
+   },
+   "bookmark/aspen-ru": {
+    "type": "bookmark",
+    "title": "Аспен",
+    "lang": "ru"
+   },
+   "bookmark/aspen-ar": {
+    "type": "bookmark",
+    "title": "أسبن",
+    "lang": "ar"
+   },
+   "bookmark/salt-lake-city": {
+    "type": "bookmark",
+    "title": "Salt Lake City",
+    "lang": "en"
+   },
+   "bookmark/salt-lake-city-pt": {
+    "type": "bookmark",
+    "title": "Salt Lake City",
+    "lang": "pt"
+   },
+   "bookmark/salt-lake-city-es": {
+    "type": "bookmark",
+    "title": "Salt Lake City",
+    "lang": "es"
+   },
+   "bookmark/salt-lake-city-fr": {
+    "type": "bookmark",
+    "title": "Salt Lake City",
+    "lang": "fr"
+   },
+   "bookmark/salt-lake-city-fil": {
+    "type": "bookmark",
+    "title": "Salt Lake City",
+    "lang": "fil"
+   },
+   "bookmark/salt-lake-city-vi": {
+    "type": "bookmark",
+    "title": "Salt Lake City",
+    "lang": "vi"
+   },
+   "bookmark/salt-lake-city-zh": {
+    "type": "bookmark",
+    "title": "盐湖城",
+    "lang": "zh"
+   },
+   "bookmark/salt-lake-city-ko": {
+    "type": "bookmark",
+    "title": "솔트레이크시티",
+    "lang": "ko"
+   },
+   "bookmark/salt-lake-city-ru": {
+    "type": "bookmark",
+    "title": "Солт-Лейк-Сити",
+    "lang": "ru"
+   },
+   "bookmark/salt-lake-city-ar": {
+    "type": "bookmark",
+    "title": "سولت ليك سيتي",
+    "lang": "ar"
+   },
+   "bookmark/bryce-canyon": {
+    "type": "bookmark",
+    "title": "Bryce Canyon",
+    "lang": "en"
+   },
+   "bookmark/bryce-canyon-pt": {
+    "type": "bookmark",
+    "title": "Bryce Canyon",
+    "lang": "pt"
+   },
+   "bookmark/bryce-canyon-es": {
+    "type": "bookmark",
+    "title": "Cañón Bryce",
+    "lang": "es"
+   },
+   "bookmark/bryce-canyon-fr": {
+    "type": "bookmark",
+    "title": "Bryce Canyon",
+    "lang": "fr"
+   },
+   "bookmark/bryce-canyon-fil": {
+    "type": "bookmark",
+    "title": "Bryce Canyon",
+    "lang": "fil"
+   },
+   "bookmark/bryce-canyon-vi": {
+    "type": "bookmark",
+    "title": "Bryce Canyon",
+    "lang": "vi"
+   },
+   "bookmark/bryce-canyon-zh": {
+    "type": "bookmark",
+    "title": "布莱斯峡谷",
+    "lang": "zh"
+   },
+   "bookmark/bryce-canyon-ko": {
+    "type": "bookmark",
+    "title": "브라이스캐니언",
+    "lang": "ko"
+   },
+   "bookmark/bryce-canyon-ru": {
+    "type": "bookmark",
+    "title": "Брайс-Каньон",
+    "lang": "ru"
+   },
+   "bookmark/bryce-canyon-ar": {
+    "type": "bookmark",
+    "title": "برايس كانيون",
+    "lang": "ar"
+   },
+   "bookmark/mount-rushmore": {
+    "type": "bookmark",
+    "title": "Mount Rushmore",
+    "lang": "en"
+   },
+   "bookmark/mount-rushmore-pt": {
+    "type": "bookmark",
+    "title": "Monte Rushmore",
+    "lang": "pt"
+   },
+   "bookmark/mount-rushmore-es": {
+    "type": "bookmark",
+    "title": "Monte Rushmore",
+    "lang": "es"
+   },
+   "bookmark/mount-rushmore-fr": {
+    "type": "bookmark",
+    "title": "Mont Rushmore",
+    "lang": "fr"
+   },
+   "bookmark/mount-rushmore-fil": {
+    "type": "bookmark",
+    "title": "Mount Rushmore",
+    "lang": "fil"
+   },
+   "bookmark/mount-rushmore-vi": {
+    "type": "bookmark",
+    "title": "Núi Rushmore",
+    "lang": "vi"
+   },
+   "bookmark/mount-rushmore-zh": {
+    "type": "bookmark",
+    "title": "拉什莫尔山",
+    "lang": "zh"
+   },
+   "bookmark/mount-rushmore-ko": {
+    "type": "bookmark",
+    "title": "러시모어산",
+    "lang": "ko"
+   },
+   "bookmark/mount-rushmore-ru": {
+    "type": "bookmark",
+    "title": "Гора Рашмор",
+    "lang": "ru"
+   },
+   "bookmark/mount-rushmore-ar": {
+    "type": "bookmark",
+    "title": "جبل راشمور",
+    "lang": "ar"
+   },
+   "bookmark/minneapolis": {
+    "type": "bookmark",
+    "title": "Minneapolis",
+    "lang": "en"
+   },
+   "bookmark/minneapolis-pt": {
+    "type": "bookmark",
+    "title": "Minneapolis",
+    "lang": "pt"
+   },
+   "bookmark/minneapolis-es": {
+    "type": "bookmark",
+    "title": "Minneapolis",
+    "lang": "es"
+   },
+   "bookmark/minneapolis-fr": {
+    "type": "bookmark",
+    "title": "Minneapolis",
+    "lang": "fr"
+   },
+   "bookmark/minneapolis-fil": {
+    "type": "bookmark",
+    "title": "Minneapolis",
+    "lang": "fil"
+   },
+   "bookmark/minneapolis-vi": {
+    "type": "bookmark",
+    "title": "Minneapolis",
+    "lang": "vi"
+   },
+   "bookmark/minneapolis-zh": {
+    "type": "bookmark",
+    "title": "明尼阿波利斯",
+    "lang": "zh"
+   },
+   "bookmark/minneapolis-ko": {
+    "type": "bookmark",
+    "title": "미니애폴리스",
+    "lang": "ko"
+   },
+   "bookmark/minneapolis-ru": {
+    "type": "bookmark",
+    "title": "Миннеаполис",
+    "lang": "ru"
+   },
+   "bookmark/minneapolis-ar": {
+    "type": "bookmark",
+    "title": "مينيابوليس",
+    "lang": "ar"
+   },
+   "bookmark/milwaukee": {
+    "type": "bookmark",
+    "title": "Milwaukee",
+    "lang": "en"
+   },
+   "bookmark/milwaukee-pt": {
+    "type": "bookmark",
+    "title": "Milwaukee",
+    "lang": "pt"
+   },
+   "bookmark/milwaukee-es": {
+    "type": "bookmark",
+    "title": "Milwaukee",
+    "lang": "es"
+   },
+   "bookmark/milwaukee-fr": {
+    "type": "bookmark",
+    "title": "Milwaukee",
+    "lang": "fr"
+   },
+   "bookmark/milwaukee-fil": {
+    "type": "bookmark",
+    "title": "Milwaukee",
+    "lang": "fil"
+   },
+   "bookmark/milwaukee-vi": {
+    "type": "bookmark",
+    "title": "Milwaukee",
+    "lang": "vi"
+   },
+   "bookmark/milwaukee-zh": {
+    "type": "bookmark",
+    "title": "密尔沃基",
+    "lang": "zh"
+   },
+   "bookmark/milwaukee-ko": {
+    "type": "bookmark",
+    "title": "밀워키",
+    "lang": "ko"
+   },
+   "bookmark/milwaukee-ru": {
+    "type": "bookmark",
+    "title": "Милуоки",
+    "lang": "ru"
+   },
+   "bookmark/milwaukee-ar": {
+    "type": "bookmark",
+    "title": "ميلووكي",
+    "lang": "ar"
+   },
+   "bookmark/detroit": {
+    "type": "bookmark",
+    "title": "Detroit",
+    "lang": "en"
+   },
+   "bookmark/detroit-pt": {
+    "type": "bookmark",
+    "title": "Detroit",
+    "lang": "pt"
+   },
+   "bookmark/detroit-es": {
+    "type": "bookmark",
+    "title": "Detroit",
+    "lang": "es"
+   },
+   "bookmark/detroit-fr": {
+    "type": "bookmark",
+    "title": "Detroit",
+    "lang": "fr"
+   },
+   "bookmark/detroit-fil": {
+    "type": "bookmark",
+    "title": "Detroit",
+    "lang": "fil"
+   },
+   "bookmark/detroit-vi": {
+    "type": "bookmark",
+    "title": "Detroit",
+    "lang": "vi"
+   },
+   "bookmark/detroit-zh": {
+    "type": "bookmark",
+    "title": "底特律",
+    "lang": "zh"
+   },
+   "bookmark/detroit-ko": {
+    "type": "bookmark",
+    "title": "디트로이트",
+    "lang": "ko"
+   },
+   "bookmark/detroit-ru": {
+    "type": "bookmark",
+    "title": "Детройт",
+    "lang": "ru"
+   },
+   "bookmark/detroit-ar": {
+    "type": "bookmark",
+    "title": "ديترويت",
+    "lang": "ar"
+   },
+   "bookmark/cleveland": {
+    "type": "bookmark",
+    "title": "Cleveland",
+    "lang": "en"
+   },
+   "bookmark/cleveland-pt": {
+    "type": "bookmark",
+    "title": "Cleveland",
+    "lang": "pt"
+   },
+   "bookmark/cleveland-es": {
+    "type": "bookmark",
+    "title": "Cleveland",
+    "lang": "es"
+   },
+   "bookmark/cleveland-fr": {
+    "type": "bookmark",
+    "title": "Cleveland",
+    "lang": "fr"
+   },
+   "bookmark/cleveland-fil": {
+    "type": "bookmark",
+    "title": "Cleveland",
+    "lang": "fil"
+   },
+   "bookmark/cleveland-vi": {
+    "type": "bookmark",
+    "title": "Cleveland",
+    "lang": "vi"
+   },
+   "bookmark/cleveland-zh": {
+    "type": "bookmark",
+    "title": "克利夫兰",
+    "lang": "zh"
+   },
+   "bookmark/cleveland-ko": {
+    "type": "bookmark",
+    "title": "클리블랜드",
+    "lang": "ko"
+   },
+   "bookmark/cleveland-ru": {
+    "type": "bookmark",
+    "title": "Кливленд",
+    "lang": "ru"
+   },
+   "bookmark/cleveland-ar": {
+    "type": "bookmark",
+    "title": "كليفلاند",
+    "lang": "ar"
+   },
+   "bookmark/pittsburgh": {
+    "type": "bookmark",
+    "title": "Pittsburgh",
+    "lang": "en"
+   },
+   "bookmark/pittsburgh-pt": {
+    "type": "bookmark",
+    "title": "Pittsburgh",
+    "lang": "pt"
+   },
+   "bookmark/pittsburgh-es": {
+    "type": "bookmark",
+    "title": "Pittsburgh",
+    "lang": "es"
+   },
+   "bookmark/pittsburgh-fr": {
+    "type": "bookmark",
+    "title": "Pittsburgh",
+    "lang": "fr"
+   },
+   "bookmark/pittsburgh-fil": {
+    "type": "bookmark",
+    "title": "Pittsburgh",
+    "lang": "fil"
+   },
+   "bookmark/pittsburgh-vi": {
+    "type": "bookmark",
+    "title": "Pittsburgh",
+    "lang": "vi"
+   },
+   "bookmark/pittsburgh-zh": {
+    "type": "bookmark",
+    "title": "匹兹堡",
+    "lang": "zh"
+   },
+   "bookmark/pittsburgh-ko": {
+    "type": "bookmark",
+    "title": "피츠버그",
+    "lang": "ko"
+   },
+   "bookmark/pittsburgh-ru": {
+    "type": "bookmark",
+    "title": "Питтсбург",
+    "lang": "ru"
+   },
+   "bookmark/pittsburgh-ar": {
+    "type": "bookmark",
+    "title": "بيتسبرغ",
+    "lang": "ar"
+   },
+   "bookmark/baltimore": {
+    "type": "bookmark",
+    "title": "Baltimore",
+    "lang": "en"
+   },
+   "bookmark/baltimore-pt": {
+    "type": "bookmark",
+    "title": "Baltimore",
+    "lang": "pt"
+   },
+   "bookmark/baltimore-es": {
+    "type": "bookmark",
+    "title": "Baltimore",
+    "lang": "es"
+   },
+   "bookmark/baltimore-fr": {
+    "type": "bookmark",
+    "title": "Baltimore",
+    "lang": "fr"
+   },
+   "bookmark/baltimore-fil": {
+    "type": "bookmark",
+    "title": "Baltimore",
+    "lang": "fil"
+   },
+   "bookmark/baltimore-vi": {
+    "type": "bookmark",
+    "title": "Baltimore",
+    "lang": "vi"
+   },
+   "bookmark/baltimore-zh": {
+    "type": "bookmark",
+    "title": "巴尔的摩",
+    "lang": "zh"
+   },
+   "bookmark/baltimore-ko": {
+    "type": "bookmark",
+    "title": "볼티모어",
+    "lang": "ko"
+   },
+   "bookmark/baltimore-ru": {
+    "type": "bookmark",
+    "title": "Балтимор",
+    "lang": "ru"
+   },
+   "bookmark/baltimore-ar": {
+    "type": "bookmark",
+    "title": "بالتيمور",
+    "lang": "ar"
+   },
+   "bookmark/richmond": {
+    "type": "bookmark",
+    "title": "Richmond",
+    "lang": "en"
+   },
+   "bookmark/richmond-pt": {
+    "type": "bookmark",
+    "title": "Richmond",
+    "lang": "pt"
+   },
+   "bookmark/richmond-es": {
+    "type": "bookmark",
+    "title": "Richmond",
+    "lang": "es"
+   },
+   "bookmark/richmond-fr": {
+    "type": "bookmark",
+    "title": "Richmond",
+    "lang": "fr"
+   },
+   "bookmark/richmond-fil": {
+    "type": "bookmark",
+    "title": "Richmond",
+    "lang": "fil"
+   },
+   "bookmark/richmond-vi": {
+    "type": "bookmark",
+    "title": "Richmond",
+    "lang": "vi"
+   },
+   "bookmark/richmond-zh": {
+    "type": "bookmark",
+    "title": "里士满",
+    "lang": "zh"
+   },
+   "bookmark/richmond-ko": {
+    "type": "bookmark",
+    "title": "리치먼드",
+    "lang": "ko"
+   },
+   "bookmark/richmond-ru": {
+    "type": "bookmark",
+    "title": "Ричмонд",
+    "lang": "ru"
+   },
+   "bookmark/richmond-ar": {
+    "type": "bookmark",
+    "title": "ريتشموند",
+    "lang": "ar"
+   },
+   "bookmark/asheville": {
+    "type": "bookmark",
+    "title": "Asheville",
+    "lang": "en"
+   },
+   "bookmark/asheville-pt": {
+    "type": "bookmark",
+    "title": "Asheville",
+    "lang": "pt"
+   },
+   "bookmark/asheville-es": {
+    "type": "bookmark",
+    "title": "Asheville",
+    "lang": "es"
+   },
+   "bookmark/asheville-fr": {
+    "type": "bookmark",
+    "title": "Asheville",
+    "lang": "fr"
+   },
+   "bookmark/asheville-fil": {
+    "type": "bookmark",
+    "title": "Asheville",
+    "lang": "fil"
+   },
+   "bookmark/asheville-vi": {
+    "type": "bookmark",
+    "title": "Asheville",
+    "lang": "vi"
+   },
+   "bookmark/asheville-zh": {
+    "type": "bookmark",
+    "title": "阿什维尔",
+    "lang": "zh"
+   },
+   "bookmark/asheville-ko": {
+    "type": "bookmark",
+    "title": "애슈빌",
+    "lang": "ko"
+   },
+   "bookmark/asheville-ru": {
+    "type": "bookmark",
+    "title": "Ашвилл",
+    "lang": "ru"
+   },
+   "bookmark/asheville-ar": {
+    "type": "bookmark",
+    "title": "آشفيل",
+    "lang": "ar"
+   },
+   "bookmark/myrtle-beach": {
+    "type": "bookmark",
+    "title": "Myrtle Beach",
+    "lang": "en"
+   },
+   "bookmark/myrtle-beach-pt": {
+    "type": "bookmark",
+    "title": "Myrtle Beach",
+    "lang": "pt"
+   },
+   "bookmark/myrtle-beach-es": {
+    "type": "bookmark",
+    "title": "Myrtle Beach",
+    "lang": "es"
+   },
+   "bookmark/myrtle-beach-fr": {
+    "type": "bookmark",
+    "title": "Myrtle Beach",
+    "lang": "fr"
+   },
+   "bookmark/myrtle-beach-fil": {
+    "type": "bookmark",
+    "title": "Myrtle Beach",
+    "lang": "fil"
+   },
+   "bookmark/myrtle-beach-vi": {
+    "type": "bookmark",
+    "title": "Myrtle Beach",
+    "lang": "vi"
+   },
+   "bookmark/myrtle-beach-zh": {
+    "type": "bookmark",
+    "title": "默特尔比奇",
+    "lang": "zh"
+   },
+   "bookmark/myrtle-beach-ko": {
+    "type": "bookmark",
+    "title": "머틀비치",
+    "lang": "ko"
+   },
+   "bookmark/myrtle-beach-ru": {
+    "type": "bookmark",
+    "title": "Мертл-Бич",
+    "lang": "ru"
+   },
+   "bookmark/myrtle-beach-ar": {
+    "type": "bookmark",
+    "title": "ميرتل بيتش",
+    "lang": "ar"
+   },
+   "bookmark/hilton-head": {
+    "type": "bookmark",
+    "title": "Hilton Head",
+    "lang": "en"
+   },
+   "bookmark/hilton-head-pt": {
+    "type": "bookmark",
+    "title": "Hilton Head",
+    "lang": "pt"
+   },
+   "bookmark/hilton-head-es": {
+    "type": "bookmark",
+    "title": "Hilton Head",
+    "lang": "es"
+   },
+   "bookmark/hilton-head-fr": {
+    "type": "bookmark",
+    "title": "Hilton Head",
+    "lang": "fr"
+   },
+   "bookmark/hilton-head-fil": {
+    "type": "bookmark",
+    "title": "Hilton Head",
+    "lang": "fil"
+   },
+   "bookmark/hilton-head-vi": {
+    "type": "bookmark",
+    "title": "Hilton Head",
+    "lang": "vi"
+   },
+   "bookmark/hilton-head-zh": {
+    "type": "bookmark",
+    "title": "希尔顿黑德",
+    "lang": "zh"
+   },
+   "bookmark/hilton-head-ko": {
+    "type": "bookmark",
+    "title": "힐턴헤드",
+    "lang": "ko"
+   },
+   "bookmark/hilton-head-ru": {
+    "type": "bookmark",
+    "title": "Хилтон-Хед",
+    "lang": "ru"
+   },
+   "bookmark/hilton-head-ar": {
+    "type": "bookmark",
+    "title": "هيلتون هيد",
+    "lang": "ar"
+   },
+   "bookmark/monterey": {
+    "type": "bookmark",
+    "title": "Monterey",
+    "lang": "en"
+   },
+   "bookmark/monterey-pt": {
+    "type": "bookmark",
+    "title": "Monterey",
+    "lang": "pt"
+   },
+   "bookmark/monterey-es": {
+    "type": "bookmark",
+    "title": "Monterey",
+    "lang": "es"
+   },
+   "bookmark/monterey-fr": {
+    "type": "bookmark",
+    "title": "Monterey",
+    "lang": "fr"
+   },
+   "bookmark/monterey-fil": {
+    "type": "bookmark",
+    "title": "Monterey",
+    "lang": "fil"
+   },
+   "bookmark/monterey-vi": {
+    "type": "bookmark",
+    "title": "Monterey",
+    "lang": "vi"
+   },
+   "bookmark/monterey-zh": {
+    "type": "bookmark",
+    "title": "蒙特雷",
+    "lang": "zh"
+   },
+   "bookmark/monterey-ko": {
+    "type": "bookmark",
+    "title": "몬터레이",
+    "lang": "ko"
+   },
+   "bookmark/monterey-ru": {
+    "type": "bookmark",
+    "title": "Монтерей",
+    "lang": "ru"
+   },
+   "bookmark/monterey-ar": {
+    "type": "bookmark",
+    "title": "مونتيري",
+    "lang": "ar"
+   },
+   "bookmark/malibu": {
+    "type": "bookmark",
+    "title": "Malibu",
+    "lang": "en"
+   },
+   "bookmark/malibu-pt": {
+    "type": "bookmark",
+    "title": "Malibu",
+    "lang": "pt"
+   },
+   "bookmark/malibu-es": {
+    "type": "bookmark",
+    "title": "Malibu",
+    "lang": "es"
+   },
+   "bookmark/malibu-fr": {
+    "type": "bookmark",
+    "title": "Malibu",
+    "lang": "fr"
+   },
+   "bookmark/malibu-fil": {
+    "type": "bookmark",
+    "title": "Malibu",
+    "lang": "fil"
+   },
+   "bookmark/malibu-vi": {
+    "type": "bookmark",
+    "title": "Malibu",
+    "lang": "vi"
+   },
+   "bookmark/malibu-zh": {
+    "type": "bookmark",
+    "title": "马里布",
+    "lang": "zh"
+   },
+   "bookmark/malibu-ko": {
+    "type": "bookmark",
+    "title": "말리부",
+    "lang": "ko"
+   },
+   "bookmark/malibu-ru": {
+    "type": "bookmark",
+    "title": "Малибу",
+    "lang": "ru"
+   },
+   "bookmark/malibu-ar": {
+    "type": "bookmark",
+    "title": "ماليبو",
+    "lang": "ar"
+   },
+   "bookmark/mackinac-island": {
+    "type": "bookmark",
+    "title": "Mackinac Island",
+    "lang": "en"
+   },
+   "bookmark/mackinac-island-pt": {
+    "type": "bookmark",
+    "title": "Ilha Mackinac",
+    "lang": "pt"
+   },
+   "bookmark/mackinac-island-es": {
+    "type": "bookmark",
+    "title": "Isla Mackinac",
+    "lang": "es"
+   },
+   "bookmark/mackinac-island-fr": {
+    "type": "bookmark",
+    "title": "Île Mackinac",
+    "lang": "fr"
+   },
+   "bookmark/mackinac-island-fil": {
+    "type": "bookmark",
+    "title": "Mackinac Island",
+    "lang": "fil"
+   },
+   "bookmark/mackinac-island-vi": {
+    "type": "bookmark",
+    "title": "Đảo Mackinac",
+    "lang": "vi"
+   },
+   "bookmark/mackinac-island-zh": {
+    "type": "bookmark",
+    "title": "麦基诺岛",
+    "lang": "zh"
+   },
+   "bookmark/mackinac-island-ko": {
+    "type": "bookmark",
+    "title": "매키노섬",
+    "lang": "ko"
+   },
+   "bookmark/mackinac-island-ru": {
+    "type": "bookmark",
+    "title": "Остров Макино",
+    "lang": "ru"
+   },
+   "bookmark/mackinac-island-ar": {
+    "type": "bookmark",
+    "title": "جزيرة ماكيناك",
+    "lang": "ar"
+   },
+   "bookmark/marthas-vineyard": {
+    "type": "bookmark",
+    "title": "Martha’s Vineyard",
+    "lang": "en"
+   },
+   "bookmark/marthas-vineyard-pt": {
+    "type": "bookmark",
+    "title": "Martha’s Vineyard",
+    "lang": "pt"
+   },
+   "bookmark/marthas-vineyard-es": {
+    "type": "bookmark",
+    "title": "Martha’s Vineyard",
+    "lang": "es"
+   },
+   "bookmark/marthas-vineyard-fr": {
+    "type": "bookmark",
+    "title": "Martha’s Vineyard",
+    "lang": "fr"
+   },
+   "bookmark/marthas-vineyard-fil": {
+    "type": "bookmark",
+    "title": "Martha’s Vineyard",
+    "lang": "fil"
+   },
+   "bookmark/marthas-vineyard-vi": {
+    "type": "bookmark",
+    "title": "Martha’s Vineyard",
+    "lang": "vi"
+   },
+   "bookmark/marthas-vineyard-zh": {
+    "type": "bookmark",
+    "title": "玛莎葡萄园岛",
+    "lang": "zh"
+   },
+   "bookmark/marthas-vineyard-ko": {
+    "type": "bookmark",
+    "title": "마서스비니어드",
+    "lang": "ko"
+   },
+   "bookmark/marthas-vineyard-ru": {
+    "type": "bookmark",
+    "title": "Мартас-Винъярд",
+    "lang": "ru"
+   },
+   "bookmark/marthas-vineyard-ar": {
+    "type": "bookmark",
+    "title": "مارثاز فينيارد",
+    "lang": "ar"
+   },
+   "bookmark/burlington": {
+    "type": "bookmark",
+    "title": "Burlington",
+    "lang": "en"
+   },
+   "bookmark/burlington-pt": {
+    "type": "bookmark",
+    "title": "Burlington",
+    "lang": "pt"
+   },
+   "bookmark/burlington-es": {
+    "type": "bookmark",
+    "title": "Burlington",
+    "lang": "es"
+   },
+   "bookmark/burlington-fr": {
+    "type": "bookmark",
+    "title": "Burlington",
+    "lang": "fr"
+   },
+   "bookmark/burlington-fil": {
+    "type": "bookmark",
+    "title": "Burlington",
+    "lang": "fil"
+   },
+   "bookmark/burlington-vi": {
+    "type": "bookmark",
+    "title": "Burlington",
+    "lang": "vi"
+   },
+   "bookmark/burlington-zh": {
+    "type": "bookmark",
+    "title": "伯灵顿",
+    "lang": "zh"
+   },
+   "bookmark/burlington-ko": {
+    "type": "bookmark",
+    "title": "벌링턴",
+    "lang": "ko"
+   },
+   "bookmark/burlington-ru": {
+    "type": "bookmark",
+    "title": "Берлингтон",
+    "lang": "ru"
+   },
+   "bookmark/burlington-ar": {
+    "type": "bookmark",
+    "title": "برلينغتون",
     "lang": "ar"
    },
    "bookmark/bloom": {
@@ -84486,6 +88510,306 @@
    "bookmark/grandma-garden-ar": {
     "type": "bookmark",
     "title": "حديقة حكايات جدتي",
+    "lang": "ar"
+   },
+   "bookmark/breathe": {
+    "type": "bookmark",
+    "title": "Breathe and read",
+    "lang": "en"
+   },
+   "bookmark/breathe-pt": {
+    "type": "bookmark",
+    "title": "Respire e leia",
+    "lang": "pt"
+   },
+   "bookmark/breathe-es": {
+    "type": "bookmark",
+    "title": "Respira y lee",
+    "lang": "es"
+   },
+   "bookmark/breathe-fr": {
+    "type": "bookmark",
+    "title": "Respire et lis",
+    "lang": "fr"
+   },
+   "bookmark/breathe-fil": {
+    "type": "bookmark",
+    "title": "Huminga at magbasa",
+    "lang": "fil"
+   },
+   "bookmark/breathe-vi": {
+    "type": "bookmark",
+    "title": "Hít thở và đọc",
+    "lang": "vi"
+   },
+   "bookmark/breathe-zh": {
+    "type": "bookmark",
+    "title": "呼吸，阅读",
+    "lang": "zh"
+   },
+   "bookmark/breathe-ko": {
+    "type": "bookmark",
+    "title": "숨 쉬고 읽어요",
+    "lang": "ko"
+   },
+   "bookmark/breathe-ru": {
+    "type": "bookmark",
+    "title": "Дыши и читай",
+    "lang": "ru"
+   },
+   "bookmark/breathe-ar": {
+    "type": "bookmark",
+    "title": "تنفّس واقرأ",
+    "lang": "ar"
+   },
+   "bookmark/one-more-chapter": {
+    "type": "bookmark",
+    "title": "Just one more chapter",
+    "lang": "en"
+   },
+   "bookmark/one-more-chapter-pt": {
+    "type": "bookmark",
+    "title": "Só mais um capítulo",
+    "lang": "pt"
+   },
+   "bookmark/one-more-chapter-es": {
+    "type": "bookmark",
+    "title": "Un capítulo más",
+    "lang": "es"
+   },
+   "bookmark/one-more-chapter-fr": {
+    "type": "bookmark",
+    "title": "Encore un chapitre",
+    "lang": "fr"
+   },
+   "bookmark/one-more-chapter-fil": {
+    "type": "bookmark",
+    "title": "Isang kabanata na lang",
+    "lang": "fil"
+   },
+   "bookmark/one-more-chapter-vi": {
+    "type": "bookmark",
+    "title": "Thêm một chương nữa",
+    "lang": "vi"
+   },
+   "bookmark/one-more-chapter-zh": {
+    "type": "bookmark",
+    "title": "再看一章",
+    "lang": "zh"
+   },
+   "bookmark/one-more-chapter-ko": {
+    "type": "bookmark",
+    "title": "딱 한 장만 더",
+    "lang": "ko"
+   },
+   "bookmark/one-more-chapter-ru": {
+    "type": "bookmark",
+    "title": "Ещё одна глава",
+    "lang": "ru"
+   },
+   "bookmark/one-more-chapter-ar": {
+    "type": "bookmark",
+    "title": "فصل واحد بعد",
+    "lang": "ar"
+   },
+   "bookmark/dream-a-little": {
+    "type": "bookmark",
+    "title": "Dream a little longer",
+    "lang": "en"
+   },
+   "bookmark/dream-a-little-pt": {
+    "type": "bookmark",
+    "title": "Sonhe mais um pouquinho",
+    "lang": "pt"
+   },
+   "bookmark/dream-a-little-es": {
+    "type": "bookmark",
+    "title": "Sueña un poco más",
+    "lang": "es"
+   },
+   "bookmark/dream-a-little-fr": {
+    "type": "bookmark",
+    "title": "Rêve encore un peu",
+    "lang": "fr"
+   },
+   "bookmark/dream-a-little-fil": {
+    "type": "bookmark",
+    "title": "Mangarap pa nang kaunti",
+    "lang": "fil"
+   },
+   "bookmark/dream-a-little-vi": {
+    "type": "bookmark",
+    "title": "Mơ thêm chút nữa",
+    "lang": "vi"
+   },
+   "bookmark/dream-a-little-zh": {
+    "type": "bookmark",
+    "title": "再多做一会儿梦",
+    "lang": "zh"
+   },
+   "bookmark/dream-a-little-ko": {
+    "type": "bookmark",
+    "title": "조금만 더 꿈꿔요",
+    "lang": "ko"
+   },
+   "bookmark/dream-a-little-ru": {
+    "type": "bookmark",
+    "title": "Помечтай ещё немного",
+    "lang": "ru"
+   },
+   "bookmark/dream-a-little-ar": {
+    "type": "bookmark",
+    "title": "احلم قليلًا بعد",
+    "lang": "ar"
+   },
+   "bookmark/good-night-stories": {
+    "type": "bookmark",
+    "title": "Good night stories",
+    "lang": "en"
+   },
+   "bookmark/good-night-stories-pt": {
+    "type": "bookmark",
+    "title": "Histórias de boa-noite",
+    "lang": "pt"
+   },
+   "bookmark/good-night-stories-es": {
+    "type": "bookmark",
+    "title": "Cuentos de buenas noches",
+    "lang": "es"
+   },
+   "bookmark/good-night-stories-fr": {
+    "type": "bookmark",
+    "title": "Histoires du soir",
+    "lang": "fr"
+   },
+   "bookmark/good-night-stories-fil": {
+    "type": "bookmark",
+    "title": "Mga kuwento bago matulog",
+    "lang": "fil"
+   },
+   "bookmark/good-night-stories-vi": {
+    "type": "bookmark",
+    "title": "Chuyện kể trước giờ ngủ",
+    "lang": "vi"
+   },
+   "bookmark/good-night-stories-zh": {
+    "type": "bookmark",
+    "title": "睡前故事",
+    "lang": "zh"
+   },
+   "bookmark/good-night-stories-ko": {
+    "type": "bookmark",
+    "title": "잠자리 이야기",
+    "lang": "ko"
+   },
+   "bookmark/good-night-stories-ru": {
+    "type": "bookmark",
+    "title": "Сказки на ночь",
+    "lang": "ru"
+   },
+   "bookmark/good-night-stories-ar": {
+    "type": "bookmark",
+    "title": "حكايات قبل النوم",
+    "lang": "ar"
+   },
+   "bookmark/one-page-at-a-time": {
+    "type": "bookmark",
+    "title": "One page at a time",
+    "lang": "en"
+   },
+   "bookmark/one-page-at-a-time-pt": {
+    "type": "bookmark",
+    "title": "Uma página de cada vez",
+    "lang": "pt"
+   },
+   "bookmark/one-page-at-a-time-es": {
+    "type": "bookmark",
+    "title": "Una página a la vez",
+    "lang": "es"
+   },
+   "bookmark/one-page-at-a-time-fr": {
+    "type": "bookmark",
+    "title": "Une page à la fois",
+    "lang": "fr"
+   },
+   "bookmark/one-page-at-a-time-fil": {
+    "type": "bookmark",
+    "title": "Isa-isang pahina",
+    "lang": "fil"
+   },
+   "bookmark/one-page-at-a-time-vi": {
+    "type": "bookmark",
+    "title": "Từng trang một",
+    "lang": "vi"
+   },
+   "bookmark/one-page-at-a-time-zh": {
+    "type": "bookmark",
+    "title": "一页一页慢慢读",
+    "lang": "zh"
+   },
+   "bookmark/one-page-at-a-time-ko": {
+    "type": "bookmark",
+    "title": "한 번에 한 쪽씩",
+    "lang": "ko"
+   },
+   "bookmark/one-page-at-a-time-ru": {
+    "type": "bookmark",
+    "title": "Страница за страницей",
+    "lang": "ru"
+   },
+   "bookmark/one-page-at-a-time-ar": {
+    "type": "bookmark",
+    "title": "صفحة بعد صفحة",
+    "lang": "ar"
+   },
+   "bookmark/stay-up-late": {
+    "type": "bookmark",
+    "title": "Stay up, read late",
+    "lang": "en"
+   },
+   "bookmark/stay-up-late-pt": {
+    "type": "bookmark",
+    "title": "Durma tarde, leia mais",
+    "lang": "pt"
+   },
+   "bookmark/stay-up-late-es": {
+    "type": "bookmark",
+    "title": "Trasnocha leyendo",
+    "lang": "es"
+   },
+   "bookmark/stay-up-late-fr": {
+    "type": "bookmark",
+    "title": "Veille tard, lis encore",
+    "lang": "fr"
+   },
+   "bookmark/stay-up-late-fil": {
+    "type": "bookmark",
+    "title": "Magpuyat sa pagbabasa",
+    "lang": "fil"
+   },
+   "bookmark/stay-up-late-vi": {
+    "type": "bookmark",
+    "title": "Thức khuya đọc sách",
+    "lang": "vi"
+   },
+   "bookmark/stay-up-late-zh": {
+    "type": "bookmark",
+    "title": "熬夜看书",
+    "lang": "zh"
+   },
+   "bookmark/stay-up-late-ko": {
+    "type": "bookmark",
+    "title": "밤늦도록 책 읽기",
+    "lang": "ko"
+   },
+   "bookmark/stay-up-late-ru": {
+    "type": "bookmark",
+    "title": "Читай допоздна",
+    "lang": "ru"
+   },
+   "bookmark/stay-up-late-ar": {
+    "type": "bookmark",
+    "title": "اسهر مع كتاب",
     "lang": "ar"
    },
    "bookmark/lost-in-a-book": {
@@ -85086,56 +89410,6 @@
    "bookmark/page-by-page-ar": {
     "type": "bookmark",
     "title": "على مهل، صفحة بعد صفحة",
-    "lang": "ar"
-   },
-   "bookmark/breathe": {
-    "type": "bookmark",
-    "title": "Breathe and read",
-    "lang": "en"
-   },
-   "bookmark/breathe-pt": {
-    "type": "bookmark",
-    "title": "Respire e leia",
-    "lang": "pt"
-   },
-   "bookmark/breathe-es": {
-    "type": "bookmark",
-    "title": "Respira y lee",
-    "lang": "es"
-   },
-   "bookmark/breathe-fr": {
-    "type": "bookmark",
-    "title": "Respire et lis",
-    "lang": "fr"
-   },
-   "bookmark/breathe-fil": {
-    "type": "bookmark",
-    "title": "Huminga at magbasa",
-    "lang": "fil"
-   },
-   "bookmark/breathe-vi": {
-    "type": "bookmark",
-    "title": "Hít thở và đọc",
-    "lang": "vi"
-   },
-   "bookmark/breathe-zh": {
-    "type": "bookmark",
-    "title": "呼吸，阅读",
-    "lang": "zh"
-   },
-   "bookmark/breathe-ko": {
-    "type": "bookmark",
-    "title": "숨 쉬고 읽어요",
-    "lang": "ko"
-   },
-   "bookmark/breathe-ru": {
-    "type": "bookmark",
-    "title": "Дыши и читай",
-    "lang": "ru"
-   },
-   "bookmark/breathe-ar": {
-    "type": "bookmark",
-    "title": "تنفّس واقرأ",
     "lang": "ar"
    },
    "bookmark/one-day": {
@@ -85822,6 +90096,1496 @@
      "bookmark/san-francisco-ar",
      "bookmark/nashville-ar"
     ]
+   },
+   "sticker-set/coffee": {
+    "type": "sticker",
+    "title": "The coffee set, 3 stickers",
+    "lang": "en",
+    "price": 9,
+    "set": [
+     "sticker/kitchen-words/but-first-coffee-classic",
+     "sticker/kitchen-words/just-a-pinch-painted",
+     "sticker/home-notes/slow-mornings-painted"
+    ]
+   },
+   "sticker-set/coffee-pt": {
+    "type": "sticker",
+    "title": "The coffee set, 3 stickers",
+    "lang": "pt",
+    "price": 9,
+    "set": [
+     "sticker/kitchen-words/but-first-coffee-classic-pt",
+     "sticker/kitchen-words/just-a-pinch-painted-pt",
+     "sticker/home-notes/slow-mornings-painted-pt"
+    ]
+   },
+   "sticker-set/coffee-es": {
+    "type": "sticker",
+    "title": "The coffee set, 3 stickers",
+    "lang": "es",
+    "price": 9,
+    "set": [
+     "sticker/kitchen-words/but-first-coffee-classic-es",
+     "sticker/kitchen-words/just-a-pinch-painted-es",
+     "sticker/home-notes/slow-mornings-painted-es"
+    ]
+   },
+   "sticker-set/coffee-fr": {
+    "type": "sticker",
+    "title": "The coffee set, 3 stickers",
+    "lang": "fr",
+    "price": 9,
+    "set": [
+     "sticker/kitchen-words/but-first-coffee-classic-fr",
+     "sticker/kitchen-words/just-a-pinch-painted-fr",
+     "sticker/home-notes/slow-mornings-painted-fr"
+    ]
+   },
+   "sticker-set/coffee-fil": {
+    "type": "sticker",
+    "title": "The coffee set, 3 stickers",
+    "lang": "fil",
+    "price": 9,
+    "set": [
+     "sticker/kitchen-words/but-first-coffee-classic-fil",
+     "sticker/kitchen-words/just-a-pinch-painted-fil",
+     "sticker/home-notes/slow-mornings-painted"
+    ]
+   },
+   "sticker-set/coffee-vi": {
+    "type": "sticker",
+    "title": "The coffee set, 3 stickers",
+    "lang": "vi",
+    "price": 9,
+    "set": [
+     "sticker/kitchen-words/but-first-coffee-classic-vi",
+     "sticker/kitchen-words/just-a-pinch-painted-vi",
+     "sticker/home-notes/slow-mornings-painted-vi"
+    ]
+   },
+   "sticker-set/coffee-zh": {
+    "type": "sticker",
+    "title": "The coffee set, 3 stickers",
+    "lang": "zh",
+    "price": 9,
+    "set": [
+     "sticker/kitchen-words/but-first-coffee-classic-zh",
+     "sticker/kitchen-words/just-a-pinch-painted-zh",
+     "sticker/home-notes/slow-mornings-painted-zh"
+    ]
+   },
+   "sticker-set/coffee-ko": {
+    "type": "sticker",
+    "title": "The coffee set, 3 stickers",
+    "lang": "ko",
+    "price": 9,
+    "set": [
+     "sticker/kitchen-words/but-first-coffee-classic-ko",
+     "sticker/kitchen-words/just-a-pinch-painted",
+     "sticker/home-notes/slow-mornings-painted"
+    ]
+   },
+   "sticker-set/coffee-ru": {
+    "type": "sticker",
+    "title": "The coffee set, 3 stickers",
+    "lang": "ru",
+    "price": 9,
+    "set": [
+     "sticker/kitchen-words/but-first-coffee-classic-ru",
+     "sticker/kitchen-words/just-a-pinch-painted",
+     "sticker/home-notes/slow-mornings-painted"
+    ]
+   },
+   "sticker-set/coffee-ar": {
+    "type": "sticker",
+    "title": "The coffee set, 3 stickers",
+    "lang": "ar",
+    "price": 9,
+    "set": [
+     "sticker/kitchen-words/but-first-coffee-classic-ar",
+     "sticker/kitchen-words/just-a-pinch-painted",
+     "sticker/home-notes/slow-mornings-painted"
+    ]
+   },
+   "sticker-set/travel": {
+    "type": "sticker",
+    "title": "The travel set, 3 stickers",
+    "lang": "en",
+    "price": 9,
+    "set": [
+     "sticker/places/new-york-poster",
+     "sticker/world/paris-poster",
+     "sticker/world/santorini-poster"
+    ]
+   },
+   "sticker-set/travel-pt": {
+    "type": "sticker",
+    "title": "The travel set, 3 stickers",
+    "lang": "pt",
+    "price": 9,
+    "set": [
+     "sticker/places/new-york-poster-pt",
+     "sticker/world/paris-poster-pt",
+     "sticker/world/santorini-poster-pt"
+    ]
+   },
+   "sticker-set/travel-es": {
+    "type": "sticker",
+    "title": "The travel set, 3 stickers",
+    "lang": "es",
+    "price": 9,
+    "set": [
+     "sticker/places/new-york-poster-es",
+     "sticker/world/paris-poster-es",
+     "sticker/world/santorini-poster-es"
+    ]
+   },
+   "sticker-set/travel-fr": {
+    "type": "sticker",
+    "title": "The travel set, 3 stickers",
+    "lang": "fr",
+    "price": 9,
+    "set": [
+     "sticker/places/new-york-poster-fr",
+     "sticker/world/paris-poster-fr",
+     "sticker/world/santorini-poster-fr"
+    ]
+   },
+   "sticker-set/travel-fil": {
+    "type": "sticker",
+    "title": "The travel set, 3 stickers",
+    "lang": "fil",
+    "price": 9,
+    "set": [
+     "sticker/places/new-york-poster-fil",
+     "sticker/world/paris-poster-fil",
+     "sticker/world/santorini-poster-fil"
+    ]
+   },
+   "sticker-set/travel-vi": {
+    "type": "sticker",
+    "title": "The travel set, 3 stickers",
+    "lang": "vi",
+    "price": 9,
+    "set": [
+     "sticker/places/new-york-poster-vi",
+     "sticker/world/paris-poster-vi",
+     "sticker/world/santorini-poster-vi"
+    ]
+   },
+   "sticker-set/travel-zh": {
+    "type": "sticker",
+    "title": "The travel set, 3 stickers",
+    "lang": "zh",
+    "price": 9,
+    "set": [
+     "sticker/places/new-york-poster-zh",
+     "sticker/world/paris-poster-zh",
+     "sticker/world/santorini-poster-zh"
+    ]
+   },
+   "sticker-set/travel-ko": {
+    "type": "sticker",
+    "title": "The travel set, 3 stickers",
+    "lang": "ko",
+    "price": 9,
+    "set": [
+     "sticker/places/new-york-poster-ko",
+     "sticker/world/paris-poster-ko",
+     "sticker/world/santorini-poster-ko"
+    ]
+   },
+   "sticker-set/travel-ru": {
+    "type": "sticker",
+    "title": "The travel set, 3 stickers",
+    "lang": "ru",
+    "price": 9,
+    "set": [
+     "sticker/places/new-york-poster-ru",
+     "sticker/world/paris-poster-ru",
+     "sticker/world/santorini-poster-ru"
+    ]
+   },
+   "sticker-set/travel-ar": {
+    "type": "sticker",
+    "title": "The travel set, 3 stickers",
+    "lang": "ar",
+    "price": 9,
+    "set": [
+     "sticker/places/new-york-poster-ar",
+     "sticker/world/paris-poster-ar",
+     "sticker/world/santorini-poster-ar"
+    ]
+   },
+   "sticker-set/pets": {
+    "type": "sticker",
+    "title": "The pet set, 3 stickers",
+    "lang": "en",
+    "price": 9,
+    "set": [
+     "sticker/furry-friends/dog-mom-classic",
+     "sticker/furry-friends/cat-mom-classic",
+     "sticker/furry-friends/walk-time-painted"
+    ]
+   },
+   "sticker-set/pets-pt": {
+    "type": "sticker",
+    "title": "The pet set, 3 stickers",
+    "lang": "pt",
+    "price": 9,
+    "set": [
+     "sticker/furry-friends/dog-mom-classic-pt",
+     "sticker/furry-friends/cat-mom-classic-pt",
+     "sticker/furry-friends/walk-time-painted-pt"
+    ]
+   },
+   "sticker-set/pets-es": {
+    "type": "sticker",
+    "title": "The pet set, 3 stickers",
+    "lang": "es",
+    "price": 9,
+    "set": [
+     "sticker/furry-friends/dog-mom-classic-es",
+     "sticker/furry-friends/cat-mom-classic-es",
+     "sticker/furry-friends/walk-time-painted-es"
+    ]
+   },
+   "sticker-set/pets-fr": {
+    "type": "sticker",
+    "title": "The pet set, 3 stickers",
+    "lang": "fr",
+    "price": 9,
+    "set": [
+     "sticker/furry-friends/dog-mom-classic-fr",
+     "sticker/furry-friends/cat-mom-classic-fr",
+     "sticker/furry-friends/walk-time-painted-fr"
+    ]
+   },
+   "sticker-set/pets-fil": {
+    "type": "sticker",
+    "title": "The pet set, 3 stickers",
+    "lang": "fil",
+    "price": 9,
+    "set": [
+     "sticker/furry-friends/dog-mom-classic-fil",
+     "sticker/furry-friends/cat-mom-classic-fil",
+     "sticker/furry-friends/walk-time-painted-fil"
+    ]
+   },
+   "sticker-set/pets-vi": {
+    "type": "sticker",
+    "title": "The pet set, 3 stickers",
+    "lang": "vi",
+    "price": 9,
+    "set": [
+     "sticker/furry-friends/dog-mom-classic-vi",
+     "sticker/furry-friends/cat-mom-classic-vi",
+     "sticker/furry-friends/walk-time-painted-vi"
+    ]
+   },
+   "sticker-set/pets-zh": {
+    "type": "sticker",
+    "title": "The pet set, 3 stickers",
+    "lang": "zh",
+    "price": 9,
+    "set": [
+     "sticker/furry-friends/dog-mom-classic-zh",
+     "sticker/furry-friends/cat-mom-classic-zh",
+     "sticker/furry-friends/walk-time-painted"
+    ]
+   },
+   "sticker-set/pets-ko": {
+    "type": "sticker",
+    "title": "The pet set, 3 stickers",
+    "lang": "ko",
+    "price": 9,
+    "set": [
+     "sticker/furry-friends/dog-mom-classic-ko",
+     "sticker/furry-friends/cat-mom-classic-ko",
+     "sticker/furry-friends/walk-time-painted"
+    ]
+   },
+   "sticker-set/pets-ru": {
+    "type": "sticker",
+    "title": "The pet set, 3 stickers",
+    "lang": "ru",
+    "price": 9,
+    "set": [
+     "sticker/furry-friends/dog-mom-classic-ru",
+     "sticker/furry-friends/cat-mom-classic-ru",
+     "sticker/furry-friends/walk-time-painted"
+    ]
+   },
+   "sticker-set/pets-ar": {
+    "type": "sticker",
+    "title": "The pet set, 3 stickers",
+    "lang": "ar",
+    "price": 9,
+    "set": [
+     "sticker/furry-friends/dog-mom-classic-ar",
+     "sticker/furry-friends/cat-mom-classic-ar",
+     "sticker/furry-friends/walk-time-painted"
+    ]
+   },
+   "sticker-set/stars": {
+    "type": "sticker",
+    "title": "The night sky set, 3 stickers",
+    "lang": "en",
+    "price": 9,
+    "set": [
+     "sticker/night-sky/to-the-moon-and-back",
+     "sticker/night-sky/leo",
+     "sticker/night-sky/pisces"
+    ]
+   },
+   "sticker-set/stars-pt": {
+    "type": "sticker",
+    "title": "The night sky set, 3 stickers",
+    "lang": "pt",
+    "price": 9,
+    "set": [
+     "sticker/night-sky/to-the-moon-and-back-pt",
+     "sticker/night-sky/leo-pt",
+     "sticker/night-sky/pisces-pt"
+    ]
+   },
+   "sticker-set/stars-es": {
+    "type": "sticker",
+    "title": "The night sky set, 3 stickers",
+    "lang": "es",
+    "price": 9,
+    "set": [
+     "sticker/night-sky/to-the-moon-and-back-es",
+     "sticker/night-sky/leo-es",
+     "sticker/night-sky/pisces-es"
+    ]
+   },
+   "sticker-set/stars-fr": {
+    "type": "sticker",
+    "title": "The night sky set, 3 stickers",
+    "lang": "fr",
+    "price": 9,
+    "set": [
+     "sticker/night-sky/to-the-moon-and-back-fr",
+     "sticker/night-sky/leo-fr",
+     "sticker/night-sky/pisces-fr"
+    ]
+   },
+   "sticker-set/stars-fil": {
+    "type": "sticker",
+    "title": "The night sky set, 3 stickers",
+    "lang": "fil",
+    "price": 9,
+    "set": [
+     "sticker/night-sky/to-the-moon-and-back-fil",
+     "sticker/night-sky/leo-fil",
+     "sticker/night-sky/pisces-fil"
+    ]
+   },
+   "sticker-set/stars-vi": {
+    "type": "sticker",
+    "title": "The night sky set, 3 stickers",
+    "lang": "vi",
+    "price": 9,
+    "set": [
+     "sticker/night-sky/to-the-moon-and-back-vi",
+     "sticker/night-sky/leo-vi",
+     "sticker/night-sky/pisces-vi"
+    ]
+   },
+   "sticker-set/stars-zh": {
+    "type": "sticker",
+    "title": "The night sky set, 3 stickers",
+    "lang": "zh",
+    "price": 9,
+    "set": [
+     "sticker/night-sky/to-the-moon-and-back-zh",
+     "sticker/night-sky/leo-zh",
+     "sticker/night-sky/pisces-zh"
+    ]
+   },
+   "sticker-set/stars-ko": {
+    "type": "sticker",
+    "title": "The night sky set, 3 stickers",
+    "lang": "ko",
+    "price": 9,
+    "set": [
+     "sticker/night-sky/to-the-moon-and-back-ko",
+     "sticker/night-sky/leo-ko",
+     "sticker/night-sky/pisces-ko"
+    ]
+   },
+   "sticker-set/stars-ru": {
+    "type": "sticker",
+    "title": "The night sky set, 3 stickers",
+    "lang": "ru",
+    "price": 9,
+    "set": [
+     "sticker/night-sky/to-the-moon-and-back-ru",
+     "sticker/night-sky/leo-ru",
+     "sticker/night-sky/pisces-ru"
+    ]
+   },
+   "sticker-set/stars-ar": {
+    "type": "sticker",
+    "title": "The night sky set, 3 stickers",
+    "lang": "ar",
+    "price": 9,
+    "set": [
+     "sticker/night-sky/to-the-moon-and-back-ar",
+     "sticker/night-sky/leo-ar",
+     "sticker/night-sky/pisces-ar"
+    ]
+   },
+   "sticker-set/classics": {
+    "type": "sticker",
+    "title": "The art set, 3 stickers",
+    "lang": "en",
+    "price": 9,
+    "set": [
+     "sticker/great-masters/the-great-wave-painted",
+     "sticker/great-masters/the-starry-night-painted",
+     "sticker/great-masters/almond-blossom-painted"
+    ]
+   },
+   "sticker-set/classics-pt": {
+    "type": "sticker",
+    "title": "The art set, 3 stickers",
+    "lang": "pt",
+    "price": 9,
+    "set": [
+     "sticker/great-masters/the-great-wave-painted",
+     "sticker/great-masters/the-starry-night-painted",
+     "sticker/great-masters/almond-blossom-painted"
+    ]
+   },
+   "sticker-set/classics-es": {
+    "type": "sticker",
+    "title": "The art set, 3 stickers",
+    "lang": "es",
+    "price": 9,
+    "set": [
+     "sticker/great-masters/the-great-wave-painted",
+     "sticker/great-masters/the-starry-night-painted",
+     "sticker/great-masters/almond-blossom-painted"
+    ]
+   },
+   "sticker-set/classics-fr": {
+    "type": "sticker",
+    "title": "The art set, 3 stickers",
+    "lang": "fr",
+    "price": 9,
+    "set": [
+     "sticker/great-masters/the-great-wave-painted",
+     "sticker/great-masters/the-starry-night-painted",
+     "sticker/great-masters/almond-blossom-painted"
+    ]
+   },
+   "sticker-set/classics-fil": {
+    "type": "sticker",
+    "title": "The art set, 3 stickers",
+    "lang": "fil",
+    "price": 9,
+    "set": [
+     "sticker/great-masters/the-great-wave-painted",
+     "sticker/great-masters/the-starry-night-painted",
+     "sticker/great-masters/almond-blossom-painted"
+    ]
+   },
+   "sticker-set/classics-vi": {
+    "type": "sticker",
+    "title": "The art set, 3 stickers",
+    "lang": "vi",
+    "price": 9,
+    "set": [
+     "sticker/great-masters/the-great-wave-painted",
+     "sticker/great-masters/the-starry-night-painted",
+     "sticker/great-masters/almond-blossom-painted"
+    ]
+   },
+   "sticker-set/classics-zh": {
+    "type": "sticker",
+    "title": "The art set, 3 stickers",
+    "lang": "zh",
+    "price": 9,
+    "set": [
+     "sticker/great-masters/the-great-wave-painted",
+     "sticker/great-masters/the-starry-night-painted",
+     "sticker/great-masters/almond-blossom-painted"
+    ]
+   },
+   "sticker-set/classics-ko": {
+    "type": "sticker",
+    "title": "The art set, 3 stickers",
+    "lang": "ko",
+    "price": 9,
+    "set": [
+     "sticker/great-masters/the-great-wave-painted",
+     "sticker/great-masters/the-starry-night-painted",
+     "sticker/great-masters/almond-blossom-painted"
+    ]
+   },
+   "sticker-set/classics-ru": {
+    "type": "sticker",
+    "title": "The art set, 3 stickers",
+    "lang": "ru",
+    "price": 9,
+    "set": [
+     "sticker/great-masters/the-great-wave-painted",
+     "sticker/great-masters/the-starry-night-painted",
+     "sticker/great-masters/almond-blossom-painted"
+    ]
+   },
+   "sticker-set/classics-ar": {
+    "type": "sticker",
+    "title": "The art set, 3 stickers",
+    "lang": "ar",
+    "price": 9,
+    "set": [
+     "sticker/great-masters/the-great-wave-painted",
+     "sticker/great-masters/the-starry-night-painted",
+     "sticker/great-masters/almond-blossom-painted"
+    ]
+   },
+   "card-set/birthday": {
+    "type": "card",
+    "title": "The birthday set, 5 cards",
+    "lang": "en",
+    "price": 20,
+    "set": [
+     "card/holidays/happy-birthday",
+     "card/birth-flowers/may-lily-of-the-valley-painted",
+     "card/birth-flowers/june-rose-painted",
+     "card/birth-flowers/july-larkspur-painted",
+     "card/birth-flowers/august-poppy-painted"
+    ]
+   },
+   "card-set/birthday-pt": {
+    "type": "card",
+    "title": "The birthday set, 5 cards",
+    "lang": "pt",
+    "price": 20,
+    "set": [
+     "card/holidays/happy-birthday-pt",
+     "card/birth-flowers/may-lily-of-the-valley-painted-pt",
+     "card/birth-flowers/june-rose-painted-pt",
+     "card/birth-flowers/july-larkspur-painted-pt",
+     "card/birth-flowers/august-poppy-painted-pt"
+    ]
+   },
+   "card-set/birthday-es": {
+    "type": "card",
+    "title": "The birthday set, 5 cards",
+    "lang": "es",
+    "price": 20,
+    "set": [
+     "card/holidays/happy-birthday-es",
+     "card/birth-flowers/may-lily-of-the-valley-painted-es",
+     "card/birth-flowers/june-rose-painted-es",
+     "card/birth-flowers/july-larkspur-painted-es",
+     "card/birth-flowers/august-poppy-painted-es"
+    ]
+   },
+   "card-set/birthday-fr": {
+    "type": "card",
+    "title": "The birthday set, 5 cards",
+    "lang": "fr",
+    "price": 20,
+    "set": [
+     "card/holidays/happy-birthday-fr",
+     "card/birth-flowers/may-lily-of-the-valley-painted-fr",
+     "card/birth-flowers/june-rose-painted-fr",
+     "card/birth-flowers/july-larkspur-painted-fr",
+     "card/birth-flowers/august-poppy-painted-fr"
+    ]
+   },
+   "card-set/birthday-fil": {
+    "type": "card",
+    "title": "The birthday set, 5 cards",
+    "lang": "fil",
+    "price": 20,
+    "set": [
+     "card/holidays/happy-birthday-fil",
+     "card/birth-flowers/may-lily-of-the-valley-painted-fil",
+     "card/birth-flowers/june-rose-painted-fil",
+     "card/birth-flowers/july-larkspur-painted-fil",
+     "card/birth-flowers/august-poppy-painted-fil"
+    ]
+   },
+   "card-set/birthday-vi": {
+    "type": "card",
+    "title": "The birthday set, 5 cards",
+    "lang": "vi",
+    "price": 20,
+    "set": [
+     "card/holidays/happy-birthday-vi",
+     "card/birth-flowers/may-lily-of-the-valley-painted-vi",
+     "card/birth-flowers/june-rose-painted-vi",
+     "card/birth-flowers/july-larkspur-painted-vi",
+     "card/birth-flowers/august-poppy-painted-vi"
+    ]
+   },
+   "card-set/birthday-zh": {
+    "type": "card",
+    "title": "The birthday set, 5 cards",
+    "lang": "zh",
+    "price": 20,
+    "set": [
+     "card/holidays/happy-birthday-zh",
+     "card/birth-flowers/may-lily-of-the-valley-painted",
+     "card/birth-flowers/june-rose-painted",
+     "card/birth-flowers/july-larkspur-painted",
+     "card/birth-flowers/august-poppy-painted"
+    ]
+   },
+   "card-set/birthday-ko": {
+    "type": "card",
+    "title": "The birthday set, 5 cards",
+    "lang": "ko",
+    "price": 20,
+    "set": [
+     "card/holidays/happy-birthday-ko",
+     "card/birth-flowers/may-lily-of-the-valley-painted",
+     "card/birth-flowers/june-rose-painted",
+     "card/birth-flowers/july-larkspur-painted",
+     "card/birth-flowers/august-poppy-painted"
+    ]
+   },
+   "card-set/birthday-ru": {
+    "type": "card",
+    "title": "The birthday set, 5 cards",
+    "lang": "ru",
+    "price": 20,
+    "set": [
+     "card/holidays/happy-birthday-ru",
+     "card/birth-flowers/may-lily-of-the-valley-painted",
+     "card/birth-flowers/june-rose-painted",
+     "card/birth-flowers/july-larkspur-painted",
+     "card/birth-flowers/august-poppy-painted"
+    ]
+   },
+   "card-set/birthday-ar": {
+    "type": "card",
+    "title": "The birthday set, 5 cards",
+    "lang": "ar",
+    "price": 20,
+    "set": [
+     "card/holidays/happy-birthday-ar",
+     "card/birth-flowers/may-lily-of-the-valley-painted",
+     "card/birth-flowers/june-rose-painted",
+     "card/birth-flowers/july-larkspur-painted",
+     "card/birth-flowers/august-poppy-painted"
+    ]
+   },
+   "card-set/holiday": {
+    "type": "card",
+    "title": "The holiday set, 5 cards",
+    "lang": "en",
+    "price": 20,
+    "set": [
+     "card/christmas/merry-christmas-painted",
+     "card/christmas/santas-workshop-painted",
+     "card/christmas/warm-wishes-painted",
+     "card/christmas/the-nutcracker-painted",
+     "card/christmas/noel-painted"
+    ]
+   },
+   "card-set/holiday-pt": {
+    "type": "card",
+    "title": "The holiday set, 5 cards",
+    "lang": "pt",
+    "price": 20,
+    "set": [
+     "card/christmas/merry-christmas-painted-pt",
+     "card/christmas/santas-workshop-painted-pt",
+     "card/christmas/warm-wishes-painted-pt",
+     "card/christmas/the-nutcracker-painted-pt",
+     "card/christmas/noel-painted-pt"
+    ]
+   },
+   "card-set/holiday-es": {
+    "type": "card",
+    "title": "The holiday set, 5 cards",
+    "lang": "es",
+    "price": 20,
+    "set": [
+     "card/christmas/merry-christmas-painted-es",
+     "card/christmas/santas-workshop-painted-es",
+     "card/christmas/warm-wishes-painted-es",
+     "card/christmas/the-nutcracker-painted-es",
+     "card/christmas/noel-painted-es"
+    ]
+   },
+   "card-set/holiday-fr": {
+    "type": "card",
+    "title": "The holiday set, 5 cards",
+    "lang": "fr",
+    "price": 20,
+    "set": [
+     "card/christmas/merry-christmas-painted-fr",
+     "card/christmas/santas-workshop-painted-fr",
+     "card/christmas/warm-wishes-painted-fr",
+     "card/christmas/the-nutcracker-painted-fr",
+     "card/christmas/noel-painted-fr"
+    ]
+   },
+   "card-set/holiday-fil": {
+    "type": "card",
+    "title": "The holiday set, 5 cards",
+    "lang": "fil",
+    "price": 20,
+    "set": [
+     "card/christmas/merry-christmas-painted-fil",
+     "card/christmas/santas-workshop-painted-fil",
+     "card/christmas/warm-wishes-painted-fil",
+     "card/christmas/the-nutcracker-painted-fil",
+     "card/christmas/noel-painted-fil"
+    ]
+   },
+   "card-set/holiday-vi": {
+    "type": "card",
+    "title": "The holiday set, 5 cards",
+    "lang": "vi",
+    "price": 20,
+    "set": [
+     "card/christmas/merry-christmas-painted-vi",
+     "card/christmas/santas-workshop-painted-vi",
+     "card/christmas/warm-wishes-painted-vi",
+     "card/christmas/the-nutcracker-painted-vi",
+     "card/christmas/noel-painted-vi"
+    ]
+   },
+   "card-set/holiday-zh": {
+    "type": "card",
+    "title": "The holiday set, 5 cards",
+    "lang": "zh",
+    "price": 20,
+    "set": [
+     "card/christmas/merry-christmas-painted",
+     "card/christmas/santas-workshop-painted",
+     "card/christmas/warm-wishes-painted",
+     "card/christmas/the-nutcracker-painted-zh",
+     "card/christmas/noel-painted"
+    ]
+   },
+   "card-set/holiday-ko": {
+    "type": "card",
+    "title": "The holiday set, 5 cards",
+    "lang": "ko",
+    "price": 20,
+    "set": [
+     "card/christmas/merry-christmas-painted",
+     "card/christmas/santas-workshop-painted",
+     "card/christmas/warm-wishes-painted",
+     "card/christmas/the-nutcracker-painted",
+     "card/christmas/noel-painted"
+    ]
+   },
+   "card-set/holiday-ru": {
+    "type": "card",
+    "title": "The holiday set, 5 cards",
+    "lang": "ru",
+    "price": 20,
+    "set": [
+     "card/christmas/merry-christmas-painted",
+     "card/christmas/santas-workshop-painted",
+     "card/christmas/warm-wishes-painted",
+     "card/christmas/the-nutcracker-painted",
+     "card/christmas/noel-painted"
+    ]
+   },
+   "card-set/holiday-ar": {
+    "type": "card",
+    "title": "The holiday set, 5 cards",
+    "lang": "ar",
+    "price": 20,
+    "set": [
+     "card/christmas/merry-christmas-painted",
+     "card/christmas/santas-workshop-painted",
+     "card/christmas/warm-wishes-painted",
+     "card/christmas/the-nutcracker-painted",
+     "card/christmas/noel-painted"
+    ]
+   },
+   "card-set/kind": {
+    "type": "card",
+    "title": "The kind words set, 5 cards",
+    "lang": "en",
+    "price": 20,
+    "set": [
+     "card/wise-words/you-are-enough-painted",
+     "card/home-notes/hugs-are-free-painted",
+     "card/wise-words/take-a-breath-painted",
+     "card/home-notes/youve-got-this",
+     "card/wise-words/this-too-shall-pass-painted"
+    ]
+   },
+   "card-set/kind-pt": {
+    "type": "card",
+    "title": "The kind words set, 5 cards",
+    "lang": "pt",
+    "price": 20,
+    "set": [
+     "card/wise-words/you-are-enough-painted-pt",
+     "card/home-notes/hugs-are-free-painted-pt",
+     "card/wise-words/take-a-breath-painted-pt",
+     "card/home-notes/youve-got-this-pt",
+     "card/wise-words/this-too-shall-pass-painted-pt"
+    ]
+   },
+   "card-set/kind-es": {
+    "type": "card",
+    "title": "The kind words set, 5 cards",
+    "lang": "es",
+    "price": 20,
+    "set": [
+     "card/wise-words/you-are-enough-painted-es",
+     "card/home-notes/hugs-are-free-painted-es",
+     "card/wise-words/take-a-breath-painted-es",
+     "card/home-notes/youve-got-this-es",
+     "card/wise-words/this-too-shall-pass-painted-es"
+    ]
+   },
+   "card-set/kind-fr": {
+    "type": "card",
+    "title": "The kind words set, 5 cards",
+    "lang": "fr",
+    "price": 20,
+    "set": [
+     "card/wise-words/you-are-enough-painted-fr",
+     "card/home-notes/hugs-are-free-painted-fr",
+     "card/wise-words/take-a-breath-painted-fr",
+     "card/home-notes/youve-got-this-fr",
+     "card/wise-words/this-too-shall-pass-painted-fr"
+    ]
+   },
+   "card-set/kind-fil": {
+    "type": "card",
+    "title": "The kind words set, 5 cards",
+    "lang": "fil",
+    "price": 20,
+    "set": [
+     "card/wise-words/you-are-enough-painted-fil",
+     "card/home-notes/hugs-are-free-painted",
+     "card/wise-words/take-a-breath-painted-fil",
+     "card/home-notes/youve-got-this-fil",
+     "card/wise-words/this-too-shall-pass-painted-fil"
+    ]
+   },
+   "card-set/kind-vi": {
+    "type": "card",
+    "title": "The kind words set, 5 cards",
+    "lang": "vi",
+    "price": 20,
+    "set": [
+     "card/wise-words/you-are-enough-painted-vi",
+     "card/home-notes/hugs-are-free-painted-vi",
+     "card/wise-words/take-a-breath-painted-vi",
+     "card/home-notes/youve-got-this-vi",
+     "card/wise-words/this-too-shall-pass-painted-vi"
+    ]
+   },
+   "card-set/kind-zh": {
+    "type": "card",
+    "title": "The kind words set, 5 cards",
+    "lang": "zh",
+    "price": 20,
+    "set": [
+     "card/wise-words/you-are-enough-painted-zh",
+     "card/home-notes/hugs-are-free-painted-zh",
+     "card/wise-words/take-a-breath-painted-zh",
+     "card/home-notes/youve-got-this-zh",
+     "card/wise-words/this-too-shall-pass-painted-zh"
+    ]
+   },
+   "card-set/kind-ko": {
+    "type": "card",
+    "title": "The kind words set, 5 cards",
+    "lang": "ko",
+    "price": 20,
+    "set": [
+     "card/wise-words/you-are-enough-painted",
+     "card/home-notes/hugs-are-free-painted",
+     "card/wise-words/take-a-breath-painted",
+     "card/home-notes/youve-got-this-ko",
+     "card/wise-words/this-too-shall-pass-painted"
+    ]
+   },
+   "card-set/kind-ru": {
+    "type": "card",
+    "title": "The kind words set, 5 cards",
+    "lang": "ru",
+    "price": 20,
+    "set": [
+     "card/wise-words/you-are-enough-painted",
+     "card/home-notes/hugs-are-free-painted",
+     "card/wise-words/take-a-breath-painted",
+     "card/home-notes/youve-got-this-ru",
+     "card/wise-words/this-too-shall-pass-painted"
+    ]
+   },
+   "card-set/kind-ar": {
+    "type": "card",
+    "title": "The kind words set, 5 cards",
+    "lang": "ar",
+    "price": 20,
+    "set": [
+     "card/wise-words/you-are-enough-painted",
+     "card/home-notes/hugs-are-free-painted",
+     "card/wise-words/take-a-breath-painted",
+     "card/home-notes/youve-got-this-ar",
+     "card/wise-words/this-too-shall-pass-painted"
+    ]
+   },
+   "card-set/love": {
+    "type": "card",
+    "title": "The love set, 5 cards",
+    "lang": "en",
+    "price": 20,
+    "set": [
+     "card/holidays/be-mine-painted",
+     "card/night-sky/to-the-moon-and-back",
+     "card/holidays/xoxo",
+     "card/holidays/be-my-valentine",
+     "card/wise-words/better-together-painted"
+    ]
+   },
+   "card-set/love-pt": {
+    "type": "card",
+    "title": "The love set, 5 cards",
+    "lang": "pt",
+    "price": 20,
+    "set": [
+     "card/holidays/be-mine-painted-pt",
+     "card/night-sky/to-the-moon-and-back-pt",
+     "card/holidays/xoxo-pt",
+     "card/holidays/be-my-valentine-pt",
+     "card/wise-words/better-together-painted-pt"
+    ]
+   },
+   "card-set/love-es": {
+    "type": "card",
+    "title": "The love set, 5 cards",
+    "lang": "es",
+    "price": 20,
+    "set": [
+     "card/holidays/be-mine-painted-es",
+     "card/night-sky/to-the-moon-and-back-es",
+     "card/holidays/xoxo-es",
+     "card/holidays/be-my-valentine-es",
+     "card/wise-words/better-together-painted-es"
+    ]
+   },
+   "card-set/love-fr": {
+    "type": "card",
+    "title": "The love set, 5 cards",
+    "lang": "fr",
+    "price": 20,
+    "set": [
+     "card/holidays/be-mine-painted-fr",
+     "card/night-sky/to-the-moon-and-back-fr",
+     "card/holidays/xoxo-fr",
+     "card/holidays/be-my-valentine-fr",
+     "card/wise-words/better-together-painted-fr"
+    ]
+   },
+   "card-set/love-fil": {
+    "type": "card",
+    "title": "The love set, 5 cards",
+    "lang": "fil",
+    "price": 20,
+    "set": [
+     "card/holidays/be-mine-painted-fil",
+     "card/night-sky/to-the-moon-and-back-fil",
+     "card/holidays/xoxo-fil",
+     "card/holidays/be-my-valentine-fil",
+     "card/wise-words/better-together-painted-fil"
+    ]
+   },
+   "card-set/love-vi": {
+    "type": "card",
+    "title": "The love set, 5 cards",
+    "lang": "vi",
+    "price": 20,
+    "set": [
+     "card/holidays/be-mine-painted-vi",
+     "card/night-sky/to-the-moon-and-back-vi",
+     "card/holidays/xoxo-vi",
+     "card/holidays/be-my-valentine-vi",
+     "card/wise-words/better-together-painted-vi"
+    ]
+   },
+   "card-set/love-zh": {
+    "type": "card",
+    "title": "The love set, 5 cards",
+    "lang": "zh",
+    "price": 20,
+    "set": [
+     "card/holidays/be-mine-painted",
+     "card/night-sky/to-the-moon-and-back-zh",
+     "card/holidays/xoxo-zh",
+     "card/holidays/be-my-valentine-zh",
+     "card/wise-words/better-together-painted"
+    ]
+   },
+   "card-set/love-ko": {
+    "type": "card",
+    "title": "The love set, 5 cards",
+    "lang": "ko",
+    "price": 20,
+    "set": [
+     "card/holidays/be-mine-painted",
+     "card/night-sky/to-the-moon-and-back-ko",
+     "card/holidays/xoxo-ko",
+     "card/holidays/be-my-valentine-ko",
+     "card/wise-words/better-together-painted"
+    ]
+   },
+   "card-set/love-ru": {
+    "type": "card",
+    "title": "The love set, 5 cards",
+    "lang": "ru",
+    "price": 20,
+    "set": [
+     "card/holidays/be-mine-painted",
+     "card/night-sky/to-the-moon-and-back-ru",
+     "card/holidays/xoxo-ru",
+     "card/holidays/be-my-valentine-ru",
+     "card/wise-words/better-together-painted"
+    ]
+   },
+   "card-set/love-ar": {
+    "type": "card",
+    "title": "The love set, 5 cards",
+    "lang": "ar",
+    "price": 20,
+    "set": [
+     "card/holidays/be-mine-painted",
+     "card/night-sky/to-the-moon-and-back-ar",
+     "card/holidays/xoxo-ar",
+     "card/holidays/be-my-valentine-ar",
+     "card/wise-words/better-together-painted"
+    ]
+   },
+   "card/graduation-books": {
+    "type": "card",
+    "title": "Congratulations, graduate!",
+    "lang": "en",
+    "in": "grad"
+   },
+   "card/graduation-books-pt": {
+    "type": "card",
+    "title": "Parabéns pela formatura!",
+    "lang": "pt",
+    "in": "grad"
+   },
+   "card/graduation-books-es": {
+    "type": "card",
+    "title": "¡Felicidades por tu graduación!",
+    "lang": "es",
+    "in": "grad"
+   },
+   "card/graduation-books-fr": {
+    "type": "card",
+    "title": "Félicitations pour ton diplôme !",
+    "lang": "fr",
+    "in": "grad"
+   },
+   "card/graduation-books-fil": {
+    "type": "card",
+    "title": "Maligayang pagtatapos!",
+    "lang": "fil",
+    "in": "grad"
+   },
+   "card/graduation-books-vi": {
+    "type": "card",
+    "title": "Chúc mừng tốt nghiệp!",
+    "lang": "vi",
+    "in": "grad"
+   },
+   "card/graduation-books-zh": {
+    "type": "card",
+    "title": "毕业快乐！",
+    "lang": "zh",
+    "in": "grad"
+   },
+   "card/graduation-books-ko": {
+    "type": "card",
+    "title": "졸업을 축하해요!",
+    "lang": "ko",
+    "in": "grad"
+   },
+   "card/graduation-books-ru": {
+    "type": "card",
+    "title": "С выпуском!",
+    "lang": "ru",
+    "in": "grad"
+   },
+   "card/graduation-books-ar": {
+    "type": "card",
+    "title": "مبارك التخرّج!",
+    "lang": "ar",
+    "in": "grad"
+   },
+   "card/get-well-tea": {
+    "type": "card",
+    "title": "Get well soon",
+    "lang": "en",
+    "in": "getwell"
+   },
+   "card/get-well-tea-pt": {
+    "type": "card",
+    "title": "Melhoras!",
+    "lang": "pt",
+    "in": "getwell"
+   },
+   "card/get-well-tea-es": {
+    "type": "card",
+    "title": "Que te mejores pronto",
+    "lang": "es",
+    "in": "getwell"
+   },
+   "card/get-well-tea-fr": {
+    "type": "card",
+    "title": "Bon rétablissement",
+    "lang": "fr",
+    "in": "getwell"
+   },
+   "card/get-well-tea-fil": {
+    "type": "card",
+    "title": "Magpagaling ka",
+    "lang": "fil",
+    "in": "getwell"
+   },
+   "card/get-well-tea-vi": {
+    "type": "card",
+    "title": "Mau khỏe nhé",
+    "lang": "vi",
+    "in": "getwell"
+   },
+   "card/get-well-tea-zh": {
+    "type": "card",
+    "title": "早日康复",
+    "lang": "zh",
+    "in": "getwell"
+   },
+   "card/get-well-tea-ko": {
+    "type": "card",
+    "title": "얼른 나으세요",
+    "lang": "ko",
+    "in": "getwell"
+   },
+   "card/get-well-tea-ru": {
+    "type": "card",
+    "title": "Выздоравливай!",
+    "lang": "ru",
+    "in": "getwell"
+   },
+   "card/get-well-tea-ar": {
+    "type": "card",
+    "title": "سلامتك",
+    "lang": "ar",
+    "in": "getwell"
+   },
+   "card/christmas-window": {
+    "type": "card",
+    "title": "Merry Christmas",
+    "lang": "en",
+    "in": "season"
+   },
+   "card/christmas-window-pt": {
+    "type": "card",
+    "title": "Feliz Natal",
+    "lang": "pt",
+    "in": "season"
+   },
+   "card/christmas-window-es": {
+    "type": "card",
+    "title": "Feliz Navidad",
+    "lang": "es",
+    "in": "season"
+   },
+   "card/christmas-window-fr": {
+    "type": "card",
+    "title": "Joyeux Noël",
+    "lang": "fr",
+    "in": "season"
+   },
+   "card/christmas-window-fil": {
+    "type": "card",
+    "title": "Maligayang Pasko",
+    "lang": "fil",
+    "in": "season"
+   },
+   "card/christmas-window-vi": {
+    "type": "card",
+    "title": "Giáng sinh an lành",
+    "lang": "vi",
+    "in": "season"
+   },
+   "card/christmas-window-zh": {
+    "type": "card",
+    "title": "圣诞快乐",
+    "lang": "zh",
+    "in": "season"
+   },
+   "card/christmas-window-ko": {
+    "type": "card",
+    "title": "메리 크리스마스",
+    "lang": "ko",
+    "in": "season"
+   },
+   "card/christmas-window-ru": {
+    "type": "card",
+    "title": "С Рождеством!",
+    "lang": "ru",
+    "in": "season"
+   },
+   "card/christmas-window-ar": {
+    "type": "card",
+    "title": "عيد ميلاد مجيد",
+    "lang": "ar",
+    "in": "season"
+   },
+   "card/thinking-of-you": {
+    "type": "card",
+    "title": "Thinking of you",
+    "lang": "en",
+    "in": "thinking"
+   },
+   "card/thinking-of-you-pt": {
+    "type": "card",
+    "title": "Pensando em você",
+    "lang": "pt",
+    "in": "thinking"
+   },
+   "card/thinking-of-you-es": {
+    "type": "card",
+    "title": "Pensando en ti",
+    "lang": "es",
+    "in": "thinking"
+   },
+   "card/thinking-of-you-fr": {
+    "type": "card",
+    "title": "Je pense à toi",
+    "lang": "fr",
+    "in": "thinking"
+   },
+   "card/thinking-of-you-fil": {
+    "type": "card",
+    "title": "Iniisip kita",
+    "lang": "fil",
+    "in": "thinking"
+   },
+   "card/thinking-of-you-vi": {
+    "type": "card",
+    "title": "Nhớ đến bạn",
+    "lang": "vi",
+    "in": "thinking"
+   },
+   "card/thinking-of-you-zh": {
+    "type": "card",
+    "title": "想念你",
+    "lang": "zh",
+    "in": "thinking"
+   },
+   "card/thinking-of-you-ko": {
+    "type": "card",
+    "title": "당신을 생각하며",
+    "lang": "ko",
+    "in": "thinking"
+   },
+   "card/thinking-of-you-ru": {
+    "type": "card",
+    "title": "Думаю о тебе",
+    "lang": "ru",
+    "in": "thinking"
+   },
+   "card/thinking-of-you-ar": {
+    "type": "card",
+    "title": "أفكّر فيك",
+    "lang": "ar",
+    "in": "thinking"
+   },
+   "card/sympathy-lilies": {
+    "type": "card",
+    "title": "With love and sympathy",
+    "lang": "en",
+    "in": "sympathy"
+   },
+   "card/sympathy-lilies-pt": {
+    "type": "card",
+    "title": "Com carinho e pesar",
+    "lang": "pt",
+    "in": "sympathy"
+   },
+   "card/sympathy-lilies-es": {
+    "type": "card",
+    "title": "Con cariño y consuelo",
+    "lang": "es",
+    "in": "sympathy"
+   },
+   "card/sympathy-lilies-fr": {
+    "type": "card",
+    "title": "Avec toute notre affection",
+    "lang": "fr",
+    "in": "sympathy"
+   },
+   "card/sympathy-lilies-fil": {
+    "type": "card",
+    "title": "Taos-pusong pakikiramay",
+    "lang": "fil",
+    "in": "sympathy"
+   },
+   "card/sympathy-lilies-vi": {
+    "type": "card",
+    "title": "Xin chia buồn cùng bạn",
+    "lang": "vi",
+    "in": "sympathy"
+   },
+   "card/sympathy-lilies-zh": {
+    "type": "card",
+    "title": "深切慰问",
+    "lang": "zh",
+    "in": "sympathy"
+   },
+   "card/sympathy-lilies-ko": {
+    "type": "card",
+    "title": "깊은 위로를 전합니다",
+    "lang": "ko",
+    "in": "sympathy"
+   },
+   "card/sympathy-lilies-ru": {
+    "type": "card",
+    "title": "С любовью и сочувствием",
+    "lang": "ru",
+    "in": "sympathy"
+   },
+   "card/sympathy-lilies-ar": {
+    "type": "card",
+    "title": "مع المحبة والمواساة",
+    "lang": "ar",
+    "in": "sympathy"
+   },
+   "card/cozy-cat": {
+    "type": "card",
+    "title": "Home is where the cat is",
+    "lang": "en",
+    "in": "pet"
+   },
+   "card/cozy-cat-pt": {
+    "type": "card",
+    "title": "Lar é onde o gato está",
+    "lang": "pt",
+    "in": "pet"
+   },
+   "card/cozy-cat-es": {
+    "type": "card",
+    "title": "Mi hogar es donde está el gato",
+    "lang": "es",
+    "in": "pet"
+   },
+   "card/cozy-cat-fr": {
+    "type": "card",
+    "title": "Ma maison, c’est là où est le chat",
+    "lang": "fr",
+    "in": "pet"
+   },
+   "card/cozy-cat-fil": {
+    "type": "card",
+    "title": "Ang tahanan ay kung nasaan ang pusa",
+    "lang": "fil",
+    "in": "pet"
+   },
+   "card/cozy-cat-vi": {
+    "type": "card",
+    "title": "Nơi nào có mèo, nơi đó là nhà",
+    "lang": "vi",
+    "in": "pet"
+   },
+   "card/cozy-cat-zh": {
+    "type": "card",
+    "title": "有猫的地方就是家",
+    "lang": "zh",
+    "in": "pet"
+   },
+   "card/cozy-cat-ko": {
+    "type": "card",
+    "title": "고양이가 있는 곳이 집이에요",
+    "lang": "ko",
+    "in": "pet"
+   },
+   "card/cozy-cat-ru": {
+    "type": "card",
+    "title": "Дом там, где кот",
+    "lang": "ru",
+    "in": "pet"
+   },
+   "card/cozy-cat-ar": {
+    "type": "card",
+    "title": "البيت حيث تكون القطة",
+    "lang": "ar",
+    "in": "pet"
+   },
+   "card/teacher-pear": {
+    "type": "card",
+    "title": "Thank you, teacher",
+    "lang": "en",
+    "in": "thanks"
+   },
+   "card/teacher-pear-pt": {
+    "type": "card",
+    "title": "Obrigado por ensinar",
+    "lang": "pt",
+    "in": "thanks"
+   },
+   "card/teacher-pear-es": {
+    "type": "card",
+    "title": "Gracias por enseñar",
+    "lang": "es",
+    "in": "thanks"
+   },
+   "card/teacher-pear-fr": {
+    "type": "card",
+    "title": "Merci de m’avoir appris",
+    "lang": "fr",
+    "in": "thanks"
+   },
+   "card/teacher-pear-fil": {
+    "type": "card",
+    "title": "Salamat po, guro",
+    "lang": "fil",
+    "in": "thanks"
+   },
+   "card/teacher-pear-vi": {
+    "type": "card",
+    "title": "Cảm ơn thầy cô",
+    "lang": "vi",
+    "in": "thanks"
+   },
+   "card/teacher-pear-zh": {
+    "type": "card",
+    "title": "谢谢老师",
+    "lang": "zh",
+    "in": "thanks"
+   },
+   "card/teacher-pear-ko": {
+    "type": "card",
+    "title": "선생님, 감사합니다",
+    "lang": "ko",
+    "in": "thanks"
+   },
+   "card/teacher-pear-ru": {
+    "type": "card",
+    "title": "Спасибо, учитель",
+    "lang": "ru",
+    "in": "thanks"
+   },
+   "card/teacher-pear-ar": {
+    "type": "card",
+    "title": "شكرًا يا معلّمي",
+    "lang": "ar",
+    "in": "thanks"
    }
   }
  },

@@ -242,7 +242,7 @@ function emailItems(o) {
       return { ...it, lineTotal: dollars(cents(it.unit) * it.qty), thumb: `${base}/assets/email/thumbs/${it.collection}/${slug}.jpg` };
     }
     if (it.kind === "paper") {
-      return { ...it, file: undefined, lineTotal: dollars(cents(it.unit) * it.qty), thumb: it.custom ? "" : `${base}/assets/email/paper/${it.set ? it.set[0] : it.id}.jpg` };
+      return { ...it, file: undefined, lineTotal: dollars(cents(it.unit) * it.qty), thumb: it.custom ? "" : `${base}/${paperMail(it)}` };
     }
     if (it.kind === "photos") {
       const first = (it.photos && it.photos[0] && it.photos[0].frame) || "none";
@@ -257,6 +257,12 @@ function emailItems(o) {
     }
     return { ...it, qty: 1, unit: it.amount, lineTotal: it.amount, thumb: "" };
   });
+}
+
+/** The little picture of a paper piece in emails and on Stripe's page: a shop design's own, else the one of the paper line. */
+function paperMail(it) {
+  const id = String(Array.isArray(it.set) ? it.set[0] : it.id), m = /^(?:sticker|card)\/([a-z0-9-]+\/[a-z0-9-]+)$/.exec(id);
+  return m ? `assets/email/thumbs/${m[1]}.jpg` : `assets/email/paper/${id}.jpg`;
 }
 
 /** Deep link to an order in the admin. The admin router also accepts the older `#order=<id>`. */
@@ -288,6 +294,6 @@ module.exports = {
   STATUSES, STATUS_LABELS, TIMELINE_TEXT, TRANSITIONS, MANUAL_TARGETS, canTransition, manualStatusError,
   formatOrderNumber, nextOrderNumber, normalizeOrderNumber, FIRST_NUMBER,
   REFUND_REASONS, paidCents, refundedCents, refundableCents, checkRefund, statusAfterRefund, mergeRefunds,
-  CARRIERS, trackingUrl, publicOrderView, publicItem, emailOrder, emailItems, firstName, adminOrderUrl,
+  CARRIERS, trackingUrl, publicOrderView, publicItem, paperMail, emailOrder, emailItems, firstName, adminOrderUrl,
   TRACKING_LABELS, publicEvents,
 };
