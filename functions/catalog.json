@@ -95077,6 +95077,2206 @@
     "title": "أحبك يا أمي",
     "lang": "ar"
    },
+   "card/kid-balloon-cake": {
+    "type": "card",
+    "title": "It’s party time!",
+    "lang": "en"
+   },
+   "card/kid-balloon-cake-pt": {
+    "type": "card",
+    "title": "É dia de festa!",
+    "lang": "pt"
+   },
+   "card/kid-balloon-cake-es": {
+    "type": "card",
+    "title": "¡Es día de fiesta!",
+    "lang": "es"
+   },
+   "card/kid-balloon-cake-fr": {
+    "type": "card",
+    "title": "C’est la fête !",
+    "lang": "fr"
+   },
+   "card/kid-balloon-cake-fil": {
+    "type": "card",
+    "title": "Oras na ng kasiyahan!",
+    "lang": "fil"
+   },
+   "card/kid-balloon-cake-vi": {
+    "type": "card",
+    "title": "Đến giờ tiệc rồi!",
+    "lang": "vi"
+   },
+   "card/kid-balloon-cake-zh": {
+    "type": "card",
+    "title": "派对时间到！",
+    "lang": "zh"
+   },
+   "card/kid-balloon-cake-ko": {
+    "type": "card",
+    "title": "파티 시간이에요!",
+    "lang": "ko"
+   },
+   "card/kid-balloon-cake-ru": {
+    "type": "card",
+    "title": "Время праздника!",
+    "lang": "ru"
+   },
+   "card/kid-balloon-cake-ar": {
+    "type": "card",
+    "title": "حان وقت الحفلة!",
+    "lang": "ar"
+   },
+   "card/kid-garden-gift": {
+    "type": "card",
+    "title": "Happy Birthday",
+    "lang": "en"
+   },
+   "card/kid-garden-gift-pt": {
+    "type": "card",
+    "title": "Feliz aniversário",
+    "lang": "pt"
+   },
+   "card/kid-garden-gift-es": {
+    "type": "card",
+    "title": "Feliz cumpleaños",
+    "lang": "es"
+   },
+   "card/kid-garden-gift-fr": {
+    "type": "card",
+    "title": "Joyeux anniversaire",
+    "lang": "fr"
+   },
+   "card/kid-garden-gift-fil": {
+    "type": "card",
+    "title": "Maligayang kaarawan",
+    "lang": "fil"
+   },
+   "card/kid-garden-gift-vi": {
+    "type": "card",
+    "title": "Chúc mừng sinh nhật",
+    "lang": "vi"
+   },
+   "card/kid-garden-gift-zh": {
+    "type": "card",
+    "title": "生日快乐",
+    "lang": "zh"
+   },
+   "card/kid-garden-gift-ko": {
+    "type": "card",
+    "title": "생일 축하해요",
+    "lang": "ko"
+   },
+   "card/kid-garden-gift-ru": {
+    "type": "card",
+    "title": "С днём рождения",
+    "lang": "ru"
+   },
+   "card/kid-garden-gift-ar": {
+    "type": "card",
+    "title": "عيد ميلاد سعيد",
+    "lang": "ar"
+   },
+   "card/kid-party-table": {
+    "type": "card",
+    "title": "Happy Birthday",
+    "lang": "en"
+   },
+   "card/kid-party-table-pt": {
+    "type": "card",
+    "title": "Feliz aniversário",
+    "lang": "pt"
+   },
+   "card/kid-party-table-es": {
+    "type": "card",
+    "title": "Feliz cumpleaños",
+    "lang": "es"
+   },
+   "card/kid-party-table-fr": {
+    "type": "card",
+    "title": "Joyeux anniversaire",
+    "lang": "fr"
+   },
+   "card/kid-party-table-fil": {
+    "type": "card",
+    "title": "Maligayang kaarawan",
+    "lang": "fil"
+   },
+   "card/kid-party-table-vi": {
+    "type": "card",
+    "title": "Chúc mừng sinh nhật",
+    "lang": "vi"
+   },
+   "card/kid-party-table-zh": {
+    "type": "card",
+    "title": "生日快乐",
+    "lang": "zh"
+   },
+   "card/kid-party-table-ko": {
+    "type": "card",
+    "title": "생일 축하해요",
+    "lang": "ko"
+   },
+   "card/kid-party-table-ru": {
+    "type": "card",
+    "title": "С днём рождения",
+    "lang": "ru"
+   },
+   "card/kid-party-table-ar": {
+    "type": "card",
+    "title": "عيد ميلاد سعيد",
+    "lang": "ar"
+   },
+   "card/kid-wildflowers": {
+    "type": "card",
+    "title": "Make a wish",
+    "lang": "en"
+   },
+   "card/kid-wildflowers-pt": {
+    "type": "card",
+    "title": "Faça um pedido",
+    "lang": "pt"
+   },
+   "card/kid-wildflowers-es": {
+    "type": "card",
+    "title": "Pide un deseo",
+    "lang": "es"
+   },
+   "card/kid-wildflowers-fr": {
+    "type": "card",
+    "title": "Fais un vœu",
+    "lang": "fr"
+   },
+   "card/kid-wildflowers-fil": {
+    "type": "card",
+    "title": "Humiling ka",
+    "lang": "fil"
+   },
+   "card/kid-wildflowers-vi": {
+    "type": "card",
+    "title": "Ước một điều nhé",
+    "lang": "vi"
+   },
+   "card/kid-wildflowers-zh": {
+    "type": "card",
+    "title": "许个愿吧",
+    "lang": "zh"
+   },
+   "card/kid-wildflowers-ko": {
+    "type": "card",
+    "title": "소원을 빌어요",
+    "lang": "ko"
+   },
+   "card/kid-wildflowers-ru": {
+    "type": "card",
+    "title": "Загадай желание",
+    "lang": "ru"
+   },
+   "card/kid-wildflowers-ar": {
+    "type": "card",
+    "title": "تمنَّ أمنية",
+    "lang": "ar"
+   },
+   "card/kid-party-hat": {
+    "type": "card",
+    "title": "It’s party time!",
+    "lang": "en"
+   },
+   "card/kid-party-hat-pt": {
+    "type": "card",
+    "title": "É dia de festa!",
+    "lang": "pt"
+   },
+   "card/kid-party-hat-es": {
+    "type": "card",
+    "title": "¡Es día de fiesta!",
+    "lang": "es"
+   },
+   "card/kid-party-hat-fr": {
+    "type": "card",
+    "title": "C’est la fête !",
+    "lang": "fr"
+   },
+   "card/kid-party-hat-fil": {
+    "type": "card",
+    "title": "Oras na ng kasiyahan!",
+    "lang": "fil"
+   },
+   "card/kid-party-hat-vi": {
+    "type": "card",
+    "title": "Đến giờ tiệc rồi!",
+    "lang": "vi"
+   },
+   "card/kid-party-hat-zh": {
+    "type": "card",
+    "title": "派对时间到！",
+    "lang": "zh"
+   },
+   "card/kid-party-hat-ko": {
+    "type": "card",
+    "title": "파티 시간이에요!",
+    "lang": "ko"
+   },
+   "card/kid-party-hat-ru": {
+    "type": "card",
+    "title": "Время праздника!",
+    "lang": "ru"
+   },
+   "card/kid-party-hat-ar": {
+    "type": "card",
+    "title": "حان وقت الحفلة!",
+    "lang": "ar"
+   },
+   "card/kid-little-drum": {
+    "type": "card",
+    "title": "Hooray, it’s your birthday!",
+    "lang": "en"
+   },
+   "card/kid-little-drum-pt": {
+    "type": "card",
+    "title": "Oba, é o seu aniversário!",
+    "lang": "pt"
+   },
+   "card/kid-little-drum-es": {
+    "type": "card",
+    "title": "¡Viva, es tu cumpleaños!",
+    "lang": "es"
+   },
+   "card/kid-little-drum-fr": {
+    "type": "card",
+    "title": "Hourra, c’est ton anniversaire !",
+    "lang": "fr"
+   },
+   "card/kid-little-drum-fil": {
+    "type": "card",
+    "title": "Yehey, kaarawan mo!",
+    "lang": "fil"
+   },
+   "card/kid-little-drum-vi": {
+    "type": "card",
+    "title": "Hoan hô, sinh nhật bạn!",
+    "lang": "vi"
+   },
+   "card/kid-little-drum-zh": {
+    "type": "card",
+    "title": "耶，你的生日到啦！",
+    "lang": "zh"
+   },
+   "card/kid-little-drum-ko": {
+    "type": "card",
+    "title": "야호, 생일이다!",
+    "lang": "ko"
+   },
+   "card/kid-little-drum-ru": {
+    "type": "card",
+    "title": "Ура, у тебя день рождения!",
+    "lang": "ru"
+   },
+   "card/kid-little-drum-ar": {
+    "type": "card",
+    "title": "مرحى، إنه عيد ميلادك!",
+    "lang": "ar"
+   },
+   "card/kid-fox-gift": {
+    "type": "card",
+    "title": "Happy Birthday",
+    "lang": "en"
+   },
+   "card/kid-fox-gift-pt": {
+    "type": "card",
+    "title": "Feliz aniversário",
+    "lang": "pt"
+   },
+   "card/kid-fox-gift-es": {
+    "type": "card",
+    "title": "Feliz cumpleaños",
+    "lang": "es"
+   },
+   "card/kid-fox-gift-fr": {
+    "type": "card",
+    "title": "Joyeux anniversaire",
+    "lang": "fr"
+   },
+   "card/kid-fox-gift-fil": {
+    "type": "card",
+    "title": "Maligayang kaarawan",
+    "lang": "fil"
+   },
+   "card/kid-fox-gift-vi": {
+    "type": "card",
+    "title": "Chúc mừng sinh nhật",
+    "lang": "vi"
+   },
+   "card/kid-fox-gift-zh": {
+    "type": "card",
+    "title": "生日快乐",
+    "lang": "zh"
+   },
+   "card/kid-fox-gift-ko": {
+    "type": "card",
+    "title": "생일 축하해요",
+    "lang": "ko"
+   },
+   "card/kid-fox-gift-ru": {
+    "type": "card",
+    "title": "С днём рождения",
+    "lang": "ru"
+   },
+   "card/kid-fox-gift-ar": {
+    "type": "card",
+    "title": "عيد ميلاد سعيد",
+    "lang": "ar"
+   },
+   "card/son-building-blocks": {
+    "type": "card",
+    "title": "Happy Birthday, son",
+    "lang": "en"
+   },
+   "card/son-building-blocks-pt": {
+    "type": "card",
+    "title": "Feliz aniversário, filho",
+    "lang": "pt"
+   },
+   "card/son-building-blocks-es": {
+    "type": "card",
+    "title": "Feliz cumpleaños, hijo",
+    "lang": "es"
+   },
+   "card/son-building-blocks-fr": {
+    "type": "card",
+    "title": "Joyeux anniversaire, mon fils",
+    "lang": "fr"
+   },
+   "card/son-building-blocks-fil": {
+    "type": "card",
+    "title": "Maligayang kaarawan, anak",
+    "lang": "fil"
+   },
+   "card/son-building-blocks-vi": {
+    "type": "card",
+    "title": "Chúc mừng sinh nhật con trai",
+    "lang": "vi"
+   },
+   "card/son-building-blocks-zh": {
+    "type": "card",
+    "title": "儿子，生日快乐",
+    "lang": "zh"
+   },
+   "card/son-building-blocks-ko": {
+    "type": "card",
+    "title": "사랑하는 아들, 생일 축하해",
+    "lang": "ko"
+   },
+   "card/son-building-blocks-ru": {
+    "type": "card",
+    "title": "С днём рождения, сынок",
+    "lang": "ru"
+   },
+   "card/son-building-blocks-ar": {
+    "type": "card",
+    "title": "عيد ميلاد سعيد يا بني",
+    "lang": "ar"
+   },
+   "card/son-paper-boat": {
+    "type": "card",
+    "title": "So proud of you",
+    "lang": "en"
+   },
+   "card/son-paper-boat-pt": {
+    "type": "card",
+    "title": "Que orgulho de você",
+    "lang": "pt"
+   },
+   "card/son-paper-boat-es": {
+    "type": "card",
+    "title": "Qué orgullo me das",
+    "lang": "es"
+   },
+   "card/son-paper-boat-fr": {
+    "type": "card",
+    "title": "Si fiers de toi",
+    "lang": "fr"
+   },
+   "card/son-paper-boat-fil": {
+    "type": "card",
+    "title": "Ipinagmamalaki kita",
+    "lang": "fil"
+   },
+   "card/son-paper-boat-vi": {
+    "type": "card",
+    "title": "Thật tự hào về con",
+    "lang": "vi"
+   },
+   "card/son-paper-boat-zh": {
+    "type": "card",
+    "title": "为你骄傲",
+    "lang": "zh"
+   },
+   "card/son-paper-boat-ko": {
+    "type": "card",
+    "title": "네가 자랑스러워",
+    "lang": "ko"
+   },
+   "card/son-paper-boat-ru": {
+    "type": "card",
+    "title": "Горжусь тобой",
+    "lang": "ru"
+   },
+   "card/son-paper-boat-ar": {
+    "type": "card",
+    "title": "فخورون بك",
+    "lang": "ar"
+   },
+   "card/son-train-balloons": {
+    "type": "card",
+    "title": "Happy Birthday, son",
+    "lang": "en"
+   },
+   "card/son-train-balloons-pt": {
+    "type": "card",
+    "title": "Feliz aniversário, filho",
+    "lang": "pt"
+   },
+   "card/son-train-balloons-es": {
+    "type": "card",
+    "title": "Feliz cumpleaños, hijo",
+    "lang": "es"
+   },
+   "card/son-train-balloons-fr": {
+    "type": "card",
+    "title": "Joyeux anniversaire, mon fils",
+    "lang": "fr"
+   },
+   "card/son-train-balloons-fil": {
+    "type": "card",
+    "title": "Maligayang kaarawan, anak",
+    "lang": "fil"
+   },
+   "card/son-train-balloons-vi": {
+    "type": "card",
+    "title": "Chúc mừng sinh nhật con trai",
+    "lang": "vi"
+   },
+   "card/son-train-balloons-zh": {
+    "type": "card",
+    "title": "儿子，生日快乐",
+    "lang": "zh"
+   },
+   "card/son-train-balloons-ko": {
+    "type": "card",
+    "title": "사랑하는 아들, 생일 축하해",
+    "lang": "ko"
+   },
+   "card/son-train-balloons-ru": {
+    "type": "card",
+    "title": "С днём рождения, сынок",
+    "lang": "ru"
+   },
+   "card/son-train-balloons-ar": {
+    "type": "card",
+    "title": "عيد ميلاد سعيد يا بني",
+    "lang": "ar"
+   },
+   "card/son-wooden-plane": {
+    "type": "card",
+    "title": "Happy Birthday, son",
+    "lang": "en"
+   },
+   "card/son-wooden-plane-pt": {
+    "type": "card",
+    "title": "Feliz aniversário, filho",
+    "lang": "pt"
+   },
+   "card/son-wooden-plane-es": {
+    "type": "card",
+    "title": "Feliz cumpleaños, hijo",
+    "lang": "es"
+   },
+   "card/son-wooden-plane-fr": {
+    "type": "card",
+    "title": "Joyeux anniversaire, mon fils",
+    "lang": "fr"
+   },
+   "card/son-wooden-plane-fil": {
+    "type": "card",
+    "title": "Maligayang kaarawan, anak",
+    "lang": "fil"
+   },
+   "card/son-wooden-plane-vi": {
+    "type": "card",
+    "title": "Chúc mừng sinh nhật con trai",
+    "lang": "vi"
+   },
+   "card/son-wooden-plane-zh": {
+    "type": "card",
+    "title": "儿子，生日快乐",
+    "lang": "zh"
+   },
+   "card/son-wooden-plane-ko": {
+    "type": "card",
+    "title": "사랑하는 아들, 생일 축하해",
+    "lang": "ko"
+   },
+   "card/son-wooden-plane-ru": {
+    "type": "card",
+    "title": "С днём рождения, сынок",
+    "lang": "ru"
+   },
+   "card/son-wooden-plane-ar": {
+    "type": "card",
+    "title": "عيد ميلاد سعيد يا بني",
+    "lang": "ar"
+   },
+   "card/son-kite": {
+    "type": "card",
+    "title": "So proud of you",
+    "lang": "en"
+   },
+   "card/son-kite-pt": {
+    "type": "card",
+    "title": "Que orgulho de você",
+    "lang": "pt"
+   },
+   "card/son-kite-es": {
+    "type": "card",
+    "title": "Qué orgullo me das",
+    "lang": "es"
+   },
+   "card/son-kite-fr": {
+    "type": "card",
+    "title": "Si fiers de toi",
+    "lang": "fr"
+   },
+   "card/son-kite-fil": {
+    "type": "card",
+    "title": "Ipinagmamalaki kita",
+    "lang": "fil"
+   },
+   "card/son-kite-vi": {
+    "type": "card",
+    "title": "Thật tự hào về con",
+    "lang": "vi"
+   },
+   "card/son-kite-zh": {
+    "type": "card",
+    "title": "为你骄傲",
+    "lang": "zh"
+   },
+   "card/son-kite-ko": {
+    "type": "card",
+    "title": "네가 자랑스러워",
+    "lang": "ko"
+   },
+   "card/son-kite-ru": {
+    "type": "card",
+    "title": "Горжусь тобой",
+    "lang": "ru"
+   },
+   "card/son-kite-ar": {
+    "type": "card",
+    "title": "فخورون بك",
+    "lang": "ar"
+   },
+   "card/son-blue-drum": {
+    "type": "card",
+    "title": "Happy Birthday, son",
+    "lang": "en"
+   },
+   "card/son-blue-drum-pt": {
+    "type": "card",
+    "title": "Feliz aniversário, filho",
+    "lang": "pt"
+   },
+   "card/son-blue-drum-es": {
+    "type": "card",
+    "title": "Feliz cumpleaños, hijo",
+    "lang": "es"
+   },
+   "card/son-blue-drum-fr": {
+    "type": "card",
+    "title": "Joyeux anniversaire, mon fils",
+    "lang": "fr"
+   },
+   "card/son-blue-drum-fil": {
+    "type": "card",
+    "title": "Maligayang kaarawan, anak",
+    "lang": "fil"
+   },
+   "card/son-blue-drum-vi": {
+    "type": "card",
+    "title": "Chúc mừng sinh nhật con trai",
+    "lang": "vi"
+   },
+   "card/son-blue-drum-zh": {
+    "type": "card",
+    "title": "儿子，生日快乐",
+    "lang": "zh"
+   },
+   "card/son-blue-drum-ko": {
+    "type": "card",
+    "title": "사랑하는 아들, 생일 축하해",
+    "lang": "ko"
+   },
+   "card/son-blue-drum-ru": {
+    "type": "card",
+    "title": "С днём рождения, сынок",
+    "lang": "ru"
+   },
+   "card/son-blue-drum-ar": {
+    "type": "card",
+    "title": "عيد ميلاد سعيد يا بني",
+    "lang": "ar"
+   },
+   "card/son-teddy-bear": {
+    "type": "card",
+    "title": "So proud of you",
+    "lang": "en"
+   },
+   "card/son-teddy-bear-pt": {
+    "type": "card",
+    "title": "Que orgulho de você",
+    "lang": "pt"
+   },
+   "card/son-teddy-bear-es": {
+    "type": "card",
+    "title": "Qué orgullo me das",
+    "lang": "es"
+   },
+   "card/son-teddy-bear-fr": {
+    "type": "card",
+    "title": "Si fiers de toi",
+    "lang": "fr"
+   },
+   "card/son-teddy-bear-fil": {
+    "type": "card",
+    "title": "Ipinagmamalaki kita",
+    "lang": "fil"
+   },
+   "card/son-teddy-bear-vi": {
+    "type": "card",
+    "title": "Thật tự hào về con",
+    "lang": "vi"
+   },
+   "card/son-teddy-bear-zh": {
+    "type": "card",
+    "title": "为你骄傲",
+    "lang": "zh"
+   },
+   "card/son-teddy-bear-ko": {
+    "type": "card",
+    "title": "네가 자랑스러워",
+    "lang": "ko"
+   },
+   "card/son-teddy-bear-ru": {
+    "type": "card",
+    "title": "Горжусь тобой",
+    "lang": "ru"
+   },
+   "card/son-teddy-bear-ar": {
+    "type": "card",
+    "title": "فخورون بك",
+    "lang": "ar"
+   },
+   "card/daughter-peony-cake": {
+    "type": "card",
+    "title": "Happy Birthday, daughter",
+    "lang": "en"
+   },
+   "card/daughter-peony-cake-pt": {
+    "type": "card",
+    "title": "Feliz aniversário, filha",
+    "lang": "pt"
+   },
+   "card/daughter-peony-cake-es": {
+    "type": "card",
+    "title": "Feliz cumpleaños, hija",
+    "lang": "es"
+   },
+   "card/daughter-peony-cake-fr": {
+    "type": "card",
+    "title": "Joyeux anniversaire, ma fille",
+    "lang": "fr"
+   },
+   "card/daughter-peony-cake-fil": {
+    "type": "card",
+    "title": "Maligayang kaarawan, anak",
+    "lang": "fil"
+   },
+   "card/daughter-peony-cake-vi": {
+    "type": "card",
+    "title": "Chúc mừng sinh nhật con gái",
+    "lang": "vi"
+   },
+   "card/daughter-peony-cake-zh": {
+    "type": "card",
+    "title": "女儿，生日快乐",
+    "lang": "zh"
+   },
+   "card/daughter-peony-cake-ko": {
+    "type": "card",
+    "title": "사랑하는 딸, 생일 축하해",
+    "lang": "ko"
+   },
+   "card/daughter-peony-cake-ru": {
+    "type": "card",
+    "title": "С днём рождения, доченька",
+    "lang": "ru"
+   },
+   "card/daughter-peony-cake-ar": {
+    "type": "card",
+    "title": "عيد ميلاد سعيد يا ابنتي",
+    "lang": "ar"
+   },
+   "card/daughter-crown": {
+    "type": "card",
+    "title": "Happy Birthday, daughter",
+    "lang": "en"
+   },
+   "card/daughter-crown-pt": {
+    "type": "card",
+    "title": "Feliz aniversário, filha",
+    "lang": "pt"
+   },
+   "card/daughter-crown-es": {
+    "type": "card",
+    "title": "Feliz cumpleaños, hija",
+    "lang": "es"
+   },
+   "card/daughter-crown-fr": {
+    "type": "card",
+    "title": "Joyeux anniversaire, ma fille",
+    "lang": "fr"
+   },
+   "card/daughter-crown-fil": {
+    "type": "card",
+    "title": "Maligayang kaarawan, anak",
+    "lang": "fil"
+   },
+   "card/daughter-crown-vi": {
+    "type": "card",
+    "title": "Chúc mừng sinh nhật con gái",
+    "lang": "vi"
+   },
+   "card/daughter-crown-zh": {
+    "type": "card",
+    "title": "女儿，生日快乐",
+    "lang": "zh"
+   },
+   "card/daughter-crown-ko": {
+    "type": "card",
+    "title": "사랑하는 딸, 생일 축하해",
+    "lang": "ko"
+   },
+   "card/daughter-crown-ru": {
+    "type": "card",
+    "title": "С днём рождения, доченька",
+    "lang": "ru"
+   },
+   "card/daughter-crown-ar": {
+    "type": "card",
+    "title": "عيد ميلاد سعيد يا ابنتي",
+    "lang": "ar"
+   },
+   "card/daughter-tea-party": {
+    "type": "card",
+    "title": "Happy Birthday, daughter",
+    "lang": "en"
+   },
+   "card/daughter-tea-party-pt": {
+    "type": "card",
+    "title": "Feliz aniversário, filha",
+    "lang": "pt"
+   },
+   "card/daughter-tea-party-es": {
+    "type": "card",
+    "title": "Feliz cumpleaños, hija",
+    "lang": "es"
+   },
+   "card/daughter-tea-party-fr": {
+    "type": "card",
+    "title": "Joyeux anniversaire, ma fille",
+    "lang": "fr"
+   },
+   "card/daughter-tea-party-fil": {
+    "type": "card",
+    "title": "Maligayang kaarawan, anak",
+    "lang": "fil"
+   },
+   "card/daughter-tea-party-vi": {
+    "type": "card",
+    "title": "Chúc mừng sinh nhật con gái",
+    "lang": "vi"
+   },
+   "card/daughter-tea-party-zh": {
+    "type": "card",
+    "title": "女儿，生日快乐",
+    "lang": "zh"
+   },
+   "card/daughter-tea-party-ko": {
+    "type": "card",
+    "title": "사랑하는 딸, 생일 축하해",
+    "lang": "ko"
+   },
+   "card/daughter-tea-party-ru": {
+    "type": "card",
+    "title": "С днём рождения, доченька",
+    "lang": "ru"
+   },
+   "card/daughter-tea-party-ar": {
+    "type": "card",
+    "title": "عيد ميلاد سعيد يا ابنتي",
+    "lang": "ar"
+   },
+   "card/daughter-roses": {
+    "type": "card",
+    "title": "So proud of you",
+    "lang": "en"
+   },
+   "card/daughter-roses-pt": {
+    "type": "card",
+    "title": "Que orgulho de você",
+    "lang": "pt"
+   },
+   "card/daughter-roses-es": {
+    "type": "card",
+    "title": "Qué orgullo me das",
+    "lang": "es"
+   },
+   "card/daughter-roses-fr": {
+    "type": "card",
+    "title": "Si fiers de toi",
+    "lang": "fr"
+   },
+   "card/daughter-roses-fil": {
+    "type": "card",
+    "title": "Ipinagmamalaki kita",
+    "lang": "fil"
+   },
+   "card/daughter-roses-vi": {
+    "type": "card",
+    "title": "Thật tự hào về con",
+    "lang": "vi"
+   },
+   "card/daughter-roses-zh": {
+    "type": "card",
+    "title": "为你骄傲",
+    "lang": "zh"
+   },
+   "card/daughter-roses-ko": {
+    "type": "card",
+    "title": "네가 자랑스러워",
+    "lang": "ko"
+   },
+   "card/daughter-roses-ru": {
+    "type": "card",
+    "title": "Горжусь тобой",
+    "lang": "ru"
+   },
+   "card/daughter-roses-ar": {
+    "type": "card",
+    "title": "فخورون بك",
+    "lang": "ar"
+   },
+   "card/daughter-pink-gift": {
+    "type": "card",
+    "title": "So proud of you",
+    "lang": "en"
+   },
+   "card/daughter-pink-gift-pt": {
+    "type": "card",
+    "title": "Que orgulho de você",
+    "lang": "pt"
+   },
+   "card/daughter-pink-gift-es": {
+    "type": "card",
+    "title": "Qué orgullo me das",
+    "lang": "es"
+   },
+   "card/daughter-pink-gift-fr": {
+    "type": "card",
+    "title": "Si fiers de toi",
+    "lang": "fr"
+   },
+   "card/daughter-pink-gift-fil": {
+    "type": "card",
+    "title": "Ipinagmamalaki kita",
+    "lang": "fil"
+   },
+   "card/daughter-pink-gift-vi": {
+    "type": "card",
+    "title": "Thật tự hào về con",
+    "lang": "vi"
+   },
+   "card/daughter-pink-gift-zh": {
+    "type": "card",
+    "title": "为你骄傲",
+    "lang": "zh"
+   },
+   "card/daughter-pink-gift-ko": {
+    "type": "card",
+    "title": "네가 자랑스러워",
+    "lang": "ko"
+   },
+   "card/daughter-pink-gift-ru": {
+    "type": "card",
+    "title": "Горжусь тобой",
+    "lang": "ru"
+   },
+   "card/daughter-pink-gift-ar": {
+    "type": "card",
+    "title": "فخورون بك",
+    "lang": "ar"
+   },
+   "card/daughter-music-box": {
+    "type": "card",
+    "title": "Happy Birthday, daughter",
+    "lang": "en"
+   },
+   "card/daughter-music-box-pt": {
+    "type": "card",
+    "title": "Feliz aniversário, filha",
+    "lang": "pt"
+   },
+   "card/daughter-music-box-es": {
+    "type": "card",
+    "title": "Feliz cumpleaños, hija",
+    "lang": "es"
+   },
+   "card/daughter-music-box-fr": {
+    "type": "card",
+    "title": "Joyeux anniversaire, ma fille",
+    "lang": "fr"
+   },
+   "card/daughter-music-box-fil": {
+    "type": "card",
+    "title": "Maligayang kaarawan, anak",
+    "lang": "fil"
+   },
+   "card/daughter-music-box-vi": {
+    "type": "card",
+    "title": "Chúc mừng sinh nhật con gái",
+    "lang": "vi"
+   },
+   "card/daughter-music-box-zh": {
+    "type": "card",
+    "title": "女儿，生日快乐",
+    "lang": "zh"
+   },
+   "card/daughter-music-box-ko": {
+    "type": "card",
+    "title": "사랑하는 딸, 생일 축하해",
+    "lang": "ko"
+   },
+   "card/daughter-music-box-ru": {
+    "type": "card",
+    "title": "С днём рождения, доченька",
+    "lang": "ru"
+   },
+   "card/daughter-music-box-ar": {
+    "type": "card",
+    "title": "عيد ميلاد سعيد يا ابنتي",
+    "lang": "ar"
+   },
+   "card/daughter-bunny-bouquet": {
+    "type": "card",
+    "title": "So proud of you",
+    "lang": "en"
+   },
+   "card/daughter-bunny-bouquet-pt": {
+    "type": "card",
+    "title": "Que orgulho de você",
+    "lang": "pt"
+   },
+   "card/daughter-bunny-bouquet-es": {
+    "type": "card",
+    "title": "Qué orgullo me das",
+    "lang": "es"
+   },
+   "card/daughter-bunny-bouquet-fr": {
+    "type": "card",
+    "title": "Si fiers de toi",
+    "lang": "fr"
+   },
+   "card/daughter-bunny-bouquet-fil": {
+    "type": "card",
+    "title": "Ipinagmamalaki kita",
+    "lang": "fil"
+   },
+   "card/daughter-bunny-bouquet-vi": {
+    "type": "card",
+    "title": "Thật tự hào về con",
+    "lang": "vi"
+   },
+   "card/daughter-bunny-bouquet-zh": {
+    "type": "card",
+    "title": "为你骄傲",
+    "lang": "zh"
+   },
+   "card/daughter-bunny-bouquet-ko": {
+    "type": "card",
+    "title": "네가 자랑스러워",
+    "lang": "ko"
+   },
+   "card/daughter-bunny-bouquet-ru": {
+    "type": "card",
+    "title": "Горжусь тобой",
+    "lang": "ru"
+   },
+   "card/daughter-bunny-bouquet-ar": {
+    "type": "card",
+    "title": "فخورون بك",
+    "lang": "ar"
+   },
+   "card/sibling-crowns": {
+    "type": "card",
+    "title": "My first best friend",
+    "lang": "en"
+   },
+   "card/sibling-crowns-pt": {
+    "type": "card",
+    "title": "Minha primeira amizade",
+    "lang": "pt"
+   },
+   "card/sibling-crowns-es": {
+    "type": "card",
+    "title": "Mi primera gran amistad",
+    "lang": "es"
+   },
+   "card/sibling-crowns-fr": {
+    "type": "card",
+    "title": "Ma toute première amitié",
+    "lang": "fr"
+   },
+   "card/sibling-crowns-fil": {
+    "type": "card",
+    "title": "Una kong matalik na kaibigan",
+    "lang": "fil"
+   },
+   "card/sibling-crowns-vi": {
+    "type": "card",
+    "title": "Người bạn thân đầu tiên của mình",
+    "lang": "vi"
+   },
+   "card/sibling-crowns-zh": {
+    "type": "card",
+    "title": "我最初的好朋友",
+    "lang": "zh"
+   },
+   "card/sibling-crowns-ko": {
+    "type": "card",
+    "title": "나의 첫 번째 단짝",
+    "lang": "ko"
+   },
+   "card/sibling-crowns-ru": {
+    "type": "card",
+    "title": "Мой самый первый друг",
+    "lang": "ru"
+   },
+   "card/sibling-crowns-ar": {
+    "type": "card",
+    "title": "أول صديق لي",
+    "lang": "ar"
+   },
+   "card/sibling-birds": {
+    "type": "card",
+    "title": "My first best friend",
+    "lang": "en"
+   },
+   "card/sibling-birds-pt": {
+    "type": "card",
+    "title": "Minha primeira amizade",
+    "lang": "pt"
+   },
+   "card/sibling-birds-es": {
+    "type": "card",
+    "title": "Mi primera gran amistad",
+    "lang": "es"
+   },
+   "card/sibling-birds-fr": {
+    "type": "card",
+    "title": "Ma toute première amitié",
+    "lang": "fr"
+   },
+   "card/sibling-birds-fil": {
+    "type": "card",
+    "title": "Una kong matalik na kaibigan",
+    "lang": "fil"
+   },
+   "card/sibling-birds-vi": {
+    "type": "card",
+    "title": "Người bạn thân đầu tiên của mình",
+    "lang": "vi"
+   },
+   "card/sibling-birds-zh": {
+    "type": "card",
+    "title": "我最初的好朋友",
+    "lang": "zh"
+   },
+   "card/sibling-birds-ko": {
+    "type": "card",
+    "title": "나의 첫 번째 단짝",
+    "lang": "ko"
+   },
+   "card/sibling-birds-ru": {
+    "type": "card",
+    "title": "Мой самый первый друг",
+    "lang": "ru"
+   },
+   "card/sibling-birds-ar": {
+    "type": "card",
+    "title": "أول صديق لي",
+    "lang": "ar"
+   },
+   "card/sibling-foxes": {
+    "type": "card",
+    "title": "Happy Birthday",
+    "lang": "en"
+   },
+   "card/sibling-foxes-pt": {
+    "type": "card",
+    "title": "Feliz aniversário",
+    "lang": "pt"
+   },
+   "card/sibling-foxes-es": {
+    "type": "card",
+    "title": "Feliz cumpleaños",
+    "lang": "es"
+   },
+   "card/sibling-foxes-fr": {
+    "type": "card",
+    "title": "Joyeux anniversaire",
+    "lang": "fr"
+   },
+   "card/sibling-foxes-fil": {
+    "type": "card",
+    "title": "Maligayang kaarawan",
+    "lang": "fil"
+   },
+   "card/sibling-foxes-vi": {
+    "type": "card",
+    "title": "Chúc mừng sinh nhật",
+    "lang": "vi"
+   },
+   "card/sibling-foxes-zh": {
+    "type": "card",
+    "title": "生日快乐",
+    "lang": "zh"
+   },
+   "card/sibling-foxes-ko": {
+    "type": "card",
+    "title": "생일 축하해요",
+    "lang": "ko"
+   },
+   "card/sibling-foxes-ru": {
+    "type": "card",
+    "title": "С днём рождения",
+    "lang": "ru"
+   },
+   "card/sibling-foxes-ar": {
+    "type": "card",
+    "title": "عيد ميلاد سعيد",
+    "lang": "ar"
+   },
+   "card/grandma-reading-cake": {
+    "type": "card",
+    "title": "Happy Birthday, Grandma",
+    "lang": "en"
+   },
+   "card/grandma-reading-cake-pt": {
+    "type": "card",
+    "title": "Feliz aniversário, vovó",
+    "lang": "pt"
+   },
+   "card/grandma-reading-cake-es": {
+    "type": "card",
+    "title": "Feliz cumpleaños, abuela",
+    "lang": "es"
+   },
+   "card/grandma-reading-cake-fr": {
+    "type": "card",
+    "title": "Joyeux anniversaire, mamie",
+    "lang": "fr"
+   },
+   "card/grandma-reading-cake-fil": {
+    "type": "card",
+    "title": "Maligayang kaarawan, Lola",
+    "lang": "fil"
+   },
+   "card/grandma-reading-cake-vi": {
+    "type": "card",
+    "title": "Chúc mừng sinh nhật bà",
+    "lang": "vi"
+   },
+   "card/grandma-reading-cake-zh": {
+    "type": "card",
+    "title": "奶奶，生日快乐",
+    "lang": "zh"
+   },
+   "card/grandma-reading-cake-ko": {
+    "type": "card",
+    "title": "할머니, 생신 축하드려요",
+    "lang": "ko"
+   },
+   "card/grandma-reading-cake-ru": {
+    "type": "card",
+    "title": "С днём рождения, бабушка",
+    "lang": "ru"
+   },
+   "card/grandma-reading-cake-ar": {
+    "type": "card",
+    "title": "عيد ميلاد سعيد يا جدتي",
+    "lang": "ar"
+   },
+   "card/grandma-rocking-chair": {
+    "type": "card",
+    "title": "The best grandma in the world",
+    "lang": "en"
+   },
+   "card/grandma-rocking-chair-pt": {
+    "type": "card",
+    "title": "A melhor vó do mundo",
+    "lang": "pt"
+   },
+   "card/grandma-rocking-chair-es": {
+    "type": "card",
+    "title": "La mejor abuela del mundo",
+    "lang": "es"
+   },
+   "card/grandma-rocking-chair-fr": {
+    "type": "card",
+    "title": "La meilleure mamie du monde",
+    "lang": "fr"
+   },
+   "card/grandma-rocking-chair-fil": {
+    "type": "card",
+    "title": "Pinakamagaling na lola sa mundo",
+    "lang": "fil"
+   },
+   "card/grandma-rocking-chair-vi": {
+    "type": "card",
+    "title": "Người bà tuyệt vời nhất",
+    "lang": "vi"
+   },
+   "card/grandma-rocking-chair-zh": {
+    "type": "card",
+    "title": "世界上最好的奶奶",
+    "lang": "zh"
+   },
+   "card/grandma-rocking-chair-ko": {
+    "type": "card",
+    "title": "세상에서 가장 좋은 할머니",
+    "lang": "ko"
+   },
+   "card/grandma-rocking-chair-ru": {
+    "type": "card",
+    "title": "Лучшая бабушка на свете",
+    "lang": "ru"
+   },
+   "card/grandma-rocking-chair-ar": {
+    "type": "card",
+    "title": "أفضل جدة في العالم",
+    "lang": "ar"
+   },
+   "card/grandma-tea-table": {
+    "type": "card",
+    "title": "Happy Birthday, Grandma",
+    "lang": "en"
+   },
+   "card/grandma-tea-table-pt": {
+    "type": "card",
+    "title": "Feliz aniversário, vovó",
+    "lang": "pt"
+   },
+   "card/grandma-tea-table-es": {
+    "type": "card",
+    "title": "Feliz cumpleaños, abuela",
+    "lang": "es"
+   },
+   "card/grandma-tea-table-fr": {
+    "type": "card",
+    "title": "Joyeux anniversaire, mamie",
+    "lang": "fr"
+   },
+   "card/grandma-tea-table-fil": {
+    "type": "card",
+    "title": "Maligayang kaarawan, Lola",
+    "lang": "fil"
+   },
+   "card/grandma-tea-table-vi": {
+    "type": "card",
+    "title": "Chúc mừng sinh nhật bà",
+    "lang": "vi"
+   },
+   "card/grandma-tea-table-zh": {
+    "type": "card",
+    "title": "奶奶，生日快乐",
+    "lang": "zh"
+   },
+   "card/grandma-tea-table-ko": {
+    "type": "card",
+    "title": "할머니, 생신 축하드려요",
+    "lang": "ko"
+   },
+   "card/grandma-tea-table-ru": {
+    "type": "card",
+    "title": "С днём рождения, бабушка",
+    "lang": "ru"
+   },
+   "card/grandma-tea-table-ar": {
+    "type": "card",
+    "title": "عيد ميلاد سعيد يا جدتي",
+    "lang": "ar"
+   },
+   "card/grandma-rose-watch": {
+    "type": "card",
+    "title": "Happy Birthday, Grandma",
+    "lang": "en"
+   },
+   "card/grandma-rose-watch-pt": {
+    "type": "card",
+    "title": "Feliz aniversário, vovó",
+    "lang": "pt"
+   },
+   "card/grandma-rose-watch-es": {
+    "type": "card",
+    "title": "Feliz cumpleaños, abuela",
+    "lang": "es"
+   },
+   "card/grandma-rose-watch-fr": {
+    "type": "card",
+    "title": "Joyeux anniversaire, mamie",
+    "lang": "fr"
+   },
+   "card/grandma-rose-watch-fil": {
+    "type": "card",
+    "title": "Maligayang kaarawan, Lola",
+    "lang": "fil"
+   },
+   "card/grandma-rose-watch-vi": {
+    "type": "card",
+    "title": "Chúc mừng sinh nhật bà",
+    "lang": "vi"
+   },
+   "card/grandma-rose-watch-zh": {
+    "type": "card",
+    "title": "奶奶，生日快乐",
+    "lang": "zh"
+   },
+   "card/grandma-rose-watch-ko": {
+    "type": "card",
+    "title": "할머니, 생신 축하드려요",
+    "lang": "ko"
+   },
+   "card/grandma-rose-watch-ru": {
+    "type": "card",
+    "title": "С днём рождения, бабушка",
+    "lang": "ru"
+   },
+   "card/grandma-rose-watch-ar": {
+    "type": "card",
+    "title": "عيد ميلاد سعيد يا جدتي",
+    "lang": "ar"
+   },
+   "card/grandma-shawl": {
+    "type": "card",
+    "title": "The best grandma in the world",
+    "lang": "en"
+   },
+   "card/grandma-shawl-pt": {
+    "type": "card",
+    "title": "A melhor vó do mundo",
+    "lang": "pt"
+   },
+   "card/grandma-shawl-es": {
+    "type": "card",
+    "title": "La mejor abuela del mundo",
+    "lang": "es"
+   },
+   "card/grandma-shawl-fr": {
+    "type": "card",
+    "title": "La meilleure mamie du monde",
+    "lang": "fr"
+   },
+   "card/grandma-shawl-fil": {
+    "type": "card",
+    "title": "Pinakamagaling na lola sa mundo",
+    "lang": "fil"
+   },
+   "card/grandma-shawl-vi": {
+    "type": "card",
+    "title": "Người bà tuyệt vời nhất",
+    "lang": "vi"
+   },
+   "card/grandma-shawl-zh": {
+    "type": "card",
+    "title": "世界上最好的奶奶",
+    "lang": "zh"
+   },
+   "card/grandma-shawl-ko": {
+    "type": "card",
+    "title": "세상에서 가장 좋은 할머니",
+    "lang": "ko"
+   },
+   "card/grandma-shawl-ru": {
+    "type": "card",
+    "title": "Лучшая бабушка на свете",
+    "lang": "ru"
+   },
+   "card/grandma-shawl-ar": {
+    "type": "card",
+    "title": "أفضل جدة في العالم",
+    "lang": "ar"
+   },
+   "card/grandma-recipe-book": {
+    "type": "card",
+    "title": "The best grandma in the world",
+    "lang": "en"
+   },
+   "card/grandma-recipe-book-pt": {
+    "type": "card",
+    "title": "A melhor vó do mundo",
+    "lang": "pt"
+   },
+   "card/grandma-recipe-book-es": {
+    "type": "card",
+    "title": "La mejor abuela del mundo",
+    "lang": "es"
+   },
+   "card/grandma-recipe-book-fr": {
+    "type": "card",
+    "title": "La meilleure mamie du monde",
+    "lang": "fr"
+   },
+   "card/grandma-recipe-book-fil": {
+    "type": "card",
+    "title": "Pinakamagaling na lola sa mundo",
+    "lang": "fil"
+   },
+   "card/grandma-recipe-book-vi": {
+    "type": "card",
+    "title": "Người bà tuyệt vời nhất",
+    "lang": "vi"
+   },
+   "card/grandma-recipe-book-zh": {
+    "type": "card",
+    "title": "世界上最好的奶奶",
+    "lang": "zh"
+   },
+   "card/grandma-recipe-book-ko": {
+    "type": "card",
+    "title": "세상에서 가장 좋은 할머니",
+    "lang": "ko"
+   },
+   "card/grandma-recipe-book-ru": {
+    "type": "card",
+    "title": "Лучшая бабушка на свете",
+    "lang": "ru"
+   },
+   "card/grandma-recipe-book-ar": {
+    "type": "card",
+    "title": "أفضل جدة في العالم",
+    "lang": "ar"
+   },
+   "card/grandma-tortoise": {
+    "type": "card",
+    "title": "Happy Birthday, Grandma",
+    "lang": "en"
+   },
+   "card/grandma-tortoise-pt": {
+    "type": "card",
+    "title": "Feliz aniversário, vovó",
+    "lang": "pt"
+   },
+   "card/grandma-tortoise-es": {
+    "type": "card",
+    "title": "Feliz cumpleaños, abuela",
+    "lang": "es"
+   },
+   "card/grandma-tortoise-fr": {
+    "type": "card",
+    "title": "Joyeux anniversaire, mamie",
+    "lang": "fr"
+   },
+   "card/grandma-tortoise-fil": {
+    "type": "card",
+    "title": "Maligayang kaarawan, Lola",
+    "lang": "fil"
+   },
+   "card/grandma-tortoise-vi": {
+    "type": "card",
+    "title": "Chúc mừng sinh nhật bà",
+    "lang": "vi"
+   },
+   "card/grandma-tortoise-zh": {
+    "type": "card",
+    "title": "奶奶，生日快乐",
+    "lang": "zh"
+   },
+   "card/grandma-tortoise-ko": {
+    "type": "card",
+    "title": "할머니, 생신 축하드려요",
+    "lang": "ko"
+   },
+   "card/grandma-tortoise-ru": {
+    "type": "card",
+    "title": "С днём рождения, бабушка",
+    "lang": "ru"
+   },
+   "card/grandma-tortoise-ar": {
+    "type": "card",
+    "title": "عيد ميلاد سعيد يا جدتي",
+    "lang": "ar"
+   },
+   "card/grandpa-hat": {
+    "type": "card",
+    "title": "Happy Birthday, Grandpa",
+    "lang": "en"
+   },
+   "card/grandpa-hat-pt": {
+    "type": "card",
+    "title": "Feliz aniversário, vovô",
+    "lang": "pt"
+   },
+   "card/grandpa-hat-es": {
+    "type": "card",
+    "title": "Feliz cumpleaños, abuelo",
+    "lang": "es"
+   },
+   "card/grandpa-hat-fr": {
+    "type": "card",
+    "title": "Joyeux anniversaire, papi",
+    "lang": "fr"
+   },
+   "card/grandpa-hat-fil": {
+    "type": "card",
+    "title": "Maligayang kaarawan, Lolo",
+    "lang": "fil"
+   },
+   "card/grandpa-hat-vi": {
+    "type": "card",
+    "title": "Chúc mừng sinh nhật ông",
+    "lang": "vi"
+   },
+   "card/grandpa-hat-zh": {
+    "type": "card",
+    "title": "爷爷，生日快乐",
+    "lang": "zh"
+   },
+   "card/grandpa-hat-ko": {
+    "type": "card",
+    "title": "할아버지, 생신 축하드려요",
+    "lang": "ko"
+   },
+   "card/grandpa-hat-ru": {
+    "type": "card",
+    "title": "С днём рождения, дедушка",
+    "lang": "ru"
+   },
+   "card/grandpa-hat-ar": {
+    "type": "card",
+    "title": "عيد ميلاد سعيد يا جدي",
+    "lang": "ar"
+   },
+   "card/grandpa-fishing": {
+    "type": "card",
+    "title": "The best grandpa in the world",
+    "lang": "en"
+   },
+   "card/grandpa-fishing-pt": {
+    "type": "card",
+    "title": "O melhor vô do mundo",
+    "lang": "pt"
+   },
+   "card/grandpa-fishing-es": {
+    "type": "card",
+    "title": "El mejor abuelo del mundo",
+    "lang": "es"
+   },
+   "card/grandpa-fishing-fr": {
+    "type": "card",
+    "title": "Le meilleur papi du monde",
+    "lang": "fr"
+   },
+   "card/grandpa-fishing-fil": {
+    "type": "card",
+    "title": "Pinakamagaling na lolo sa mundo",
+    "lang": "fil"
+   },
+   "card/grandpa-fishing-vi": {
+    "type": "card",
+    "title": "Người ông tuyệt vời nhất",
+    "lang": "vi"
+   },
+   "card/grandpa-fishing-zh": {
+    "type": "card",
+    "title": "世界上最好的爷爷",
+    "lang": "zh"
+   },
+   "card/grandpa-fishing-ko": {
+    "type": "card",
+    "title": "세상에서 가장 좋은 할아버지",
+    "lang": "ko"
+   },
+   "card/grandpa-fishing-ru": {
+    "type": "card",
+    "title": "Лучший дедушка на свете",
+    "lang": "ru"
+   },
+   "card/grandpa-fishing-ar": {
+    "type": "card",
+    "title": "أفضل جد في العالم",
+    "lang": "ar"
+   },
+   "card/grandpa-oak-watch": {
+    "type": "card",
+    "title": "Happy Birthday, Grandpa",
+    "lang": "en"
+   },
+   "card/grandpa-oak-watch-pt": {
+    "type": "card",
+    "title": "Feliz aniversário, vovô",
+    "lang": "pt"
+   },
+   "card/grandpa-oak-watch-es": {
+    "type": "card",
+    "title": "Feliz cumpleaños, abuelo",
+    "lang": "es"
+   },
+   "card/grandpa-oak-watch-fr": {
+    "type": "card",
+    "title": "Joyeux anniversaire, papi",
+    "lang": "fr"
+   },
+   "card/grandpa-oak-watch-fil": {
+    "type": "card",
+    "title": "Maligayang kaarawan, Lolo",
+    "lang": "fil"
+   },
+   "card/grandpa-oak-watch-vi": {
+    "type": "card",
+    "title": "Chúc mừng sinh nhật ông",
+    "lang": "vi"
+   },
+   "card/grandpa-oak-watch-zh": {
+    "type": "card",
+    "title": "爷爷，生日快乐",
+    "lang": "zh"
+   },
+   "card/grandpa-oak-watch-ko": {
+    "type": "card",
+    "title": "할아버지, 생신 축하드려요",
+    "lang": "ko"
+   },
+   "card/grandpa-oak-watch-ru": {
+    "type": "card",
+    "title": "С днём рождения, дедушка",
+    "lang": "ru"
+   },
+   "card/grandpa-oak-watch-ar": {
+    "type": "card",
+    "title": "عيد ميلاد سعيد يا جدي",
+    "lang": "ar"
+   },
+   "card/grandpa-plaid-scarf": {
+    "type": "card",
+    "title": "The best grandpa in the world",
+    "lang": "en"
+   },
+   "card/grandpa-plaid-scarf-pt": {
+    "type": "card",
+    "title": "O melhor vô do mundo",
+    "lang": "pt"
+   },
+   "card/grandpa-plaid-scarf-es": {
+    "type": "card",
+    "title": "El mejor abuelo del mundo",
+    "lang": "es"
+   },
+   "card/grandpa-plaid-scarf-fr": {
+    "type": "card",
+    "title": "Le meilleur papi du monde",
+    "lang": "fr"
+   },
+   "card/grandpa-plaid-scarf-fil": {
+    "type": "card",
+    "title": "Pinakamagaling na lolo sa mundo",
+    "lang": "fil"
+   },
+   "card/grandpa-plaid-scarf-vi": {
+    "type": "card",
+    "title": "Người ông tuyệt vời nhất",
+    "lang": "vi"
+   },
+   "card/grandpa-plaid-scarf-zh": {
+    "type": "card",
+    "title": "世界上最好的爷爷",
+    "lang": "zh"
+   },
+   "card/grandpa-plaid-scarf-ko": {
+    "type": "card",
+    "title": "세상에서 가장 좋은 할아버지",
+    "lang": "ko"
+   },
+   "card/grandpa-plaid-scarf-ru": {
+    "type": "card",
+    "title": "Лучший дедушка на свете",
+    "lang": "ru"
+   },
+   "card/grandpa-plaid-scarf-ar": {
+    "type": "card",
+    "title": "أفضل جد في العالم",
+    "lang": "ar"
+   },
+   "card/grandpa-radio": {
+    "type": "card",
+    "title": "Happy Birthday, Grandpa",
+    "lang": "en"
+   },
+   "card/grandpa-radio-pt": {
+    "type": "card",
+    "title": "Feliz aniversário, vovô",
+    "lang": "pt"
+   },
+   "card/grandpa-radio-es": {
+    "type": "card",
+    "title": "Feliz cumpleaños, abuelo",
+    "lang": "es"
+   },
+   "card/grandpa-radio-fr": {
+    "type": "card",
+    "title": "Joyeux anniversaire, papi",
+    "lang": "fr"
+   },
+   "card/grandpa-radio-fil": {
+    "type": "card",
+    "title": "Maligayang kaarawan, Lolo",
+    "lang": "fil"
+   },
+   "card/grandpa-radio-vi": {
+    "type": "card",
+    "title": "Chúc mừng sinh nhật ông",
+    "lang": "vi"
+   },
+   "card/grandpa-radio-zh": {
+    "type": "card",
+    "title": "爷爷，生日快乐",
+    "lang": "zh"
+   },
+   "card/grandpa-radio-ko": {
+    "type": "card",
+    "title": "할아버지, 생신 축하드려요",
+    "lang": "ko"
+   },
+   "card/grandpa-radio-ru": {
+    "type": "card",
+    "title": "С днём рождения, дедушка",
+    "lang": "ru"
+   },
+   "card/grandpa-radio-ar": {
+    "type": "card",
+    "title": "عيد ميلاد سعيد يا جدي",
+    "lang": "ar"
+   },
+   "card/grandpa-bear": {
+    "type": "card",
+    "title": "The best grandpa in the world",
+    "lang": "en"
+   },
+   "card/grandpa-bear-pt": {
+    "type": "card",
+    "title": "O melhor vô do mundo",
+    "lang": "pt"
+   },
+   "card/grandpa-bear-es": {
+    "type": "card",
+    "title": "El mejor abuelo del mundo",
+    "lang": "es"
+   },
+   "card/grandpa-bear-fr": {
+    "type": "card",
+    "title": "Le meilleur papi du monde",
+    "lang": "fr"
+   },
+   "card/grandpa-bear-fil": {
+    "type": "card",
+    "title": "Pinakamagaling na lolo sa mundo",
+    "lang": "fil"
+   },
+   "card/grandpa-bear-vi": {
+    "type": "card",
+    "title": "Người ông tuyệt vời nhất",
+    "lang": "vi"
+   },
+   "card/grandpa-bear-zh": {
+    "type": "card",
+    "title": "世界上最好的爷爷",
+    "lang": "zh"
+   },
+   "card/grandpa-bear-ko": {
+    "type": "card",
+    "title": "세상에서 가장 좋은 할아버지",
+    "lang": "ko"
+   },
+   "card/grandpa-bear-ru": {
+    "type": "card",
+    "title": "Лучший дедушка на свете",
+    "lang": "ru"
+   },
+   "card/grandpa-bear-ar": {
+    "type": "card",
+    "title": "أفضل جد في العالم",
+    "lang": "ar"
+   },
+   "card/grandchild-first-shoes": {
+    "type": "card",
+    "title": "Happy Birthday",
+    "lang": "en"
+   },
+   "card/grandchild-first-shoes-pt": {
+    "type": "card",
+    "title": "Feliz aniversário",
+    "lang": "pt"
+   },
+   "card/grandchild-first-shoes-es": {
+    "type": "card",
+    "title": "Feliz cumpleaños",
+    "lang": "es"
+   },
+   "card/grandchild-first-shoes-fr": {
+    "type": "card",
+    "title": "Joyeux anniversaire",
+    "lang": "fr"
+   },
+   "card/grandchild-first-shoes-fil": {
+    "type": "card",
+    "title": "Maligayang kaarawan",
+    "lang": "fil"
+   },
+   "card/grandchild-first-shoes-vi": {
+    "type": "card",
+    "title": "Chúc mừng sinh nhật",
+    "lang": "vi"
+   },
+   "card/grandchild-first-shoes-zh": {
+    "type": "card",
+    "title": "生日快乐",
+    "lang": "zh"
+   },
+   "card/grandchild-first-shoes-ko": {
+    "type": "card",
+    "title": "생일 축하해요",
+    "lang": "ko"
+   },
+   "card/grandchild-first-shoes-ru": {
+    "type": "card",
+    "title": "С днём рождения",
+    "lang": "ru"
+   },
+   "card/grandchild-first-shoes-ar": {
+    "type": "card",
+    "title": "عيد ميلاد سعيد",
+    "lang": "ar"
+   },
+   "card/grandchild-paper-boats": {
+    "type": "card",
+    "title": "Today is all yours",
+    "lang": "en"
+   },
+   "card/grandchild-paper-boats-pt": {
+    "type": "card",
+    "title": "Hoje o dia é seu",
+    "lang": "pt"
+   },
+   "card/grandchild-paper-boats-es": {
+    "type": "card",
+    "title": "Hoy el día es tuyo",
+    "lang": "es"
+   },
+   "card/grandchild-paper-boats-fr": {
+    "type": "card",
+    "title": "Aujourd’hui, c’est ton jour",
+    "lang": "fr"
+   },
+   "card/grandchild-paper-boats-fil": {
+    "type": "card",
+    "title": "Sa iyo ang araw na ito",
+    "lang": "fil"
+   },
+   "card/grandchild-paper-boats-vi": {
+    "type": "card",
+    "title": "Hôm nay là ngày của bạn",
+    "lang": "vi"
+   },
+   "card/grandchild-paper-boats-zh": {
+    "type": "card",
+    "title": "今天属于你",
+    "lang": "zh"
+   },
+   "card/grandchild-paper-boats-ko": {
+    "type": "card",
+    "title": "오늘은 당신의 날",
+    "lang": "ko"
+   },
+   "card/grandchild-paper-boats-ru": {
+    "type": "card",
+    "title": "Сегодня твой день",
+    "lang": "ru"
+   },
+   "card/grandchild-paper-boats-ar": {
+    "type": "card",
+    "title": "اليوم يومك",
+    "lang": "ar"
+   },
+   "card/grandchild-gifts": {
+    "type": "card",
+    "title": "Happy Birthday",
+    "lang": "en"
+   },
+   "card/grandchild-gifts-pt": {
+    "type": "card",
+    "title": "Feliz aniversário",
+    "lang": "pt"
+   },
+   "card/grandchild-gifts-es": {
+    "type": "card",
+    "title": "Feliz cumpleaños",
+    "lang": "es"
+   },
+   "card/grandchild-gifts-fr": {
+    "type": "card",
+    "title": "Joyeux anniversaire",
+    "lang": "fr"
+   },
+   "card/grandchild-gifts-fil": {
+    "type": "card",
+    "title": "Maligayang kaarawan",
+    "lang": "fil"
+   },
+   "card/grandchild-gifts-vi": {
+    "type": "card",
+    "title": "Chúc mừng sinh nhật",
+    "lang": "vi"
+   },
+   "card/grandchild-gifts-zh": {
+    "type": "card",
+    "title": "生日快乐",
+    "lang": "zh"
+   },
+   "card/grandchild-gifts-ko": {
+    "type": "card",
+    "title": "생일 축하해요",
+    "lang": "ko"
+   },
+   "card/grandchild-gifts-ru": {
+    "type": "card",
+    "title": "С днём рождения",
+    "lang": "ru"
+   },
+   "card/grandchild-gifts-ar": {
+    "type": "card",
+    "title": "عيد ميلاد سعيد",
+    "lang": "ar"
+   },
+   "card/grandchild-rose-lily": {
+    "type": "card",
+    "title": "Today is all yours",
+    "lang": "en"
+   },
+   "card/grandchild-rose-lily-pt": {
+    "type": "card",
+    "title": "Hoje o dia é seu",
+    "lang": "pt"
+   },
+   "card/grandchild-rose-lily-es": {
+    "type": "card",
+    "title": "Hoy el día es tuyo",
+    "lang": "es"
+   },
+   "card/grandchild-rose-lily-fr": {
+    "type": "card",
+    "title": "Aujourd’hui, c’est ton jour",
+    "lang": "fr"
+   },
+   "card/grandchild-rose-lily-fil": {
+    "type": "card",
+    "title": "Sa iyo ang araw na ito",
+    "lang": "fil"
+   },
+   "card/grandchild-rose-lily-vi": {
+    "type": "card",
+    "title": "Hôm nay là ngày của bạn",
+    "lang": "vi"
+   },
+   "card/grandchild-rose-lily-zh": {
+    "type": "card",
+    "title": "今天属于你",
+    "lang": "zh"
+   },
+   "card/grandchild-rose-lily-ko": {
+    "type": "card",
+    "title": "오늘은 당신의 날",
+    "lang": "ko"
+   },
+   "card/grandchild-rose-lily-ru": {
+    "type": "card",
+    "title": "Сегодня твой день",
+    "lang": "ru"
+   },
+   "card/grandchild-rose-lily-ar": {
+    "type": "card",
+    "title": "اليوم يومك",
+    "lang": "ar"
+   },
+   "card/grandchild-teddy-friends": {
+    "type": "card",
+    "title": "Hooray, it’s your birthday!",
+    "lang": "en"
+   },
+   "card/grandchild-teddy-friends-pt": {
+    "type": "card",
+    "title": "Oba, é o seu aniversário!",
+    "lang": "pt"
+   },
+   "card/grandchild-teddy-friends-es": {
+    "type": "card",
+    "title": "¡Viva, es tu cumpleaños!",
+    "lang": "es"
+   },
+   "card/grandchild-teddy-friends-fr": {
+    "type": "card",
+    "title": "Hourra, c’est ton anniversaire !",
+    "lang": "fr"
+   },
+   "card/grandchild-teddy-friends-fil": {
+    "type": "card",
+    "title": "Yehey, kaarawan mo!",
+    "lang": "fil"
+   },
+   "card/grandchild-teddy-friends-vi": {
+    "type": "card",
+    "title": "Hoan hô, sinh nhật bạn!",
+    "lang": "vi"
+   },
+   "card/grandchild-teddy-friends-zh": {
+    "type": "card",
+    "title": "耶，你的生日到啦！",
+    "lang": "zh"
+   },
+   "card/grandchild-teddy-friends-ko": {
+    "type": "card",
+    "title": "야호, 생일이다!",
+    "lang": "ko"
+   },
+   "card/grandchild-teddy-friends-ru": {
+    "type": "card",
+    "title": "Ура, у тебя день рождения!",
+    "lang": "ru"
+   },
+   "card/grandchild-teddy-friends-ar": {
+    "type": "card",
+    "title": "مرحى، إنه عيد ميلادك!",
+    "lang": "ar"
+   },
+   "card/grandchild-cupcakes": {
+    "type": "card",
+    "title": "Today is all yours",
+    "lang": "en"
+   },
+   "card/grandchild-cupcakes-pt": {
+    "type": "card",
+    "title": "Hoje o dia é seu",
+    "lang": "pt"
+   },
+   "card/grandchild-cupcakes-es": {
+    "type": "card",
+    "title": "Hoy el día es tuyo",
+    "lang": "es"
+   },
+   "card/grandchild-cupcakes-fr": {
+    "type": "card",
+    "title": "Aujourd’hui, c’est ton jour",
+    "lang": "fr"
+   },
+   "card/grandchild-cupcakes-fil": {
+    "type": "card",
+    "title": "Sa iyo ang araw na ito",
+    "lang": "fil"
+   },
+   "card/grandchild-cupcakes-vi": {
+    "type": "card",
+    "title": "Hôm nay là ngày của bạn",
+    "lang": "vi"
+   },
+   "card/grandchild-cupcakes-zh": {
+    "type": "card",
+    "title": "今天属于你",
+    "lang": "zh"
+   },
+   "card/grandchild-cupcakes-ko": {
+    "type": "card",
+    "title": "오늘은 당신의 날",
+    "lang": "ko"
+   },
+   "card/grandchild-cupcakes-ru": {
+    "type": "card",
+    "title": "Сегодня твой день",
+    "lang": "ru"
+   },
+   "card/grandchild-cupcakes-ar": {
+    "type": "card",
+    "title": "اليوم يومك",
+    "lang": "ar"
+   },
+   "card/grandchild-bunnies": {
+    "type": "card",
+    "title": "Hooray, it’s your birthday!",
+    "lang": "en"
+   },
+   "card/grandchild-bunnies-pt": {
+    "type": "card",
+    "title": "Oba, é o seu aniversário!",
+    "lang": "pt"
+   },
+   "card/grandchild-bunnies-es": {
+    "type": "card",
+    "title": "¡Viva, es tu cumpleaños!",
+    "lang": "es"
+   },
+   "card/grandchild-bunnies-fr": {
+    "type": "card",
+    "title": "Hourra, c’est ton anniversaire !",
+    "lang": "fr"
+   },
+   "card/grandchild-bunnies-fil": {
+    "type": "card",
+    "title": "Yehey, kaarawan mo!",
+    "lang": "fil"
+   },
+   "card/grandchild-bunnies-vi": {
+    "type": "card",
+    "title": "Hoan hô, sinh nhật bạn!",
+    "lang": "vi"
+   },
+   "card/grandchild-bunnies-zh": {
+    "type": "card",
+    "title": "耶，你的生日到啦！",
+    "lang": "zh"
+   },
+   "card/grandchild-bunnies-ko": {
+    "type": "card",
+    "title": "야호, 생일이다!",
+    "lang": "ko"
+   },
+   "card/grandchild-bunnies-ru": {
+    "type": "card",
+    "title": "Ура, у тебя день рождения!",
+    "lang": "ru"
+   },
+   "card/grandchild-bunnies-ar": {
+    "type": "card",
+    "title": "مرحى، إنه عيد ميلادك!",
+    "lang": "ar"
+   },
    "sticker/cute-love-01": {
     "type": "sticker",
     "title": "Lovebirds",
@@ -95130,6 +97330,21 @@
    "sticker/cute-plant-01": {
     "type": "sticker",
     "title": "Blooming cactus",
+    "lang": "*"
+   },
+   "sticker/cute-frog-01": {
+    "type": "sticker",
+    "title": "Happy frog",
+    "lang": "*"
+   },
+   "sticker/cute-magic-01": {
+    "type": "sticker",
+    "title": "Wizard bunny",
+    "lang": "*"
+   },
+   "sticker/cute-faith-01": {
+    "type": "sticker",
+    "title": "Sleeping angel",
     "lang": "*"
    },
    "sticker/cute-love-02": {
@@ -95187,6 +97402,21 @@
     "title": "Monstera",
     "lang": "*"
    },
+   "sticker/cute-frog-02": {
+    "type": "sticker",
+    "title": "Frog with an umbrella",
+    "lang": "*"
+   },
+   "sticker/cute-magic-02": {
+    "type": "sticker",
+    "title": "Magic wand",
+    "lang": "*"
+   },
+   "sticker/cute-faith-02": {
+    "type": "sticker",
+    "title": "Noah’s ark",
+    "lang": "*"
+   },
    "sticker/cute-love-03": {
     "type": "sticker",
     "title": "Bear hug",
@@ -95240,6 +97470,21 @@
    "sticker/cute-plant-03": {
     "type": "sticker",
     "title": "Succulent",
+    "lang": "*"
+   },
+   "sticker/cute-frog-03": {
+    "type": "sticker",
+    "title": "Frog in rain boots",
+    "lang": "*"
+   },
+   "sticker/cute-magic-03": {
+    "type": "sticker",
+    "title": "Magic cauldron",
+    "lang": "*"
+   },
+   "sticker/cute-faith-03": {
+    "type": "sticker",
+    "title": "Dove of peace",
     "lang": "*"
    },
    "sticker/cute-love-04": {
@@ -95297,6 +97542,21 @@
     "title": "Bonsai in bloom",
     "lang": "*"
    },
+   "sticker/cute-frog-04": {
+    "type": "sticker",
+    "title": "Flute frog",
+    "lang": "*"
+   },
+   "sticker/cute-magic-04": {
+    "type": "sticker",
+    "title": "Little dragon",
+    "lang": "*"
+   },
+   "sticker/cute-faith-04": {
+    "type": "sticker",
+    "title": "Lamb with lilies",
+    "lang": "*"
+   },
    "sticker/cute-love-05": {
     "type": "sticker",
     "title": "Two strawberries",
@@ -95350,6 +97610,21 @@
    "sticker/cute-plant-05": {
     "type": "sticker",
     "title": "Potted lavender",
+    "lang": "*"
+   },
+   "sticker/cute-frog-05": {
+    "type": "sticker",
+    "title": "Frog with a flower crown",
+    "lang": "*"
+   },
+   "sticker/cute-magic-05": {
+    "type": "sticker",
+    "title": "Unicorn",
+    "lang": "*"
+   },
+   "sticker/cute-faith-05": {
+    "type": "sticker",
+    "title": "Candlelight",
     "lang": "*"
    },
    "sticker/cute-love-06": {
@@ -95407,6 +97682,21 @@
     "title": "Potted sunflower",
     "lang": "*"
    },
+   "sticker/cute-frog-06": {
+    "type": "sticker",
+    "title": "Little tadpoles",
+    "lang": "*"
+   },
+   "sticker/cute-magic-06": {
+    "type": "sticker",
+    "title": "Spell book",
+    "lang": "*"
+   },
+   "sticker/cute-faith-06": {
+    "type": "sticker",
+    "title": "Little church",
+    "lang": "*"
+   },
    "sticker/cute-love-07": {
     "type": "sticker",
     "title": "Heart full of chocolates",
@@ -95460,6 +97750,21 @@
    "sticker/cute-plant-07": {
     "type": "sticker",
     "title": "Hanging pothos",
+    "lang": "*"
+   },
+   "sticker/cute-frog-07": {
+    "type": "sticker",
+    "title": "Reading frog",
+    "lang": "*"
+   },
+   "sticker/cute-magic-07": {
+    "type": "sticker",
+    "title": "Mermaid",
+    "lang": "*"
+   },
+   "sticker/cute-faith-07": {
+    "type": "sticker",
+    "title": "Cross with a flower",
     "lang": "*"
    },
    "sticker/cute-love-08": {
@@ -95517,6 +97822,21 @@
     "title": "Peace lily",
     "lang": "*"
    },
+   "sticker/cute-frog-08": {
+    "type": "sticker",
+    "title": "Frog in a teacup",
+    "lang": "*"
+   },
+   "sticker/cute-magic-08": {
+    "type": "sticker",
+    "title": "Crystal tower",
+    "lang": "*"
+   },
+   "sticker/cute-faith-08": {
+    "type": "sticker",
+    "title": "Praying hands",
+    "lang": "*"
+   },
    "sticker/cute-love-09": {
     "type": "sticker",
     "title": "Mushrooms in love",
@@ -95570,6 +97890,21 @@
    "sticker/cute-plant-09": {
     "type": "sticker",
     "title": "Begonia",
+    "lang": "*"
+   },
+   "sticker/cute-frog-09": {
+    "type": "sticker",
+    "title": "Frog with a water lily",
+    "lang": "*"
+   },
+   "sticker/cute-magic-09": {
+    "type": "sticker",
+    "title": "Potion bottle",
+    "lang": "*"
+   },
+   "sticker/cute-faith-09": {
+    "type": "sticker",
+    "title": "Heart with a star",
     "lang": "*"
    },
    "sticker/cute-love-10": {
@@ -95627,6 +97962,21 @@
     "title": "Fern",
     "lang": "*"
    },
+   "sticker/cute-frog-10": {
+    "type": "sticker",
+    "title": "Backpack frog",
+    "lang": "*"
+   },
+   "sticker/cute-magic-10": {
+    "type": "sticker",
+    "title": "Phoenix",
+    "lang": "*"
+   },
+   "sticker/cute-faith-10": {
+    "type": "sticker",
+    "title": "Rainbow of hope",
+    "lang": "*"
+   },
    "sticker/cute-love-11": {
     "type": "sticker",
     "title": "Bunny with a heart",
@@ -95682,6 +98032,21 @@
     "title": "Pilea",
     "lang": "*"
    },
+   "sticker/cute-frog-11": {
+    "type": "sticker",
+    "title": "Frog on the moon",
+    "lang": "*"
+   },
+   "sticker/cute-magic-11": {
+    "type": "sticker",
+    "title": "Forest fairy",
+    "lang": "*"
+   },
+   "sticker/cute-faith-11": {
+    "type": "sticker",
+    "title": "Olive branch",
+    "lang": "*"
+   },
    "sticker/cute-love-12": {
     "type": "sticker",
     "title": "A pair of cherries",
@@ -95735,6 +98100,21 @@
    "sticker/cute-plant-12": {
     "type": "sticker",
     "title": "Potted mint",
+    "lang": "*"
+   },
+   "sticker/cute-frog-12": {
+    "type": "sticker",
+    "title": "Frog on a bike",
+    "lang": "*"
+   },
+   "sticker/cute-magic-12": {
+    "type": "sticker",
+    "title": "Wizard cat",
+    "lang": "*"
+   },
+   "sticker/cute-faith-12": {
+    "type": "sticker",
+    "title": "Holy book",
     "lang": "*"
    }
   }

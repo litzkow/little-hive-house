@@ -135,7 +135,43 @@ Peace lily|Lírio-da-paz|Lirio de la paz|Spathiphyllum|Peace lily|Lan ý|白掌|
 Begonia|Begônia|Begonia|Bégonia|Begonia|Thu hải đường|秋海棠|베고니아|Бегония|بيغونيا
 Fern|Samambaia|Helecho|Fougère|Pako|Dương xỉ|蕨类植物|고사리|Папоротник|سرخس
 Pilea|Planta-da-amizade|Planta china del dinero|Pilea|Pilea|Cây kim tiền Trung Quốc|镜面草|필레아|Пилея|بيليا
-Potted mint|Hortelã no vaso|Menta en maceta|Menthe en pot|Mint sa paso|Chậu bạc hà|盆栽薄荷|민트 화분|Мята в горшке|نعناع في أصيص""")}
+Potted mint|Hortelã no vaso|Menta en maceta|Menthe en pot|Mint sa paso|Chậu bạc hà|盆栽薄荷|민트 화분|Мята в горшке|نعناع في أصيص"""),
+'frog':('SAPO',"""Happy frog|Sapinho feliz|Ranita feliz|Grenouille joyeuse|Masayang palaka|Ếch vui vẻ|开心青蛙|행복한 개구리|Весёлый лягушонок|ضفدع سعيد
+Frog with an umbrella|Sapo de guarda-chuva|Rana con paraguas|Grenouille au parapluie|Palakang may payong|Ếch che ô|打伞的青蛙|우산 쓴 개구리|Лягушонок с зонтом|ضفدع مع مظلة
+Frog in rain boots|Sapo de botas|Rana con botas|Grenouille en bottes|Palakang naka-bota|Ếch đi ủng|穿雨靴的青蛙|장화 신은 개구리|Лягушонок в сапожках|ضفدع بحذاء مطر
+Flute frog|Sapo flautista|Rana flautista|Grenouille flûtiste|Palakang nagpaplawta|Ếch thổi sáo|吹笛子的青蛙|피리 부는 개구리|Лягушонок-флейтист|ضفدع يعزف الناي
+Frog with a flower crown|Sapo com coroa de flores|Rana con corona de flores|Grenouille à la couronne de fleurs|Palakang may koronang bulaklak|Ếch đội vòng hoa|戴花环的青蛙|화관 쓴 개구리|Лягушонок в венке|ضفدع بتاج زهور
+Little tadpoles|Girininhos|Renacuajos|Petits têtards|Mga butete|Nòng nọc con|小蝌蚪|올챙이들|Головастики|شراغيف صغيرة
+Reading frog|Sapo leitor|Rana lectora|Grenouille lectrice|Palakang nagbabasa|Ếch đọc sách|看书的青蛙|책 읽는 개구리|Лягушонок с книгой|ضفدع يقرأ
+Frog in a teacup|Sapo na xícara|Rana en la taza|Grenouille dans une tasse|Palaka sa tasa|Ếch trong tách trà|茶杯里的青蛙|찻잔 속 개구리|Лягушонок в чашке|ضفدع في فنجان
+Frog with a water lily|Sapo com vitória-régia|Rana con nenúfar|Grenouille au nénuphar|Palakang may water lily|Ếch và hoa súng|抱睡莲的青蛙|수련 든 개구리|Лягушонок с кувшинкой|ضفدع مع زنبق الماء
+Backpack frog|Sapo de mochila|Rana con mochila|Grenouille à sac à dos|Palakang may backpack|Ếch đeo ba lô|背书包的青蛙|배낭 멘 개구리|Лягушонок с рюкзаком|ضفدع مع حقيبة ظهر
+Frog on the moon|Sapo na lua|Rana en la luna|Grenouille sur la lune|Palaka sa buwan|Ếch trên trăng|月亮上的青蛙|달 위의 개구리|Лягушонок на луне|ضفدع على القمر
+Frog on a bike|Sapo de bicicleta|Rana en bicicleta|Grenouille à vélo|Palaka sa bisikleta|Ếch đạp xe|骑车的青蛙|자전거 타는 개구리|Лягушонок на велосипеде|ضفدع على دراجة"""),
+'magic':('MAGICO',"""Wizard bunny|Coelho mago|Conejo mago|Lapin magicien|Salamangkerong kuneho|Thỏ pháp sư|魔法师兔子|마법사 토끼|Кролик-волшебник|أرنب ساحر
+Magic wand|Varinha mágica|Varita mágica|Baguette magique|Mahiwagang wand|Đũa thần|魔法棒|마법 지팡이|Волшебная палочка|عصا سحرية
+Magic cauldron|Caldeirão mágico|Caldero mágico|Chaudron magique|Mahiwagang kaldero|Vạc phép|魔法坩埚|마법 솥|Волшебный котёл|قدر سحري
+Little dragon|Dragãozinho|Dragoncito|Petit dragon|Munting dragon|Rồng con|小龙|아기 용|Дракончик|تنين صغير
+Unicorn|Unicórnio|Unicornio|Licorne|Unicorn|Kỳ lân|独角兽|유니콘|Единорог|وحيد القرن الخيالي
+Spell book|Livro de feitiços|Libro de hechizos|Grimoire|Aklat ng mahika|Sách phép thuật|魔法书|마법책|Книга заклинаний|كتاب التعاويذ
+Mermaid|Sereia|Sirena|Sirène|Sirena|Nàng tiên cá|美人鱼|인어|Русалка|حورية البحر
+Crystal tower|Torre de cristal|Torre de cristal|Tour de cristal|Toreng kristal|Tháp pha lê|水晶塔|수정 탑|Хрустальная башня|برج الكريستال
+Potion bottle|Frasco de poção|Frasco de poción|Fiole de potion|Bote ng potion|Lọ thuốc phép|魔药瓶|마법 물약|Флакон с зельем|زجاجة جرعة سحرية
+Phoenix|Fênix|Fénix|Phénix|Phoenix|Phượng hoàng lửa|凤凰|불사조|Феникс|طائر الفينيق
+Forest fairy|Fada da floresta|Hada del bosque|Fée de la forêt|Diwata ng gubat|Tiên rừng|森林仙子|숲속 요정|Лесная фея|جنية الغابة
+Wizard cat|Gato mago|Gato mago|Chat magicien|Salamangkerong pusa|Mèo pháp sư|魔法师猫|마법사 고양이|Кот-волшебник|قطة ساحرة"""),
+'faith':('FE-FOFO',"""Sleeping angel|Anjinho dormindo|Angelito dormido|Ange endormi|Natutulog na anghel|Thiên thần ngủ|睡着的天使|잠자는 천사|Спящий ангел|ملاك نائم
+Noah’s ark|Arca de Noé|Arca de Noé|Arche de Noé|Arko ni Noe|Tàu Nô-ê|诺亚方舟|노아의 방주|Ноев ковчег|سفينة نوح
+Dove of peace|Pomba da paz|Paloma de la paz|Colombe de la paix|Kalapati ng kapayapaan|Bồ câu hòa bình|和平鸽|평화의 비둘기|Голубь мира|حمامة السلام
+Lamb with lilies|Cordeirinho com lírios|Corderito con lirios|Agneau aux lys|Tupa na may lirio|Chiên con và hoa huệ|羔羊与百合|백합과 어린양|Ягнёнок с лилиями|حمل مع زنابق
+Candlelight|Luz de vela|Luz de vela|Lueur de bougie|Liwanag ng kandila|Ánh nến|烛光|촛불|Свет свечи|ضوء شمعة
+Little church|Igrejinha|Iglesita|Petite église|Munting simbahan|Nhà thờ nhỏ|小教堂|작은 교회|Маленькая церковь|كنيسة صغيرة
+Cross with a flower|Cruz com flor|Cruz con flor|Croix fleurie|Krus na may bulaklak|Thánh giá và hoa|十字架与花|꽃과 십자가|Крест с цветком|صليب مع زهرة
+Praying hands|Mãos em oração|Manos en oración|Mains en prière|Mga kamay na nagdarasal|Đôi tay cầu nguyện|祈祷的双手|기도하는 손|Молитвенные руки|يدان في صلاة
+Heart with a star|Coração com estrela|Corazón con estrella|Cœur étoilé|Pusong may bituin|Trái tim và ngôi sao|心与星|별을 품은 하트|Сердце со звездой|قلب مع نجمة
+Rainbow of hope|Arco-íris da esperança|Arcoíris de esperanza|Arc-en-ciel d’espoir|Bahaghari ng pag-asa|Cầu vồng hy vọng|希望彩虹|희망의 무지개|Радуга надежды|قوس قزح الأمل
+Olive branch|Ramo de oliveira|Rama de olivo|Rameau d’olivier|Sanga ng olibo|Cành ô liu|橄榄枝|올리브 가지|Оливковая ветвь|غصن زيتون
+Holy book|Livro sagrado|Libro sagrado|Livre saint|Banal na aklat|Sách thánh|圣书|거룩한 책|Священная книга|كتاب مقدس""")}
 T={}; ARQ={}
 for k,(arq,nomes) in F.items():
     for n,l in enumerate(nomes.split('\n'),1):
