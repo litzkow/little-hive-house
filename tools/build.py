@@ -591,6 +591,7 @@ def footer(pg):
           <li><a href="{pg.p}collections/index.html">Collections</a></li>
           <li><a href="{pg.p}photo-magnets.html">Photo magnets</a></li>
           <li><a href="{pg.p}big-orders.html">Big orders</a></li>
+          <li><a href="https://www.amazon.com/s?me=AOOYLNV4NSVZU" target="_blank" rel="noopener">Our Amazon store</a></li>
         </ul>
       </div>
       <div>
