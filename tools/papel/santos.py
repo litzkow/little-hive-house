@@ -2,7 +2,7 @@
 import html,pathlib
 from PIL import Image,ImageDraw,ImageFilter
 import numpy as np
-import lote10, lote11, humor as H, linguas as G, arte as A
+import lote10, lote11, lote12, humor as H, linguas as G, arte as A
 D=pathlib.Path('/home/claude/papel/gpt'); LG=H.LG; ORA=H.ORA.split('|')
 def fundo(s):
     f=D/f'{H.MP[s][0]}-2x7.png'
@@ -14,7 +14,7 @@ def cabe(t,x,y,w,h,l,c,mx=0,cl='cabe'):
 def marca(s,l,texto=True):
     _,t,y,c,placa=H.MP[s]; n=t.split('|')[LG.index(l)]; o=f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 2100" width="100%" height="100%" style="display:block"><image href="file://{fundo(s)}" width="600" height="2100" preserveAspectRatio="none"/>'
     if placa: o+=f'<rect x="50" y="{y-150}" width="500" height="290" rx="14" fill="{placa}"/><rect x="64" y="{y-136}" width="472" height="262" rx="8" fill="none" stroke="{c}" stroke-width="2.5" opacity=".6"/>'
-    if texto: o+=cabe(n,300,y-34,440 if placa else 470,150,l,c)+cabe(ORA[LG.index(l)],300,y+80,400,60,l,c,44)
+    if texto: o+=cabe(n,300,y-34,440 if placa else 470,150,l,c)+cabe((lote12.ORA[s].split('|') if s in lote12.ORA else ORA)[LG.index(l)],300,y+80,400,60,l,c,44)
     return o+'</svg>'
 def verso(s,l):
     im=Image.open(fundo(s)).resize((1,7)); p=[im.getpixel((0,i)) for i in range(7)]; c=H.MP[s][3]; esc=c if sum(int(c[i:i+2],16) for i in(1,3,5))<380 else '#1a2450'; r=lambda q,k:'#%02x%02x%02x'%tuple(int(v*(1-k)+255*k) for v in q)

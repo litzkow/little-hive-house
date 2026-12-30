@@ -7304,6 +7304,216 @@
    "lang": "ar",
    "base": "saint-guadalupe"
   },
+  "bookmark/saint-fatima": {
+   "type": "bookmark",
+   "title": "Our Lady of Fatima",
+   "theme": "saints",
+   "lang": "en",
+   "base": "saint-fatima"
+  },
+  "bookmark/saint-fatima-pt": {
+   "type": "bookmark",
+   "title": "Nossa Senhora de Fátima",
+   "theme": "saints",
+   "lang": "pt",
+   "base": "saint-fatima"
+  },
+  "bookmark/saint-fatima-es": {
+   "type": "bookmark",
+   "title": "Nuestra Señora de Fátima",
+   "theme": "saints",
+   "lang": "es",
+   "base": "saint-fatima"
+  },
+  "bookmark/saint-fatima-fr": {
+   "type": "bookmark",
+   "title": "Notre-Dame de Fatima",
+   "theme": "saints",
+   "lang": "fr",
+   "base": "saint-fatima"
+  },
+  "bookmark/saint-fatima-fil": {
+   "type": "bookmark",
+   "title": "Our Lady of Fatima",
+   "theme": "saints",
+   "lang": "fil",
+   "base": "saint-fatima"
+  },
+  "bookmark/saint-fatima-vi": {
+   "type": "bookmark",
+   "title": "Đức Mẹ Fatima",
+   "theme": "saints",
+   "lang": "vi",
+   "base": "saint-fatima"
+  },
+  "bookmark/saint-fatima-zh": {
+   "type": "bookmark",
+   "title": "法蒂玛圣母",
+   "theme": "saints",
+   "lang": "zh",
+   "base": "saint-fatima"
+  },
+  "bookmark/saint-fatima-ko": {
+   "type": "bookmark",
+   "title": "파티마의 성모",
+   "theme": "saints",
+   "lang": "ko",
+   "base": "saint-fatima"
+  },
+  "bookmark/saint-fatima-ru": {
+   "type": "bookmark",
+   "title": "Божья Матерь Фатимская",
+   "theme": "saints",
+   "lang": "ru",
+   "base": "saint-fatima"
+  },
+  "bookmark/saint-fatima-ar": {
+   "type": "bookmark",
+   "title": "سيدة فاطيما",
+   "theme": "saints",
+   "lang": "ar",
+   "base": "saint-fatima"
+  },
+  "bookmark/saint-graces": {
+   "type": "bookmark",
+   "title": "Our Lady of Grace",
+   "theme": "saints",
+   "lang": "en",
+   "base": "saint-graces"
+  },
+  "bookmark/saint-graces-pt": {
+   "type": "bookmark",
+   "title": "Nossa Senhora das Graças",
+   "theme": "saints",
+   "lang": "pt",
+   "base": "saint-graces"
+  },
+  "bookmark/saint-graces-es": {
+   "type": "bookmark",
+   "title": "Nuestra Señora de las Gracias",
+   "theme": "saints",
+   "lang": "es",
+   "base": "saint-graces"
+  },
+  "bookmark/saint-graces-fr": {
+   "type": "bookmark",
+   "title": "Notre-Dame des Grâces",
+   "theme": "saints",
+   "lang": "fr",
+   "base": "saint-graces"
+  },
+  "bookmark/saint-graces-fil": {
+   "type": "bookmark",
+   "title": "Our Lady of Grace",
+   "theme": "saints",
+   "lang": "fil",
+   "base": "saint-graces"
+  },
+  "bookmark/saint-graces-vi": {
+   "type": "bookmark",
+   "title": "Đức Mẹ Ban Ơn",
+   "theme": "saints",
+   "lang": "vi",
+   "base": "saint-graces"
+  },
+  "bookmark/saint-graces-zh": {
+   "type": "bookmark",
+   "title": "恩宠之母",
+   "theme": "saints",
+   "lang": "zh",
+   "base": "saint-graces"
+  },
+  "bookmark/saint-graces-ko": {
+   "type": "bookmark",
+   "title": "은총의 성모",
+   "theme": "saints",
+   "lang": "ko",
+   "base": "saint-graces"
+  },
+  "bookmark/saint-graces-ru": {
+   "type": "bookmark",
+   "title": "Богоматерь Благодатная",
+   "theme": "saints",
+   "lang": "ru",
+   "base": "saint-graces"
+  },
+  "bookmark/saint-graces-ar": {
+   "type": "bookmark",
+   "title": "سيدة النعم",
+   "theme": "saints",
+   "lang": "ar",
+   "base": "saint-graces"
+  },
+  "bookmark/saint-sacred-heart": {
+   "type": "bookmark",
+   "title": "Sacred Heart of Jesus",
+   "theme": "saints",
+   "lang": "en",
+   "base": "saint-sacred-heart"
+  },
+  "bookmark/saint-sacred-heart-pt": {
+   "type": "bookmark",
+   "title": "Sagrado Coração de Jesus",
+   "theme": "saints",
+   "lang": "pt",
+   "base": "saint-sacred-heart"
+  },
+  "bookmark/saint-sacred-heart-es": {
+   "type": "bookmark",
+   "title": "Sagrado Corazón de Jesús",
+   "theme": "saints",
+   "lang": "es",
+   "base": "saint-sacred-heart"
+  },
+  "bookmark/saint-sacred-heart-fr": {
+   "type": "bookmark",
+   "title": "Sacré-Cœur de Jésus",
+   "theme": "saints",
+   "lang": "fr",
+   "base": "saint-sacred-heart"
+  },
+  "bookmark/saint-sacred-heart-fil": {
+   "type": "bookmark",
+   "title": "Sagradong Puso ni Hesus",
+   "theme": "saints",
+   "lang": "fil",
+   "base": "saint-sacred-heart"
+  },
+  "bookmark/saint-sacred-heart-vi": {
+   "type": "bookmark",
+   "title": "Thánh Tâm Chúa Giêsu",
+   "theme": "saints",
+   "lang": "vi",
+   "base": "saint-sacred-heart"
+  },
+  "bookmark/saint-sacred-heart-zh": {
+   "type": "bookmark",
+   "title": "耶稣圣心",
+   "theme": "saints",
+   "lang": "zh",
+   "base": "saint-sacred-heart"
+  },
+  "bookmark/saint-sacred-heart-ko": {
+   "type": "bookmark",
+   "title": "예수 성심",
+   "theme": "saints",
+   "lang": "ko",
+   "base": "saint-sacred-heart"
+  },
+  "bookmark/saint-sacred-heart-ru": {
+   "type": "bookmark",
+   "title": "Пресвятое Сердце Иисуса",
+   "theme": "saints",
+   "lang": "ru",
+   "base": "saint-sacred-heart"
+  },
+  "bookmark/saint-sacred-heart-ar": {
+   "type": "bookmark",
+   "title": "قلب يسوع الأقدس",
+   "theme": "saints",
+   "lang": "ar",
+   "base": "saint-sacred-heart"
+  },
   "bookmark/one-more-chapter": {
    "type": "bookmark",
    "title": "Just one more chapter",
@@ -32413,6 +32623,706 @@
    "lang": "ar",
    "base": "saint-christopher"
   },
+  "card/saint-guadalupe": {
+   "type": "card",
+   "title": "Our Lady of Guadalupe",
+   "theme": "saints",
+   "lang": "en",
+   "base": "saint-guadalupe"
+  },
+  "card/saint-guadalupe-pt": {
+   "type": "card",
+   "title": "Nossa Senhora de Guadalupe",
+   "theme": "saints",
+   "lang": "pt",
+   "base": "saint-guadalupe"
+  },
+  "card/saint-guadalupe-es": {
+   "type": "card",
+   "title": "Nuestra Señora de Guadalupe",
+   "theme": "saints",
+   "lang": "es",
+   "base": "saint-guadalupe"
+  },
+  "card/saint-guadalupe-fr": {
+   "type": "card",
+   "title": "Notre-Dame de Guadalupe",
+   "theme": "saints",
+   "lang": "fr",
+   "base": "saint-guadalupe"
+  },
+  "card/saint-guadalupe-fil": {
+   "type": "card",
+   "title": "Our Lady of Guadalupe",
+   "theme": "saints",
+   "lang": "fil",
+   "base": "saint-guadalupe"
+  },
+  "card/saint-guadalupe-vi": {
+   "type": "card",
+   "title": "Đức Mẹ Guadalupe",
+   "theme": "saints",
+   "lang": "vi",
+   "base": "saint-guadalupe"
+  },
+  "card/saint-guadalupe-zh": {
+   "type": "card",
+   "title": "瓜达卢佩圣母",
+   "theme": "saints",
+   "lang": "zh",
+   "base": "saint-guadalupe"
+  },
+  "card/saint-guadalupe-ko": {
+   "type": "card",
+   "title": "과달루페의 성모",
+   "theme": "saints",
+   "lang": "ko",
+   "base": "saint-guadalupe"
+  },
+  "card/saint-guadalupe-ru": {
+   "type": "card",
+   "title": "Божья Матерь Гваделупская",
+   "theme": "saints",
+   "lang": "ru",
+   "base": "saint-guadalupe"
+  },
+  "card/saint-guadalupe-ar": {
+   "type": "card",
+   "title": "سيدة غوادالوبي",
+   "theme": "saints",
+   "lang": "ar",
+   "base": "saint-guadalupe"
+  },
+  "card/saint-fatima": {
+   "type": "card",
+   "title": "Our Lady of Fatima",
+   "theme": "saints",
+   "lang": "en",
+   "base": "saint-fatima"
+  },
+  "card/saint-fatima-pt": {
+   "type": "card",
+   "title": "Nossa Senhora de Fátima",
+   "theme": "saints",
+   "lang": "pt",
+   "base": "saint-fatima"
+  },
+  "card/saint-fatima-es": {
+   "type": "card",
+   "title": "Nuestra Señora de Fátima",
+   "theme": "saints",
+   "lang": "es",
+   "base": "saint-fatima"
+  },
+  "card/saint-fatima-fr": {
+   "type": "card",
+   "title": "Notre-Dame de Fatima",
+   "theme": "saints",
+   "lang": "fr",
+   "base": "saint-fatima"
+  },
+  "card/saint-fatima-fil": {
+   "type": "card",
+   "title": "Our Lady of Fatima",
+   "theme": "saints",
+   "lang": "fil",
+   "base": "saint-fatima"
+  },
+  "card/saint-fatima-vi": {
+   "type": "card",
+   "title": "Đức Mẹ Fatima",
+   "theme": "saints",
+   "lang": "vi",
+   "base": "saint-fatima"
+  },
+  "card/saint-fatima-zh": {
+   "type": "card",
+   "title": "法蒂玛圣母",
+   "theme": "saints",
+   "lang": "zh",
+   "base": "saint-fatima"
+  },
+  "card/saint-fatima-ko": {
+   "type": "card",
+   "title": "파티마의 성모",
+   "theme": "saints",
+   "lang": "ko",
+   "base": "saint-fatima"
+  },
+  "card/saint-fatima-ru": {
+   "type": "card",
+   "title": "Божья Матерь Фатимская",
+   "theme": "saints",
+   "lang": "ru",
+   "base": "saint-fatima"
+  },
+  "card/saint-fatima-ar": {
+   "type": "card",
+   "title": "سيدة فاطيما",
+   "theme": "saints",
+   "lang": "ar",
+   "base": "saint-fatima"
+  },
+  "card/saint-graces": {
+   "type": "card",
+   "title": "Our Lady of Grace",
+   "theme": "saints",
+   "lang": "en",
+   "base": "saint-graces"
+  },
+  "card/saint-graces-pt": {
+   "type": "card",
+   "title": "Nossa Senhora das Graças",
+   "theme": "saints",
+   "lang": "pt",
+   "base": "saint-graces"
+  },
+  "card/saint-graces-es": {
+   "type": "card",
+   "title": "Nuestra Señora de las Gracias",
+   "theme": "saints",
+   "lang": "es",
+   "base": "saint-graces"
+  },
+  "card/saint-graces-fr": {
+   "type": "card",
+   "title": "Notre-Dame des Grâces",
+   "theme": "saints",
+   "lang": "fr",
+   "base": "saint-graces"
+  },
+  "card/saint-graces-fil": {
+   "type": "card",
+   "title": "Our Lady of Grace",
+   "theme": "saints",
+   "lang": "fil",
+   "base": "saint-graces"
+  },
+  "card/saint-graces-vi": {
+   "type": "card",
+   "title": "Đức Mẹ Ban Ơn",
+   "theme": "saints",
+   "lang": "vi",
+   "base": "saint-graces"
+  },
+  "card/saint-graces-zh": {
+   "type": "card",
+   "title": "恩宠之母",
+   "theme": "saints",
+   "lang": "zh",
+   "base": "saint-graces"
+  },
+  "card/saint-graces-ko": {
+   "type": "card",
+   "title": "은총의 성모",
+   "theme": "saints",
+   "lang": "ko",
+   "base": "saint-graces"
+  },
+  "card/saint-graces-ru": {
+   "type": "card",
+   "title": "Богоматерь Благодатная",
+   "theme": "saints",
+   "lang": "ru",
+   "base": "saint-graces"
+  },
+  "card/saint-graces-ar": {
+   "type": "card",
+   "title": "سيدة النعم",
+   "theme": "saints",
+   "lang": "ar",
+   "base": "saint-graces"
+  },
+  "card/saint-sacred-heart": {
+   "type": "card",
+   "title": "Sacred Heart of Jesus",
+   "theme": "saints",
+   "lang": "en",
+   "base": "saint-sacred-heart"
+  },
+  "card/saint-sacred-heart-pt": {
+   "type": "card",
+   "title": "Sagrado Coração de Jesus",
+   "theme": "saints",
+   "lang": "pt",
+   "base": "saint-sacred-heart"
+  },
+  "card/saint-sacred-heart-es": {
+   "type": "card",
+   "title": "Sagrado Corazón de Jesús",
+   "theme": "saints",
+   "lang": "es",
+   "base": "saint-sacred-heart"
+  },
+  "card/saint-sacred-heart-fr": {
+   "type": "card",
+   "title": "Sacré-Cœur de Jésus",
+   "theme": "saints",
+   "lang": "fr",
+   "base": "saint-sacred-heart"
+  },
+  "card/saint-sacred-heart-fil": {
+   "type": "card",
+   "title": "Sagradong Puso ni Hesus",
+   "theme": "saints",
+   "lang": "fil",
+   "base": "saint-sacred-heart"
+  },
+  "card/saint-sacred-heart-vi": {
+   "type": "card",
+   "title": "Thánh Tâm Chúa Giêsu",
+   "theme": "saints",
+   "lang": "vi",
+   "base": "saint-sacred-heart"
+  },
+  "card/saint-sacred-heart-zh": {
+   "type": "card",
+   "title": "耶稣圣心",
+   "theme": "saints",
+   "lang": "zh",
+   "base": "saint-sacred-heart"
+  },
+  "card/saint-sacred-heart-ko": {
+   "type": "card",
+   "title": "예수 성심",
+   "theme": "saints",
+   "lang": "ko",
+   "base": "saint-sacred-heart"
+  },
+  "card/saint-sacred-heart-ru": {
+   "type": "card",
+   "title": "Пресвятое Сердце Иисуса",
+   "theme": "saints",
+   "lang": "ru",
+   "base": "saint-sacred-heart"
+  },
+  "card/saint-sacred-heart-ar": {
+   "type": "card",
+   "title": "قلب يسوع الأقدس",
+   "theme": "saints",
+   "lang": "ar",
+   "base": "saint-sacred-heart"
+  },
+  "card/baptism-lilies": {
+   "type": "card",
+   "title": "On your Baptism",
+   "theme": "faith",
+   "lang": "en",
+   "base": "baptism-lilies"
+  },
+  "card/baptism-lilies-pt": {
+   "type": "card",
+   "title": "No seu batizado",
+   "theme": "faith",
+   "lang": "pt",
+   "base": "baptism-lilies"
+  },
+  "card/baptism-lilies-es": {
+   "type": "card",
+   "title": "En tu bautizo",
+   "theme": "faith",
+   "lang": "es",
+   "base": "baptism-lilies"
+  },
+  "card/baptism-lilies-fr": {
+   "type": "card",
+   "title": "Pour ton baptême",
+   "theme": "faith",
+   "lang": "fr",
+   "base": "baptism-lilies"
+  },
+  "card/baptism-lilies-fil": {
+   "type": "card",
+   "title": "Sa iyong binyag",
+   "theme": "faith",
+   "lang": "fil",
+   "base": "baptism-lilies"
+  },
+  "card/baptism-lilies-vi": {
+   "type": "card",
+   "title": "Mừng ngày rửa tội",
+   "theme": "faith",
+   "lang": "vi",
+   "base": "baptism-lilies"
+  },
+  "card/baptism-lilies-zh": {
+   "type": "card",
+   "title": "受洗之喜",
+   "theme": "faith",
+   "lang": "zh",
+   "base": "baptism-lilies"
+  },
+  "card/baptism-lilies-ko": {
+   "type": "card",
+   "title": "세례를 축하합니다",
+   "theme": "faith",
+   "lang": "ko",
+   "base": "baptism-lilies"
+  },
+  "card/baptism-lilies-ru": {
+   "type": "card",
+   "title": "С крещением",
+   "theme": "faith",
+   "lang": "ru",
+   "base": "baptism-lilies"
+  },
+  "card/baptism-lilies-ar": {
+   "type": "card",
+   "title": "في يوم معموديتك",
+   "theme": "faith",
+   "lang": "ar",
+   "base": "baptism-lilies"
+  },
+  "card/communion-lilies": {
+   "type": "card",
+   "title": "On your First Communion",
+   "theme": "faith",
+   "lang": "en",
+   "base": "communion-lilies"
+  },
+  "card/communion-lilies-pt": {
+   "type": "card",
+   "title": "Na sua Primeira Comunhão",
+   "theme": "faith",
+   "lang": "pt",
+   "base": "communion-lilies"
+  },
+  "card/communion-lilies-es": {
+   "type": "card",
+   "title": "En tu Primera Comunión",
+   "theme": "faith",
+   "lang": "es",
+   "base": "communion-lilies"
+  },
+  "card/communion-lilies-fr": {
+   "type": "card",
+   "title": "Pour ta première communion",
+   "theme": "faith",
+   "lang": "fr",
+   "base": "communion-lilies"
+  },
+  "card/communion-lilies-fil": {
+   "type": "card",
+   "title": "Sa iyong Unang Komunyon",
+   "theme": "faith",
+   "lang": "fil",
+   "base": "communion-lilies"
+  },
+  "card/communion-lilies-vi": {
+   "type": "card",
+   "title": "Mừng Rước lễ lần đầu",
+   "theme": "faith",
+   "lang": "vi",
+   "base": "communion-lilies"
+  },
+  "card/communion-lilies-zh": {
+   "type": "card",
+   "title": "初领圣体之喜",
+   "theme": "faith",
+   "lang": "zh",
+   "base": "communion-lilies"
+  },
+  "card/communion-lilies-ko": {
+   "type": "card",
+   "title": "첫영성체를 축하합니다",
+   "theme": "faith",
+   "lang": "ko",
+   "base": "communion-lilies"
+  },
+  "card/communion-lilies-ru": {
+   "type": "card",
+   "title": "С Первым Причастием",
+   "theme": "faith",
+   "lang": "ru",
+   "base": "communion-lilies"
+  },
+  "card/communion-lilies-ar": {
+   "type": "card",
+   "title": "في يوم مناولتك الأولى",
+   "theme": "faith",
+   "lang": "ar",
+   "base": "communion-lilies"
+  },
+  "card/diwali-marigold": {
+   "type": "card",
+   "title": "Happy Diwali",
+   "theme": "faith",
+   "lang": "en",
+   "base": "diwali-marigold"
+  },
+  "card/diwali-marigold-pt": {
+   "type": "card",
+   "title": "Feliz Diwali",
+   "theme": "faith",
+   "lang": "pt",
+   "base": "diwali-marigold"
+  },
+  "card/diwali-marigold-es": {
+   "type": "card",
+   "title": "Feliz Diwali",
+   "theme": "faith",
+   "lang": "es",
+   "base": "diwali-marigold"
+  },
+  "card/diwali-marigold-fr": {
+   "type": "card",
+   "title": "Joyeux Diwali",
+   "theme": "faith",
+   "lang": "fr",
+   "base": "diwali-marigold"
+  },
+  "card/diwali-marigold-fil": {
+   "type": "card",
+   "title": "Maligayang Diwali",
+   "theme": "faith",
+   "lang": "fil",
+   "base": "diwali-marigold"
+  },
+  "card/diwali-marigold-vi": {
+   "type": "card",
+   "title": "Chúc mừng Diwali",
+   "theme": "faith",
+   "lang": "vi",
+   "base": "diwali-marigold"
+  },
+  "card/diwali-marigold-zh": {
+   "type": "card",
+   "title": "排灯节快乐",
+   "theme": "faith",
+   "lang": "zh",
+   "base": "diwali-marigold"
+  },
+  "card/diwali-marigold-ko": {
+   "type": "card",
+   "title": "행복한 디왈리",
+   "theme": "faith",
+   "lang": "ko",
+   "base": "diwali-marigold"
+  },
+  "card/diwali-marigold-ru": {
+   "type": "card",
+   "title": "Счастливого Дивали",
+   "theme": "faith",
+   "lang": "ru",
+   "base": "diwali-marigold"
+  },
+  "card/diwali-marigold-ar": {
+   "type": "card",
+   "title": "ديوالي سعيد",
+   "theme": "faith",
+   "lang": "ar",
+   "base": "diwali-marigold"
+  },
+  "card/eid-flowers": {
+   "type": "card",
+   "title": "Eid Mubarak",
+   "theme": "faith",
+   "lang": "en",
+   "base": "eid-flowers"
+  },
+  "card/eid-flowers-pt": {
+   "type": "card",
+   "title": "Eid Mubarak",
+   "theme": "faith",
+   "lang": "pt",
+   "base": "eid-flowers"
+  },
+  "card/eid-flowers-es": {
+   "type": "card",
+   "title": "Eid Mubarak",
+   "theme": "faith",
+   "lang": "es",
+   "base": "eid-flowers"
+  },
+  "card/eid-flowers-fr": {
+   "type": "card",
+   "title": "Aïd Moubarak",
+   "theme": "faith",
+   "lang": "fr",
+   "base": "eid-flowers"
+  },
+  "card/eid-flowers-fil": {
+   "type": "card",
+   "title": "Eid Mubarak",
+   "theme": "faith",
+   "lang": "fil",
+   "base": "eid-flowers"
+  },
+  "card/eid-flowers-vi": {
+   "type": "card",
+   "title": "Eid Mubarak",
+   "theme": "faith",
+   "lang": "vi",
+   "base": "eid-flowers"
+  },
+  "card/eid-flowers-zh": {
+   "type": "card",
+   "title": "尔德节吉庆",
+   "theme": "faith",
+   "lang": "zh",
+   "base": "eid-flowers"
+  },
+  "card/eid-flowers-ko": {
+   "type": "card",
+   "title": "이드 무바라크",
+   "theme": "faith",
+   "lang": "ko",
+   "base": "eid-flowers"
+  },
+  "card/eid-flowers-ru": {
+   "type": "card",
+   "title": "Ид мубарак",
+   "theme": "faith",
+   "lang": "ru",
+   "base": "eid-flowers"
+  },
+  "card/eid-flowers-ar": {
+   "type": "card",
+   "title": "عيد مبارك",
+   "theme": "faith",
+   "lang": "ar",
+   "base": "eid-flowers"
+  },
+  "card/hanukkah-blue": {
+   "type": "card",
+   "title": "Happy Hanukkah",
+   "theme": "faith",
+   "lang": "en",
+   "base": "hanukkah-blue"
+  },
+  "card/hanukkah-blue-pt": {
+   "type": "card",
+   "title": "Feliz Hanukkah",
+   "theme": "faith",
+   "lang": "pt",
+   "base": "hanukkah-blue"
+  },
+  "card/hanukkah-blue-es": {
+   "type": "card",
+   "title": "Feliz Janucá",
+   "theme": "faith",
+   "lang": "es",
+   "base": "hanukkah-blue"
+  },
+  "card/hanukkah-blue-fr": {
+   "type": "card",
+   "title": "Joyeux Hanoucca",
+   "theme": "faith",
+   "lang": "fr",
+   "base": "hanukkah-blue"
+  },
+  "card/hanukkah-blue-fil": {
+   "type": "card",
+   "title": "Maligayang Hanukkah",
+   "theme": "faith",
+   "lang": "fil",
+   "base": "hanukkah-blue"
+  },
+  "card/hanukkah-blue-vi": {
+   "type": "card",
+   "title": "Chúc mừng Hanukkah",
+   "theme": "faith",
+   "lang": "vi",
+   "base": "hanukkah-blue"
+  },
+  "card/hanukkah-blue-zh": {
+   "type": "card",
+   "title": "光明节快乐",
+   "theme": "faith",
+   "lang": "zh",
+   "base": "hanukkah-blue"
+  },
+  "card/hanukkah-blue-ko": {
+   "type": "card",
+   "title": "행복한 하누카",
+   "theme": "faith",
+   "lang": "ko",
+   "base": "hanukkah-blue"
+  },
+  "card/hanukkah-blue-ru": {
+   "type": "card",
+   "title": "Счастливой Хануки",
+   "theme": "faith",
+   "lang": "ru",
+   "base": "hanukkah-blue"
+  },
+  "card/hanukkah-blue-ar": {
+   "type": "card",
+   "title": "حانوكا سعيد",
+   "theme": "faith",
+   "lang": "ar",
+   "base": "hanukkah-blue"
+  },
+  "card/ramadan-lotus": {
+   "type": "card",
+   "title": "Ramadan Kareem",
+   "theme": "faith",
+   "lang": "en",
+   "base": "ramadan-lotus"
+  },
+  "card/ramadan-lotus-pt": {
+   "type": "card",
+   "title": "Ramadan Kareem",
+   "theme": "faith",
+   "lang": "pt",
+   "base": "ramadan-lotus"
+  },
+  "card/ramadan-lotus-es": {
+   "type": "card",
+   "title": "Ramadán Kareem",
+   "theme": "faith",
+   "lang": "es",
+   "base": "ramadan-lotus"
+  },
+  "card/ramadan-lotus-fr": {
+   "type": "card",
+   "title": "Ramadan Karim",
+   "theme": "faith",
+   "lang": "fr",
+   "base": "ramadan-lotus"
+  },
+  "card/ramadan-lotus-fil": {
+   "type": "card",
+   "title": "Ramadan Kareem",
+   "theme": "faith",
+   "lang": "fil",
+   "base": "ramadan-lotus"
+  },
+  "card/ramadan-lotus-vi": {
+   "type": "card",
+   "title": "Ramadan Kareem",
+   "theme": "faith",
+   "lang": "vi",
+   "base": "ramadan-lotus"
+  },
+  "card/ramadan-lotus-zh": {
+   "type": "card",
+   "title": "斋月吉庆",
+   "theme": "faith",
+   "lang": "zh",
+   "base": "ramadan-lotus"
+  },
+  "card/ramadan-lotus-ko": {
+   "type": "card",
+   "title": "라마단 카림",
+   "theme": "faith",
+   "lang": "ko",
+   "base": "ramadan-lotus"
+  },
+  "card/ramadan-lotus-ru": {
+   "type": "card",
+   "title": "Рамадан карим",
+   "theme": "faith",
+   "lang": "ru",
+   "base": "ramadan-lotus"
+  },
+  "card/ramadan-lotus-ar": {
+   "type": "card",
+   "title": "رمضان كريم",
+   "theme": "faith",
+   "lang": "ar",
+   "base": "ramadan-lotus"
+  },
   "card/funny-cake-crash": {
    "type": "card",
    "title": "I was going to bring the cake",
@@ -33812,6 +34722,1686 @@
    "theme": "faith",
    "lang": "ar",
    "base": "vesak-lotus"
+  },
+  "card/funny-turtle-rush": {
+   "type": "card",
+   "title": "I left last week",
+   "theme": "funny",
+   "lang": "en",
+   "base": "funny-turtle-rush"
+  },
+  "card/funny-turtle-rush-pt": {
+   "type": "card",
+   "title": "Eu saí na semana passada",
+   "theme": "funny",
+   "lang": "pt",
+   "base": "funny-turtle-rush"
+  },
+  "card/funny-turtle-rush-es": {
+   "type": "card",
+   "title": "Salí la semana pasada",
+   "theme": "funny",
+   "lang": "es",
+   "base": "funny-turtle-rush"
+  },
+  "card/funny-turtle-rush-fr": {
+   "type": "card",
+   "title": "Je suis parti la semaine dernière",
+   "theme": "funny",
+   "lang": "fr",
+   "base": "funny-turtle-rush"
+  },
+  "card/funny-turtle-rush-fil": {
+   "type": "card",
+   "title": "Noong isang linggo pa ako umalis",
+   "theme": "funny",
+   "lang": "fil",
+   "base": "funny-turtle-rush"
+  },
+  "card/funny-turtle-rush-vi": {
+   "type": "card",
+   "title": "Mình đi từ tuần trước",
+   "theme": "funny",
+   "lang": "vi",
+   "base": "funny-turtle-rush"
+  },
+  "card/funny-turtle-rush-zh": {
+   "type": "card",
+   "title": "我上星期就出发了",
+   "theme": "funny",
+   "lang": "zh",
+   "base": "funny-turtle-rush"
+  },
+  "card/funny-turtle-rush-ko": {
+   "type": "card",
+   "title": "지난주에 출발했어요",
+   "theme": "funny",
+   "lang": "ko",
+   "base": "funny-turtle-rush"
+  },
+  "card/funny-turtle-rush-ru": {
+   "type": "card",
+   "title": "Я вышел ещё на прошлой неделе",
+   "theme": "funny",
+   "lang": "ru",
+   "base": "funny-turtle-rush"
+  },
+  "card/funny-turtle-rush-ar": {
+   "type": "card",
+   "title": "خرجت منذ الأسبوع الماضي",
+   "theme": "funny",
+   "lang": "ar",
+   "base": "funny-turtle-rush"
+  },
+  "card/funny-spa-capybara": {
+   "type": "card",
+   "title": "Today you do nothing",
+   "theme": "funny",
+   "lang": "en",
+   "base": "funny-spa-capybara"
+  },
+  "card/funny-spa-capybara-pt": {
+   "type": "card",
+   "title": "Hoje você não faz nada",
+   "theme": "funny",
+   "lang": "pt",
+   "base": "funny-spa-capybara"
+  },
+  "card/funny-spa-capybara-es": {
+   "type": "card",
+   "title": "Hoy no haces nada",
+   "theme": "funny",
+   "lang": "es",
+   "base": "funny-spa-capybara"
+  },
+  "card/funny-spa-capybara-fr": {
+   "type": "card",
+   "title": "Aujourd’hui, tu ne fais rien",
+   "theme": "funny",
+   "lang": "fr",
+   "base": "funny-spa-capybara"
+  },
+  "card/funny-spa-capybara-fil": {
+   "type": "card",
+   "title": "Wala kang gagawin ngayon",
+   "theme": "funny",
+   "lang": "fil",
+   "base": "funny-spa-capybara"
+  },
+  "card/funny-spa-capybara-vi": {
+   "type": "card",
+   "title": "Hôm nay bạn không làm gì cả",
+   "theme": "funny",
+   "lang": "vi",
+   "base": "funny-spa-capybara"
+  },
+  "card/funny-spa-capybara-zh": {
+   "type": "card",
+   "title": "今天你什么都别做",
+   "theme": "funny",
+   "lang": "zh",
+   "base": "funny-spa-capybara"
+  },
+  "card/funny-spa-capybara-ko": {
+   "type": "card",
+   "title": "오늘은 아무것도 하지 마세요",
+   "theme": "funny",
+   "lang": "ko",
+   "base": "funny-spa-capybara"
+  },
+  "card/funny-spa-capybara-ru": {
+   "type": "card",
+   "title": "Сегодня ты ничего не делаешь",
+   "theme": "funny",
+   "lang": "ru",
+   "base": "funny-spa-capybara"
+  },
+  "card/funny-spa-capybara-ar": {
+   "type": "card",
+   "title": "اليوم لا تفعل شيئًا",
+   "theme": "funny",
+   "lang": "ar",
+   "base": "funny-spa-capybara"
+  },
+  "card/funny-pigeon-post": {
+   "type": "card",
+   "title": "Special delivery",
+   "theme": "funny",
+   "lang": "en",
+   "base": "funny-pigeon-post"
+  },
+  "card/funny-pigeon-post-pt": {
+   "type": "card",
+   "title": "Entrega especial",
+   "theme": "funny",
+   "lang": "pt",
+   "base": "funny-pigeon-post"
+  },
+  "card/funny-pigeon-post-es": {
+   "type": "card",
+   "title": "Entrega especial",
+   "theme": "funny",
+   "lang": "es",
+   "base": "funny-pigeon-post"
+  },
+  "card/funny-pigeon-post-fr": {
+   "type": "card",
+   "title": "Livraison spéciale",
+   "theme": "funny",
+   "lang": "fr",
+   "base": "funny-pigeon-post"
+  },
+  "card/funny-pigeon-post-fil": {
+   "type": "card",
+   "title": "Espesyal na padala",
+   "theme": "funny",
+   "lang": "fil",
+   "base": "funny-pigeon-post"
+  },
+  "card/funny-pigeon-post-vi": {
+   "type": "card",
+   "title": "Giao hàng đặc biệt",
+   "theme": "funny",
+   "lang": "vi",
+   "base": "funny-pigeon-post"
+  },
+  "card/funny-pigeon-post-zh": {
+   "type": "card",
+   "title": "特快专递",
+   "theme": "funny",
+   "lang": "zh",
+   "base": "funny-pigeon-post"
+  },
+  "card/funny-pigeon-post-ko": {
+   "type": "card",
+   "title": "특별 배송이에요",
+   "theme": "funny",
+   "lang": "ko",
+   "base": "funny-pigeon-post"
+  },
+  "card/funny-pigeon-post-ru": {
+   "type": "card",
+   "title": "Особая доставка",
+   "theme": "funny",
+   "lang": "ru",
+   "base": "funny-pigeon-post"
+  },
+  "card/funny-pigeon-post-ar": {
+   "type": "card",
+   "title": "توصيل خاص",
+   "theme": "funny",
+   "lang": "ar",
+   "base": "funny-pigeon-post"
+  },
+  "card/funny-tight-box": {
+   "type": "card",
+   "title": "If it fits, it’s mine",
+   "theme": "funny",
+   "lang": "en",
+   "base": "funny-tight-box"
+  },
+  "card/funny-tight-box-pt": {
+   "type": "card",
+   "title": "Coube, é meu",
+   "theme": "funny",
+   "lang": "pt",
+   "base": "funny-tight-box"
+  },
+  "card/funny-tight-box-es": {
+   "type": "card",
+   "title": "Si quepo, es mío",
+   "theme": "funny",
+   "lang": "es",
+   "base": "funny-tight-box"
+  },
+  "card/funny-tight-box-fr": {
+   "type": "card",
+   "title": "Si ça rentre, c’est à moi",
+   "theme": "funny",
+   "lang": "fr",
+   "base": "funny-tight-box"
+  },
+  "card/funny-tight-box-fil": {
+   "type": "card",
+   "title": "Kung kasya, akin na",
+   "theme": "funny",
+   "lang": "fil",
+   "base": "funny-tight-box"
+  },
+  "card/funny-tight-box-vi": {
+   "type": "card",
+   "title": "Vừa là của mình",
+   "theme": "funny",
+   "lang": "vi",
+   "base": "funny-tight-box"
+  },
+  "card/funny-tight-box-zh": {
+   "type": "card",
+   "title": "装得下就是我的",
+   "theme": "funny",
+   "lang": "zh",
+   "base": "funny-tight-box"
+  },
+  "card/funny-tight-box-ko": {
+   "type": "card",
+   "title": "들어가면 내 거예요",
+   "theme": "funny",
+   "lang": "ko",
+   "base": "funny-tight-box"
+  },
+  "card/funny-tight-box-ru": {
+   "type": "card",
+   "title": "Влез, значит моё",
+   "theme": "funny",
+   "lang": "ru",
+   "base": "funny-tight-box"
+  },
+  "card/funny-tight-box-ar": {
+   "type": "card",
+   "title": "ما دام يتّسع لي فهو لي",
+   "theme": "funny",
+   "lang": "ar",
+   "base": "funny-tight-box"
+  },
+  "card/funny-free-hugs": {
+   "type": "card",
+   "title": "Free hugs",
+   "theme": "funny",
+   "lang": "en",
+   "base": "funny-free-hugs"
+  },
+  "card/funny-free-hugs-pt": {
+   "type": "card",
+   "title": "Abraço grátis",
+   "theme": "funny",
+   "lang": "pt",
+   "base": "funny-free-hugs"
+  },
+  "card/funny-free-hugs-es": {
+   "type": "card",
+   "title": "Abrazos gratis",
+   "theme": "funny",
+   "lang": "es",
+   "base": "funny-free-hugs"
+  },
+  "card/funny-free-hugs-fr": {
+   "type": "card",
+   "title": "Câlins gratuits",
+   "theme": "funny",
+   "lang": "fr",
+   "base": "funny-free-hugs"
+  },
+  "card/funny-free-hugs-fil": {
+   "type": "card",
+   "title": "Libreng yakap",
+   "theme": "funny",
+   "lang": "fil",
+   "base": "funny-free-hugs"
+  },
+  "card/funny-free-hugs-vi": {
+   "type": "card",
+   "title": "Ôm miễn phí",
+   "theme": "funny",
+   "lang": "vi",
+   "base": "funny-free-hugs"
+  },
+  "card/funny-free-hugs-zh": {
+   "type": "card",
+   "title": "免费拥抱",
+   "theme": "funny",
+   "lang": "zh",
+   "base": "funny-free-hugs"
+  },
+  "card/funny-free-hugs-ko": {
+   "type": "card",
+   "title": "공짜로 안아 드려요",
+   "theme": "funny",
+   "lang": "ko",
+   "base": "funny-free-hugs"
+  },
+  "card/funny-free-hugs-ru": {
+   "type": "card",
+   "title": "Обнимаю бесплатно",
+   "theme": "funny",
+   "lang": "ru",
+   "base": "funny-free-hugs"
+  },
+  "card/funny-free-hugs-ar": {
+   "type": "card",
+   "title": "عناق مجاني",
+   "theme": "funny",
+   "lang": "ar",
+   "base": "funny-free-hugs"
+  },
+  "card/funny-toast-love": {
+   "type": "card",
+   "title": "We’re the perfect breakfast",
+   "theme": "funny",
+   "lang": "en",
+   "base": "funny-toast-love"
+  },
+  "card/funny-toast-love-pt": {
+   "type": "card",
+   "title": "Somos o café da manhã perfeito",
+   "theme": "funny",
+   "lang": "pt",
+   "base": "funny-toast-love"
+  },
+  "card/funny-toast-love-es": {
+   "type": "card",
+   "title": "Somos el desayuno perfecto",
+   "theme": "funny",
+   "lang": "es",
+   "base": "funny-toast-love"
+  },
+  "card/funny-toast-love-fr": {
+   "type": "card",
+   "title": "On est le petit déjeuner parfait",
+   "theme": "funny",
+   "lang": "fr",
+   "base": "funny-toast-love"
+  },
+  "card/funny-toast-love-fil": {
+   "type": "card",
+   "title": "Tayo ang perpektong almusal",
+   "theme": "funny",
+   "lang": "fil",
+   "base": "funny-toast-love"
+  },
+  "card/funny-toast-love-vi": {
+   "type": "card",
+   "title": "Mình là bữa sáng hoàn hảo",
+   "theme": "funny",
+   "lang": "vi",
+   "base": "funny-toast-love"
+  },
+  "card/funny-toast-love-zh": {
+   "type": "card",
+   "title": "我们是完美的早餐",
+   "theme": "funny",
+   "lang": "zh",
+   "base": "funny-toast-love"
+  },
+  "card/funny-toast-love-ko": {
+   "type": "card",
+   "title": "우린 완벽한 아침이에요",
+   "theme": "funny",
+   "lang": "ko",
+   "base": "funny-toast-love"
+  },
+  "card/funny-toast-love-ru": {
+   "type": "card",
+   "title": "Мы идеальный завтрак",
+   "theme": "funny",
+   "lang": "ru",
+   "base": "funny-toast-love"
+  },
+  "card/funny-toast-love-ar": {
+   "type": "card",
+   "title": "نحن الفطور المثالي",
+   "theme": "funny",
+   "lang": "ar",
+   "base": "funny-toast-love"
+  },
+  "card/funny-odd-socks": {
+   "type": "card",
+   "title": "We don’t match at all",
+   "theme": "funny",
+   "lang": "en",
+   "base": "funny-odd-socks"
+  },
+  "card/funny-odd-socks-pt": {
+   "type": "card",
+   "title": "A gente não combina nada",
+   "theme": "funny",
+   "lang": "pt",
+   "base": "funny-odd-socks"
+  },
+  "card/funny-odd-socks-es": {
+   "type": "card",
+   "title": "No combinamos nada",
+   "theme": "funny",
+   "lang": "es",
+   "base": "funny-odd-socks"
+  },
+  "card/funny-odd-socks-fr": {
+   "type": "card",
+   "title": "On n’est pas du tout assortis",
+   "theme": "funny",
+   "lang": "fr",
+   "base": "funny-odd-socks"
+  },
+  "card/funny-odd-socks-fil": {
+   "type": "card",
+   "title": "Hindi tayo bagay",
+   "theme": "funny",
+   "lang": "fil",
+   "base": "funny-odd-socks"
+  },
+  "card/funny-odd-socks-vi": {
+   "type": "card",
+   "title": "Mình chẳng hợp gì cả",
+   "theme": "funny",
+   "lang": "vi",
+   "base": "funny-odd-socks"
+  },
+  "card/funny-odd-socks-zh": {
+   "type": "card",
+   "title": "我们一点都不配",
+   "theme": "funny",
+   "lang": "zh",
+   "base": "funny-odd-socks"
+  },
+  "card/funny-odd-socks-ko": {
+   "type": "card",
+   "title": "우린 하나도 안 어울려요",
+   "theme": "funny",
+   "lang": "ko",
+   "base": "funny-odd-socks"
+  },
+  "card/funny-odd-socks-ru": {
+   "type": "card",
+   "title": "Мы совсем не пара",
+   "theme": "funny",
+   "lang": "ru",
+   "base": "funny-odd-socks"
+  },
+  "card/funny-odd-socks-ar": {
+   "type": "card",
+   "title": "لا نتشابه أبدًا",
+   "theme": "funny",
+   "lang": "ar",
+   "base": "funny-odd-socks"
+  },
+  "card/funny-sliding-penguins": {
+   "type": "card",
+   "title": "Here comes another year",
+   "theme": "funny",
+   "lang": "en",
+   "base": "funny-sliding-penguins"
+  },
+  "card/funny-sliding-penguins-pt": {
+   "type": "card",
+   "title": "Lá vem mais um ano",
+   "theme": "funny",
+   "lang": "pt",
+   "base": "funny-sliding-penguins"
+  },
+  "card/funny-sliding-penguins-es": {
+   "type": "card",
+   "title": "Ahí viene otro año",
+   "theme": "funny",
+   "lang": "es",
+   "base": "funny-sliding-penguins"
+  },
+  "card/funny-sliding-penguins-fr": {
+   "type": "card",
+   "title": "Voilà une année de plus",
+   "theme": "funny",
+   "lang": "fr",
+   "base": "funny-sliding-penguins"
+  },
+  "card/funny-sliding-penguins-fil": {
+   "type": "card",
+   "title": "Heto na ang isa pang taon",
+   "theme": "funny",
+   "lang": "fil",
+   "base": "funny-sliding-penguins"
+  },
+  "card/funny-sliding-penguins-vi": {
+   "type": "card",
+   "title": "Lại thêm một năm nữa",
+   "theme": "funny",
+   "lang": "vi",
+   "base": "funny-sliding-penguins"
+  },
+  "card/funny-sliding-penguins-zh": {
+   "type": "card",
+   "title": "又一年来了",
+   "theme": "funny",
+   "lang": "zh",
+   "base": "funny-sliding-penguins"
+  },
+  "card/funny-sliding-penguins-ko": {
+   "type": "card",
+   "title": "또 한 해가 와요",
+   "theme": "funny",
+   "lang": "ko",
+   "base": "funny-sliding-penguins"
+  },
+  "card/funny-sliding-penguins-ru": {
+   "type": "card",
+   "title": "А вот и ещё один год",
+   "theme": "funny",
+   "lang": "ru",
+   "base": "funny-sliding-penguins"
+  },
+  "card/funny-sliding-penguins-ar": {
+   "type": "card",
+   "title": "ها قد جاء عام آخر",
+   "theme": "funny",
+   "lang": "ar",
+   "base": "funny-sliding-penguins"
+  },
+  "card/funny-sorry-plant": {
+   "type": "card",
+   "title": "I know, I forgot",
+   "theme": "funny",
+   "lang": "en",
+   "base": "funny-sorry-plant"
+  },
+  "card/funny-sorry-plant-pt": {
+   "type": "card",
+   "title": "Eu sei, eu esqueci",
+   "theme": "funny",
+   "lang": "pt",
+   "base": "funny-sorry-plant"
+  },
+  "card/funny-sorry-plant-es": {
+   "type": "card",
+   "title": "Lo sé, se me olvidó",
+   "theme": "funny",
+   "lang": "es",
+   "base": "funny-sorry-plant"
+  },
+  "card/funny-sorry-plant-fr": {
+   "type": "card",
+   "title": "Je sais, j’ai oublié",
+   "theme": "funny",
+   "lang": "fr",
+   "base": "funny-sorry-plant"
+  },
+  "card/funny-sorry-plant-fil": {
+   "type": "card",
+   "title": "Alam ko, nakalimutan ko",
+   "theme": "funny",
+   "lang": "fil",
+   "base": "funny-sorry-plant"
+  },
+  "card/funny-sorry-plant-vi": {
+   "type": "card",
+   "title": "Mình biết, mình quên mất",
+   "theme": "funny",
+   "lang": "vi",
+   "base": "funny-sorry-plant"
+  },
+  "card/funny-sorry-plant-zh": {
+   "type": "card",
+   "title": "我知道，我忘了",
+   "theme": "funny",
+   "lang": "zh",
+   "base": "funny-sorry-plant"
+  },
+  "card/funny-sorry-plant-ko": {
+   "type": "card",
+   "title": "알아요, 깜빡했어요",
+   "theme": "funny",
+   "lang": "ko",
+   "base": "funny-sorry-plant"
+  },
+  "card/funny-sorry-plant-ru": {
+   "type": "card",
+   "title": "Знаю, я забыл",
+   "theme": "funny",
+   "lang": "ru",
+   "base": "funny-sorry-plant"
+  },
+  "card/funny-sorry-plant-ar": {
+   "type": "card",
+   "title": "أعرف، لقد نسيت",
+   "theme": "funny",
+   "lang": "ar",
+   "base": "funny-sorry-plant"
+  },
+  "card/funny-monday-bear": {
+   "type": "card",
+   "title": "Good morning? Says who?",
+   "theme": "funny",
+   "lang": "en",
+   "base": "funny-monday-bear"
+  },
+  "card/funny-monday-bear-pt": {
+   "type": "card",
+   "title": "Bom dia? Quem disse?",
+   "theme": "funny",
+   "lang": "pt",
+   "base": "funny-monday-bear"
+  },
+  "card/funny-monday-bear-es": {
+   "type": "card",
+   "title": "¿Buenos días? ¿Quién lo dice?",
+   "theme": "funny",
+   "lang": "es",
+   "base": "funny-monday-bear"
+  },
+  "card/funny-monday-bear-fr": {
+   "type": "card",
+   "title": "Bonjour ? Qui a dit ça ?",
+   "theme": "funny",
+   "lang": "fr",
+   "base": "funny-monday-bear"
+  },
+  "card/funny-monday-bear-fil": {
+   "type": "card",
+   "title": "Magandang umaga? Sino’ng may sabi?",
+   "theme": "funny",
+   "lang": "fil",
+   "base": "funny-monday-bear"
+  },
+  "card/funny-monday-bear-vi": {
+   "type": "card",
+   "title": "Chào buổi sáng? Ai nói thế?",
+   "theme": "funny",
+   "lang": "vi",
+   "base": "funny-monday-bear"
+  },
+  "card/funny-monday-bear-zh": {
+   "type": "card",
+   "title": "早上好？谁说的？",
+   "theme": "funny",
+   "lang": "zh",
+   "base": "funny-monday-bear"
+  },
+  "card/funny-monday-bear-ko": {
+   "type": "card",
+   "title": "좋은 아침? 누가 그래요?",
+   "theme": "funny",
+   "lang": "ko",
+   "base": "funny-monday-bear"
+  },
+  "card/funny-monday-bear-ru": {
+   "type": "card",
+   "title": "Доброе утро? Кто сказал?",
+   "theme": "funny",
+   "lang": "ru",
+   "base": "funny-monday-bear"
+  },
+  "card/funny-monday-bear-ar": {
+   "type": "card",
+   "title": "صباح الخير؟ من قال ذلك؟",
+   "theme": "funny",
+   "lang": "ar",
+   "base": "funny-monday-bear"
+  },
+  "card/funny-shocked-raccoon": {
+   "type": "card",
+   "title": "Wait, I graduated?",
+   "theme": "funny",
+   "lang": "en",
+   "base": "funny-shocked-raccoon"
+  },
+  "card/funny-shocked-raccoon-pt": {
+   "type": "card",
+   "title": "Espera, eu me formei?",
+   "theme": "funny",
+   "lang": "pt",
+   "base": "funny-shocked-raccoon"
+  },
+  "card/funny-shocked-raccoon-es": {
+   "type": "card",
+   "title": "Espera, ¿me gradué?",
+   "theme": "funny",
+   "lang": "es",
+   "base": "funny-shocked-raccoon"
+  },
+  "card/funny-shocked-raccoon-fr": {
+   "type": "card",
+   "title": "Attends, j’ai mon diplôme ?",
+   "theme": "funny",
+   "lang": "fr",
+   "base": "funny-shocked-raccoon"
+  },
+  "card/funny-shocked-raccoon-fil": {
+   "type": "card",
+   "title": "Teka, nagtapos ako?",
+   "theme": "funny",
+   "lang": "fil",
+   "base": "funny-shocked-raccoon"
+  },
+  "card/funny-shocked-raccoon-vi": {
+   "type": "card",
+   "title": "Khoan, mình tốt nghiệp rồi à?",
+   "theme": "funny",
+   "lang": "vi",
+   "base": "funny-shocked-raccoon"
+  },
+  "card/funny-shocked-raccoon-zh": {
+   "type": "card",
+   "title": "等等，我毕业了？",
+   "theme": "funny",
+   "lang": "zh",
+   "base": "funny-shocked-raccoon"
+  },
+  "card/funny-shocked-raccoon-ko": {
+   "type": "card",
+   "title": "잠깐, 저 졸업했어요?",
+   "theme": "funny",
+   "lang": "ko",
+   "base": "funny-shocked-raccoon"
+  },
+  "card/funny-shocked-raccoon-ru": {
+   "type": "card",
+   "title": "Погодите, я закончил?",
+   "theme": "funny",
+   "lang": "ru",
+   "base": "funny-shocked-raccoon"
+  },
+  "card/funny-shocked-raccoon-ar": {
+   "type": "card",
+   "title": "مهلًا، هل تخرّجت؟",
+   "theme": "funny",
+   "lang": "ar",
+   "base": "funny-shocked-raccoon"
+  },
+  "card/funny-wise-donkey": {
+   "type": "card",
+   "title": "Now I know everything",
+   "theme": "funny",
+   "lang": "en",
+   "base": "funny-wise-donkey"
+  },
+  "card/funny-wise-donkey-pt": {
+   "type": "card",
+   "title": "Agora eu sei de tudo",
+   "theme": "funny",
+   "lang": "pt",
+   "base": "funny-wise-donkey"
+  },
+  "card/funny-wise-donkey-es": {
+   "type": "card",
+   "title": "Ahora lo sé todo",
+   "theme": "funny",
+   "lang": "es",
+   "base": "funny-wise-donkey"
+  },
+  "card/funny-wise-donkey-fr": {
+   "type": "card",
+   "title": "Maintenant, je sais tout",
+   "theme": "funny",
+   "lang": "fr",
+   "base": "funny-wise-donkey"
+  },
+  "card/funny-wise-donkey-fil": {
+   "type": "card",
+   "title": "Alam ko na ang lahat",
+   "theme": "funny",
+   "lang": "fil",
+   "base": "funny-wise-donkey"
+  },
+  "card/funny-wise-donkey-vi": {
+   "type": "card",
+   "title": "Giờ mình biết hết rồi",
+   "theme": "funny",
+   "lang": "vi",
+   "base": "funny-wise-donkey"
+  },
+  "card/funny-wise-donkey-zh": {
+   "type": "card",
+   "title": "现在我什么都懂了",
+   "theme": "funny",
+   "lang": "zh",
+   "base": "funny-wise-donkey"
+  },
+  "card/funny-wise-donkey-ko": {
+   "type": "card",
+   "title": "이제 난 다 알아요",
+   "theme": "funny",
+   "lang": "ko",
+   "base": "funny-wise-donkey"
+  },
+  "card/funny-wise-donkey-ru": {
+   "type": "card",
+   "title": "Теперь я знаю всё",
+   "theme": "funny",
+   "lang": "ru",
+   "base": "funny-wise-donkey"
+  },
+  "card/funny-wise-donkey-ar": {
+   "type": "card",
+   "title": "الآن أعرف كل شيء",
+   "theme": "funny",
+   "lang": "ar",
+   "base": "funny-wise-donkey"
+  },
+  "card/funny-angry-goose": {
+   "type": "card",
+   "title": "I’m not mad",
+   "theme": "funny",
+   "lang": "en",
+   "base": "funny-angry-goose"
+  },
+  "card/funny-angry-goose-pt": {
+   "type": "card",
+   "title": "Eu não estou bravo",
+   "theme": "funny",
+   "lang": "pt",
+   "base": "funny-angry-goose"
+  },
+  "card/funny-angry-goose-es": {
+   "type": "card",
+   "title": "No estoy enojado",
+   "theme": "funny",
+   "lang": "es",
+   "base": "funny-angry-goose"
+  },
+  "card/funny-angry-goose-fr": {
+   "type": "card",
+   "title": "Je ne suis pas fâché",
+   "theme": "funny",
+   "lang": "fr",
+   "base": "funny-angry-goose"
+  },
+  "card/funny-angry-goose-fil": {
+   "type": "card",
+   "title": "Hindi ako galit",
+   "theme": "funny",
+   "lang": "fil",
+   "base": "funny-angry-goose"
+  },
+  "card/funny-angry-goose-vi": {
+   "type": "card",
+   "title": "Mình có giận đâu",
+   "theme": "funny",
+   "lang": "vi",
+   "base": "funny-angry-goose"
+  },
+  "card/funny-angry-goose-zh": {
+   "type": "card",
+   "title": "我没生气",
+   "theme": "funny",
+   "lang": "zh",
+   "base": "funny-angry-goose"
+  },
+  "card/funny-angry-goose-ko": {
+   "type": "card",
+   "title": "화난 거 아니에요",
+   "theme": "funny",
+   "lang": "ko",
+   "base": "funny-angry-goose"
+  },
+  "card/funny-angry-goose-ru": {
+   "type": "card",
+   "title": "Я не злюсь",
+   "theme": "funny",
+   "lang": "ru",
+   "base": "funny-angry-goose"
+  },
+  "card/funny-angry-goose-ar": {
+   "type": "card",
+   "title": "لست غاضبًا",
+   "theme": "funny",
+   "lang": "ar",
+   "base": "funny-angry-goose"
+  },
+  "card/funny-hug-everything": {
+   "type": "card",
+   "title": "I may have overdone it",
+   "theme": "funny",
+   "lang": "en",
+   "base": "funny-hug-everything"
+  },
+  "card/funny-hug-everything-pt": {
+   "type": "card",
+   "title": "Acho que eu exagerei",
+   "theme": "funny",
+   "lang": "pt",
+   "base": "funny-hug-everything"
+  },
+  "card/funny-hug-everything-es": {
+   "type": "card",
+   "title": "Creo que exageré",
+   "theme": "funny",
+   "lang": "es",
+   "base": "funny-hug-everything"
+  },
+  "card/funny-hug-everything-fr": {
+   "type": "card",
+   "title": "J’en ai peut-être fait trop",
+   "theme": "funny",
+   "lang": "fr",
+   "base": "funny-hug-everything"
+  },
+  "card/funny-hug-everything-fil": {
+   "type": "card",
+   "title": "Napasobra yata ako",
+   "theme": "funny",
+   "lang": "fil",
+   "base": "funny-hug-everything"
+  },
+  "card/funny-hug-everything-vi": {
+   "type": "card",
+   "title": "Hình như hơi quá tay",
+   "theme": "funny",
+   "lang": "vi",
+   "base": "funny-hug-everything"
+  },
+  "card/funny-hug-everything-zh": {
+   "type": "card",
+   "title": "我好像有点过头了",
+   "theme": "funny",
+   "lang": "zh",
+   "base": "funny-hug-everything"
+  },
+  "card/funny-hug-everything-ko": {
+   "type": "card",
+   "title": "좀 과했나 봐요",
+   "theme": "funny",
+   "lang": "ko",
+   "base": "funny-hug-everything"
+  },
+  "card/funny-hug-everything-ru": {
+   "type": "card",
+   "title": "Кажется, я перестарался",
+   "theme": "funny",
+   "lang": "ru",
+   "base": "funny-hug-everything"
+  },
+  "card/funny-hug-everything-ar": {
+   "type": "card",
+   "title": "ربما بالغت قليلًا",
+   "theme": "funny",
+   "lang": "ar",
+   "base": "funny-hug-everything"
+  },
+  "card/funny-yoga-egg": {
+   "type": "card",
+   "title": "Breathe in, breathe out",
+   "theme": "funny",
+   "lang": "en",
+   "base": "funny-yoga-egg"
+  },
+  "card/funny-yoga-egg-pt": {
+   "type": "card",
+   "title": "Inspira, expira",
+   "theme": "funny",
+   "lang": "pt",
+   "base": "funny-yoga-egg"
+  },
+  "card/funny-yoga-egg-es": {
+   "type": "card",
+   "title": "Inhala, exhala",
+   "theme": "funny",
+   "lang": "es",
+   "base": "funny-yoga-egg"
+  },
+  "card/funny-yoga-egg-fr": {
+   "type": "card",
+   "title": "Inspire, expire",
+   "theme": "funny",
+   "lang": "fr",
+   "base": "funny-yoga-egg"
+  },
+  "card/funny-yoga-egg-fil": {
+   "type": "card",
+   "title": "Hinga papasok, hinga palabas",
+   "theme": "funny",
+   "lang": "fil",
+   "base": "funny-yoga-egg"
+  },
+  "card/funny-yoga-egg-vi": {
+   "type": "card",
+   "title": "Hít vào, thở ra",
+   "theme": "funny",
+   "lang": "vi",
+   "base": "funny-yoga-egg"
+  },
+  "card/funny-yoga-egg-zh": {
+   "type": "card",
+   "title": "吸气，呼气",
+   "theme": "funny",
+   "lang": "zh",
+   "base": "funny-yoga-egg"
+  },
+  "card/funny-yoga-egg-ko": {
+   "type": "card",
+   "title": "들이쉬고, 내쉬고",
+   "theme": "funny",
+   "lang": "ko",
+   "base": "funny-yoga-egg"
+  },
+  "card/funny-yoga-egg-ru": {
+   "type": "card",
+   "title": "Вдох, выдох",
+   "theme": "funny",
+   "lang": "ru",
+   "base": "funny-yoga-egg"
+  },
+  "card/funny-yoga-egg-ar": {
+   "type": "card",
+   "title": "شهيق، زفير",
+   "theme": "funny",
+   "lang": "ar",
+   "base": "funny-yoga-egg"
+  },
+  "card/funny-pool-duck": {
+   "type": "card",
+   "title": "Ready for anything",
+   "theme": "funny",
+   "lang": "en",
+   "base": "funny-pool-duck"
+  },
+  "card/funny-pool-duck-pt": {
+   "type": "card",
+   "title": "Pronto para tudo",
+   "theme": "funny",
+   "lang": "pt",
+   "base": "funny-pool-duck"
+  },
+  "card/funny-pool-duck-es": {
+   "type": "card",
+   "title": "Listo para todo",
+   "theme": "funny",
+   "lang": "es",
+   "base": "funny-pool-duck"
+  },
+  "card/funny-pool-duck-fr": {
+   "type": "card",
+   "title": "Prêt à tout",
+   "theme": "funny",
+   "lang": "fr",
+   "base": "funny-pool-duck"
+  },
+  "card/funny-pool-duck-fil": {
+   "type": "card",
+   "title": "Handa sa lahat",
+   "theme": "funny",
+   "lang": "fil",
+   "base": "funny-pool-duck"
+  },
+  "card/funny-pool-duck-vi": {
+   "type": "card",
+   "title": "Sẵn sàng cho mọi thứ",
+   "theme": "funny",
+   "lang": "vi",
+   "base": "funny-pool-duck"
+  },
+  "card/funny-pool-duck-zh": {
+   "type": "card",
+   "title": "万事俱备",
+   "theme": "funny",
+   "lang": "zh",
+   "base": "funny-pool-duck"
+  },
+  "card/funny-pool-duck-ko": {
+   "type": "card",
+   "title": "뭐든 준비됐어요",
+   "theme": "funny",
+   "lang": "ko",
+   "base": "funny-pool-duck"
+  },
+  "card/funny-pool-duck-ru": {
+   "type": "card",
+   "title": "Готов ко всему",
+   "theme": "funny",
+   "lang": "ru",
+   "base": "funny-pool-duck"
+  },
+  "card/funny-pool-duck-ar": {
+   "type": "card",
+   "title": "جاهز لكل شيء",
+   "theme": "funny",
+   "lang": "ar",
+   "base": "funny-pool-duck"
+  },
+  "card/funny-nutty-squirrel": {
+   "type": "card",
+   "title": "Everything is under control",
+   "theme": "funny",
+   "lang": "en",
+   "base": "funny-nutty-squirrel"
+  },
+  "card/funny-nutty-squirrel-pt": {
+   "type": "card",
+   "title": "Está tudo sob controle",
+   "theme": "funny",
+   "lang": "pt",
+   "base": "funny-nutty-squirrel"
+  },
+  "card/funny-nutty-squirrel-es": {
+   "type": "card",
+   "title": "Todo está bajo control",
+   "theme": "funny",
+   "lang": "es",
+   "base": "funny-nutty-squirrel"
+  },
+  "card/funny-nutty-squirrel-fr": {
+   "type": "card",
+   "title": "Tout est sous contrôle",
+   "theme": "funny",
+   "lang": "fr",
+   "base": "funny-nutty-squirrel"
+  },
+  "card/funny-nutty-squirrel-fil": {
+   "type": "card",
+   "title": "Kontrolado ko ang lahat",
+   "theme": "funny",
+   "lang": "fil",
+   "base": "funny-nutty-squirrel"
+  },
+  "card/funny-nutty-squirrel-vi": {
+   "type": "card",
+   "title": "Mọi thứ trong tầm kiểm soát",
+   "theme": "funny",
+   "lang": "vi",
+   "base": "funny-nutty-squirrel"
+  },
+  "card/funny-nutty-squirrel-zh": {
+   "type": "card",
+   "title": "一切尽在掌控",
+   "theme": "funny",
+   "lang": "zh",
+   "base": "funny-nutty-squirrel"
+  },
+  "card/funny-nutty-squirrel-ko": {
+   "type": "card",
+   "title": "다 괜찮아요, 문제없어요",
+   "theme": "funny",
+   "lang": "ko",
+   "base": "funny-nutty-squirrel"
+  },
+  "card/funny-nutty-squirrel-ru": {
+   "type": "card",
+   "title": "Всё под контролем",
+   "theme": "funny",
+   "lang": "ru",
+   "base": "funny-nutty-squirrel"
+  },
+  "card/funny-nutty-squirrel-ar": {
+   "type": "card",
+   "title": "كل شيء تحت السيطرة",
+   "theme": "funny",
+   "lang": "ar",
+   "base": "funny-nutty-squirrel"
+  },
+  "card/funny-flying-dachshund": {
+   "type": "card",
+   "title": "I’m over the moon",
+   "theme": "funny",
+   "lang": "en",
+   "base": "funny-flying-dachshund"
+  },
+  "card/funny-flying-dachshund-pt": {
+   "type": "card",
+   "title": "Estou nas nuvens",
+   "theme": "funny",
+   "lang": "pt",
+   "base": "funny-flying-dachshund"
+  },
+  "card/funny-flying-dachshund-es": {
+   "type": "card",
+   "title": "Estoy en las nubes",
+   "theme": "funny",
+   "lang": "es",
+   "base": "funny-flying-dachshund"
+  },
+  "card/funny-flying-dachshund-fr": {
+   "type": "card",
+   "title": "Je suis sur un petit nuage",
+   "theme": "funny",
+   "lang": "fr",
+   "base": "funny-flying-dachshund"
+  },
+  "card/funny-flying-dachshund-fil": {
+   "type": "card",
+   "title": "Nasa alapaap ako",
+   "theme": "funny",
+   "lang": "fil",
+   "base": "funny-flying-dachshund"
+  },
+  "card/funny-flying-dachshund-vi": {
+   "type": "card",
+   "title": "Mình vui bay bổng",
+   "theme": "funny",
+   "lang": "vi",
+   "base": "funny-flying-dachshund"
+  },
+  "card/funny-flying-dachshund-zh": {
+   "type": "card",
+   "title": "开心得飞起来",
+   "theme": "funny",
+   "lang": "zh",
+   "base": "funny-flying-dachshund"
+  },
+  "card/funny-flying-dachshund-ko": {
+   "type": "card",
+   "title": "기분이 날아갈 것 같아요",
+   "theme": "funny",
+   "lang": "ko",
+   "base": "funny-flying-dachshund"
+  },
+  "card/funny-flying-dachshund-ru": {
+   "type": "card",
+   "title": "Я на седьмом небе",
+   "theme": "funny",
+   "lang": "ru",
+   "base": "funny-flying-dachshund"
+  },
+  "card/funny-flying-dachshund-ar": {
+   "type": "card",
+   "title": "أطير من الفرح",
+   "theme": "funny",
+   "lang": "ar",
+   "base": "funny-flying-dachshund"
+  },
+  "card/funny-pop-hedgehog": {
+   "type": "card",
+   "title": "It was like that when I got here",
+   "theme": "funny",
+   "lang": "en",
+   "base": "funny-pop-hedgehog"
+  },
+  "card/funny-pop-hedgehog-pt": {
+   "type": "card",
+   "title": "Já estava assim quando eu cheguei",
+   "theme": "funny",
+   "lang": "pt",
+   "base": "funny-pop-hedgehog"
+  },
+  "card/funny-pop-hedgehog-es": {
+   "type": "card",
+   "title": "Ya estaba así cuando llegué",
+   "theme": "funny",
+   "lang": "es",
+   "base": "funny-pop-hedgehog"
+  },
+  "card/funny-pop-hedgehog-fr": {
+   "type": "card",
+   "title": "C’était déjà comme ça",
+   "theme": "funny",
+   "lang": "fr",
+   "base": "funny-pop-hedgehog"
+  },
+  "card/funny-pop-hedgehog-fil": {
+   "type": "card",
+   "title": "Ganyan na iyan pagdating ko",
+   "theme": "funny",
+   "lang": "fil",
+   "base": "funny-pop-hedgehog"
+  },
+  "card/funny-pop-hedgehog-vi": {
+   "type": "card",
+   "title": "Lúc mình đến nó đã vậy rồi",
+   "theme": "funny",
+   "lang": "vi",
+   "base": "funny-pop-hedgehog"
+  },
+  "card/funny-pop-hedgehog-zh": {
+   "type": "card",
+   "title": "我来的时候就这样了",
+   "theme": "funny",
+   "lang": "zh",
+   "base": "funny-pop-hedgehog"
+  },
+  "card/funny-pop-hedgehog-ko": {
+   "type": "card",
+   "title": "올 때부터 이랬어요",
+   "theme": "funny",
+   "lang": "ko",
+   "base": "funny-pop-hedgehog"
+  },
+  "card/funny-pop-hedgehog-ru": {
+   "type": "card",
+   "title": "Так и было, когда я пришёл",
+   "theme": "funny",
+   "lang": "ru",
+   "base": "funny-pop-hedgehog"
+  },
+  "card/funny-pop-hedgehog-ar": {
+   "type": "card",
+   "title": "كان هكذا عندما وصلت",
+   "theme": "funny",
+   "lang": "ar",
+   "base": "funny-pop-hedgehog"
+  },
+  "card/funny-small-slice": {
+   "type": "card",
+   "title": "Just a small slice",
+   "theme": "funny",
+   "lang": "en",
+   "base": "funny-small-slice"
+  },
+  "card/funny-small-slice-pt": {
+   "type": "card",
+   "title": "Só um pedacinho",
+   "theme": "funny",
+   "lang": "pt",
+   "base": "funny-small-slice"
+  },
+  "card/funny-small-slice-es": {
+   "type": "card",
+   "title": "Solo un pedacito",
+   "theme": "funny",
+   "lang": "es",
+   "base": "funny-small-slice"
+  },
+  "card/funny-small-slice-fr": {
+   "type": "card",
+   "title": "Juste une petite part",
+   "theme": "funny",
+   "lang": "fr",
+   "base": "funny-small-slice"
+  },
+  "card/funny-small-slice-fil": {
+   "type": "card",
+   "title": "Maliit na hiwa lang",
+   "theme": "funny",
+   "lang": "fil",
+   "base": "funny-small-slice"
+  },
+  "card/funny-small-slice-vi": {
+   "type": "card",
+   "title": "Một miếng nhỏ thôi",
+   "theme": "funny",
+   "lang": "vi",
+   "base": "funny-small-slice"
+  },
+  "card/funny-small-slice-zh": {
+   "type": "card",
+   "title": "就一小块",
+   "theme": "funny",
+   "lang": "zh",
+   "base": "funny-small-slice"
+  },
+  "card/funny-small-slice-ko": {
+   "type": "card",
+   "title": "아주 작은 조각만요",
+   "theme": "funny",
+   "lang": "ko",
+   "base": "funny-small-slice"
+  },
+  "card/funny-small-slice-ru": {
+   "type": "card",
+   "title": "Только маленький кусочек",
+   "theme": "funny",
+   "lang": "ru",
+   "base": "funny-small-slice"
+  },
+  "card/funny-small-slice-ar": {
+   "type": "card",
+   "title": "قطعة صغيرة فقط",
+   "theme": "funny",
+   "lang": "ar",
+   "base": "funny-small-slice"
+  },
+  "card/church-wedding": {
+   "type": "card",
+   "title": "God bless your marriage",
+   "theme": "faith",
+   "lang": "en",
+   "base": "church-wedding"
+  },
+  "card/church-wedding-pt": {
+   "type": "card",
+   "title": "Deus abençoe o seu casamento",
+   "theme": "faith",
+   "lang": "pt",
+   "base": "church-wedding"
+  },
+  "card/church-wedding-es": {
+   "type": "card",
+   "title": "Dios bendiga su matrimonio",
+   "theme": "faith",
+   "lang": "es",
+   "base": "church-wedding"
+  },
+  "card/church-wedding-fr": {
+   "type": "card",
+   "title": "Que Dieu bénisse votre mariage",
+   "theme": "faith",
+   "lang": "fr",
+   "base": "church-wedding"
+  },
+  "card/church-wedding-fil": {
+   "type": "card",
+   "title": "Pagpalain ng Diyos ang inyong kasal",
+   "theme": "faith",
+   "lang": "fil",
+   "base": "church-wedding"
+  },
+  "card/church-wedding-vi": {
+   "type": "card",
+   "title": "Chúa chúc phúc cho hôn nhân",
+   "theme": "faith",
+   "lang": "vi",
+   "base": "church-wedding"
+  },
+  "card/church-wedding-zh": {
+   "type": "card",
+   "title": "愿神祝福你们的婚姻",
+   "theme": "faith",
+   "lang": "zh",
+   "base": "church-wedding"
+  },
+  "card/church-wedding-ko": {
+   "type": "card",
+   "title": "하느님의 축복이 함께하기를",
+   "theme": "faith",
+   "lang": "ko",
+   "base": "church-wedding"
+  },
+  "card/church-wedding-ru": {
+   "type": "card",
+   "title": "Да благословит Бог ваш брак",
+   "theme": "faith",
+   "lang": "ru",
+   "base": "church-wedding"
+  },
+  "card/church-wedding-ar": {
+   "type": "card",
+   "title": "بارك الله زواجكما",
+   "theme": "faith",
+   "lang": "ar",
+   "base": "church-wedding"
+  },
+  "card/iemanja-sea": {
+   "type": "card",
+   "title": "Odoyá, Iemanjá",
+   "theme": "faith",
+   "lang": "en",
+   "base": "iemanja-sea"
+  },
+  "card/iemanja-sea-pt": {
+   "type": "card",
+   "title": "Odoyá, Iemanjá",
+   "theme": "faith",
+   "lang": "pt",
+   "base": "iemanja-sea"
+  },
+  "card/iemanja-sea-es": {
+   "type": "card",
+   "title": "Odoyá, Yemayá",
+   "theme": "faith",
+   "lang": "es",
+   "base": "iemanja-sea"
+  },
+  "card/iemanja-sea-fr": {
+   "type": "card",
+   "title": "Odoyá, Iemanjá",
+   "theme": "faith",
+   "lang": "fr",
+   "base": "iemanja-sea"
+  },
+  "card/iemanja-sea-fil": {
+   "type": "card",
+   "title": "Odoyá, Iemanjá",
+   "theme": "faith",
+   "lang": "fil",
+   "base": "iemanja-sea"
+  },
+  "card/iemanja-sea-vi": {
+   "type": "card",
+   "title": "Odoyá, Iemanjá",
+   "theme": "faith",
+   "lang": "vi",
+   "base": "iemanja-sea"
+  },
+  "card/iemanja-sea-zh": {
+   "type": "card",
+   "title": "Odoyá, Iemanjá",
+   "theme": "faith",
+   "lang": "zh",
+   "base": "iemanja-sea"
+  },
+  "card/iemanja-sea-ko": {
+   "type": "card",
+   "title": "오도야, 이에만자",
+   "theme": "faith",
+   "lang": "ko",
+   "base": "iemanja-sea"
+  },
+  "card/iemanja-sea-ru": {
+   "type": "card",
+   "title": "Одойя, Йеманжа",
+   "theme": "faith",
+   "lang": "ru",
+   "base": "iemanja-sea"
+  },
+  "card/iemanja-sea-ar": {
+   "type": "card",
+   "title": "أودويا، يمانجا",
+   "theme": "faith",
+   "lang": "ar",
+   "base": "iemanja-sea"
+  },
+  "card/naw-ruz-hyacinth": {
+   "type": "card",
+   "title": "Happy Naw-Rúz",
+   "theme": "faith",
+   "lang": "en",
+   "base": "naw-ruz-hyacinth"
+  },
+  "card/naw-ruz-hyacinth-pt": {
+   "type": "card",
+   "title": "Feliz Naw-Rúz",
+   "theme": "faith",
+   "lang": "pt",
+   "base": "naw-ruz-hyacinth"
+  },
+  "card/naw-ruz-hyacinth-es": {
+   "type": "card",
+   "title": "Feliz Naw-Rúz",
+   "theme": "faith",
+   "lang": "es",
+   "base": "naw-ruz-hyacinth"
+  },
+  "card/naw-ruz-hyacinth-fr": {
+   "type": "card",
+   "title": "Joyeux Naw-Rúz",
+   "theme": "faith",
+   "lang": "fr",
+   "base": "naw-ruz-hyacinth"
+  },
+  "card/naw-ruz-hyacinth-fil": {
+   "type": "card",
+   "title": "Maligayang Naw-Rúz",
+   "theme": "faith",
+   "lang": "fil",
+   "base": "naw-ruz-hyacinth"
+  },
+  "card/naw-ruz-hyacinth-vi": {
+   "type": "card",
+   "title": "Chúc mừng Naw-Rúz",
+   "theme": "faith",
+   "lang": "vi",
+   "base": "naw-ruz-hyacinth"
+  },
+  "card/naw-ruz-hyacinth-zh": {
+   "type": "card",
+   "title": "新年诺鲁孜快乐",
+   "theme": "faith",
+   "lang": "zh",
+   "base": "naw-ruz-hyacinth"
+  },
+  "card/naw-ruz-hyacinth-ko": {
+   "type": "card",
+   "title": "행복한 나우루즈",
+   "theme": "faith",
+   "lang": "ko",
+   "base": "naw-ruz-hyacinth"
+  },
+  "card/naw-ruz-hyacinth-ru": {
+   "type": "card",
+   "title": "Счастливого Навруза",
+   "theme": "faith",
+   "lang": "ru",
+   "base": "naw-ruz-hyacinth"
+  },
+  "card/naw-ruz-hyacinth-ar": {
+   "type": "card",
+   "title": "نوروز سعيد",
+   "theme": "faith",
+   "lang": "ar",
+   "base": "naw-ruz-hyacinth"
+  },
+  "card/prayer-dove": {
+   "type": "card",
+   "title": "With you in prayer",
+   "theme": "faith",
+   "lang": "en",
+   "base": "prayer-dove"
+  },
+  "card/prayer-dove-pt": {
+   "type": "card",
+   "title": "Em oração com você",
+   "theme": "faith",
+   "lang": "pt",
+   "base": "prayer-dove"
+  },
+  "card/prayer-dove-es": {
+   "type": "card",
+   "title": "Contigo en oración",
+   "theme": "faith",
+   "lang": "es",
+   "base": "prayer-dove"
+  },
+  "card/prayer-dove-fr": {
+   "type": "card",
+   "title": "Avec toi dans la prière",
+   "theme": "faith",
+   "lang": "fr",
+   "base": "prayer-dove"
+  },
+  "card/prayer-dove-fil": {
+   "type": "card",
+   "title": "Kasama mo sa panalangin",
+   "theme": "faith",
+   "lang": "fil",
+   "base": "prayer-dove"
+  },
+  "card/prayer-dove-vi": {
+   "type": "card",
+   "title": "Cầu nguyện cùng bạn",
+   "theme": "faith",
+   "lang": "vi",
+   "base": "prayer-dove"
+  },
+  "card/prayer-dove-zh": {
+   "type": "card",
+   "title": "与你同心祈祷",
+   "theme": "faith",
+   "lang": "zh",
+   "base": "prayer-dove"
+  },
+  "card/prayer-dove-ko": {
+   "type": "card",
+   "title": "함께 기도할게요",
+   "theme": "faith",
+   "lang": "ko",
+   "base": "prayer-dove"
+  },
+  "card/prayer-dove-ru": {
+   "type": "card",
+   "title": "Молюсь вместе с тобой",
+   "theme": "faith",
+   "lang": "ru",
+   "base": "prayer-dove"
+  },
+  "card/prayer-dove-ar": {
+   "type": "card",
+   "title": "معك في الصلاة",
+   "theme": "faith",
+   "lang": "ar",
+   "base": "prayer-dove"
   },
   "sticker/cute-love-01": {
    "type": "sticker",
@@ -36038,6 +38628,286 @@
    "theme": "saints",
    "lang": "ar",
    "base": "saint-christopher"
+  },
+  "sticker/saint-guadalupe": {
+   "type": "sticker",
+   "title": "Our Lady of Guadalupe",
+   "theme": "saints",
+   "lang": "en",
+   "base": "saint-guadalupe"
+  },
+  "sticker/saint-guadalupe-pt": {
+   "type": "sticker",
+   "title": "Nossa Senhora de Guadalupe",
+   "theme": "saints",
+   "lang": "pt",
+   "base": "saint-guadalupe"
+  },
+  "sticker/saint-guadalupe-es": {
+   "type": "sticker",
+   "title": "Nuestra Señora de Guadalupe",
+   "theme": "saints",
+   "lang": "es",
+   "base": "saint-guadalupe"
+  },
+  "sticker/saint-guadalupe-fr": {
+   "type": "sticker",
+   "title": "Notre-Dame de Guadalupe",
+   "theme": "saints",
+   "lang": "fr",
+   "base": "saint-guadalupe"
+  },
+  "sticker/saint-guadalupe-fil": {
+   "type": "sticker",
+   "title": "Our Lady of Guadalupe",
+   "theme": "saints",
+   "lang": "fil",
+   "base": "saint-guadalupe"
+  },
+  "sticker/saint-guadalupe-vi": {
+   "type": "sticker",
+   "title": "Đức Mẹ Guadalupe",
+   "theme": "saints",
+   "lang": "vi",
+   "base": "saint-guadalupe"
+  },
+  "sticker/saint-guadalupe-zh": {
+   "type": "sticker",
+   "title": "瓜达卢佩圣母",
+   "theme": "saints",
+   "lang": "zh",
+   "base": "saint-guadalupe"
+  },
+  "sticker/saint-guadalupe-ko": {
+   "type": "sticker",
+   "title": "과달루페의 성모",
+   "theme": "saints",
+   "lang": "ko",
+   "base": "saint-guadalupe"
+  },
+  "sticker/saint-guadalupe-ru": {
+   "type": "sticker",
+   "title": "Божья Матерь Гваделупская",
+   "theme": "saints",
+   "lang": "ru",
+   "base": "saint-guadalupe"
+  },
+  "sticker/saint-guadalupe-ar": {
+   "type": "sticker",
+   "title": "سيدة غوادالوبي",
+   "theme": "saints",
+   "lang": "ar",
+   "base": "saint-guadalupe"
+  },
+  "sticker/saint-fatima": {
+   "type": "sticker",
+   "title": "Our Lady of Fatima",
+   "theme": "saints",
+   "lang": "en",
+   "base": "saint-fatima"
+  },
+  "sticker/saint-fatima-pt": {
+   "type": "sticker",
+   "title": "Nossa Senhora de Fátima",
+   "theme": "saints",
+   "lang": "pt",
+   "base": "saint-fatima"
+  },
+  "sticker/saint-fatima-es": {
+   "type": "sticker",
+   "title": "Nuestra Señora de Fátima",
+   "theme": "saints",
+   "lang": "es",
+   "base": "saint-fatima"
+  },
+  "sticker/saint-fatima-fr": {
+   "type": "sticker",
+   "title": "Notre-Dame de Fatima",
+   "theme": "saints",
+   "lang": "fr",
+   "base": "saint-fatima"
+  },
+  "sticker/saint-fatima-fil": {
+   "type": "sticker",
+   "title": "Our Lady of Fatima",
+   "theme": "saints",
+   "lang": "fil",
+   "base": "saint-fatima"
+  },
+  "sticker/saint-fatima-vi": {
+   "type": "sticker",
+   "title": "Đức Mẹ Fatima",
+   "theme": "saints",
+   "lang": "vi",
+   "base": "saint-fatima"
+  },
+  "sticker/saint-fatima-zh": {
+   "type": "sticker",
+   "title": "法蒂玛圣母",
+   "theme": "saints",
+   "lang": "zh",
+   "base": "saint-fatima"
+  },
+  "sticker/saint-fatima-ko": {
+   "type": "sticker",
+   "title": "파티마의 성모",
+   "theme": "saints",
+   "lang": "ko",
+   "base": "saint-fatima"
+  },
+  "sticker/saint-fatima-ru": {
+   "type": "sticker",
+   "title": "Божья Матерь Фатимская",
+   "theme": "saints",
+   "lang": "ru",
+   "base": "saint-fatima"
+  },
+  "sticker/saint-fatima-ar": {
+   "type": "sticker",
+   "title": "سيدة فاطيما",
+   "theme": "saints",
+   "lang": "ar",
+   "base": "saint-fatima"
+  },
+  "sticker/saint-graces": {
+   "type": "sticker",
+   "title": "Our Lady of Grace",
+   "theme": "saints",
+   "lang": "en",
+   "base": "saint-graces"
+  },
+  "sticker/saint-graces-pt": {
+   "type": "sticker",
+   "title": "Nossa Senhora das Graças",
+   "theme": "saints",
+   "lang": "pt",
+   "base": "saint-graces"
+  },
+  "sticker/saint-graces-es": {
+   "type": "sticker",
+   "title": "Nuestra Señora de las Gracias",
+   "theme": "saints",
+   "lang": "es",
+   "base": "saint-graces"
+  },
+  "sticker/saint-graces-fr": {
+   "type": "sticker",
+   "title": "Notre-Dame des Grâces",
+   "theme": "saints",
+   "lang": "fr",
+   "base": "saint-graces"
+  },
+  "sticker/saint-graces-fil": {
+   "type": "sticker",
+   "title": "Our Lady of Grace",
+   "theme": "saints",
+   "lang": "fil",
+   "base": "saint-graces"
+  },
+  "sticker/saint-graces-vi": {
+   "type": "sticker",
+   "title": "Đức Mẹ Ban Ơn",
+   "theme": "saints",
+   "lang": "vi",
+   "base": "saint-graces"
+  },
+  "sticker/saint-graces-zh": {
+   "type": "sticker",
+   "title": "恩宠之母",
+   "theme": "saints",
+   "lang": "zh",
+   "base": "saint-graces"
+  },
+  "sticker/saint-graces-ko": {
+   "type": "sticker",
+   "title": "은총의 성모",
+   "theme": "saints",
+   "lang": "ko",
+   "base": "saint-graces"
+  },
+  "sticker/saint-graces-ru": {
+   "type": "sticker",
+   "title": "Богоматерь Благодатная",
+   "theme": "saints",
+   "lang": "ru",
+   "base": "saint-graces"
+  },
+  "sticker/saint-graces-ar": {
+   "type": "sticker",
+   "title": "سيدة النعم",
+   "theme": "saints",
+   "lang": "ar",
+   "base": "saint-graces"
+  },
+  "sticker/saint-sacred-heart": {
+   "type": "sticker",
+   "title": "Sacred Heart of Jesus",
+   "theme": "saints",
+   "lang": "en",
+   "base": "saint-sacred-heart"
+  },
+  "sticker/saint-sacred-heart-pt": {
+   "type": "sticker",
+   "title": "Sagrado Coração de Jesus",
+   "theme": "saints",
+   "lang": "pt",
+   "base": "saint-sacred-heart"
+  },
+  "sticker/saint-sacred-heart-es": {
+   "type": "sticker",
+   "title": "Sagrado Corazón de Jesús",
+   "theme": "saints",
+   "lang": "es",
+   "base": "saint-sacred-heart"
+  },
+  "sticker/saint-sacred-heart-fr": {
+   "type": "sticker",
+   "title": "Sacré-Cœur de Jésus",
+   "theme": "saints",
+   "lang": "fr",
+   "base": "saint-sacred-heart"
+  },
+  "sticker/saint-sacred-heart-fil": {
+   "type": "sticker",
+   "title": "Sagradong Puso ni Hesus",
+   "theme": "saints",
+   "lang": "fil",
+   "base": "saint-sacred-heart"
+  },
+  "sticker/saint-sacred-heart-vi": {
+   "type": "sticker",
+   "title": "Thánh Tâm Chúa Giêsu",
+   "theme": "saints",
+   "lang": "vi",
+   "base": "saint-sacred-heart"
+  },
+  "sticker/saint-sacred-heart-zh": {
+   "type": "sticker",
+   "title": "耶稣圣心",
+   "theme": "saints",
+   "lang": "zh",
+   "base": "saint-sacred-heart"
+  },
+  "sticker/saint-sacred-heart-ko": {
+   "type": "sticker",
+   "title": "예수 성심",
+   "theme": "saints",
+   "lang": "ko",
+   "base": "saint-sacred-heart"
+  },
+  "sticker/saint-sacred-heart-ru": {
+   "type": "sticker",
+   "title": "Пресвятое Сердце Иисуса",
+   "theme": "saints",
+   "lang": "ru",
+   "base": "saint-sacred-heart"
+  },
+  "sticker/saint-sacred-heart-ar": {
+   "type": "sticker",
+   "title": "قلب يسوع الأقدس",
+   "theme": "saints",
+   "lang": "ar",
+   "base": "saint-sacred-heart"
   }
  },
  "off": [

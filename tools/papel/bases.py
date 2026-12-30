@@ -51,9 +51,9 @@ def lista():
         if cod[:3]=='MPU': out.append(('bookmark',slug,'Places',f'<image href="file://{U.fundo(cod)}" width="600" height="2100" preserveAspectRatio="none"/>',{'t':[300,U.AJ.get(cod,330),460,300],'c':U.cor(cod)}))
     for k in S.H.MP:
         o=S.marca(k,'en',False); o=o[o.index('<image'):-6]; y=S.H.MP[k][2]; out.append(('bookmark',k,'Saints',o,{'t':[300,y if S.H.MP[k][4] is None else y-4,430 if S.H.MP[k][4] else 470,220],'c':S.H.MP[k][3]}))
-    import lote10 as X, lote11
+    import lote10 as X, lote11, lote12
     for sl,cod,g,cor in X.BASE:
-        f=mpl(cod); out.append(('bookmark',sl,g,f'<image href="file://{f}" width="600" height="2100" preserveAspectRatio="none"/>',{'t':[300,620,480,640],'c':cor}))
+        f=mpl(cod); out.append(('bookmark',sl,g,f'<image href="file://{f}" width="600" height="2100" preserveAspectRatio="none"/>',{"t":[300,760 if cod in X.ALTO else 620,490,900 if cod in X.ALTO else 640],"c":cor}))
     for p in TODAS: o,m=marca_foto(p); out.append(('bookmark','photo-'+p,'Your photo',o,{**m,'c':K.W[p][7]}))
     for p in TODAS[:8]: out.append(('bookmark','full-'+p,'Your photo',bg(p,600,2100),{'f':[0,0,600,1500,0],'t':[300,1800,490,400],'c':K.W[p][7]}))
     # adesivos

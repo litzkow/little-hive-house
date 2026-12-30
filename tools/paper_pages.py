@@ -83,6 +83,8 @@ def pieces(kind, designs, printable):
                 langs.setdefault(v["base"], {"theme": v["theme"]})[v["lang"]] = v["title"]
         for b, v in langs.items():
             by.setdefault(v["theme"], []).append((b, v["theme"], v["en"], {k: t for k, t in v.items() if k in LANGS}))
+        for th in ("funny", "saints", "faith"):   # the newest first
+            by[th] = by.get(th, [])[::-1]
     else:
         own = [v for v in CAT["items"].values() if v["type"] == kind and not v.get("set")]
         by["cute"] = [(v["base"], "cute", v["title"], {}) for v in own if v["lang"] == "*"]   # little drawings, no words: the same in every language
@@ -242,6 +244,8 @@ def bases_mixed():
         for b in ls:
             g.setdefault(b["g"], []).append(b)
         first = {"bookmark": "one-more-chapter", "card": "birthday-daisies"}.get(k)
+        for v in g.values():   # the paintings made for this first
+            v.sort(key=lambda b: not b["s"].startswith(("mpl-", "adl-")))
         out[k] = sorted(mixed(list(g.values())), key=lambda b: b["s"] != first)
     return out
 
@@ -338,7 +342,7 @@ DAYS = [("01-15", "Guru Gobind Singh’s birthday", "sikh", "khalsa-fateh"), ("0
         ("12-25", "Christmas", "christian", "god-is-love"), ("2027-12-25", "Hanukkah", "jewish", "happy-hanukkah")]
 
 
-CARD_FAITH = {"hanukkah": "jewish", "rosh": "jewish", "bar": "jewish", "eid": "islamic", "ramadan": "islamic", "bat": "jewish", "diwali": "hindu", "holi": "hindu", "vaisakhi": "sikh", "vesak": "buddhist"}   # the other cards of this theme are Christian
+CARD_FAITH = {"hanukkah": "jewish", "rosh": "jewish", "bar": "jewish", "eid": "islamic", "ramadan": "islamic", "bat": "jewish", "diwali": "hindu", "holi": "hindu", "vaisakhi": "sikh", "vesak": "buddhist", "iemanja": "umbanda-candomble", "naw": "bahai"}   # the other cards of this theme are Christian
 
 
 def faith(designs):

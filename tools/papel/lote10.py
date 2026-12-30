@@ -32,7 +32,11 @@ N={'saint-joseph':('SAO-JOSE','MPS-006',"Saint Joseph|São José|San José|Saint
 'saint-therese':('SANTA-TERESINHA','MPS-010',"Saint Thérèse|Santa Teresinha|Santa Teresita|Sainte Thérèse|Santa Teresita|Thánh Têrêsa|圣女小德兰|성녀 데레사|Святая Тереза|القديسة تريزا",'#4a141f','#4a141f')}
 for s,(a,m,t,c1,c2) in N.items():
     H.S[s]=(a,t,c1); H.MP[s]=(m,t,430 if m!='MPS-010' else 460,c2,None)
+R={}   # capas novas com uma frase que já existe: slug: (arquivo, tema, frase de dentro, título, caixa, cor)
 def poe(V):
+    for s,p in R.items():
+        V.P[s]=p
+        if s in ESC: V.DENTRO.setdefault(s,ESC[s])
     for s,(f,g,t,m,b,c) in C.items():
         q=lambda x:x.replace(' !','\u00a0!').replace(' ?','\u00a0?').split('|'); V.T[s]=q(t); V.M[s]=q(m); assert len(V.T[s])==len(V.M[s])==10,s; V.P[s]=(f,g,s,s,b,c)
         if s in ESC: V.DENTRO.setdefault(s,ESC[s])

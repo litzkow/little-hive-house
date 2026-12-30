@@ -263,4 +263,4 @@ DENTRO={'just-because-midnight': '#243856',
  'love-swallows': '#0d235c',
  'love-stitched-hearts': '#6e2f1b'}
 import lote9 as _L; T.update(_L.T); M.update(_L.M); P.update(_L.P)
-import humor as _H, lote10 as _X, lote11; _H.capas(__import__('sys').modules[__name__]); _X.poe(__import__('sys').modules[__name__])
+import humor as _H, lote10 as _X, lote11, lote12; _H.capas(__import__('sys').modules[__name__]); _X.poe(__import__('sys').modules[__name__])
