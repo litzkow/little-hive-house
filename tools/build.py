@@ -1974,6 +1974,10 @@ def studio_dialog(packs, tiktok=False):
   </dialog>"""
 
 
+# what the top of each occasion page sells first (cards, bookmarks and stickers come further down)
+MAGNET_EYEBROW = {"business": "Business magnets", "weddings": "Wedding magnets", "graduation": "Graduation magnets", "parties": "Party magnets"}
+
+
 def studio_html(pg, page, pkg, who):
     """The design gallery, like a streaming app: kinds of business (or Personalize themes) grouped, a search box, and for
     the kind they pick, rows of designs by what the magnet is for (assets/studio.js fills the rows from
@@ -2024,7 +2028,7 @@ def studio_html(pg, page, pkg, who):
     first = next(iter(sets), "")
     return f"""  <section class="tight" id="designs" data-gallery data-page="{page}"{"" if many else f' data-dz-only="{first}"'}>
     <div class="wrap">
-      <div class="section-head"><div><p class="eyebrow">Design studio</p><h2>Pick a design, make it yours</h2></div><p>{n_all:,} ready-made designs for {who}. Tap one to change the colors and the words{", add your logo" if page == "business" else ", add your photo"} and see it right away.</p></div>
+      <div class="section-head"><div><p class="eyebrow">Design studio</p><h2>Magnets: pick a design, make it yours</h2></div><p>{n_all:,} ready-made designs for {who}. Tap one to change the colors and the words{", add your logo" if page == "business" else ", add your photo"} and see it right away.</p></div>
       {mlang_picker("designs")}{pick_html}
       <div class="dz-view" data-dz-view{" hidden" if many else ""}>
         {'<div class="dz-crumb"><button type="button" class="dz-back" data-dz-up>← Back</button><h3 data-dz-vtitle></h3></div>' if many else ""}
@@ -2099,14 +2103,15 @@ def page_occasions():
     <ol class="crumbs"><li><a href="index.html">Home</a></li><li><a href="big-orders.html">Bulk orders</a></li><li aria-current="page">{E(o["name"])}</li></ol>
     <div class="occ-hero">
       <div>
-        <p class="eyebrow">{E(o["eyebrow"])}</p>
+        <p class="eyebrow">{MAGNET_EYEBROW[o["slug"]]}</p>
         <h1>{E(o["h1"])}</h1>
         <p class="lede">{E(o["lede"])}</p>
-        <div class="actions"><a class="btn btn-honey" href="#designs">Design yours now</a><a class="btn btn-ghost" href="#packs">See prices</a></div>
+        <div class="actions"><a class="btn btn-honey" href="#designs">Design your magnets</a><a class="btn btn-ghost" href="#packs">See magnet prices</a></div>
         <ul class="occ-points">{points}</ul>
       </div>
-      <img class="occ-hero-img" src="assets/occasions/{o["hero"]}.webp" alt="Example magnets on a fridge" width="1400" height="963" fetchpriority="high">
+      <div class="occ-hero-pic"><img class="occ-hero-img" src="assets/occasions/{o["hero"]}.webp" alt="Example magnets on a fridge" width="1400" height="963" fetchpriority="high"><span class="occ-tag">Magnets · 2 × 2 in</span></div>
     </div>
+    <nav class="occ-jump" aria-label="On this page"><a href="#designs">Magnets</a><a href="#way-card">Cards</a><a href="#way-bookmark">Bookmarks</a><a href="#way-sticker">Stickers</a></nav>
   </div>
 
 {studio_html(pg, o["slug"], by_key[o["package"]], {"business": "your business", "weddings": "your wedding", "graduation": "your graduation", "parties": "your party or event"}.get(o["slug"], "your event"))}{paper_pages.ways(sys.modules[__name__], pg, o["slug"])}
@@ -2117,7 +2122,7 @@ def page_occasions():
 
   <section class="tight" id="packs">
     <div class="wrap">
-      <div class="section-head"><div><p class="eyebrow">Prices</p><h2>Buy now, design together</h2></div><p>Pay for the pack now and we email you within one business day to plan the design. Nothing is printed until you approve the proof.</p></div>
+      <div class="section-head"><div><p class="eyebrow">Magnet packs</p><h2>Buy now, design together</h2></div><p>Pay for the pack now and we email you within one business day to plan the design. Nothing is printed until you approve the proof.</p></div>
       <ul class="pkg-grid">{"".join(cards)}</ul>
     </div>
   </section>
@@ -2234,7 +2239,7 @@ def page_personalize():
         <div class="actions"><a class="btn btn-honey" href="#designs">Make yours now</a><a class="btn btn-ghost" href="#prices">See prices</a></div>
         <ul class="occ-points"><li>From ${tiers[0][1]} a magnet</li><li>Free proof before we print</li><li>A lovely gift, ready to mail</li></ul>
       </div>
-      <img class="occ-hero-img" src="assets/occasions/hero-personalize.webp" alt="Personalized magnets on a fridge: a dog, a family name, a baby, grandma's kitchen" width="1400" height="963" fetchpriority="high">
+      <div class="occ-hero-pic"><img class="occ-hero-img" src="assets/occasions/hero-personalize.webp" alt="Personalized magnets on a fridge: a dog, a family name, a baby, grandma's kitchen" width="1400" height="963" fetchpriority="high"><span class="occ-tag">Magnets · 2 × 2 in</span></div>
     </div>
   </div>
 

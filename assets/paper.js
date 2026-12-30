@@ -38,7 +38,7 @@
     return;
   }
   var dlg = document.getElementById('paper-dlg'), sides = document.getElementById('paper-sides'), all = [].slice.call(document.querySelectorAll('.paper-grid > .paper'));
-  var q = document.getElementById('paper-q'), more = document.getElementById('paper-more'), none = document.getElementById('paper-none'), theme = '', STEP = 36, shown = STEP, data = null, cur = 'en';
+  var q = document.getElementById('paper-q'), more = document.getElementById('paper-more'), none = document.getElementById('paper-none'), cats = [].slice.call(document.querySelectorAll('[data-cat]')), theme = '', STEP = 36, shown = STEP, data = null, cur = 'en';
   function apply() {
     var term = q.value.trim().toLowerCase(), n = 0;
     all.forEach(function (li) {
@@ -47,6 +47,19 @@
       li.hidden = !ok || n > shown;
     });
     more.parentNode.hidden = n <= shown; none.hidden = n > 0;
+    if (cats.length) rows(term);
+  }
+  /* cards.html: with no theme and no search, one row of each occasion, to slide sideways; else a plain grid of what fits */
+  function rows(term) {
+    var open = !theme && !term;
+    cats.forEach(function (c) {
+      var ls = [].slice.call(c.querySelectorAll('.paper'));
+      if (open) ls.forEach(function (li, n) { li.hidden = n >= 8; });
+      c.hidden = !ls.some(function (li) { return !li.hidden; });
+      c.querySelector('.cat-all').hidden = !open || ls.length <= 8;
+      c.querySelector('.paper-grid').classList.toggle('side', open);
+    });
+    if (open) more.parentNode.hidden = true;
   }
   function speak() {
     document.querySelectorAll('.paper-hero-art img').forEach(function (i, n) {
@@ -84,8 +97,10 @@
     var t = e.target, b; if (!t.closest) return;
     if ((b = t.closest('[data-paper-theme]'))) {
       theme = b.getAttribute('data-paper-theme'); shown = STEP;
-      document.querySelectorAll('[data-paper-theme]').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
-      return apply();
+      document.querySelectorAll('[data-paper-theme]').forEach(function (x) { if (!x.hasAttribute('data-to')) x.setAttribute('aria-pressed', String(x.getAttribute('data-paper-theme') === theme)); });
+      apply();
+      if (b.hasAttribute('data-to')) b.closest('[data-cat]').scrollIntoView();
+      return;
     }
     if ((b = t.closest('[data-paper-view]'))) return view(b.getAttribute('data-paper-view').split(' '));
     if (t === dlg || t.closest('[data-paper-close]')) dlg.close();
@@ -130,5 +145,6 @@
   document.addEventListener('lhh-mlang', language);
   var first = document.querySelector('[data-paper-theme="' + (new URLSearchParams(location.search).get('theme') || '').replace(/[^a-z-]/g, '') + '"]');
   if (first && first.getAttribute('data-paper-theme')) { first.click(); setTimeout(function () { first.parentNode.scrollLeft = first.offsetLeft - first.parentNode.offsetLeft - 60; document.getElementById('all').scrollIntoView(); }, 350); } else apply();
+  if (cats.length && !theme) apply();
   language();
 })();

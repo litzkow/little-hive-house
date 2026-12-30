@@ -3,6 +3,7 @@ What is sold: tools/papel/catalogo.json (tools/papel/catalogo.py). The pages are
 the pieces in the language the visitor picks, from assets/paper-<type>.json."""
 import json
 import pathlib
+import re
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 CAT = json.loads((ROOT / "tools" / "papel" / "catalogo.json").read_text(encoding="utf-8"))
@@ -15,6 +16,41 @@ THEMES = {
     "sticker": [("cute", "Cute and fun"), ("places", "Places"), ("home", "Food and home"), ("pets", "Pets"), ("words", "Kind words"), ("season", "Seasons"), ("art", "Art and stories"), ("sky", "Stars and flowers"), ("world", "Around the world"), ("faith", "Faith")],
     "card": [("birthday", "Birthday"), ("thanks", "Thank you"), ("love", "Love"), ("family", "Family and big days"), ("kind", "Kind words"), ("season", "Holidays"), ("funny", "Funny"), ("faith", "Faith")],
 }
+# the cards by occasion (Thiago, 30 Dec 2026): each one has its own row on cards.html and its own button there and on make.html
+CARD_CATS = [
+    ("birthday", "Birthday", "birthday kid son daughter sibling grandma grandpa grandchild friend mom-birthday dad-birthday wish"),
+    ("thanks", "Thank you", "thank teacher"),
+    ("love", "Love and anniversaries", "love valentine miss anniversary"),
+    ("wedding", "Weddings and engagements", "wedding engagement church-wedding"),
+    ("baby", "New baby", "baby"),
+    ("mom", "For Mom", "mom"),
+    ("dad", "For Dad", "dad"),
+    ("graduation", "Graduation", "graduation"),
+    ("home", "New home", "new-home"),
+    ("congrats", "Congratulations and farewells", "you-did-it new-job retirement good-luck farewell"),
+    ("thinking", "Thinking of you", "thinking just-because cozy sorry"),
+    ("getwell", "Get well soon", "get-well"),
+    ("sympathy", "Sympathy", "sympathy"),
+    ("pets", "Pet lovers", "pets"),
+    ("christmas", "Christmas and New Year", "christmas new-year"),
+    ("season", "Other holidays", "easter st-patrick july4 fourth thanksgiving halloween"),
+    ("funny", "Funny", "funny"),
+    ("faith", "Faith", ""),
+]
+THEMES["card"] = [(k, n) for k, n, _ in CARD_CATS]
+
+
+def card_cat(slug, theme):
+    """The occasion of a card, by the start of its name (the longest one wins)."""
+    slug = re.sub(r"^(photo|full)-", "", slug)
+    if theme == "faith" and slug != "church-wedding":
+        return "faith"
+    hit = [(len(w), k) for k, _, ws in CARD_CATS for w in ws.split() if slug == w or slug.startswith(w + "-")]
+    if not hit:
+        raise SystemExit(f"card without an occasion: {slug} ({theme}). Add it to CARD_CATS")
+    return max(hit)[1]
+
+
 STICKER_COLS = {"places": "places world watercolor-cities ink-cities city-sketches", "home": "kitchen-words home-notes american-flavors", "pets": "furry-friends",
                 "words": "wise-words bumper-stickers", "season": "christmas halloween fall summer holidays", "art": "great-masters mythology storybook-classics fairy-tales horror americana",
                 "sky": "night-sky birth-flowers"}
@@ -82,9 +118,11 @@ def pieces(kind, designs, printable):
             if v["type"] == kind and not v.get("set"):
                 langs.setdefault(v["base"], {"theme": v["theme"]})[v["lang"]] = v["title"]
         for b, v in langs.items():
-            by.setdefault(v["theme"], []).append((b, v["theme"], v["en"], {k: t for k, t in v.items() if k in LANGS}))
+            th = card_cat(b, v["theme"])
+            by.setdefault(th, []).append((b, th, v["en"], {k: t for k, t in v.items() if k in LANGS}))
         for th in ("funny", "faith"):   # the newest first
             by[th] = by.get(th, [])[::-1]
+        return [x for th, _ in THEMES[kind] for x in by.get(th, [])]   # occasion by occasion
     else:
         own = [v for v in CAT["items"].values() if v["type"] == kind and not v.get("set")]
         by["cute"] = [(v["base"], "cute", v["title"], {}) for v in own if v["lang"] == "*"]   # little drawings, no words: the same in every language
@@ -180,6 +218,17 @@ def sets_block(pg, kind, P, sets):
 """
 
 
+ROW = 8   # how many of each occasion show before "See all"
+
+
+def cat_row(pg, kind, k, name, rows):
+    lis = "\n".join(card(pg, kind, *r, hide=i >= ROW) for i, r in enumerate(rows))
+    return f"""      <section class="cat-row" data-cat="{k}"><div class="cat-head"><h3>{B.E(name)} <small>{len(rows)}</small></h3><button type="button" class="cat-all" data-paper-theme="{k}" data-to="all">See all</button></div>
+      <ul class="products paper-grid grid-{kind} side">
+{lis}
+      </ul></section>"""
+
+
 def page(kind, designs, printable):
     P, t, pg = PAGES[kind], CAT["types"][kind], B.Page("")
     rows = pieces(kind, designs, printable)
@@ -188,7 +237,10 @@ def page(kind, designs, printable):
     B.write(f"assets/paper-{kind}.json", json.dumps(data, ensure_ascii=False, separators=(",", ":")))
     chips = "".join(f'<button type="button" class="chip" data-paper-theme="{k}" aria-pressed="false">{B.E(n)}</button>' for k, n in THEMES[kind])
     hero = "".join(f'<span class="ph-{kind}">{pic(pg, f"{kind}/{h}").replace(chr(32) + "loading=" + chr(34) + "lazy" + chr(34), "")}</span>' for h in P["hero"])
-    lis = "\n".join(card(pg, kind, *r, hide=i >= FIRST) for i, r in enumerate(rows))
+    if kind == "card":
+        grid = "\n".join(cat_row(pg, kind, k, n, [r for r in rows if r[1] == k]) for k, n in THEMES[kind])
+    else:
+        grid = f'      <ul class="products paper-grid grid-{kind}">\n' + "\n".join(card(pg, kind, *r, hide=i >= FIRST) for i, r in enumerate(rows)) + "\n      </ul>"
     body = f"""{B.header(pg, kind)}
 <main id="main" data-paper="{kind}">
   <div class="wrap page-head paper-hero">
@@ -208,10 +260,8 @@ def page(kind, designs, printable):
       <div class="section-head" id="all"><h2>{P["all"]}</h2>
         <label class="search"><span class="visually-hidden">Search</span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6"/><path d="M13 13l5 5"/></svg><input type="search" id="paper-q" placeholder="Search" autocomplete="off"></label></div>
 {pack_size(t) if kind == "sticker" else ""}
-      <div class="chips paper-chips" role="group" aria-label="Themes"><button type="button" class="chip" data-paper-theme="" aria-pressed="true">All</button>{chips}</div>
-      <ul class="products paper-grid grid-{kind}">
-{lis}
-      </ul>
+      <div class="chips paper-chips{" chips-all" if kind == "card" else ""}" role="group" aria-label="Themes"><button type="button" class="chip" data-paper-theme="" aria-pressed="true">All</button>{chips}</div>
+{grid}
       <p class="paper-none" id="paper-none" hidden>Nothing with that name yet.</p>
       <div class="see-all"><button type="button" class="btn btn-ghost" id="paper-more">Show more</button></div>
     </div>
@@ -241,6 +291,8 @@ def bases_mixed():
     for k, ls in BASES.items():
         g = {}
         for b in ls:
+            if k == "card" and b["g"] != "Your photo":
+                b = {**b, "g": dict(THEMES["card"])[card_cat(b["s"], "faith" if b["g"] == "Faith" else "")]}
             g.setdefault(b["g"], []).append(b)
         first = {"bookmark": "one-more-chapter", "card": "birthday-daisies"}.get(k)
         for v in g.values():   # the paintings made for this first
@@ -469,7 +521,7 @@ def ways(b, pg, page):
     B = b
     if page not in WAYS:
         return ""
-    lis = "\n".join(f"""        <li class="way"><a class="way-art way-{k}" href="make.html?type={k}&amp;{q}" tabindex="-1" aria-hidden="true"><img src="{pg.p}assets/occasions/paper-{page}-{k}.webp" alt="" loading="lazy" decoding="async"></a>
+    lis = "\n".join(f"""        <li class="way" id="way-{k}"><a class="way-art way-{k}" href="make.html?type={k}&amp;{q}" tabindex="-1" aria-hidden="true"><img src="{pg.p}assets/occasions/paper-{page}-{k}.webp" alt="" loading="lazy" decoding="async"></a>
           <div class="way-txt"><h3>{h}</h3><p>{line}</p><p class="way-deals">{"" if CAT["types"][k].get("packs") else f'<b class="deal"><span>{money(CAT["types"][k]["price"])}</span> <span>each</span></b> '}{deals(CAT["types"][k])}</p>
           <a class="btn btn-small" href="make.html?type={k}&amp;{q}">Make {PAGES[k]["key"]}s</a></div></li>""" for k, h, line, q in WAYS[page])
     return f"""
