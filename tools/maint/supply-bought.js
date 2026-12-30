@@ -17,7 +17,13 @@ const ADMIN = { uid: "claude", token: { admin: true, email: "claude" } };
   if (!Array.isArray(list)) list = [list];
   const v0 = await S.adminSupplies({ action: "list" }, ADMIN);
   for (const p of list) {
-    const s = v0.supplies.find((x) => x.id === p.id);
+    let s = v0.supplies.find((x) => x.id === p.id);
+    if (!s && p.new) {   // a material the shop didn't have: {"new":{"name","unit","per","rate","low","group"}}
+      if (DRY) { console.log(`would create "${p.new.name}" with ${p.qty} ${p.new.unit} and log $${p.cost}`); continue; }
+      await S.adminSupplies({ action: "list" }, ADMIN);
+      await db.collection("supplies").doc(p.id).set({ after: "", note: "", link: p.link || "", rate: 1, low: 0, group: "Papelaria", ...p.new, id: p.id, qty: 0, since: new Date().toISOString(), usedExtra: 0, active: true, createdAt: new Date().toISOString() });
+      s = p.new;
+    }
     if (!s) throw new Error(`no material "${p.id}"`);
     const done = await db.collection("purchases").where("date", "==", p.date).get();
     if (done.docs.some((d) => d.data().store === p.store && d.data().item === p.item)) { console.log(`already logged: ${p.item}`); continue; }
