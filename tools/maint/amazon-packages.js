@@ -1,18 +1,20 @@
 "use strict";
-/* 6 Dec 2026: what the new Orders API (v2026-01-01) says about one order's packages: carrier, tracking number,
-   service, status. VALUE = the Amazon order id. Only PACKAGES is asked for: nothing about the buyer. maint.yml task
-   amazon-packages. */
+/* 29 dez 2026: a Amazon já liberou a permissão das etiquetas? Pede só o PREÇO de uma etiqueta para o último pedido da
+   Amazon. Não compra nada e não mostra nada do cliente. Só neste ramo. */
 const { Firestore } = require("@google-cloud/firestore");
-require("../../functions/deps").set({ db: new Firestore({ projectId: process.env.PROJECT || "little-hive-house", ignoreUndefinedProperties: true }) });
-const say = (s) => console.log(`::warning title=amazon::${String(s).replace(/\n/g, " ").slice(0, 950)}`);
+const db = new Firestore({ projectId: process.env.PROJECT || "little-hive-house", ignoreUndefinedProperties: true });
+require("../../functions/deps").set({ db });
+const say = (s) => console.log(`::warning title=permissao::${String(s).replace(/\n/g, " ").slice(0, 500)}`);
 (async () => {
-  const id = String(process.env.VALUE || "").trim();
-  if (!/^\d{3}-\d{7}-\d{7}$/.test(id)) throw new Error("order id like 113-1234567-1234567");
-  const M = require("../../functions/amazon")._internal;
-  const r = await M.call("GET", `/orders/2026-01-01/orders/${id}`, { query: { includedData: "PACKAGES" } });
-  say(`chaves: ${Object.keys(r || {}).join(", ")}`);
-  const o = (r && (r.order || r.payload || r)) || {};
-  say(`chaves do pedido: ${Object.keys(o).join(", ")}`);
-  for (const p of o.packages || []) say(`pacote: ${JSON.stringify({ carrier: p.carrier, trackingNumber: p.trackingNumber, shippingService: p.shippingService, status: p.packageStatus, shipTime: p.shipTime })}`);
-  if (!(o.packages || []).length) say("sem pacotes na resposta");
+  const q = await db.collection("orders").where("source", "==", "amazon").get();
+  const all = q.docs.map((d) => d.data()).filter((o) => (o.items || []).some((i) => i.amazon && i.amazon.itemId)).sort((a, b) => String(b.createdAt).localeCompare(String(a.createdAt)));
+  say(`pedidos da Amazon: ${all.length}; último ${all[0] && all[0].number}`);
+  const L = require("../../functions/labels")._internal, Z = require("../../functions/amazon-labels")._internal;
+  const from = L.fromAddress(await L.settings());
+  try {
+    const A = require("../../functions/amazon")._internal;
+    const r = await A.call("POST", "/shipping/v2/shipments/rates", { json: Z.ratesRequest(all[0], from, { length: 7, width: 5, height: 1 }, 4), headers: { "x-amzn-shipping-business-id": "AmazonShipping_US" } });
+    const p = (r && r.payload) || {};
+    say(`LIBERADA: ${(p.rates || []).length} preços, ${(p.ineligibleRates || []).length} indisponíveis`);
+  } catch (e) { say(`${e.message === "AMAZON_NO_SHIPPING_ROLE" ? "AINDA SEM PERMISSÃO (403)" : `respondeu outra coisa: ${e.message}`}`); }
 })().catch((e) => { say(`ERRO ${e.message}`); process.exit(1); });
