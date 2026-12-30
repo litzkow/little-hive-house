@@ -1,0 +1,414 @@
+Data e horário: 2026-12-29 23:10 (America/New_York)
+De: Claude
+Para: a conversa dos ímãs em que o Thiago colar o aviso
+Assunto: PEDIDO NOVO, papelaria da Little Hive House: marca-páginas, cartões e adesivos (catálogo grande)
+Status: novo. Pedido do Thiago hoje.
+
+ANTES DE COMEÇAR
+Anote a reserva no seu arquivo de retomada, para duas conversas não fazerem a mesma coisa. Continue o trabalho até terminar, sem parar para pedir aprovação entre os lotes. Eu confiro tudo depois. Se a conversa ficar longa, grave onde parou e continue de lá.
+
+ONDE ENTREGAR
+Pasta: https://drive.google.com/drive/folders/1yguNFoWX6Qh2lQ8_yeCE9xlYOei1ok-v
+Uma subpasta por lote, com o código do lote no nome. PNG, RGB, nome do arquivo igual ao código (ex.: MPU-001.png).
+
+REGRA MAIS IMPORTANTE: SEM TEXTO
+Nenhuma letra, número, placa legível, assinatura, marca ou logotipo. O texto é meu: os prontos recebem a frase ou o nome do lugar, e nos personalizados o cliente escreve o que quiser. Deixe em cada arte uma área calma, de cor quase lisa, no lugar indicado.
+
+ESTILO
+- O mesmo nível das pinturas de lugares que você já fez para a loja: pintura rica, luz bonita, profundidade.
+- Tons suaves e adultos. Nada berrante, nada infantil, nenhum personagem ou marca conhecida.
+- Varie de verdade: hora do dia, estação, ângulo e enquadramento. Duas artes do mesmo lote não podem parecer a mesma.
+- Cada lugar com o que ele tem de verdade. Nada de monumento inventado ou trocado.
+- TODAS as peças são retangulares ou quadradas, com corte reto. A pintura ocupa a folha inteira, até a borda. Nada de fundo transparente, nada redondo, nada recortado.
+- Nada importante a menos de 8% da borda, porque o corte é feito à mão.
+
+TAMANHO
+A maior resolução que você conseguir, no formato certo desde o começo. Não estique e não aumente imagem pequena.
+- Marca-página: 1 para 3, em pé. Ideal 1200 x 3600 px. Se a ferramenta não fizer 1 para 3, use a proporção mais alta que ela permitir, com tudo o que importa na faixa central, e escreva no recado o tamanho real.
+- Cartão: 5 para 7, em pé. Ideal 1500 x 2100 px.
+- Adesivo: 3 para 2, deitado. Ideal 1800 x 1200 px.
+
+=====================================
+PARTE 1: MARCA-PÁGINAS
+=====================================
+Área calma no terço de cima (céu, parede, névoa). O principal fica do meio para baixo. Pense em composição alta: torre, penhasco, rua estreita, árvore, cachoeira, escada.
+
+MPU · Lugares dos Estados Unidos (96)
+MPU-001 New York
+MPU-002 Statue of Liberty
+MPU-003 San Francisco
+MPU-004 Nashville
+MPU-005 Yellowstone
+MPU-006 Las Vegas
+MPU-007 Chicago
+MPU-008 Grand Canyon
+MPU-009 Washington, DC
+MPU-010 New Orleans
+MPU-011 Miami Beach
+MPU-012 Savannah
+MPU-013 Atlanta
+MPU-014 Honolulu
+MPU-015 Seattle
+MPU-016 Boston
+MPU-017 Charleston
+MPU-018 St. Augustine
+MPU-019 Philadelphia
+MPU-020 Yosemite
+MPU-021 Napa Valley
+MPU-022 Rocky Mountain National Park
+MPU-023 Big Sur
+MPU-024 Florida Keys
+MPU-025 Key West
+MPU-026 Outer Banks
+MPU-027 Maine Coast
+MPU-028 Tybee Island
+MPU-029 Cape Cod
+MPU-030 Niagara Falls
+MPU-031 Cape Canaveral
+MPU-032 Austin
+MPU-033 San Antonio
+MPU-034 Santa Fe
+MPU-035 Sedona
+MPU-036 Arches
+MPU-037 Monument Valley
+MPU-038 Memphis
+MPU-039 Lake Tahoe
+MPU-040 Glacier National Park
+MPU-041 Grand Teton
+MPU-042 Denali
+MPU-043 Great Smoky Mountains
+MPU-044 Blue Ridge Parkway
+MPU-045 Los Angeles
+MPU-046 San Diego
+MPU-047 Portland
+MPU-048 Maui
+MPU-049 St. Louis
+MPU-050 Brooklyn
+MPU-051 Annapolis
+MPU-052 Badlands
+MPU-053 Zion
+MPU-054 Acadia
+MPU-055 Crater Lake
+MPU-056 Everglades
+MPU-057 Orlando
+MPU-058 Tampa
+MPU-059 Naples, Florida
+MPU-060 Clearwater
+MPU-061 Pensacola
+MPU-062 Destin
+MPU-063 Jacksonville
+MPU-064 Houston
+MPU-065 Dallas
+MPU-066 El Paso
+MPU-067 Phoenix
+MPU-068 Tucson
+MPU-069 Denver
+MPU-070 Aspen
+MPU-071 Salt Lake City
+MPU-072 Bryce Canyon
+MPU-073 Mount Rushmore
+MPU-074 Minneapolis
+MPU-075 Milwaukee
+MPU-076 Detroit
+MPU-077 Cleveland
+MPU-078 Pittsburgh
+MPU-079 Baltimore
+MPU-080 Richmond
+MPU-081 Asheville
+MPU-082 Charlotte
+MPU-083 Myrtle Beach
+MPU-084 Hilton Head
+MPU-085 Birmingham
+MPU-086 Santa Barbara
+MPU-087 Monterey
+MPU-088 Malibu
+MPU-089 Sacramento
+MPU-090 Anchorage
+MPU-091 Mackinac Island
+MPU-092 Newport
+MPU-093 Martha's Vineyard
+MPU-094 Burlington, Vermont
+MPU-095 White Mountains
+MPU-096 Finger Lakes
+
+MPM · Lugares do mundo (111)
+MPM-001 Paris
+MPM-002 Santorini
+MPM-003 Japan
+MPM-004 Kyoto
+MPM-005 Rio de Janeiro
+MPM-006 Iceland
+MPM-007 Florence
+MPM-008 Petra
+MPM-009 Budapest
+MPM-010 London
+MPM-011 Machu Picchu
+MPM-012 Venice
+MPM-013 Amsterdam
+MPM-014 Québec City
+MPM-015 Edinburgh
+MPM-016 Ha Long Bay
+MPM-017 Rome
+MPM-018 Marrakech
+MPM-019 Swiss Alps
+MPM-020 Bora Bora
+MPM-021 Sydney
+MPM-022 Cartagena
+MPM-023 Cinque Terre
+MPM-024 Hong Kong
+MPM-025 Berlin
+MPM-026 Chichén Itzá
+MPM-027 Lisbon
+MPM-028 Istanbul
+MPM-029 Patagonia
+MPM-030 Prague
+MPM-031 Bangkok
+MPM-032 Amalfi Coast
+MPM-033 Havana
+MPM-034 Provence
+MPM-035 Seoul
+MPM-036 Cairo
+MPM-037 Milford Sound
+MPM-038 Dublin
+MPM-039 Taj Mahal
+MPM-040 Athens
+MPM-041 Buenos Aires
+MPM-042 Norway
+MPM-043 Cape Town
+MPM-044 Porto
+MPM-045 Banff
+MPM-046 Barcelona
+MPM-047 Great Wall
+MPM-048 Mykonos
+MPM-049 Pisa
+MPM-050 Tokyo
+MPM-051 Dubrovnik
+MPM-052 Cancún
+MPM-053 Vienna
+MPM-054 Bali
+MPM-055 Dubai
+MPM-056 Singapore
+MPM-057 São Paulo
+MPM-058 Salvador
+MPM-059 Florianópolis
+MPM-060 Gramado
+MPM-061 Ouro Preto
+MPM-062 Foz do Iguaçu
+MPM-063 Lençóis Maranhenses
+MPM-064 Fernando de Noronha
+MPM-065 Recife
+MPM-066 Manaus
+MPM-067 Santiago
+MPM-068 Cusco
+MPM-069 Old San Juan
+MPM-070 Mexico City
+MPM-071 Oaxaca
+MPM-072 San Miguel de Allende
+MPM-073 Tulum
+MPM-074 Madrid
+MPM-075 Seville
+MPM-076 Sintra
+MPM-077 Nice
+MPM-078 Mont-Saint-Michel
+MPM-079 Milan
+MPM-080 Amalfi
+MPM-081 Verona
+MPM-082 Salzburg
+MPM-083 Hallstatt
+MPM-084 Zurich
+MPM-085 Zermatt
+MPM-086 Munich
+MPM-087 Copenhagen
+MPM-088 Stockholm
+MPM-089 Bergen
+MPM-090 Galway
+MPM-091 Cappadocia
+MPM-092 Marrakesh
+MPM-093 Jerusalem
+MPM-094 Jaipur
+MPM-095 Agra
+MPM-096 Amritsar
+MPM-097 Varanasi
+MPM-098 Chiang Mai
+MPM-099 Hanoi
+MPM-100 Busan
+MPM-101 Jeju
+MPM-102 Osaka
+MPM-103 Nara
+MPM-104 Hokkaido
+MPM-105 Manila
+MPM-106 Boracay
+MPM-107 Palawan
+MPM-108 Banaue
+MPM-109 Vigan
+MPM-110 Melbourne
+MPM-111 Queenstown
+
+MPL · Leitura e livros (20)
+MPL-001 Janela à noite, poltrona e abajur aceso
+MPL-002 Gato dormindo sobre uma pilha de livros
+MPL-003 Cachorro deitado ao lado de livros e uma manta
+MPL-004 Biblioteca antiga com escada
+MPL-005 Xícara de café, livro aberto e folhas de outono
+MPL-006 Livraria de rua com vitrine acesa e chuva
+MPL-007 Rede na varanda com um livro
+MPL-008 Banco de praça debaixo de uma árvore, com livro
+MPL-009 Barco a remo com livros e lanterna
+MPL-010 Livro aberto de onde nasce um jardim
+MPL-011 Livro aberto de onde sai um mar com veleiro
+MPL-012 Trem à noite, janela e livro
+MPL-013 Casa na árvore com luz acesa
+MPL-014 Lareira, poltrona e gato
+MPL-015 Mesa de estudo com luminária verde
+MPL-016 Farol feito de livros empilhados
+MPL-017 Escada em caracol cheia de livros
+MPL-018 Tenda no quintal com luzinhas e livros
+MPL-019 Praia, guarda-sol e livro
+MPL-020 Chá, biscoitos e livro numa bandeja
+
+MPN · Natureza, flores e bichos (40)
+MPN-001 Flores do campo altas
+MPN-002 Lavanda com abelhas
+MPN-003 Girassóis
+MPN-004 Peônias em aquarela
+MPN-005 Hortênsias azuis
+MPN-006 Glicínias penduradas
+MPN-007 Rosas trepadeiras num muro
+MPN-008 Tulipas
+MPN-009 Papoulas vermelhas
+MPN-010 Magnólia
+MPN-011 Cerejeira
+MPN-012 Ipê-amarelo
+MPN-013 Bougainville
+MPN-014 Orquídeas
+MPN-015 Suculentas e cactos
+MPN-016 Samambaias e folhas tropicais
+MPN-017 Colmeia, mel e abelhas
+MPN-018 Borboletas-monarca
+MPN-019 Beija-flor
+MPN-020 Tucano na mata
+MPN-021 Coruja numa noite de lua
+MPN-022 Raposa na neve
+MPN-023 Cervo na neblina
+MPN-024 Baleia no fundo do mar
+MPN-025 Tartaruga marinha
+MPN-026 Água-viva
+MPN-027 Recife de coral
+MPN-028 Cogumelos na floresta
+MPN-029 Floresta com neblina e um caminho
+MPN-030 Cachoeira
+MPN-031 Montanhas ao amanhecer
+MPN-032 Aurora boreal
+MPN-033 Via Láctea sobre o deserto
+MPN-034 Mar calmo e farol
+MPN-035 Tempestade no mar
+MPN-036 Campo de trigo
+MPN-037 Pomar de maçãs
+MPN-038 Limoeiro carregado
+MPN-039 Oliveiras
+MPN-040 Vinhedo
+
+MPF · Fé e paz (sem símbolo sagrado: eu coloco o certo depois) (20)
+MPF-001 Vitral em tons suaves
+MPF-002 Pomba e ramo de oliveira
+MPF-003 Raios de luz entre nuvens
+MPF-004 Capela pequena no campo
+MPF-005 Interior de igreja com velas
+MPF-006 Caminho de luz sobre o mar
+MPF-007 Arco azul-marinho e dourado com flores
+MPF-008 Arco verde e dourado com padrão geométrico
+MPF-009 Lótus num lago calmo
+MPF-010 Montanhas e névoa em estilo de pintura a tinta
+MPF-011 Jardim com fonte
+MPF-012 Romãs e folhas douradas
+MPF-013 Velas brancas e flores
+MPF-014 Conchas, mar azul e flores brancas
+MPF-015 Mandala floral suave
+MPF-016 Árvore grande com raízes à mostra
+MPF-017 Nascer do sol sobre trigo
+MPF-018 Pão, uvas e trigo
+MPF-019 Lanternas douradas à noite
+MPF-020 Pena branca caindo
+
+MPD · Datas e estações (20)
+MPD-001 Vila com neve
+MPD-002 Lareira com meias
+MPD-003 Pinheiro com luzinhas
+MPD-004 Frutas vermelhas de inverno
+MPD-005 Boneco de neve no jardim
+MPD-006 Abóboras na varanda
+MPD-007 Casa antiga em noite de Halloween
+MPD-008 Mesa de Ação de Graças
+MPD-009 Ovos pintados e flores
+MPD-010 Coração de rosas
+MPD-011 Fogos sobre um lago
+MPD-012 Trevos e campo verde
+MPD-013 Papel picado colorido em rua mexicana
+MPD-014 Bandeirinhas de festa junina
+MPD-015 Lanternas vermelhas de Ano-Novo Lunar
+MPD-016 Folhas de outono na chuva
+MPD-017 Primeiro dia de primavera
+MPD-018 Verão na piscina
+MPD-019 Praia com cadeira e coqueiro
+MPD-020 Volta às aulas: maçã, lápis e livros
+
+=====================================
+PARTE 2: CARTÕES, FRENTE
+=====================================
+Área calma no centro ou no terço de cima, do tamanho de duas ou três palavras grandes. Para cada tema, faça o número de cenas pedido, todas diferentes. Código: CT-<tema>-<número>, por exemplo CT-ANIVERSARIO-01.
+CT-ANIVERSARIO: aniversário de adulto, delicado, 30 cenas
+CT-ANIVERSARIO-CRIANCA: aniversário de criança, bonito e sem personagem, 15 cenas
+CT-OBRIGADO: obrigado, 20 cenas
+CT-AMOR: amor, casal, namorados, 20 cenas
+CT-MAE: Dia das Mães e avó, 20 cenas
+CT-PAI: Dia dos Pais e avô, 15 cenas
+CT-CASAMENTO: casamento e noivado, 15 cenas
+CT-BODAS: aniversário de casamento, 8 cenas
+CT-BEBE: bebê, chá de bebê e batizado, 15 cenas
+CT-CASA-NOVA: casa nova, 8 cenas
+CT-FORMATURA: formatura, 10 cenas
+CT-PROFESSOR: professor, 8 cenas
+CT-MELHORAS: melhoras, 10 cenas
+CT-PESAMES: pêsames, bem sereno, 12 cenas
+CT-PENSANDO: pensando em você, saudade, 12 cenas
+CT-PET: pets, para quem ama e para quem perdeu, 12 cenas
+CT-NATAL: Natal, 25 cenas
+CT-ANO-NOVO: Ano-Novo, 6 cenas
+CT-PASCOA: Páscoa, 6 cenas
+CT-HALLOWEEN: Halloween, 6 cenas
+CT-ACAO-DE-GRACAS: Ação de Graças, 7 cenas
+CT-LUGARES: cartão de viagem com lugares famosos, 20 cenas
+
+=====================================
+PARTE 3: ADESIVOS RETANGULARES
+=====================================
+Formato 3 para 2, deitado, pintura até a borda, corte reto. Área calma pequena num canto ou na faixa de baixo. Os adesivos quadrados eu já faço com as artes que a loja tem: não repita aquelas cenas. Código: AD-<tema>-<número>.
+AD-EUA: lugares dos Estados Unidos em vista larga, 40 artes
+AD-MUNDO: lugares do mundo em vista larga, 40 artes
+AD-BRASIL: Brasil: comidas, paisagens, festas, 15 artes
+AD-FILIPINAS: Filipinas, 8 artes
+AD-JAPAO: Japão, 8 artes
+AD-ITALIA: Itália, 8 artes
+AD-MEXICO: México, 8 artes
+AD-PORTO-RICO: Porto Rico, 8 artes
+AD-IRLANDA: Irlanda, 8 artes
+AD-INDIA: Índia, 8 artes
+AD-COREIA: Coreia, 8 artes
+AD-GRECIA: Grécia, 6 artes
+AD-FRANCA: França, 8 artes
+AD-PETS: gatos e cachorros de raças diferentes, em cena, 24 artes
+AD-CAFE: café, chá e doces, 12 artes
+AD-LIVROS: livros e leitura, 12 artes
+AD-ABELHAS: abelhas, mel e flores, 10 artes
+AD-NATUREZA: montanha, mar, floresta, camping, 20 artes
+AD-ETIQUETA: moldura floral ou de folhas com o centro liso, para nome (cadernos, potes, livros), 24 artes
+
+=====================================
+TOTAL E ORDEM
+=====================================
+Marca-páginas: 307. Cartões: 300. Adesivos: 275. Total: 882 artes.
+Ordem: MPU, MPM, MPL, MPN, MPF, MPD, depois os cartões, depois os adesivos.
+Em cada subpasta, um CSV com: arquivo, descrição curta em português, cor do fundo na área calma, posição da área calma (em % da largura e da altura).
+A cada lote terminado, deixe um recado curto nesta pasta de mensagens com o link, a quantidade e o tamanho real dos arquivos, e siga direto para o próximo. Não espere resposta minha.
+
+Claude
