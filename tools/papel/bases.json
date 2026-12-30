@@ -1451,6 +1451,160 @@
 "c": "#FFF3E2"
 },
 {
+"s": "wedding-lilies",
+"g": "Painted",
+"t": [
+500,
+270,
+820,
+280
+],
+"c": "#FFF6EE"
+},
+{
+"s": "wedding-deco-toast",
+"g": "Painted",
+"t": [
+500,
+310,
+820,
+300
+],
+"c": "#F0D79A"
+},
+{
+"s": "wedding-doves",
+"g": "Painted",
+"t": [
+310,
+560,
+500,
+420
+],
+"c": "#FFFFFF"
+},
+{
+"s": "wedding-rose-wreath",
+"g": "Painted",
+"t": [
+500,
+650,
+520,
+420
+],
+"c": "#5c6a35"
+},
+{
+"s": "wedding-swans",
+"g": "Painted",
+"t": [
+500,
+370,
+820,
+300
+],
+"c": "#FFEFD2"
+},
+{
+"s": "wedding-olive-wreath",
+"g": "Painted",
+"t": [
+500,
+560,
+560,
+420
+],
+"c": "#4a3a6e"
+},
+{
+"s": "wedding-cake",
+"g": "Painted",
+"t": [
+500,
+330,
+820,
+300
+],
+"c": "#FFFFFF"
+},
+{
+"s": "mom-camellias",
+"g": "Painted",
+"t": [
+500,
+340,
+820,
+300
+],
+"c": "#8a2350"
+},
+{
+"s": "mom-rose-tea",
+"g": "Painted",
+"t": [
+500,
+290,
+820,
+300
+],
+"c": "#F7E3B8"
+},
+{
+"s": "mom-hand-in-hand",
+"g": "Painted",
+"t": [
+300,
+560,
+460,
+400
+],
+"c": "#FFF6EA"
+},
+{
+"s": "mom-little-nest",
+"g": "Painted",
+"t": [
+500,
+270,
+820,
+280
+],
+"c": "#5a1f0a"
+},
+{
+"s": "mom-flower-basket",
+"g": "Painted",
+"t": [
+500,
+420,
+560,
+300
+],
+"c": "#7a2a1a"
+},
+{
+"s": "mom-embroidered-garden",
+"g": "Painted",
+"t": [
+500,
+560,
+560,
+420
+],
+"c": "#5a2d7a"
+},
+{
+"s": "mom-golden-daisies",
+"g": "Painted",
+"t": [
+560,
+280,
+760,
+280
+],
+"c": "#F0D79A"
+},
+{
 "s": "photo-wedding-eucalyptus",
 "g": "Your photo",
 "f": [

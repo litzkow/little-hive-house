@@ -14767,6 +14767,986 @@
    "lang": "ar",
    "base": "baby-toy-basket"
   },
+  "card/wedding-lilies": {
+   "type": "card",
+   "title": "To the two of you",
+   "theme": "family",
+   "lang": "en",
+   "base": "wedding-lilies"
+  },
+  "card/wedding-lilies-pt": {
+   "type": "card",
+   "title": "Para vocês dois",
+   "theme": "family",
+   "lang": "pt",
+   "base": "wedding-lilies"
+  },
+  "card/wedding-lilies-es": {
+   "type": "card",
+   "title": "Para ustedes dos",
+   "theme": "family",
+   "lang": "es",
+   "base": "wedding-lilies"
+  },
+  "card/wedding-lilies-fr": {
+   "type": "card",
+   "title": "À vous deux",
+   "theme": "family",
+   "lang": "fr",
+   "base": "wedding-lilies"
+  },
+  "card/wedding-lilies-fil": {
+   "type": "card",
+   "title": "Para sa inyong dalawa",
+   "theme": "family",
+   "lang": "fil",
+   "base": "wedding-lilies"
+  },
+  "card/wedding-lilies-vi": {
+   "type": "card",
+   "title": "Gửi hai bạn",
+   "theme": "family",
+   "lang": "vi",
+   "base": "wedding-lilies"
+  },
+  "card/wedding-lilies-zh": {
+   "type": "card",
+   "title": "献给你们",
+   "theme": "family",
+   "lang": "zh",
+   "base": "wedding-lilies"
+  },
+  "card/wedding-lilies-ko": {
+   "type": "card",
+   "title": "두 분께",
+   "theme": "family",
+   "lang": "ko",
+   "base": "wedding-lilies"
+  },
+  "card/wedding-lilies-ru": {
+   "type": "card",
+   "title": "Вам двоим",
+   "theme": "family",
+   "lang": "ru",
+   "base": "wedding-lilies"
+  },
+  "card/wedding-lilies-ar": {
+   "type": "card",
+   "title": "إليكما",
+   "theme": "family",
+   "lang": "ar",
+   "base": "wedding-lilies"
+  },
+  "card/wedding-deco-toast": {
+   "type": "card",
+   "title": "Here’s to forever",
+   "theme": "family",
+   "lang": "en",
+   "base": "wedding-deco-toast"
+  },
+  "card/wedding-deco-toast-pt": {
+   "type": "card",
+   "title": "Um brinde ao para sempre",
+   "theme": "family",
+   "lang": "pt",
+   "base": "wedding-deco-toast"
+  },
+  "card/wedding-deco-toast-es": {
+   "type": "card",
+   "title": "Brindo por el para siempre",
+   "theme": "family",
+   "lang": "es",
+   "base": "wedding-deco-toast"
+  },
+  "card/wedding-deco-toast-fr": {
+   "type": "card",
+   "title": "À toujours",
+   "theme": "family",
+   "lang": "fr",
+   "base": "wedding-deco-toast"
+  },
+  "card/wedding-deco-toast-fil": {
+   "type": "card",
+   "title": "Para sa habambuhay",
+   "theme": "family",
+   "lang": "fil",
+   "base": "wedding-deco-toast"
+  },
+  "card/wedding-deco-toast-vi": {
+   "type": "card",
+   "title": "Mừng hạnh phúc trọn đời",
+   "theme": "family",
+   "lang": "vi",
+   "base": "wedding-deco-toast"
+  },
+  "card/wedding-deco-toast-zh": {
+   "type": "card",
+   "title": "敬永远",
+   "theme": "family",
+   "lang": "zh",
+   "base": "wedding-deco-toast"
+  },
+  "card/wedding-deco-toast-ko": {
+   "type": "card",
+   "title": "영원을 위하여",
+   "theme": "family",
+   "lang": "ko",
+   "base": "wedding-deco-toast"
+  },
+  "card/wedding-deco-toast-ru": {
+   "type": "card",
+   "title": "За вечную любовь",
+   "theme": "family",
+   "lang": "ru",
+   "base": "wedding-deco-toast"
+  },
+  "card/wedding-deco-toast-ar": {
+   "type": "card",
+   "title": "نخب الحب الأبدي",
+   "theme": "family",
+   "lang": "ar",
+   "base": "wedding-deco-toast"
+  },
+  "card/wedding-doves": {
+   "type": "card",
+   "title": "Congratulations to you both",
+   "theme": "family",
+   "lang": "en",
+   "base": "wedding-doves"
+  },
+  "card/wedding-doves-pt": {
+   "type": "card",
+   "title": "Parabéns ao casal",
+   "theme": "family",
+   "lang": "pt",
+   "base": "wedding-doves"
+  },
+  "card/wedding-doves-es": {
+   "type": "card",
+   "title": "Felicidades a los dos",
+   "theme": "family",
+   "lang": "es",
+   "base": "wedding-doves"
+  },
+  "card/wedding-doves-fr": {
+   "type": "card",
+   "title": "Félicitations à vous deux",
+   "theme": "family",
+   "lang": "fr",
+   "base": "wedding-doves"
+  },
+  "card/wedding-doves-fil": {
+   "type": "card",
+   "title": "Maligayang bati sa inyong dalawa",
+   "theme": "family",
+   "lang": "fil",
+   "base": "wedding-doves"
+  },
+  "card/wedding-doves-vi": {
+   "type": "card",
+   "title": "Chúc mừng hai bạn",
+   "theme": "family",
+   "lang": "vi",
+   "base": "wedding-doves"
+  },
+  "card/wedding-doves-zh": {
+   "type": "card",
+   "title": "恭喜两位",
+   "theme": "family",
+   "lang": "zh",
+   "base": "wedding-doves"
+  },
+  "card/wedding-doves-ko": {
+   "type": "card",
+   "title": "두 분, 축하드려요",
+   "theme": "family",
+   "lang": "ko",
+   "base": "wedding-doves"
+  },
+  "card/wedding-doves-ru": {
+   "type": "card",
+   "title": "Поздравляем вас обоих",
+   "theme": "family",
+   "lang": "ru",
+   "base": "wedding-doves"
+  },
+  "card/wedding-doves-ar": {
+   "type": "card",
+   "title": "مبارك لكما",
+   "theme": "family",
+   "lang": "ar",
+   "base": "wedding-doves"
+  },
+  "card/wedding-rose-wreath": {
+   "type": "card",
+   "title": "Happily ever after",
+   "theme": "family",
+   "lang": "en",
+   "base": "wedding-rose-wreath"
+  },
+  "card/wedding-rose-wreath-pt": {
+   "type": "card",
+   "title": "Felizes para sempre",
+   "theme": "family",
+   "lang": "pt",
+   "base": "wedding-rose-wreath"
+  },
+  "card/wedding-rose-wreath-es": {
+   "type": "card",
+   "title": "Felices para siempre",
+   "theme": "family",
+   "lang": "es",
+   "base": "wedding-rose-wreath"
+  },
+  "card/wedding-rose-wreath-fr": {
+   "type": "card",
+   "title": "Heureux pour toujours",
+   "theme": "family",
+   "lang": "fr",
+   "base": "wedding-rose-wreath"
+  },
+  "card/wedding-rose-wreath-fil": {
+   "type": "card",
+   "title": "Maligaya magpakailanman",
+   "theme": "family",
+   "lang": "fil",
+   "base": "wedding-rose-wreath"
+  },
+  "card/wedding-rose-wreath-vi": {
+   "type": "card",
+   "title": "Hạnh phúc mãi mãi",
+   "theme": "family",
+   "lang": "vi",
+   "base": "wedding-rose-wreath"
+  },
+  "card/wedding-rose-wreath-zh": {
+   "type": "card",
+   "title": "从此幸福快乐",
+   "theme": "family",
+   "lang": "zh",
+   "base": "wedding-rose-wreath"
+  },
+  "card/wedding-rose-wreath-ko": {
+   "type": "card",
+   "title": "오래오래 행복하게",
+   "theme": "family",
+   "lang": "ko",
+   "base": "wedding-rose-wreath"
+  },
+  "card/wedding-rose-wreath-ru": {
+   "type": "card",
+   "title": "Долго и счастливо",
+   "theme": "family",
+   "lang": "ru",
+   "base": "wedding-rose-wreath"
+  },
+  "card/wedding-rose-wreath-ar": {
+   "type": "card",
+   "title": "سعادة إلى الأبد",
+   "theme": "family",
+   "lang": "ar",
+   "base": "wedding-rose-wreath"
+  },
+  "card/wedding-swans": {
+   "type": "card",
+   "title": "Happily ever after",
+   "theme": "family",
+   "lang": "en",
+   "base": "wedding-swans"
+  },
+  "card/wedding-swans-pt": {
+   "type": "card",
+   "title": "Felizes para sempre",
+   "theme": "family",
+   "lang": "pt",
+   "base": "wedding-swans"
+  },
+  "card/wedding-swans-es": {
+   "type": "card",
+   "title": "Felices para siempre",
+   "theme": "family",
+   "lang": "es",
+   "base": "wedding-swans"
+  },
+  "card/wedding-swans-fr": {
+   "type": "card",
+   "title": "Heureux pour toujours",
+   "theme": "family",
+   "lang": "fr",
+   "base": "wedding-swans"
+  },
+  "card/wedding-swans-fil": {
+   "type": "card",
+   "title": "Maligaya magpakailanman",
+   "theme": "family",
+   "lang": "fil",
+   "base": "wedding-swans"
+  },
+  "card/wedding-swans-vi": {
+   "type": "card",
+   "title": "Hạnh phúc mãi mãi",
+   "theme": "family",
+   "lang": "vi",
+   "base": "wedding-swans"
+  },
+  "card/wedding-swans-zh": {
+   "type": "card",
+   "title": "从此幸福快乐",
+   "theme": "family",
+   "lang": "zh",
+   "base": "wedding-swans"
+  },
+  "card/wedding-swans-ko": {
+   "type": "card",
+   "title": "오래오래 행복하게",
+   "theme": "family",
+   "lang": "ko",
+   "base": "wedding-swans"
+  },
+  "card/wedding-swans-ru": {
+   "type": "card",
+   "title": "Долго и счастливо",
+   "theme": "family",
+   "lang": "ru",
+   "base": "wedding-swans"
+  },
+  "card/wedding-swans-ar": {
+   "type": "card",
+   "title": "سعادة إلى الأبد",
+   "theme": "family",
+   "lang": "ar",
+   "base": "wedding-swans"
+  },
+  "card/wedding-olive-wreath": {
+   "type": "card",
+   "title": "To the two of you",
+   "theme": "family",
+   "lang": "en",
+   "base": "wedding-olive-wreath"
+  },
+  "card/wedding-olive-wreath-pt": {
+   "type": "card",
+   "title": "Para vocês dois",
+   "theme": "family",
+   "lang": "pt",
+   "base": "wedding-olive-wreath"
+  },
+  "card/wedding-olive-wreath-es": {
+   "type": "card",
+   "title": "Para ustedes dos",
+   "theme": "family",
+   "lang": "es",
+   "base": "wedding-olive-wreath"
+  },
+  "card/wedding-olive-wreath-fr": {
+   "type": "card",
+   "title": "À vous deux",
+   "theme": "family",
+   "lang": "fr",
+   "base": "wedding-olive-wreath"
+  },
+  "card/wedding-olive-wreath-fil": {
+   "type": "card",
+   "title": "Para sa inyong dalawa",
+   "theme": "family",
+   "lang": "fil",
+   "base": "wedding-olive-wreath"
+  },
+  "card/wedding-olive-wreath-vi": {
+   "type": "card",
+   "title": "Gửi hai bạn",
+   "theme": "family",
+   "lang": "vi",
+   "base": "wedding-olive-wreath"
+  },
+  "card/wedding-olive-wreath-zh": {
+   "type": "card",
+   "title": "献给你们",
+   "theme": "family",
+   "lang": "zh",
+   "base": "wedding-olive-wreath"
+  },
+  "card/wedding-olive-wreath-ko": {
+   "type": "card",
+   "title": "두 분께",
+   "theme": "family",
+   "lang": "ko",
+   "base": "wedding-olive-wreath"
+  },
+  "card/wedding-olive-wreath-ru": {
+   "type": "card",
+   "title": "Вам двоим",
+   "theme": "family",
+   "lang": "ru",
+   "base": "wedding-olive-wreath"
+  },
+  "card/wedding-olive-wreath-ar": {
+   "type": "card",
+   "title": "إليكما",
+   "theme": "family",
+   "lang": "ar",
+   "base": "wedding-olive-wreath"
+  },
+  "card/wedding-cake": {
+   "type": "card",
+   "title": "Congratulations to you both",
+   "theme": "family",
+   "lang": "en",
+   "base": "wedding-cake"
+  },
+  "card/wedding-cake-pt": {
+   "type": "card",
+   "title": "Parabéns ao casal",
+   "theme": "family",
+   "lang": "pt",
+   "base": "wedding-cake"
+  },
+  "card/wedding-cake-es": {
+   "type": "card",
+   "title": "Felicidades a los dos",
+   "theme": "family",
+   "lang": "es",
+   "base": "wedding-cake"
+  },
+  "card/wedding-cake-fr": {
+   "type": "card",
+   "title": "Félicitations à vous deux",
+   "theme": "family",
+   "lang": "fr",
+   "base": "wedding-cake"
+  },
+  "card/wedding-cake-fil": {
+   "type": "card",
+   "title": "Maligayang bati sa inyong dalawa",
+   "theme": "family",
+   "lang": "fil",
+   "base": "wedding-cake"
+  },
+  "card/wedding-cake-vi": {
+   "type": "card",
+   "title": "Chúc mừng hai bạn",
+   "theme": "family",
+   "lang": "vi",
+   "base": "wedding-cake"
+  },
+  "card/wedding-cake-zh": {
+   "type": "card",
+   "title": "恭喜两位",
+   "theme": "family",
+   "lang": "zh",
+   "base": "wedding-cake"
+  },
+  "card/wedding-cake-ko": {
+   "type": "card",
+   "title": "두 분, 축하드려요",
+   "theme": "family",
+   "lang": "ko",
+   "base": "wedding-cake"
+  },
+  "card/wedding-cake-ru": {
+   "type": "card",
+   "title": "Поздравляем вас обоих",
+   "theme": "family",
+   "lang": "ru",
+   "base": "wedding-cake"
+  },
+  "card/wedding-cake-ar": {
+   "type": "card",
+   "title": "مبارك لكما",
+   "theme": "family",
+   "lang": "ar",
+   "base": "wedding-cake"
+  },
+  "card/mom-camellias": {
+   "type": "card",
+   "title": "I love you, Mom",
+   "theme": "family",
+   "lang": "en",
+   "base": "mom-camellias"
+  },
+  "card/mom-camellias-pt": {
+   "type": "card",
+   "title": "Eu te amo, mãe",
+   "theme": "family",
+   "lang": "pt",
+   "base": "mom-camellias"
+  },
+  "card/mom-camellias-es": {
+   "type": "card",
+   "title": "Te quiero, mamá",
+   "theme": "family",
+   "lang": "es",
+   "base": "mom-camellias"
+  },
+  "card/mom-camellias-fr": {
+   "type": "card",
+   "title": "Je t’aime, maman",
+   "theme": "family",
+   "lang": "fr",
+   "base": "mom-camellias"
+  },
+  "card/mom-camellias-fil": {
+   "type": "card",
+   "title": "Mahal kita, Nanay",
+   "theme": "family",
+   "lang": "fil",
+   "base": "mom-camellias"
+  },
+  "card/mom-camellias-vi": {
+   "type": "card",
+   "title": "Con yêu mẹ",
+   "theme": "family",
+   "lang": "vi",
+   "base": "mom-camellias"
+  },
+  "card/mom-camellias-zh": {
+   "type": "card",
+   "title": "妈妈，我爱你",
+   "theme": "family",
+   "lang": "zh",
+   "base": "mom-camellias"
+  },
+  "card/mom-camellias-ko": {
+   "type": "card",
+   "title": "엄마, 사랑해요",
+   "theme": "family",
+   "lang": "ko",
+   "base": "mom-camellias"
+  },
+  "card/mom-camellias-ru": {
+   "type": "card",
+   "title": "Мама, я тебя люблю",
+   "theme": "family",
+   "lang": "ru",
+   "base": "mom-camellias"
+  },
+  "card/mom-camellias-ar": {
+   "type": "card",
+   "title": "أحبك يا أمي",
+   "theme": "family",
+   "lang": "ar",
+   "base": "mom-camellias"
+  },
+  "card/mom-rose-tea": {
+   "type": "card",
+   "title": "The best mom in the world",
+   "theme": "family",
+   "lang": "en",
+   "base": "mom-rose-tea"
+  },
+  "card/mom-rose-tea-pt": {
+   "type": "card",
+   "title": "A melhor mãe do mundo",
+   "theme": "family",
+   "lang": "pt",
+   "base": "mom-rose-tea"
+  },
+  "card/mom-rose-tea-es": {
+   "type": "card",
+   "title": "La mejor mamá del mundo",
+   "theme": "family",
+   "lang": "es",
+   "base": "mom-rose-tea"
+  },
+  "card/mom-rose-tea-fr": {
+   "type": "card",
+   "title": "La meilleure maman du monde",
+   "theme": "family",
+   "lang": "fr",
+   "base": "mom-rose-tea"
+  },
+  "card/mom-rose-tea-fil": {
+   "type": "card",
+   "title": "Pinakamagaling na nanay sa mundo",
+   "theme": "family",
+   "lang": "fil",
+   "base": "mom-rose-tea"
+  },
+  "card/mom-rose-tea-vi": {
+   "type": "card",
+   "title": "Người mẹ tuyệt vời nhất",
+   "theme": "family",
+   "lang": "vi",
+   "base": "mom-rose-tea"
+  },
+  "card/mom-rose-tea-zh": {
+   "type": "card",
+   "title": "世界上最好的妈妈",
+   "theme": "family",
+   "lang": "zh",
+   "base": "mom-rose-tea"
+  },
+  "card/mom-rose-tea-ko": {
+   "type": "card",
+   "title": "세상에서 가장 좋은 엄마",
+   "theme": "family",
+   "lang": "ko",
+   "base": "mom-rose-tea"
+  },
+  "card/mom-rose-tea-ru": {
+   "type": "card",
+   "title": "Лучшая мама на свете",
+   "theme": "family",
+   "lang": "ru",
+   "base": "mom-rose-tea"
+  },
+  "card/mom-rose-tea-ar": {
+   "type": "card",
+   "title": "أفضل أم في العالم",
+   "theme": "family",
+   "lang": "ar",
+   "base": "mom-rose-tea"
+  },
+  "card/mom-hand-in-hand": {
+   "type": "card",
+   "title": "Thank you, Mom",
+   "theme": "family",
+   "lang": "en",
+   "base": "mom-hand-in-hand"
+  },
+  "card/mom-hand-in-hand-pt": {
+   "type": "card",
+   "title": "Obrigado, mãe",
+   "theme": "family",
+   "lang": "pt",
+   "base": "mom-hand-in-hand"
+  },
+  "card/mom-hand-in-hand-es": {
+   "type": "card",
+   "title": "Gracias, mamá",
+   "theme": "family",
+   "lang": "es",
+   "base": "mom-hand-in-hand"
+  },
+  "card/mom-hand-in-hand-fr": {
+   "type": "card",
+   "title": "Merci, maman",
+   "theme": "family",
+   "lang": "fr",
+   "base": "mom-hand-in-hand"
+  },
+  "card/mom-hand-in-hand-fil": {
+   "type": "card",
+   "title": "Salamat, Nanay",
+   "theme": "family",
+   "lang": "fil",
+   "base": "mom-hand-in-hand"
+  },
+  "card/mom-hand-in-hand-vi": {
+   "type": "card",
+   "title": "Cảm ơn mẹ",
+   "theme": "family",
+   "lang": "vi",
+   "base": "mom-hand-in-hand"
+  },
+  "card/mom-hand-in-hand-zh": {
+   "type": "card",
+   "title": "谢谢你，妈妈",
+   "theme": "family",
+   "lang": "zh",
+   "base": "mom-hand-in-hand"
+  },
+  "card/mom-hand-in-hand-ko": {
+   "type": "card",
+   "title": "엄마, 고마워요",
+   "theme": "family",
+   "lang": "ko",
+   "base": "mom-hand-in-hand"
+  },
+  "card/mom-hand-in-hand-ru": {
+   "type": "card",
+   "title": "Спасибо, мама",
+   "theme": "family",
+   "lang": "ru",
+   "base": "mom-hand-in-hand"
+  },
+  "card/mom-hand-in-hand-ar": {
+   "type": "card",
+   "title": "شكرًا يا أمي",
+   "theme": "family",
+   "lang": "ar",
+   "base": "mom-hand-in-hand"
+  },
+  "card/mom-little-nest": {
+   "type": "card",
+   "title": "I love you, Mom",
+   "theme": "family",
+   "lang": "en",
+   "base": "mom-little-nest"
+  },
+  "card/mom-little-nest-pt": {
+   "type": "card",
+   "title": "Eu te amo, mãe",
+   "theme": "family",
+   "lang": "pt",
+   "base": "mom-little-nest"
+  },
+  "card/mom-little-nest-es": {
+   "type": "card",
+   "title": "Te quiero, mamá",
+   "theme": "family",
+   "lang": "es",
+   "base": "mom-little-nest"
+  },
+  "card/mom-little-nest-fr": {
+   "type": "card",
+   "title": "Je t’aime, maman",
+   "theme": "family",
+   "lang": "fr",
+   "base": "mom-little-nest"
+  },
+  "card/mom-little-nest-fil": {
+   "type": "card",
+   "title": "Mahal kita, Nanay",
+   "theme": "family",
+   "lang": "fil",
+   "base": "mom-little-nest"
+  },
+  "card/mom-little-nest-vi": {
+   "type": "card",
+   "title": "Con yêu mẹ",
+   "theme": "family",
+   "lang": "vi",
+   "base": "mom-little-nest"
+  },
+  "card/mom-little-nest-zh": {
+   "type": "card",
+   "title": "妈妈，我爱你",
+   "theme": "family",
+   "lang": "zh",
+   "base": "mom-little-nest"
+  },
+  "card/mom-little-nest-ko": {
+   "type": "card",
+   "title": "엄마, 사랑해요",
+   "theme": "family",
+   "lang": "ko",
+   "base": "mom-little-nest"
+  },
+  "card/mom-little-nest-ru": {
+   "type": "card",
+   "title": "Мама, я тебя люблю",
+   "theme": "family",
+   "lang": "ru",
+   "base": "mom-little-nest"
+  },
+  "card/mom-little-nest-ar": {
+   "type": "card",
+   "title": "أحبك يا أمي",
+   "theme": "family",
+   "lang": "ar",
+   "base": "mom-little-nest"
+  },
+  "card/mom-flower-basket": {
+   "type": "card",
+   "title": "Thank you, Mom",
+   "theme": "family",
+   "lang": "en",
+   "base": "mom-flower-basket"
+  },
+  "card/mom-flower-basket-pt": {
+   "type": "card",
+   "title": "Obrigado, mãe",
+   "theme": "family",
+   "lang": "pt",
+   "base": "mom-flower-basket"
+  },
+  "card/mom-flower-basket-es": {
+   "type": "card",
+   "title": "Gracias, mamá",
+   "theme": "family",
+   "lang": "es",
+   "base": "mom-flower-basket"
+  },
+  "card/mom-flower-basket-fr": {
+   "type": "card",
+   "title": "Merci, maman",
+   "theme": "family",
+   "lang": "fr",
+   "base": "mom-flower-basket"
+  },
+  "card/mom-flower-basket-fil": {
+   "type": "card",
+   "title": "Salamat, Nanay",
+   "theme": "family",
+   "lang": "fil",
+   "base": "mom-flower-basket"
+  },
+  "card/mom-flower-basket-vi": {
+   "type": "card",
+   "title": "Cảm ơn mẹ",
+   "theme": "family",
+   "lang": "vi",
+   "base": "mom-flower-basket"
+  },
+  "card/mom-flower-basket-zh": {
+   "type": "card",
+   "title": "谢谢你，妈妈",
+   "theme": "family",
+   "lang": "zh",
+   "base": "mom-flower-basket"
+  },
+  "card/mom-flower-basket-ko": {
+   "type": "card",
+   "title": "엄마, 고마워요",
+   "theme": "family",
+   "lang": "ko",
+   "base": "mom-flower-basket"
+  },
+  "card/mom-flower-basket-ru": {
+   "type": "card",
+   "title": "Спасибо, мама",
+   "theme": "family",
+   "lang": "ru",
+   "base": "mom-flower-basket"
+  },
+  "card/mom-flower-basket-ar": {
+   "type": "card",
+   "title": "شكرًا يا أمي",
+   "theme": "family",
+   "lang": "ar",
+   "base": "mom-flower-basket"
+  },
+  "card/mom-embroidered-garden": {
+   "type": "card",
+   "title": "The best mom in the world",
+   "theme": "family",
+   "lang": "en",
+   "base": "mom-embroidered-garden"
+  },
+  "card/mom-embroidered-garden-pt": {
+   "type": "card",
+   "title": "A melhor mãe do mundo",
+   "theme": "family",
+   "lang": "pt",
+   "base": "mom-embroidered-garden"
+  },
+  "card/mom-embroidered-garden-es": {
+   "type": "card",
+   "title": "La mejor mamá del mundo",
+   "theme": "family",
+   "lang": "es",
+   "base": "mom-embroidered-garden"
+  },
+  "card/mom-embroidered-garden-fr": {
+   "type": "card",
+   "title": "La meilleure maman du monde",
+   "theme": "family",
+   "lang": "fr",
+   "base": "mom-embroidered-garden"
+  },
+  "card/mom-embroidered-garden-fil": {
+   "type": "card",
+   "title": "Pinakamagaling na nanay sa mundo",
+   "theme": "family",
+   "lang": "fil",
+   "base": "mom-embroidered-garden"
+  },
+  "card/mom-embroidered-garden-vi": {
+   "type": "card",
+   "title": "Người mẹ tuyệt vời nhất",
+   "theme": "family",
+   "lang": "vi",
+   "base": "mom-embroidered-garden"
+  },
+  "card/mom-embroidered-garden-zh": {
+   "type": "card",
+   "title": "世界上最好的妈妈",
+   "theme": "family",
+   "lang": "zh",
+   "base": "mom-embroidered-garden"
+  },
+  "card/mom-embroidered-garden-ko": {
+   "type": "card",
+   "title": "세상에서 가장 좋은 엄마",
+   "theme": "family",
+   "lang": "ko",
+   "base": "mom-embroidered-garden"
+  },
+  "card/mom-embroidered-garden-ru": {
+   "type": "card",
+   "title": "Лучшая мама на свете",
+   "theme": "family",
+   "lang": "ru",
+   "base": "mom-embroidered-garden"
+  },
+  "card/mom-embroidered-garden-ar": {
+   "type": "card",
+   "title": "أفضل أم في العالم",
+   "theme": "family",
+   "lang": "ar",
+   "base": "mom-embroidered-garden"
+  },
+  "card/mom-golden-daisies": {
+   "type": "card",
+   "title": "I love you, Mom",
+   "theme": "family",
+   "lang": "en",
+   "base": "mom-golden-daisies"
+  },
+  "card/mom-golden-daisies-pt": {
+   "type": "card",
+   "title": "Eu te amo, mãe",
+   "theme": "family",
+   "lang": "pt",
+   "base": "mom-golden-daisies"
+  },
+  "card/mom-golden-daisies-es": {
+   "type": "card",
+   "title": "Te quiero, mamá",
+   "theme": "family",
+   "lang": "es",
+   "base": "mom-golden-daisies"
+  },
+  "card/mom-golden-daisies-fr": {
+   "type": "card",
+   "title": "Je t’aime, maman",
+   "theme": "family",
+   "lang": "fr",
+   "base": "mom-golden-daisies"
+  },
+  "card/mom-golden-daisies-fil": {
+   "type": "card",
+   "title": "Mahal kita, Nanay",
+   "theme": "family",
+   "lang": "fil",
+   "base": "mom-golden-daisies"
+  },
+  "card/mom-golden-daisies-vi": {
+   "type": "card",
+   "title": "Con yêu mẹ",
+   "theme": "family",
+   "lang": "vi",
+   "base": "mom-golden-daisies"
+  },
+  "card/mom-golden-daisies-zh": {
+   "type": "card",
+   "title": "妈妈，我爱你",
+   "theme": "family",
+   "lang": "zh",
+   "base": "mom-golden-daisies"
+  },
+  "card/mom-golden-daisies-ko": {
+   "type": "card",
+   "title": "엄마, 사랑해요",
+   "theme": "family",
+   "lang": "ko",
+   "base": "mom-golden-daisies"
+  },
+  "card/mom-golden-daisies-ru": {
+   "type": "card",
+   "title": "Мама, я тебя люблю",
+   "theme": "family",
+   "lang": "ru",
+   "base": "mom-golden-daisies"
+  },
+  "card/mom-golden-daisies-ar": {
+   "type": "card",
+   "title": "أحبك يا أمي",
+   "theme": "family",
+   "lang": "ar",
+   "base": "mom-golden-daisies"
+  },
   "sticker/cute-love-01": {
    "type": "sticker",
    "title": "Lovebirds",
@@ -15102,6 +16082,258 @@
    "theme": "cute",
    "lang": "*",
    "base": "cute-dog-12"
+  },
+  "sticker/cute-book-01": {
+   "type": "sticker",
+   "title": "Cat on a book pile",
+   "theme": "cute",
+   "lang": "*",
+   "base": "cute-book-01"
+  },
+  "sticker/cute-book-02": {
+   "type": "sticker",
+   "title": "Book with wings",
+   "theme": "cute",
+   "lang": "*",
+   "base": "cute-book-02"
+  },
+  "sticker/cute-book-03": {
+   "type": "sticker",
+   "title": "Reading owl",
+   "theme": "cute",
+   "lang": "*",
+   "base": "cute-book-03"
+  },
+  "sticker/cute-book-04": {
+   "type": "sticker",
+   "title": "Tea and a book",
+   "theme": "cute",
+   "lang": "*",
+   "base": "cute-book-04"
+  },
+  "sticker/cute-book-05": {
+   "type": "sticker",
+   "title": "Bedtime book",
+   "theme": "cute",
+   "lang": "*",
+   "base": "cute-book-05"
+  },
+  "sticker/cute-book-06": {
+   "type": "sticker",
+   "title": "Reading mouse",
+   "theme": "cute",
+   "lang": "*",
+   "base": "cute-book-06"
+  },
+  "sticker/cute-book-07": {
+   "type": "sticker",
+   "title": "Book with a bow",
+   "theme": "cute",
+   "lang": "*",
+   "base": "cute-book-07"
+  },
+  "sticker/cute-book-08": {
+   "type": "sticker",
+   "title": "Reading fox",
+   "theme": "cute",
+   "lang": "*",
+   "base": "cute-book-08"
+  },
+  "sticker/cute-book-09": {
+   "type": "sticker",
+   "title": "Reading lamp",
+   "theme": "cute",
+   "lang": "*",
+   "base": "cute-book-09"
+  },
+  "sticker/cute-book-10": {
+   "type": "sticker",
+   "title": "Bookish ghost",
+   "theme": "cute",
+   "lang": "*",
+   "base": "cute-book-10"
+  },
+  "sticker/cute-book-11": {
+   "type": "sticker",
+   "title": "Bookworm turtle",
+   "theme": "cute",
+   "lang": "*",
+   "base": "cute-book-11"
+  },
+  "sticker/cute-book-12": {
+   "type": "sticker",
+   "title": "Glasses and lavender",
+   "theme": "cute",
+   "lang": "*",
+   "base": "cute-book-12"
+  },
+  "sticker/cute-cafe-01": {
+   "type": "sticker",
+   "title": "Happy cappuccino",
+   "theme": "cute",
+   "lang": "*",
+   "base": "cute-cafe-01"
+  },
+  "sticker/cute-cafe-02": {
+   "type": "sticker",
+   "title": "Happy croissant",
+   "theme": "cute",
+   "lang": "*",
+   "base": "cute-cafe-02"
+  },
+  "sticker/cute-cafe-03": {
+   "type": "sticker",
+   "title": "Happy donut",
+   "theme": "cute",
+   "lang": "*",
+   "base": "cute-cafe-03"
+  },
+  "sticker/cute-cafe-04": {
+   "type": "sticker",
+   "title": "Happy avocado",
+   "theme": "cute",
+   "lang": "*",
+   "base": "cute-cafe-04"
+  },
+  "sticker/cute-cafe-05": {
+   "type": "sticker",
+   "title": "Happy strawberry",
+   "theme": "cute",
+   "lang": "*",
+   "base": "cute-cafe-05"
+  },
+  "sticker/cute-cafe-06": {
+   "type": "sticker",
+   "title": "Happy cookie",
+   "theme": "cute",
+   "lang": "*",
+   "base": "cute-cafe-06"
+  },
+  "sticker/cute-cafe-07": {
+   "type": "sticker",
+   "title": "Happy cheese bread",
+   "theme": "cute",
+   "lang": "*",
+   "base": "cute-cafe-07"
+  },
+  "sticker/cute-cafe-08": {
+   "type": "sticker",
+   "title": "Happy cupcake",
+   "theme": "cute",
+   "lang": "*",
+   "base": "cute-cafe-08"
+  },
+  "sticker/cute-cafe-09": {
+   "type": "sticker",
+   "title": "Happy macaron",
+   "theme": "cute",
+   "lang": "*",
+   "base": "cute-cafe-09"
+  },
+  "sticker/cute-cafe-10": {
+   "type": "sticker",
+   "title": "Happy pretzel",
+   "theme": "cute",
+   "lang": "*",
+   "base": "cute-cafe-10"
+  },
+  "sticker/cute-cafe-11": {
+   "type": "sticker",
+   "title": "Hot cocoa friends",
+   "theme": "cute",
+   "lang": "*",
+   "base": "cute-cafe-11"
+  },
+  "sticker/cute-cafe-12": {
+   "type": "sticker",
+   "title": "Happy moka pot",
+   "theme": "cute",
+   "lang": "*",
+   "base": "cute-cafe-12"
+  },
+  "sticker/cute-forest-01": {
+   "type": "sticker",
+   "title": "Happy fox",
+   "theme": "cute",
+   "lang": "*",
+   "base": "cute-forest-01"
+  },
+  "sticker/cute-forest-02": {
+   "type": "sticker",
+   "title": "Little bear",
+   "theme": "cute",
+   "lang": "*",
+   "base": "cute-forest-02"
+  },
+  "sticker/cute-forest-03": {
+   "type": "sticker",
+   "title": "Hedgehog with a leaf",
+   "theme": "cute",
+   "lang": "*",
+   "base": "cute-forest-03"
+  },
+  "sticker/cute-forest-04": {
+   "type": "sticker",
+   "title": "Bunny with berries",
+   "theme": "cute",
+   "lang": "*",
+   "base": "cute-forest-04"
+  },
+  "sticker/cute-forest-05": {
+   "type": "sticker",
+   "title": "Little fawn",
+   "theme": "cute",
+   "lang": "*",
+   "base": "cute-forest-05"
+  },
+  "sticker/cute-forest-06": {
+   "type": "sticker",
+   "title": "Little raccoon",
+   "theme": "cute",
+   "lang": "*",
+   "base": "cute-forest-06"
+  },
+  "sticker/cute-forest-07": {
+   "type": "sticker",
+   "title": "Happy mushroom",
+   "theme": "cute",
+   "lang": "*",
+   "base": "cute-forest-07"
+  },
+  "sticker/cute-forest-08": {
+   "type": "sticker",
+   "title": "Squirrel with an acorn",
+   "theme": "cute",
+   "lang": "*",
+   "base": "cute-forest-08"
+  },
+  "sticker/cute-forest-09": {
+   "type": "sticker",
+   "title": "Little owl",
+   "theme": "cute",
+   "lang": "*",
+   "base": "cute-forest-09"
+  },
+  "sticker/cute-forest-10": {
+   "type": "sticker",
+   "title": "Little badger",
+   "theme": "cute",
+   "lang": "*",
+   "base": "cute-forest-10"
+  },
+  "sticker/cute-forest-11": {
+   "type": "sticker",
+   "title": "Little wolf",
+   "theme": "cute",
+   "lang": "*",
+   "base": "cute-forest-11"
+  },
+  "sticker/cute-forest-12": {
+   "type": "sticker",
+   "title": "Kingfisher",
+   "theme": "cute",
+   "lang": "*",
+   "base": "cute-forest-12"
   }
  },
  "off": [

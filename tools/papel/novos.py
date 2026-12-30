@@ -64,6 +64,15 @@ T.update({k:v.split('|') for k,v in {
 M.update({k:v.split('|') for k,v in {
 'thanks2':'What you did stayed with me. Thank you, truly.|O que você fez ficou guardado em mim. Obrigado, de verdade.|Lo que hiciste se quedó conmigo. Gracias, de verdad.|Ce que tu as fait m’a beaucoup touché. Merci, vraiment.|Tumatak sa akin ang ginawa mo. Salamat, tunay.|Điều bạn làm mình vẫn nhớ mãi. Thật lòng cảm ơn bạn.|你为我做的，我一直记在心里。真的谢谢你。|당신이 해 준 일이 마음에 오래 남아요. 진심으로 고마워요.|Твоя доброта осталась со мной. Спасибо от всего сердца.|ما فعلته بقي في قلبي. شكرًا لك من القلب.',
 'baby2':'Little hands, big love. Enjoy every sleepy minute.|Mãozinhas pequenas, amor enorme. Aproveitem cada minutinho.|Manitas pequeñas, amor enorme. Disfruten cada minuto.|De petites mains, un immense amour. Savourez chaque minute.|Maliliit na kamay, malaking pagmamahal. Namnamin ang bawat sandali.|Đôi tay bé xíu, tình yêu bao la. Hãy tận hưởng từng phút giây.|小小的手，大大的爱。好好享受每一刻。|작은 손, 커다란 사랑. 모든 순간을 누리세요.|Маленькие ладошки, огромная любовь. Берегите каждую минуту.|يدان صغيرتان وحب كبير. استمتعوا بكل لحظة.'}.items()})
+T.update({k:v.split('|') for k,v in {
+'forever':'Here’s to forever|Um brinde ao para sempre|Brindo por el para siempre|À toujours|Para sa habambuhay|Mừng hạnh phúc trọn đời|敬永远|영원을 위하여|За вечную любовь|نخب الحب الأبدي',
+'happilyever':'Happily ever after|Felizes para sempre|Felices para siempre|Heureux pour toujours|Maligaya magpakailanman|Hạnh phúc mãi mãi|从此幸福快乐|오래오래 행복하게|Долго и счастливо|سعادة إلى الأبد',
+'bestday':'Congratulations to you both|Parabéns ao casal|Felicidades a los dos|Félicitations à vous deux|Maligayang bati sa inyong dalawa|Chúc mừng hai bạn|恭喜两位|두 분, 축하드려요|Поздравляем вас обоих|مبارك لكما',
+'thanksmom':'Thank you, Mom|Obrigado, mãe|Gracias, mamá|Merci, maman|Salamat, Nanay|Cảm ơn mẹ|谢谢你，妈妈|엄마, 고마워요|Спасибо, мама|شكرًا يا أمي',
+'bestmom':'The best mom in the world|A melhor mãe do mundo|La mejor mamá del mundo|La meilleure maman du monde|Pinakamagaling na nanay sa mundo|Người mẹ tuyệt vời nhất|世界上最好的妈妈|세상에서 가장 좋은 엄마|Лучшая мама на свете|أفضل أم في العالم'}.items()})
+M.update({k:v.split('|') for k,v in {
+'wedding2':'May your home always have laughter, coffee and time for each other.|Que a casa de vocês tenha sempre risada, café e tempo um para o outro.|Que en su casa nunca falten risas, café y tiempo para ustedes.|Que votre maison ait toujours des rires, du café et du temps à deux.|Nawa’y laging may tawa, kape at oras sa isa’t isa ang inyong tahanan.|Chúc tổ ấm của hai bạn luôn có tiếng cười, cà phê và thời gian bên nhau.|愿你们的家里总有笑声、咖啡和彼此相伴的时光。|두 사람의 집에 늘 웃음과 커피, 함께할 시간이 가득하길.|Пусть в вашем доме всегда будут смех, кофе и время друг для друга.|لتكن في بيتكما دائمًا ضحكات وقهوة ووقت لبعضكما.',
+'mom2':'For every hug, every meal and every “call me when you get there.”|Por cada abraço, cada comida e cada “me avisa quando chegar”.|Por cada abrazo, cada comida y cada “avísame cuando llegues”.|Pour chaque câlin, chaque repas et chaque « appelle-moi en arrivant ».|Para sa bawat yakap, bawat luto at bawat “tawag ka pagdating mo.”|Vì từng cái ôm, từng bữa cơm và từng câu “tới nơi nhớ gọi mẹ”.|为每一个拥抱、每一顿饭和每一句“到了告诉我”。|모든 포옹과 모든 밥상, 그리고 “도착하면 전화해”라는 말까지.|За каждое объятие, каждый обед и каждое «позвони, как доедешь».|من أجل كل عناق وكل وجبة وكل «اتصل بي عندما تصل».'}.items()})
 # slug: arquivo, tema, dentro, capa, (x, y, largura, altura) da letra, cor
 P={
 'wish-lemon-cake':('ANIVERSARIO-01','birthday','bday2','wish',(540,250,620,260),'#3f4a22'),
@@ -128,10 +137,32 @@ P={
 'baby-olive-socks':('BEBE-05','family','baby','newbaby',(650,520,540,420),'#4a5a2a'),
 'baby-crib':('BEBE-06','family','baby2','hello',(500,350,820,280),'#EBD9A0'),
 'baby-moon-balloons':('BEBE-07','family','baby','baby',(500,700,560,440),'#4a5f8f'),
-'baby-toy-basket':('BEBE-08','family','baby2','newbaby',(500,290,820,300),'#FFF3E2')}
+'baby-toy-basket':('BEBE-08','family','baby2','newbaby',(500,290,820,300),'#FFF3E2'),
+'wedding-lilies':('CASAMENTO-02','family','wedding2','wedding',(500,270,820,280),'#FFF6EE'),
+'wedding-deco-toast':('CASAMENTO-03','family','wedding','forever',(500,310,820,300),'#F0D79A'),
+'wedding-doves':('CASAMENTO-04','family','wedding2','bestday',(310,560,500,420),'#FFFFFF'),
+'wedding-rose-wreath':('CASAMENTO-05','family','wedding','happilyever',(500,650,520,420),'#5c6a35'),
+'wedding-swans':('CASAMENTO-06','family','wedding2','happilyever',(500,370,820,300),'#FFEFD2'),
+'wedding-olive-wreath':('CASAMENTO-07','family','wedding','wedding',(500,560,560,420),'#4a3a6e'),
+'wedding-cake':('CASAMENTO-08','family','wedding2','bestday',(500,330,820,300),'#FFFFFF'),
+'mom-camellias':('MAE-02','family','mom2','mom',(500,340,820,300),'#8a2350'),
+'mom-rose-tea':('MAE-03','family','mom','bestmom',(500,290,820,300),'#F7E3B8'),
+'mom-hand-in-hand':('MAE-04','family','mom2','thanksmom',(300,560,460,400),'#FFF6EA'),
+'mom-little-nest':('MAE-05','family','mom','mom',(500,270,820,280),'#5a1f0a'),
+'mom-flower-basket':('MAE-06','family','mom2','thanksmom',(500,420,560,300),'#7a2a1a'),
+'mom-embroidered-garden':('MAE-07','family','mom','bestmom',(500,560,560,420),'#5a2d7a'),
+'mom-golden-daisies':('MAE-08','family','mom2','mom',(560,280,760,280),'#F0D79A')}
 
 # a frase de dentro, no papel branco, dos cartões que têm letra clara na capa: um tom escuro do fundo
-DENTRO={'baby-toy-basket': '#752e14',
+DENTRO={'mom-golden-daisies': '#06092a',
+ 'mom-hand-in-hand': '#304759',
+ 'mom-rose-tea': '#07331b',
+ 'wedding-cake': '#304859',
+ 'wedding-swans': '#683420',
+ 'wedding-doves': '#3f5930',
+ 'wedding-deco-toast': '#071332',
+ 'wedding-lilies': '#61282a',
+ 'baby-toy-basket': '#752e14',
  'baby-crib': '#062a15',
  'baby-blanket': '#5f2a2a',
  'thank-you-wheat': '#772a12',

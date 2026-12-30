@@ -51,7 +51,43 @@ Dalmatian|Dálmata|Dálmata|Dalmatien|Dalmatian|Chó đốm|斑点狗|달마시�
 Husky|Husky|Husky|Husky|Husky|Chó husky|哈士奇|허스키|Хаски|هاسكي
 Cavalier spaniel|Cavalier spaniel|Cavalier spaniel|Cavalier spaniel|Cavalier spaniel|Chó cavalier|骑士查理王犬|캐벌리어 스패니얼|Кавалер-спаниель|كافاليير سبانييل
 Chihuahua|Chihuahua|Chihuahua|Chihuahua|Chihuahua|Chó chihuahua|吉娃娃|치와와|Чихуахуа|شيواوا
-Schnauzer|Schnauzer|Schnauzer|Schnauzer|Schnauzer|Chó schnauzer|雪纳瑞|슈나우저|Шнауцер|شناوزر""")}
+Schnauzer|Schnauzer|Schnauzer|Schnauzer|Schnauzer|Chó schnauzer|雪纳瑞|슈나우저|Шнауцер|شناوزر"""),
+'book':('LIVRO',"""Cat on a book pile|Gato na pilha de livros|Gato sobre los libros|Chat sur une pile de livres|Pusa sa tambak ng libro|Mèo trên chồng sách|书堆上的猫|책 더미 위 고양이|Кот на стопке книг|قطة فوق الكتب
+Book with wings|Livro com asas|Libro con alas|Livre ailé|Librong may pakpak|Sách có cánh|长翅膀的书|날개 달린 책|Книга с крыльями|كتاب بأجنحة
+Reading owl|Coruja leitora|Búho lector|Chouette lectrice|Kuwagong nagbabasa|Cú đọc sách|看书的猫头鹰|책 읽는 부엉이|Сова с книгой|بومة تقرأ
+Tea and a book|Chá e um livro|Té y un libro|Un thé et un livre|Tsaa at libro|Trà và sách|茶与书|차와 책|Чай и книга|شاي وكتاب
+Bedtime book|Livro na hora de dormir|Libro de buenas noches|Livre du soir|Libro bago matulog|Sách trước giờ ngủ|睡前故事书|잠자리 책|Книга перед сном|كتاب ما قبل النوم
+Reading mouse|Ratinho leitor|Ratoncito lector|Souris lectrice|Dagang nagbabasa|Chuột đọc sách|看书的小老鼠|책 읽는 생쥐|Мышонок с книгой|فأر يقرأ
+Book with a bow|Livro com laço|Libro con moño|Livre au ruban|Librong may laso|Sách thắt nơ|系蝴蝶结的书|리본 묶은 책|Книга с бантом|كتاب بشريطة
+Reading fox|Raposa leitora|Zorro lector|Renard lecteur|Sorang nagbabasa|Cáo đọc sách|看书的狐狸|책 읽는 여우|Лиса с книгой|ثعلب يقرأ
+Reading lamp|Luminária de leitura|Lámpara de lectura|Lampe de lecture|Ilawan sa pagbabasa|Đèn đọc sách|阅读台灯|독서등|Лампа для чтения|مصباح القراءة
+Bookish ghost|Fantasminha leitor|Fantasmita lector|Fantôme lecteur|Multong nagbabasa|Hồn ma mê sách|爱看书的小幽灵|책 읽는 유령|Призрак-книголюб|شبح يقرأ
+Bookworm turtle|Tartaruga dos livros|Tortuga lectora|Tortue aux livres|Pagong na may libro|Rùa cõng sách|驮书的乌龟|책 짊어진 거북이|Черепаха с книгами|سلحفاة الكتب
+Glasses and lavender|Óculos e lavanda|Lentes y lavanda|Lunettes et lavande|Salamin at lavender|Kính và oải hương|眼镜与薰衣草|안경과 라벤더|Очки и лаванда|نظارة وخزامى"""),
+'cafe':('CAFE',"""Happy cappuccino|Cappuccino feliz|Capuchino feliz|Cappuccino joyeux|Masayang cappuccino|Cappuccino vui vẻ|开心卡布奇诺|행복한 카푸치노|Весёлый капучино|كابتشينو سعيد
+Happy croissant|Croissant feliz|Cuernito feliz|Croissant joyeux|Masayang croissant|Bánh sừng bò vui vẻ|开心可颂|행복한 크루아상|Весёлый круассан|كرواسون سعيد
+Happy donut|Rosquinha feliz|Dona feliz|Donut joyeux|Masayang donut|Donut vui vẻ|开心甜甜圈|행복한 도넛|Весёлый пончик|دونات سعيدة
+Happy avocado|Abacate feliz|Aguacate feliz|Avocat joyeux|Masayang abokado|Quả bơ vui vẻ|开心牛油果|행복한 아보카도|Весёлый авокадо|أفوكادو سعيدة
+Happy strawberry|Moranguinho feliz|Fresa feliz|Fraise joyeuse|Masayang strawberry|Dâu tây vui vẻ|开心草莓|행복한 딸기|Весёлая клубника|فراولة سعيدة
+Happy cookie|Cookie feliz|Galleta feliz|Cookie joyeux|Masayang cookie|Bánh quy vui vẻ|开心曲奇|행복한 쿠키|Весёлое печенье|كوكيز سعيدة
+Happy cheese bread|Pão de queijo feliz|Pan de queso feliz|Pain au fromage joyeux|Masayang cheese bread|Bánh phô mai vui vẻ|开心芝士面包球|행복한 치즈빵|Весёлая сырная булочка|خبز جبن سعيد
+Happy cupcake|Cupcake feliz|Cupcake feliz|Cupcake joyeux|Masayang cupcake|Cupcake vui vẻ|开心纸杯蛋糕|행복한 컵케이크|Весёлый капкейк|كب كيك سعيد
+Happy macaron|Macaron feliz|Macarrón feliz|Macaron joyeux|Masayang macaron|Macaron vui vẻ|开心马卡龙|행복한 마카롱|Весёлый макарон|ماكرون سعيد
+Happy pretzel|Pretzel feliz|Pretzel feliz|Bretzel joyeux|Masayang pretzel|Pretzel vui vẻ|开心椒盐卷饼|행복한 프레첼|Весёлый крендель|بريتزل سعيد
+Hot cocoa friends|Chocolate quente e marshmallows|Chocolate caliente con malvaviscos|Chocolat chaud et guimauves|Mainit na tsokolate at marshmallow|Ca cao nóng và kẹo dẻo|热可可与棉花糖|핫초코와 마시멜로|Какао с зефирками|كاكاو ساخن ومارشميلو
+Happy moka pot|Cafeteira italiana feliz|Cafetera moka feliz|Cafetière moka joyeuse|Masayang moka pot|Ấm moka vui vẻ|开心摩卡壶|행복한 모카포트|Весёлая гейзерная кофеварка|إبريق موكا سعيد"""),
+'forest':('FLORESTA',"""Happy fox|Raposa feliz|Zorro feliz|Renard joyeux|Masayang soro|Cáo vui vẻ|开心狐狸|행복한 여우|Весёлая лиса|ثعلب سعيد
+Little bear|Ursinho|Osito|Petit ours|Munting oso|Gấu con|小熊|아기 곰|Мишка|دب صغير
+Hedgehog with a leaf|Ouriço com folhinha|Erizo con hoja|Hérisson à la feuille|Hedgehog na may dahon|Nhím đội lá|顶叶子的刺猬|나뭇잎 쓴 고슴도치|Ёжик с листиком|قنفذ مع ورقة
+Bunny with berries|Coelho com frutinhas|Conejo con bayas|Lapin aux baies|Kunehong may berry|Thỏ và quả mọng|拿浆果的兔子|열매 든 토끼|Зайка с ягодами|أرنب مع توت
+Little fawn|Filhote de veado|Cervatillo|Petit faon|Munting usa|Nai con|小鹿|아기 사슴|Оленёнок|غزال صغير
+Little raccoon|Guaxinim|Mapachito|Petit raton laveur|Munting raccoon|Gấu mèo|小浣熊|아기 너구리|Енотик|راكون صغير
+Happy mushroom|Cogumelo feliz|Hongo feliz|Champignon joyeux|Masayang kabute|Nấm vui vẻ|开心蘑菇|행복한 버섯|Весёлый гриб|فطر سعيد
+Squirrel with an acorn|Esquilo com bolota|Ardilla con bellota|Écureuil au gland|Ardilyang may acorn|Sóc ôm hạt dẻ|抱橡果的松鼠|도토리 든 다람쥐|Белка с жёлудем|سنجاب مع بلوطة
+Little owl|Corujinha|Buhito|Petite chouette|Munting kuwago|Cú con|小猫头鹰|아기 부엉이|Совёнок|بومة صغيرة
+Little badger|Texugo|Tejoncito|Petit blaireau|Munting badger|Lửng con|小獾|아기 오소리|Барсучок|غرير صغير
+Little wolf|Lobinho|Lobito|Petit loup|Munting lobo|Sói con|小狼|아기 늑대|Волчонок|ذئب صغير
+Kingfisher|Martim-pescador|Martín pescador|Martin-pêcheur|Kingfisher|Chim bói cá|翠鸟|물총새|Зимородок|رفراف""")}
 T={}; ARQ={}
 for k,(arq,nomes) in F.items():
     for n,l in enumerate(nomes.split('\n'),1):
