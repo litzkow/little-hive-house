@@ -43,7 +43,7 @@ def catalogo():
             for l in ['en']+G.LG: it[f'{t}-set/{j}'+('' if l=='en' else '-'+l)]={'type':t,'title':n,'theme':'sets','lang':l,'base':j,'price':p,'set':[t+'/'+(d+('' if l=='en' else '-'+l) if t=='card' else ha(d,l)) for d in ds]}
     for k in K.ordem:   # cartões dobrados: capa card/, dentro card-left/ e card-in/, contracapa card-back/
         for l in ['en']+G.LG: it['card/'+k+('' if l=='en' else '-'+l)]={'type':'card','title':K.titulo(k,l),'theme':K.tema(k),'lang':l,'base':k}
-    for k,ts in FO.T.items():   # desenhinhos sem palavras (ChatGPT, gpt/ad): sem versão por língua
+    for k,ts in sorted(FO.T.items(),key=lambda x:x[0][-2:]):   # desenhinhos sem palavras (ChatGPT, gpt/ad): sem versão por língua
         it['sticker/'+k]={'type':'sticker','title':ts[0],'theme':'cute','lang':'*','base':k}
     return {'types':TIPOS,'items':it,'off':FORA_ADESIVO}
 def imagens(so=None):

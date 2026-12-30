@@ -15754,166 +15754,12 @@
    "lang": "*",
    "base": "cute-love-01"
   },
-  "sticker/cute-love-02": {
-   "type": "sticker",
-   "title": "Love letter",
-   "theme": "cute",
-   "lang": "*",
-   "base": "cute-love-02"
-  },
-  "sticker/cute-love-03": {
-   "type": "sticker",
-   "title": "Bear hug",
-   "theme": "cute",
-   "lang": "*",
-   "base": "cute-love-03"
-  },
-  "sticker/cute-love-04": {
-   "type": "sticker",
-   "title": "Otters holding hands",
-   "theme": "cute",
-   "lang": "*",
-   "base": "cute-love-04"
-  },
-  "sticker/cute-love-05": {
-   "type": "sticker",
-   "title": "Two strawberries",
-   "theme": "cute",
-   "lang": "*",
-   "base": "cute-love-05"
-  },
-  "sticker/cute-love-06": {
-   "type": "sticker",
-   "title": "Cats in love",
-   "theme": "cute",
-   "lang": "*",
-   "base": "cute-love-06"
-  },
-  "sticker/cute-love-07": {
-   "type": "sticker",
-   "title": "Heart full of chocolates",
-   "theme": "cute",
-   "lang": "*",
-   "base": "cute-love-07"
-  },
-  "sticker/cute-love-08": {
-   "type": "sticker",
-   "title": "Happy tulips",
-   "theme": "cute",
-   "lang": "*",
-   "base": "cute-love-08"
-  },
-  "sticker/cute-love-09": {
-   "type": "sticker",
-   "title": "Mushrooms in love",
-   "theme": "cute",
-   "lang": "*",
-   "base": "cute-love-09"
-  },
-  "sticker/cute-love-10": {
-   "type": "sticker",
-   "title": "Tea for two",
-   "theme": "cute",
-   "lang": "*",
-   "base": "cute-love-10"
-  },
-  "sticker/cute-love-11": {
-   "type": "sticker",
-   "title": "Bunny with a heart",
-   "theme": "cute",
-   "lang": "*",
-   "base": "cute-love-11"
-  },
-  "sticker/cute-love-12": {
-   "type": "sticker",
-   "title": "A pair of cherries",
-   "theme": "cute",
-   "lang": "*",
-   "base": "cute-love-12"
-  },
   "sticker/cute-dino-01": {
    "type": "sticker",
    "title": "T-Rex with coffee",
    "theme": "cute",
    "lang": "*",
    "base": "cute-dino-01"
-  },
-  "sticker/cute-dino-02": {
-   "type": "sticker",
-   "title": "Reading stegosaurus",
-   "theme": "cute",
-   "lang": "*",
-   "base": "cute-dino-02"
-  },
-  "sticker/cute-dino-03": {
-   "type": "sticker",
-   "title": "Long neck with a scarf",
-   "theme": "cute",
-   "lang": "*",
-   "base": "cute-dino-03"
-  },
-  "sticker/cute-dino-04": {
-   "type": "sticker",
-   "title": "Triceratops with a flower",
-   "theme": "cute",
-   "lang": "*",
-   "base": "cute-dino-04"
-  },
-  "sticker/cute-dino-05": {
-   "type": "sticker",
-   "title": "Roller skating raptor",
-   "theme": "cute",
-   "lang": "*",
-   "base": "cute-dino-05"
-  },
-  "sticker/cute-dino-06": {
-   "type": "sticker",
-   "title": "Backpack ankylosaurus",
-   "theme": "cute",
-   "lang": "*",
-   "base": "cute-dino-06"
-  },
-  "sticker/cute-dino-07": {
-   "type": "sticker",
-   "title": "Sleepy dino",
-   "theme": "cute",
-   "lang": "*",
-   "base": "cute-dino-07"
-  },
-  "sticker/cute-dino-08": {
-   "type": "sticker",
-   "title": "Ukulele dino",
-   "theme": "cute",
-   "lang": "*",
-   "base": "cute-dino-08"
-  },
-  "sticker/cute-dino-09": {
-   "type": "sticker",
-   "title": "Photographer T-Rex",
-   "theme": "cute",
-   "lang": "*",
-   "base": "cute-dino-09"
-  },
-  "sticker/cute-dino-10": {
-   "type": "sticker",
-   "title": "Ramen dino",
-   "theme": "cute",
-   "lang": "*",
-   "base": "cute-dino-10"
-  },
-  "sticker/cute-dino-11": {
-   "type": "sticker",
-   "title": "Rainy day triceratops",
-   "theme": "cute",
-   "lang": "*",
-   "base": "cute-dino-11"
-  },
-  "sticker/cute-dino-12": {
-   "type": "sticker",
-   "title": "Star-blowing dino",
-   "theme": "cute",
-   "lang": "*",
-   "base": "cute-dino-12"
   },
   "sticker/cute-cat-01": {
    "type": "sticker",
@@ -15922,166 +15768,12 @@
    "lang": "*",
    "base": "cute-cat-01"
   },
-  "sticker/cute-cat-02": {
-   "type": "sticker",
-   "title": "Reading cat",
-   "theme": "cute",
-   "lang": "*",
-   "base": "cute-cat-02"
-  },
-  "sticker/cute-cat-03": {
-   "type": "sticker",
-   "title": "Cat in a teacup",
-   "theme": "cute",
-   "lang": "*",
-   "base": "cute-cat-03"
-  },
-  "sticker/cute-cat-04": {
-   "type": "sticker",
-   "title": "Potted cat",
-   "theme": "cute",
-   "lang": "*",
-   "base": "cute-cat-04"
-  },
-  "sticker/cute-cat-05": {
-   "type": "sticker",
-   "title": "Bread basket cat",
-   "theme": "cute",
-   "lang": "*",
-   "base": "cute-cat-05"
-  },
-  "sticker/cute-cat-06": {
-   "type": "sticker",
-   "title": "Yarn cat",
-   "theme": "cute",
-   "lang": "*",
-   "base": "cute-cat-06"
-  },
-  "sticker/cute-cat-07": {
-   "type": "sticker",
-   "title": "Donut cat",
-   "theme": "cute",
-   "lang": "*",
-   "base": "cute-cat-07"
-  },
-  "sticker/cute-cat-08": {
-   "type": "sticker",
-   "title": "Music cat",
-   "theme": "cute",
-   "lang": "*",
-   "base": "cute-cat-08"
-  },
-  "sticker/cute-cat-09": {
-   "type": "sticker",
-   "title": "Chef cat",
-   "theme": "cute",
-   "lang": "*",
-   "base": "cute-cat-09"
-  },
-  "sticker/cute-cat-10": {
-   "type": "sticker",
-   "title": "Cat with a flower",
-   "theme": "cute",
-   "lang": "*",
-   "base": "cute-cat-10"
-  },
-  "sticker/cute-cat-11": {
-   "type": "sticker",
-   "title": "Cat hugging a fish",
-   "theme": "cute",
-   "lang": "*",
-   "base": "cute-cat-11"
-  },
-  "sticker/cute-cat-12": {
-   "type": "sticker",
-   "title": "Goodnight cat",
-   "theme": "cute",
-   "lang": "*",
-   "base": "cute-cat-12"
-  },
   "sticker/cute-dog-01": {
    "type": "sticker",
    "title": "Golden retriever",
    "theme": "cute",
    "lang": "*",
    "base": "cute-dog-01"
-  },
-  "sticker/cute-dog-02": {
-   "type": "sticker",
-   "title": "Beagle",
-   "theme": "cute",
-   "lang": "*",
-   "base": "cute-dog-02"
-  },
-  "sticker/cute-dog-03": {
-   "type": "sticker",
-   "title": "Dachshund",
-   "theme": "cute",
-   "lang": "*",
-   "base": "cute-dog-03"
-  },
-  "sticker/cute-dog-04": {
-   "type": "sticker",
-   "title": "White poodle",
-   "theme": "cute",
-   "lang": "*",
-   "base": "cute-dog-04"
-  },
-  "sticker/cute-dog-05": {
-   "type": "sticker",
-   "title": "French bulldog",
-   "theme": "cute",
-   "lang": "*",
-   "base": "cute-dog-05"
-  },
-  "sticker/cute-dog-06": {
-   "type": "sticker",
-   "title": "German shepherd",
-   "theme": "cute",
-   "lang": "*",
-   "base": "cute-dog-06"
-  },
-  "sticker/cute-dog-07": {
-   "type": "sticker",
-   "title": "Corgi",
-   "theme": "cute",
-   "lang": "*",
-   "base": "cute-dog-07"
-  },
-  "sticker/cute-dog-08": {
-   "type": "sticker",
-   "title": "Dalmatian",
-   "theme": "cute",
-   "lang": "*",
-   "base": "cute-dog-08"
-  },
-  "sticker/cute-dog-09": {
-   "type": "sticker",
-   "title": "Husky",
-   "theme": "cute",
-   "lang": "*",
-   "base": "cute-dog-09"
-  },
-  "sticker/cute-dog-10": {
-   "type": "sticker",
-   "title": "Cavalier spaniel",
-   "theme": "cute",
-   "lang": "*",
-   "base": "cute-dog-10"
-  },
-  "sticker/cute-dog-11": {
-   "type": "sticker",
-   "title": "Chihuahua",
-   "theme": "cute",
-   "lang": "*",
-   "base": "cute-dog-11"
-  },
-  "sticker/cute-dog-12": {
-   "type": "sticker",
-   "title": "Schnauzer",
-   "theme": "cute",
-   "lang": "*",
-   "base": "cute-dog-12"
   },
   "sticker/cute-book-01": {
    "type": "sticker",
@@ -16090,166 +15782,12 @@
    "lang": "*",
    "base": "cute-book-01"
   },
-  "sticker/cute-book-02": {
-   "type": "sticker",
-   "title": "Book with wings",
-   "theme": "cute",
-   "lang": "*",
-   "base": "cute-book-02"
-  },
-  "sticker/cute-book-03": {
-   "type": "sticker",
-   "title": "Reading owl",
-   "theme": "cute",
-   "lang": "*",
-   "base": "cute-book-03"
-  },
-  "sticker/cute-book-04": {
-   "type": "sticker",
-   "title": "Tea and a book",
-   "theme": "cute",
-   "lang": "*",
-   "base": "cute-book-04"
-  },
-  "sticker/cute-book-05": {
-   "type": "sticker",
-   "title": "Bedtime book",
-   "theme": "cute",
-   "lang": "*",
-   "base": "cute-book-05"
-  },
-  "sticker/cute-book-06": {
-   "type": "sticker",
-   "title": "Reading mouse",
-   "theme": "cute",
-   "lang": "*",
-   "base": "cute-book-06"
-  },
-  "sticker/cute-book-07": {
-   "type": "sticker",
-   "title": "Book with a bow",
-   "theme": "cute",
-   "lang": "*",
-   "base": "cute-book-07"
-  },
-  "sticker/cute-book-08": {
-   "type": "sticker",
-   "title": "Reading fox",
-   "theme": "cute",
-   "lang": "*",
-   "base": "cute-book-08"
-  },
-  "sticker/cute-book-09": {
-   "type": "sticker",
-   "title": "Reading lamp",
-   "theme": "cute",
-   "lang": "*",
-   "base": "cute-book-09"
-  },
-  "sticker/cute-book-10": {
-   "type": "sticker",
-   "title": "Bookish ghost",
-   "theme": "cute",
-   "lang": "*",
-   "base": "cute-book-10"
-  },
-  "sticker/cute-book-11": {
-   "type": "sticker",
-   "title": "Bookworm turtle",
-   "theme": "cute",
-   "lang": "*",
-   "base": "cute-book-11"
-  },
-  "sticker/cute-book-12": {
-   "type": "sticker",
-   "title": "Glasses and lavender",
-   "theme": "cute",
-   "lang": "*",
-   "base": "cute-book-12"
-  },
   "sticker/cute-cafe-01": {
    "type": "sticker",
    "title": "Happy cappuccino",
    "theme": "cute",
    "lang": "*",
    "base": "cute-cafe-01"
-  },
-  "sticker/cute-cafe-02": {
-   "type": "sticker",
-   "title": "Happy croissant",
-   "theme": "cute",
-   "lang": "*",
-   "base": "cute-cafe-02"
-  },
-  "sticker/cute-cafe-03": {
-   "type": "sticker",
-   "title": "Happy donut",
-   "theme": "cute",
-   "lang": "*",
-   "base": "cute-cafe-03"
-  },
-  "sticker/cute-cafe-04": {
-   "type": "sticker",
-   "title": "Happy avocado",
-   "theme": "cute",
-   "lang": "*",
-   "base": "cute-cafe-04"
-  },
-  "sticker/cute-cafe-05": {
-   "type": "sticker",
-   "title": "Happy strawberry",
-   "theme": "cute",
-   "lang": "*",
-   "base": "cute-cafe-05"
-  },
-  "sticker/cute-cafe-06": {
-   "type": "sticker",
-   "title": "Happy cookie",
-   "theme": "cute",
-   "lang": "*",
-   "base": "cute-cafe-06"
-  },
-  "sticker/cute-cafe-07": {
-   "type": "sticker",
-   "title": "Happy cheese bread",
-   "theme": "cute",
-   "lang": "*",
-   "base": "cute-cafe-07"
-  },
-  "sticker/cute-cafe-08": {
-   "type": "sticker",
-   "title": "Happy cupcake",
-   "theme": "cute",
-   "lang": "*",
-   "base": "cute-cafe-08"
-  },
-  "sticker/cute-cafe-09": {
-   "type": "sticker",
-   "title": "Happy macaron",
-   "theme": "cute",
-   "lang": "*",
-   "base": "cute-cafe-09"
-  },
-  "sticker/cute-cafe-10": {
-   "type": "sticker",
-   "title": "Happy pretzel",
-   "theme": "cute",
-   "lang": "*",
-   "base": "cute-cafe-10"
-  },
-  "sticker/cute-cafe-11": {
-   "type": "sticker",
-   "title": "Hot cocoa friends",
-   "theme": "cute",
-   "lang": "*",
-   "base": "cute-cafe-11"
-  },
-  "sticker/cute-cafe-12": {
-   "type": "sticker",
-   "title": "Happy moka pot",
-   "theme": "cute",
-   "lang": "*",
-   "base": "cute-cafe-12"
   },
   "sticker/cute-forest-01": {
    "type": "sticker",
@@ -16258,12 +15796,96 @@
    "lang": "*",
    "base": "cute-forest-01"
   },
+  "sticker/cute-love-02": {
+   "type": "sticker",
+   "title": "Love letter",
+   "theme": "cute",
+   "lang": "*",
+   "base": "cute-love-02"
+  },
+  "sticker/cute-dino-02": {
+   "type": "sticker",
+   "title": "Reading stegosaurus",
+   "theme": "cute",
+   "lang": "*",
+   "base": "cute-dino-02"
+  },
+  "sticker/cute-cat-02": {
+   "type": "sticker",
+   "title": "Reading cat",
+   "theme": "cute",
+   "lang": "*",
+   "base": "cute-cat-02"
+  },
+  "sticker/cute-dog-02": {
+   "type": "sticker",
+   "title": "Beagle",
+   "theme": "cute",
+   "lang": "*",
+   "base": "cute-dog-02"
+  },
+  "sticker/cute-book-02": {
+   "type": "sticker",
+   "title": "Book with wings",
+   "theme": "cute",
+   "lang": "*",
+   "base": "cute-book-02"
+  },
+  "sticker/cute-cafe-02": {
+   "type": "sticker",
+   "title": "Happy croissant",
+   "theme": "cute",
+   "lang": "*",
+   "base": "cute-cafe-02"
+  },
   "sticker/cute-forest-02": {
    "type": "sticker",
    "title": "Little bear",
    "theme": "cute",
    "lang": "*",
    "base": "cute-forest-02"
+  },
+  "sticker/cute-love-03": {
+   "type": "sticker",
+   "title": "Bear hug",
+   "theme": "cute",
+   "lang": "*",
+   "base": "cute-love-03"
+  },
+  "sticker/cute-dino-03": {
+   "type": "sticker",
+   "title": "Long neck with a scarf",
+   "theme": "cute",
+   "lang": "*",
+   "base": "cute-dino-03"
+  },
+  "sticker/cute-cat-03": {
+   "type": "sticker",
+   "title": "Cat in a teacup",
+   "theme": "cute",
+   "lang": "*",
+   "base": "cute-cat-03"
+  },
+  "sticker/cute-dog-03": {
+   "type": "sticker",
+   "title": "Dachshund",
+   "theme": "cute",
+   "lang": "*",
+   "base": "cute-dog-03"
+  },
+  "sticker/cute-book-03": {
+   "type": "sticker",
+   "title": "Reading owl",
+   "theme": "cute",
+   "lang": "*",
+   "base": "cute-book-03"
+  },
+  "sticker/cute-cafe-03": {
+   "type": "sticker",
+   "title": "Happy donut",
+   "theme": "cute",
+   "lang": "*",
+   "base": "cute-cafe-03"
   },
   "sticker/cute-forest-03": {
    "type": "sticker",
@@ -16272,12 +15894,96 @@
    "lang": "*",
    "base": "cute-forest-03"
   },
+  "sticker/cute-love-04": {
+   "type": "sticker",
+   "title": "Otters holding hands",
+   "theme": "cute",
+   "lang": "*",
+   "base": "cute-love-04"
+  },
+  "sticker/cute-dino-04": {
+   "type": "sticker",
+   "title": "Triceratops with a flower",
+   "theme": "cute",
+   "lang": "*",
+   "base": "cute-dino-04"
+  },
+  "sticker/cute-cat-04": {
+   "type": "sticker",
+   "title": "Potted cat",
+   "theme": "cute",
+   "lang": "*",
+   "base": "cute-cat-04"
+  },
+  "sticker/cute-dog-04": {
+   "type": "sticker",
+   "title": "White poodle",
+   "theme": "cute",
+   "lang": "*",
+   "base": "cute-dog-04"
+  },
+  "sticker/cute-book-04": {
+   "type": "sticker",
+   "title": "Tea and a book",
+   "theme": "cute",
+   "lang": "*",
+   "base": "cute-book-04"
+  },
+  "sticker/cute-cafe-04": {
+   "type": "sticker",
+   "title": "Happy avocado",
+   "theme": "cute",
+   "lang": "*",
+   "base": "cute-cafe-04"
+  },
   "sticker/cute-forest-04": {
    "type": "sticker",
    "title": "Bunny with berries",
    "theme": "cute",
    "lang": "*",
    "base": "cute-forest-04"
+  },
+  "sticker/cute-love-05": {
+   "type": "sticker",
+   "title": "Two strawberries",
+   "theme": "cute",
+   "lang": "*",
+   "base": "cute-love-05"
+  },
+  "sticker/cute-dino-05": {
+   "type": "sticker",
+   "title": "Roller skating raptor",
+   "theme": "cute",
+   "lang": "*",
+   "base": "cute-dino-05"
+  },
+  "sticker/cute-cat-05": {
+   "type": "sticker",
+   "title": "Bread basket cat",
+   "theme": "cute",
+   "lang": "*",
+   "base": "cute-cat-05"
+  },
+  "sticker/cute-dog-05": {
+   "type": "sticker",
+   "title": "French bulldog",
+   "theme": "cute",
+   "lang": "*",
+   "base": "cute-dog-05"
+  },
+  "sticker/cute-book-05": {
+   "type": "sticker",
+   "title": "Bedtime book",
+   "theme": "cute",
+   "lang": "*",
+   "base": "cute-book-05"
+  },
+  "sticker/cute-cafe-05": {
+   "type": "sticker",
+   "title": "Happy strawberry",
+   "theme": "cute",
+   "lang": "*",
+   "base": "cute-cafe-05"
   },
   "sticker/cute-forest-05": {
    "type": "sticker",
@@ -16286,12 +15992,96 @@
    "lang": "*",
    "base": "cute-forest-05"
   },
+  "sticker/cute-love-06": {
+   "type": "sticker",
+   "title": "Cats in love",
+   "theme": "cute",
+   "lang": "*",
+   "base": "cute-love-06"
+  },
+  "sticker/cute-dino-06": {
+   "type": "sticker",
+   "title": "Backpack ankylosaurus",
+   "theme": "cute",
+   "lang": "*",
+   "base": "cute-dino-06"
+  },
+  "sticker/cute-cat-06": {
+   "type": "sticker",
+   "title": "Yarn cat",
+   "theme": "cute",
+   "lang": "*",
+   "base": "cute-cat-06"
+  },
+  "sticker/cute-dog-06": {
+   "type": "sticker",
+   "title": "German shepherd",
+   "theme": "cute",
+   "lang": "*",
+   "base": "cute-dog-06"
+  },
+  "sticker/cute-book-06": {
+   "type": "sticker",
+   "title": "Reading mouse",
+   "theme": "cute",
+   "lang": "*",
+   "base": "cute-book-06"
+  },
+  "sticker/cute-cafe-06": {
+   "type": "sticker",
+   "title": "Happy cookie",
+   "theme": "cute",
+   "lang": "*",
+   "base": "cute-cafe-06"
+  },
   "sticker/cute-forest-06": {
    "type": "sticker",
    "title": "Little raccoon",
    "theme": "cute",
    "lang": "*",
    "base": "cute-forest-06"
+  },
+  "sticker/cute-love-07": {
+   "type": "sticker",
+   "title": "Heart full of chocolates",
+   "theme": "cute",
+   "lang": "*",
+   "base": "cute-love-07"
+  },
+  "sticker/cute-dino-07": {
+   "type": "sticker",
+   "title": "Sleepy dino",
+   "theme": "cute",
+   "lang": "*",
+   "base": "cute-dino-07"
+  },
+  "sticker/cute-cat-07": {
+   "type": "sticker",
+   "title": "Donut cat",
+   "theme": "cute",
+   "lang": "*",
+   "base": "cute-cat-07"
+  },
+  "sticker/cute-dog-07": {
+   "type": "sticker",
+   "title": "Corgi",
+   "theme": "cute",
+   "lang": "*",
+   "base": "cute-dog-07"
+  },
+  "sticker/cute-book-07": {
+   "type": "sticker",
+   "title": "Book with a bow",
+   "theme": "cute",
+   "lang": "*",
+   "base": "cute-book-07"
+  },
+  "sticker/cute-cafe-07": {
+   "type": "sticker",
+   "title": "Happy cheese bread",
+   "theme": "cute",
+   "lang": "*",
+   "base": "cute-cafe-07"
   },
   "sticker/cute-forest-07": {
    "type": "sticker",
@@ -16300,12 +16090,96 @@
    "lang": "*",
    "base": "cute-forest-07"
   },
+  "sticker/cute-love-08": {
+   "type": "sticker",
+   "title": "Happy tulips",
+   "theme": "cute",
+   "lang": "*",
+   "base": "cute-love-08"
+  },
+  "sticker/cute-dino-08": {
+   "type": "sticker",
+   "title": "Ukulele dino",
+   "theme": "cute",
+   "lang": "*",
+   "base": "cute-dino-08"
+  },
+  "sticker/cute-cat-08": {
+   "type": "sticker",
+   "title": "Music cat",
+   "theme": "cute",
+   "lang": "*",
+   "base": "cute-cat-08"
+  },
+  "sticker/cute-dog-08": {
+   "type": "sticker",
+   "title": "Dalmatian",
+   "theme": "cute",
+   "lang": "*",
+   "base": "cute-dog-08"
+  },
+  "sticker/cute-book-08": {
+   "type": "sticker",
+   "title": "Reading fox",
+   "theme": "cute",
+   "lang": "*",
+   "base": "cute-book-08"
+  },
+  "sticker/cute-cafe-08": {
+   "type": "sticker",
+   "title": "Happy cupcake",
+   "theme": "cute",
+   "lang": "*",
+   "base": "cute-cafe-08"
+  },
   "sticker/cute-forest-08": {
    "type": "sticker",
    "title": "Squirrel with an acorn",
    "theme": "cute",
    "lang": "*",
    "base": "cute-forest-08"
+  },
+  "sticker/cute-love-09": {
+   "type": "sticker",
+   "title": "Mushrooms in love",
+   "theme": "cute",
+   "lang": "*",
+   "base": "cute-love-09"
+  },
+  "sticker/cute-dino-09": {
+   "type": "sticker",
+   "title": "Photographer T-Rex",
+   "theme": "cute",
+   "lang": "*",
+   "base": "cute-dino-09"
+  },
+  "sticker/cute-cat-09": {
+   "type": "sticker",
+   "title": "Chef cat",
+   "theme": "cute",
+   "lang": "*",
+   "base": "cute-cat-09"
+  },
+  "sticker/cute-dog-09": {
+   "type": "sticker",
+   "title": "Husky",
+   "theme": "cute",
+   "lang": "*",
+   "base": "cute-dog-09"
+  },
+  "sticker/cute-book-09": {
+   "type": "sticker",
+   "title": "Reading lamp",
+   "theme": "cute",
+   "lang": "*",
+   "base": "cute-book-09"
+  },
+  "sticker/cute-cafe-09": {
+   "type": "sticker",
+   "title": "Happy macaron",
+   "theme": "cute",
+   "lang": "*",
+   "base": "cute-cafe-09"
   },
   "sticker/cute-forest-09": {
    "type": "sticker",
@@ -16314,6 +16188,48 @@
    "lang": "*",
    "base": "cute-forest-09"
   },
+  "sticker/cute-love-10": {
+   "type": "sticker",
+   "title": "Tea for two",
+   "theme": "cute",
+   "lang": "*",
+   "base": "cute-love-10"
+  },
+  "sticker/cute-dino-10": {
+   "type": "sticker",
+   "title": "Ramen dino",
+   "theme": "cute",
+   "lang": "*",
+   "base": "cute-dino-10"
+  },
+  "sticker/cute-cat-10": {
+   "type": "sticker",
+   "title": "Cat with a flower",
+   "theme": "cute",
+   "lang": "*",
+   "base": "cute-cat-10"
+  },
+  "sticker/cute-dog-10": {
+   "type": "sticker",
+   "title": "Cavalier spaniel",
+   "theme": "cute",
+   "lang": "*",
+   "base": "cute-dog-10"
+  },
+  "sticker/cute-book-10": {
+   "type": "sticker",
+   "title": "Bookish ghost",
+   "theme": "cute",
+   "lang": "*",
+   "base": "cute-book-10"
+  },
+  "sticker/cute-cafe-10": {
+   "type": "sticker",
+   "title": "Happy pretzel",
+   "theme": "cute",
+   "lang": "*",
+   "base": "cute-cafe-10"
+  },
   "sticker/cute-forest-10": {
    "type": "sticker",
    "title": "Little badger",
@@ -16321,12 +16237,96 @@
    "lang": "*",
    "base": "cute-forest-10"
   },
+  "sticker/cute-love-11": {
+   "type": "sticker",
+   "title": "Bunny with a heart",
+   "theme": "cute",
+   "lang": "*",
+   "base": "cute-love-11"
+  },
+  "sticker/cute-dino-11": {
+   "type": "sticker",
+   "title": "Rainy day triceratops",
+   "theme": "cute",
+   "lang": "*",
+   "base": "cute-dino-11"
+  },
+  "sticker/cute-cat-11": {
+   "type": "sticker",
+   "title": "Cat hugging a fish",
+   "theme": "cute",
+   "lang": "*",
+   "base": "cute-cat-11"
+  },
+  "sticker/cute-dog-11": {
+   "type": "sticker",
+   "title": "Chihuahua",
+   "theme": "cute",
+   "lang": "*",
+   "base": "cute-dog-11"
+  },
+  "sticker/cute-book-11": {
+   "type": "sticker",
+   "title": "Bookworm turtle",
+   "theme": "cute",
+   "lang": "*",
+   "base": "cute-book-11"
+  },
+  "sticker/cute-cafe-11": {
+   "type": "sticker",
+   "title": "Hot cocoa friends",
+   "theme": "cute",
+   "lang": "*",
+   "base": "cute-cafe-11"
+  },
   "sticker/cute-forest-11": {
    "type": "sticker",
    "title": "Little wolf",
    "theme": "cute",
    "lang": "*",
    "base": "cute-forest-11"
+  },
+  "sticker/cute-love-12": {
+   "type": "sticker",
+   "title": "A pair of cherries",
+   "theme": "cute",
+   "lang": "*",
+   "base": "cute-love-12"
+  },
+  "sticker/cute-dino-12": {
+   "type": "sticker",
+   "title": "Star-blowing dino",
+   "theme": "cute",
+   "lang": "*",
+   "base": "cute-dino-12"
+  },
+  "sticker/cute-cat-12": {
+   "type": "sticker",
+   "title": "Goodnight cat",
+   "theme": "cute",
+   "lang": "*",
+   "base": "cute-cat-12"
+  },
+  "sticker/cute-dog-12": {
+   "type": "sticker",
+   "title": "Schnauzer",
+   "theme": "cute",
+   "lang": "*",
+   "base": "cute-dog-12"
+  },
+  "sticker/cute-book-12": {
+   "type": "sticker",
+   "title": "Glasses and lavender",
+   "theme": "cute",
+   "lang": "*",
+   "base": "cute-book-12"
+  },
+  "sticker/cute-cafe-12": {
+   "type": "sticker",
+   "title": "Happy moka pot",
+   "theme": "cute",
+   "lang": "*",
+   "base": "cute-cafe-12"
   },
   "sticker/cute-forest-12": {
    "type": "sticker",
