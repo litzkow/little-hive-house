@@ -26,7 +26,7 @@ function loadSiteTotals() {
     if (src[i] === "{") depth++;
     else if (src[i] === "}") { depth--; if (depth === 0) { end = i + 1; break; } }
   }
-  const code = `${decls.join("\n")}\nvar cart = [];\n${src.slice(start, end)}\nthis.run = function (c, now) { cart = c; return totals(now); };\nthis.SALE = SALE;`;
+  const code = `${decls.join("\n")}\nvar cart = [];\n${src.slice(src.indexOf("function stepCost("), end)}\nthis.run = function (c, now) { cart = c; return totals(now); };\nthis.SALE = SALE;`;
   const ctx = {};
   vm.runInNewContext(code, ctx);
   ctx.run.SALE = ctx.SALE;
@@ -36,7 +36,7 @@ function loadSiteTotals() {
 const designIds = Object.keys(catalog.designs);
 const paperIds = Object.keys(catalog.paper.items);
 /** A paper line as the site holds it (assets/paper.js). */
-const paperLine = (id, qty) => { const it = catalog.paper.items[id]; return { id, kind: "paper", type: it.type, price: it.price || catalog.paper.types[it.type].price, qty, ...(it.set ? { set: it.set.length } : {}) }; };
+const paperLine = (id, qty) => { const it = P.paperItem(id, catalog); return { id, kind: "paper", type: it.type, price: it.price || catalog.paper.types[it.type].price, qty, ...(it.set ? { set: it.set.length } : {}) }; };
 const packSizes = Object.keys(catalog.packs).map(Number);
 const packageIds = Object.keys(catalog.packages).filter((id) => !catalog.packages[id].digital);   // the design file needs a design (own test)
 
@@ -353,7 +353,7 @@ test("buy N, get M free: the biggest deal first", () => {
 /* ---- the paper line (30 Dec 2026): bookmarks $4.99 or 3 for $12, ready-made sets, and pieces the customer made ---- */
 test("paper: the site and the server have the same prices per type", () => {
   const src = fs.readFileSync(SITE_JS, "utf8"), P2 = JSON.parse(/var PAPER = (\{.*?\});/.exec(src)[1]);
-  assert.deepEqual(P2, Object.fromEntries(Object.entries(catalog.paper.types).map(([k, t]) => [k, [t.price, t.bundle.size, t.bundle.price]])));
+  assert.deepEqual(P2, Object.fromEntries(Object.entries(catalog.paper.types).map(([k, t]) => [k, [t.price, t.bundle.size, t.bundle.price, ...(t.more ? [t.more] : [])]])));
 });
 
 test("paper: 3 for $12 mixes designs, never mixes with magnets, and a set keeps its price", () => {
@@ -368,6 +368,9 @@ test("paper: 3 for $12 mixes designs, never mixes with magnets, and a set keeps 
   assert.equal(total([{ kind: "paper", id: one, qty: 2 }, { kind: "paper", id: two, qty: 1 }]), 1200);
   assert.equal(total([{ kind: "paper", id: one, qty: 2 }, { kind: "design", id: designIds[0], qty: 1 }]), 1498);
   assert.equal(total([{ kind: "paper", id: set, qty: 1 }, { kind: "paper", id: one, qty: 2 }]), 1200 + 998);
+  const stk = "sticker/places/new-york-poster";   // stickers: 3 for $9, 6 for $15, 12 for $24, never more than the next step
+  assert.deepEqual([1, 2, 3, 4, 5, 6, 7, 10, 11, 12, 13, 24].map((q) => total([{ kind: "paper", id: stk, qty: q }])), [350, 700, 900, 1200, 1500, 1500, 1750, 2400, 2400, 2400, 2600, 4800]);
+  assert.equal(total([{ kind: "paper", id: "sticker-set/parks", qty: 1 }, { kind: "paper", id: stk, qty: 1 }]), 1800 + 350);
   assert.equal(total([{ kind: "paper", id: one, qty: 30 }]), 12000);   // no big-order % on top
   const t = priceCart([{ kind: "paper", id: one, qty: 30 }, { kind: "design", id: designIds[0], qty: 3 }], catalog);
   assert.equal(t.totals.magnets, 3);

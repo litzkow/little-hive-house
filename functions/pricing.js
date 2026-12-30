@@ -32,7 +32,7 @@ function rulesOf(catalog) {
     currency: r.currency || "usd",
     sale: r.sale || null,
     // the paper line (30 Dec 2026): each type has its price and its own "N for $X"
-    paper: Object.fromEntries(Object.entries((catalog.paper && catalog.paper.types) || {}).map(([k, t]) => [k, { price: cents(t.price), size: t.bundle.size, bundlePrice: cents(t.bundle.price) }])),
+    paper: Object.fromEntries(Object.entries((catalog.paper && catalog.paper.types) || {}).map(([k, t]) => [k, { price: cents(t.price), size: t.bundle.size, bundlePrice: cents(t.bundle.price), ...(t.more ? { steps: [[t.bundle.size, t.bundle.price], ...t.more].map(([n, p]) => [n, cents(p)]) } : {}) }])),
   };
 }
 
@@ -66,13 +66,22 @@ function paperItem(id, catalog = loadCatalog()) {
   return { type: m[1], title: String(d.title).split(" · ")[0], design };
 }
 
+/* Stickers: the more they take, the less each one costs. steps [[3, 900], [6, 1500], [12, 2400]]: from 3 on they pay the
+   each-price of 3, from 6 on that of 6... and never more than the next step costs (11 pay what 12 do). Same as site.js. */
+function stepCost(n, price, steps) {
+  let each = price, best = Infinity;
+  for (const [s, p] of steps) if (n >= s) each = p / s; else best = Math.min(best, p);
+  return Math.min(Math.round(n * each), best);
+}
+
 /* Paper pieces: what each type saves with its "N for $X", {bookmark: cents}. Ready-made sets already have their price. */
 function paperBundles(lines, paper) {
   const n = {}, out = {};
   for (const l of lines) if (l.kind === "paper" && !l.set) n[l.type] = (n[l.type] || 0) + l.qty;
   for (const k of Object.keys(n)) {
     const t = paper && paper[k];
-    if (t && n[k] >= t.size) out[k] = Math.floor(n[k] / t.size) * (t.size * t.price - t.bundlePrice);
+    if (t && t.steps) { const off = n[k] * t.price - stepCost(n[k], t.price, t.steps); if (off > 0) out[k] = off; }
+    else if (t && n[k] >= t.size) out[k] = Math.floor(n[k] / t.size) * (t.size * t.price - t.bundlePrice);
   }
   return out;
 }
@@ -351,4 +360,4 @@ function allocate(lines, totals) {
 }
 
 module.exports = {
-  paperItem, photoPrice, priceCart, computeTotals, allocate, rulesOf, loadCatalog, cents, dollars, MAX_LINES, cleanDesign, cleanPhoto, UPLOAD, saleNow, freeOf };
+  paperItem, stepCost, photoPrice, priceCart, computeTotals, allocate, rulesOf, loadCatalog, cents, dollars, MAX_LINES, cleanDesign, cleanPhoto, UPLOAD, saleNow, freeOf };

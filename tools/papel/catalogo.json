@@ -16,7 +16,17 @@
    "bundle": {
     "size": 3,
     "price": 9
-   }
+   },
+   "more": [
+    [
+     6,
+     15
+    ],
+    [
+     12,
+     24
+    ]
+   ]
   },
   "sticker-big": {
    "name": "Large sticker",
@@ -25,7 +35,17 @@
    "bundle": {
     "size": 3,
     "price": 12
-   }
+   },
+   "more": [
+    [
+     6,
+     21
+    ],
+    [
+     12,
+     36
+    ]
+   ]
   },
   "card": {
    "name": "Card",
@@ -8227,654 +8247,2944 @@
     "bookmark/nashville-ar"
    ]
   },
+  "sticker-set/dogs": {
+   "type": "sticker",
+   "title": "The dog lover pack, 6 stickers",
+   "theme": "sets",
+   "lang": "en",
+   "base": "dogs",
+   "price": 12,
+   "set": [
+    "sticker/furry-friends/dog-mom-classic",
+    "sticker/furry-friends/who-rescued-who-classic",
+    "sticker/furry-friends/life-is-ruff",
+    "sticker/furry-friends/walk-time-painted",
+    "sticker/furry-friends/fetch-expert-painted",
+    "sticker/bumper-stickers/dog-on-board"
+   ]
+  },
+  "sticker-set/dogs-pt": {
+   "type": "sticker",
+   "title": "The dog lover pack, 6 stickers",
+   "theme": "sets",
+   "lang": "pt",
+   "base": "dogs",
+   "price": 12,
+   "set": [
+    "sticker/furry-friends/dog-mom-classic-pt",
+    "sticker/furry-friends/who-rescued-who-classic-pt",
+    "sticker/furry-friends/life-is-ruff-pt",
+    "sticker/furry-friends/walk-time-painted-pt",
+    "sticker/furry-friends/fetch-expert-painted-pt",
+    "sticker/bumper-stickers/dog-on-board-pt"
+   ]
+  },
+  "sticker-set/dogs-es": {
+   "type": "sticker",
+   "title": "The dog lover pack, 6 stickers",
+   "theme": "sets",
+   "lang": "es",
+   "base": "dogs",
+   "price": 12,
+   "set": [
+    "sticker/furry-friends/dog-mom-classic-es",
+    "sticker/furry-friends/who-rescued-who-classic-es",
+    "sticker/furry-friends/life-is-ruff-es",
+    "sticker/furry-friends/walk-time-painted-es",
+    "sticker/furry-friends/fetch-expert-painted-es",
+    "sticker/bumper-stickers/dog-on-board-es"
+   ]
+  },
+  "sticker-set/dogs-fr": {
+   "type": "sticker",
+   "title": "The dog lover pack, 6 stickers",
+   "theme": "sets",
+   "lang": "fr",
+   "base": "dogs",
+   "price": 12,
+   "set": [
+    "sticker/furry-friends/dog-mom-classic-fr",
+    "sticker/furry-friends/who-rescued-who-classic-fr",
+    "sticker/furry-friends/life-is-ruff-fr",
+    "sticker/furry-friends/walk-time-painted-fr",
+    "sticker/furry-friends/fetch-expert-painted-fr",
+    "sticker/bumper-stickers/dog-on-board-fr"
+   ]
+  },
+  "sticker-set/dogs-fil": {
+   "type": "sticker",
+   "title": "The dog lover pack, 6 stickers",
+   "theme": "sets",
+   "lang": "fil",
+   "base": "dogs",
+   "price": 12,
+   "set": [
+    "sticker/furry-friends/dog-mom-classic-fil",
+    "sticker/furry-friends/who-rescued-who-classic-fil",
+    "sticker/furry-friends/life-is-ruff-fil",
+    "sticker/furry-friends/walk-time-painted-fil",
+    "sticker/furry-friends/fetch-expert-painted-fil",
+    "sticker/bumper-stickers/dog-on-board-fil"
+   ]
+  },
+  "sticker-set/dogs-vi": {
+   "type": "sticker",
+   "title": "The dog lover pack, 6 stickers",
+   "theme": "sets",
+   "lang": "vi",
+   "base": "dogs",
+   "price": 12,
+   "set": [
+    "sticker/furry-friends/dog-mom-classic-vi",
+    "sticker/furry-friends/who-rescued-who-classic-vi",
+    "sticker/furry-friends/life-is-ruff-vi",
+    "sticker/furry-friends/walk-time-painted-vi",
+    "sticker/furry-friends/fetch-expert-painted-vi",
+    "sticker/bumper-stickers/dog-on-board-vi"
+   ]
+  },
+  "sticker-set/dogs-zh": {
+   "type": "sticker",
+   "title": "The dog lover pack, 6 stickers",
+   "theme": "sets",
+   "lang": "zh",
+   "base": "dogs",
+   "price": 12,
+   "set": [
+    "sticker/furry-friends/dog-mom-classic-zh",
+    "sticker/furry-friends/who-rescued-who-classic-zh",
+    "sticker/furry-friends/life-is-ruff-zh",
+    "sticker/furry-friends/walk-time-painted",
+    "sticker/furry-friends/fetch-expert-painted",
+    "sticker/bumper-stickers/dog-on-board-zh"
+   ]
+  },
+  "sticker-set/dogs-ko": {
+   "type": "sticker",
+   "title": "The dog lover pack, 6 stickers",
+   "theme": "sets",
+   "lang": "ko",
+   "base": "dogs",
+   "price": 12,
+   "set": [
+    "sticker/furry-friends/dog-mom-classic-ko",
+    "sticker/furry-friends/who-rescued-who-classic-ko",
+    "sticker/furry-friends/life-is-ruff-ko",
+    "sticker/furry-friends/walk-time-painted",
+    "sticker/furry-friends/fetch-expert-painted",
+    "sticker/bumper-stickers/dog-on-board-ko"
+   ]
+  },
+  "sticker-set/dogs-ru": {
+   "type": "sticker",
+   "title": "The dog lover pack, 6 stickers",
+   "theme": "sets",
+   "lang": "ru",
+   "base": "dogs",
+   "price": 12,
+   "set": [
+    "sticker/furry-friends/dog-mom-classic-ru",
+    "sticker/furry-friends/who-rescued-who-classic-ru",
+    "sticker/furry-friends/life-is-ruff-ru",
+    "sticker/furry-friends/walk-time-painted",
+    "sticker/furry-friends/fetch-expert-painted",
+    "sticker/bumper-stickers/dog-on-board-ru"
+   ]
+  },
+  "sticker-set/dogs-ar": {
+   "type": "sticker",
+   "title": "The dog lover pack, 6 stickers",
+   "theme": "sets",
+   "lang": "ar",
+   "base": "dogs",
+   "price": 12,
+   "set": [
+    "sticker/furry-friends/dog-mom-classic-ar",
+    "sticker/furry-friends/who-rescued-who-classic-ar",
+    "sticker/furry-friends/life-is-ruff-ar",
+    "sticker/furry-friends/walk-time-painted",
+    "sticker/furry-friends/fetch-expert-painted",
+    "sticker/bumper-stickers/dog-on-board-ar"
+   ]
+  },
+  "sticker-set/cats": {
+   "type": "sticker",
+   "title": "The cat lover pack, 6 stickers",
+   "theme": "sets",
+   "lang": "en",
+   "base": "cats",
+   "price": 12,
+   "set": [
+    "sticker/furry-friends/cat-mom-classic",
+    "sticker/furry-friends/crazy-cat-lady-classic",
+    "sticker/furry-friends/if-i-fits-i-sits",
+    "sticker/furry-friends/personal-space-painted",
+    "sticker/furry-friends/purr-more-painted",
+    "sticker/furry-friends/bird-watcher"
+   ]
+  },
+  "sticker-set/cats-pt": {
+   "type": "sticker",
+   "title": "The cat lover pack, 6 stickers",
+   "theme": "sets",
+   "lang": "pt",
+   "base": "cats",
+   "price": 12,
+   "set": [
+    "sticker/furry-friends/cat-mom-classic-pt",
+    "sticker/furry-friends/crazy-cat-lady-classic-pt",
+    "sticker/furry-friends/if-i-fits-i-sits-pt",
+    "sticker/furry-friends/personal-space-painted-pt",
+    "sticker/furry-friends/purr-more-painted-pt",
+    "sticker/furry-friends/bird-watcher-pt"
+   ]
+  },
+  "sticker-set/cats-es": {
+   "type": "sticker",
+   "title": "The cat lover pack, 6 stickers",
+   "theme": "sets",
+   "lang": "es",
+   "base": "cats",
+   "price": 12,
+   "set": [
+    "sticker/furry-friends/cat-mom-classic-es",
+    "sticker/furry-friends/crazy-cat-lady-classic-es",
+    "sticker/furry-friends/if-i-fits-i-sits-es",
+    "sticker/furry-friends/personal-space-painted-es",
+    "sticker/furry-friends/purr-more-painted-es",
+    "sticker/furry-friends/bird-watcher-es"
+   ]
+  },
+  "sticker-set/cats-fr": {
+   "type": "sticker",
+   "title": "The cat lover pack, 6 stickers",
+   "theme": "sets",
+   "lang": "fr",
+   "base": "cats",
+   "price": 12,
+   "set": [
+    "sticker/furry-friends/cat-mom-classic-fr",
+    "sticker/furry-friends/crazy-cat-lady-classic-fr",
+    "sticker/furry-friends/if-i-fits-i-sits-fr",
+    "sticker/furry-friends/personal-space-painted-fr",
+    "sticker/furry-friends/purr-more-painted-fr",
+    "sticker/furry-friends/bird-watcher-fr"
+   ]
+  },
+  "sticker-set/cats-fil": {
+   "type": "sticker",
+   "title": "The cat lover pack, 6 stickers",
+   "theme": "sets",
+   "lang": "fil",
+   "base": "cats",
+   "price": 12,
+   "set": [
+    "sticker/furry-friends/cat-mom-classic-fil",
+    "sticker/furry-friends/crazy-cat-lady-classic-fil",
+    "sticker/furry-friends/if-i-fits-i-sits-fil",
+    "sticker/furry-friends/personal-space-painted-fil",
+    "sticker/furry-friends/purr-more-painted-fil",
+    "sticker/furry-friends/bird-watcher-fil"
+   ]
+  },
+  "sticker-set/cats-vi": {
+   "type": "sticker",
+   "title": "The cat lover pack, 6 stickers",
+   "theme": "sets",
+   "lang": "vi",
+   "base": "cats",
+   "price": 12,
+   "set": [
+    "sticker/furry-friends/cat-mom-classic-vi",
+    "sticker/furry-friends/crazy-cat-lady-classic-vi",
+    "sticker/furry-friends/if-i-fits-i-sits-vi",
+    "sticker/furry-friends/personal-space-painted-vi",
+    "sticker/furry-friends/purr-more-painted-vi",
+    "sticker/furry-friends/bird-watcher-vi"
+   ]
+  },
+  "sticker-set/cats-zh": {
+   "type": "sticker",
+   "title": "The cat lover pack, 6 stickers",
+   "theme": "sets",
+   "lang": "zh",
+   "base": "cats",
+   "price": 12,
+   "set": [
+    "sticker/furry-friends/cat-mom-classic-zh",
+    "sticker/furry-friends/crazy-cat-lady-classic-zh",
+    "sticker/furry-friends/if-i-fits-i-sits-zh",
+    "sticker/furry-friends/personal-space-painted",
+    "sticker/furry-friends/purr-more-painted",
+    "sticker/furry-friends/bird-watcher-zh"
+   ]
+  },
+  "sticker-set/cats-ko": {
+   "type": "sticker",
+   "title": "The cat lover pack, 6 stickers",
+   "theme": "sets",
+   "lang": "ko",
+   "base": "cats",
+   "price": 12,
+   "set": [
+    "sticker/furry-friends/cat-mom-classic-ko",
+    "sticker/furry-friends/crazy-cat-lady-classic-ko",
+    "sticker/furry-friends/if-i-fits-i-sits-ko",
+    "sticker/furry-friends/personal-space-painted",
+    "sticker/furry-friends/purr-more-painted",
+    "sticker/furry-friends/bird-watcher-ko"
+   ]
+  },
+  "sticker-set/cats-ru": {
+   "type": "sticker",
+   "title": "The cat lover pack, 6 stickers",
+   "theme": "sets",
+   "lang": "ru",
+   "base": "cats",
+   "price": 12,
+   "set": [
+    "sticker/furry-friends/cat-mom-classic-ru",
+    "sticker/furry-friends/crazy-cat-lady-classic-ru",
+    "sticker/furry-friends/if-i-fits-i-sits-ru",
+    "sticker/furry-friends/personal-space-painted",
+    "sticker/furry-friends/purr-more-painted",
+    "sticker/furry-friends/bird-watcher-ru"
+   ]
+  },
+  "sticker-set/cats-ar": {
+   "type": "sticker",
+   "title": "The cat lover pack, 6 stickers",
+   "theme": "sets",
+   "lang": "ar",
+   "base": "cats",
+   "price": 12,
+   "set": [
+    "sticker/furry-friends/cat-mom-classic-ar",
+    "sticker/furry-friends/crazy-cat-lady-classic-ar",
+    "sticker/furry-friends/if-i-fits-i-sits-ar",
+    "sticker/furry-friends/personal-space-painted",
+    "sticker/furry-friends/purr-more-painted",
+    "sticker/furry-friends/bird-watcher-ar"
+   ]
+  },
+  "sticker-set/readers": {
+   "type": "sticker",
+   "title": "The book lover pack, 6 stickers",
+   "theme": "sets",
+   "lang": "en",
+   "base": "readers",
+   "price": 12,
+   "set": [
+    "sticker/home-notes/just-one-more-chapter-painted",
+    "sticker/fall/falling-for-books-painted",
+    "sticker/home-notes/quiet-time-painted",
+    "sticker/home-notes/tea-for-two-painted",
+    "sticker/storybook-classics/the-secret-garden-painted",
+    "sticker/storybook-classics/little-women-painted"
+   ]
+  },
+  "sticker-set/readers-pt": {
+   "type": "sticker",
+   "title": "The book lover pack, 6 stickers",
+   "theme": "sets",
+   "lang": "pt",
+   "base": "readers",
+   "price": 12,
+   "set": [
+    "sticker/home-notes/just-one-more-chapter-painted-pt",
+    "sticker/fall/falling-for-books-painted-pt",
+    "sticker/home-notes/quiet-time-painted-pt",
+    "sticker/home-notes/tea-for-two-painted-pt",
+    "sticker/storybook-classics/the-secret-garden-painted",
+    "sticker/storybook-classics/little-women-painted"
+   ]
+  },
+  "sticker-set/readers-es": {
+   "type": "sticker",
+   "title": "The book lover pack, 6 stickers",
+   "theme": "sets",
+   "lang": "es",
+   "base": "readers",
+   "price": 12,
+   "set": [
+    "sticker/home-notes/just-one-more-chapter-painted-es",
+    "sticker/fall/falling-for-books-painted-es",
+    "sticker/home-notes/quiet-time-painted-es",
+    "sticker/home-notes/tea-for-two-painted-es",
+    "sticker/storybook-classics/the-secret-garden-painted",
+    "sticker/storybook-classics/little-women-painted"
+   ]
+  },
+  "sticker-set/readers-fr": {
+   "type": "sticker",
+   "title": "The book lover pack, 6 stickers",
+   "theme": "sets",
+   "lang": "fr",
+   "base": "readers",
+   "price": 12,
+   "set": [
+    "sticker/home-notes/just-one-more-chapter-painted-fr",
+    "sticker/fall/falling-for-books-painted-fr",
+    "sticker/home-notes/quiet-time-painted-fr",
+    "sticker/home-notes/tea-for-two-painted-fr",
+    "sticker/storybook-classics/the-secret-garden-painted",
+    "sticker/storybook-classics/little-women-painted"
+   ]
+  },
+  "sticker-set/readers-fil": {
+   "type": "sticker",
+   "title": "The book lover pack, 6 stickers",
+   "theme": "sets",
+   "lang": "fil",
+   "base": "readers",
+   "price": 12,
+   "set": [
+    "sticker/home-notes/just-one-more-chapter-painted",
+    "sticker/fall/falling-for-books-painted-fil",
+    "sticker/home-notes/quiet-time-painted",
+    "sticker/home-notes/tea-for-two-painted",
+    "sticker/storybook-classics/the-secret-garden-painted",
+    "sticker/storybook-classics/little-women-painted"
+   ]
+  },
+  "sticker-set/readers-vi": {
+   "type": "sticker",
+   "title": "The book lover pack, 6 stickers",
+   "theme": "sets",
+   "lang": "vi",
+   "base": "readers",
+   "price": 12,
+   "set": [
+    "sticker/home-notes/just-one-more-chapter-painted-vi",
+    "sticker/fall/falling-for-books-painted-vi",
+    "sticker/home-notes/quiet-time-painted-vi",
+    "sticker/home-notes/tea-for-two-painted-vi",
+    "sticker/storybook-classics/the-secret-garden-painted",
+    "sticker/storybook-classics/little-women-painted"
+   ]
+  },
+  "sticker-set/readers-zh": {
+   "type": "sticker",
+   "title": "The book lover pack, 6 stickers",
+   "theme": "sets",
+   "lang": "zh",
+   "base": "readers",
+   "price": 12,
+   "set": [
+    "sticker/home-notes/just-one-more-chapter-painted-zh",
+    "sticker/fall/falling-for-books-painted-zh",
+    "sticker/home-notes/quiet-time-painted-zh",
+    "sticker/home-notes/tea-for-two-painted-zh",
+    "sticker/storybook-classics/the-secret-garden-painted",
+    "sticker/storybook-classics/little-women-painted"
+   ]
+  },
+  "sticker-set/readers-ko": {
+   "type": "sticker",
+   "title": "The book lover pack, 6 stickers",
+   "theme": "sets",
+   "lang": "ko",
+   "base": "readers",
+   "price": 12,
+   "set": [
+    "sticker/home-notes/just-one-more-chapter-painted",
+    "sticker/fall/falling-for-books-painted",
+    "sticker/home-notes/quiet-time-painted",
+    "sticker/home-notes/tea-for-two-painted",
+    "sticker/storybook-classics/the-secret-garden-painted",
+    "sticker/storybook-classics/little-women-painted"
+   ]
+  },
+  "sticker-set/readers-ru": {
+   "type": "sticker",
+   "title": "The book lover pack, 6 stickers",
+   "theme": "sets",
+   "lang": "ru",
+   "base": "readers",
+   "price": 12,
+   "set": [
+    "sticker/home-notes/just-one-more-chapter-painted",
+    "sticker/fall/falling-for-books-painted",
+    "sticker/home-notes/quiet-time-painted",
+    "sticker/home-notes/tea-for-two-painted",
+    "sticker/storybook-classics/the-secret-garden-painted",
+    "sticker/storybook-classics/little-women-painted"
+   ]
+  },
+  "sticker-set/readers-ar": {
+   "type": "sticker",
+   "title": "The book lover pack, 6 stickers",
+   "theme": "sets",
+   "lang": "ar",
+   "base": "readers",
+   "price": 12,
+   "set": [
+    "sticker/home-notes/just-one-more-chapter-painted",
+    "sticker/fall/falling-for-books-painted",
+    "sticker/home-notes/quiet-time-painted",
+    "sticker/home-notes/tea-for-two-painted",
+    "sticker/storybook-classics/the-secret-garden-painted",
+    "sticker/storybook-classics/little-women-painted"
+   ]
+  },
   "sticker-set/coffee": {
    "type": "sticker",
-   "title": "The coffee set, 3 stickers",
+   "title": "The coffee pack, 6 stickers",
    "theme": "sets",
    "lang": "en",
    "base": "coffee",
-   "price": 9,
+   "price": 12,
    "set": [
     "sticker/kitchen-words/but-first-coffee-classic",
-    "sticker/kitchen-words/just-a-pinch-painted",
-    "sticker/home-notes/slow-mornings-painted"
+    "sticker/kitchen-words/rise-and-shine-painted",
+    "sticker/kitchen-words/life-happens-coffee-helps",
+    "sticker/bumper-stickers/running-on-coffee-painted",
+    "sticker/home-notes/slow-mornings-painted",
+    "sticker/americana/pie-and-coffee-painted"
    ]
   },
   "sticker-set/coffee-pt": {
    "type": "sticker",
-   "title": "The coffee set, 3 stickers",
+   "title": "The coffee pack, 6 stickers",
    "theme": "sets",
    "lang": "pt",
    "base": "coffee",
-   "price": 9,
+   "price": 12,
    "set": [
     "sticker/kitchen-words/but-first-coffee-classic-pt",
-    "sticker/kitchen-words/just-a-pinch-painted-pt",
-    "sticker/home-notes/slow-mornings-painted-pt"
+    "sticker/kitchen-words/rise-and-shine-painted-pt",
+    "sticker/kitchen-words/life-happens-coffee-helps-pt",
+    "sticker/bumper-stickers/running-on-coffee-painted-pt",
+    "sticker/home-notes/slow-mornings-painted-pt",
+    "sticker/americana/pie-and-coffee-painted"
    ]
   },
   "sticker-set/coffee-es": {
    "type": "sticker",
-   "title": "The coffee set, 3 stickers",
+   "title": "The coffee pack, 6 stickers",
    "theme": "sets",
    "lang": "es",
    "base": "coffee",
-   "price": 9,
+   "price": 12,
    "set": [
     "sticker/kitchen-words/but-first-coffee-classic-es",
-    "sticker/kitchen-words/just-a-pinch-painted-es",
-    "sticker/home-notes/slow-mornings-painted-es"
+    "sticker/kitchen-words/rise-and-shine-painted-es",
+    "sticker/kitchen-words/life-happens-coffee-helps-es",
+    "sticker/bumper-stickers/running-on-coffee-painted-es",
+    "sticker/home-notes/slow-mornings-painted-es",
+    "sticker/americana/pie-and-coffee-painted"
    ]
   },
   "sticker-set/coffee-fr": {
    "type": "sticker",
-   "title": "The coffee set, 3 stickers",
+   "title": "The coffee pack, 6 stickers",
    "theme": "sets",
    "lang": "fr",
    "base": "coffee",
-   "price": 9,
+   "price": 12,
    "set": [
     "sticker/kitchen-words/but-first-coffee-classic-fr",
-    "sticker/kitchen-words/just-a-pinch-painted-fr",
-    "sticker/home-notes/slow-mornings-painted-fr"
+    "sticker/kitchen-words/rise-and-shine-painted-fr",
+    "sticker/kitchen-words/life-happens-coffee-helps-fr",
+    "sticker/bumper-stickers/running-on-coffee-painted-fr",
+    "sticker/home-notes/slow-mornings-painted-fr",
+    "sticker/americana/pie-and-coffee-painted"
    ]
   },
   "sticker-set/coffee-fil": {
    "type": "sticker",
-   "title": "The coffee set, 3 stickers",
+   "title": "The coffee pack, 6 stickers",
    "theme": "sets",
    "lang": "fil",
    "base": "coffee",
-   "price": 9,
+   "price": 12,
    "set": [
     "sticker/kitchen-words/but-first-coffee-classic-fil",
-    "sticker/kitchen-words/just-a-pinch-painted-fil",
-    "sticker/home-notes/slow-mornings-painted"
+    "sticker/kitchen-words/rise-and-shine-painted-fil",
+    "sticker/kitchen-words/life-happens-coffee-helps-fil",
+    "sticker/bumper-stickers/running-on-coffee-painted-fil",
+    "sticker/home-notes/slow-mornings-painted",
+    "sticker/americana/pie-and-coffee-painted"
    ]
   },
   "sticker-set/coffee-vi": {
    "type": "sticker",
-   "title": "The coffee set, 3 stickers",
+   "title": "The coffee pack, 6 stickers",
    "theme": "sets",
    "lang": "vi",
    "base": "coffee",
-   "price": 9,
+   "price": 12,
    "set": [
     "sticker/kitchen-words/but-first-coffee-classic-vi",
-    "sticker/kitchen-words/just-a-pinch-painted-vi",
-    "sticker/home-notes/slow-mornings-painted-vi"
+    "sticker/kitchen-words/rise-and-shine-painted-vi",
+    "sticker/kitchen-words/life-happens-coffee-helps-vi",
+    "sticker/bumper-stickers/running-on-coffee-painted-vi",
+    "sticker/home-notes/slow-mornings-painted-vi",
+    "sticker/americana/pie-and-coffee-painted"
    ]
   },
   "sticker-set/coffee-zh": {
    "type": "sticker",
-   "title": "The coffee set, 3 stickers",
+   "title": "The coffee pack, 6 stickers",
    "theme": "sets",
    "lang": "zh",
    "base": "coffee",
-   "price": 9,
+   "price": 12,
    "set": [
     "sticker/kitchen-words/but-first-coffee-classic-zh",
-    "sticker/kitchen-words/just-a-pinch-painted-zh",
-    "sticker/home-notes/slow-mornings-painted-zh"
+    "sticker/kitchen-words/rise-and-shine-painted",
+    "sticker/kitchen-words/life-happens-coffee-helps-zh",
+    "sticker/bumper-stickers/running-on-coffee-painted",
+    "sticker/home-notes/slow-mornings-painted-zh",
+    "sticker/americana/pie-and-coffee-painted"
    ]
   },
   "sticker-set/coffee-ko": {
    "type": "sticker",
-   "title": "The coffee set, 3 stickers",
+   "title": "The coffee pack, 6 stickers",
    "theme": "sets",
    "lang": "ko",
    "base": "coffee",
-   "price": 9,
+   "price": 12,
    "set": [
     "sticker/kitchen-words/but-first-coffee-classic-ko",
-    "sticker/kitchen-words/just-a-pinch-painted",
-    "sticker/home-notes/slow-mornings-painted"
+    "sticker/kitchen-words/rise-and-shine-painted",
+    "sticker/kitchen-words/life-happens-coffee-helps-ko",
+    "sticker/bumper-stickers/running-on-coffee-painted",
+    "sticker/home-notes/slow-mornings-painted",
+    "sticker/americana/pie-and-coffee-painted"
    ]
   },
   "sticker-set/coffee-ru": {
    "type": "sticker",
-   "title": "The coffee set, 3 stickers",
+   "title": "The coffee pack, 6 stickers",
    "theme": "sets",
    "lang": "ru",
    "base": "coffee",
-   "price": 9,
+   "price": 12,
    "set": [
     "sticker/kitchen-words/but-first-coffee-classic-ru",
-    "sticker/kitchen-words/just-a-pinch-painted",
-    "sticker/home-notes/slow-mornings-painted"
+    "sticker/kitchen-words/rise-and-shine-painted",
+    "sticker/kitchen-words/life-happens-coffee-helps-ru",
+    "sticker/bumper-stickers/running-on-coffee-painted",
+    "sticker/home-notes/slow-mornings-painted",
+    "sticker/americana/pie-and-coffee-painted"
    ]
   },
   "sticker-set/coffee-ar": {
    "type": "sticker",
-   "title": "The coffee set, 3 stickers",
+   "title": "The coffee pack, 6 stickers",
    "theme": "sets",
    "lang": "ar",
    "base": "coffee",
-   "price": 9,
+   "price": 12,
    "set": [
     "sticker/kitchen-words/but-first-coffee-classic-ar",
-    "sticker/kitchen-words/just-a-pinch-painted",
-    "sticker/home-notes/slow-mornings-painted"
+    "sticker/kitchen-words/rise-and-shine-painted",
+    "sticker/kitchen-words/life-happens-coffee-helps-ar",
+    "sticker/bumper-stickers/running-on-coffee-painted",
+    "sticker/home-notes/slow-mornings-painted",
+    "sticker/americana/pie-and-coffee-painted"
    ]
   },
-  "sticker-set/travel": {
+  "sticker-set/road-trip": {
    "type": "sticker",
-   "title": "The travel set, 3 stickers",
+   "title": "The road trip pack, 6 stickers",
    "theme": "sets",
    "lang": "en",
-   "base": "travel",
-   "price": 9,
+   "base": "road-trip",
+   "price": 12,
+   "set": [
+    "sticker/bumper-stickers/take-the-scenic-route-painted",
+    "sticker/bumper-stickers/adventure-awaits-painted",
+    "sticker/bumper-stickers/road-trip-ready",
+    "sticker/bumper-stickers/keep-it-weird-painted",
+    "sticker/bumper-stickers/i-brake-for-coffee",
+    "sticker/americana/the-mother-road-painted"
+   ]
+  },
+  "sticker-set/road-trip-pt": {
+   "type": "sticker",
+   "title": "The road trip pack, 6 stickers",
+   "theme": "sets",
+   "lang": "pt",
+   "base": "road-trip",
+   "price": 12,
+   "set": [
+    "sticker/bumper-stickers/take-the-scenic-route-painted-pt",
+    "sticker/bumper-stickers/adventure-awaits-painted-pt",
+    "sticker/bumper-stickers/road-trip-ready-pt",
+    "sticker/bumper-stickers/keep-it-weird-painted-pt",
+    "sticker/bumper-stickers/i-brake-for-coffee-pt",
+    "sticker/americana/the-mother-road-painted"
+   ]
+  },
+  "sticker-set/road-trip-es": {
+   "type": "sticker",
+   "title": "The road trip pack, 6 stickers",
+   "theme": "sets",
+   "lang": "es",
+   "base": "road-trip",
+   "price": 12,
+   "set": [
+    "sticker/bumper-stickers/take-the-scenic-route-painted-es",
+    "sticker/bumper-stickers/adventure-awaits-painted-es",
+    "sticker/bumper-stickers/road-trip-ready-es",
+    "sticker/bumper-stickers/keep-it-weird-painted-es",
+    "sticker/bumper-stickers/i-brake-for-coffee-es",
+    "sticker/americana/the-mother-road-painted"
+   ]
+  },
+  "sticker-set/road-trip-fr": {
+   "type": "sticker",
+   "title": "The road trip pack, 6 stickers",
+   "theme": "sets",
+   "lang": "fr",
+   "base": "road-trip",
+   "price": 12,
+   "set": [
+    "sticker/bumper-stickers/take-the-scenic-route-painted-fr",
+    "sticker/bumper-stickers/adventure-awaits-painted-fr",
+    "sticker/bumper-stickers/road-trip-ready-fr",
+    "sticker/bumper-stickers/keep-it-weird-painted-fr",
+    "sticker/bumper-stickers/i-brake-for-coffee-fr",
+    "sticker/americana/the-mother-road-painted"
+   ]
+  },
+  "sticker-set/road-trip-fil": {
+   "type": "sticker",
+   "title": "The road trip pack, 6 stickers",
+   "theme": "sets",
+   "lang": "fil",
+   "base": "road-trip",
+   "price": 12,
+   "set": [
+    "sticker/bumper-stickers/take-the-scenic-route-painted-fil",
+    "sticker/bumper-stickers/adventure-awaits-painted-fil",
+    "sticker/bumper-stickers/road-trip-ready-fil",
+    "sticker/bumper-stickers/keep-it-weird-painted-fil",
+    "sticker/bumper-stickers/i-brake-for-coffee-fil",
+    "sticker/americana/the-mother-road-painted"
+   ]
+  },
+  "sticker-set/road-trip-vi": {
+   "type": "sticker",
+   "title": "The road trip pack, 6 stickers",
+   "theme": "sets",
+   "lang": "vi",
+   "base": "road-trip",
+   "price": 12,
+   "set": [
+    "sticker/bumper-stickers/take-the-scenic-route-painted-vi",
+    "sticker/bumper-stickers/adventure-awaits-painted-vi",
+    "sticker/bumper-stickers/road-trip-ready-vi",
+    "sticker/bumper-stickers/keep-it-weird-painted-vi",
+    "sticker/bumper-stickers/i-brake-for-coffee-vi",
+    "sticker/americana/the-mother-road-painted"
+   ]
+  },
+  "sticker-set/road-trip-zh": {
+   "type": "sticker",
+   "title": "The road trip pack, 6 stickers",
+   "theme": "sets",
+   "lang": "zh",
+   "base": "road-trip",
+   "price": 12,
+   "set": [
+    "sticker/bumper-stickers/take-the-scenic-route-painted",
+    "sticker/bumper-stickers/adventure-awaits-painted",
+    "sticker/bumper-stickers/road-trip-ready-zh",
+    "sticker/bumper-stickers/keep-it-weird-painted-zh",
+    "sticker/bumper-stickers/i-brake-for-coffee-zh",
+    "sticker/americana/the-mother-road-painted"
+   ]
+  },
+  "sticker-set/road-trip-ko": {
+   "type": "sticker",
+   "title": "The road trip pack, 6 stickers",
+   "theme": "sets",
+   "lang": "ko",
+   "base": "road-trip",
+   "price": 12,
+   "set": [
+    "sticker/bumper-stickers/take-the-scenic-route-painted",
+    "sticker/bumper-stickers/adventure-awaits-painted",
+    "sticker/bumper-stickers/road-trip-ready-ko",
+    "sticker/bumper-stickers/keep-it-weird-painted",
+    "sticker/bumper-stickers/i-brake-for-coffee-ko",
+    "sticker/americana/the-mother-road-painted"
+   ]
+  },
+  "sticker-set/road-trip-ru": {
+   "type": "sticker",
+   "title": "The road trip pack, 6 stickers",
+   "theme": "sets",
+   "lang": "ru",
+   "base": "road-trip",
+   "price": 12,
+   "set": [
+    "sticker/bumper-stickers/take-the-scenic-route-painted",
+    "sticker/bumper-stickers/adventure-awaits-painted",
+    "sticker/bumper-stickers/road-trip-ready-ru",
+    "sticker/bumper-stickers/keep-it-weird-painted",
+    "sticker/bumper-stickers/i-brake-for-coffee-ru",
+    "sticker/americana/the-mother-road-painted"
+   ]
+  },
+  "sticker-set/road-trip-ar": {
+   "type": "sticker",
+   "title": "The road trip pack, 6 stickers",
+   "theme": "sets",
+   "lang": "ar",
+   "base": "road-trip",
+   "price": 12,
+   "set": [
+    "sticker/bumper-stickers/take-the-scenic-route-painted",
+    "sticker/bumper-stickers/adventure-awaits-painted",
+    "sticker/bumper-stickers/road-trip-ready-ar",
+    "sticker/bumper-stickers/keep-it-weird-painted",
+    "sticker/bumper-stickers/i-brake-for-coffee-ar",
+    "sticker/americana/the-mother-road-painted"
+   ]
+  },
+  "sticker-set/faith": {
+   "type": "sticker",
+   "title": "The faith pack, 6 stickers",
+   "theme": "sets",
+   "lang": "en",
+   "base": "faith",
+   "price": 12,
+   "set": [
+    "sticker/faith-christian/faith-hope-love",
+    "sticker/faith-christian/be-still-and-know",
+    "sticker/faith-christian/i-can-do-all-things",
+    "sticker/faith-christian/love-never-fails",
+    "sticker/faith-christian/the-joy-of-the-lord",
+    "sticker/faith-christian/trust-in-the-lord"
+   ]
+  },
+  "sticker-set/faith-pt": {
+   "type": "sticker",
+   "title": "The faith pack, 6 stickers",
+   "theme": "sets",
+   "lang": "pt",
+   "base": "faith",
+   "price": 12,
+   "set": [
+    "sticker/faith-christian/faith-hope-love-pt",
+    "sticker/faith-christian/be-still-and-know-pt",
+    "sticker/faith-christian/i-can-do-all-things-pt",
+    "sticker/faith-christian/love-never-fails-pt",
+    "sticker/faith-christian/the-joy-of-the-lord-pt",
+    "sticker/faith-christian/trust-in-the-lord-pt"
+   ]
+  },
+  "sticker-set/faith-es": {
+   "type": "sticker",
+   "title": "The faith pack, 6 stickers",
+   "theme": "sets",
+   "lang": "es",
+   "base": "faith",
+   "price": 12,
+   "set": [
+    "sticker/faith-christian/faith-hope-love-es",
+    "sticker/faith-christian/be-still-and-know-es",
+    "sticker/faith-christian/i-can-do-all-things-es",
+    "sticker/faith-christian/love-never-fails-es",
+    "sticker/faith-christian/the-joy-of-the-lord-es",
+    "sticker/faith-christian/trust-in-the-lord-es"
+   ]
+  },
+  "sticker-set/faith-fr": {
+   "type": "sticker",
+   "title": "The faith pack, 6 stickers",
+   "theme": "sets",
+   "lang": "fr",
+   "base": "faith",
+   "price": 12,
+   "set": [
+    "sticker/faith-christian/faith-hope-love-fr",
+    "sticker/faith-christian/be-still-and-know-fr",
+    "sticker/faith-christian/i-can-do-all-things-fr",
+    "sticker/faith-christian/love-never-fails-fr",
+    "sticker/faith-christian/the-joy-of-the-lord-fr",
+    "sticker/faith-christian/trust-in-the-lord-fr"
+   ]
+  },
+  "sticker-set/faith-fil": {
+   "type": "sticker",
+   "title": "The faith pack, 6 stickers",
+   "theme": "sets",
+   "lang": "fil",
+   "base": "faith",
+   "price": 12,
+   "set": [
+    "sticker/faith-christian/faith-hope-love-fil",
+    "sticker/faith-christian/be-still-and-know-fil",
+    "sticker/faith-christian/i-can-do-all-things-fil",
+    "sticker/faith-christian/love-never-fails-fil",
+    "sticker/faith-christian/the-joy-of-the-lord-fil",
+    "sticker/faith-christian/trust-in-the-lord-fil"
+   ]
+  },
+  "sticker-set/faith-vi": {
+   "type": "sticker",
+   "title": "The faith pack, 6 stickers",
+   "theme": "sets",
+   "lang": "vi",
+   "base": "faith",
+   "price": 12,
+   "set": [
+    "sticker/faith-christian/faith-hope-love-vi",
+    "sticker/faith-christian/be-still-and-know-vi",
+    "sticker/faith-christian/i-can-do-all-things-vi",
+    "sticker/faith-christian/love-never-fails-vi",
+    "sticker/faith-christian/the-joy-of-the-lord-vi",
+    "sticker/faith-christian/trust-in-the-lord-vi"
+   ]
+  },
+  "sticker-set/faith-zh": {
+   "type": "sticker",
+   "title": "The faith pack, 6 stickers",
+   "theme": "sets",
+   "lang": "zh",
+   "base": "faith",
+   "price": 12,
+   "set": [
+    "sticker/faith-christian/faith-hope-love-zh",
+    "sticker/faith-christian/be-still-and-know-zh",
+    "sticker/faith-christian/i-can-do-all-things-zh",
+    "sticker/faith-christian/love-never-fails-zh",
+    "sticker/faith-christian/the-joy-of-the-lord-zh",
+    "sticker/faith-christian/trust-in-the-lord-zh"
+   ]
+  },
+  "sticker-set/faith-ko": {
+   "type": "sticker",
+   "title": "The faith pack, 6 stickers",
+   "theme": "sets",
+   "lang": "ko",
+   "base": "faith",
+   "price": 12,
+   "set": [
+    "sticker/faith-christian/faith-hope-love-ko",
+    "sticker/faith-christian/be-still-and-know-ko",
+    "sticker/faith-christian/i-can-do-all-things-ko",
+    "sticker/faith-christian/love-never-fails-ko",
+    "sticker/faith-christian/the-joy-of-the-lord-ko",
+    "sticker/faith-christian/trust-in-the-lord-ko"
+   ]
+  },
+  "sticker-set/faith-ru": {
+   "type": "sticker",
+   "title": "The faith pack, 6 stickers",
+   "theme": "sets",
+   "lang": "ru",
+   "base": "faith",
+   "price": 12,
+   "set": [
+    "sticker/faith-christian/faith-hope-love-ru",
+    "sticker/faith-christian/be-still-and-know-ru",
+    "sticker/faith-christian/i-can-do-all-things-ru",
+    "sticker/faith-christian/love-never-fails-ru",
+    "sticker/faith-christian/the-joy-of-the-lord-ru",
+    "sticker/faith-christian/trust-in-the-lord-ru"
+   ]
+  },
+  "sticker-set/faith-ar": {
+   "type": "sticker",
+   "title": "The faith pack, 6 stickers",
+   "theme": "sets",
+   "lang": "ar",
+   "base": "faith",
+   "price": 12,
+   "set": [
+    "sticker/faith-christian/faith-hope-love-ar",
+    "sticker/faith-christian/be-still-and-know-ar",
+    "sticker/faith-christian/i-can-do-all-things-ar",
+    "sticker/faith-christian/love-never-fails-ar",
+    "sticker/faith-christian/the-joy-of-the-lord-ar",
+    "sticker/faith-christian/trust-in-the-lord-ar"
+   ]
+  },
+  "sticker-set/parks": {
+   "type": "sticker",
+   "title": "The national parks pack, 12 stickers",
+   "theme": "sets",
+   "lang": "en",
+   "base": "parks",
+   "price": 18,
+   "set": [
+    "sticker/places/yellowstone-poster",
+    "sticker/places/yosemite-poster",
+    "sticker/places/grand-canyon-poster",
+    "sticker/places/zion-poster",
+    "sticker/places/arches-poster",
+    "sticker/places/glacier-poster",
+    "sticker/places/grand-teton-poster",
+    "sticker/places/acadia-poster",
+    "sticker/places/rocky-mountains-poster",
+    "sticker/places/great-smoky-mountains-poster",
+    "sticker/places/everglades-poster",
+    "sticker/places/crater-lake-poster"
+   ]
+  },
+  "sticker-set/parks-pt": {
+   "type": "sticker",
+   "title": "The national parks pack, 12 stickers",
+   "theme": "sets",
+   "lang": "pt",
+   "base": "parks",
+   "price": 18,
+   "set": [
+    "sticker/places/yellowstone-poster-pt",
+    "sticker/places/yosemite-poster-pt",
+    "sticker/places/grand-canyon-poster-pt",
+    "sticker/places/zion-poster-pt",
+    "sticker/places/arches-poster-pt",
+    "sticker/places/glacier-poster-pt",
+    "sticker/places/grand-teton-poster-pt",
+    "sticker/places/acadia-poster-pt",
+    "sticker/places/rocky-mountains-poster-pt",
+    "sticker/places/great-smoky-mountains-poster-pt",
+    "sticker/places/everglades-poster-pt",
+    "sticker/places/crater-lake-poster-pt"
+   ]
+  },
+  "sticker-set/parks-es": {
+   "type": "sticker",
+   "title": "The national parks pack, 12 stickers",
+   "theme": "sets",
+   "lang": "es",
+   "base": "parks",
+   "price": 18,
+   "set": [
+    "sticker/places/yellowstone-poster-es",
+    "sticker/places/yosemite-poster-es",
+    "sticker/places/grand-canyon-poster-es",
+    "sticker/places/zion-poster-es",
+    "sticker/places/arches-poster-es",
+    "sticker/places/glacier-poster-es",
+    "sticker/places/grand-teton-poster-es",
+    "sticker/places/acadia-poster-es",
+    "sticker/places/rocky-mountains-poster-es",
+    "sticker/places/great-smoky-mountains-poster-es",
+    "sticker/places/everglades-poster-es",
+    "sticker/places/crater-lake-poster-es"
+   ]
+  },
+  "sticker-set/parks-fr": {
+   "type": "sticker",
+   "title": "The national parks pack, 12 stickers",
+   "theme": "sets",
+   "lang": "fr",
+   "base": "parks",
+   "price": 18,
+   "set": [
+    "sticker/places/yellowstone-poster-fr",
+    "sticker/places/yosemite-poster-fr",
+    "sticker/places/grand-canyon-poster-fr",
+    "sticker/places/zion-poster-fr",
+    "sticker/places/arches-poster-fr",
+    "sticker/places/glacier-poster-fr",
+    "sticker/places/grand-teton-poster-fr",
+    "sticker/places/acadia-poster-fr",
+    "sticker/places/rocky-mountains-poster-fr",
+    "sticker/places/great-smoky-mountains-poster-fr",
+    "sticker/places/everglades-poster-fr",
+    "sticker/places/crater-lake-poster-fr"
+   ]
+  },
+  "sticker-set/parks-fil": {
+   "type": "sticker",
+   "title": "The national parks pack, 12 stickers",
+   "theme": "sets",
+   "lang": "fil",
+   "base": "parks",
+   "price": 18,
+   "set": [
+    "sticker/places/yellowstone-poster-fil",
+    "sticker/places/yosemite-poster-fil",
+    "sticker/places/grand-canyon-poster-fil",
+    "sticker/places/zion-poster-fil",
+    "sticker/places/arches-poster-fil",
+    "sticker/places/glacier-poster-fil",
+    "sticker/places/grand-teton-poster-fil",
+    "sticker/places/acadia-poster-fil",
+    "sticker/places/rocky-mountains-poster-fil",
+    "sticker/places/great-smoky-mountains-poster-fil",
+    "sticker/places/everglades-poster-fil",
+    "sticker/places/crater-lake-poster-fil"
+   ]
+  },
+  "sticker-set/parks-vi": {
+   "type": "sticker",
+   "title": "The national parks pack, 12 stickers",
+   "theme": "sets",
+   "lang": "vi",
+   "base": "parks",
+   "price": 18,
+   "set": [
+    "sticker/places/yellowstone-poster-vi",
+    "sticker/places/yosemite-poster-vi",
+    "sticker/places/grand-canyon-poster-vi",
+    "sticker/places/zion-poster-vi",
+    "sticker/places/arches-poster-vi",
+    "sticker/places/glacier-poster-vi",
+    "sticker/places/grand-teton-poster-vi",
+    "sticker/places/acadia-poster-vi",
+    "sticker/places/rocky-mountains-poster-vi",
+    "sticker/places/great-smoky-mountains-poster-vi",
+    "sticker/places/everglades-poster-vi",
+    "sticker/places/crater-lake-poster-vi"
+   ]
+  },
+  "sticker-set/parks-zh": {
+   "type": "sticker",
+   "title": "The national parks pack, 12 stickers",
+   "theme": "sets",
+   "lang": "zh",
+   "base": "parks",
+   "price": 18,
+   "set": [
+    "sticker/places/yellowstone-poster-zh",
+    "sticker/places/yosemite-poster-zh",
+    "sticker/places/grand-canyon-poster-zh",
+    "sticker/places/zion-poster-zh",
+    "sticker/places/arches-poster-zh",
+    "sticker/places/glacier-poster-zh",
+    "sticker/places/grand-teton-poster-zh",
+    "sticker/places/acadia-poster-zh",
+    "sticker/places/rocky-mountains-poster-zh",
+    "sticker/places/great-smoky-mountains-poster-zh",
+    "sticker/places/everglades-poster-zh",
+    "sticker/places/crater-lake-poster-zh"
+   ]
+  },
+  "sticker-set/parks-ko": {
+   "type": "sticker",
+   "title": "The national parks pack, 12 stickers",
+   "theme": "sets",
+   "lang": "ko",
+   "base": "parks",
+   "price": 18,
+   "set": [
+    "sticker/places/yellowstone-poster-ko",
+    "sticker/places/yosemite-poster-ko",
+    "sticker/places/grand-canyon-poster-ko",
+    "sticker/places/zion-poster-ko",
+    "sticker/places/arches-poster-ko",
+    "sticker/places/glacier-poster-ko",
+    "sticker/places/grand-teton-poster-ko",
+    "sticker/places/acadia-poster-ko",
+    "sticker/places/rocky-mountains-poster-ko",
+    "sticker/places/great-smoky-mountains-poster-ko",
+    "sticker/places/everglades-poster-ko",
+    "sticker/places/crater-lake-poster-ko"
+   ]
+  },
+  "sticker-set/parks-ru": {
+   "type": "sticker",
+   "title": "The national parks pack, 12 stickers",
+   "theme": "sets",
+   "lang": "ru",
+   "base": "parks",
+   "price": 18,
+   "set": [
+    "sticker/places/yellowstone-poster-ru",
+    "sticker/places/yosemite-poster-ru",
+    "sticker/places/grand-canyon-poster-ru",
+    "sticker/places/zion-poster-ru",
+    "sticker/places/arches-poster-ru",
+    "sticker/places/glacier-poster-ru",
+    "sticker/places/grand-teton-poster-ru",
+    "sticker/places/acadia-poster-ru",
+    "sticker/places/rocky-mountains-poster-ru",
+    "sticker/places/great-smoky-mountains-poster-ru",
+    "sticker/places/everglades-poster-ru",
+    "sticker/places/crater-lake-poster-ru"
+   ]
+  },
+  "sticker-set/parks-ar": {
+   "type": "sticker",
+   "title": "The national parks pack, 12 stickers",
+   "theme": "sets",
+   "lang": "ar",
+   "base": "parks",
+   "price": 18,
+   "set": [
+    "sticker/places/yellowstone-poster-ar",
+    "sticker/places/yosemite-poster-ar",
+    "sticker/places/grand-canyon-poster-ar",
+    "sticker/places/zion-poster-ar",
+    "sticker/places/arches-poster-ar",
+    "sticker/places/glacier-poster-ar",
+    "sticker/places/grand-teton-poster-ar",
+    "sticker/places/acadia-poster-ar",
+    "sticker/places/rocky-mountains-poster-ar",
+    "sticker/places/great-smoky-mountains-poster-ar",
+    "sticker/places/everglades-poster-ar",
+    "sticker/places/crater-lake-poster-ar"
+   ]
+  },
+  "sticker-set/cities": {
+   "type": "sticker",
+   "title": "The American cities pack, 12 stickers",
+   "theme": "sets",
+   "lang": "en",
+   "base": "cities",
+   "price": 18,
    "set": [
     "sticker/places/new-york-poster",
-    "sticker/world/paris-poster",
-    "sticker/world/santorini-poster"
+    "sticker/places/san-francisco-poster",
+    "sticker/places/chicago-poster",
+    "sticker/places/new-orleans-poster",
+    "sticker/places/nashville-poster",
+    "sticker/places/boston-poster",
+    "sticker/places/seattle-poster",
+    "sticker/places/miami-beach-poster",
+    "sticker/places/las-vegas-poster",
+    "sticker/places/austin-poster",
+    "sticker/places/savannah-poster",
+    "sticker/places/los-angeles-poster"
    ]
   },
-  "sticker-set/travel-pt": {
+  "sticker-set/cities-pt": {
    "type": "sticker",
-   "title": "The travel set, 3 stickers",
+   "title": "The American cities pack, 12 stickers",
    "theme": "sets",
    "lang": "pt",
-   "base": "travel",
-   "price": 9,
+   "base": "cities",
+   "price": 18,
    "set": [
     "sticker/places/new-york-poster-pt",
-    "sticker/world/paris-poster-pt",
-    "sticker/world/santorini-poster-pt"
+    "sticker/places/san-francisco-poster-pt",
+    "sticker/places/chicago-poster-pt",
+    "sticker/places/new-orleans-poster-pt",
+    "sticker/places/nashville-poster-pt",
+    "sticker/places/boston-poster-pt",
+    "sticker/places/seattle-poster-pt",
+    "sticker/places/miami-beach-poster-pt",
+    "sticker/places/las-vegas-poster-pt",
+    "sticker/places/austin-poster-pt",
+    "sticker/places/savannah-poster-pt",
+    "sticker/places/los-angeles-poster-pt"
    ]
   },
-  "sticker-set/travel-es": {
+  "sticker-set/cities-es": {
    "type": "sticker",
-   "title": "The travel set, 3 stickers",
+   "title": "The American cities pack, 12 stickers",
    "theme": "sets",
    "lang": "es",
-   "base": "travel",
-   "price": 9,
+   "base": "cities",
+   "price": 18,
    "set": [
     "sticker/places/new-york-poster-es",
-    "sticker/world/paris-poster-es",
-    "sticker/world/santorini-poster-es"
+    "sticker/places/san-francisco-poster-es",
+    "sticker/places/chicago-poster-es",
+    "sticker/places/new-orleans-poster-es",
+    "sticker/places/nashville-poster-es",
+    "sticker/places/boston-poster-es",
+    "sticker/places/seattle-poster-es",
+    "sticker/places/miami-beach-poster-es",
+    "sticker/places/las-vegas-poster-es",
+    "sticker/places/austin-poster-es",
+    "sticker/places/savannah-poster-es",
+    "sticker/places/los-angeles-poster-es"
    ]
   },
-  "sticker-set/travel-fr": {
+  "sticker-set/cities-fr": {
    "type": "sticker",
-   "title": "The travel set, 3 stickers",
+   "title": "The American cities pack, 12 stickers",
    "theme": "sets",
    "lang": "fr",
-   "base": "travel",
-   "price": 9,
+   "base": "cities",
+   "price": 18,
    "set": [
     "sticker/places/new-york-poster-fr",
-    "sticker/world/paris-poster-fr",
-    "sticker/world/santorini-poster-fr"
+    "sticker/places/san-francisco-poster-fr",
+    "sticker/places/chicago-poster-fr",
+    "sticker/places/new-orleans-poster-fr",
+    "sticker/places/nashville-poster-fr",
+    "sticker/places/boston-poster-fr",
+    "sticker/places/seattle-poster-fr",
+    "sticker/places/miami-beach-poster-fr",
+    "sticker/places/las-vegas-poster-fr",
+    "sticker/places/austin-poster-fr",
+    "sticker/places/savannah-poster-fr",
+    "sticker/places/los-angeles-poster-fr"
    ]
   },
-  "sticker-set/travel-fil": {
+  "sticker-set/cities-fil": {
    "type": "sticker",
-   "title": "The travel set, 3 stickers",
+   "title": "The American cities pack, 12 stickers",
    "theme": "sets",
    "lang": "fil",
-   "base": "travel",
-   "price": 9,
+   "base": "cities",
+   "price": 18,
    "set": [
     "sticker/places/new-york-poster-fil",
-    "sticker/world/paris-poster-fil",
-    "sticker/world/santorini-poster-fil"
+    "sticker/places/san-francisco-poster-fil",
+    "sticker/places/chicago-poster-fil",
+    "sticker/places/new-orleans-poster-fil",
+    "sticker/places/nashville-poster-fil",
+    "sticker/places/boston-poster-fil",
+    "sticker/places/seattle-poster-fil",
+    "sticker/places/miami-beach-poster-fil",
+    "sticker/places/las-vegas-poster-fil",
+    "sticker/places/austin-poster-fil",
+    "sticker/places/savannah-poster-fil",
+    "sticker/places/los-angeles-poster-fil"
    ]
   },
-  "sticker-set/travel-vi": {
+  "sticker-set/cities-vi": {
    "type": "sticker",
-   "title": "The travel set, 3 stickers",
+   "title": "The American cities pack, 12 stickers",
    "theme": "sets",
    "lang": "vi",
-   "base": "travel",
-   "price": 9,
+   "base": "cities",
+   "price": 18,
    "set": [
     "sticker/places/new-york-poster-vi",
-    "sticker/world/paris-poster-vi",
-    "sticker/world/santorini-poster-vi"
+    "sticker/places/san-francisco-poster-vi",
+    "sticker/places/chicago-poster-vi",
+    "sticker/places/new-orleans-poster-vi",
+    "sticker/places/nashville-poster-vi",
+    "sticker/places/boston-poster-vi",
+    "sticker/places/seattle-poster-vi",
+    "sticker/places/miami-beach-poster-vi",
+    "sticker/places/las-vegas-poster-vi",
+    "sticker/places/austin-poster-vi",
+    "sticker/places/savannah-poster-vi",
+    "sticker/places/los-angeles-poster-vi"
    ]
   },
-  "sticker-set/travel-zh": {
+  "sticker-set/cities-zh": {
    "type": "sticker",
-   "title": "The travel set, 3 stickers",
+   "title": "The American cities pack, 12 stickers",
    "theme": "sets",
    "lang": "zh",
-   "base": "travel",
-   "price": 9,
+   "base": "cities",
+   "price": 18,
    "set": [
     "sticker/places/new-york-poster-zh",
-    "sticker/world/paris-poster-zh",
-    "sticker/world/santorini-poster-zh"
+    "sticker/places/san-francisco-poster-zh",
+    "sticker/places/chicago-poster-zh",
+    "sticker/places/new-orleans-poster-zh",
+    "sticker/places/nashville-poster-zh",
+    "sticker/places/boston-poster-zh",
+    "sticker/places/seattle-poster-zh",
+    "sticker/places/miami-beach-poster-zh",
+    "sticker/places/las-vegas-poster-zh",
+    "sticker/places/austin-poster-zh",
+    "sticker/places/savannah-poster-zh",
+    "sticker/places/los-angeles-poster-zh"
    ]
   },
-  "sticker-set/travel-ko": {
+  "sticker-set/cities-ko": {
    "type": "sticker",
-   "title": "The travel set, 3 stickers",
+   "title": "The American cities pack, 12 stickers",
    "theme": "sets",
    "lang": "ko",
-   "base": "travel",
-   "price": 9,
+   "base": "cities",
+   "price": 18,
    "set": [
     "sticker/places/new-york-poster-ko",
-    "sticker/world/paris-poster-ko",
-    "sticker/world/santorini-poster-ko"
+    "sticker/places/san-francisco-poster-ko",
+    "sticker/places/chicago-poster-ko",
+    "sticker/places/new-orleans-poster-ko",
+    "sticker/places/nashville-poster-ko",
+    "sticker/places/boston-poster-ko",
+    "sticker/places/seattle-poster-ko",
+    "sticker/places/miami-beach-poster-ko",
+    "sticker/places/las-vegas-poster-ko",
+    "sticker/places/austin-poster-ko",
+    "sticker/places/savannah-poster-ko",
+    "sticker/places/los-angeles-poster-ko"
    ]
   },
-  "sticker-set/travel-ru": {
+  "sticker-set/cities-ru": {
    "type": "sticker",
-   "title": "The travel set, 3 stickers",
+   "title": "The American cities pack, 12 stickers",
    "theme": "sets",
    "lang": "ru",
-   "base": "travel",
-   "price": 9,
+   "base": "cities",
+   "price": 18,
    "set": [
     "sticker/places/new-york-poster-ru",
-    "sticker/world/paris-poster-ru",
-    "sticker/world/santorini-poster-ru"
+    "sticker/places/san-francisco-poster-ru",
+    "sticker/places/chicago-poster-ru",
+    "sticker/places/new-orleans-poster-ru",
+    "sticker/places/nashville-poster-ru",
+    "sticker/places/boston-poster-ru",
+    "sticker/places/seattle-poster-ru",
+    "sticker/places/miami-beach-poster-ru",
+    "sticker/places/las-vegas-poster-ru",
+    "sticker/places/austin-poster-ru",
+    "sticker/places/savannah-poster-ru",
+    "sticker/places/los-angeles-poster-ru"
    ]
   },
-  "sticker-set/travel-ar": {
+  "sticker-set/cities-ar": {
    "type": "sticker",
-   "title": "The travel set, 3 stickers",
+   "title": "The American cities pack, 12 stickers",
    "theme": "sets",
    "lang": "ar",
-   "base": "travel",
-   "price": 9,
+   "base": "cities",
+   "price": 18,
    "set": [
     "sticker/places/new-york-poster-ar",
+    "sticker/places/san-francisco-poster-ar",
+    "sticker/places/chicago-poster-ar",
+    "sticker/places/new-orleans-poster-ar",
+    "sticker/places/nashville-poster-ar",
+    "sticker/places/boston-poster-ar",
+    "sticker/places/seattle-poster-ar",
+    "sticker/places/miami-beach-poster-ar",
+    "sticker/places/las-vegas-poster-ar",
+    "sticker/places/austin-poster-ar",
+    "sticker/places/savannah-poster-ar",
+    "sticker/places/los-angeles-poster-ar"
+   ]
+  },
+  "sticker-set/world": {
+   "type": "sticker",
+   "title": "The world traveler pack, 12 stickers",
+   "theme": "sets",
+   "lang": "en",
+   "base": "world",
+   "price": 18,
+   "set": [
+    "sticker/world/paris-poster",
+    "sticker/world/santorini-poster",
+    "sticker/world/kyoto-poster",
+    "sticker/world/venice-poster",
+    "sticker/world/london-poster",
+    "sticker/world/rome-poster",
+    "sticker/world/rio-de-janeiro-poster",
+    "sticker/world/lisbon-poster",
+    "sticker/world/amsterdam-poster",
+    "sticker/world/prague-poster",
+    "sticker/world/machu-picchu-poster",
+    "sticker/world/cape-town-poster"
+   ]
+  },
+  "sticker-set/world-pt": {
+   "type": "sticker",
+   "title": "The world traveler pack, 12 stickers",
+   "theme": "sets",
+   "lang": "pt",
+   "base": "world",
+   "price": 18,
+   "set": [
+    "sticker/world/paris-poster-pt",
+    "sticker/world/santorini-poster-pt",
+    "sticker/world/kyoto-poster-pt",
+    "sticker/world/venice-poster-pt",
+    "sticker/world/london-poster-pt",
+    "sticker/world/rome-poster-pt",
+    "sticker/world/rio-de-janeiro-poster-pt",
+    "sticker/world/lisbon-poster-pt",
+    "sticker/world/amsterdam-poster-pt",
+    "sticker/world/prague-poster-pt",
+    "sticker/world/machu-picchu-poster-pt",
+    "sticker/world/cape-town-poster-pt"
+   ]
+  },
+  "sticker-set/world-es": {
+   "type": "sticker",
+   "title": "The world traveler pack, 12 stickers",
+   "theme": "sets",
+   "lang": "es",
+   "base": "world",
+   "price": 18,
+   "set": [
+    "sticker/world/paris-poster-es",
+    "sticker/world/santorini-poster-es",
+    "sticker/world/kyoto-poster-es",
+    "sticker/world/venice-poster-es",
+    "sticker/world/london-poster-es",
+    "sticker/world/rome-poster-es",
+    "sticker/world/rio-de-janeiro-poster-es",
+    "sticker/world/lisbon-poster-es",
+    "sticker/world/amsterdam-poster-es",
+    "sticker/world/prague-poster-es",
+    "sticker/world/machu-picchu-poster-es",
+    "sticker/world/cape-town-poster-es"
+   ]
+  },
+  "sticker-set/world-fr": {
+   "type": "sticker",
+   "title": "The world traveler pack, 12 stickers",
+   "theme": "sets",
+   "lang": "fr",
+   "base": "world",
+   "price": 18,
+   "set": [
+    "sticker/world/paris-poster-fr",
+    "sticker/world/santorini-poster-fr",
+    "sticker/world/kyoto-poster-fr",
+    "sticker/world/venice-poster-fr",
+    "sticker/world/london-poster-fr",
+    "sticker/world/rome-poster-fr",
+    "sticker/world/rio-de-janeiro-poster-fr",
+    "sticker/world/lisbon-poster-fr",
+    "sticker/world/amsterdam-poster-fr",
+    "sticker/world/prague-poster-fr",
+    "sticker/world/machu-picchu-poster-fr",
+    "sticker/world/cape-town-poster-fr"
+   ]
+  },
+  "sticker-set/world-fil": {
+   "type": "sticker",
+   "title": "The world traveler pack, 12 stickers",
+   "theme": "sets",
+   "lang": "fil",
+   "base": "world",
+   "price": 18,
+   "set": [
+    "sticker/world/paris-poster-fil",
+    "sticker/world/santorini-poster-fil",
+    "sticker/world/kyoto-poster-fil",
+    "sticker/world/venice-poster-fil",
+    "sticker/world/london-poster-fil",
+    "sticker/world/rome-poster-fil",
+    "sticker/world/rio-de-janeiro-poster-fil",
+    "sticker/world/lisbon-poster-fil",
+    "sticker/world/amsterdam-poster-fil",
+    "sticker/world/prague-poster-fil",
+    "sticker/world/machu-picchu-poster-fil",
+    "sticker/world/cape-town-poster-fil"
+   ]
+  },
+  "sticker-set/world-vi": {
+   "type": "sticker",
+   "title": "The world traveler pack, 12 stickers",
+   "theme": "sets",
+   "lang": "vi",
+   "base": "world",
+   "price": 18,
+   "set": [
+    "sticker/world/paris-poster-vi",
+    "sticker/world/santorini-poster-vi",
+    "sticker/world/kyoto-poster-vi",
+    "sticker/world/venice-poster-vi",
+    "sticker/world/london-poster-vi",
+    "sticker/world/rome-poster-vi",
+    "sticker/world/rio-de-janeiro-poster-vi",
+    "sticker/world/lisbon-poster-vi",
+    "sticker/world/amsterdam-poster-vi",
+    "sticker/world/prague-poster-vi",
+    "sticker/world/machu-picchu-poster-vi",
+    "sticker/world/cape-town-poster-vi"
+   ]
+  },
+  "sticker-set/world-zh": {
+   "type": "sticker",
+   "title": "The world traveler pack, 12 stickers",
+   "theme": "sets",
+   "lang": "zh",
+   "base": "world",
+   "price": 18,
+   "set": [
+    "sticker/world/paris-poster-zh",
+    "sticker/world/santorini-poster-zh",
+    "sticker/world/kyoto-poster-zh",
+    "sticker/world/venice-poster-zh",
+    "sticker/world/london-poster-zh",
+    "sticker/world/rome-poster-zh",
+    "sticker/world/rio-de-janeiro-poster-zh",
+    "sticker/world/lisbon-poster-zh",
+    "sticker/world/amsterdam-poster-zh",
+    "sticker/world/prague-poster-zh",
+    "sticker/world/machu-picchu-poster-zh",
+    "sticker/world/cape-town-poster-zh"
+   ]
+  },
+  "sticker-set/world-ko": {
+   "type": "sticker",
+   "title": "The world traveler pack, 12 stickers",
+   "theme": "sets",
+   "lang": "ko",
+   "base": "world",
+   "price": 18,
+   "set": [
+    "sticker/world/paris-poster-ko",
+    "sticker/world/santorini-poster-ko",
+    "sticker/world/kyoto-poster-ko",
+    "sticker/world/venice-poster-ko",
+    "sticker/world/london-poster-ko",
+    "sticker/world/rome-poster-ko",
+    "sticker/world/rio-de-janeiro-poster-ko",
+    "sticker/world/lisbon-poster-ko",
+    "sticker/world/amsterdam-poster-ko",
+    "sticker/world/prague-poster-ko",
+    "sticker/world/machu-picchu-poster-ko",
+    "sticker/world/cape-town-poster-ko"
+   ]
+  },
+  "sticker-set/world-ru": {
+   "type": "sticker",
+   "title": "The world traveler pack, 12 stickers",
+   "theme": "sets",
+   "lang": "ru",
+   "base": "world",
+   "price": 18,
+   "set": [
+    "sticker/world/paris-poster-ru",
+    "sticker/world/santorini-poster-ru",
+    "sticker/world/kyoto-poster-ru",
+    "sticker/world/venice-poster-ru",
+    "sticker/world/london-poster-ru",
+    "sticker/world/rome-poster-ru",
+    "sticker/world/rio-de-janeiro-poster-ru",
+    "sticker/world/lisbon-poster-ru",
+    "sticker/world/amsterdam-poster-ru",
+    "sticker/world/prague-poster-ru",
+    "sticker/world/machu-picchu-poster-ru",
+    "sticker/world/cape-town-poster-ru"
+   ]
+  },
+  "sticker-set/world-ar": {
+   "type": "sticker",
+   "title": "The world traveler pack, 12 stickers",
+   "theme": "sets",
+   "lang": "ar",
+   "base": "world",
+   "price": 18,
+   "set": [
     "sticker/world/paris-poster-ar",
-    "sticker/world/santorini-poster-ar"
+    "sticker/world/santorini-poster-ar",
+    "sticker/world/kyoto-poster-ar",
+    "sticker/world/venice-poster-ar",
+    "sticker/world/london-poster-ar",
+    "sticker/world/rome-poster-ar",
+    "sticker/world/rio-de-janeiro-poster-ar",
+    "sticker/world/lisbon-poster-ar",
+    "sticker/world/amsterdam-poster-ar",
+    "sticker/world/prague-poster-ar",
+    "sticker/world/machu-picchu-poster-ar",
+    "sticker/world/cape-town-poster-ar"
    ]
   },
-  "sticker-set/pets": {
+  "sticker-set/art": {
    "type": "sticker",
-   "title": "The pet set, 3 stickers",
+   "title": "The great art pack, 12 stickers",
    "theme": "sets",
    "lang": "en",
-   "base": "pets",
-   "price": 9,
+   "base": "art",
+   "price": 18,
    "set": [
-    "sticker/furry-friends/dog-mom-classic",
-    "sticker/furry-friends/cat-mom-classic",
-    "sticker/furry-friends/walk-time-painted"
+    "sticker/great-masters/the-starry-night-painted",
+    "sticker/great-masters/the-great-wave-painted",
+    "sticker/great-masters/almond-blossom-painted",
+    "sticker/great-masters/water-lilies-painted",
+    "sticker/great-masters/sunflowers-painted",
+    "sticker/great-masters/red-fuji-painted",
+    "sticker/great-masters/cafe-terrace-at-night-painted",
+    "sticker/great-masters/strawberry-thief-painted",
+    "sticker/great-masters/the-goldfinch-painted",
+    "sticker/great-masters/irises-painted",
+    "sticker/great-masters/impression-sunrise-painted",
+    "sticker/great-masters/birch-forest-painted"
    ]
   },
-  "sticker-set/pets-pt": {
+  "sticker-set/art-pt": {
    "type": "sticker",
-   "title": "The pet set, 3 stickers",
+   "title": "The great art pack, 12 stickers",
    "theme": "sets",
    "lang": "pt",
-   "base": "pets",
-   "price": 9,
+   "base": "art",
+   "price": 18,
    "set": [
-    "sticker/furry-friends/dog-mom-classic-pt",
-    "sticker/furry-friends/cat-mom-classic-pt",
-    "sticker/furry-friends/walk-time-painted-pt"
+    "sticker/great-masters/the-starry-night-painted",
+    "sticker/great-masters/the-great-wave-painted",
+    "sticker/great-masters/almond-blossom-painted",
+    "sticker/great-masters/water-lilies-painted",
+    "sticker/great-masters/sunflowers-painted",
+    "sticker/great-masters/red-fuji-painted",
+    "sticker/great-masters/cafe-terrace-at-night-painted",
+    "sticker/great-masters/strawberry-thief-painted",
+    "sticker/great-masters/the-goldfinch-painted",
+    "sticker/great-masters/irises-painted",
+    "sticker/great-masters/impression-sunrise-painted",
+    "sticker/great-masters/birch-forest-painted"
    ]
   },
-  "sticker-set/pets-es": {
+  "sticker-set/art-es": {
    "type": "sticker",
-   "title": "The pet set, 3 stickers",
+   "title": "The great art pack, 12 stickers",
    "theme": "sets",
    "lang": "es",
-   "base": "pets",
-   "price": 9,
+   "base": "art",
+   "price": 18,
    "set": [
-    "sticker/furry-friends/dog-mom-classic-es",
-    "sticker/furry-friends/cat-mom-classic-es",
-    "sticker/furry-friends/walk-time-painted-es"
+    "sticker/great-masters/the-starry-night-painted",
+    "sticker/great-masters/the-great-wave-painted",
+    "sticker/great-masters/almond-blossom-painted",
+    "sticker/great-masters/water-lilies-painted",
+    "sticker/great-masters/sunflowers-painted",
+    "sticker/great-masters/red-fuji-painted",
+    "sticker/great-masters/cafe-terrace-at-night-painted",
+    "sticker/great-masters/strawberry-thief-painted",
+    "sticker/great-masters/the-goldfinch-painted",
+    "sticker/great-masters/irises-painted",
+    "sticker/great-masters/impression-sunrise-painted",
+    "sticker/great-masters/birch-forest-painted"
    ]
   },
-  "sticker-set/pets-fr": {
+  "sticker-set/art-fr": {
    "type": "sticker",
-   "title": "The pet set, 3 stickers",
+   "title": "The great art pack, 12 stickers",
    "theme": "sets",
    "lang": "fr",
-   "base": "pets",
-   "price": 9,
+   "base": "art",
+   "price": 18,
    "set": [
-    "sticker/furry-friends/dog-mom-classic-fr",
-    "sticker/furry-friends/cat-mom-classic-fr",
-    "sticker/furry-friends/walk-time-painted-fr"
+    "sticker/great-masters/the-starry-night-painted",
+    "sticker/great-masters/the-great-wave-painted",
+    "sticker/great-masters/almond-blossom-painted",
+    "sticker/great-masters/water-lilies-painted",
+    "sticker/great-masters/sunflowers-painted",
+    "sticker/great-masters/red-fuji-painted",
+    "sticker/great-masters/cafe-terrace-at-night-painted",
+    "sticker/great-masters/strawberry-thief-painted",
+    "sticker/great-masters/the-goldfinch-painted",
+    "sticker/great-masters/irises-painted",
+    "sticker/great-masters/impression-sunrise-painted",
+    "sticker/great-masters/birch-forest-painted"
    ]
   },
-  "sticker-set/pets-fil": {
+  "sticker-set/art-fil": {
    "type": "sticker",
-   "title": "The pet set, 3 stickers",
+   "title": "The great art pack, 12 stickers",
    "theme": "sets",
    "lang": "fil",
-   "base": "pets",
-   "price": 9,
+   "base": "art",
+   "price": 18,
    "set": [
-    "sticker/furry-friends/dog-mom-classic-fil",
-    "sticker/furry-friends/cat-mom-classic-fil",
-    "sticker/furry-friends/walk-time-painted-fil"
+    "sticker/great-masters/the-starry-night-painted",
+    "sticker/great-masters/the-great-wave-painted",
+    "sticker/great-masters/almond-blossom-painted",
+    "sticker/great-masters/water-lilies-painted",
+    "sticker/great-masters/sunflowers-painted",
+    "sticker/great-masters/red-fuji-painted",
+    "sticker/great-masters/cafe-terrace-at-night-painted",
+    "sticker/great-masters/strawberry-thief-painted",
+    "sticker/great-masters/the-goldfinch-painted",
+    "sticker/great-masters/irises-painted",
+    "sticker/great-masters/impression-sunrise-painted",
+    "sticker/great-masters/birch-forest-painted"
    ]
   },
-  "sticker-set/pets-vi": {
+  "sticker-set/art-vi": {
    "type": "sticker",
-   "title": "The pet set, 3 stickers",
+   "title": "The great art pack, 12 stickers",
    "theme": "sets",
    "lang": "vi",
-   "base": "pets",
-   "price": 9,
+   "base": "art",
+   "price": 18,
    "set": [
-    "sticker/furry-friends/dog-mom-classic-vi",
-    "sticker/furry-friends/cat-mom-classic-vi",
-    "sticker/furry-friends/walk-time-painted-vi"
+    "sticker/great-masters/the-starry-night-painted",
+    "sticker/great-masters/the-great-wave-painted",
+    "sticker/great-masters/almond-blossom-painted",
+    "sticker/great-masters/water-lilies-painted",
+    "sticker/great-masters/sunflowers-painted",
+    "sticker/great-masters/red-fuji-painted",
+    "sticker/great-masters/cafe-terrace-at-night-painted",
+    "sticker/great-masters/strawberry-thief-painted",
+    "sticker/great-masters/the-goldfinch-painted",
+    "sticker/great-masters/irises-painted",
+    "sticker/great-masters/impression-sunrise-painted",
+    "sticker/great-masters/birch-forest-painted"
    ]
   },
-  "sticker-set/pets-zh": {
+  "sticker-set/art-zh": {
    "type": "sticker",
-   "title": "The pet set, 3 stickers",
+   "title": "The great art pack, 12 stickers",
    "theme": "sets",
    "lang": "zh",
-   "base": "pets",
-   "price": 9,
+   "base": "art",
+   "price": 18,
    "set": [
-    "sticker/furry-friends/dog-mom-classic-zh",
-    "sticker/furry-friends/cat-mom-classic-zh",
-    "sticker/furry-friends/walk-time-painted"
+    "sticker/great-masters/the-starry-night-painted",
+    "sticker/great-masters/the-great-wave-painted",
+    "sticker/great-masters/almond-blossom-painted",
+    "sticker/great-masters/water-lilies-painted",
+    "sticker/great-masters/sunflowers-painted",
+    "sticker/great-masters/red-fuji-painted",
+    "sticker/great-masters/cafe-terrace-at-night-painted",
+    "sticker/great-masters/strawberry-thief-painted",
+    "sticker/great-masters/the-goldfinch-painted",
+    "sticker/great-masters/irises-painted",
+    "sticker/great-masters/impression-sunrise-painted",
+    "sticker/great-masters/birch-forest-painted"
    ]
   },
-  "sticker-set/pets-ko": {
+  "sticker-set/art-ko": {
    "type": "sticker",
-   "title": "The pet set, 3 stickers",
+   "title": "The great art pack, 12 stickers",
    "theme": "sets",
    "lang": "ko",
-   "base": "pets",
-   "price": 9,
+   "base": "art",
+   "price": 18,
    "set": [
-    "sticker/furry-friends/dog-mom-classic-ko",
-    "sticker/furry-friends/cat-mom-classic-ko",
-    "sticker/furry-friends/walk-time-painted"
+    "sticker/great-masters/the-starry-night-painted",
+    "sticker/great-masters/the-great-wave-painted",
+    "sticker/great-masters/almond-blossom-painted",
+    "sticker/great-masters/water-lilies-painted",
+    "sticker/great-masters/sunflowers-painted",
+    "sticker/great-masters/red-fuji-painted",
+    "sticker/great-masters/cafe-terrace-at-night-painted",
+    "sticker/great-masters/strawberry-thief-painted",
+    "sticker/great-masters/the-goldfinch-painted",
+    "sticker/great-masters/irises-painted",
+    "sticker/great-masters/impression-sunrise-painted",
+    "sticker/great-masters/birch-forest-painted"
    ]
   },
-  "sticker-set/pets-ru": {
+  "sticker-set/art-ru": {
    "type": "sticker",
-   "title": "The pet set, 3 stickers",
+   "title": "The great art pack, 12 stickers",
    "theme": "sets",
    "lang": "ru",
-   "base": "pets",
-   "price": 9,
+   "base": "art",
+   "price": 18,
    "set": [
-    "sticker/furry-friends/dog-mom-classic-ru",
-    "sticker/furry-friends/cat-mom-classic-ru",
-    "sticker/furry-friends/walk-time-painted"
+    "sticker/great-masters/the-starry-night-painted",
+    "sticker/great-masters/the-great-wave-painted",
+    "sticker/great-masters/almond-blossom-painted",
+    "sticker/great-masters/water-lilies-painted",
+    "sticker/great-masters/sunflowers-painted",
+    "sticker/great-masters/red-fuji-painted",
+    "sticker/great-masters/cafe-terrace-at-night-painted",
+    "sticker/great-masters/strawberry-thief-painted",
+    "sticker/great-masters/the-goldfinch-painted",
+    "sticker/great-masters/irises-painted",
+    "sticker/great-masters/impression-sunrise-painted",
+    "sticker/great-masters/birch-forest-painted"
    ]
   },
-  "sticker-set/pets-ar": {
+  "sticker-set/art-ar": {
    "type": "sticker",
-   "title": "The pet set, 3 stickers",
+   "title": "The great art pack, 12 stickers",
    "theme": "sets",
    "lang": "ar",
-   "base": "pets",
-   "price": 9,
+   "base": "art",
+   "price": 18,
    "set": [
-    "sticker/furry-friends/dog-mom-classic-ar",
-    "sticker/furry-friends/cat-mom-classic-ar",
-    "sticker/furry-friends/walk-time-painted"
+    "sticker/great-masters/the-starry-night-painted",
+    "sticker/great-masters/the-great-wave-painted",
+    "sticker/great-masters/almond-blossom-painted",
+    "sticker/great-masters/water-lilies-painted",
+    "sticker/great-masters/sunflowers-painted",
+    "sticker/great-masters/red-fuji-painted",
+    "sticker/great-masters/cafe-terrace-at-night-painted",
+    "sticker/great-masters/strawberry-thief-painted",
+    "sticker/great-masters/the-goldfinch-painted",
+    "sticker/great-masters/irises-painted",
+    "sticker/great-masters/impression-sunrise-painted",
+    "sticker/great-masters/birch-forest-painted"
    ]
   },
-  "sticker-set/stars": {
+  "sticker-set/words": {
    "type": "sticker",
-   "title": "The night sky set, 3 stickers",
+   "title": "The kind words pack, 12 stickers",
    "theme": "sets",
    "lang": "en",
-   "base": "stars",
-   "price": 9,
+   "base": "words",
+   "price": 18,
    "set": [
-    "sticker/night-sky/to-the-moon-and-back",
-    "sticker/night-sky/leo",
-    "sticker/night-sky/pisces"
+    "sticker/wise-words/grow-at-your-own-pace-painted",
+    "sticker/wise-words/choose-joy-painted",
+    "sticker/wise-words/bloom-where-you-are-painted",
+    "sticker/wise-words/stay-curious-painted",
+    "sticker/wise-words/find-the-good-painted",
+    "sticker/wise-words/you-are-enough-painted",
+    "sticker/wise-words/be-a-little-kinder-painted",
+    "sticker/wise-words/joy-lives-here-painted",
+    "sticker/wise-words/take-a-breath-painted",
+    "sticker/wise-words/keep-going-painted",
+    "sticker/wise-words/one-day-at-a-time-painted",
+    "sticker/wise-words/start-where-you-are-painted"
    ]
   },
-  "sticker-set/stars-pt": {
+  "sticker-set/words-pt": {
    "type": "sticker",
-   "title": "The night sky set, 3 stickers",
+   "title": "The kind words pack, 12 stickers",
    "theme": "sets",
    "lang": "pt",
-   "base": "stars",
-   "price": 9,
+   "base": "words",
+   "price": 18,
    "set": [
-    "sticker/night-sky/to-the-moon-and-back-pt",
-    "sticker/night-sky/leo-pt",
-    "sticker/night-sky/pisces-pt"
+    "sticker/wise-words/grow-at-your-own-pace-painted-pt",
+    "sticker/wise-words/choose-joy-painted-pt",
+    "sticker/wise-words/bloom-where-you-are-painted-pt",
+    "sticker/wise-words/stay-curious-painted-pt",
+    "sticker/wise-words/find-the-good-painted-pt",
+    "sticker/wise-words/you-are-enough-painted-pt",
+    "sticker/wise-words/be-a-little-kinder-painted-pt",
+    "sticker/wise-words/joy-lives-here-painted-pt",
+    "sticker/wise-words/take-a-breath-painted-pt",
+    "sticker/wise-words/keep-going-painted-pt",
+    "sticker/wise-words/one-day-at-a-time-painted-pt",
+    "sticker/wise-words/start-where-you-are-painted-pt"
    ]
   },
-  "sticker-set/stars-es": {
+  "sticker-set/words-es": {
    "type": "sticker",
-   "title": "The night sky set, 3 stickers",
+   "title": "The kind words pack, 12 stickers",
    "theme": "sets",
    "lang": "es",
-   "base": "stars",
-   "price": 9,
+   "base": "words",
+   "price": 18,
    "set": [
-    "sticker/night-sky/to-the-moon-and-back-es",
-    "sticker/night-sky/leo-es",
-    "sticker/night-sky/pisces-es"
+    "sticker/wise-words/grow-at-your-own-pace-painted-es",
+    "sticker/wise-words/choose-joy-painted-es",
+    "sticker/wise-words/bloom-where-you-are-painted-es",
+    "sticker/wise-words/stay-curious-painted-es",
+    "sticker/wise-words/find-the-good-painted-es",
+    "sticker/wise-words/you-are-enough-painted-es",
+    "sticker/wise-words/be-a-little-kinder-painted-es",
+    "sticker/wise-words/joy-lives-here-painted-es",
+    "sticker/wise-words/take-a-breath-painted-es",
+    "sticker/wise-words/keep-going-painted-es",
+    "sticker/wise-words/one-day-at-a-time-painted-es",
+    "sticker/wise-words/start-where-you-are-painted-es"
    ]
   },
-  "sticker-set/stars-fr": {
+  "sticker-set/words-fr": {
    "type": "sticker",
-   "title": "The night sky set, 3 stickers",
+   "title": "The kind words pack, 12 stickers",
    "theme": "sets",
    "lang": "fr",
-   "base": "stars",
-   "price": 9,
+   "base": "words",
+   "price": 18,
    "set": [
-    "sticker/night-sky/to-the-moon-and-back-fr",
-    "sticker/night-sky/leo-fr",
-    "sticker/night-sky/pisces-fr"
+    "sticker/wise-words/grow-at-your-own-pace-painted-fr",
+    "sticker/wise-words/choose-joy-painted-fr",
+    "sticker/wise-words/bloom-where-you-are-painted-fr",
+    "sticker/wise-words/stay-curious-painted-fr",
+    "sticker/wise-words/find-the-good-painted-fr",
+    "sticker/wise-words/you-are-enough-painted-fr",
+    "sticker/wise-words/be-a-little-kinder-painted-fr",
+    "sticker/wise-words/joy-lives-here-painted-fr",
+    "sticker/wise-words/take-a-breath-painted-fr",
+    "sticker/wise-words/keep-going-painted-fr",
+    "sticker/wise-words/one-day-at-a-time-painted-fr",
+    "sticker/wise-words/start-where-you-are-painted-fr"
    ]
   },
-  "sticker-set/stars-fil": {
+  "sticker-set/words-fil": {
    "type": "sticker",
-   "title": "The night sky set, 3 stickers",
+   "title": "The kind words pack, 12 stickers",
    "theme": "sets",
    "lang": "fil",
-   "base": "stars",
-   "price": 9,
+   "base": "words",
+   "price": 18,
    "set": [
-    "sticker/night-sky/to-the-moon-and-back-fil",
-    "sticker/night-sky/leo-fil",
-    "sticker/night-sky/pisces-fil"
+    "sticker/wise-words/grow-at-your-own-pace-painted-fil",
+    "sticker/wise-words/choose-joy-painted-fil",
+    "sticker/wise-words/bloom-where-you-are-painted-fil",
+    "sticker/wise-words/stay-curious-painted-fil",
+    "sticker/wise-words/find-the-good-painted-fil",
+    "sticker/wise-words/you-are-enough-painted-fil",
+    "sticker/wise-words/be-a-little-kinder-painted-fil",
+    "sticker/wise-words/joy-lives-here-painted-fil",
+    "sticker/wise-words/take-a-breath-painted-fil",
+    "sticker/wise-words/keep-going-painted-fil",
+    "sticker/wise-words/one-day-at-a-time-painted-fil",
+    "sticker/wise-words/start-where-you-are-painted-fil"
    ]
   },
-  "sticker-set/stars-vi": {
+  "sticker-set/words-vi": {
    "type": "sticker",
-   "title": "The night sky set, 3 stickers",
+   "title": "The kind words pack, 12 stickers",
    "theme": "sets",
    "lang": "vi",
-   "base": "stars",
-   "price": 9,
+   "base": "words",
+   "price": 18,
    "set": [
-    "sticker/night-sky/to-the-moon-and-back-vi",
-    "sticker/night-sky/leo-vi",
-    "sticker/night-sky/pisces-vi"
+    "sticker/wise-words/grow-at-your-own-pace-painted-vi",
+    "sticker/wise-words/choose-joy-painted-vi",
+    "sticker/wise-words/bloom-where-you-are-painted-vi",
+    "sticker/wise-words/stay-curious-painted-vi",
+    "sticker/wise-words/find-the-good-painted-vi",
+    "sticker/wise-words/you-are-enough-painted-vi",
+    "sticker/wise-words/be-a-little-kinder-painted-vi",
+    "sticker/wise-words/joy-lives-here-painted-vi",
+    "sticker/wise-words/take-a-breath-painted-vi",
+    "sticker/wise-words/keep-going-painted-vi",
+    "sticker/wise-words/one-day-at-a-time-painted-vi",
+    "sticker/wise-words/start-where-you-are-painted-vi"
    ]
   },
-  "sticker-set/stars-zh": {
+  "sticker-set/words-zh": {
    "type": "sticker",
-   "title": "The night sky set, 3 stickers",
+   "title": "The kind words pack, 12 stickers",
    "theme": "sets",
    "lang": "zh",
-   "base": "stars",
-   "price": 9,
+   "base": "words",
+   "price": 18,
    "set": [
-    "sticker/night-sky/to-the-moon-and-back-zh",
-    "sticker/night-sky/leo-zh",
-    "sticker/night-sky/pisces-zh"
+    "sticker/wise-words/grow-at-your-own-pace-painted-zh",
+    "sticker/wise-words/choose-joy-painted-zh",
+    "sticker/wise-words/bloom-where-you-are-painted-zh",
+    "sticker/wise-words/stay-curious-painted-zh",
+    "sticker/wise-words/find-the-good-painted",
+    "sticker/wise-words/you-are-enough-painted-zh",
+    "sticker/wise-words/be-a-little-kinder-painted-zh",
+    "sticker/wise-words/joy-lives-here-painted",
+    "sticker/wise-words/take-a-breath-painted-zh",
+    "sticker/wise-words/keep-going-painted-zh",
+    "sticker/wise-words/one-day-at-a-time-painted-zh",
+    "sticker/wise-words/start-where-you-are-painted-zh"
    ]
   },
-  "sticker-set/stars-ko": {
+  "sticker-set/words-ko": {
    "type": "sticker",
-   "title": "The night sky set, 3 stickers",
+   "title": "The kind words pack, 12 stickers",
    "theme": "sets",
    "lang": "ko",
-   "base": "stars",
-   "price": 9,
+   "base": "words",
+   "price": 18,
    "set": [
-    "sticker/night-sky/to-the-moon-and-back-ko",
-    "sticker/night-sky/leo-ko",
-    "sticker/night-sky/pisces-ko"
+    "sticker/wise-words/grow-at-your-own-pace-painted",
+    "sticker/wise-words/choose-joy-painted",
+    "sticker/wise-words/bloom-where-you-are-painted",
+    "sticker/wise-words/stay-curious-painted",
+    "sticker/wise-words/find-the-good-painted",
+    "sticker/wise-words/you-are-enough-painted",
+    "sticker/wise-words/be-a-little-kinder-painted",
+    "sticker/wise-words/joy-lives-here-painted",
+    "sticker/wise-words/take-a-breath-painted",
+    "sticker/wise-words/keep-going-painted",
+    "sticker/wise-words/one-day-at-a-time-painted",
+    "sticker/wise-words/start-where-you-are-painted"
    ]
   },
-  "sticker-set/stars-ru": {
+  "sticker-set/words-ru": {
    "type": "sticker",
-   "title": "The night sky set, 3 stickers",
+   "title": "The kind words pack, 12 stickers",
    "theme": "sets",
    "lang": "ru",
-   "base": "stars",
-   "price": 9,
+   "base": "words",
+   "price": 18,
    "set": [
-    "sticker/night-sky/to-the-moon-and-back-ru",
-    "sticker/night-sky/leo-ru",
-    "sticker/night-sky/pisces-ru"
+    "sticker/wise-words/grow-at-your-own-pace-painted",
+    "sticker/wise-words/choose-joy-painted",
+    "sticker/wise-words/bloom-where-you-are-painted",
+    "sticker/wise-words/stay-curious-painted",
+    "sticker/wise-words/find-the-good-painted",
+    "sticker/wise-words/you-are-enough-painted",
+    "sticker/wise-words/be-a-little-kinder-painted",
+    "sticker/wise-words/joy-lives-here-painted",
+    "sticker/wise-words/take-a-breath-painted",
+    "sticker/wise-words/keep-going-painted",
+    "sticker/wise-words/one-day-at-a-time-painted",
+    "sticker/wise-words/start-where-you-are-painted"
    ]
   },
-  "sticker-set/stars-ar": {
+  "sticker-set/words-ar": {
    "type": "sticker",
-   "title": "The night sky set, 3 stickers",
+   "title": "The kind words pack, 12 stickers",
    "theme": "sets",
    "lang": "ar",
-   "base": "stars",
-   "price": 9,
+   "base": "words",
+   "price": 18,
    "set": [
-    "sticker/night-sky/to-the-moon-and-back-ar",
-    "sticker/night-sky/leo-ar",
-    "sticker/night-sky/pisces-ar"
+    "sticker/wise-words/grow-at-your-own-pace-painted",
+    "sticker/wise-words/choose-joy-painted",
+    "sticker/wise-words/bloom-where-you-are-painted",
+    "sticker/wise-words/stay-curious-painted",
+    "sticker/wise-words/find-the-good-painted",
+    "sticker/wise-words/you-are-enough-painted",
+    "sticker/wise-words/be-a-little-kinder-painted",
+    "sticker/wise-words/joy-lives-here-painted",
+    "sticker/wise-words/take-a-breath-painted",
+    "sticker/wise-words/keep-going-painted",
+    "sticker/wise-words/one-day-at-a-time-painted",
+    "sticker/wise-words/start-where-you-are-painted"
+   ]
+  },
+  "sticker-set/food": {
+   "type": "sticker",
+   "title": "The American food pack, 12 stickers",
+   "theme": "sets",
+   "lang": "en",
+   "base": "food",
+   "price": 18,
+   "set": [
+    "sticker/american-flavors/apple-pie-painted",
+    "sticker/american-flavors/mac-and-cheese-painted",
+    "sticker/american-flavors/lobster-roll-painted",
+    "sticker/american-flavors/cheeseburger-painted",
+    "sticker/american-flavors/hot-dog-painted",
+    "sticker/american-flavors/deep-dish-pizza-painted",
+    "sticker/american-flavors/pancakes-painted",
+    "sticker/american-flavors/key-lime-pie-painted",
+    "sticker/american-flavors/smores-painted",
+    "sticker/american-flavors/chocolate-chip-cookies-painted",
+    "sticker/american-flavors/lemonade-painted",
+    "sticker/american-flavors/sweet-tea-painted"
+   ]
+  },
+  "sticker-set/food-pt": {
+   "type": "sticker",
+   "title": "The American food pack, 12 stickers",
+   "theme": "sets",
+   "lang": "pt",
+   "base": "food",
+   "price": 18,
+   "set": [
+    "sticker/american-flavors/apple-pie-painted",
+    "sticker/american-flavors/mac-and-cheese-painted",
+    "sticker/american-flavors/lobster-roll-painted",
+    "sticker/american-flavors/cheeseburger-painted",
+    "sticker/american-flavors/hot-dog-painted",
+    "sticker/american-flavors/deep-dish-pizza-painted",
+    "sticker/american-flavors/pancakes-painted",
+    "sticker/american-flavors/key-lime-pie-painted",
+    "sticker/american-flavors/smores-painted",
+    "sticker/american-flavors/chocolate-chip-cookies-painted",
+    "sticker/american-flavors/lemonade-painted",
+    "sticker/american-flavors/sweet-tea-painted"
+   ]
+  },
+  "sticker-set/food-es": {
+   "type": "sticker",
+   "title": "The American food pack, 12 stickers",
+   "theme": "sets",
+   "lang": "es",
+   "base": "food",
+   "price": 18,
+   "set": [
+    "sticker/american-flavors/apple-pie-painted",
+    "sticker/american-flavors/mac-and-cheese-painted",
+    "sticker/american-flavors/lobster-roll-painted",
+    "sticker/american-flavors/cheeseburger-painted",
+    "sticker/american-flavors/hot-dog-painted",
+    "sticker/american-flavors/deep-dish-pizza-painted",
+    "sticker/american-flavors/pancakes-painted",
+    "sticker/american-flavors/key-lime-pie-painted",
+    "sticker/american-flavors/smores-painted",
+    "sticker/american-flavors/chocolate-chip-cookies-painted",
+    "sticker/american-flavors/lemonade-painted",
+    "sticker/american-flavors/sweet-tea-painted"
+   ]
+  },
+  "sticker-set/food-fr": {
+   "type": "sticker",
+   "title": "The American food pack, 12 stickers",
+   "theme": "sets",
+   "lang": "fr",
+   "base": "food",
+   "price": 18,
+   "set": [
+    "sticker/american-flavors/apple-pie-painted",
+    "sticker/american-flavors/mac-and-cheese-painted",
+    "sticker/american-flavors/lobster-roll-painted",
+    "sticker/american-flavors/cheeseburger-painted",
+    "sticker/american-flavors/hot-dog-painted",
+    "sticker/american-flavors/deep-dish-pizza-painted",
+    "sticker/american-flavors/pancakes-painted",
+    "sticker/american-flavors/key-lime-pie-painted",
+    "sticker/american-flavors/smores-painted",
+    "sticker/american-flavors/chocolate-chip-cookies-painted",
+    "sticker/american-flavors/lemonade-painted",
+    "sticker/american-flavors/sweet-tea-painted"
+   ]
+  },
+  "sticker-set/food-fil": {
+   "type": "sticker",
+   "title": "The American food pack, 12 stickers",
+   "theme": "sets",
+   "lang": "fil",
+   "base": "food",
+   "price": 18,
+   "set": [
+    "sticker/american-flavors/apple-pie-painted",
+    "sticker/american-flavors/mac-and-cheese-painted",
+    "sticker/american-flavors/lobster-roll-painted",
+    "sticker/american-flavors/cheeseburger-painted",
+    "sticker/american-flavors/hot-dog-painted",
+    "sticker/american-flavors/deep-dish-pizza-painted",
+    "sticker/american-flavors/pancakes-painted",
+    "sticker/american-flavors/key-lime-pie-painted",
+    "sticker/american-flavors/smores-painted",
+    "sticker/american-flavors/chocolate-chip-cookies-painted",
+    "sticker/american-flavors/lemonade-painted",
+    "sticker/american-flavors/sweet-tea-painted"
+   ]
+  },
+  "sticker-set/food-vi": {
+   "type": "sticker",
+   "title": "The American food pack, 12 stickers",
+   "theme": "sets",
+   "lang": "vi",
+   "base": "food",
+   "price": 18,
+   "set": [
+    "sticker/american-flavors/apple-pie-painted",
+    "sticker/american-flavors/mac-and-cheese-painted",
+    "sticker/american-flavors/lobster-roll-painted",
+    "sticker/american-flavors/cheeseburger-painted",
+    "sticker/american-flavors/hot-dog-painted",
+    "sticker/american-flavors/deep-dish-pizza-painted",
+    "sticker/american-flavors/pancakes-painted",
+    "sticker/american-flavors/key-lime-pie-painted",
+    "sticker/american-flavors/smores-painted",
+    "sticker/american-flavors/chocolate-chip-cookies-painted",
+    "sticker/american-flavors/lemonade-painted",
+    "sticker/american-flavors/sweet-tea-painted"
+   ]
+  },
+  "sticker-set/food-zh": {
+   "type": "sticker",
+   "title": "The American food pack, 12 stickers",
+   "theme": "sets",
+   "lang": "zh",
+   "base": "food",
+   "price": 18,
+   "set": [
+    "sticker/american-flavors/apple-pie-painted",
+    "sticker/american-flavors/mac-and-cheese-painted",
+    "sticker/american-flavors/lobster-roll-painted",
+    "sticker/american-flavors/cheeseburger-painted",
+    "sticker/american-flavors/hot-dog-painted",
+    "sticker/american-flavors/deep-dish-pizza-painted",
+    "sticker/american-flavors/pancakes-painted",
+    "sticker/american-flavors/key-lime-pie-painted",
+    "sticker/american-flavors/smores-painted",
+    "sticker/american-flavors/chocolate-chip-cookies-painted",
+    "sticker/american-flavors/lemonade-painted",
+    "sticker/american-flavors/sweet-tea-painted"
+   ]
+  },
+  "sticker-set/food-ko": {
+   "type": "sticker",
+   "title": "The American food pack, 12 stickers",
+   "theme": "sets",
+   "lang": "ko",
+   "base": "food",
+   "price": 18,
+   "set": [
+    "sticker/american-flavors/apple-pie-painted",
+    "sticker/american-flavors/mac-and-cheese-painted",
+    "sticker/american-flavors/lobster-roll-painted",
+    "sticker/american-flavors/cheeseburger-painted",
+    "sticker/american-flavors/hot-dog-painted",
+    "sticker/american-flavors/deep-dish-pizza-painted",
+    "sticker/american-flavors/pancakes-painted",
+    "sticker/american-flavors/key-lime-pie-painted",
+    "sticker/american-flavors/smores-painted",
+    "sticker/american-flavors/chocolate-chip-cookies-painted",
+    "sticker/american-flavors/lemonade-painted",
+    "sticker/american-flavors/sweet-tea-painted"
+   ]
+  },
+  "sticker-set/food-ru": {
+   "type": "sticker",
+   "title": "The American food pack, 12 stickers",
+   "theme": "sets",
+   "lang": "ru",
+   "base": "food",
+   "price": 18,
+   "set": [
+    "sticker/american-flavors/apple-pie-painted",
+    "sticker/american-flavors/mac-and-cheese-painted",
+    "sticker/american-flavors/lobster-roll-painted",
+    "sticker/american-flavors/cheeseburger-painted",
+    "sticker/american-flavors/hot-dog-painted",
+    "sticker/american-flavors/deep-dish-pizza-painted",
+    "sticker/american-flavors/pancakes-painted",
+    "sticker/american-flavors/key-lime-pie-painted",
+    "sticker/american-flavors/smores-painted",
+    "sticker/american-flavors/chocolate-chip-cookies-painted",
+    "sticker/american-flavors/lemonade-painted",
+    "sticker/american-flavors/sweet-tea-painted"
+   ]
+  },
+  "sticker-set/food-ar": {
+   "type": "sticker",
+   "title": "The American food pack, 12 stickers",
+   "theme": "sets",
+   "lang": "ar",
+   "base": "food",
+   "price": 18,
+   "set": [
+    "sticker/american-flavors/apple-pie-painted",
+    "sticker/american-flavors/mac-and-cheese-painted",
+    "sticker/american-flavors/lobster-roll-painted",
+    "sticker/american-flavors/cheeseburger-painted",
+    "sticker/american-flavors/hot-dog-painted",
+    "sticker/american-flavors/deep-dish-pizza-painted",
+    "sticker/american-flavors/pancakes-painted",
+    "sticker/american-flavors/key-lime-pie-painted",
+    "sticker/american-flavors/smores-painted",
+    "sticker/american-flavors/chocolate-chip-cookies-painted",
+    "sticker/american-flavors/lemonade-painted",
+    "sticker/american-flavors/sweet-tea-painted"
    ]
   },
   "sticker-set/classics": {
    "type": "sticker",
-   "title": "The art set, 3 stickers",
+   "title": "The storybook pack, 12 stickers",
    "theme": "sets",
    "lang": "en",
    "base": "classics",
-   "price": 9,
+   "price": 18,
    "set": [
-    "sticker/great-masters/the-great-wave-painted",
-    "sticker/great-masters/the-starry-night-painted",
-    "sticker/great-masters/almond-blossom-painted"
+    "sticker/storybook-classics/alice-in-wonderland-painted",
+    "sticker/storybook-classics/the-secret-garden-painted",
+    "sticker/storybook-classics/treasure-island-painted",
+    "sticker/storybook-classics/peter-pan-painted",
+    "sticker/storybook-classics/little-women-painted",
+    "sticker/storybook-classics/pride-and-prejudice-painted",
+    "sticker/storybook-classics/anne-of-green-gables-painted",
+    "sticker/storybook-classics/sherlock-holmes-painted",
+    "sticker/storybook-classics/the-jungle-book-painted",
+    "sticker/storybook-classics/the-wind-in-the-willows-painted",
+    "sticker/storybook-classics/frankenstein-painted",
+    "sticker/storybook-classics/don-quixote-painted"
    ]
   },
   "sticker-set/classics-pt": {
    "type": "sticker",
-   "title": "The art set, 3 stickers",
+   "title": "The storybook pack, 12 stickers",
    "theme": "sets",
    "lang": "pt",
    "base": "classics",
-   "price": 9,
+   "price": 18,
    "set": [
-    "sticker/great-masters/the-great-wave-painted",
-    "sticker/great-masters/the-starry-night-painted",
-    "sticker/great-masters/almond-blossom-painted"
+    "sticker/storybook-classics/alice-in-wonderland-painted",
+    "sticker/storybook-classics/the-secret-garden-painted",
+    "sticker/storybook-classics/treasure-island-painted",
+    "sticker/storybook-classics/peter-pan-painted",
+    "sticker/storybook-classics/little-women-painted",
+    "sticker/storybook-classics/pride-and-prejudice-painted",
+    "sticker/storybook-classics/anne-of-green-gables-painted",
+    "sticker/storybook-classics/sherlock-holmes-painted",
+    "sticker/storybook-classics/the-jungle-book-painted",
+    "sticker/storybook-classics/the-wind-in-the-willows-painted",
+    "sticker/storybook-classics/frankenstein-painted",
+    "sticker/storybook-classics/don-quixote-painted"
    ]
   },
   "sticker-set/classics-es": {
    "type": "sticker",
-   "title": "The art set, 3 stickers",
+   "title": "The storybook pack, 12 stickers",
    "theme": "sets",
    "lang": "es",
    "base": "classics",
-   "price": 9,
+   "price": 18,
    "set": [
-    "sticker/great-masters/the-great-wave-painted",
-    "sticker/great-masters/the-starry-night-painted",
-    "sticker/great-masters/almond-blossom-painted"
+    "sticker/storybook-classics/alice-in-wonderland-painted",
+    "sticker/storybook-classics/the-secret-garden-painted",
+    "sticker/storybook-classics/treasure-island-painted",
+    "sticker/storybook-classics/peter-pan-painted",
+    "sticker/storybook-classics/little-women-painted",
+    "sticker/storybook-classics/pride-and-prejudice-painted",
+    "sticker/storybook-classics/anne-of-green-gables-painted",
+    "sticker/storybook-classics/sherlock-holmes-painted",
+    "sticker/storybook-classics/the-jungle-book-painted",
+    "sticker/storybook-classics/the-wind-in-the-willows-painted",
+    "sticker/storybook-classics/frankenstein-painted",
+    "sticker/storybook-classics/don-quixote-painted"
    ]
   },
   "sticker-set/classics-fr": {
    "type": "sticker",
-   "title": "The art set, 3 stickers",
+   "title": "The storybook pack, 12 stickers",
    "theme": "sets",
    "lang": "fr",
    "base": "classics",
-   "price": 9,
+   "price": 18,
    "set": [
-    "sticker/great-masters/the-great-wave-painted",
-    "sticker/great-masters/the-starry-night-painted",
-    "sticker/great-masters/almond-blossom-painted"
+    "sticker/storybook-classics/alice-in-wonderland-painted",
+    "sticker/storybook-classics/the-secret-garden-painted",
+    "sticker/storybook-classics/treasure-island-painted",
+    "sticker/storybook-classics/peter-pan-painted",
+    "sticker/storybook-classics/little-women-painted",
+    "sticker/storybook-classics/pride-and-prejudice-painted",
+    "sticker/storybook-classics/anne-of-green-gables-painted",
+    "sticker/storybook-classics/sherlock-holmes-painted",
+    "sticker/storybook-classics/the-jungle-book-painted",
+    "sticker/storybook-classics/the-wind-in-the-willows-painted",
+    "sticker/storybook-classics/frankenstein-painted",
+    "sticker/storybook-classics/don-quixote-painted"
    ]
   },
   "sticker-set/classics-fil": {
    "type": "sticker",
-   "title": "The art set, 3 stickers",
+   "title": "The storybook pack, 12 stickers",
    "theme": "sets",
    "lang": "fil",
    "base": "classics",
-   "price": 9,
+   "price": 18,
    "set": [
-    "sticker/great-masters/the-great-wave-painted",
-    "sticker/great-masters/the-starry-night-painted",
-    "sticker/great-masters/almond-blossom-painted"
+    "sticker/storybook-classics/alice-in-wonderland-painted",
+    "sticker/storybook-classics/the-secret-garden-painted",
+    "sticker/storybook-classics/treasure-island-painted",
+    "sticker/storybook-classics/peter-pan-painted",
+    "sticker/storybook-classics/little-women-painted",
+    "sticker/storybook-classics/pride-and-prejudice-painted",
+    "sticker/storybook-classics/anne-of-green-gables-painted",
+    "sticker/storybook-classics/sherlock-holmes-painted",
+    "sticker/storybook-classics/the-jungle-book-painted",
+    "sticker/storybook-classics/the-wind-in-the-willows-painted",
+    "sticker/storybook-classics/frankenstein-painted",
+    "sticker/storybook-classics/don-quixote-painted"
    ]
   },
   "sticker-set/classics-vi": {
    "type": "sticker",
-   "title": "The art set, 3 stickers",
+   "title": "The storybook pack, 12 stickers",
    "theme": "sets",
    "lang": "vi",
    "base": "classics",
-   "price": 9,
+   "price": 18,
    "set": [
-    "sticker/great-masters/the-great-wave-painted",
-    "sticker/great-masters/the-starry-night-painted",
-    "sticker/great-masters/almond-blossom-painted"
+    "sticker/storybook-classics/alice-in-wonderland-painted",
+    "sticker/storybook-classics/the-secret-garden-painted",
+    "sticker/storybook-classics/treasure-island-painted",
+    "sticker/storybook-classics/peter-pan-painted",
+    "sticker/storybook-classics/little-women-painted",
+    "sticker/storybook-classics/pride-and-prejudice-painted",
+    "sticker/storybook-classics/anne-of-green-gables-painted",
+    "sticker/storybook-classics/sherlock-holmes-painted",
+    "sticker/storybook-classics/the-jungle-book-painted",
+    "sticker/storybook-classics/the-wind-in-the-willows-painted",
+    "sticker/storybook-classics/frankenstein-painted",
+    "sticker/storybook-classics/don-quixote-painted"
    ]
   },
   "sticker-set/classics-zh": {
    "type": "sticker",
-   "title": "The art set, 3 stickers",
+   "title": "The storybook pack, 12 stickers",
    "theme": "sets",
    "lang": "zh",
    "base": "classics",
-   "price": 9,
+   "price": 18,
    "set": [
-    "sticker/great-masters/the-great-wave-painted",
-    "sticker/great-masters/the-starry-night-painted",
-    "sticker/great-masters/almond-blossom-painted"
+    "sticker/storybook-classics/alice-in-wonderland-painted",
+    "sticker/storybook-classics/the-secret-garden-painted",
+    "sticker/storybook-classics/treasure-island-painted",
+    "sticker/storybook-classics/peter-pan-painted",
+    "sticker/storybook-classics/little-women-painted",
+    "sticker/storybook-classics/pride-and-prejudice-painted",
+    "sticker/storybook-classics/anne-of-green-gables-painted",
+    "sticker/storybook-classics/sherlock-holmes-painted",
+    "sticker/storybook-classics/the-jungle-book-painted",
+    "sticker/storybook-classics/the-wind-in-the-willows-painted",
+    "sticker/storybook-classics/frankenstein-painted",
+    "sticker/storybook-classics/don-quixote-painted"
    ]
   },
   "sticker-set/classics-ko": {
    "type": "sticker",
-   "title": "The art set, 3 stickers",
+   "title": "The storybook pack, 12 stickers",
    "theme": "sets",
    "lang": "ko",
    "base": "classics",
-   "price": 9,
+   "price": 18,
    "set": [
-    "sticker/great-masters/the-great-wave-painted",
-    "sticker/great-masters/the-starry-night-painted",
-    "sticker/great-masters/almond-blossom-painted"
+    "sticker/storybook-classics/alice-in-wonderland-painted",
+    "sticker/storybook-classics/the-secret-garden-painted",
+    "sticker/storybook-classics/treasure-island-painted",
+    "sticker/storybook-classics/peter-pan-painted",
+    "sticker/storybook-classics/little-women-painted",
+    "sticker/storybook-classics/pride-and-prejudice-painted",
+    "sticker/storybook-classics/anne-of-green-gables-painted",
+    "sticker/storybook-classics/sherlock-holmes-painted",
+    "sticker/storybook-classics/the-jungle-book-painted",
+    "sticker/storybook-classics/the-wind-in-the-willows-painted",
+    "sticker/storybook-classics/frankenstein-painted",
+    "sticker/storybook-classics/don-quixote-painted"
    ]
   },
   "sticker-set/classics-ru": {
    "type": "sticker",
-   "title": "The art set, 3 stickers",
+   "title": "The storybook pack, 12 stickers",
    "theme": "sets",
    "lang": "ru",
    "base": "classics",
-   "price": 9,
+   "price": 18,
    "set": [
-    "sticker/great-masters/the-great-wave-painted",
-    "sticker/great-masters/the-starry-night-painted",
-    "sticker/great-masters/almond-blossom-painted"
+    "sticker/storybook-classics/alice-in-wonderland-painted",
+    "sticker/storybook-classics/the-secret-garden-painted",
+    "sticker/storybook-classics/treasure-island-painted",
+    "sticker/storybook-classics/peter-pan-painted",
+    "sticker/storybook-classics/little-women-painted",
+    "sticker/storybook-classics/pride-and-prejudice-painted",
+    "sticker/storybook-classics/anne-of-green-gables-painted",
+    "sticker/storybook-classics/sherlock-holmes-painted",
+    "sticker/storybook-classics/the-jungle-book-painted",
+    "sticker/storybook-classics/the-wind-in-the-willows-painted",
+    "sticker/storybook-classics/frankenstein-painted",
+    "sticker/storybook-classics/don-quixote-painted"
    ]
   },
   "sticker-set/classics-ar": {
    "type": "sticker",
-   "title": "The art set, 3 stickers",
+   "title": "The storybook pack, 12 stickers",
    "theme": "sets",
    "lang": "ar",
    "base": "classics",
-   "price": 9,
+   "price": 18,
    "set": [
-    "sticker/great-masters/the-great-wave-painted",
-    "sticker/great-masters/the-starry-night-painted",
-    "sticker/great-masters/almond-blossom-painted"
+    "sticker/storybook-classics/alice-in-wonderland-painted",
+    "sticker/storybook-classics/the-secret-garden-painted",
+    "sticker/storybook-classics/treasure-island-painted",
+    "sticker/storybook-classics/peter-pan-painted",
+    "sticker/storybook-classics/little-women-painted",
+    "sticker/storybook-classics/pride-and-prejudice-painted",
+    "sticker/storybook-classics/anne-of-green-gables-painted",
+    "sticker/storybook-classics/sherlock-holmes-painted",
+    "sticker/storybook-classics/the-jungle-book-painted",
+    "sticker/storybook-classics/the-wind-in-the-willows-painted",
+    "sticker/storybook-classics/frankenstein-painted",
+    "sticker/storybook-classics/don-quixote-painted"
+   ]
+  },
+  "sticker-set/fairy-tales": {
+   "type": "sticker",
+   "title": "The fairy tale pack, 12 stickers",
+   "theme": "sets",
+   "lang": "en",
+   "base": "fairy-tales",
+   "price": 18,
+   "set": [
+    "sticker/fairy-tales/cinderella-painted",
+    "sticker/fairy-tales/sleeping-beauty-painted",
+    "sticker/fairy-tales/snow-white-painted",
+    "sticker/fairy-tales/rapunzel-painted",
+    "sticker/fairy-tales/the-little-mermaid-painted",
+    "sticker/fairy-tales/beauty-and-the-beast-painted",
+    "sticker/fairy-tales/little-red-riding-hood-painted",
+    "sticker/fairy-tales/thumbelina-painted",
+    "sticker/fairy-tales/puss-in-boots-painted",
+    "sticker/fairy-tales/the-snow-queen-painted",
+    "sticker/fairy-tales/the-frog-prince-painted",
+    "sticker/fairy-tales/jack-and-the-beanstalk-painted"
+   ]
+  },
+  "sticker-set/fairy-tales-pt": {
+   "type": "sticker",
+   "title": "The fairy tale pack, 12 stickers",
+   "theme": "sets",
+   "lang": "pt",
+   "base": "fairy-tales",
+   "price": 18,
+   "set": [
+    "sticker/fairy-tales/cinderella-painted",
+    "sticker/fairy-tales/sleeping-beauty-painted",
+    "sticker/fairy-tales/snow-white-painted",
+    "sticker/fairy-tales/rapunzel-painted",
+    "sticker/fairy-tales/the-little-mermaid-painted",
+    "sticker/fairy-tales/beauty-and-the-beast-painted",
+    "sticker/fairy-tales/little-red-riding-hood-painted",
+    "sticker/fairy-tales/thumbelina-painted",
+    "sticker/fairy-tales/puss-in-boots-painted",
+    "sticker/fairy-tales/the-snow-queen-painted",
+    "sticker/fairy-tales/the-frog-prince-painted",
+    "sticker/fairy-tales/jack-and-the-beanstalk-painted"
+   ]
+  },
+  "sticker-set/fairy-tales-es": {
+   "type": "sticker",
+   "title": "The fairy tale pack, 12 stickers",
+   "theme": "sets",
+   "lang": "es",
+   "base": "fairy-tales",
+   "price": 18,
+   "set": [
+    "sticker/fairy-tales/cinderella-painted",
+    "sticker/fairy-tales/sleeping-beauty-painted",
+    "sticker/fairy-tales/snow-white-painted",
+    "sticker/fairy-tales/rapunzel-painted",
+    "sticker/fairy-tales/the-little-mermaid-painted",
+    "sticker/fairy-tales/beauty-and-the-beast-painted",
+    "sticker/fairy-tales/little-red-riding-hood-painted",
+    "sticker/fairy-tales/thumbelina-painted",
+    "sticker/fairy-tales/puss-in-boots-painted",
+    "sticker/fairy-tales/the-snow-queen-painted",
+    "sticker/fairy-tales/the-frog-prince-painted",
+    "sticker/fairy-tales/jack-and-the-beanstalk-painted"
+   ]
+  },
+  "sticker-set/fairy-tales-fr": {
+   "type": "sticker",
+   "title": "The fairy tale pack, 12 stickers",
+   "theme": "sets",
+   "lang": "fr",
+   "base": "fairy-tales",
+   "price": 18,
+   "set": [
+    "sticker/fairy-tales/cinderella-painted",
+    "sticker/fairy-tales/sleeping-beauty-painted",
+    "sticker/fairy-tales/snow-white-painted",
+    "sticker/fairy-tales/rapunzel-painted",
+    "sticker/fairy-tales/the-little-mermaid-painted",
+    "sticker/fairy-tales/beauty-and-the-beast-painted",
+    "sticker/fairy-tales/little-red-riding-hood-painted",
+    "sticker/fairy-tales/thumbelina-painted",
+    "sticker/fairy-tales/puss-in-boots-painted",
+    "sticker/fairy-tales/the-snow-queen-painted",
+    "sticker/fairy-tales/the-frog-prince-painted",
+    "sticker/fairy-tales/jack-and-the-beanstalk-painted"
+   ]
+  },
+  "sticker-set/fairy-tales-fil": {
+   "type": "sticker",
+   "title": "The fairy tale pack, 12 stickers",
+   "theme": "sets",
+   "lang": "fil",
+   "base": "fairy-tales",
+   "price": 18,
+   "set": [
+    "sticker/fairy-tales/cinderella-painted",
+    "sticker/fairy-tales/sleeping-beauty-painted",
+    "sticker/fairy-tales/snow-white-painted",
+    "sticker/fairy-tales/rapunzel-painted",
+    "sticker/fairy-tales/the-little-mermaid-painted",
+    "sticker/fairy-tales/beauty-and-the-beast-painted",
+    "sticker/fairy-tales/little-red-riding-hood-painted",
+    "sticker/fairy-tales/thumbelina-painted",
+    "sticker/fairy-tales/puss-in-boots-painted",
+    "sticker/fairy-tales/the-snow-queen-painted",
+    "sticker/fairy-tales/the-frog-prince-painted",
+    "sticker/fairy-tales/jack-and-the-beanstalk-painted"
+   ]
+  },
+  "sticker-set/fairy-tales-vi": {
+   "type": "sticker",
+   "title": "The fairy tale pack, 12 stickers",
+   "theme": "sets",
+   "lang": "vi",
+   "base": "fairy-tales",
+   "price": 18,
+   "set": [
+    "sticker/fairy-tales/cinderella-painted",
+    "sticker/fairy-tales/sleeping-beauty-painted",
+    "sticker/fairy-tales/snow-white-painted",
+    "sticker/fairy-tales/rapunzel-painted",
+    "sticker/fairy-tales/the-little-mermaid-painted",
+    "sticker/fairy-tales/beauty-and-the-beast-painted",
+    "sticker/fairy-tales/little-red-riding-hood-painted",
+    "sticker/fairy-tales/thumbelina-painted",
+    "sticker/fairy-tales/puss-in-boots-painted",
+    "sticker/fairy-tales/the-snow-queen-painted",
+    "sticker/fairy-tales/the-frog-prince-painted",
+    "sticker/fairy-tales/jack-and-the-beanstalk-painted"
+   ]
+  },
+  "sticker-set/fairy-tales-zh": {
+   "type": "sticker",
+   "title": "The fairy tale pack, 12 stickers",
+   "theme": "sets",
+   "lang": "zh",
+   "base": "fairy-tales",
+   "price": 18,
+   "set": [
+    "sticker/fairy-tales/cinderella-painted",
+    "sticker/fairy-tales/sleeping-beauty-painted",
+    "sticker/fairy-tales/snow-white-painted",
+    "sticker/fairy-tales/rapunzel-painted",
+    "sticker/fairy-tales/the-little-mermaid-painted",
+    "sticker/fairy-tales/beauty-and-the-beast-painted",
+    "sticker/fairy-tales/little-red-riding-hood-painted",
+    "sticker/fairy-tales/thumbelina-painted",
+    "sticker/fairy-tales/puss-in-boots-painted",
+    "sticker/fairy-tales/the-snow-queen-painted",
+    "sticker/fairy-tales/the-frog-prince-painted",
+    "sticker/fairy-tales/jack-and-the-beanstalk-painted"
+   ]
+  },
+  "sticker-set/fairy-tales-ko": {
+   "type": "sticker",
+   "title": "The fairy tale pack, 12 stickers",
+   "theme": "sets",
+   "lang": "ko",
+   "base": "fairy-tales",
+   "price": 18,
+   "set": [
+    "sticker/fairy-tales/cinderella-painted",
+    "sticker/fairy-tales/sleeping-beauty-painted",
+    "sticker/fairy-tales/snow-white-painted",
+    "sticker/fairy-tales/rapunzel-painted",
+    "sticker/fairy-tales/the-little-mermaid-painted",
+    "sticker/fairy-tales/beauty-and-the-beast-painted",
+    "sticker/fairy-tales/little-red-riding-hood-painted",
+    "sticker/fairy-tales/thumbelina-painted",
+    "sticker/fairy-tales/puss-in-boots-painted",
+    "sticker/fairy-tales/the-snow-queen-painted",
+    "sticker/fairy-tales/the-frog-prince-painted",
+    "sticker/fairy-tales/jack-and-the-beanstalk-painted"
+   ]
+  },
+  "sticker-set/fairy-tales-ru": {
+   "type": "sticker",
+   "title": "The fairy tale pack, 12 stickers",
+   "theme": "sets",
+   "lang": "ru",
+   "base": "fairy-tales",
+   "price": 18,
+   "set": [
+    "sticker/fairy-tales/cinderella-painted",
+    "sticker/fairy-tales/sleeping-beauty-painted",
+    "sticker/fairy-tales/snow-white-painted",
+    "sticker/fairy-tales/rapunzel-painted",
+    "sticker/fairy-tales/the-little-mermaid-painted",
+    "sticker/fairy-tales/beauty-and-the-beast-painted",
+    "sticker/fairy-tales/little-red-riding-hood-painted",
+    "sticker/fairy-tales/thumbelina-painted",
+    "sticker/fairy-tales/puss-in-boots-painted",
+    "sticker/fairy-tales/the-snow-queen-painted",
+    "sticker/fairy-tales/the-frog-prince-painted",
+    "sticker/fairy-tales/jack-and-the-beanstalk-painted"
+   ]
+  },
+  "sticker-set/fairy-tales-ar": {
+   "type": "sticker",
+   "title": "The fairy tale pack, 12 stickers",
+   "theme": "sets",
+   "lang": "ar",
+   "base": "fairy-tales",
+   "price": 18,
+   "set": [
+    "sticker/fairy-tales/cinderella-painted",
+    "sticker/fairy-tales/sleeping-beauty-painted",
+    "sticker/fairy-tales/snow-white-painted",
+    "sticker/fairy-tales/rapunzel-painted",
+    "sticker/fairy-tales/the-little-mermaid-painted",
+    "sticker/fairy-tales/beauty-and-the-beast-painted",
+    "sticker/fairy-tales/little-red-riding-hood-painted",
+    "sticker/fairy-tales/thumbelina-painted",
+    "sticker/fairy-tales/puss-in-boots-painted",
+    "sticker/fairy-tales/the-snow-queen-painted",
+    "sticker/fairy-tales/the-frog-prince-painted",
+    "sticker/fairy-tales/jack-and-the-beanstalk-painted"
+   ]
+  },
+  "sticker-set/christmas": {
+   "type": "sticker",
+   "title": "The Christmas pack, 12 stickers",
+   "theme": "sets",
+   "lang": "en",
+   "base": "christmas",
+   "price": 18,
+   "set": [
+    "sticker/christmas/merry-christmas-painted",
+    "sticker/christmas/let-it-snow-painted",
+    "sticker/christmas/holly-jolly-painted",
+    "sticker/christmas/noel-painted",
+    "sticker/christmas/santas-workshop-painted",
+    "sticker/christmas/christmas-magic-painted",
+    "sticker/christmas/nice-list-painted",
+    "sticker/christmas/merry-and-bright-painted",
+    "sticker/christmas/warm-wishes-painted",
+    "sticker/christmas/christmas-cookies-painted",
+    "sticker/christmas/oh-christmas-tree-painted",
+    "sticker/christmas/peace-on-earth-painted"
+   ]
+  },
+  "sticker-set/christmas-pt": {
+   "type": "sticker",
+   "title": "The Christmas pack, 12 stickers",
+   "theme": "sets",
+   "lang": "pt",
+   "base": "christmas",
+   "price": 18,
+   "set": [
+    "sticker/christmas/merry-christmas-painted-pt",
+    "sticker/christmas/let-it-snow-painted-pt",
+    "sticker/christmas/holly-jolly-painted-pt",
+    "sticker/christmas/noel-painted-pt",
+    "sticker/christmas/santas-workshop-painted-pt",
+    "sticker/christmas/christmas-magic-painted-pt",
+    "sticker/christmas/nice-list-painted-pt",
+    "sticker/christmas/merry-and-bright-painted-pt",
+    "sticker/christmas/warm-wishes-painted-pt",
+    "sticker/christmas/christmas-cookies-painted-pt",
+    "sticker/christmas/oh-christmas-tree-painted-pt",
+    "sticker/christmas/peace-on-earth-painted-pt"
+   ]
+  },
+  "sticker-set/christmas-es": {
+   "type": "sticker",
+   "title": "The Christmas pack, 12 stickers",
+   "theme": "sets",
+   "lang": "es",
+   "base": "christmas",
+   "price": 18,
+   "set": [
+    "sticker/christmas/merry-christmas-painted-es",
+    "sticker/christmas/let-it-snow-painted-es",
+    "sticker/christmas/holly-jolly-painted-es",
+    "sticker/christmas/noel-painted-es",
+    "sticker/christmas/santas-workshop-painted-es",
+    "sticker/christmas/christmas-magic-painted-es",
+    "sticker/christmas/nice-list-painted-es",
+    "sticker/christmas/merry-and-bright-painted-es",
+    "sticker/christmas/warm-wishes-painted-es",
+    "sticker/christmas/christmas-cookies-painted-es",
+    "sticker/christmas/oh-christmas-tree-painted-es",
+    "sticker/christmas/peace-on-earth-painted-es"
+   ]
+  },
+  "sticker-set/christmas-fr": {
+   "type": "sticker",
+   "title": "The Christmas pack, 12 stickers",
+   "theme": "sets",
+   "lang": "fr",
+   "base": "christmas",
+   "price": 18,
+   "set": [
+    "sticker/christmas/merry-christmas-painted-fr",
+    "sticker/christmas/let-it-snow-painted-fr",
+    "sticker/christmas/holly-jolly-painted-fr",
+    "sticker/christmas/noel-painted-fr",
+    "sticker/christmas/santas-workshop-painted-fr",
+    "sticker/christmas/christmas-magic-painted-fr",
+    "sticker/christmas/nice-list-painted-fr",
+    "sticker/christmas/merry-and-bright-painted-fr",
+    "sticker/christmas/warm-wishes-painted-fr",
+    "sticker/christmas/christmas-cookies-painted-fr",
+    "sticker/christmas/oh-christmas-tree-painted-fr",
+    "sticker/christmas/peace-on-earth-painted-fr"
+   ]
+  },
+  "sticker-set/christmas-fil": {
+   "type": "sticker",
+   "title": "The Christmas pack, 12 stickers",
+   "theme": "sets",
+   "lang": "fil",
+   "base": "christmas",
+   "price": 18,
+   "set": [
+    "sticker/christmas/merry-christmas-painted-fil",
+    "sticker/christmas/let-it-snow-painted-fil",
+    "sticker/christmas/holly-jolly-painted-fil",
+    "sticker/christmas/noel-painted-fil",
+    "sticker/christmas/santas-workshop-painted-fil",
+    "sticker/christmas/christmas-magic-painted-fil",
+    "sticker/christmas/nice-list-painted-fil",
+    "sticker/christmas/merry-and-bright-painted-fil",
+    "sticker/christmas/warm-wishes-painted-fil",
+    "sticker/christmas/christmas-cookies-painted-fil",
+    "sticker/christmas/oh-christmas-tree-painted-fil",
+    "sticker/christmas/peace-on-earth-painted-fil"
+   ]
+  },
+  "sticker-set/christmas-vi": {
+   "type": "sticker",
+   "title": "The Christmas pack, 12 stickers",
+   "theme": "sets",
+   "lang": "vi",
+   "base": "christmas",
+   "price": 18,
+   "set": [
+    "sticker/christmas/merry-christmas-painted-vi",
+    "sticker/christmas/let-it-snow-painted-vi",
+    "sticker/christmas/holly-jolly-painted-vi",
+    "sticker/christmas/noel-painted-vi",
+    "sticker/christmas/santas-workshop-painted-vi",
+    "sticker/christmas/christmas-magic-painted-vi",
+    "sticker/christmas/nice-list-painted-vi",
+    "sticker/christmas/merry-and-bright-painted-vi",
+    "sticker/christmas/warm-wishes-painted-vi",
+    "sticker/christmas/christmas-cookies-painted-vi",
+    "sticker/christmas/oh-christmas-tree-painted-vi",
+    "sticker/christmas/peace-on-earth-painted-vi"
+   ]
+  },
+  "sticker-set/christmas-zh": {
+   "type": "sticker",
+   "title": "The Christmas pack, 12 stickers",
+   "theme": "sets",
+   "lang": "zh",
+   "base": "christmas",
+   "price": 18,
+   "set": [
+    "sticker/christmas/merry-christmas-painted",
+    "sticker/christmas/let-it-snow-painted",
+    "sticker/christmas/holly-jolly-painted",
+    "sticker/christmas/noel-painted",
+    "sticker/christmas/santas-workshop-painted",
+    "sticker/christmas/christmas-magic-painted-zh",
+    "sticker/christmas/nice-list-painted",
+    "sticker/christmas/merry-and-bright-painted-zh",
+    "sticker/christmas/warm-wishes-painted",
+    "sticker/christmas/christmas-cookies-painted-zh",
+    "sticker/christmas/oh-christmas-tree-painted-zh",
+    "sticker/christmas/peace-on-earth-painted-zh"
+   ]
+  },
+  "sticker-set/christmas-ko": {
+   "type": "sticker",
+   "title": "The Christmas pack, 12 stickers",
+   "theme": "sets",
+   "lang": "ko",
+   "base": "christmas",
+   "price": 18,
+   "set": [
+    "sticker/christmas/merry-christmas-painted",
+    "sticker/christmas/let-it-snow-painted",
+    "sticker/christmas/holly-jolly-painted",
+    "sticker/christmas/noel-painted",
+    "sticker/christmas/santas-workshop-painted",
+    "sticker/christmas/christmas-magic-painted",
+    "sticker/christmas/nice-list-painted",
+    "sticker/christmas/merry-and-bright-painted",
+    "sticker/christmas/warm-wishes-painted",
+    "sticker/christmas/christmas-cookies-painted",
+    "sticker/christmas/oh-christmas-tree-painted",
+    "sticker/christmas/peace-on-earth-painted"
+   ]
+  },
+  "sticker-set/christmas-ru": {
+   "type": "sticker",
+   "title": "The Christmas pack, 12 stickers",
+   "theme": "sets",
+   "lang": "ru",
+   "base": "christmas",
+   "price": 18,
+   "set": [
+    "sticker/christmas/merry-christmas-painted",
+    "sticker/christmas/let-it-snow-painted",
+    "sticker/christmas/holly-jolly-painted",
+    "sticker/christmas/noel-painted",
+    "sticker/christmas/santas-workshop-painted",
+    "sticker/christmas/christmas-magic-painted",
+    "sticker/christmas/nice-list-painted",
+    "sticker/christmas/merry-and-bright-painted",
+    "sticker/christmas/warm-wishes-painted",
+    "sticker/christmas/christmas-cookies-painted",
+    "sticker/christmas/oh-christmas-tree-painted",
+    "sticker/christmas/peace-on-earth-painted"
+   ]
+  },
+  "sticker-set/christmas-ar": {
+   "type": "sticker",
+   "title": "The Christmas pack, 12 stickers",
+   "theme": "sets",
+   "lang": "ar",
+   "base": "christmas",
+   "price": 18,
+   "set": [
+    "sticker/christmas/merry-christmas-painted",
+    "sticker/christmas/let-it-snow-painted",
+    "sticker/christmas/holly-jolly-painted",
+    "sticker/christmas/noel-painted",
+    "sticker/christmas/santas-workshop-painted",
+    "sticker/christmas/christmas-magic-painted",
+    "sticker/christmas/nice-list-painted",
+    "sticker/christmas/merry-and-bright-painted",
+    "sticker/christmas/warm-wishes-painted",
+    "sticker/christmas/christmas-cookies-painted",
+    "sticker/christmas/oh-christmas-tree-painted",
+    "sticker/christmas/peace-on-earth-painted"
    ]
   },
   "card-set/occasions": {

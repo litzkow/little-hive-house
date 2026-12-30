@@ -1958,3 +1958,5 @@ html[dir=rtl] .hx-scene::before, html[dir=rtl] .hx-scene::after { transform: sca
 .mk-tabs [aria-current="page"], .mk-tabs [aria-pressed="true"] { background: var(--honey); border-color: var(--honey); color: #1C1610; }
 .mk-link { display: inline-flex; align-items: center; min-height: 44px; font-size: 15.5px; font-weight: 600; color: inherit; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--honey); text-decoration-thickness: 2px; }
 .paper-own { margin: 16px 0 0; }
+.paper-set.paper-sticker .paper-art { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; } .paper-set.paper-sticker.n12 .paper-art { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; } .paper-set.paper-sticker .paper-art img { width: 100%; max-width: none; height: auto; }
+.mk-deals { display: inline-flex; flex-wrap: wrap; gap: 6px; }

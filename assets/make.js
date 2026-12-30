@@ -6,7 +6,7 @@
   var J = JSON.parse(document.getElementById('mk-data').textContent), $ = function (q) { return root.querySelector(q); }, $$ = function (q) { return [].slice.call(root.querySelectorAll(q)); };
   var cv = $('canvas'), cx = cv.getContext('2d'), DIM = { bookmark: [600, 2100, 900, 3150], card: [1000, 1400, 1500, 2100], sticker: [1000, 1000, 900, 900] };
   var FONT = { play: ['italic', 'mk-play', 'Georgia, serif'], cav: ['normal', 'mk-cav', 'cursive'], dm: ['normal', 'mk-dm', 'Georgia, serif'], jos: ['normal', 'mk-jos', 'sans-serif'] };
-  var q = new URLSearchParams(location.search), st = { k: J[q.get('type')] ? q.get('type') : 'bookmark', d: {}, font: 'play', color: '', side: 'front', big: false, photo: null, z: 1, x: 0, y: 0, auto: true }, imgs = {};
+  var q = new URLSearchParams(location.search), st = { k: J[q.get('type')] ? q.get('type') : 'bookmark', d: {}, font: 'play', color: '', side: 'front', big: false, many: 1, photo: null, z: 1, x: 0, y: 0, auto: true }, imgs = {};
   Object.keys(J).forEach(function (k) { st.d[k] = J[k][0]; });
   var want = (J[st.k] || []).filter(function (b) { return b.s === q.get('design'); })[0]; if (want) st.d[st.k] = want;
   function msg(id) { return $('[data-msg="' + id + '"]').textContent; }
@@ -69,13 +69,15 @@
   }
   function price() { return J_PRICE[st.k === 'sticker' && st.big ? 'sticker-big' : st.k]; }
   var J_PRICE = JSON.parse(root.getAttribute('data-price'));
+  function cost(n) { var P = price(), each = P.price; [[P.n, P.deal]].concat(P.more).forEach(function (s) { if (n >= s[0]) each = s[1] / s[0]; }); return n * each; }
   function sync() {
     var b = base(), P = price();
     press($$('[data-kind-tab]'), function (x) { return x.getAttribute('data-kind-tab') === st.k; }); press($$('.mk-art button'), function (x) { return x.lhhB === b; });
     press($$('[data-font]'), function (x) { return x.getAttribute('data-font') === st.font; }); press($$('[data-color]'), function (x) { return x.getAttribute('data-color') === st.color; });
     press($$('[data-side]'), function (x) { return x.getAttribute('data-side') === st.side; }); press($$('[data-big]'), function (x) { return (x.getAttribute('data-big') === '1') === st.big; });
-    $('[data-for="photo"]').hidden = !b.f; $('[data-for="tools"]').hidden = !b.f || !st.photo; $('[data-for="inside"]').hidden = st.k !== 'card'; $('.mk-side').hidden = st.k !== 'card'; $('[data-for="size"]').hidden = st.k !== 'sticker';
-    $('.mk-view').classList.toggle('side', st.k === 'card'); $('.mk-size').textContent = P.size; $('[data-mk-price]').textContent = '$' + P.price.toFixed(2).replace(/\.00$/, ''); $('[data-mk-deal]').textContent = P.n + ' for $' + P.deal;
+    $('[data-for="photo"]').hidden = !b.f; $('[data-for="tools"]').hidden = !b.f || !st.photo; $('[data-for="inside"]').hidden = st.k !== 'card'; $('.mk-side').hidden = st.k !== 'card'; $('[data-for="size"]').hidden = $('[data-for="many"]').hidden = st.k !== 'sticker';
+    $$('[data-many]').forEach(function (x) { var n = Number(x.getAttribute('data-many')); x.textContent = n + ' · $' + cost(n).toFixed(2).replace(/\.00$/, ''); x.setAttribute('aria-pressed', String(n === st.many)); });
+    $('.mk-view').classList.toggle('side', st.k === 'card'); $('.mk-size').textContent = P.size; $('[data-mk-price]').textContent = '$' + P.price.toFixed(2).replace(/\.00$/, ''); $('[data-mk-deals]').innerHTML = [[P.n, P.deal]].concat(P.more).map(function (s) { return '<b class="deal">' + s[0] + ' for $' + s[1] + '</b>'; }).join(' ');
     cv.classList.toggle('drag', !!(b.f && st.photo && st.side === 'front')); draw();
   }
   function say(t, err) { var m = $('.mk-msg'); m.textContent = t || ''; m.classList.toggle('err', !!err); }
@@ -87,6 +89,7 @@
     else if (t.hasAttribute('data-color')) st.color = t.getAttribute('data-color');
     else if (t.hasAttribute('data-side')) st.side = t.getAttribute('data-side');
     else if (t.hasAttribute('data-big')) st.big = t.getAttribute('data-big') === '1';
+    else if (t.hasAttribute('data-many')) st.many = Number(t.getAttribute('data-many'));
     else if (t.hasAttribute('data-move')) { var m = t.getAttribute('data-move').split(','); st.auto = false; st.x += Number(m[0]) * 18; st.y += Number(m[1]) * 18; }
     else if (t.hasAttribute('data-mk-buy')) return buy(t);
     else return;
@@ -128,7 +131,7 @@
     document.fonts.ready.then(function () { return S.ready(); }).then(function () { return file('front'); }).then(png).then(function (x) { return up(x, 1); }).then(function (p) { out.file = p; return ins ? file('inside').then(png).then(function (x) { return up(x, 2); }) : null; })
       .then(function (p) { if (p) out.inside = p; return file('front', 120); }).then(function (c) {
         var w = [a, l].filter(Boolean).join(' · ').replace(/\n/g, ' ');
-        var line = { id: 'custom/' + type + '~' + id, kind: 'paper', type: type, typeName: P.name, name: P.own, detail: P.name + ' · ' + P.size, price: P.price, qty: 1, file: out.file, base: b.s, words: (w + (ins ? ' | ' + ins.replace(/\n/g, ' ') : '')).slice(0, 400), thumb: c.toDataURL('image/jpeg', .8) };
+        var line = { id: 'custom/' + type + '~' + id, kind: 'paper', type: type, typeName: P.name, name: P.own, detail: P.name + ' · ' + P.size, price: P.price, qty: st.k === 'sticker' ? st.many : 1, file: out.file, base: b.s, words: (w + (ins ? ' | ' + ins.replace(/\n/g, ' ') : '')).slice(0, 400), thumb: c.toDataURL('image/jpeg', .8) };
         if (out.inside) line.inside = out.inside;
         window.LHH.addLine(line, true); say(''); window.LHH.openCart();
         if (window.lhhTrack) window.lhhTrack('add_to_cart', { currency: 'USD', value: P.price, items: [{ item_id: 'custom/' + type, item_name: P.own, price: P.price, quantity: 1 }] });
