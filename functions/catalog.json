@@ -95112,6 +95112,26 @@
     "title": "Happy fox",
     "lang": "*"
    },
+   "sticker/cute-sea-01": {
+    "type": "sticker",
+    "title": "Happy octopus",
+    "lang": "*"
+   },
+   "sticker/cute-space-01": {
+    "type": "sticker",
+    "title": "Astronaut cat",
+    "lang": "*"
+   },
+   "sticker/cute-farm-01": {
+    "type": "sticker",
+    "title": "Little cow",
+    "lang": "*"
+   },
+   "sticker/cute-plant-01": {
+    "type": "sticker",
+    "title": "Blooming cactus",
+    "lang": "*"
+   },
    "sticker/cute-love-02": {
     "type": "sticker",
     "title": "Love letter",
@@ -95145,6 +95165,26 @@
    "sticker/cute-forest-02": {
     "type": "sticker",
     "title": "Little bear",
+    "lang": "*"
+   },
+   "sticker/cute-sea-02": {
+    "type": "sticker",
+    "title": "Happy whale",
+    "lang": "*"
+   },
+   "sticker/cute-space-02": {
+    "type": "sticker",
+    "title": "Happy planet",
+    "lang": "*"
+   },
+   "sticker/cute-farm-02": {
+    "type": "sticker",
+    "title": "Happy pig",
+    "lang": "*"
+   },
+   "sticker/cute-plant-02": {
+    "type": "sticker",
+    "title": "Monstera",
     "lang": "*"
    },
    "sticker/cute-love-03": {
@@ -95182,6 +95222,26 @@
     "title": "Hedgehog with a leaf",
     "lang": "*"
    },
+   "sticker/cute-sea-03": {
+    "type": "sticker",
+    "title": "Sea turtle",
+    "lang": "*"
+   },
+   "sticker/cute-space-03": {
+    "type": "sticker",
+    "title": "Little rocket",
+    "lang": "*"
+   },
+   "sticker/cute-farm-03": {
+    "type": "sticker",
+    "title": "Speckled hen",
+    "lang": "*"
+   },
+   "sticker/cute-plant-03": {
+    "type": "sticker",
+    "title": "Succulent",
+    "lang": "*"
+   },
    "sticker/cute-love-04": {
     "type": "sticker",
     "title": "Otters holding hands",
@@ -95215,6 +95275,26 @@
    "sticker/cute-forest-04": {
     "type": "sticker",
     "title": "Bunny with berries",
+    "lang": "*"
+   },
+   "sticker/cute-sea-04": {
+    "type": "sticker",
+    "title": "Jellyfish",
+    "lang": "*"
+   },
+   "sticker/cute-space-04": {
+    "type": "sticker",
+    "title": "Sleepy moon",
+    "lang": "*"
+   },
+   "sticker/cute-farm-04": {
+    "type": "sticker",
+    "title": "Fluffy sheep",
+    "lang": "*"
+   },
+   "sticker/cute-plant-04": {
+    "type": "sticker",
+    "title": "Bonsai in bloom",
     "lang": "*"
    },
    "sticker/cute-love-05": {
@@ -95252,6 +95332,26 @@
     "title": "Little fawn",
     "lang": "*"
    },
+   "sticker/cute-sea-05": {
+    "type": "sticker",
+    "title": "Seahorse",
+    "lang": "*"
+   },
+   "sticker/cute-space-05": {
+    "type": "sticker",
+    "title": "Shooting star",
+    "lang": "*"
+   },
+   "sticker/cute-farm-05": {
+    "type": "sticker",
+    "title": "Little horse",
+    "lang": "*"
+   },
+   "sticker/cute-plant-05": {
+    "type": "sticker",
+    "title": "Potted lavender",
+    "lang": "*"
+   },
    "sticker/cute-love-06": {
     "type": "sticker",
     "title": "Cats in love",
@@ -95285,6 +95385,26 @@
    "sticker/cute-forest-06": {
     "type": "sticker",
     "title": "Little raccoon",
+    "lang": "*"
+   },
+   "sticker/cute-sea-06": {
+    "type": "sticker",
+    "title": "Otter with a shell",
+    "lang": "*"
+   },
+   "sticker/cute-space-06": {
+    "type": "sticker",
+    "title": "Frog in a flying saucer",
+    "lang": "*"
+   },
+   "sticker/cute-farm-06": {
+    "type": "sticker",
+    "title": "White duck",
+    "lang": "*"
+   },
+   "sticker/cute-plant-06": {
+    "type": "sticker",
+    "title": "Potted sunflower",
     "lang": "*"
    },
    "sticker/cute-love-07": {
@@ -95322,6 +95442,26 @@
     "title": "Happy mushroom",
     "lang": "*"
    },
+   "sticker/cute-sea-07": {
+    "type": "sticker",
+    "title": "Happy crab",
+    "lang": "*"
+   },
+   "sticker/cute-space-07": {
+    "type": "sticker",
+    "title": "Little robot",
+    "lang": "*"
+   },
+   "sticker/cute-farm-07": {
+    "type": "sticker",
+    "title": "Baby goat",
+    "lang": "*"
+   },
+   "sticker/cute-plant-07": {
+    "type": "sticker",
+    "title": "Hanging pothos",
+    "lang": "*"
+   },
    "sticker/cute-love-08": {
     "type": "sticker",
     "title": "Happy tulips",
@@ -95355,6 +95495,26 @@
    "sticker/cute-forest-08": {
     "type": "sticker",
     "title": "Squirrel with an acorn",
+    "lang": "*"
+   },
+   "sticker/cute-sea-08": {
+    "type": "sticker",
+    "title": "Starfish",
+    "lang": "*"
+   },
+   "sticker/cute-space-08": {
+    "type": "sticker",
+    "title": "Happy Earth",
+    "lang": "*"
+   },
+   "sticker/cute-farm-08": {
+    "type": "sticker",
+    "title": "Little chick",
+    "lang": "*"
+   },
+   "sticker/cute-plant-08": {
+    "type": "sticker",
+    "title": "Peace lily",
     "lang": "*"
    },
    "sticker/cute-love-09": {
@@ -95392,6 +95552,26 @@
     "title": "Little owl",
     "lang": "*"
    },
+   "sticker/cute-sea-09": {
+    "type": "sticker",
+    "title": "Clownfish",
+    "lang": "*"
+   },
+   "sticker/cute-space-09": {
+    "type": "sticker",
+    "title": "Astronaut dog",
+    "lang": "*"
+   },
+   "sticker/cute-farm-09": {
+    "type": "sticker",
+    "title": "Little donkey",
+    "lang": "*"
+   },
+   "sticker/cute-plant-09": {
+    "type": "sticker",
+    "title": "Begonia",
+    "lang": "*"
+   },
    "sticker/cute-love-10": {
     "type": "sticker",
     "title": "Tea for two",
@@ -95425,6 +95605,26 @@
    "sticker/cute-forest-10": {
     "type": "sticker",
     "title": "Little badger",
+    "lang": "*"
+   },
+   "sticker/cute-sea-10": {
+    "type": "sticker",
+    "title": "Baby seal",
+    "lang": "*"
+   },
+   "sticker/cute-space-10": {
+    "type": "sticker",
+    "title": "Happy meteor",
+    "lang": "*"
+   },
+   "sticker/cute-farm-10": {
+    "type": "sticker",
+    "title": "Red tractor",
+    "lang": "*"
+   },
+   "sticker/cute-plant-10": {
+    "type": "sticker",
+    "title": "Fern",
     "lang": "*"
    },
    "sticker/cute-love-11": {
@@ -95462,6 +95662,26 @@
     "title": "Little wolf",
     "lang": "*"
    },
+   "sticker/cute-sea-11": {
+    "type": "sticker",
+    "title": "Manta ray",
+    "lang": "*"
+   },
+   "sticker/cute-space-11": {
+    "type": "sticker",
+    "title": "Flying saucer",
+    "lang": "*"
+   },
+   "sticker/cute-farm-11": {
+    "type": "sticker",
+    "title": "Bunny with a carrot",
+    "lang": "*"
+   },
+   "sticker/cute-plant-11": {
+    "type": "sticker",
+    "title": "Pilea",
+    "lang": "*"
+   },
    "sticker/cute-love-12": {
     "type": "sticker",
     "title": "A pair of cherries",
@@ -95495,6 +95715,26 @@
    "sticker/cute-forest-12": {
     "type": "sticker",
     "title": "Kingfisher",
+    "lang": "*"
+   },
+   "sticker/cute-sea-12": {
+    "type": "sticker",
+    "title": "Happy dolphin",
+    "lang": "*"
+   },
+   "sticker/cute-space-12": {
+    "type": "sticker",
+    "title": "Happy telescope",
+    "lang": "*"
+   },
+   "sticker/cute-farm-12": {
+    "type": "sticker",
+    "title": "Red barn",
+    "lang": "*"
+   },
+   "sticker/cute-plant-12": {
+    "type": "sticker",
+    "title": "Potted mint",
     "lang": "*"
    }
   }

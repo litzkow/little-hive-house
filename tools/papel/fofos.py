@@ -87,7 +87,55 @@ Squirrel with an acorn|Esquilo com bolota|Ardilla con bellota|Écureuil au gland
 Little owl|Corujinha|Buhito|Petite chouette|Munting kuwago|Cú con|小猫头鹰|아기 부엉이|Совёнок|بومة صغيرة
 Little badger|Texugo|Tejoncito|Petit blaireau|Munting badger|Lửng con|小獾|아기 오소리|Барсучок|غرير صغير
 Little wolf|Lobinho|Lobito|Petit loup|Munting lobo|Sói con|小狼|아기 늑대|Волчонок|ذئب صغير
-Kingfisher|Martim-pescador|Martín pescador|Martin-pêcheur|Kingfisher|Chim bói cá|翠鸟|물총새|Зимородок|رفراف""")}
+Kingfisher|Martim-pescador|Martín pescador|Martin-pêcheur|Kingfisher|Chim bói cá|翠鸟|물총새|Зимородок|رفراف"""),
+'sea':('MAR',"""Happy octopus|Polvo feliz|Pulpo feliz|Pieuvre joyeuse|Masayang pugita|Bạch tuộc vui vẻ|开心章鱼|행복한 문어|Весёлый осьминог|أخطبوط سعيد
+Happy whale|Baleia feliz|Ballena feliz|Baleine joyeuse|Masayang balyena|Cá voi vui vẻ|开心鲸鱼|행복한 고래|Весёлый кит|حوت سعيد
+Sea turtle|Tartaruga marinha|Tortuga marina|Tortue de mer|Pawikan|Rùa biển|海龟|바다거북|Морская черепаха|سلحفاة بحرية
+Jellyfish|Água-viva|Medusa|Méduse|Dikya|Sứa|水母|해파리|Медуза|قنديل البحر
+Seahorse|Cavalo-marinho|Caballito de mar|Hippocampe|Kabayo ng dagat|Cá ngựa|海马|해마|Морской конёк|فرس البحر
+Otter with a shell|Lontra com concha|Nutria con concha|Loutre au coquillage|Otter na may kabibe|Rái cá và vỏ sò|抱贝壳的水獭|조개 든 수달|Выдра с ракушкой|ثعلب ماء مع صدفة
+Happy crab|Caranguejo feliz|Cangrejo feliz|Crabe joyeux|Masayang alimango|Cua vui vẻ|开心螃蟹|행복한 게|Весёлый краб|سلطعون سعيد
+Starfish|Estrela-do-mar|Estrella de mar|Étoile de mer|Isdang-bituin|Sao biển|海星|불가사리|Морская звезда|نجم البحر
+Clownfish|Peixe-palhaço|Pez payaso|Poisson-clown|Clownfish|Cá hề|小丑鱼|흰동가리|Рыба-клоун|سمكة المهرج
+Baby seal|Filhote de foca|Foquita|Bébé phoque|Munting seal|Hải cẩu con|小海豹|아기 물범|Детёныш тюленя|فقمة صغيرة
+Manta ray|Raia-manta|Mantarraya|Raie manta|Manta ray|Cá đuối manta|蝠鲼|만타가오리|Скат-манта|شيطان البحر
+Happy dolphin|Golfinho feliz|Delfín feliz|Dauphin joyeux|Masayang lumba-lumba|Cá heo vui vẻ|开心海豚|행복한 돌고래|Весёлый дельфин|دلفين سعيد"""),
+'space':('ESPACO',"""Astronaut cat|Gato astronauta|Gato astronauta|Chat astronaute|Astronautang pusa|Mèo phi hành gia|宇航员猫|우주비행사 고양이|Кот-космонавт|قطة رائدة فضاء
+Happy planet|Planeta feliz|Planeta feliz|Planète joyeuse|Masayang planeta|Hành tinh vui vẻ|开心星球|행복한 행성|Весёлая планета|كوكب سعيد
+Little rocket|Foguetinho|Cohetito|Petite fusée|Munting rocket|Tên lửa nhỏ|小火箭|꼬마 로켓|Маленькая ракета|صاروخ صغير
+Sleepy moon|Lua soninho|Luna dormilona|Lune endormie|Inaantok na buwan|Trăng buồn ngủ|爱困的月亮|졸린 달님|Сонная луна|قمر نعسان
+Shooting star|Estrela cadente|Estrella fugaz|Étoile filante|Bulalakaw|Sao băng|流星|별똥별|Падающая звезда|شهاب
+Frog in a flying saucer|Sapo no disco voador|Rana en platillo volador|Grenouille en soucoupe volante|Palaka sa flying saucer|Ếch lái đĩa bay|开飞碟的青蛙|비행접시 탄 개구리|Лягушка в летающей тарелке|ضفدع في طبق طائر
+Little robot|Robozinho|Robotito|Petit robot|Munting robot|Robot nhỏ|小机器人|꼬마 로봇|Маленький робот|روبوت صغير
+Happy Earth|Terra feliz|Tierra feliz|Terre joyeuse|Masayang Mundo|Trái Đất vui vẻ|开心地球|행복한 지구|Весёлая Земля|أرض سعيدة
+Astronaut dog|Cachorro astronauta|Perro astronauta|Chien astronaute|Astronautang aso|Chó phi hành gia|宇航员狗|우주비행사 강아지|Пёс-космонавт|كلب رائد فضاء
+Happy meteor|Meteoro feliz|Meteoro feliz|Météore joyeux|Masayang meteor|Thiên thạch vui vẻ|开心陨石|행복한 유성|Весёлый метеор|نيزك سعيد
+Flying saucer|Disco voador|Platillo volador|Soucoupe volante|Flying saucer|Đĩa bay|飞碟|비행접시|Летающая тарелка|طبق طائر
+Happy telescope|Telescópio feliz|Telescopio feliz|Télescope joyeux|Masayang teleskopyo|Kính thiên văn vui vẻ|开心望远镜|행복한 망원경|Весёлый телескоп|تلسكوب سعيد"""),
+'farm':('FAZENDA',"""Little cow|Vaquinha|Vaquita|Petite vache|Munting baka|Bò con|小奶牛|아기 젖소|Коровка|بقرة صغيرة
+Happy pig|Porquinho feliz|Cerdito feliz|Cochon joyeux|Masayang baboy|Heo vui vẻ|开心小猪|행복한 돼지|Весёлая свинка|خنزير سعيد
+Speckled hen|Galinha carijó|Gallina pinta|Poule mouchetée|Batik-batik na inahin|Gà mái đốm|芦花鸡|얼룩 암탉|Рябая курочка|دجاجة مرقطة
+Fluffy sheep|Ovelha fofinha|Ovejita esponjosa|Mouton tout doux|Mabalahibong tupa|Cừu bông|蓬松小羊|복슬복슬 양|Пушистая овечка|خروف منفوش
+Little horse|Cavalinho|Caballito|Petit cheval|Munting kabayo|Ngựa con|小马|아기 말|Лошадка|حصان صغير
+White duck|Patinho branco|Patito blanco|Canard blanc|Puting pato|Vịt trắng|小白鸭|하얀 오리|Белая уточка|بطة بيضاء
+Baby goat|Cabritinho|Cabrita|Petite chèvre|Munting kambing|Dê con|小山羊|아기 염소|Козлёнок|ماعز صغير
+Little chick|Pintinho|Pollito|Petit poussin|Munting sisiw|Gà con|小鸡|병아리|Цыплёнок|كتكوت
+Little donkey|Burrinho|Burrito|Petit âne|Munting asno|Lừa con|小毛驴|아기 당나귀|Ослик|حمار صغير
+Red tractor|Trator vermelho|Tractor rojo|Tracteur rouge|Pulang traktora|Máy cày đỏ|红色拖拉机|빨간 트랙터|Красный трактор|جرار أحمر
+Bunny with a carrot|Coelho com cenoura|Conejo con zanahoria|Lapin à la carotte|Kunehong may karot|Thỏ ôm cà rốt|抱胡萝卜的兔子|당근 안은 토끼|Зайка с морковкой|أرنب مع جزرة
+Red barn|Celeiro vermelho|Granero rojo|Grange rouge|Pulang kamalig|Nhà kho đỏ|红色谷仓|빨간 헛간|Красный амбар|حظيرة حمراء"""),
+'plant':('PLANTA',"""Blooming cactus|Cacto em flor|Cactus en flor|Cactus en fleur|Namumulaklak na cactus|Xương rồng nở hoa|开花的仙人掌|꽃 핀 선인장|Цветущий кактус|صبار مزهر
+Monstera|Costela-de-adão|Monstera|Monstera|Monstera|Trầu bà Nam Mỹ|龟背竹|몬스테라|Монстера|مونستيرا
+Succulent|Suculenta|Suculenta|Succulente|Succulent|Sen đá|多肉植物|다육식물|Суккулент|نبتة عصارية
+Bonsai in bloom|Bonsai em flor|Bonsái en flor|Bonsaï en fleurs|Namumulaklak na bonsai|Bonsai nở hoa|开花的盆景|꽃 핀 분재|Цветущий бонсай|بونساي مزهر
+Potted lavender|Lavanda no vaso|Lavanda en maceta|Lavande en pot|Lavender sa paso|Chậu oải hương|盆栽薰衣草|라벤더 화분|Лаванда в горшке|خزامى في أصيص
+Potted sunflower|Girassol no vaso|Girasol en maceta|Tournesol en pot|Sunflower sa paso|Chậu hướng dương|盆栽向日葵|해바라기 화분|Подсолнух в горшке|دوار شمس في أصيص
+Hanging pothos|Jiboia pendente|Potus colgante|Pothos suspendu|Nakasabit na pothos|Trầu bà treo|垂吊绿萝|걸이 스킨답서스|Подвесной потос|بوتس معلق
+Peace lily|Lírio-da-paz|Lirio de la paz|Spathiphyllum|Peace lily|Lan ý|白掌|스파티필룸|Спатифиллум|زنبق السلام
+Begonia|Begônia|Begonia|Bégonia|Begonia|Thu hải đường|秋海棠|베고니아|Бегония|بيغونيا
+Fern|Samambaia|Helecho|Fougère|Pako|Dương xỉ|蕨类植物|고사리|Папоротник|سرخس
+Pilea|Planta-da-amizade|Planta china del dinero|Pilea|Pilea|Cây kim tiền Trung Quốc|镜面草|필레아|Пилея|بيليا
+Potted mint|Hortelã no vaso|Menta en maceta|Menthe en pot|Mint sa paso|Chậu bạc hà|盆栽薄荷|민트 화분|Мята в горшке|نعناع في أصيص""")}
 T={}; ARQ={}
 for k,(arq,nomes) in F.items():
     for n,l in enumerate(nomes.split('\n'),1):
