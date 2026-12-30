@@ -17,6 +17,15 @@ const ADMIN = { uid: "claude", token: { admin: true, email: "claude" } };
   if (!Array.isArray(list)) list = [list];
   const v0 = await S.adminSupplies({ action: "list" }, ADMIN);
   for (const p of list) {
+    if (p.undo) {   // a purchase that was cancelled: {"undo":true,"id","date","store","item"} takes the material and the purchase out
+      const q = await db.collection("purchases").where("date", "==", p.date).get();
+      const rows = q.docs.filter((d) => d.data().store === p.store && d.data().item === p.item && d.data().by === "claude");
+      console.log(`${DRY ? "would take out" : "took out"} ${rows.length} purchase(s): ${p.item}`);
+      if (DRY) continue;
+      for (const d of rows) await S.adminSupplies({ action: "removePurchase", id: d.id }, ADMIN);
+      if (p.id) await S.adminSupplies({ action: "remove", id: p.id }, ADMIN);
+      continue;
+    }
     let s = v0.supplies.find((x) => x.id === p.id);
     if (!s && p.new) {   // a material the shop didn't have: {"new":{"name","unit","per","rate","low","group"}}
       if (DRY) { console.log(`would create "${p.new.name}" with ${p.qty} ${p.new.unit} and log $${p.cost}`); continue; }
