@@ -62,7 +62,7 @@ W={'birthday-blush':('birthday','birthday','birthday','#F6D9D0','#FCF1EC',('#7f9
 'christmas-wreath':('season','season','noel','#A8322D','#FBEFEB',('#d9e2cf','#b8c9ae','#f1f3e6'),('#f3cf7a','#fff6e0'),'#FFF1DA','#e2a98f','olive',1)}
 TREE={'christmas-tree':('season','season','noel','#F8F2E8','#F8F2E8','#A8322D','#2F4A3A')}
 ordem=['birthday-blush','cozy-cat','wedding-eucalyptus','thank-you-sage','birthday-night','thinking-of-you','love-burgundy','get-well-tea','birthday-marigold','anniversary-gold','teacher-pear','christmas-tree','mom-coral','graduation-books','dad-kraft','christmas-wreath','baby-stars','sympathy-lilies','new-home-olive','easter-nest','christmas-window','thanksgiving-pears','halloween-porch','communion-chalice','baptism-shell','confirmation-dove','risen-lilies','feast-candle']
-tema=lambda s:'saints' if s.startswith('saint-') else (P[s][1] if s in P else W[s][0] if s in W else TREE[s][0]); frase=lambda s:(P[s][2] if s in P else W[s][1] if s in W else TREE[s][1]); _tk=lambda s:(P[s][3] if s in P else W[s][2] if s in W else TREE[s][2])
+tema=lambda s:'faith' if s.startswith('saint-') else (P[s][1] if s in P else W[s][0] if s in W else TREE[s][0]); frase=lambda s:(P[s][2] if s in P else W[s][1] if s in W else TREE[s][1]); _tk=lambda s:(P[s][3] if s in P else W[s][2] if s in W else TREE[s][2])
 def titulo(s,l): return T[_tk(s)][LG.index(l)]
 import novos as V
 assert all(len(v)==10 for d in(V.T,V.M) for v in d.values()),[k for d in(V.T,V.M) for k,v in d.items() if len(v)!=10]

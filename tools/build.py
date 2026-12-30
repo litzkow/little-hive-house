@@ -1894,7 +1894,7 @@ def page_big():
         <div class="field"><label for="q-name">Your name</label><input id="q-name" name="name" required autocomplete="name"></div>
         <div class="field"><label for="q-email">Email</label><input id="q-email" name="email" type="email" required autocomplete="email"></div>
         <div class="field"><label for="q-occasion">Occasion</label><select id="q-occasion" name="occasion">{options}</select></div>
-        <div class="field"><label for="q-qty">How many magnets</label><input id="q-qty" name="quantity" type="number" min="10" step="1" value="50" required inputmode="numeric"></div>
+        <div class="field"><label for="q-qty">How many</label><input id="q-qty" name="quantity" type="number" min="10" step="1" value="50" required inputmode="numeric"></div>
         <div class="field"><label for="q-date">Date you need them</label><input id="q-date" name="date" type="date"></div>
         <div class="field full"><label for="q-msg">Your idea</label><textarea id="q-msg" name="message" placeholder="Names, date, colors, a logo or photos you want to use…"></textarea></div>
         <div class="full" style="display:flex;flex-wrap:wrap;gap:14px;align-items:center">
@@ -2109,7 +2109,7 @@ def page_occasions():
     </div>
   </div>
 
-{studio_html(pg, o["slug"], by_key[o["package"]], {"business": "your business", "weddings": "your wedding", "graduation": "your graduation", "parties": "your party or event"}.get(o["slug"], "your event"))}
+{studio_html(pg, o["slug"], by_key[o["package"]], {"business": "your business", "weddings": "your wedding", "graduation": "your graduation", "parties": "your party or event"}.get(o["slug"], "your event"))}{paper_pages.ways(sys.modules[__name__], pg, o["slug"])}
 
   <section class="tight occ-now" aria-label="The moment to order">
     <div class="wrap"><div class="band honey">{now}</div></div>
@@ -2148,7 +2148,7 @@ def page_occasions():
         <div class="field"><label for="q-name">Your name</label><input id="q-name" name="name" required autocomplete="name"></div>
         <div class="field"><label for="q-email">Email</label><input id="q-email" name="email" type="email" required autocomplete="email"></div>
         <div class="field"><label for="q-occasion">Occasion</label><select id="q-occasion" name="occasion">{options}</select></div>
-        <div class="field"><label for="q-qty">How many magnets</label><input id="q-qty" name="quantity" type="number" min="10" step="1" value="100" required inputmode="numeric"></div>
+        <div class="field"><label for="q-qty">How many</label><input id="q-qty" name="quantity" type="number" min="10" step="1" value="100" required inputmode="numeric"></div>
         <div class="field"><label for="q-date">Date you need them</label><input id="q-date" name="date" type="date"></div>
         <div class="field full"><label for="q-msg">Your idea</label><textarea id="q-msg" name="message" placeholder="Your business or names, the style you liked, colors, logo…"></textarea></div>
         <div class="full" style="display:flex;flex-wrap:wrap;gap:14px;align-items:center">

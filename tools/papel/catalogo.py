@@ -23,7 +23,7 @@ def pecas():
     for c,(slug,_,_,_,t) in U.L.items():
         for l in ['en']+G.LG: yield slug,l,(TEMA[slug] if c in U.FRASES else 'places'),(EN[slug] if c in U.FRASES and l=='en' else cap(junta(t[l][0],l))),(lambda c=c,l=l:U.svg(c,l)),(lambda c=c,l=l:U.verso(c,l))
     for k in ST.H.MP:
-        for l in ['en']+G.LG: yield k,l,'saints',ST.H.MP[k][1].split('|')[ST.LG.index(l)],(lambda k=k,l=l:ST.marca(k,l)),(lambda k=k,l=l:ST.verso(k,l))
+        for l in ['en']+G.LG: yield k,l,'faith',ST.H.MP[k][1].split('|')[ST.LG.index(l)],(lambda k=k,l=l:ST.marca(k,l)),(lambda k=k,l=l:ST.verso(k,l))
     for k in G.BASE:
         if k in FLOR: continue
         for l in ['en']+G.LG: yield SLUG.get(k,k),l,TEMA[k],(EN[k] if l=='en' else cap(junta(G.FR[k][l],l))),(lambda k=k,l=l:G.svg(k,l)),(lambda k=k,l=l:G.verso(k,l))
@@ -49,7 +49,7 @@ def catalogo():
     for k,ts in sorted(FO.T.items(),key=lambda x:x[0][-2:]):   # desenhinhos sem palavras (ChatGPT, gpt/ad): sem versão por língua
         it['sticker/'+k]={'type':'sticker','title':ts[0],'theme':'cute','lang':'*','base':k}
     for k,(_,t,_) in ST.H.S.items():
-        for l in ['en']+G.LG: it['sticker/'+k+('' if l=='en' else '-'+l)]={'type':'sticker','title':t.split('|')[ST.LG.index(l)],'theme':'saints','lang':l,'base':k}
+        for l in ['en']+G.LG: it['sticker/'+k+('' if l=='en' else '-'+l)]={'type':'sticker','title':t.split('|')[ST.LG.index(l)],'theme':'faith','lang':l,'base':k}
     return {'types':TIPOS,'items':it,'off':FORA_ADESIVO}
 def imagens(so=None):
     P=[p for p in pecas() if not so or p[0] in so]

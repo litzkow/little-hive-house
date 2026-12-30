@@ -50,7 +50,7 @@ def lista():
     for cod,(slug,*_) in U.L.items():
         if cod[:3]=='MPU': out.append(('bookmark',slug,'Places',f'<image href="file://{U.fundo(cod)}" width="600" height="2100" preserveAspectRatio="none"/>',{'t':[300,U.AJ.get(cod,330),460,300],'c':U.cor(cod)}))
     for k in S.H.MP:
-        o=S.marca(k,'en',False); o=o[o.index('<image'):-6]; y=S.H.MP[k][2]; out.append(('bookmark',k,'Saints',o,{'t':[300,y if S.H.MP[k][4] is None else y-4,430 if S.H.MP[k][4] else 470,220],'c':S.H.MP[k][3]}))
+        o=S.marca(k,'en',False); o=o[o.index('<image'):-6]; y=S.H.MP[k][2]; out.append(('bookmark',k,'Faith',o,{'t':[300,y if S.H.MP[k][4] is None else y-4,430 if S.H.MP[k][4] else 470,220],'c':S.H.MP[k][3]}))
     import lote10 as X, lote11, lote12
     for sl,cod,g,cor in X.BASE:
         f=mpl(cod); out.append(('bookmark',sl,g,f'<image href="file://{f}" width="600" height="2100" preserveAspectRatio="none"/>',{"t":[300,760 if cod in X.ALTO else 620,490,900 if cod in X.ALTO else 640],"c":cor}))
@@ -60,7 +60,7 @@ def lista():
     n=0
     for i in sorted(F.ARQ,key=lambda x:x[-2:]):
         t=i.split('-')[1]; arq=F.ARQ[i].stem[3:]; out.append(('sticker',i,TEMA_AD[t],(lambda arq=arq: desenho(arq)),None))
-    for k in S.H.S: o=S.quadro(k,'en',False); out.append(('sticker',k,'Saints',o[o.index('<image'):-6],{'t':[500,917,880,120],'c':S.H.S[k][2]}))
+    for k in S.H.S: o=S.quadro(k,'en',False); out.append(('sticker',k,'Faith',o[o.index('<image'):-6],{'t':[500,917,880,120],'c':S.H.S[k][2]}))
     for sl,cod,g,cor,b in X.BASEA: out.append(('sticker',sl,g,f'<image href="file:///home/claude/papel/gpt/mpl/{cod}.png" width="1000" height="1000"/>',{'t':list(b),'c':cor}))
     for p in TODAS: o,m=adesivo_coroa(p); out.append(('sticker','wreath-'+p,'Leaves',o,{**m,'c':K.W[p][7]}))
     for p in TODAS: o,m=adesivo_foto(p); out.append(('sticker','photo-'+p,'Your photo',o,{**m,'c':K.W[p][7]}))
