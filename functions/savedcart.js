@@ -22,7 +22,7 @@ function keepable(lines, catalog = P.loadCatalog()) {
     if (!l || typeof l !== "object") return;
     const qty = Math.max(1, Math.min(100, Math.floor(Number(l.qty) || 1)));
     if (l.kind === "design" && catalog.designs[String(l.id)]) out.push({ kind: "design", id: String(l.id), qty });
-    else if (l.kind === "paper" && /^sticker-pack\/(6|12)$/.test(String(l.id)) && Array.isArray(l.set) && l.set.length <= 12) {
+    else if (l.kind === "paper" && /^sticker-pack\/(6|12|20)$/.test(String(l.id)) && Array.isArray(l.set) && l.set.length <= 20) {
       const line = { kind: "paper", id: String(l.id), qty, set: l.set.map((x) => String(x).slice(0, 120)) };
       try { P.priceCart([line], catalog); out.push(line); } catch (e) { /* a sticker that left the shop */ }
     } else if (l.kind === "paper" && P.paperItem(String(l.id), catalog)) out.push({ kind: "paper", id: String(l.id), qty });

@@ -64,6 +64,11 @@ TREE={'christmas-tree':('season','season','noel','#F8F2E8','#F8F2E8','#A8322D','
 ordem=['birthday-blush','cozy-cat','wedding-eucalyptus','thank-you-sage','birthday-night','thinking-of-you','love-burgundy','get-well-tea','birthday-marigold','anniversary-gold','teacher-pear','christmas-tree','mom-coral','graduation-books','dad-kraft','christmas-wreath','baby-stars','sympathy-lilies','new-home-olive','easter-nest','christmas-window','thanksgiving-pears','halloween-porch','communion-chalice','baptism-shell','confirmation-dove','risen-lilies','feast-candle']
 tema=lambda s:(P[s][1] if s in P else W[s][0] if s in W else TREE[s][0]); frase=lambda s:(P[s][2] if s in P else W[s][1] if s in W else TREE[s][1]); _tk=lambda s:(P[s][3] if s in P else W[s][2] if s in W else TREE[s][2])
 def titulo(s,l): return T[_tk(s)][LG.index(l)]
+import novos as V
+assert all(len(v)==10 for d in(V.T,V.M) for v in d.values()),[k for d in(V.T,V.M) for k,v in d.items() if len(v)!=10]
+T.update(V.T); N.M.update({k:dict(zip(LG,v)) for k,v in V.M.items()}); P.update({k:('CT-'+v[0],*v[1:],None) for k,v in V.P.items()})
+nv=list(V.P); velhas=ordem; ordem=[]   # as novas entram no meio das outras
+while velhas or nv: ordem+=velhas[:1]+nv[:2]; velhas=velhas[1:]; nv=nv[2:]
 _c={}
 def b64(f,corta=0):
     if f not in _c:
@@ -135,7 +140,7 @@ def svg(s,l):
     if s in W:
         o,(x,y,w,h)=arte_folhas(s); return abre+f'<rect width="1000" height="1400" fill="{W[s][3]}"/>'+('' if FORMA[s]=='quadro' else moldura(W[s][8]))+o+cabe(t,l,x,y,w,h,W[s][7],132)+'</svg>'
     _,_,_,bg,_,c1,c2=TREE[s]; return abre+f'<rect width="1000" height="1400" fill="{bg}"/>'+moldura(c2)+arvore()+cabe(t,l,500,1040,800,220,c1,118)+f'<g fill="none" stroke="{c2}" stroke-width="3"><path d="M400 1210H478M522 1210H600"/></g><circle cx="500" cy="1210" r="8" fill="#C9A24A"/></svg>'
-def cor_dentro(s): return ('#6b4a3a' if s in P and P[s][5] in('#F3DFA6','#FFF4E2') else P[s][5]) if s in P else (W[s][7] if W[s][3] not in('#1F2F4F','#24483C','#6B2230','#A8322D') else W[s][3]) if s in W else TREE[s][6]
+def cor_dentro(s): return V.DENTRO[s] if s in V.DENTRO else ('#6b4a3a' if s in P and P[s][5] in('#F3DFA6','#FFF4E2') else P[s][5]) if s in P else (W[s][7] if W[s][3] not in('#1F2F4F','#24483C','#6B2230','#A8322D') else W[s][3]) if s in W else TREE[s][6]
 FOLHAS_DE={'graduation-books':('#5d6b45','#7d8a5e','#454f33'),'get-well-tea':('#5f7d4b','#86a06c','#46603a'),'christmas-window':('#4c6a4a','#6f8a63','#35503a'),'thinking-of-you':('#6f9a6f','#93b58c','#547a56'),'sympathy-lilies':('#6d8f5c','#91ad7e','#507043'),'teacher-pear':('#77824a','#98a266','#5b6538'),'thanksgiving-pears':('#8a7d3c','#a99a58','#6b612e'),'halloween-porch':('#6f7a3a','#8f9a55','#535c2b'),'easter-nest':('#7a9a55','#9bb676','#5d7a3f'),'baptism-shell':('#a89a78','#c2b697','#8c7f60'),'communion-chalice':('#b08a34','#c9a653','#8f6e25'),'confirmation-dove':('#cf7a4a','#e09a6a','#b4602f'),'risen-lilies':('#1f4f86','#4a76a8','#163c68'),'feast-candle':('#6f8048','#8f9d66','#556434')}
 def _pal(s):
     """As folhas do raminho de dentro, nas cores da capa (no papel branco não vai folha branca)."""

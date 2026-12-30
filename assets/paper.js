@@ -92,7 +92,7 @@
       }
       var miss = size - got.length;
       go.disabled = miss > 0; left.textContent = miss ? (miss === 1 ? '1 to go' : miss + ' to go') : 'Your pack is ready';
-      tray.querySelector('[data-tray-price]').textContent = '$' + T[size]; tray.classList.toggle('n12', size === 12); tray.hidden = !got.length;
+      tray.querySelector('[data-tray-price]').textContent = '$' + T[size]; tray.classList.toggle('n12', size > 6); tray.classList.toggle('n20', size === 20); tray.hidden = !got.length;
       document.body.classList.toggle('has-tray', got.length > 0);
       document.querySelectorAll('[data-pack-size]').forEach(function (b) { b.setAttribute('aria-pressed', String(Number(b.getAttribute('data-pack-size')) === size)); });
       try { localStorage.setItem(KEY, JSON.stringify({ n: size, s: got })); } catch (e) {}

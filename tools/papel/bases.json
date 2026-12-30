@@ -461,6 +461,28 @@
 "c": "#7a3b34"
 },
 {
+"s": "wish-lemon-cake",
+"g": "Painted",
+"t": [
+540,
+250,
+620,
+260
+],
+"c": "#3f4a22"
+},
+{
+"s": "birthday-chocolate-cake",
+"g": "Painted",
+"t": [
+500,
+230,
+820,
+280
+],
+"c": "#FFE9DC"
+},
+{
 "s": "cozy-cat",
 "g": "Painted",
 "t": [
@@ -470,6 +492,28 @@
 300
 ],
 "c": "#5a3d33"
+},
+{
+"s": "birthday-balloons",
+"g": "Painted",
+"t": [
+280,
+520,
+440,
+380
+],
+"c": "#6a3f7a"
+},
+{
+"s": "birthday-tulips",
+"g": "Painted",
+"t": [
+610,
+260,
+660,
+280
+],
+"c": "#FFF3C4"
 },
 {
 "s": "wedding-eucalyptus",
@@ -483,6 +527,28 @@
 "c": "#4d5f55"
 },
 {
+"s": "birthday-toast",
+"g": "Painted",
+"t": [
+500,
+330,
+800,
+280
+],
+"c": "#F0D79A"
+},
+{
+"s": "birthday-gift",
+"g": "Painted",
+"t": [
+500,
+330,
+820,
+300
+],
+"c": "#FFEBDD"
+},
+{
 "s": "thank-you-sage",
 "g": "Leaves",
 "t": [
@@ -492,6 +558,28 @@
 330
 ],
 "c": "#2f4534"
+},
+{
+"s": "birthday-daisies",
+"g": "Painted",
+"t": [
+500,
+700,
+540,
+420
+],
+"c": "#7a3b5a"
+},
+{
+"s": "birthday-kitten",
+"g": "Painted",
+"t": [
+500,
+290,
+820,
+280
+],
+"c": "#2f5a3d"
 },
 {
 "s": "birthday-night",
@@ -505,6 +593,28 @@
 "c": "#F6E7C1"
 },
 {
+"s": "birthday-candles",
+"g": "Painted",
+"t": [
+500,
+300,
+820,
+280
+],
+"c": "#5a2410"
+},
+{
+"s": "birthday-confetti",
+"g": "Painted",
+"t": [
+500,
+700,
+560,
+420
+],
+"c": "#6e2740"
+},
+{
 "s": "thinking-of-you",
 "g": "Painted",
 "t": [
@@ -514,6 +624,28 @@
 300
 ],
 "c": "#29484a"
+},
+{
+"s": "birthday-friend",
+"g": "Painted",
+"t": [
+640,
+280,
+580,
+340
+],
+"c": "#FFFFFF"
+},
+{
+"s": "birthday-grandma",
+"g": "Painted",
+"t": [
+238,
+430,
+390,
+420
+],
+"c": "#5a2d7a"
 },
 {
 "s": "love-burgundy",
@@ -527,6 +659,28 @@
 "c": "#FBE6D3"
 },
 {
+"s": "birthday-grandpa",
+"g": "Painted",
+"t": [
+630,
+220,
+620,
+280
+],
+"c": "#3a2a10"
+},
+{
+"s": "birthday-fox",
+"g": "Painted",
+"t": [
+500,
+250,
+820,
+260
+],
+"c": "#7a2e12"
+},
+{
 "s": "get-well-tea",
 "g": "Painted",
 "t": [
@@ -536,6 +690,28 @@
 320
 ],
 "c": "#3f4f33"
+},
+{
+"s": "birthday-daughter",
+"g": "Painted",
+"t": [
+500,
+290,
+820,
+280
+],
+"c": "#6b3a78"
+},
+{
+"s": "birthday-son",
+"g": "Painted",
+"t": [
+500,
+330,
+820,
+300
+],
+"c": "#4a1c0a"
 },
 {
 "s": "birthday-marigold",
@@ -549,6 +725,28 @@
 "c": "#4a2c17"
 },
 {
+"s": "birthday-sibling",
+"g": "Painted",
+"t": [
+500,
+620,
+560,
+420
+],
+"c": "#FFF6E6"
+},
+{
+"s": "birthday-mom",
+"g": "Painted",
+"t": [
+460,
+250,
+760,
+280
+],
+"c": "#8a2f45"
+},
+{
 "s": "anniversary-gold",
 "g": "Leaves",
 "t": [
@@ -558,6 +756,28 @@
 400
 ],
 "c": "#F3E3B8"
+},
+{
+"s": "birthday-train",
+"g": "Painted",
+"t": [
+500,
+300,
+820,
+280
+],
+"c": "#4a2468"
+},
+{
+"s": "birthday-dad",
+"g": "Painted",
+"t": [
+500,
+320,
+820,
+300
+],
+"c": "#FFE9D6"
 },
 {
 "s": "teacher-pear",
@@ -571,6 +791,28 @@
 "c": "#4f4030"
 },
 {
+"s": "new-year-toast",
+"g": "Painted",
+"t": [
+480,
+310,
+800,
+300
+],
+"c": "#F3DDA0"
+},
+{
+"s": "retirement-hammock",
+"g": "Painted",
+"t": [
+660,
+330,
+560,
+300
+],
+"c": "#FFF1D6"
+},
+{
 "s": "christmas-tree",
 "g": "Leaves",
 "t": [
@@ -580,6 +822,28 @@
 230
 ],
 "c": "#A8322D"
+},
+{
+"s": "baby-booties",
+"g": "Painted",
+"t": [
+500,
+350,
+820,
+300
+],
+"c": "#4a5a2a"
+},
+{
+"s": "good-luck-clover",
+"g": "Painted",
+"t": [
+500,
+330,
+760,
+260
+],
+"c": "#8a6420"
 },
 {
 "s": "mom-coral",
@@ -593,6 +857,28 @@
 "c": "#7b2f34"
 },
 {
+"s": "anniversary-champagne",
+"g": "Painted",
+"t": [
+480,
+220,
+800,
+260
+],
+"c": "#7a5a2a"
+},
+{
+"s": "new-home-keys",
+"g": "Painted",
+"t": [
+500,
+310,
+820,
+300
+],
+"c": "#FFFFFF"
+},
+{
 "s": "graduation-books",
 "g": "Painted",
 "t": [
@@ -602,6 +888,28 @@
 300
 ],
 "c": "#26313f"
+},
+{
+"s": "wedding-rings",
+"g": "Painted",
+"t": [
+480,
+350,
+780,
+320
+],
+"c": "#EBD9A0"
+},
+{
+"s": "baby-shower-stars",
+"g": "Painted",
+"t": [
+690,
+480,
+500,
+440
+],
+"c": "#7a3a35"
 },
 {
 "s": "dad-kraft",
@@ -615,6 +923,28 @@
 "c": "#2b2a22"
 },
 {
+"s": "you-did-it-trophy",
+"g": "Painted",
+"t": [
+500,
+340,
+820,
+300
+],
+"c": "#6b2d10"
+},
+{
+"s": "sorry-violets",
+"g": "Painted",
+"t": [
+245,
+470,
+390,
+360
+],
+"c": "#FFF0F5"
+},
+{
 "s": "christmas-wreath",
 "g": "Leaves",
 "t": [
@@ -624,6 +954,28 @@
 400
 ],
 "c": "#FFF1DA"
+},
+{
+"s": "farewell-suitcase",
+"g": "Painted",
+"t": [
+700,
+400,
+500,
+400
+],
+"c": "#F7EBD2"
+},
+{
+"s": "mom-peonies",
+"g": "Painted",
+"t": [
+560,
+250,
+740,
+280
+],
+"c": "#5a2340"
 },
 {
 "s": "baby-stars",
@@ -637,6 +989,28 @@
 "c": "#3d5a69"
 },
 {
+"s": "valentine-roses",
+"g": "Painted",
+"t": [
+500,
+600,
+480,
+400
+],
+"c": "#5a1d66"
+},
+{
+"s": "engagement-ring",
+"g": "Painted",
+"t": [
+500,
+310,
+820,
+300
+],
+"c": "#7a1418"
+},
+{
 "s": "sympathy-lilies",
 "g": "Painted",
 "t": [
@@ -646,6 +1020,28 @@
 280
 ],
 "c": "#2c4460"
+},
+{
+"s": "new-job-pen",
+"g": "Painted",
+"t": [
+300,
+520,
+480,
+400
+],
+"c": "#5a3420"
+},
+{
+"s": "thank-you-olive-letter",
+"g": "Painted",
+"t": [
+500,
+330,
+820,
+300
+],
+"c": "#2f4478"
 },
 {
 "s": "new-home-olive",
@@ -659,6 +1055,28 @@
 "c": "#4b4a2c"
 },
 {
+"s": "dad-morning-coffee",
+"g": "Painted",
+"t": [
+500,
+310,
+820,
+300
+],
+"c": "#FFE6C4"
+},
+{
+"s": "st-patrick-clovers",
+"g": "Painted",
+"t": [
+500,
+690,
+560,
+420
+],
+"c": "#2f5a26"
+},
+{
 "s": "easter-nest",
 "g": "Painted",
 "t": [
@@ -668,6 +1086,28 @@
 320
 ],
 "c": "#3d5232"
+},
+{
+"s": "miss-you-coffee",
+"g": "Painted",
+"t": [
+500,
+290,
+820,
+280
+],
+"c": "#FFE3C8"
+},
+{
+"s": "just-because-irises",
+"g": "Painted",
+"t": [
+500,
+310,
+820,
+300
+],
+"c": "#553078"
 },
 {
 "s": "christmas-window",
@@ -681,6 +1121,28 @@
 "c": "#24465a"
 },
 {
+"s": "fourth-of-july-stars",
+"g": "Painted",
+"t": [
+640,
+430,
+580,
+360
+],
+"c": "#1f3a6b"
+},
+{
+"s": "love-hands",
+"g": "Painted",
+"t": [
+500,
+290,
+800,
+300
+],
+"c": "#FFF0E0"
+},
+{
 "s": "thanksgiving-pears",
 "g": "Painted",
 "t": [
@@ -690,6 +1152,28 @@
 300
 ],
 "c": "#4a3a22"
+},
+{
+"s": "love-kittens",
+"g": "Painted",
+"t": [
+500,
+270,
+800,
+280
+],
+"c": "#FFF0F3"
+},
+{
+"s": "love-mugs",
+"g": "Painted",
+"t": [
+500,
+330,
+820,
+300
+],
+"c": "#8f1d1f"
 },
 {
 "s": "halloween-porch",
@@ -703,6 +1187,28 @@
 "c": "#5a2f18"
 },
 {
+"s": "love-swallows",
+"g": "Painted",
+"t": [
+230,
+700,
+360,
+520
+],
+"c": "#F7EBD2"
+},
+{
+"s": "love-climbing-roses",
+"g": "Painted",
+"t": [
+680,
+640,
+520,
+360
+],
+"c": "#7a1418"
+},
+{
 "s": "communion-chalice",
 "g": "Painted",
 "t": [
@@ -712,6 +1218,28 @@
 280
 ],
 "c": "#F3DFA6"
+},
+{
+"s": "love-stitched-hearts",
+"g": "Painted",
+"t": [
+500,
+320,
+820,
+320
+],
+"c": "#FFE9D6"
+},
+{
+"s": "love-coffee-and-book",
+"g": "Painted",
+"t": [
+500,
+280,
+820,
+300
+],
+"c": "#5a2410"
 },
 {
 "s": "baptism-shell",
@@ -725,6 +1253,28 @@
 "c": "#6b5638"
 },
 {
+"s": "love-hedgehogs",
+"g": "Painted",
+"t": [
+500,
+330,
+800,
+280
+],
+"c": "#4f2c6b"
+},
+{
+"s": "thank-you-wildflowers",
+"g": "Painted",
+"t": [
+500,
+300,
+800,
+280
+],
+"c": "#FFFFFF"
+},
+{
 "s": "confirmation-dove",
 "g": "Painted",
 "t": [
@@ -734,6 +1284,28 @@
 280
 ],
 "c": "#FFF4E2"
+},
+{
+"s": "thank-you-chocolates",
+"g": "Painted",
+"t": [
+500,
+350,
+820,
+320
+],
+"c": "#8f1f35"
+},
+{
+"s": "thank-you-pears",
+"g": "Painted",
+"t": [
+700,
+330,
+460,
+360
+],
+"c": "#4a5a22"
 },
 {
 "s": "risen-lilies",
@@ -747,6 +1319,28 @@
 "c": "#1f4474"
 },
 {
+"s": "thank-you-freesias",
+"g": "Painted",
+"t": [
+290,
+560,
+460,
+420
+],
+"c": "#4a2d6e"
+},
+{
+"s": "thank-you-open-hands",
+"g": "Painted",
+"t": [
+500,
+330,
+800,
+300
+],
+"c": "#F0D79A"
+},
+{
 "s": "feast-candle",
 "g": "Painted",
 "t": [
@@ -756,6 +1350,105 @@
 280
 ],
 "c": "#5f3b34"
+},
+{
+"s": "thank-you-wheat",
+"g": "Painted",
+"t": [
+690,
+400,
+500,
+400
+],
+"c": "#FFEFD2"
+},
+{
+"s": "thank-you-daisies",
+"g": "Painted",
+"t": [
+500,
+270,
+820,
+300
+],
+"c": "#5a2a08"
+},
+{
+"s": "baby-paper-clouds",
+"g": "Painted",
+"t": [
+255,
+640,
+400,
+460
+],
+"c": "#1f4a6b"
+},
+{
+"s": "baby-blanket",
+"g": "Painted",
+"t": [
+500,
+350,
+820,
+320
+],
+"c": "#FFF3EC"
+},
+{
+"s": "baby-bunny",
+"g": "Painted",
+"t": [
+500,
+320,
+820,
+300
+],
+"c": "#5a2d7a"
+},
+{
+"s": "baby-olive-socks",
+"g": "Painted",
+"t": [
+650,
+520,
+540,
+420
+],
+"c": "#4a5a2a"
+},
+{
+"s": "baby-crib",
+"g": "Painted",
+"t": [
+500,
+350,
+820,
+280
+],
+"c": "#EBD9A0"
+},
+{
+"s": "baby-moon-balloons",
+"g": "Painted",
+"t": [
+500,
+700,
+560,
+440
+],
+"c": "#4a5f8f"
+},
+{
+"s": "baby-toy-basket",
+"g": "Painted",
+"t": [
+500,
+290,
+820,
+300
+],
+"c": "#FFF3E2"
 },
 {
 "s": "photo-wedding-eucalyptus",

@@ -83723,8 +83723,8 @@
       18
      ],
      [
-      24,
-      30
+      20,
+      28
      ]
     ]
    },
@@ -83742,8 +83742,8 @@
       36
      ],
      [
-      24,
-      60
+      20,
+      56
      ]
     ]
    },
@@ -89697,2646 +89697,6 @@
      "bookmark/nashville-ar"
     ]
    },
-   "sticker-set/dogs": {
-    "type": "sticker",
-    "title": "The dog lover pack, 6 stickers",
-    "lang": "en",
-    "price": 12,
-    "set": [
-     "sticker/furry-friends/dog-mom-classic",
-     "sticker/furry-friends/who-rescued-who-classic",
-     "sticker/furry-friends/life-is-ruff",
-     "sticker/furry-friends/walk-time-painted",
-     "sticker/furry-friends/fetch-expert-painted",
-     "sticker/bumper-stickers/dog-on-board"
-    ]
-   },
-   "sticker-set/dogs-pt": {
-    "type": "sticker",
-    "title": "The dog lover pack, 6 stickers",
-    "lang": "pt",
-    "price": 12,
-    "set": [
-     "sticker/furry-friends/dog-mom-classic-pt",
-     "sticker/furry-friends/who-rescued-who-classic-pt",
-     "sticker/furry-friends/life-is-ruff-pt",
-     "sticker/furry-friends/walk-time-painted-pt",
-     "sticker/furry-friends/fetch-expert-painted-pt",
-     "sticker/bumper-stickers/dog-on-board-pt"
-    ]
-   },
-   "sticker-set/dogs-es": {
-    "type": "sticker",
-    "title": "The dog lover pack, 6 stickers",
-    "lang": "es",
-    "price": 12,
-    "set": [
-     "sticker/furry-friends/dog-mom-classic-es",
-     "sticker/furry-friends/who-rescued-who-classic-es",
-     "sticker/furry-friends/life-is-ruff-es",
-     "sticker/furry-friends/walk-time-painted-es",
-     "sticker/furry-friends/fetch-expert-painted-es",
-     "sticker/bumper-stickers/dog-on-board-es"
-    ]
-   },
-   "sticker-set/dogs-fr": {
-    "type": "sticker",
-    "title": "The dog lover pack, 6 stickers",
-    "lang": "fr",
-    "price": 12,
-    "set": [
-     "sticker/furry-friends/dog-mom-classic-fr",
-     "sticker/furry-friends/who-rescued-who-classic-fr",
-     "sticker/furry-friends/life-is-ruff-fr",
-     "sticker/furry-friends/walk-time-painted-fr",
-     "sticker/furry-friends/fetch-expert-painted-fr",
-     "sticker/bumper-stickers/dog-on-board-fr"
-    ]
-   },
-   "sticker-set/dogs-fil": {
-    "type": "sticker",
-    "title": "The dog lover pack, 6 stickers",
-    "lang": "fil",
-    "price": 12,
-    "set": [
-     "sticker/furry-friends/dog-mom-classic-fil",
-     "sticker/furry-friends/who-rescued-who-classic-fil",
-     "sticker/furry-friends/life-is-ruff-fil",
-     "sticker/furry-friends/walk-time-painted-fil",
-     "sticker/furry-friends/fetch-expert-painted-fil",
-     "sticker/bumper-stickers/dog-on-board-fil"
-    ]
-   },
-   "sticker-set/dogs-vi": {
-    "type": "sticker",
-    "title": "The dog lover pack, 6 stickers",
-    "lang": "vi",
-    "price": 12,
-    "set": [
-     "sticker/furry-friends/dog-mom-classic-vi",
-     "sticker/furry-friends/who-rescued-who-classic-vi",
-     "sticker/furry-friends/life-is-ruff-vi",
-     "sticker/furry-friends/walk-time-painted-vi",
-     "sticker/furry-friends/fetch-expert-painted-vi",
-     "sticker/bumper-stickers/dog-on-board-vi"
-    ]
-   },
-   "sticker-set/dogs-zh": {
-    "type": "sticker",
-    "title": "The dog lover pack, 6 stickers",
-    "lang": "zh",
-    "price": 12,
-    "set": [
-     "sticker/furry-friends/dog-mom-classic-zh",
-     "sticker/furry-friends/who-rescued-who-classic-zh",
-     "sticker/furry-friends/life-is-ruff-zh",
-     "sticker/furry-friends/walk-time-painted",
-     "sticker/furry-friends/fetch-expert-painted",
-     "sticker/bumper-stickers/dog-on-board-zh"
-    ]
-   },
-   "sticker-set/dogs-ko": {
-    "type": "sticker",
-    "title": "The dog lover pack, 6 stickers",
-    "lang": "ko",
-    "price": 12,
-    "set": [
-     "sticker/furry-friends/dog-mom-classic-ko",
-     "sticker/furry-friends/who-rescued-who-classic-ko",
-     "sticker/furry-friends/life-is-ruff-ko",
-     "sticker/furry-friends/walk-time-painted",
-     "sticker/furry-friends/fetch-expert-painted",
-     "sticker/bumper-stickers/dog-on-board-ko"
-    ]
-   },
-   "sticker-set/dogs-ru": {
-    "type": "sticker",
-    "title": "The dog lover pack, 6 stickers",
-    "lang": "ru",
-    "price": 12,
-    "set": [
-     "sticker/furry-friends/dog-mom-classic-ru",
-     "sticker/furry-friends/who-rescued-who-classic-ru",
-     "sticker/furry-friends/life-is-ruff-ru",
-     "sticker/furry-friends/walk-time-painted",
-     "sticker/furry-friends/fetch-expert-painted",
-     "sticker/bumper-stickers/dog-on-board-ru"
-    ]
-   },
-   "sticker-set/dogs-ar": {
-    "type": "sticker",
-    "title": "The dog lover pack, 6 stickers",
-    "lang": "ar",
-    "price": 12,
-    "set": [
-     "sticker/furry-friends/dog-mom-classic-ar",
-     "sticker/furry-friends/who-rescued-who-classic-ar",
-     "sticker/furry-friends/life-is-ruff-ar",
-     "sticker/furry-friends/walk-time-painted",
-     "sticker/furry-friends/fetch-expert-painted",
-     "sticker/bumper-stickers/dog-on-board-ar"
-    ]
-   },
-   "sticker-set/cats": {
-    "type": "sticker",
-    "title": "The cat lover pack, 6 stickers",
-    "lang": "en",
-    "price": 12,
-    "set": [
-     "sticker/furry-friends/cat-mom-classic",
-     "sticker/furry-friends/crazy-cat-lady-classic",
-     "sticker/furry-friends/if-i-fits-i-sits",
-     "sticker/furry-friends/personal-space-painted",
-     "sticker/furry-friends/purr-more-painted",
-     "sticker/furry-friends/bird-watcher"
-    ]
-   },
-   "sticker-set/cats-pt": {
-    "type": "sticker",
-    "title": "The cat lover pack, 6 stickers",
-    "lang": "pt",
-    "price": 12,
-    "set": [
-     "sticker/furry-friends/cat-mom-classic-pt",
-     "sticker/furry-friends/crazy-cat-lady-classic-pt",
-     "sticker/furry-friends/if-i-fits-i-sits-pt",
-     "sticker/furry-friends/personal-space-painted-pt",
-     "sticker/furry-friends/purr-more-painted-pt",
-     "sticker/furry-friends/bird-watcher-pt"
-    ]
-   },
-   "sticker-set/cats-es": {
-    "type": "sticker",
-    "title": "The cat lover pack, 6 stickers",
-    "lang": "es",
-    "price": 12,
-    "set": [
-     "sticker/furry-friends/cat-mom-classic-es",
-     "sticker/furry-friends/crazy-cat-lady-classic-es",
-     "sticker/furry-friends/if-i-fits-i-sits-es",
-     "sticker/furry-friends/personal-space-painted-es",
-     "sticker/furry-friends/purr-more-painted-es",
-     "sticker/furry-friends/bird-watcher-es"
-    ]
-   },
-   "sticker-set/cats-fr": {
-    "type": "sticker",
-    "title": "The cat lover pack, 6 stickers",
-    "lang": "fr",
-    "price": 12,
-    "set": [
-     "sticker/furry-friends/cat-mom-classic-fr",
-     "sticker/furry-friends/crazy-cat-lady-classic-fr",
-     "sticker/furry-friends/if-i-fits-i-sits-fr",
-     "sticker/furry-friends/personal-space-painted-fr",
-     "sticker/furry-friends/purr-more-painted-fr",
-     "sticker/furry-friends/bird-watcher-fr"
-    ]
-   },
-   "sticker-set/cats-fil": {
-    "type": "sticker",
-    "title": "The cat lover pack, 6 stickers",
-    "lang": "fil",
-    "price": 12,
-    "set": [
-     "sticker/furry-friends/cat-mom-classic-fil",
-     "sticker/furry-friends/crazy-cat-lady-classic-fil",
-     "sticker/furry-friends/if-i-fits-i-sits-fil",
-     "sticker/furry-friends/personal-space-painted-fil",
-     "sticker/furry-friends/purr-more-painted-fil",
-     "sticker/furry-friends/bird-watcher-fil"
-    ]
-   },
-   "sticker-set/cats-vi": {
-    "type": "sticker",
-    "title": "The cat lover pack, 6 stickers",
-    "lang": "vi",
-    "price": 12,
-    "set": [
-     "sticker/furry-friends/cat-mom-classic-vi",
-     "sticker/furry-friends/crazy-cat-lady-classic-vi",
-     "sticker/furry-friends/if-i-fits-i-sits-vi",
-     "sticker/furry-friends/personal-space-painted-vi",
-     "sticker/furry-friends/purr-more-painted-vi",
-     "sticker/furry-friends/bird-watcher-vi"
-    ]
-   },
-   "sticker-set/cats-zh": {
-    "type": "sticker",
-    "title": "The cat lover pack, 6 stickers",
-    "lang": "zh",
-    "price": 12,
-    "set": [
-     "sticker/furry-friends/cat-mom-classic-zh",
-     "sticker/furry-friends/crazy-cat-lady-classic-zh",
-     "sticker/furry-friends/if-i-fits-i-sits-zh",
-     "sticker/furry-friends/personal-space-painted",
-     "sticker/furry-friends/purr-more-painted",
-     "sticker/furry-friends/bird-watcher-zh"
-    ]
-   },
-   "sticker-set/cats-ko": {
-    "type": "sticker",
-    "title": "The cat lover pack, 6 stickers",
-    "lang": "ko",
-    "price": 12,
-    "set": [
-     "sticker/furry-friends/cat-mom-classic-ko",
-     "sticker/furry-friends/crazy-cat-lady-classic-ko",
-     "sticker/furry-friends/if-i-fits-i-sits-ko",
-     "sticker/furry-friends/personal-space-painted",
-     "sticker/furry-friends/purr-more-painted",
-     "sticker/furry-friends/bird-watcher-ko"
-    ]
-   },
-   "sticker-set/cats-ru": {
-    "type": "sticker",
-    "title": "The cat lover pack, 6 stickers",
-    "lang": "ru",
-    "price": 12,
-    "set": [
-     "sticker/furry-friends/cat-mom-classic-ru",
-     "sticker/furry-friends/crazy-cat-lady-classic-ru",
-     "sticker/furry-friends/if-i-fits-i-sits-ru",
-     "sticker/furry-friends/personal-space-painted",
-     "sticker/furry-friends/purr-more-painted",
-     "sticker/furry-friends/bird-watcher-ru"
-    ]
-   },
-   "sticker-set/cats-ar": {
-    "type": "sticker",
-    "title": "The cat lover pack, 6 stickers",
-    "lang": "ar",
-    "price": 12,
-    "set": [
-     "sticker/furry-friends/cat-mom-classic-ar",
-     "sticker/furry-friends/crazy-cat-lady-classic-ar",
-     "sticker/furry-friends/if-i-fits-i-sits-ar",
-     "sticker/furry-friends/personal-space-painted",
-     "sticker/furry-friends/purr-more-painted",
-     "sticker/furry-friends/bird-watcher-ar"
-    ]
-   },
-   "sticker-set/readers": {
-    "type": "sticker",
-    "title": "The book lover pack, 6 stickers",
-    "lang": "en",
-    "price": 12,
-    "set": [
-     "sticker/home-notes/just-one-more-chapter-painted",
-     "sticker/fall/falling-for-books-painted",
-     "sticker/home-notes/quiet-time-painted",
-     "sticker/home-notes/tea-for-two-painted",
-     "sticker/storybook-classics/the-secret-garden-painted",
-     "sticker/storybook-classics/little-women-painted"
-    ]
-   },
-   "sticker-set/readers-pt": {
-    "type": "sticker",
-    "title": "The book lover pack, 6 stickers",
-    "lang": "pt",
-    "price": 12,
-    "set": [
-     "sticker/home-notes/just-one-more-chapter-painted-pt",
-     "sticker/fall/falling-for-books-painted-pt",
-     "sticker/home-notes/quiet-time-painted-pt",
-     "sticker/home-notes/tea-for-two-painted-pt",
-     "sticker/storybook-classics/the-secret-garden-painted",
-     "sticker/storybook-classics/little-women-painted"
-    ]
-   },
-   "sticker-set/readers-es": {
-    "type": "sticker",
-    "title": "The book lover pack, 6 stickers",
-    "lang": "es",
-    "price": 12,
-    "set": [
-     "sticker/home-notes/just-one-more-chapter-painted-es",
-     "sticker/fall/falling-for-books-painted-es",
-     "sticker/home-notes/quiet-time-painted-es",
-     "sticker/home-notes/tea-for-two-painted-es",
-     "sticker/storybook-classics/the-secret-garden-painted",
-     "sticker/storybook-classics/little-women-painted"
-    ]
-   },
-   "sticker-set/readers-fr": {
-    "type": "sticker",
-    "title": "The book lover pack, 6 stickers",
-    "lang": "fr",
-    "price": 12,
-    "set": [
-     "sticker/home-notes/just-one-more-chapter-painted-fr",
-     "sticker/fall/falling-for-books-painted-fr",
-     "sticker/home-notes/quiet-time-painted-fr",
-     "sticker/home-notes/tea-for-two-painted-fr",
-     "sticker/storybook-classics/the-secret-garden-painted",
-     "sticker/storybook-classics/little-women-painted"
-    ]
-   },
-   "sticker-set/readers-fil": {
-    "type": "sticker",
-    "title": "The book lover pack, 6 stickers",
-    "lang": "fil",
-    "price": 12,
-    "set": [
-     "sticker/home-notes/just-one-more-chapter-painted",
-     "sticker/fall/falling-for-books-painted-fil",
-     "sticker/home-notes/quiet-time-painted",
-     "sticker/home-notes/tea-for-two-painted",
-     "sticker/storybook-classics/the-secret-garden-painted",
-     "sticker/storybook-classics/little-women-painted"
-    ]
-   },
-   "sticker-set/readers-vi": {
-    "type": "sticker",
-    "title": "The book lover pack, 6 stickers",
-    "lang": "vi",
-    "price": 12,
-    "set": [
-     "sticker/home-notes/just-one-more-chapter-painted-vi",
-     "sticker/fall/falling-for-books-painted-vi",
-     "sticker/home-notes/quiet-time-painted-vi",
-     "sticker/home-notes/tea-for-two-painted-vi",
-     "sticker/storybook-classics/the-secret-garden-painted",
-     "sticker/storybook-classics/little-women-painted"
-    ]
-   },
-   "sticker-set/readers-zh": {
-    "type": "sticker",
-    "title": "The book lover pack, 6 stickers",
-    "lang": "zh",
-    "price": 12,
-    "set": [
-     "sticker/home-notes/just-one-more-chapter-painted-zh",
-     "sticker/fall/falling-for-books-painted-zh",
-     "sticker/home-notes/quiet-time-painted-zh",
-     "sticker/home-notes/tea-for-two-painted-zh",
-     "sticker/storybook-classics/the-secret-garden-painted",
-     "sticker/storybook-classics/little-women-painted"
-    ]
-   },
-   "sticker-set/readers-ko": {
-    "type": "sticker",
-    "title": "The book lover pack, 6 stickers",
-    "lang": "ko",
-    "price": 12,
-    "set": [
-     "sticker/home-notes/just-one-more-chapter-painted",
-     "sticker/fall/falling-for-books-painted",
-     "sticker/home-notes/quiet-time-painted",
-     "sticker/home-notes/tea-for-two-painted",
-     "sticker/storybook-classics/the-secret-garden-painted",
-     "sticker/storybook-classics/little-women-painted"
-    ]
-   },
-   "sticker-set/readers-ru": {
-    "type": "sticker",
-    "title": "The book lover pack, 6 stickers",
-    "lang": "ru",
-    "price": 12,
-    "set": [
-     "sticker/home-notes/just-one-more-chapter-painted",
-     "sticker/fall/falling-for-books-painted",
-     "sticker/home-notes/quiet-time-painted",
-     "sticker/home-notes/tea-for-two-painted",
-     "sticker/storybook-classics/the-secret-garden-painted",
-     "sticker/storybook-classics/little-women-painted"
-    ]
-   },
-   "sticker-set/readers-ar": {
-    "type": "sticker",
-    "title": "The book lover pack, 6 stickers",
-    "lang": "ar",
-    "price": 12,
-    "set": [
-     "sticker/home-notes/just-one-more-chapter-painted",
-     "sticker/fall/falling-for-books-painted",
-     "sticker/home-notes/quiet-time-painted",
-     "sticker/home-notes/tea-for-two-painted",
-     "sticker/storybook-classics/the-secret-garden-painted",
-     "sticker/storybook-classics/little-women-painted"
-    ]
-   },
-   "sticker-set/coffee": {
-    "type": "sticker",
-    "title": "The coffee pack, 6 stickers",
-    "lang": "en",
-    "price": 12,
-    "set": [
-     "sticker/kitchen-words/but-first-coffee-classic",
-     "sticker/kitchen-words/rise-and-shine-painted",
-     "sticker/kitchen-words/life-happens-coffee-helps",
-     "sticker/bumper-stickers/running-on-coffee-painted",
-     "sticker/home-notes/slow-mornings-painted",
-     "sticker/americana/pie-and-coffee-painted"
-    ]
-   },
-   "sticker-set/coffee-pt": {
-    "type": "sticker",
-    "title": "The coffee pack, 6 stickers",
-    "lang": "pt",
-    "price": 12,
-    "set": [
-     "sticker/kitchen-words/but-first-coffee-classic-pt",
-     "sticker/kitchen-words/rise-and-shine-painted-pt",
-     "sticker/kitchen-words/life-happens-coffee-helps-pt",
-     "sticker/bumper-stickers/running-on-coffee-painted-pt",
-     "sticker/home-notes/slow-mornings-painted-pt",
-     "sticker/americana/pie-and-coffee-painted"
-    ]
-   },
-   "sticker-set/coffee-es": {
-    "type": "sticker",
-    "title": "The coffee pack, 6 stickers",
-    "lang": "es",
-    "price": 12,
-    "set": [
-     "sticker/kitchen-words/but-first-coffee-classic-es",
-     "sticker/kitchen-words/rise-and-shine-painted-es",
-     "sticker/kitchen-words/life-happens-coffee-helps-es",
-     "sticker/bumper-stickers/running-on-coffee-painted-es",
-     "sticker/home-notes/slow-mornings-painted-es",
-     "sticker/americana/pie-and-coffee-painted"
-    ]
-   },
-   "sticker-set/coffee-fr": {
-    "type": "sticker",
-    "title": "The coffee pack, 6 stickers",
-    "lang": "fr",
-    "price": 12,
-    "set": [
-     "sticker/kitchen-words/but-first-coffee-classic-fr",
-     "sticker/kitchen-words/rise-and-shine-painted-fr",
-     "sticker/kitchen-words/life-happens-coffee-helps-fr",
-     "sticker/bumper-stickers/running-on-coffee-painted-fr",
-     "sticker/home-notes/slow-mornings-painted-fr",
-     "sticker/americana/pie-and-coffee-painted"
-    ]
-   },
-   "sticker-set/coffee-fil": {
-    "type": "sticker",
-    "title": "The coffee pack, 6 stickers",
-    "lang": "fil",
-    "price": 12,
-    "set": [
-     "sticker/kitchen-words/but-first-coffee-classic-fil",
-     "sticker/kitchen-words/rise-and-shine-painted-fil",
-     "sticker/kitchen-words/life-happens-coffee-helps-fil",
-     "sticker/bumper-stickers/running-on-coffee-painted-fil",
-     "sticker/home-notes/slow-mornings-painted",
-     "sticker/americana/pie-and-coffee-painted"
-    ]
-   },
-   "sticker-set/coffee-vi": {
-    "type": "sticker",
-    "title": "The coffee pack, 6 stickers",
-    "lang": "vi",
-    "price": 12,
-    "set": [
-     "sticker/kitchen-words/but-first-coffee-classic-vi",
-     "sticker/kitchen-words/rise-and-shine-painted-vi",
-     "sticker/kitchen-words/life-happens-coffee-helps-vi",
-     "sticker/bumper-stickers/running-on-coffee-painted-vi",
-     "sticker/home-notes/slow-mornings-painted-vi",
-     "sticker/americana/pie-and-coffee-painted"
-    ]
-   },
-   "sticker-set/coffee-zh": {
-    "type": "sticker",
-    "title": "The coffee pack, 6 stickers",
-    "lang": "zh",
-    "price": 12,
-    "set": [
-     "sticker/kitchen-words/but-first-coffee-classic-zh",
-     "sticker/kitchen-words/rise-and-shine-painted",
-     "sticker/kitchen-words/life-happens-coffee-helps-zh",
-     "sticker/bumper-stickers/running-on-coffee-painted",
-     "sticker/home-notes/slow-mornings-painted-zh",
-     "sticker/americana/pie-and-coffee-painted"
-    ]
-   },
-   "sticker-set/coffee-ko": {
-    "type": "sticker",
-    "title": "The coffee pack, 6 stickers",
-    "lang": "ko",
-    "price": 12,
-    "set": [
-     "sticker/kitchen-words/but-first-coffee-classic-ko",
-     "sticker/kitchen-words/rise-and-shine-painted",
-     "sticker/kitchen-words/life-happens-coffee-helps-ko",
-     "sticker/bumper-stickers/running-on-coffee-painted",
-     "sticker/home-notes/slow-mornings-painted",
-     "sticker/americana/pie-and-coffee-painted"
-    ]
-   },
-   "sticker-set/coffee-ru": {
-    "type": "sticker",
-    "title": "The coffee pack, 6 stickers",
-    "lang": "ru",
-    "price": 12,
-    "set": [
-     "sticker/kitchen-words/but-first-coffee-classic-ru",
-     "sticker/kitchen-words/rise-and-shine-painted",
-     "sticker/kitchen-words/life-happens-coffee-helps-ru",
-     "sticker/bumper-stickers/running-on-coffee-painted",
-     "sticker/home-notes/slow-mornings-painted",
-     "sticker/americana/pie-and-coffee-painted"
-    ]
-   },
-   "sticker-set/coffee-ar": {
-    "type": "sticker",
-    "title": "The coffee pack, 6 stickers",
-    "lang": "ar",
-    "price": 12,
-    "set": [
-     "sticker/kitchen-words/but-first-coffee-classic-ar",
-     "sticker/kitchen-words/rise-and-shine-painted",
-     "sticker/kitchen-words/life-happens-coffee-helps-ar",
-     "sticker/bumper-stickers/running-on-coffee-painted",
-     "sticker/home-notes/slow-mornings-painted",
-     "sticker/americana/pie-and-coffee-painted"
-    ]
-   },
-   "sticker-set/road-trip": {
-    "type": "sticker",
-    "title": "The road trip pack, 6 stickers",
-    "lang": "en",
-    "price": 12,
-    "set": [
-     "sticker/bumper-stickers/take-the-scenic-route-painted",
-     "sticker/bumper-stickers/adventure-awaits-painted",
-     "sticker/bumper-stickers/road-trip-ready",
-     "sticker/bumper-stickers/keep-it-weird-painted",
-     "sticker/bumper-stickers/i-brake-for-coffee",
-     "sticker/americana/the-mother-road-painted"
-    ]
-   },
-   "sticker-set/road-trip-pt": {
-    "type": "sticker",
-    "title": "The road trip pack, 6 stickers",
-    "lang": "pt",
-    "price": 12,
-    "set": [
-     "sticker/bumper-stickers/take-the-scenic-route-painted-pt",
-     "sticker/bumper-stickers/adventure-awaits-painted-pt",
-     "sticker/bumper-stickers/road-trip-ready-pt",
-     "sticker/bumper-stickers/keep-it-weird-painted-pt",
-     "sticker/bumper-stickers/i-brake-for-coffee-pt",
-     "sticker/americana/the-mother-road-painted"
-    ]
-   },
-   "sticker-set/road-trip-es": {
-    "type": "sticker",
-    "title": "The road trip pack, 6 stickers",
-    "lang": "es",
-    "price": 12,
-    "set": [
-     "sticker/bumper-stickers/take-the-scenic-route-painted-es",
-     "sticker/bumper-stickers/adventure-awaits-painted-es",
-     "sticker/bumper-stickers/road-trip-ready-es",
-     "sticker/bumper-stickers/keep-it-weird-painted-es",
-     "sticker/bumper-stickers/i-brake-for-coffee-es",
-     "sticker/americana/the-mother-road-painted"
-    ]
-   },
-   "sticker-set/road-trip-fr": {
-    "type": "sticker",
-    "title": "The road trip pack, 6 stickers",
-    "lang": "fr",
-    "price": 12,
-    "set": [
-     "sticker/bumper-stickers/take-the-scenic-route-painted-fr",
-     "sticker/bumper-stickers/adventure-awaits-painted-fr",
-     "sticker/bumper-stickers/road-trip-ready-fr",
-     "sticker/bumper-stickers/keep-it-weird-painted-fr",
-     "sticker/bumper-stickers/i-brake-for-coffee-fr",
-     "sticker/americana/the-mother-road-painted"
-    ]
-   },
-   "sticker-set/road-trip-fil": {
-    "type": "sticker",
-    "title": "The road trip pack, 6 stickers",
-    "lang": "fil",
-    "price": 12,
-    "set": [
-     "sticker/bumper-stickers/take-the-scenic-route-painted-fil",
-     "sticker/bumper-stickers/adventure-awaits-painted-fil",
-     "sticker/bumper-stickers/road-trip-ready-fil",
-     "sticker/bumper-stickers/keep-it-weird-painted-fil",
-     "sticker/bumper-stickers/i-brake-for-coffee-fil",
-     "sticker/americana/the-mother-road-painted"
-    ]
-   },
-   "sticker-set/road-trip-vi": {
-    "type": "sticker",
-    "title": "The road trip pack, 6 stickers",
-    "lang": "vi",
-    "price": 12,
-    "set": [
-     "sticker/bumper-stickers/take-the-scenic-route-painted-vi",
-     "sticker/bumper-stickers/adventure-awaits-painted-vi",
-     "sticker/bumper-stickers/road-trip-ready-vi",
-     "sticker/bumper-stickers/keep-it-weird-painted-vi",
-     "sticker/bumper-stickers/i-brake-for-coffee-vi",
-     "sticker/americana/the-mother-road-painted"
-    ]
-   },
-   "sticker-set/road-trip-zh": {
-    "type": "sticker",
-    "title": "The road trip pack, 6 stickers",
-    "lang": "zh",
-    "price": 12,
-    "set": [
-     "sticker/bumper-stickers/take-the-scenic-route-painted",
-     "sticker/bumper-stickers/adventure-awaits-painted",
-     "sticker/bumper-stickers/road-trip-ready-zh",
-     "sticker/bumper-stickers/keep-it-weird-painted-zh",
-     "sticker/bumper-stickers/i-brake-for-coffee-zh",
-     "sticker/americana/the-mother-road-painted"
-    ]
-   },
-   "sticker-set/road-trip-ko": {
-    "type": "sticker",
-    "title": "The road trip pack, 6 stickers",
-    "lang": "ko",
-    "price": 12,
-    "set": [
-     "sticker/bumper-stickers/take-the-scenic-route-painted",
-     "sticker/bumper-stickers/adventure-awaits-painted",
-     "sticker/bumper-stickers/road-trip-ready-ko",
-     "sticker/bumper-stickers/keep-it-weird-painted",
-     "sticker/bumper-stickers/i-brake-for-coffee-ko",
-     "sticker/americana/the-mother-road-painted"
-    ]
-   },
-   "sticker-set/road-trip-ru": {
-    "type": "sticker",
-    "title": "The road trip pack, 6 stickers",
-    "lang": "ru",
-    "price": 12,
-    "set": [
-     "sticker/bumper-stickers/take-the-scenic-route-painted",
-     "sticker/bumper-stickers/adventure-awaits-painted",
-     "sticker/bumper-stickers/road-trip-ready-ru",
-     "sticker/bumper-stickers/keep-it-weird-painted",
-     "sticker/bumper-stickers/i-brake-for-coffee-ru",
-     "sticker/americana/the-mother-road-painted"
-    ]
-   },
-   "sticker-set/road-trip-ar": {
-    "type": "sticker",
-    "title": "The road trip pack, 6 stickers",
-    "lang": "ar",
-    "price": 12,
-    "set": [
-     "sticker/bumper-stickers/take-the-scenic-route-painted",
-     "sticker/bumper-stickers/adventure-awaits-painted",
-     "sticker/bumper-stickers/road-trip-ready-ar",
-     "sticker/bumper-stickers/keep-it-weird-painted",
-     "sticker/bumper-stickers/i-brake-for-coffee-ar",
-     "sticker/americana/the-mother-road-painted"
-    ]
-   },
-   "sticker-set/faith": {
-    "type": "sticker",
-    "title": "The faith pack, 6 stickers",
-    "lang": "en",
-    "price": 12,
-    "set": [
-     "sticker/faith-christian/faith-hope-love",
-     "sticker/faith-christian/be-still-and-know",
-     "sticker/faith-christian/i-can-do-all-things",
-     "sticker/faith-christian/love-never-fails",
-     "sticker/faith-christian/the-joy-of-the-lord",
-     "sticker/faith-christian/trust-in-the-lord"
-    ]
-   },
-   "sticker-set/faith-pt": {
-    "type": "sticker",
-    "title": "The faith pack, 6 stickers",
-    "lang": "pt",
-    "price": 12,
-    "set": [
-     "sticker/faith-christian/faith-hope-love-pt",
-     "sticker/faith-christian/be-still-and-know-pt",
-     "sticker/faith-christian/i-can-do-all-things-pt",
-     "sticker/faith-christian/love-never-fails-pt",
-     "sticker/faith-christian/the-joy-of-the-lord-pt",
-     "sticker/faith-christian/trust-in-the-lord-pt"
-    ]
-   },
-   "sticker-set/faith-es": {
-    "type": "sticker",
-    "title": "The faith pack, 6 stickers",
-    "lang": "es",
-    "price": 12,
-    "set": [
-     "sticker/faith-christian/faith-hope-love-es",
-     "sticker/faith-christian/be-still-and-know-es",
-     "sticker/faith-christian/i-can-do-all-things-es",
-     "sticker/faith-christian/love-never-fails-es",
-     "sticker/faith-christian/the-joy-of-the-lord-es",
-     "sticker/faith-christian/trust-in-the-lord-es"
-    ]
-   },
-   "sticker-set/faith-fr": {
-    "type": "sticker",
-    "title": "The faith pack, 6 stickers",
-    "lang": "fr",
-    "price": 12,
-    "set": [
-     "sticker/faith-christian/faith-hope-love-fr",
-     "sticker/faith-christian/be-still-and-know-fr",
-     "sticker/faith-christian/i-can-do-all-things-fr",
-     "sticker/faith-christian/love-never-fails-fr",
-     "sticker/faith-christian/the-joy-of-the-lord-fr",
-     "sticker/faith-christian/trust-in-the-lord-fr"
-    ]
-   },
-   "sticker-set/faith-fil": {
-    "type": "sticker",
-    "title": "The faith pack, 6 stickers",
-    "lang": "fil",
-    "price": 12,
-    "set": [
-     "sticker/faith-christian/faith-hope-love-fil",
-     "sticker/faith-christian/be-still-and-know-fil",
-     "sticker/faith-christian/i-can-do-all-things-fil",
-     "sticker/faith-christian/love-never-fails-fil",
-     "sticker/faith-christian/the-joy-of-the-lord-fil",
-     "sticker/faith-christian/trust-in-the-lord-fil"
-    ]
-   },
-   "sticker-set/faith-vi": {
-    "type": "sticker",
-    "title": "The faith pack, 6 stickers",
-    "lang": "vi",
-    "price": 12,
-    "set": [
-     "sticker/faith-christian/faith-hope-love-vi",
-     "sticker/faith-christian/be-still-and-know-vi",
-     "sticker/faith-christian/i-can-do-all-things-vi",
-     "sticker/faith-christian/love-never-fails-vi",
-     "sticker/faith-christian/the-joy-of-the-lord-vi",
-     "sticker/faith-christian/trust-in-the-lord-vi"
-    ]
-   },
-   "sticker-set/faith-zh": {
-    "type": "sticker",
-    "title": "The faith pack, 6 stickers",
-    "lang": "zh",
-    "price": 12,
-    "set": [
-     "sticker/faith-christian/faith-hope-love-zh",
-     "sticker/faith-christian/be-still-and-know-zh",
-     "sticker/faith-christian/i-can-do-all-things-zh",
-     "sticker/faith-christian/love-never-fails-zh",
-     "sticker/faith-christian/the-joy-of-the-lord-zh",
-     "sticker/faith-christian/trust-in-the-lord-zh"
-    ]
-   },
-   "sticker-set/faith-ko": {
-    "type": "sticker",
-    "title": "The faith pack, 6 stickers",
-    "lang": "ko",
-    "price": 12,
-    "set": [
-     "sticker/faith-christian/faith-hope-love-ko",
-     "sticker/faith-christian/be-still-and-know-ko",
-     "sticker/faith-christian/i-can-do-all-things-ko",
-     "sticker/faith-christian/love-never-fails-ko",
-     "sticker/faith-christian/the-joy-of-the-lord-ko",
-     "sticker/faith-christian/trust-in-the-lord-ko"
-    ]
-   },
-   "sticker-set/faith-ru": {
-    "type": "sticker",
-    "title": "The faith pack, 6 stickers",
-    "lang": "ru",
-    "price": 12,
-    "set": [
-     "sticker/faith-christian/faith-hope-love-ru",
-     "sticker/faith-christian/be-still-and-know-ru",
-     "sticker/faith-christian/i-can-do-all-things-ru",
-     "sticker/faith-christian/love-never-fails-ru",
-     "sticker/faith-christian/the-joy-of-the-lord-ru",
-     "sticker/faith-christian/trust-in-the-lord-ru"
-    ]
-   },
-   "sticker-set/faith-ar": {
-    "type": "sticker",
-    "title": "The faith pack, 6 stickers",
-    "lang": "ar",
-    "price": 12,
-    "set": [
-     "sticker/faith-christian/faith-hope-love-ar",
-     "sticker/faith-christian/be-still-and-know-ar",
-     "sticker/faith-christian/i-can-do-all-things-ar",
-     "sticker/faith-christian/love-never-fails-ar",
-     "sticker/faith-christian/the-joy-of-the-lord-ar",
-     "sticker/faith-christian/trust-in-the-lord-ar"
-    ]
-   },
-   "sticker-set/parks": {
-    "type": "sticker",
-    "title": "The national parks pack, 12 stickers",
-    "lang": "en",
-    "price": 18,
-    "set": [
-     "sticker/places/yellowstone-poster",
-     "sticker/places/yosemite-poster",
-     "sticker/places/grand-canyon-poster",
-     "sticker/places/zion-poster",
-     "sticker/places/arches-poster",
-     "sticker/places/glacier-poster",
-     "sticker/places/grand-teton-poster",
-     "sticker/places/acadia-poster",
-     "sticker/places/rocky-mountains-poster",
-     "sticker/places/great-smoky-mountains-poster",
-     "sticker/places/everglades-poster",
-     "sticker/places/crater-lake-poster"
-    ]
-   },
-   "sticker-set/parks-pt": {
-    "type": "sticker",
-    "title": "The national parks pack, 12 stickers",
-    "lang": "pt",
-    "price": 18,
-    "set": [
-     "sticker/places/yellowstone-poster-pt",
-     "sticker/places/yosemite-poster-pt",
-     "sticker/places/grand-canyon-poster-pt",
-     "sticker/places/zion-poster-pt",
-     "sticker/places/arches-poster-pt",
-     "sticker/places/glacier-poster-pt",
-     "sticker/places/grand-teton-poster-pt",
-     "sticker/places/acadia-poster-pt",
-     "sticker/places/rocky-mountains-poster-pt",
-     "sticker/places/great-smoky-mountains-poster-pt",
-     "sticker/places/everglades-poster-pt",
-     "sticker/places/crater-lake-poster-pt"
-    ]
-   },
-   "sticker-set/parks-es": {
-    "type": "sticker",
-    "title": "The national parks pack, 12 stickers",
-    "lang": "es",
-    "price": 18,
-    "set": [
-     "sticker/places/yellowstone-poster-es",
-     "sticker/places/yosemite-poster-es",
-     "sticker/places/grand-canyon-poster-es",
-     "sticker/places/zion-poster-es",
-     "sticker/places/arches-poster-es",
-     "sticker/places/glacier-poster-es",
-     "sticker/places/grand-teton-poster-es",
-     "sticker/places/acadia-poster-es",
-     "sticker/places/rocky-mountains-poster-es",
-     "sticker/places/great-smoky-mountains-poster-es",
-     "sticker/places/everglades-poster-es",
-     "sticker/places/crater-lake-poster-es"
-    ]
-   },
-   "sticker-set/parks-fr": {
-    "type": "sticker",
-    "title": "The national parks pack, 12 stickers",
-    "lang": "fr",
-    "price": 18,
-    "set": [
-     "sticker/places/yellowstone-poster-fr",
-     "sticker/places/yosemite-poster-fr",
-     "sticker/places/grand-canyon-poster-fr",
-     "sticker/places/zion-poster-fr",
-     "sticker/places/arches-poster-fr",
-     "sticker/places/glacier-poster-fr",
-     "sticker/places/grand-teton-poster-fr",
-     "sticker/places/acadia-poster-fr",
-     "sticker/places/rocky-mountains-poster-fr",
-     "sticker/places/great-smoky-mountains-poster-fr",
-     "sticker/places/everglades-poster-fr",
-     "sticker/places/crater-lake-poster-fr"
-    ]
-   },
-   "sticker-set/parks-fil": {
-    "type": "sticker",
-    "title": "The national parks pack, 12 stickers",
-    "lang": "fil",
-    "price": 18,
-    "set": [
-     "sticker/places/yellowstone-poster-fil",
-     "sticker/places/yosemite-poster-fil",
-     "sticker/places/grand-canyon-poster-fil",
-     "sticker/places/zion-poster-fil",
-     "sticker/places/arches-poster-fil",
-     "sticker/places/glacier-poster-fil",
-     "sticker/places/grand-teton-poster-fil",
-     "sticker/places/acadia-poster-fil",
-     "sticker/places/rocky-mountains-poster-fil",
-     "sticker/places/great-smoky-mountains-poster-fil",
-     "sticker/places/everglades-poster-fil",
-     "sticker/places/crater-lake-poster-fil"
-    ]
-   },
-   "sticker-set/parks-vi": {
-    "type": "sticker",
-    "title": "The national parks pack, 12 stickers",
-    "lang": "vi",
-    "price": 18,
-    "set": [
-     "sticker/places/yellowstone-poster-vi",
-     "sticker/places/yosemite-poster-vi",
-     "sticker/places/grand-canyon-poster-vi",
-     "sticker/places/zion-poster-vi",
-     "sticker/places/arches-poster-vi",
-     "sticker/places/glacier-poster-vi",
-     "sticker/places/grand-teton-poster-vi",
-     "sticker/places/acadia-poster-vi",
-     "sticker/places/rocky-mountains-poster-vi",
-     "sticker/places/great-smoky-mountains-poster-vi",
-     "sticker/places/everglades-poster-vi",
-     "sticker/places/crater-lake-poster-vi"
-    ]
-   },
-   "sticker-set/parks-zh": {
-    "type": "sticker",
-    "title": "The national parks pack, 12 stickers",
-    "lang": "zh",
-    "price": 18,
-    "set": [
-     "sticker/places/yellowstone-poster-zh",
-     "sticker/places/yosemite-poster-zh",
-     "sticker/places/grand-canyon-poster-zh",
-     "sticker/places/zion-poster-zh",
-     "sticker/places/arches-poster-zh",
-     "sticker/places/glacier-poster-zh",
-     "sticker/places/grand-teton-poster-zh",
-     "sticker/places/acadia-poster-zh",
-     "sticker/places/rocky-mountains-poster-zh",
-     "sticker/places/great-smoky-mountains-poster-zh",
-     "sticker/places/everglades-poster-zh",
-     "sticker/places/crater-lake-poster-zh"
-    ]
-   },
-   "sticker-set/parks-ko": {
-    "type": "sticker",
-    "title": "The national parks pack, 12 stickers",
-    "lang": "ko",
-    "price": 18,
-    "set": [
-     "sticker/places/yellowstone-poster-ko",
-     "sticker/places/yosemite-poster-ko",
-     "sticker/places/grand-canyon-poster-ko",
-     "sticker/places/zion-poster-ko",
-     "sticker/places/arches-poster-ko",
-     "sticker/places/glacier-poster-ko",
-     "sticker/places/grand-teton-poster-ko",
-     "sticker/places/acadia-poster-ko",
-     "sticker/places/rocky-mountains-poster-ko",
-     "sticker/places/great-smoky-mountains-poster-ko",
-     "sticker/places/everglades-poster-ko",
-     "sticker/places/crater-lake-poster-ko"
-    ]
-   },
-   "sticker-set/parks-ru": {
-    "type": "sticker",
-    "title": "The national parks pack, 12 stickers",
-    "lang": "ru",
-    "price": 18,
-    "set": [
-     "sticker/places/yellowstone-poster-ru",
-     "sticker/places/yosemite-poster-ru",
-     "sticker/places/grand-canyon-poster-ru",
-     "sticker/places/zion-poster-ru",
-     "sticker/places/arches-poster-ru",
-     "sticker/places/glacier-poster-ru",
-     "sticker/places/grand-teton-poster-ru",
-     "sticker/places/acadia-poster-ru",
-     "sticker/places/rocky-mountains-poster-ru",
-     "sticker/places/great-smoky-mountains-poster-ru",
-     "sticker/places/everglades-poster-ru",
-     "sticker/places/crater-lake-poster-ru"
-    ]
-   },
-   "sticker-set/parks-ar": {
-    "type": "sticker",
-    "title": "The national parks pack, 12 stickers",
-    "lang": "ar",
-    "price": 18,
-    "set": [
-     "sticker/places/yellowstone-poster-ar",
-     "sticker/places/yosemite-poster-ar",
-     "sticker/places/grand-canyon-poster-ar",
-     "sticker/places/zion-poster-ar",
-     "sticker/places/arches-poster-ar",
-     "sticker/places/glacier-poster-ar",
-     "sticker/places/grand-teton-poster-ar",
-     "sticker/places/acadia-poster-ar",
-     "sticker/places/rocky-mountains-poster-ar",
-     "sticker/places/great-smoky-mountains-poster-ar",
-     "sticker/places/everglades-poster-ar",
-     "sticker/places/crater-lake-poster-ar"
-    ]
-   },
-   "sticker-set/cities": {
-    "type": "sticker",
-    "title": "The American cities pack, 12 stickers",
-    "lang": "en",
-    "price": 18,
-    "set": [
-     "sticker/places/new-york-poster",
-     "sticker/places/san-francisco-poster",
-     "sticker/places/chicago-poster",
-     "sticker/places/new-orleans-poster",
-     "sticker/places/nashville-poster",
-     "sticker/places/boston-poster",
-     "sticker/places/seattle-poster",
-     "sticker/places/miami-beach-poster",
-     "sticker/places/las-vegas-poster",
-     "sticker/places/austin-poster",
-     "sticker/places/savannah-poster",
-     "sticker/places/los-angeles-poster"
-    ]
-   },
-   "sticker-set/cities-pt": {
-    "type": "sticker",
-    "title": "The American cities pack, 12 stickers",
-    "lang": "pt",
-    "price": 18,
-    "set": [
-     "sticker/places/new-york-poster-pt",
-     "sticker/places/san-francisco-poster-pt",
-     "sticker/places/chicago-poster-pt",
-     "sticker/places/new-orleans-poster-pt",
-     "sticker/places/nashville-poster-pt",
-     "sticker/places/boston-poster-pt",
-     "sticker/places/seattle-poster-pt",
-     "sticker/places/miami-beach-poster-pt",
-     "sticker/places/las-vegas-poster-pt",
-     "sticker/places/austin-poster-pt",
-     "sticker/places/savannah-poster-pt",
-     "sticker/places/los-angeles-poster-pt"
-    ]
-   },
-   "sticker-set/cities-es": {
-    "type": "sticker",
-    "title": "The American cities pack, 12 stickers",
-    "lang": "es",
-    "price": 18,
-    "set": [
-     "sticker/places/new-york-poster-es",
-     "sticker/places/san-francisco-poster-es",
-     "sticker/places/chicago-poster-es",
-     "sticker/places/new-orleans-poster-es",
-     "sticker/places/nashville-poster-es",
-     "sticker/places/boston-poster-es",
-     "sticker/places/seattle-poster-es",
-     "sticker/places/miami-beach-poster-es",
-     "sticker/places/las-vegas-poster-es",
-     "sticker/places/austin-poster-es",
-     "sticker/places/savannah-poster-es",
-     "sticker/places/los-angeles-poster-es"
-    ]
-   },
-   "sticker-set/cities-fr": {
-    "type": "sticker",
-    "title": "The American cities pack, 12 stickers",
-    "lang": "fr",
-    "price": 18,
-    "set": [
-     "sticker/places/new-york-poster-fr",
-     "sticker/places/san-francisco-poster-fr",
-     "sticker/places/chicago-poster-fr",
-     "sticker/places/new-orleans-poster-fr",
-     "sticker/places/nashville-poster-fr",
-     "sticker/places/boston-poster-fr",
-     "sticker/places/seattle-poster-fr",
-     "sticker/places/miami-beach-poster-fr",
-     "sticker/places/las-vegas-poster-fr",
-     "sticker/places/austin-poster-fr",
-     "sticker/places/savannah-poster-fr",
-     "sticker/places/los-angeles-poster-fr"
-    ]
-   },
-   "sticker-set/cities-fil": {
-    "type": "sticker",
-    "title": "The American cities pack, 12 stickers",
-    "lang": "fil",
-    "price": 18,
-    "set": [
-     "sticker/places/new-york-poster-fil",
-     "sticker/places/san-francisco-poster-fil",
-     "sticker/places/chicago-poster-fil",
-     "sticker/places/new-orleans-poster-fil",
-     "sticker/places/nashville-poster-fil",
-     "sticker/places/boston-poster-fil",
-     "sticker/places/seattle-poster-fil",
-     "sticker/places/miami-beach-poster-fil",
-     "sticker/places/las-vegas-poster-fil",
-     "sticker/places/austin-poster-fil",
-     "sticker/places/savannah-poster-fil",
-     "sticker/places/los-angeles-poster-fil"
-    ]
-   },
-   "sticker-set/cities-vi": {
-    "type": "sticker",
-    "title": "The American cities pack, 12 stickers",
-    "lang": "vi",
-    "price": 18,
-    "set": [
-     "sticker/places/new-york-poster-vi",
-     "sticker/places/san-francisco-poster-vi",
-     "sticker/places/chicago-poster-vi",
-     "sticker/places/new-orleans-poster-vi",
-     "sticker/places/nashville-poster-vi",
-     "sticker/places/boston-poster-vi",
-     "sticker/places/seattle-poster-vi",
-     "sticker/places/miami-beach-poster-vi",
-     "sticker/places/las-vegas-poster-vi",
-     "sticker/places/austin-poster-vi",
-     "sticker/places/savannah-poster-vi",
-     "sticker/places/los-angeles-poster-vi"
-    ]
-   },
-   "sticker-set/cities-zh": {
-    "type": "sticker",
-    "title": "The American cities pack, 12 stickers",
-    "lang": "zh",
-    "price": 18,
-    "set": [
-     "sticker/places/new-york-poster-zh",
-     "sticker/places/san-francisco-poster-zh",
-     "sticker/places/chicago-poster-zh",
-     "sticker/places/new-orleans-poster-zh",
-     "sticker/places/nashville-poster-zh",
-     "sticker/places/boston-poster-zh",
-     "sticker/places/seattle-poster-zh",
-     "sticker/places/miami-beach-poster-zh",
-     "sticker/places/las-vegas-poster-zh",
-     "sticker/places/austin-poster-zh",
-     "sticker/places/savannah-poster-zh",
-     "sticker/places/los-angeles-poster-zh"
-    ]
-   },
-   "sticker-set/cities-ko": {
-    "type": "sticker",
-    "title": "The American cities pack, 12 stickers",
-    "lang": "ko",
-    "price": 18,
-    "set": [
-     "sticker/places/new-york-poster-ko",
-     "sticker/places/san-francisco-poster-ko",
-     "sticker/places/chicago-poster-ko",
-     "sticker/places/new-orleans-poster-ko",
-     "sticker/places/nashville-poster-ko",
-     "sticker/places/boston-poster-ko",
-     "sticker/places/seattle-poster-ko",
-     "sticker/places/miami-beach-poster-ko",
-     "sticker/places/las-vegas-poster-ko",
-     "sticker/places/austin-poster-ko",
-     "sticker/places/savannah-poster-ko",
-     "sticker/places/los-angeles-poster-ko"
-    ]
-   },
-   "sticker-set/cities-ru": {
-    "type": "sticker",
-    "title": "The American cities pack, 12 stickers",
-    "lang": "ru",
-    "price": 18,
-    "set": [
-     "sticker/places/new-york-poster-ru",
-     "sticker/places/san-francisco-poster-ru",
-     "sticker/places/chicago-poster-ru",
-     "sticker/places/new-orleans-poster-ru",
-     "sticker/places/nashville-poster-ru",
-     "sticker/places/boston-poster-ru",
-     "sticker/places/seattle-poster-ru",
-     "sticker/places/miami-beach-poster-ru",
-     "sticker/places/las-vegas-poster-ru",
-     "sticker/places/austin-poster-ru",
-     "sticker/places/savannah-poster-ru",
-     "sticker/places/los-angeles-poster-ru"
-    ]
-   },
-   "sticker-set/cities-ar": {
-    "type": "sticker",
-    "title": "The American cities pack, 12 stickers",
-    "lang": "ar",
-    "price": 18,
-    "set": [
-     "sticker/places/new-york-poster-ar",
-     "sticker/places/san-francisco-poster-ar",
-     "sticker/places/chicago-poster-ar",
-     "sticker/places/new-orleans-poster-ar",
-     "sticker/places/nashville-poster-ar",
-     "sticker/places/boston-poster-ar",
-     "sticker/places/seattle-poster-ar",
-     "sticker/places/miami-beach-poster-ar",
-     "sticker/places/las-vegas-poster-ar",
-     "sticker/places/austin-poster-ar",
-     "sticker/places/savannah-poster-ar",
-     "sticker/places/los-angeles-poster-ar"
-    ]
-   },
-   "sticker-set/world": {
-    "type": "sticker",
-    "title": "The world traveler pack, 12 stickers",
-    "lang": "en",
-    "price": 18,
-    "set": [
-     "sticker/world/paris-poster",
-     "sticker/world/santorini-poster",
-     "sticker/world/kyoto-poster",
-     "sticker/world/venice-poster",
-     "sticker/world/london-poster",
-     "sticker/world/rome-poster",
-     "sticker/world/rio-de-janeiro-poster",
-     "sticker/world/lisbon-poster",
-     "sticker/world/amsterdam-poster",
-     "sticker/world/prague-poster",
-     "sticker/world/machu-picchu-poster",
-     "sticker/world/cape-town-poster"
-    ]
-   },
-   "sticker-set/world-pt": {
-    "type": "sticker",
-    "title": "The world traveler pack, 12 stickers",
-    "lang": "pt",
-    "price": 18,
-    "set": [
-     "sticker/world/paris-poster-pt",
-     "sticker/world/santorini-poster-pt",
-     "sticker/world/kyoto-poster-pt",
-     "sticker/world/venice-poster-pt",
-     "sticker/world/london-poster-pt",
-     "sticker/world/rome-poster-pt",
-     "sticker/world/rio-de-janeiro-poster-pt",
-     "sticker/world/lisbon-poster-pt",
-     "sticker/world/amsterdam-poster-pt",
-     "sticker/world/prague-poster-pt",
-     "sticker/world/machu-picchu-poster-pt",
-     "sticker/world/cape-town-poster-pt"
-    ]
-   },
-   "sticker-set/world-es": {
-    "type": "sticker",
-    "title": "The world traveler pack, 12 stickers",
-    "lang": "es",
-    "price": 18,
-    "set": [
-     "sticker/world/paris-poster-es",
-     "sticker/world/santorini-poster-es",
-     "sticker/world/kyoto-poster-es",
-     "sticker/world/venice-poster-es",
-     "sticker/world/london-poster-es",
-     "sticker/world/rome-poster-es",
-     "sticker/world/rio-de-janeiro-poster-es",
-     "sticker/world/lisbon-poster-es",
-     "sticker/world/amsterdam-poster-es",
-     "sticker/world/prague-poster-es",
-     "sticker/world/machu-picchu-poster-es",
-     "sticker/world/cape-town-poster-es"
-    ]
-   },
-   "sticker-set/world-fr": {
-    "type": "sticker",
-    "title": "The world traveler pack, 12 stickers",
-    "lang": "fr",
-    "price": 18,
-    "set": [
-     "sticker/world/paris-poster-fr",
-     "sticker/world/santorini-poster-fr",
-     "sticker/world/kyoto-poster-fr",
-     "sticker/world/venice-poster-fr",
-     "sticker/world/london-poster-fr",
-     "sticker/world/rome-poster-fr",
-     "sticker/world/rio-de-janeiro-poster-fr",
-     "sticker/world/lisbon-poster-fr",
-     "sticker/world/amsterdam-poster-fr",
-     "sticker/world/prague-poster-fr",
-     "sticker/world/machu-picchu-poster-fr",
-     "sticker/world/cape-town-poster-fr"
-    ]
-   },
-   "sticker-set/world-fil": {
-    "type": "sticker",
-    "title": "The world traveler pack, 12 stickers",
-    "lang": "fil",
-    "price": 18,
-    "set": [
-     "sticker/world/paris-poster-fil",
-     "sticker/world/santorini-poster-fil",
-     "sticker/world/kyoto-poster-fil",
-     "sticker/world/venice-poster-fil",
-     "sticker/world/london-poster-fil",
-     "sticker/world/rome-poster-fil",
-     "sticker/world/rio-de-janeiro-poster-fil",
-     "sticker/world/lisbon-poster-fil",
-     "sticker/world/amsterdam-poster-fil",
-     "sticker/world/prague-poster-fil",
-     "sticker/world/machu-picchu-poster-fil",
-     "sticker/world/cape-town-poster-fil"
-    ]
-   },
-   "sticker-set/world-vi": {
-    "type": "sticker",
-    "title": "The world traveler pack, 12 stickers",
-    "lang": "vi",
-    "price": 18,
-    "set": [
-     "sticker/world/paris-poster-vi",
-     "sticker/world/santorini-poster-vi",
-     "sticker/world/kyoto-poster-vi",
-     "sticker/world/venice-poster-vi",
-     "sticker/world/london-poster-vi",
-     "sticker/world/rome-poster-vi",
-     "sticker/world/rio-de-janeiro-poster-vi",
-     "sticker/world/lisbon-poster-vi",
-     "sticker/world/amsterdam-poster-vi",
-     "sticker/world/prague-poster-vi",
-     "sticker/world/machu-picchu-poster-vi",
-     "sticker/world/cape-town-poster-vi"
-    ]
-   },
-   "sticker-set/world-zh": {
-    "type": "sticker",
-    "title": "The world traveler pack, 12 stickers",
-    "lang": "zh",
-    "price": 18,
-    "set": [
-     "sticker/world/paris-poster-zh",
-     "sticker/world/santorini-poster-zh",
-     "sticker/world/kyoto-poster-zh",
-     "sticker/world/venice-poster-zh",
-     "sticker/world/london-poster-zh",
-     "sticker/world/rome-poster-zh",
-     "sticker/world/rio-de-janeiro-poster-zh",
-     "sticker/world/lisbon-poster-zh",
-     "sticker/world/amsterdam-poster-zh",
-     "sticker/world/prague-poster-zh",
-     "sticker/world/machu-picchu-poster-zh",
-     "sticker/world/cape-town-poster-zh"
-    ]
-   },
-   "sticker-set/world-ko": {
-    "type": "sticker",
-    "title": "The world traveler pack, 12 stickers",
-    "lang": "ko",
-    "price": 18,
-    "set": [
-     "sticker/world/paris-poster-ko",
-     "sticker/world/santorini-poster-ko",
-     "sticker/world/kyoto-poster-ko",
-     "sticker/world/venice-poster-ko",
-     "sticker/world/london-poster-ko",
-     "sticker/world/rome-poster-ko",
-     "sticker/world/rio-de-janeiro-poster-ko",
-     "sticker/world/lisbon-poster-ko",
-     "sticker/world/amsterdam-poster-ko",
-     "sticker/world/prague-poster-ko",
-     "sticker/world/machu-picchu-poster-ko",
-     "sticker/world/cape-town-poster-ko"
-    ]
-   },
-   "sticker-set/world-ru": {
-    "type": "sticker",
-    "title": "The world traveler pack, 12 stickers",
-    "lang": "ru",
-    "price": 18,
-    "set": [
-     "sticker/world/paris-poster-ru",
-     "sticker/world/santorini-poster-ru",
-     "sticker/world/kyoto-poster-ru",
-     "sticker/world/venice-poster-ru",
-     "sticker/world/london-poster-ru",
-     "sticker/world/rome-poster-ru",
-     "sticker/world/rio-de-janeiro-poster-ru",
-     "sticker/world/lisbon-poster-ru",
-     "sticker/world/amsterdam-poster-ru",
-     "sticker/world/prague-poster-ru",
-     "sticker/world/machu-picchu-poster-ru",
-     "sticker/world/cape-town-poster-ru"
-    ]
-   },
-   "sticker-set/world-ar": {
-    "type": "sticker",
-    "title": "The world traveler pack, 12 stickers",
-    "lang": "ar",
-    "price": 18,
-    "set": [
-     "sticker/world/paris-poster-ar",
-     "sticker/world/santorini-poster-ar",
-     "sticker/world/kyoto-poster-ar",
-     "sticker/world/venice-poster-ar",
-     "sticker/world/london-poster-ar",
-     "sticker/world/rome-poster-ar",
-     "sticker/world/rio-de-janeiro-poster-ar",
-     "sticker/world/lisbon-poster-ar",
-     "sticker/world/amsterdam-poster-ar",
-     "sticker/world/prague-poster-ar",
-     "sticker/world/machu-picchu-poster-ar",
-     "sticker/world/cape-town-poster-ar"
-    ]
-   },
-   "sticker-set/art": {
-    "type": "sticker",
-    "title": "The great art pack, 12 stickers",
-    "lang": "en",
-    "price": 18,
-    "set": [
-     "sticker/great-masters/the-starry-night-painted",
-     "sticker/great-masters/the-great-wave-painted",
-     "sticker/great-masters/almond-blossom-painted",
-     "sticker/great-masters/water-lilies-painted",
-     "sticker/great-masters/sunflowers-painted",
-     "sticker/great-masters/red-fuji-painted",
-     "sticker/great-masters/cafe-terrace-at-night-painted",
-     "sticker/great-masters/strawberry-thief-painted",
-     "sticker/great-masters/the-goldfinch-painted",
-     "sticker/great-masters/irises-painted",
-     "sticker/great-masters/impression-sunrise-painted",
-     "sticker/great-masters/birch-forest-painted"
-    ]
-   },
-   "sticker-set/art-pt": {
-    "type": "sticker",
-    "title": "The great art pack, 12 stickers",
-    "lang": "pt",
-    "price": 18,
-    "set": [
-     "sticker/great-masters/the-starry-night-painted",
-     "sticker/great-masters/the-great-wave-painted",
-     "sticker/great-masters/almond-blossom-painted",
-     "sticker/great-masters/water-lilies-painted",
-     "sticker/great-masters/sunflowers-painted",
-     "sticker/great-masters/red-fuji-painted",
-     "sticker/great-masters/cafe-terrace-at-night-painted",
-     "sticker/great-masters/strawberry-thief-painted",
-     "sticker/great-masters/the-goldfinch-painted",
-     "sticker/great-masters/irises-painted",
-     "sticker/great-masters/impression-sunrise-painted",
-     "sticker/great-masters/birch-forest-painted"
-    ]
-   },
-   "sticker-set/art-es": {
-    "type": "sticker",
-    "title": "The great art pack, 12 stickers",
-    "lang": "es",
-    "price": 18,
-    "set": [
-     "sticker/great-masters/the-starry-night-painted",
-     "sticker/great-masters/the-great-wave-painted",
-     "sticker/great-masters/almond-blossom-painted",
-     "sticker/great-masters/water-lilies-painted",
-     "sticker/great-masters/sunflowers-painted",
-     "sticker/great-masters/red-fuji-painted",
-     "sticker/great-masters/cafe-terrace-at-night-painted",
-     "sticker/great-masters/strawberry-thief-painted",
-     "sticker/great-masters/the-goldfinch-painted",
-     "sticker/great-masters/irises-painted",
-     "sticker/great-masters/impression-sunrise-painted",
-     "sticker/great-masters/birch-forest-painted"
-    ]
-   },
-   "sticker-set/art-fr": {
-    "type": "sticker",
-    "title": "The great art pack, 12 stickers",
-    "lang": "fr",
-    "price": 18,
-    "set": [
-     "sticker/great-masters/the-starry-night-painted",
-     "sticker/great-masters/the-great-wave-painted",
-     "sticker/great-masters/almond-blossom-painted",
-     "sticker/great-masters/water-lilies-painted",
-     "sticker/great-masters/sunflowers-painted",
-     "sticker/great-masters/red-fuji-painted",
-     "sticker/great-masters/cafe-terrace-at-night-painted",
-     "sticker/great-masters/strawberry-thief-painted",
-     "sticker/great-masters/the-goldfinch-painted",
-     "sticker/great-masters/irises-painted",
-     "sticker/great-masters/impression-sunrise-painted",
-     "sticker/great-masters/birch-forest-painted"
-    ]
-   },
-   "sticker-set/art-fil": {
-    "type": "sticker",
-    "title": "The great art pack, 12 stickers",
-    "lang": "fil",
-    "price": 18,
-    "set": [
-     "sticker/great-masters/the-starry-night-painted",
-     "sticker/great-masters/the-great-wave-painted",
-     "sticker/great-masters/almond-blossom-painted",
-     "sticker/great-masters/water-lilies-painted",
-     "sticker/great-masters/sunflowers-painted",
-     "sticker/great-masters/red-fuji-painted",
-     "sticker/great-masters/cafe-terrace-at-night-painted",
-     "sticker/great-masters/strawberry-thief-painted",
-     "sticker/great-masters/the-goldfinch-painted",
-     "sticker/great-masters/irises-painted",
-     "sticker/great-masters/impression-sunrise-painted",
-     "sticker/great-masters/birch-forest-painted"
-    ]
-   },
-   "sticker-set/art-vi": {
-    "type": "sticker",
-    "title": "The great art pack, 12 stickers",
-    "lang": "vi",
-    "price": 18,
-    "set": [
-     "sticker/great-masters/the-starry-night-painted",
-     "sticker/great-masters/the-great-wave-painted",
-     "sticker/great-masters/almond-blossom-painted",
-     "sticker/great-masters/water-lilies-painted",
-     "sticker/great-masters/sunflowers-painted",
-     "sticker/great-masters/red-fuji-painted",
-     "sticker/great-masters/cafe-terrace-at-night-painted",
-     "sticker/great-masters/strawberry-thief-painted",
-     "sticker/great-masters/the-goldfinch-painted",
-     "sticker/great-masters/irises-painted",
-     "sticker/great-masters/impression-sunrise-painted",
-     "sticker/great-masters/birch-forest-painted"
-    ]
-   },
-   "sticker-set/art-zh": {
-    "type": "sticker",
-    "title": "The great art pack, 12 stickers",
-    "lang": "zh",
-    "price": 18,
-    "set": [
-     "sticker/great-masters/the-starry-night-painted",
-     "sticker/great-masters/the-great-wave-painted",
-     "sticker/great-masters/almond-blossom-painted",
-     "sticker/great-masters/water-lilies-painted",
-     "sticker/great-masters/sunflowers-painted",
-     "sticker/great-masters/red-fuji-painted",
-     "sticker/great-masters/cafe-terrace-at-night-painted",
-     "sticker/great-masters/strawberry-thief-painted",
-     "sticker/great-masters/the-goldfinch-painted",
-     "sticker/great-masters/irises-painted",
-     "sticker/great-masters/impression-sunrise-painted",
-     "sticker/great-masters/birch-forest-painted"
-    ]
-   },
-   "sticker-set/art-ko": {
-    "type": "sticker",
-    "title": "The great art pack, 12 stickers",
-    "lang": "ko",
-    "price": 18,
-    "set": [
-     "sticker/great-masters/the-starry-night-painted",
-     "sticker/great-masters/the-great-wave-painted",
-     "sticker/great-masters/almond-blossom-painted",
-     "sticker/great-masters/water-lilies-painted",
-     "sticker/great-masters/sunflowers-painted",
-     "sticker/great-masters/red-fuji-painted",
-     "sticker/great-masters/cafe-terrace-at-night-painted",
-     "sticker/great-masters/strawberry-thief-painted",
-     "sticker/great-masters/the-goldfinch-painted",
-     "sticker/great-masters/irises-painted",
-     "sticker/great-masters/impression-sunrise-painted",
-     "sticker/great-masters/birch-forest-painted"
-    ]
-   },
-   "sticker-set/art-ru": {
-    "type": "sticker",
-    "title": "The great art pack, 12 stickers",
-    "lang": "ru",
-    "price": 18,
-    "set": [
-     "sticker/great-masters/the-starry-night-painted",
-     "sticker/great-masters/the-great-wave-painted",
-     "sticker/great-masters/almond-blossom-painted",
-     "sticker/great-masters/water-lilies-painted",
-     "sticker/great-masters/sunflowers-painted",
-     "sticker/great-masters/red-fuji-painted",
-     "sticker/great-masters/cafe-terrace-at-night-painted",
-     "sticker/great-masters/strawberry-thief-painted",
-     "sticker/great-masters/the-goldfinch-painted",
-     "sticker/great-masters/irises-painted",
-     "sticker/great-masters/impression-sunrise-painted",
-     "sticker/great-masters/birch-forest-painted"
-    ]
-   },
-   "sticker-set/art-ar": {
-    "type": "sticker",
-    "title": "The great art pack, 12 stickers",
-    "lang": "ar",
-    "price": 18,
-    "set": [
-     "sticker/great-masters/the-starry-night-painted",
-     "sticker/great-masters/the-great-wave-painted",
-     "sticker/great-masters/almond-blossom-painted",
-     "sticker/great-masters/water-lilies-painted",
-     "sticker/great-masters/sunflowers-painted",
-     "sticker/great-masters/red-fuji-painted",
-     "sticker/great-masters/cafe-terrace-at-night-painted",
-     "sticker/great-masters/strawberry-thief-painted",
-     "sticker/great-masters/the-goldfinch-painted",
-     "sticker/great-masters/irises-painted",
-     "sticker/great-masters/impression-sunrise-painted",
-     "sticker/great-masters/birch-forest-painted"
-    ]
-   },
-   "sticker-set/words": {
-    "type": "sticker",
-    "title": "The kind words pack, 12 stickers",
-    "lang": "en",
-    "price": 18,
-    "set": [
-     "sticker/wise-words/grow-at-your-own-pace-painted",
-     "sticker/wise-words/choose-joy-painted",
-     "sticker/wise-words/bloom-where-you-are-painted",
-     "sticker/wise-words/stay-curious-painted",
-     "sticker/wise-words/find-the-good-painted",
-     "sticker/wise-words/you-are-enough-painted",
-     "sticker/wise-words/be-a-little-kinder-painted",
-     "sticker/wise-words/joy-lives-here-painted",
-     "sticker/wise-words/take-a-breath-painted",
-     "sticker/wise-words/keep-going-painted",
-     "sticker/wise-words/one-day-at-a-time-painted",
-     "sticker/wise-words/start-where-you-are-painted"
-    ]
-   },
-   "sticker-set/words-pt": {
-    "type": "sticker",
-    "title": "The kind words pack, 12 stickers",
-    "lang": "pt",
-    "price": 18,
-    "set": [
-     "sticker/wise-words/grow-at-your-own-pace-painted-pt",
-     "sticker/wise-words/choose-joy-painted-pt",
-     "sticker/wise-words/bloom-where-you-are-painted-pt",
-     "sticker/wise-words/stay-curious-painted-pt",
-     "sticker/wise-words/find-the-good-painted-pt",
-     "sticker/wise-words/you-are-enough-painted-pt",
-     "sticker/wise-words/be-a-little-kinder-painted-pt",
-     "sticker/wise-words/joy-lives-here-painted-pt",
-     "sticker/wise-words/take-a-breath-painted-pt",
-     "sticker/wise-words/keep-going-painted-pt",
-     "sticker/wise-words/one-day-at-a-time-painted-pt",
-     "sticker/wise-words/start-where-you-are-painted-pt"
-    ]
-   },
-   "sticker-set/words-es": {
-    "type": "sticker",
-    "title": "The kind words pack, 12 stickers",
-    "lang": "es",
-    "price": 18,
-    "set": [
-     "sticker/wise-words/grow-at-your-own-pace-painted-es",
-     "sticker/wise-words/choose-joy-painted-es",
-     "sticker/wise-words/bloom-where-you-are-painted-es",
-     "sticker/wise-words/stay-curious-painted-es",
-     "sticker/wise-words/find-the-good-painted-es",
-     "sticker/wise-words/you-are-enough-painted-es",
-     "sticker/wise-words/be-a-little-kinder-painted-es",
-     "sticker/wise-words/joy-lives-here-painted-es",
-     "sticker/wise-words/take-a-breath-painted-es",
-     "sticker/wise-words/keep-going-painted-es",
-     "sticker/wise-words/one-day-at-a-time-painted-es",
-     "sticker/wise-words/start-where-you-are-painted-es"
-    ]
-   },
-   "sticker-set/words-fr": {
-    "type": "sticker",
-    "title": "The kind words pack, 12 stickers",
-    "lang": "fr",
-    "price": 18,
-    "set": [
-     "sticker/wise-words/grow-at-your-own-pace-painted-fr",
-     "sticker/wise-words/choose-joy-painted-fr",
-     "sticker/wise-words/bloom-where-you-are-painted-fr",
-     "sticker/wise-words/stay-curious-painted-fr",
-     "sticker/wise-words/find-the-good-painted-fr",
-     "sticker/wise-words/you-are-enough-painted-fr",
-     "sticker/wise-words/be-a-little-kinder-painted-fr",
-     "sticker/wise-words/joy-lives-here-painted-fr",
-     "sticker/wise-words/take-a-breath-painted-fr",
-     "sticker/wise-words/keep-going-painted-fr",
-     "sticker/wise-words/one-day-at-a-time-painted-fr",
-     "sticker/wise-words/start-where-you-are-painted-fr"
-    ]
-   },
-   "sticker-set/words-fil": {
-    "type": "sticker",
-    "title": "The kind words pack, 12 stickers",
-    "lang": "fil",
-    "price": 18,
-    "set": [
-     "sticker/wise-words/grow-at-your-own-pace-painted-fil",
-     "sticker/wise-words/choose-joy-painted-fil",
-     "sticker/wise-words/bloom-where-you-are-painted-fil",
-     "sticker/wise-words/stay-curious-painted-fil",
-     "sticker/wise-words/find-the-good-painted-fil",
-     "sticker/wise-words/you-are-enough-painted-fil",
-     "sticker/wise-words/be-a-little-kinder-painted-fil",
-     "sticker/wise-words/joy-lives-here-painted-fil",
-     "sticker/wise-words/take-a-breath-painted-fil",
-     "sticker/wise-words/keep-going-painted-fil",
-     "sticker/wise-words/one-day-at-a-time-painted-fil",
-     "sticker/wise-words/start-where-you-are-painted-fil"
-    ]
-   },
-   "sticker-set/words-vi": {
-    "type": "sticker",
-    "title": "The kind words pack, 12 stickers",
-    "lang": "vi",
-    "price": 18,
-    "set": [
-     "sticker/wise-words/grow-at-your-own-pace-painted-vi",
-     "sticker/wise-words/choose-joy-painted-vi",
-     "sticker/wise-words/bloom-where-you-are-painted-vi",
-     "sticker/wise-words/stay-curious-painted-vi",
-     "sticker/wise-words/find-the-good-painted-vi",
-     "sticker/wise-words/you-are-enough-painted-vi",
-     "sticker/wise-words/be-a-little-kinder-painted-vi",
-     "sticker/wise-words/joy-lives-here-painted-vi",
-     "sticker/wise-words/take-a-breath-painted-vi",
-     "sticker/wise-words/keep-going-painted-vi",
-     "sticker/wise-words/one-day-at-a-time-painted-vi",
-     "sticker/wise-words/start-where-you-are-painted-vi"
-    ]
-   },
-   "sticker-set/words-zh": {
-    "type": "sticker",
-    "title": "The kind words pack, 12 stickers",
-    "lang": "zh",
-    "price": 18,
-    "set": [
-     "sticker/wise-words/grow-at-your-own-pace-painted-zh",
-     "sticker/wise-words/choose-joy-painted-zh",
-     "sticker/wise-words/bloom-where-you-are-painted-zh",
-     "sticker/wise-words/stay-curious-painted-zh",
-     "sticker/wise-words/find-the-good-painted",
-     "sticker/wise-words/you-are-enough-painted-zh",
-     "sticker/wise-words/be-a-little-kinder-painted-zh",
-     "sticker/wise-words/joy-lives-here-painted",
-     "sticker/wise-words/take-a-breath-painted-zh",
-     "sticker/wise-words/keep-going-painted-zh",
-     "sticker/wise-words/one-day-at-a-time-painted-zh",
-     "sticker/wise-words/start-where-you-are-painted-zh"
-    ]
-   },
-   "sticker-set/words-ko": {
-    "type": "sticker",
-    "title": "The kind words pack, 12 stickers",
-    "lang": "ko",
-    "price": 18,
-    "set": [
-     "sticker/wise-words/grow-at-your-own-pace-painted",
-     "sticker/wise-words/choose-joy-painted",
-     "sticker/wise-words/bloom-where-you-are-painted",
-     "sticker/wise-words/stay-curious-painted",
-     "sticker/wise-words/find-the-good-painted",
-     "sticker/wise-words/you-are-enough-painted",
-     "sticker/wise-words/be-a-little-kinder-painted",
-     "sticker/wise-words/joy-lives-here-painted",
-     "sticker/wise-words/take-a-breath-painted",
-     "sticker/wise-words/keep-going-painted",
-     "sticker/wise-words/one-day-at-a-time-painted",
-     "sticker/wise-words/start-where-you-are-painted"
-    ]
-   },
-   "sticker-set/words-ru": {
-    "type": "sticker",
-    "title": "The kind words pack, 12 stickers",
-    "lang": "ru",
-    "price": 18,
-    "set": [
-     "sticker/wise-words/grow-at-your-own-pace-painted",
-     "sticker/wise-words/choose-joy-painted",
-     "sticker/wise-words/bloom-where-you-are-painted",
-     "sticker/wise-words/stay-curious-painted",
-     "sticker/wise-words/find-the-good-painted",
-     "sticker/wise-words/you-are-enough-painted",
-     "sticker/wise-words/be-a-little-kinder-painted",
-     "sticker/wise-words/joy-lives-here-painted",
-     "sticker/wise-words/take-a-breath-painted",
-     "sticker/wise-words/keep-going-painted",
-     "sticker/wise-words/one-day-at-a-time-painted",
-     "sticker/wise-words/start-where-you-are-painted"
-    ]
-   },
-   "sticker-set/words-ar": {
-    "type": "sticker",
-    "title": "The kind words pack, 12 stickers",
-    "lang": "ar",
-    "price": 18,
-    "set": [
-     "sticker/wise-words/grow-at-your-own-pace-painted",
-     "sticker/wise-words/choose-joy-painted",
-     "sticker/wise-words/bloom-where-you-are-painted",
-     "sticker/wise-words/stay-curious-painted",
-     "sticker/wise-words/find-the-good-painted",
-     "sticker/wise-words/you-are-enough-painted",
-     "sticker/wise-words/be-a-little-kinder-painted",
-     "sticker/wise-words/joy-lives-here-painted",
-     "sticker/wise-words/take-a-breath-painted",
-     "sticker/wise-words/keep-going-painted",
-     "sticker/wise-words/one-day-at-a-time-painted",
-     "sticker/wise-words/start-where-you-are-painted"
-    ]
-   },
-   "sticker-set/food": {
-    "type": "sticker",
-    "title": "The American food pack, 12 stickers",
-    "lang": "en",
-    "price": 18,
-    "set": [
-     "sticker/american-flavors/apple-pie-painted",
-     "sticker/american-flavors/mac-and-cheese-painted",
-     "sticker/american-flavors/lobster-roll-painted",
-     "sticker/american-flavors/cheeseburger-painted",
-     "sticker/american-flavors/hot-dog-painted",
-     "sticker/american-flavors/deep-dish-pizza-painted",
-     "sticker/american-flavors/pancakes-painted",
-     "sticker/american-flavors/key-lime-pie-painted",
-     "sticker/american-flavors/smores-painted",
-     "sticker/american-flavors/chocolate-chip-cookies-painted",
-     "sticker/american-flavors/lemonade-painted",
-     "sticker/american-flavors/sweet-tea-painted"
-    ]
-   },
-   "sticker-set/food-pt": {
-    "type": "sticker",
-    "title": "The American food pack, 12 stickers",
-    "lang": "pt",
-    "price": 18,
-    "set": [
-     "sticker/american-flavors/apple-pie-painted",
-     "sticker/american-flavors/mac-and-cheese-painted",
-     "sticker/american-flavors/lobster-roll-painted",
-     "sticker/american-flavors/cheeseburger-painted",
-     "sticker/american-flavors/hot-dog-painted",
-     "sticker/american-flavors/deep-dish-pizza-painted",
-     "sticker/american-flavors/pancakes-painted",
-     "sticker/american-flavors/key-lime-pie-painted",
-     "sticker/american-flavors/smores-painted",
-     "sticker/american-flavors/chocolate-chip-cookies-painted",
-     "sticker/american-flavors/lemonade-painted",
-     "sticker/american-flavors/sweet-tea-painted"
-    ]
-   },
-   "sticker-set/food-es": {
-    "type": "sticker",
-    "title": "The American food pack, 12 stickers",
-    "lang": "es",
-    "price": 18,
-    "set": [
-     "sticker/american-flavors/apple-pie-painted",
-     "sticker/american-flavors/mac-and-cheese-painted",
-     "sticker/american-flavors/lobster-roll-painted",
-     "sticker/american-flavors/cheeseburger-painted",
-     "sticker/american-flavors/hot-dog-painted",
-     "sticker/american-flavors/deep-dish-pizza-painted",
-     "sticker/american-flavors/pancakes-painted",
-     "sticker/american-flavors/key-lime-pie-painted",
-     "sticker/american-flavors/smores-painted",
-     "sticker/american-flavors/chocolate-chip-cookies-painted",
-     "sticker/american-flavors/lemonade-painted",
-     "sticker/american-flavors/sweet-tea-painted"
-    ]
-   },
-   "sticker-set/food-fr": {
-    "type": "sticker",
-    "title": "The American food pack, 12 stickers",
-    "lang": "fr",
-    "price": 18,
-    "set": [
-     "sticker/american-flavors/apple-pie-painted",
-     "sticker/american-flavors/mac-and-cheese-painted",
-     "sticker/american-flavors/lobster-roll-painted",
-     "sticker/american-flavors/cheeseburger-painted",
-     "sticker/american-flavors/hot-dog-painted",
-     "sticker/american-flavors/deep-dish-pizza-painted",
-     "sticker/american-flavors/pancakes-painted",
-     "sticker/american-flavors/key-lime-pie-painted",
-     "sticker/american-flavors/smores-painted",
-     "sticker/american-flavors/chocolate-chip-cookies-painted",
-     "sticker/american-flavors/lemonade-painted",
-     "sticker/american-flavors/sweet-tea-painted"
-    ]
-   },
-   "sticker-set/food-fil": {
-    "type": "sticker",
-    "title": "The American food pack, 12 stickers",
-    "lang": "fil",
-    "price": 18,
-    "set": [
-     "sticker/american-flavors/apple-pie-painted",
-     "sticker/american-flavors/mac-and-cheese-painted",
-     "sticker/american-flavors/lobster-roll-painted",
-     "sticker/american-flavors/cheeseburger-painted",
-     "sticker/american-flavors/hot-dog-painted",
-     "sticker/american-flavors/deep-dish-pizza-painted",
-     "sticker/american-flavors/pancakes-painted",
-     "sticker/american-flavors/key-lime-pie-painted",
-     "sticker/american-flavors/smores-painted",
-     "sticker/american-flavors/chocolate-chip-cookies-painted",
-     "sticker/american-flavors/lemonade-painted",
-     "sticker/american-flavors/sweet-tea-painted"
-    ]
-   },
-   "sticker-set/food-vi": {
-    "type": "sticker",
-    "title": "The American food pack, 12 stickers",
-    "lang": "vi",
-    "price": 18,
-    "set": [
-     "sticker/american-flavors/apple-pie-painted",
-     "sticker/american-flavors/mac-and-cheese-painted",
-     "sticker/american-flavors/lobster-roll-painted",
-     "sticker/american-flavors/cheeseburger-painted",
-     "sticker/american-flavors/hot-dog-painted",
-     "sticker/american-flavors/deep-dish-pizza-painted",
-     "sticker/american-flavors/pancakes-painted",
-     "sticker/american-flavors/key-lime-pie-painted",
-     "sticker/american-flavors/smores-painted",
-     "sticker/american-flavors/chocolate-chip-cookies-painted",
-     "sticker/american-flavors/lemonade-painted",
-     "sticker/american-flavors/sweet-tea-painted"
-    ]
-   },
-   "sticker-set/food-zh": {
-    "type": "sticker",
-    "title": "The American food pack, 12 stickers",
-    "lang": "zh",
-    "price": 18,
-    "set": [
-     "sticker/american-flavors/apple-pie-painted",
-     "sticker/american-flavors/mac-and-cheese-painted",
-     "sticker/american-flavors/lobster-roll-painted",
-     "sticker/american-flavors/cheeseburger-painted",
-     "sticker/american-flavors/hot-dog-painted",
-     "sticker/american-flavors/deep-dish-pizza-painted",
-     "sticker/american-flavors/pancakes-painted",
-     "sticker/american-flavors/key-lime-pie-painted",
-     "sticker/american-flavors/smores-painted",
-     "sticker/american-flavors/chocolate-chip-cookies-painted",
-     "sticker/american-flavors/lemonade-painted",
-     "sticker/american-flavors/sweet-tea-painted"
-    ]
-   },
-   "sticker-set/food-ko": {
-    "type": "sticker",
-    "title": "The American food pack, 12 stickers",
-    "lang": "ko",
-    "price": 18,
-    "set": [
-     "sticker/american-flavors/apple-pie-painted",
-     "sticker/american-flavors/mac-and-cheese-painted",
-     "sticker/american-flavors/lobster-roll-painted",
-     "sticker/american-flavors/cheeseburger-painted",
-     "sticker/american-flavors/hot-dog-painted",
-     "sticker/american-flavors/deep-dish-pizza-painted",
-     "sticker/american-flavors/pancakes-painted",
-     "sticker/american-flavors/key-lime-pie-painted",
-     "sticker/american-flavors/smores-painted",
-     "sticker/american-flavors/chocolate-chip-cookies-painted",
-     "sticker/american-flavors/lemonade-painted",
-     "sticker/american-flavors/sweet-tea-painted"
-    ]
-   },
-   "sticker-set/food-ru": {
-    "type": "sticker",
-    "title": "The American food pack, 12 stickers",
-    "lang": "ru",
-    "price": 18,
-    "set": [
-     "sticker/american-flavors/apple-pie-painted",
-     "sticker/american-flavors/mac-and-cheese-painted",
-     "sticker/american-flavors/lobster-roll-painted",
-     "sticker/american-flavors/cheeseburger-painted",
-     "sticker/american-flavors/hot-dog-painted",
-     "sticker/american-flavors/deep-dish-pizza-painted",
-     "sticker/american-flavors/pancakes-painted",
-     "sticker/american-flavors/key-lime-pie-painted",
-     "sticker/american-flavors/smores-painted",
-     "sticker/american-flavors/chocolate-chip-cookies-painted",
-     "sticker/american-flavors/lemonade-painted",
-     "sticker/american-flavors/sweet-tea-painted"
-    ]
-   },
-   "sticker-set/food-ar": {
-    "type": "sticker",
-    "title": "The American food pack, 12 stickers",
-    "lang": "ar",
-    "price": 18,
-    "set": [
-     "sticker/american-flavors/apple-pie-painted",
-     "sticker/american-flavors/mac-and-cheese-painted",
-     "sticker/american-flavors/lobster-roll-painted",
-     "sticker/american-flavors/cheeseburger-painted",
-     "sticker/american-flavors/hot-dog-painted",
-     "sticker/american-flavors/deep-dish-pizza-painted",
-     "sticker/american-flavors/pancakes-painted",
-     "sticker/american-flavors/key-lime-pie-painted",
-     "sticker/american-flavors/smores-painted",
-     "sticker/american-flavors/chocolate-chip-cookies-painted",
-     "sticker/american-flavors/lemonade-painted",
-     "sticker/american-flavors/sweet-tea-painted"
-    ]
-   },
-   "sticker-set/classics": {
-    "type": "sticker",
-    "title": "The storybook pack, 12 stickers",
-    "lang": "en",
-    "price": 18,
-    "set": [
-     "sticker/storybook-classics/alice-in-wonderland-painted",
-     "sticker/storybook-classics/the-secret-garden-painted",
-     "sticker/storybook-classics/treasure-island-painted",
-     "sticker/storybook-classics/peter-pan-painted",
-     "sticker/storybook-classics/little-women-painted",
-     "sticker/storybook-classics/pride-and-prejudice-painted",
-     "sticker/storybook-classics/anne-of-green-gables-painted",
-     "sticker/storybook-classics/sherlock-holmes-painted",
-     "sticker/storybook-classics/the-jungle-book-painted",
-     "sticker/storybook-classics/the-wind-in-the-willows-painted",
-     "sticker/storybook-classics/frankenstein-painted",
-     "sticker/storybook-classics/don-quixote-painted"
-    ]
-   },
-   "sticker-set/classics-pt": {
-    "type": "sticker",
-    "title": "The storybook pack, 12 stickers",
-    "lang": "pt",
-    "price": 18,
-    "set": [
-     "sticker/storybook-classics/alice-in-wonderland-painted",
-     "sticker/storybook-classics/the-secret-garden-painted",
-     "sticker/storybook-classics/treasure-island-painted",
-     "sticker/storybook-classics/peter-pan-painted",
-     "sticker/storybook-classics/little-women-painted",
-     "sticker/storybook-classics/pride-and-prejudice-painted",
-     "sticker/storybook-classics/anne-of-green-gables-painted",
-     "sticker/storybook-classics/sherlock-holmes-painted",
-     "sticker/storybook-classics/the-jungle-book-painted",
-     "sticker/storybook-classics/the-wind-in-the-willows-painted",
-     "sticker/storybook-classics/frankenstein-painted",
-     "sticker/storybook-classics/don-quixote-painted"
-    ]
-   },
-   "sticker-set/classics-es": {
-    "type": "sticker",
-    "title": "The storybook pack, 12 stickers",
-    "lang": "es",
-    "price": 18,
-    "set": [
-     "sticker/storybook-classics/alice-in-wonderland-painted",
-     "sticker/storybook-classics/the-secret-garden-painted",
-     "sticker/storybook-classics/treasure-island-painted",
-     "sticker/storybook-classics/peter-pan-painted",
-     "sticker/storybook-classics/little-women-painted",
-     "sticker/storybook-classics/pride-and-prejudice-painted",
-     "sticker/storybook-classics/anne-of-green-gables-painted",
-     "sticker/storybook-classics/sherlock-holmes-painted",
-     "sticker/storybook-classics/the-jungle-book-painted",
-     "sticker/storybook-classics/the-wind-in-the-willows-painted",
-     "sticker/storybook-classics/frankenstein-painted",
-     "sticker/storybook-classics/don-quixote-painted"
-    ]
-   },
-   "sticker-set/classics-fr": {
-    "type": "sticker",
-    "title": "The storybook pack, 12 stickers",
-    "lang": "fr",
-    "price": 18,
-    "set": [
-     "sticker/storybook-classics/alice-in-wonderland-painted",
-     "sticker/storybook-classics/the-secret-garden-painted",
-     "sticker/storybook-classics/treasure-island-painted",
-     "sticker/storybook-classics/peter-pan-painted",
-     "sticker/storybook-classics/little-women-painted",
-     "sticker/storybook-classics/pride-and-prejudice-painted",
-     "sticker/storybook-classics/anne-of-green-gables-painted",
-     "sticker/storybook-classics/sherlock-holmes-painted",
-     "sticker/storybook-classics/the-jungle-book-painted",
-     "sticker/storybook-classics/the-wind-in-the-willows-painted",
-     "sticker/storybook-classics/frankenstein-painted",
-     "sticker/storybook-classics/don-quixote-painted"
-    ]
-   },
-   "sticker-set/classics-fil": {
-    "type": "sticker",
-    "title": "The storybook pack, 12 stickers",
-    "lang": "fil",
-    "price": 18,
-    "set": [
-     "sticker/storybook-classics/alice-in-wonderland-painted",
-     "sticker/storybook-classics/the-secret-garden-painted",
-     "sticker/storybook-classics/treasure-island-painted",
-     "sticker/storybook-classics/peter-pan-painted",
-     "sticker/storybook-classics/little-women-painted",
-     "sticker/storybook-classics/pride-and-prejudice-painted",
-     "sticker/storybook-classics/anne-of-green-gables-painted",
-     "sticker/storybook-classics/sherlock-holmes-painted",
-     "sticker/storybook-classics/the-jungle-book-painted",
-     "sticker/storybook-classics/the-wind-in-the-willows-painted",
-     "sticker/storybook-classics/frankenstein-painted",
-     "sticker/storybook-classics/don-quixote-painted"
-    ]
-   },
-   "sticker-set/classics-vi": {
-    "type": "sticker",
-    "title": "The storybook pack, 12 stickers",
-    "lang": "vi",
-    "price": 18,
-    "set": [
-     "sticker/storybook-classics/alice-in-wonderland-painted",
-     "sticker/storybook-classics/the-secret-garden-painted",
-     "sticker/storybook-classics/treasure-island-painted",
-     "sticker/storybook-classics/peter-pan-painted",
-     "sticker/storybook-classics/little-women-painted",
-     "sticker/storybook-classics/pride-and-prejudice-painted",
-     "sticker/storybook-classics/anne-of-green-gables-painted",
-     "sticker/storybook-classics/sherlock-holmes-painted",
-     "sticker/storybook-classics/the-jungle-book-painted",
-     "sticker/storybook-classics/the-wind-in-the-willows-painted",
-     "sticker/storybook-classics/frankenstein-painted",
-     "sticker/storybook-classics/don-quixote-painted"
-    ]
-   },
-   "sticker-set/classics-zh": {
-    "type": "sticker",
-    "title": "The storybook pack, 12 stickers",
-    "lang": "zh",
-    "price": 18,
-    "set": [
-     "sticker/storybook-classics/alice-in-wonderland-painted",
-     "sticker/storybook-classics/the-secret-garden-painted",
-     "sticker/storybook-classics/treasure-island-painted",
-     "sticker/storybook-classics/peter-pan-painted",
-     "sticker/storybook-classics/little-women-painted",
-     "sticker/storybook-classics/pride-and-prejudice-painted",
-     "sticker/storybook-classics/anne-of-green-gables-painted",
-     "sticker/storybook-classics/sherlock-holmes-painted",
-     "sticker/storybook-classics/the-jungle-book-painted",
-     "sticker/storybook-classics/the-wind-in-the-willows-painted",
-     "sticker/storybook-classics/frankenstein-painted",
-     "sticker/storybook-classics/don-quixote-painted"
-    ]
-   },
-   "sticker-set/classics-ko": {
-    "type": "sticker",
-    "title": "The storybook pack, 12 stickers",
-    "lang": "ko",
-    "price": 18,
-    "set": [
-     "sticker/storybook-classics/alice-in-wonderland-painted",
-     "sticker/storybook-classics/the-secret-garden-painted",
-     "sticker/storybook-classics/treasure-island-painted",
-     "sticker/storybook-classics/peter-pan-painted",
-     "sticker/storybook-classics/little-women-painted",
-     "sticker/storybook-classics/pride-and-prejudice-painted",
-     "sticker/storybook-classics/anne-of-green-gables-painted",
-     "sticker/storybook-classics/sherlock-holmes-painted",
-     "sticker/storybook-classics/the-jungle-book-painted",
-     "sticker/storybook-classics/the-wind-in-the-willows-painted",
-     "sticker/storybook-classics/frankenstein-painted",
-     "sticker/storybook-classics/don-quixote-painted"
-    ]
-   },
-   "sticker-set/classics-ru": {
-    "type": "sticker",
-    "title": "The storybook pack, 12 stickers",
-    "lang": "ru",
-    "price": 18,
-    "set": [
-     "sticker/storybook-classics/alice-in-wonderland-painted",
-     "sticker/storybook-classics/the-secret-garden-painted",
-     "sticker/storybook-classics/treasure-island-painted",
-     "sticker/storybook-classics/peter-pan-painted",
-     "sticker/storybook-classics/little-women-painted",
-     "sticker/storybook-classics/pride-and-prejudice-painted",
-     "sticker/storybook-classics/anne-of-green-gables-painted",
-     "sticker/storybook-classics/sherlock-holmes-painted",
-     "sticker/storybook-classics/the-jungle-book-painted",
-     "sticker/storybook-classics/the-wind-in-the-willows-painted",
-     "sticker/storybook-classics/frankenstein-painted",
-     "sticker/storybook-classics/don-quixote-painted"
-    ]
-   },
-   "sticker-set/classics-ar": {
-    "type": "sticker",
-    "title": "The storybook pack, 12 stickers",
-    "lang": "ar",
-    "price": 18,
-    "set": [
-     "sticker/storybook-classics/alice-in-wonderland-painted",
-     "sticker/storybook-classics/the-secret-garden-painted",
-     "sticker/storybook-classics/treasure-island-painted",
-     "sticker/storybook-classics/peter-pan-painted",
-     "sticker/storybook-classics/little-women-painted",
-     "sticker/storybook-classics/pride-and-prejudice-painted",
-     "sticker/storybook-classics/anne-of-green-gables-painted",
-     "sticker/storybook-classics/sherlock-holmes-painted",
-     "sticker/storybook-classics/the-jungle-book-painted",
-     "sticker/storybook-classics/the-wind-in-the-willows-painted",
-     "sticker/storybook-classics/frankenstein-painted",
-     "sticker/storybook-classics/don-quixote-painted"
-    ]
-   },
-   "sticker-set/fairy-tales": {
-    "type": "sticker",
-    "title": "The fairy tale pack, 12 stickers",
-    "lang": "en",
-    "price": 18,
-    "set": [
-     "sticker/fairy-tales/cinderella-painted",
-     "sticker/fairy-tales/sleeping-beauty-painted",
-     "sticker/fairy-tales/snow-white-painted",
-     "sticker/fairy-tales/rapunzel-painted",
-     "sticker/fairy-tales/the-little-mermaid-painted",
-     "sticker/fairy-tales/beauty-and-the-beast-painted",
-     "sticker/fairy-tales/little-red-riding-hood-painted",
-     "sticker/fairy-tales/thumbelina-painted",
-     "sticker/fairy-tales/puss-in-boots-painted",
-     "sticker/fairy-tales/the-snow-queen-painted",
-     "sticker/fairy-tales/the-frog-prince-painted",
-     "sticker/fairy-tales/jack-and-the-beanstalk-painted"
-    ]
-   },
-   "sticker-set/fairy-tales-pt": {
-    "type": "sticker",
-    "title": "The fairy tale pack, 12 stickers",
-    "lang": "pt",
-    "price": 18,
-    "set": [
-     "sticker/fairy-tales/cinderella-painted",
-     "sticker/fairy-tales/sleeping-beauty-painted",
-     "sticker/fairy-tales/snow-white-painted",
-     "sticker/fairy-tales/rapunzel-painted",
-     "sticker/fairy-tales/the-little-mermaid-painted",
-     "sticker/fairy-tales/beauty-and-the-beast-painted",
-     "sticker/fairy-tales/little-red-riding-hood-painted",
-     "sticker/fairy-tales/thumbelina-painted",
-     "sticker/fairy-tales/puss-in-boots-painted",
-     "sticker/fairy-tales/the-snow-queen-painted",
-     "sticker/fairy-tales/the-frog-prince-painted",
-     "sticker/fairy-tales/jack-and-the-beanstalk-painted"
-    ]
-   },
-   "sticker-set/fairy-tales-es": {
-    "type": "sticker",
-    "title": "The fairy tale pack, 12 stickers",
-    "lang": "es",
-    "price": 18,
-    "set": [
-     "sticker/fairy-tales/cinderella-painted",
-     "sticker/fairy-tales/sleeping-beauty-painted",
-     "sticker/fairy-tales/snow-white-painted",
-     "sticker/fairy-tales/rapunzel-painted",
-     "sticker/fairy-tales/the-little-mermaid-painted",
-     "sticker/fairy-tales/beauty-and-the-beast-painted",
-     "sticker/fairy-tales/little-red-riding-hood-painted",
-     "sticker/fairy-tales/thumbelina-painted",
-     "sticker/fairy-tales/puss-in-boots-painted",
-     "sticker/fairy-tales/the-snow-queen-painted",
-     "sticker/fairy-tales/the-frog-prince-painted",
-     "sticker/fairy-tales/jack-and-the-beanstalk-painted"
-    ]
-   },
-   "sticker-set/fairy-tales-fr": {
-    "type": "sticker",
-    "title": "The fairy tale pack, 12 stickers",
-    "lang": "fr",
-    "price": 18,
-    "set": [
-     "sticker/fairy-tales/cinderella-painted",
-     "sticker/fairy-tales/sleeping-beauty-painted",
-     "sticker/fairy-tales/snow-white-painted",
-     "sticker/fairy-tales/rapunzel-painted",
-     "sticker/fairy-tales/the-little-mermaid-painted",
-     "sticker/fairy-tales/beauty-and-the-beast-painted",
-     "sticker/fairy-tales/little-red-riding-hood-painted",
-     "sticker/fairy-tales/thumbelina-painted",
-     "sticker/fairy-tales/puss-in-boots-painted",
-     "sticker/fairy-tales/the-snow-queen-painted",
-     "sticker/fairy-tales/the-frog-prince-painted",
-     "sticker/fairy-tales/jack-and-the-beanstalk-painted"
-    ]
-   },
-   "sticker-set/fairy-tales-fil": {
-    "type": "sticker",
-    "title": "The fairy tale pack, 12 stickers",
-    "lang": "fil",
-    "price": 18,
-    "set": [
-     "sticker/fairy-tales/cinderella-painted",
-     "sticker/fairy-tales/sleeping-beauty-painted",
-     "sticker/fairy-tales/snow-white-painted",
-     "sticker/fairy-tales/rapunzel-painted",
-     "sticker/fairy-tales/the-little-mermaid-painted",
-     "sticker/fairy-tales/beauty-and-the-beast-painted",
-     "sticker/fairy-tales/little-red-riding-hood-painted",
-     "sticker/fairy-tales/thumbelina-painted",
-     "sticker/fairy-tales/puss-in-boots-painted",
-     "sticker/fairy-tales/the-snow-queen-painted",
-     "sticker/fairy-tales/the-frog-prince-painted",
-     "sticker/fairy-tales/jack-and-the-beanstalk-painted"
-    ]
-   },
-   "sticker-set/fairy-tales-vi": {
-    "type": "sticker",
-    "title": "The fairy tale pack, 12 stickers",
-    "lang": "vi",
-    "price": 18,
-    "set": [
-     "sticker/fairy-tales/cinderella-painted",
-     "sticker/fairy-tales/sleeping-beauty-painted",
-     "sticker/fairy-tales/snow-white-painted",
-     "sticker/fairy-tales/rapunzel-painted",
-     "sticker/fairy-tales/the-little-mermaid-painted",
-     "sticker/fairy-tales/beauty-and-the-beast-painted",
-     "sticker/fairy-tales/little-red-riding-hood-painted",
-     "sticker/fairy-tales/thumbelina-painted",
-     "sticker/fairy-tales/puss-in-boots-painted",
-     "sticker/fairy-tales/the-snow-queen-painted",
-     "sticker/fairy-tales/the-frog-prince-painted",
-     "sticker/fairy-tales/jack-and-the-beanstalk-painted"
-    ]
-   },
-   "sticker-set/fairy-tales-zh": {
-    "type": "sticker",
-    "title": "The fairy tale pack, 12 stickers",
-    "lang": "zh",
-    "price": 18,
-    "set": [
-     "sticker/fairy-tales/cinderella-painted",
-     "sticker/fairy-tales/sleeping-beauty-painted",
-     "sticker/fairy-tales/snow-white-painted",
-     "sticker/fairy-tales/rapunzel-painted",
-     "sticker/fairy-tales/the-little-mermaid-painted",
-     "sticker/fairy-tales/beauty-and-the-beast-painted",
-     "sticker/fairy-tales/little-red-riding-hood-painted",
-     "sticker/fairy-tales/thumbelina-painted",
-     "sticker/fairy-tales/puss-in-boots-painted",
-     "sticker/fairy-tales/the-snow-queen-painted",
-     "sticker/fairy-tales/the-frog-prince-painted",
-     "sticker/fairy-tales/jack-and-the-beanstalk-painted"
-    ]
-   },
-   "sticker-set/fairy-tales-ko": {
-    "type": "sticker",
-    "title": "The fairy tale pack, 12 stickers",
-    "lang": "ko",
-    "price": 18,
-    "set": [
-     "sticker/fairy-tales/cinderella-painted",
-     "sticker/fairy-tales/sleeping-beauty-painted",
-     "sticker/fairy-tales/snow-white-painted",
-     "sticker/fairy-tales/rapunzel-painted",
-     "sticker/fairy-tales/the-little-mermaid-painted",
-     "sticker/fairy-tales/beauty-and-the-beast-painted",
-     "sticker/fairy-tales/little-red-riding-hood-painted",
-     "sticker/fairy-tales/thumbelina-painted",
-     "sticker/fairy-tales/puss-in-boots-painted",
-     "sticker/fairy-tales/the-snow-queen-painted",
-     "sticker/fairy-tales/the-frog-prince-painted",
-     "sticker/fairy-tales/jack-and-the-beanstalk-painted"
-    ]
-   },
-   "sticker-set/fairy-tales-ru": {
-    "type": "sticker",
-    "title": "The fairy tale pack, 12 stickers",
-    "lang": "ru",
-    "price": 18,
-    "set": [
-     "sticker/fairy-tales/cinderella-painted",
-     "sticker/fairy-tales/sleeping-beauty-painted",
-     "sticker/fairy-tales/snow-white-painted",
-     "sticker/fairy-tales/rapunzel-painted",
-     "sticker/fairy-tales/the-little-mermaid-painted",
-     "sticker/fairy-tales/beauty-and-the-beast-painted",
-     "sticker/fairy-tales/little-red-riding-hood-painted",
-     "sticker/fairy-tales/thumbelina-painted",
-     "sticker/fairy-tales/puss-in-boots-painted",
-     "sticker/fairy-tales/the-snow-queen-painted",
-     "sticker/fairy-tales/the-frog-prince-painted",
-     "sticker/fairy-tales/jack-and-the-beanstalk-painted"
-    ]
-   },
-   "sticker-set/fairy-tales-ar": {
-    "type": "sticker",
-    "title": "The fairy tale pack, 12 stickers",
-    "lang": "ar",
-    "price": 18,
-    "set": [
-     "sticker/fairy-tales/cinderella-painted",
-     "sticker/fairy-tales/sleeping-beauty-painted",
-     "sticker/fairy-tales/snow-white-painted",
-     "sticker/fairy-tales/rapunzel-painted",
-     "sticker/fairy-tales/the-little-mermaid-painted",
-     "sticker/fairy-tales/beauty-and-the-beast-painted",
-     "sticker/fairy-tales/little-red-riding-hood-painted",
-     "sticker/fairy-tales/thumbelina-painted",
-     "sticker/fairy-tales/puss-in-boots-painted",
-     "sticker/fairy-tales/the-snow-queen-painted",
-     "sticker/fairy-tales/the-frog-prince-painted",
-     "sticker/fairy-tales/jack-and-the-beanstalk-painted"
-    ]
-   },
-   "sticker-set/christmas": {
-    "type": "sticker",
-    "title": "The Christmas pack, 12 stickers",
-    "lang": "en",
-    "price": 18,
-    "set": [
-     "sticker/christmas/merry-christmas-painted",
-     "sticker/christmas/let-it-snow-painted",
-     "sticker/christmas/holly-jolly-painted",
-     "sticker/christmas/noel-painted",
-     "sticker/christmas/santas-workshop-painted",
-     "sticker/christmas/christmas-magic-painted",
-     "sticker/christmas/nice-list-painted",
-     "sticker/christmas/merry-and-bright-painted",
-     "sticker/christmas/warm-wishes-painted",
-     "sticker/christmas/christmas-cookies-painted",
-     "sticker/christmas/oh-christmas-tree-painted",
-     "sticker/christmas/peace-on-earth-painted"
-    ]
-   },
-   "sticker-set/christmas-pt": {
-    "type": "sticker",
-    "title": "The Christmas pack, 12 stickers",
-    "lang": "pt",
-    "price": 18,
-    "set": [
-     "sticker/christmas/merry-christmas-painted-pt",
-     "sticker/christmas/let-it-snow-painted-pt",
-     "sticker/christmas/holly-jolly-painted-pt",
-     "sticker/christmas/noel-painted-pt",
-     "sticker/christmas/santas-workshop-painted-pt",
-     "sticker/christmas/christmas-magic-painted-pt",
-     "sticker/christmas/nice-list-painted-pt",
-     "sticker/christmas/merry-and-bright-painted-pt",
-     "sticker/christmas/warm-wishes-painted-pt",
-     "sticker/christmas/christmas-cookies-painted-pt",
-     "sticker/christmas/oh-christmas-tree-painted-pt",
-     "sticker/christmas/peace-on-earth-painted-pt"
-    ]
-   },
-   "sticker-set/christmas-es": {
-    "type": "sticker",
-    "title": "The Christmas pack, 12 stickers",
-    "lang": "es",
-    "price": 18,
-    "set": [
-     "sticker/christmas/merry-christmas-painted-es",
-     "sticker/christmas/let-it-snow-painted-es",
-     "sticker/christmas/holly-jolly-painted-es",
-     "sticker/christmas/noel-painted-es",
-     "sticker/christmas/santas-workshop-painted-es",
-     "sticker/christmas/christmas-magic-painted-es",
-     "sticker/christmas/nice-list-painted-es",
-     "sticker/christmas/merry-and-bright-painted-es",
-     "sticker/christmas/warm-wishes-painted-es",
-     "sticker/christmas/christmas-cookies-painted-es",
-     "sticker/christmas/oh-christmas-tree-painted-es",
-     "sticker/christmas/peace-on-earth-painted-es"
-    ]
-   },
-   "sticker-set/christmas-fr": {
-    "type": "sticker",
-    "title": "The Christmas pack, 12 stickers",
-    "lang": "fr",
-    "price": 18,
-    "set": [
-     "sticker/christmas/merry-christmas-painted-fr",
-     "sticker/christmas/let-it-snow-painted-fr",
-     "sticker/christmas/holly-jolly-painted-fr",
-     "sticker/christmas/noel-painted-fr",
-     "sticker/christmas/santas-workshop-painted-fr",
-     "sticker/christmas/christmas-magic-painted-fr",
-     "sticker/christmas/nice-list-painted-fr",
-     "sticker/christmas/merry-and-bright-painted-fr",
-     "sticker/christmas/warm-wishes-painted-fr",
-     "sticker/christmas/christmas-cookies-painted-fr",
-     "sticker/christmas/oh-christmas-tree-painted-fr",
-     "sticker/christmas/peace-on-earth-painted-fr"
-    ]
-   },
-   "sticker-set/christmas-fil": {
-    "type": "sticker",
-    "title": "The Christmas pack, 12 stickers",
-    "lang": "fil",
-    "price": 18,
-    "set": [
-     "sticker/christmas/merry-christmas-painted-fil",
-     "sticker/christmas/let-it-snow-painted-fil",
-     "sticker/christmas/holly-jolly-painted-fil",
-     "sticker/christmas/noel-painted-fil",
-     "sticker/christmas/santas-workshop-painted-fil",
-     "sticker/christmas/christmas-magic-painted-fil",
-     "sticker/christmas/nice-list-painted-fil",
-     "sticker/christmas/merry-and-bright-painted-fil",
-     "sticker/christmas/warm-wishes-painted-fil",
-     "sticker/christmas/christmas-cookies-painted-fil",
-     "sticker/christmas/oh-christmas-tree-painted-fil",
-     "sticker/christmas/peace-on-earth-painted-fil"
-    ]
-   },
-   "sticker-set/christmas-vi": {
-    "type": "sticker",
-    "title": "The Christmas pack, 12 stickers",
-    "lang": "vi",
-    "price": 18,
-    "set": [
-     "sticker/christmas/merry-christmas-painted-vi",
-     "sticker/christmas/let-it-snow-painted-vi",
-     "sticker/christmas/holly-jolly-painted-vi",
-     "sticker/christmas/noel-painted-vi",
-     "sticker/christmas/santas-workshop-painted-vi",
-     "sticker/christmas/christmas-magic-painted-vi",
-     "sticker/christmas/nice-list-painted-vi",
-     "sticker/christmas/merry-and-bright-painted-vi",
-     "sticker/christmas/warm-wishes-painted-vi",
-     "sticker/christmas/christmas-cookies-painted-vi",
-     "sticker/christmas/oh-christmas-tree-painted-vi",
-     "sticker/christmas/peace-on-earth-painted-vi"
-    ]
-   },
-   "sticker-set/christmas-zh": {
-    "type": "sticker",
-    "title": "The Christmas pack, 12 stickers",
-    "lang": "zh",
-    "price": 18,
-    "set": [
-     "sticker/christmas/merry-christmas-painted",
-     "sticker/christmas/let-it-snow-painted",
-     "sticker/christmas/holly-jolly-painted",
-     "sticker/christmas/noel-painted",
-     "sticker/christmas/santas-workshop-painted",
-     "sticker/christmas/christmas-magic-painted-zh",
-     "sticker/christmas/nice-list-painted",
-     "sticker/christmas/merry-and-bright-painted-zh",
-     "sticker/christmas/warm-wishes-painted",
-     "sticker/christmas/christmas-cookies-painted-zh",
-     "sticker/christmas/oh-christmas-tree-painted-zh",
-     "sticker/christmas/peace-on-earth-painted-zh"
-    ]
-   },
-   "sticker-set/christmas-ko": {
-    "type": "sticker",
-    "title": "The Christmas pack, 12 stickers",
-    "lang": "ko",
-    "price": 18,
-    "set": [
-     "sticker/christmas/merry-christmas-painted",
-     "sticker/christmas/let-it-snow-painted",
-     "sticker/christmas/holly-jolly-painted",
-     "sticker/christmas/noel-painted",
-     "sticker/christmas/santas-workshop-painted",
-     "sticker/christmas/christmas-magic-painted",
-     "sticker/christmas/nice-list-painted",
-     "sticker/christmas/merry-and-bright-painted",
-     "sticker/christmas/warm-wishes-painted",
-     "sticker/christmas/christmas-cookies-painted",
-     "sticker/christmas/oh-christmas-tree-painted",
-     "sticker/christmas/peace-on-earth-painted"
-    ]
-   },
-   "sticker-set/christmas-ru": {
-    "type": "sticker",
-    "title": "The Christmas pack, 12 stickers",
-    "lang": "ru",
-    "price": 18,
-    "set": [
-     "sticker/christmas/merry-christmas-painted",
-     "sticker/christmas/let-it-snow-painted",
-     "sticker/christmas/holly-jolly-painted",
-     "sticker/christmas/noel-painted",
-     "sticker/christmas/santas-workshop-painted",
-     "sticker/christmas/christmas-magic-painted",
-     "sticker/christmas/nice-list-painted",
-     "sticker/christmas/merry-and-bright-painted",
-     "sticker/christmas/warm-wishes-painted",
-     "sticker/christmas/christmas-cookies-painted",
-     "sticker/christmas/oh-christmas-tree-painted",
-     "sticker/christmas/peace-on-earth-painted"
-    ]
-   },
-   "sticker-set/christmas-ar": {
-    "type": "sticker",
-    "title": "The Christmas pack, 12 stickers",
-    "lang": "ar",
-    "price": 18,
-    "set": [
-     "sticker/christmas/merry-christmas-painted",
-     "sticker/christmas/let-it-snow-painted",
-     "sticker/christmas/holly-jolly-painted",
-     "sticker/christmas/noel-painted",
-     "sticker/christmas/santas-workshop-painted",
-     "sticker/christmas/christmas-magic-painted",
-     "sticker/christmas/nice-list-painted",
-     "sticker/christmas/merry-and-bright-painted",
-     "sticker/christmas/warm-wishes-painted",
-     "sticker/christmas/christmas-cookies-painted",
-     "sticker/christmas/oh-christmas-tree-painted",
-     "sticker/christmas/peace-on-earth-painted"
-    ]
-   },
    "card-set/occasions": {
     "type": "card",
     "title": "The every occasion set, 5 cards",
@@ -92517,6 +89877,106 @@
     "title": "عيد ميلاد سعيد",
     "lang": "ar"
    },
+   "card/wish-lemon-cake": {
+    "type": "card",
+    "title": "Make a wish",
+    "lang": "en"
+   },
+   "card/wish-lemon-cake-pt": {
+    "type": "card",
+    "title": "Faça um pedido",
+    "lang": "pt"
+   },
+   "card/wish-lemon-cake-es": {
+    "type": "card",
+    "title": "Pide un deseo",
+    "lang": "es"
+   },
+   "card/wish-lemon-cake-fr": {
+    "type": "card",
+    "title": "Fais un vœu",
+    "lang": "fr"
+   },
+   "card/wish-lemon-cake-fil": {
+    "type": "card",
+    "title": "Humiling ka",
+    "lang": "fil"
+   },
+   "card/wish-lemon-cake-vi": {
+    "type": "card",
+    "title": "Ước một điều nhé",
+    "lang": "vi"
+   },
+   "card/wish-lemon-cake-zh": {
+    "type": "card",
+    "title": "许个愿吧",
+    "lang": "zh"
+   },
+   "card/wish-lemon-cake-ko": {
+    "type": "card",
+    "title": "소원을 빌어요",
+    "lang": "ko"
+   },
+   "card/wish-lemon-cake-ru": {
+    "type": "card",
+    "title": "Загадай желание",
+    "lang": "ru"
+   },
+   "card/wish-lemon-cake-ar": {
+    "type": "card",
+    "title": "تمنَّ أمنية",
+    "lang": "ar"
+   },
+   "card/birthday-chocolate-cake": {
+    "type": "card",
+    "title": "Happy Birthday",
+    "lang": "en"
+   },
+   "card/birthday-chocolate-cake-pt": {
+    "type": "card",
+    "title": "Feliz aniversário",
+    "lang": "pt"
+   },
+   "card/birthday-chocolate-cake-es": {
+    "type": "card",
+    "title": "Feliz cumpleaños",
+    "lang": "es"
+   },
+   "card/birthday-chocolate-cake-fr": {
+    "type": "card",
+    "title": "Joyeux anniversaire",
+    "lang": "fr"
+   },
+   "card/birthday-chocolate-cake-fil": {
+    "type": "card",
+    "title": "Maligayang kaarawan",
+    "lang": "fil"
+   },
+   "card/birthday-chocolate-cake-vi": {
+    "type": "card",
+    "title": "Chúc mừng sinh nhật",
+    "lang": "vi"
+   },
+   "card/birthday-chocolate-cake-zh": {
+    "type": "card",
+    "title": "生日快乐",
+    "lang": "zh"
+   },
+   "card/birthday-chocolate-cake-ko": {
+    "type": "card",
+    "title": "생일 축하해요",
+    "lang": "ko"
+   },
+   "card/birthday-chocolate-cake-ru": {
+    "type": "card",
+    "title": "С днём рождения",
+    "lang": "ru"
+   },
+   "card/birthday-chocolate-cake-ar": {
+    "type": "card",
+    "title": "عيد ميلاد سعيد",
+    "lang": "ar"
+   },
    "card/cozy-cat": {
     "type": "card",
     "title": "Home is where the cat is",
@@ -92565,6 +90025,106 @@
    "card/cozy-cat-ar": {
     "type": "card",
     "title": "البيت حيث تكون القطة",
+    "lang": "ar"
+   },
+   "card/birthday-balloons": {
+    "type": "card",
+    "title": "Happy Birthday",
+    "lang": "en"
+   },
+   "card/birthday-balloons-pt": {
+    "type": "card",
+    "title": "Feliz aniversário",
+    "lang": "pt"
+   },
+   "card/birthday-balloons-es": {
+    "type": "card",
+    "title": "Feliz cumpleaños",
+    "lang": "es"
+   },
+   "card/birthday-balloons-fr": {
+    "type": "card",
+    "title": "Joyeux anniversaire",
+    "lang": "fr"
+   },
+   "card/birthday-balloons-fil": {
+    "type": "card",
+    "title": "Maligayang kaarawan",
+    "lang": "fil"
+   },
+   "card/birthday-balloons-vi": {
+    "type": "card",
+    "title": "Chúc mừng sinh nhật",
+    "lang": "vi"
+   },
+   "card/birthday-balloons-zh": {
+    "type": "card",
+    "title": "生日快乐",
+    "lang": "zh"
+   },
+   "card/birthday-balloons-ko": {
+    "type": "card",
+    "title": "생일 축하해요",
+    "lang": "ko"
+   },
+   "card/birthday-balloons-ru": {
+    "type": "card",
+    "title": "С днём рождения",
+    "lang": "ru"
+   },
+   "card/birthday-balloons-ar": {
+    "type": "card",
+    "title": "عيد ميلاد سعيد",
+    "lang": "ar"
+   },
+   "card/birthday-tulips": {
+    "type": "card",
+    "title": "Happy Birthday",
+    "lang": "en"
+   },
+   "card/birthday-tulips-pt": {
+    "type": "card",
+    "title": "Feliz aniversário",
+    "lang": "pt"
+   },
+   "card/birthday-tulips-es": {
+    "type": "card",
+    "title": "Feliz cumpleaños",
+    "lang": "es"
+   },
+   "card/birthday-tulips-fr": {
+    "type": "card",
+    "title": "Joyeux anniversaire",
+    "lang": "fr"
+   },
+   "card/birthday-tulips-fil": {
+    "type": "card",
+    "title": "Maligayang kaarawan",
+    "lang": "fil"
+   },
+   "card/birthday-tulips-vi": {
+    "type": "card",
+    "title": "Chúc mừng sinh nhật",
+    "lang": "vi"
+   },
+   "card/birthday-tulips-zh": {
+    "type": "card",
+    "title": "生日快乐",
+    "lang": "zh"
+   },
+   "card/birthday-tulips-ko": {
+    "type": "card",
+    "title": "생일 축하해요",
+    "lang": "ko"
+   },
+   "card/birthday-tulips-ru": {
+    "type": "card",
+    "title": "С днём рождения",
+    "lang": "ru"
+   },
+   "card/birthday-tulips-ar": {
+    "type": "card",
+    "title": "عيد ميلاد سعيد",
     "lang": "ar"
    },
    "card/wedding-eucalyptus": {
@@ -92617,6 +90177,106 @@
     "title": "إليكما",
     "lang": "ar"
    },
+   "card/birthday-toast": {
+    "type": "card",
+    "title": "Today is all yours",
+    "lang": "en"
+   },
+   "card/birthday-toast-pt": {
+    "type": "card",
+    "title": "Hoje o dia é seu",
+    "lang": "pt"
+   },
+   "card/birthday-toast-es": {
+    "type": "card",
+    "title": "Hoy el día es tuyo",
+    "lang": "es"
+   },
+   "card/birthday-toast-fr": {
+    "type": "card",
+    "title": "Aujourd’hui, c’est ton jour",
+    "lang": "fr"
+   },
+   "card/birthday-toast-fil": {
+    "type": "card",
+    "title": "Sa iyo ang araw na ito",
+    "lang": "fil"
+   },
+   "card/birthday-toast-vi": {
+    "type": "card",
+    "title": "Hôm nay là ngày của bạn",
+    "lang": "vi"
+   },
+   "card/birthday-toast-zh": {
+    "type": "card",
+    "title": "今天属于你",
+    "lang": "zh"
+   },
+   "card/birthday-toast-ko": {
+    "type": "card",
+    "title": "오늘은 당신의 날",
+    "lang": "ko"
+   },
+   "card/birthday-toast-ru": {
+    "type": "card",
+    "title": "Сегодня твой день",
+    "lang": "ru"
+   },
+   "card/birthday-toast-ar": {
+    "type": "card",
+    "title": "اليوم يومك",
+    "lang": "ar"
+   },
+   "card/birthday-gift": {
+    "type": "card",
+    "title": "Happy Birthday",
+    "lang": "en"
+   },
+   "card/birthday-gift-pt": {
+    "type": "card",
+    "title": "Feliz aniversário",
+    "lang": "pt"
+   },
+   "card/birthday-gift-es": {
+    "type": "card",
+    "title": "Feliz cumpleaños",
+    "lang": "es"
+   },
+   "card/birthday-gift-fr": {
+    "type": "card",
+    "title": "Joyeux anniversaire",
+    "lang": "fr"
+   },
+   "card/birthday-gift-fil": {
+    "type": "card",
+    "title": "Maligayang kaarawan",
+    "lang": "fil"
+   },
+   "card/birthday-gift-vi": {
+    "type": "card",
+    "title": "Chúc mừng sinh nhật",
+    "lang": "vi"
+   },
+   "card/birthday-gift-zh": {
+    "type": "card",
+    "title": "生日快乐",
+    "lang": "zh"
+   },
+   "card/birthday-gift-ko": {
+    "type": "card",
+    "title": "생일 축하해요",
+    "lang": "ko"
+   },
+   "card/birthday-gift-ru": {
+    "type": "card",
+    "title": "С днём рождения",
+    "lang": "ru"
+   },
+   "card/birthday-gift-ar": {
+    "type": "card",
+    "title": "عيد ميلاد سعيد",
+    "lang": "ar"
+   },
    "card/thank-you-sage": {
     "type": "card",
     "title": "Thank you",
@@ -92665,6 +90325,106 @@
    "card/thank-you-sage-ar": {
     "type": "card",
     "title": "شكرًا",
+    "lang": "ar"
+   },
+   "card/birthday-daisies": {
+    "type": "card",
+    "title": "Happy Birthday",
+    "lang": "en"
+   },
+   "card/birthday-daisies-pt": {
+    "type": "card",
+    "title": "Feliz aniversário",
+    "lang": "pt"
+   },
+   "card/birthday-daisies-es": {
+    "type": "card",
+    "title": "Feliz cumpleaños",
+    "lang": "es"
+   },
+   "card/birthday-daisies-fr": {
+    "type": "card",
+    "title": "Joyeux anniversaire",
+    "lang": "fr"
+   },
+   "card/birthday-daisies-fil": {
+    "type": "card",
+    "title": "Maligayang kaarawan",
+    "lang": "fil"
+   },
+   "card/birthday-daisies-vi": {
+    "type": "card",
+    "title": "Chúc mừng sinh nhật",
+    "lang": "vi"
+   },
+   "card/birthday-daisies-zh": {
+    "type": "card",
+    "title": "生日快乐",
+    "lang": "zh"
+   },
+   "card/birthday-daisies-ko": {
+    "type": "card",
+    "title": "생일 축하해요",
+    "lang": "ko"
+   },
+   "card/birthday-daisies-ru": {
+    "type": "card",
+    "title": "С днём рождения",
+    "lang": "ru"
+   },
+   "card/birthday-daisies-ar": {
+    "type": "card",
+    "title": "عيد ميلاد سعيد",
+    "lang": "ar"
+   },
+   "card/birthday-kitten": {
+    "type": "card",
+    "title": "Hooray, it’s your birthday!",
+    "lang": "en"
+   },
+   "card/birthday-kitten-pt": {
+    "type": "card",
+    "title": "Oba, é o seu aniversário!",
+    "lang": "pt"
+   },
+   "card/birthday-kitten-es": {
+    "type": "card",
+    "title": "¡Viva, es tu cumpleaños!",
+    "lang": "es"
+   },
+   "card/birthday-kitten-fr": {
+    "type": "card",
+    "title": "Hourra, c’est ton anniversaire !",
+    "lang": "fr"
+   },
+   "card/birthday-kitten-fil": {
+    "type": "card",
+    "title": "Yehey, kaarawan mo!",
+    "lang": "fil"
+   },
+   "card/birthday-kitten-vi": {
+    "type": "card",
+    "title": "Hoan hô, sinh nhật bạn!",
+    "lang": "vi"
+   },
+   "card/birthday-kitten-zh": {
+    "type": "card",
+    "title": "耶，你的生日到啦！",
+    "lang": "zh"
+   },
+   "card/birthday-kitten-ko": {
+    "type": "card",
+    "title": "야호, 생일이다!",
+    "lang": "ko"
+   },
+   "card/birthday-kitten-ru": {
+    "type": "card",
+    "title": "Ура, у тебя день рождения!",
+    "lang": "ru"
+   },
+   "card/birthday-kitten-ar": {
+    "type": "card",
+    "title": "مرحى، إنه عيد ميلادك!",
     "lang": "ar"
    },
    "card/birthday-night": {
@@ -92717,6 +90477,106 @@
     "title": "عيد ميلاد سعيد",
     "lang": "ar"
    },
+   "card/birthday-candles": {
+    "type": "card",
+    "title": "Make a wish",
+    "lang": "en"
+   },
+   "card/birthday-candles-pt": {
+    "type": "card",
+    "title": "Faça um pedido",
+    "lang": "pt"
+   },
+   "card/birthday-candles-es": {
+    "type": "card",
+    "title": "Pide un deseo",
+    "lang": "es"
+   },
+   "card/birthday-candles-fr": {
+    "type": "card",
+    "title": "Fais un vœu",
+    "lang": "fr"
+   },
+   "card/birthday-candles-fil": {
+    "type": "card",
+    "title": "Humiling ka",
+    "lang": "fil"
+   },
+   "card/birthday-candles-vi": {
+    "type": "card",
+    "title": "Ước một điều nhé",
+    "lang": "vi"
+   },
+   "card/birthday-candles-zh": {
+    "type": "card",
+    "title": "许个愿吧",
+    "lang": "zh"
+   },
+   "card/birthday-candles-ko": {
+    "type": "card",
+    "title": "소원을 빌어요",
+    "lang": "ko"
+   },
+   "card/birthday-candles-ru": {
+    "type": "card",
+    "title": "Загадай желание",
+    "lang": "ru"
+   },
+   "card/birthday-candles-ar": {
+    "type": "card",
+    "title": "تمنَّ أمنية",
+    "lang": "ar"
+   },
+   "card/birthday-confetti": {
+    "type": "card",
+    "title": "Today is all yours",
+    "lang": "en"
+   },
+   "card/birthday-confetti-pt": {
+    "type": "card",
+    "title": "Hoje o dia é seu",
+    "lang": "pt"
+   },
+   "card/birthday-confetti-es": {
+    "type": "card",
+    "title": "Hoy el día es tuyo",
+    "lang": "es"
+   },
+   "card/birthday-confetti-fr": {
+    "type": "card",
+    "title": "Aujourd’hui, c’est ton jour",
+    "lang": "fr"
+   },
+   "card/birthday-confetti-fil": {
+    "type": "card",
+    "title": "Sa iyo ang araw na ito",
+    "lang": "fil"
+   },
+   "card/birthday-confetti-vi": {
+    "type": "card",
+    "title": "Hôm nay là ngày của bạn",
+    "lang": "vi"
+   },
+   "card/birthday-confetti-zh": {
+    "type": "card",
+    "title": "今天属于你",
+    "lang": "zh"
+   },
+   "card/birthday-confetti-ko": {
+    "type": "card",
+    "title": "오늘은 당신의 날",
+    "lang": "ko"
+   },
+   "card/birthday-confetti-ru": {
+    "type": "card",
+    "title": "Сегодня твой день",
+    "lang": "ru"
+   },
+   "card/birthday-confetti-ar": {
+    "type": "card",
+    "title": "اليوم يومك",
+    "lang": "ar"
+   },
    "card/thinking-of-you": {
     "type": "card",
     "title": "Thinking of you",
@@ -92765,6 +90625,106 @@
    "card/thinking-of-you-ar": {
     "type": "card",
     "title": "أفكّر فيك",
+    "lang": "ar"
+   },
+   "card/birthday-friend": {
+    "type": "card",
+    "title": "Happy Birthday, dear friend",
+    "lang": "en"
+   },
+   "card/birthday-friend-pt": {
+    "type": "card",
+    "title": "Feliz aniversário, amizade querida",
+    "lang": "pt"
+   },
+   "card/birthday-friend-es": {
+    "type": "card",
+    "title": "Feliz cumpleaños, querida amistad",
+    "lang": "es"
+   },
+   "card/birthday-friend-fr": {
+    "type": "card",
+    "title": "Joyeux anniversaire, chère amitié",
+    "lang": "fr"
+   },
+   "card/birthday-friend-fil": {
+    "type": "card",
+    "title": "Maligayang kaarawan, kaibigan",
+    "lang": "fil"
+   },
+   "card/birthday-friend-vi": {
+    "type": "card",
+    "title": "Chúc mừng sinh nhật, bạn thân mến",
+    "lang": "vi"
+   },
+   "card/birthday-friend-zh": {
+    "type": "card",
+    "title": "生日快乐，我的朋友",
+    "lang": "zh"
+   },
+   "card/birthday-friend-ko": {
+    "type": "card",
+    "title": "소중한 친구야, 생일 축하해",
+    "lang": "ko"
+   },
+   "card/birthday-friend-ru": {
+    "type": "card",
+    "title": "С днём рождения, дорогой друг",
+    "lang": "ru"
+   },
+   "card/birthday-friend-ar": {
+    "type": "card",
+    "title": "عيد ميلاد سعيد يا صديقي",
+    "lang": "ar"
+   },
+   "card/birthday-grandma": {
+    "type": "card",
+    "title": "Happy Birthday, Grandma",
+    "lang": "en"
+   },
+   "card/birthday-grandma-pt": {
+    "type": "card",
+    "title": "Feliz aniversário, vovó",
+    "lang": "pt"
+   },
+   "card/birthday-grandma-es": {
+    "type": "card",
+    "title": "Feliz cumpleaños, abuela",
+    "lang": "es"
+   },
+   "card/birthday-grandma-fr": {
+    "type": "card",
+    "title": "Joyeux anniversaire, mamie",
+    "lang": "fr"
+   },
+   "card/birthday-grandma-fil": {
+    "type": "card",
+    "title": "Maligayang kaarawan, Lola",
+    "lang": "fil"
+   },
+   "card/birthday-grandma-vi": {
+    "type": "card",
+    "title": "Chúc mừng sinh nhật bà",
+    "lang": "vi"
+   },
+   "card/birthday-grandma-zh": {
+    "type": "card",
+    "title": "奶奶，生日快乐",
+    "lang": "zh"
+   },
+   "card/birthday-grandma-ko": {
+    "type": "card",
+    "title": "할머니, 생신 축하드려요",
+    "lang": "ko"
+   },
+   "card/birthday-grandma-ru": {
+    "type": "card",
+    "title": "С днём рождения, бабушка",
+    "lang": "ru"
+   },
+   "card/birthday-grandma-ar": {
+    "type": "card",
+    "title": "عيد ميلاد سعيد يا جدتي",
     "lang": "ar"
    },
    "card/love-burgundy": {
@@ -92817,6 +90777,106 @@
     "title": "أحبك",
     "lang": "ar"
    },
+   "card/birthday-grandpa": {
+    "type": "card",
+    "title": "Happy Birthday, Grandpa",
+    "lang": "en"
+   },
+   "card/birthday-grandpa-pt": {
+    "type": "card",
+    "title": "Feliz aniversário, vovô",
+    "lang": "pt"
+   },
+   "card/birthday-grandpa-es": {
+    "type": "card",
+    "title": "Feliz cumpleaños, abuelo",
+    "lang": "es"
+   },
+   "card/birthday-grandpa-fr": {
+    "type": "card",
+    "title": "Joyeux anniversaire, papi",
+    "lang": "fr"
+   },
+   "card/birthday-grandpa-fil": {
+    "type": "card",
+    "title": "Maligayang kaarawan, Lolo",
+    "lang": "fil"
+   },
+   "card/birthday-grandpa-vi": {
+    "type": "card",
+    "title": "Chúc mừng sinh nhật ông",
+    "lang": "vi"
+   },
+   "card/birthday-grandpa-zh": {
+    "type": "card",
+    "title": "爷爷，生日快乐",
+    "lang": "zh"
+   },
+   "card/birthday-grandpa-ko": {
+    "type": "card",
+    "title": "할아버지, 생신 축하드려요",
+    "lang": "ko"
+   },
+   "card/birthday-grandpa-ru": {
+    "type": "card",
+    "title": "С днём рождения, дедушка",
+    "lang": "ru"
+   },
+   "card/birthday-grandpa-ar": {
+    "type": "card",
+    "title": "عيد ميلاد سعيد يا جدي",
+    "lang": "ar"
+   },
+   "card/birthday-fox": {
+    "type": "card",
+    "title": "Hooray, it’s your birthday!",
+    "lang": "en"
+   },
+   "card/birthday-fox-pt": {
+    "type": "card",
+    "title": "Oba, é o seu aniversário!",
+    "lang": "pt"
+   },
+   "card/birthday-fox-es": {
+    "type": "card",
+    "title": "¡Viva, es tu cumpleaños!",
+    "lang": "es"
+   },
+   "card/birthday-fox-fr": {
+    "type": "card",
+    "title": "Hourra, c’est ton anniversaire !",
+    "lang": "fr"
+   },
+   "card/birthday-fox-fil": {
+    "type": "card",
+    "title": "Yehey, kaarawan mo!",
+    "lang": "fil"
+   },
+   "card/birthday-fox-vi": {
+    "type": "card",
+    "title": "Hoan hô, sinh nhật bạn!",
+    "lang": "vi"
+   },
+   "card/birthday-fox-zh": {
+    "type": "card",
+    "title": "耶，你的生日到啦！",
+    "lang": "zh"
+   },
+   "card/birthday-fox-ko": {
+    "type": "card",
+    "title": "야호, 생일이다!",
+    "lang": "ko"
+   },
+   "card/birthday-fox-ru": {
+    "type": "card",
+    "title": "Ура, у тебя день рождения!",
+    "lang": "ru"
+   },
+   "card/birthday-fox-ar": {
+    "type": "card",
+    "title": "مرحى، إنه عيد ميلادك!",
+    "lang": "ar"
+   },
    "card/get-well-tea": {
     "type": "card",
     "title": "Get well soon",
@@ -92865,6 +90925,106 @@
    "card/get-well-tea-ar": {
     "type": "card",
     "title": "سلامتك",
+    "lang": "ar"
+   },
+   "card/birthday-daughter": {
+    "type": "card",
+    "title": "Happy Birthday, daughter",
+    "lang": "en"
+   },
+   "card/birthday-daughter-pt": {
+    "type": "card",
+    "title": "Feliz aniversário, filha",
+    "lang": "pt"
+   },
+   "card/birthday-daughter-es": {
+    "type": "card",
+    "title": "Feliz cumpleaños, hija",
+    "lang": "es"
+   },
+   "card/birthday-daughter-fr": {
+    "type": "card",
+    "title": "Joyeux anniversaire, ma fille",
+    "lang": "fr"
+   },
+   "card/birthday-daughter-fil": {
+    "type": "card",
+    "title": "Maligayang kaarawan, anak",
+    "lang": "fil"
+   },
+   "card/birthday-daughter-vi": {
+    "type": "card",
+    "title": "Chúc mừng sinh nhật con gái",
+    "lang": "vi"
+   },
+   "card/birthday-daughter-zh": {
+    "type": "card",
+    "title": "女儿，生日快乐",
+    "lang": "zh"
+   },
+   "card/birthday-daughter-ko": {
+    "type": "card",
+    "title": "사랑하는 딸, 생일 축하해",
+    "lang": "ko"
+   },
+   "card/birthday-daughter-ru": {
+    "type": "card",
+    "title": "С днём рождения, доченька",
+    "lang": "ru"
+   },
+   "card/birthday-daughter-ar": {
+    "type": "card",
+    "title": "عيد ميلاد سعيد يا ابنتي",
+    "lang": "ar"
+   },
+   "card/birthday-son": {
+    "type": "card",
+    "title": "Happy Birthday, son",
+    "lang": "en"
+   },
+   "card/birthday-son-pt": {
+    "type": "card",
+    "title": "Feliz aniversário, filho",
+    "lang": "pt"
+   },
+   "card/birthday-son-es": {
+    "type": "card",
+    "title": "Feliz cumpleaños, hijo",
+    "lang": "es"
+   },
+   "card/birthday-son-fr": {
+    "type": "card",
+    "title": "Joyeux anniversaire, mon fils",
+    "lang": "fr"
+   },
+   "card/birthday-son-fil": {
+    "type": "card",
+    "title": "Maligayang kaarawan, anak",
+    "lang": "fil"
+   },
+   "card/birthday-son-vi": {
+    "type": "card",
+    "title": "Chúc mừng sinh nhật con trai",
+    "lang": "vi"
+   },
+   "card/birthday-son-zh": {
+    "type": "card",
+    "title": "儿子，生日快乐",
+    "lang": "zh"
+   },
+   "card/birthday-son-ko": {
+    "type": "card",
+    "title": "사랑하는 아들, 생일 축하해",
+    "lang": "ko"
+   },
+   "card/birthday-son-ru": {
+    "type": "card",
+    "title": "С днём рождения, сынок",
+    "lang": "ru"
+   },
+   "card/birthday-son-ar": {
+    "type": "card",
+    "title": "عيد ميلاد سعيد يا بني",
     "lang": "ar"
    },
    "card/birthday-marigold": {
@@ -92917,6 +91077,106 @@
     "title": "عيد ميلاد سعيد",
     "lang": "ar"
    },
+   "card/birthday-sibling": {
+    "type": "card",
+    "title": "Happy Birthday",
+    "lang": "en"
+   },
+   "card/birthday-sibling-pt": {
+    "type": "card",
+    "title": "Feliz aniversário",
+    "lang": "pt"
+   },
+   "card/birthday-sibling-es": {
+    "type": "card",
+    "title": "Feliz cumpleaños",
+    "lang": "es"
+   },
+   "card/birthday-sibling-fr": {
+    "type": "card",
+    "title": "Joyeux anniversaire",
+    "lang": "fr"
+   },
+   "card/birthday-sibling-fil": {
+    "type": "card",
+    "title": "Maligayang kaarawan",
+    "lang": "fil"
+   },
+   "card/birthday-sibling-vi": {
+    "type": "card",
+    "title": "Chúc mừng sinh nhật",
+    "lang": "vi"
+   },
+   "card/birthday-sibling-zh": {
+    "type": "card",
+    "title": "生日快乐",
+    "lang": "zh"
+   },
+   "card/birthday-sibling-ko": {
+    "type": "card",
+    "title": "생일 축하해요",
+    "lang": "ko"
+   },
+   "card/birthday-sibling-ru": {
+    "type": "card",
+    "title": "С днём рождения",
+    "lang": "ru"
+   },
+   "card/birthday-sibling-ar": {
+    "type": "card",
+    "title": "عيد ميلاد سعيد",
+    "lang": "ar"
+   },
+   "card/birthday-mom": {
+    "type": "card",
+    "title": "Happy Birthday, Mom",
+    "lang": "en"
+   },
+   "card/birthday-mom-pt": {
+    "type": "card",
+    "title": "Feliz aniversário, mãe",
+    "lang": "pt"
+   },
+   "card/birthday-mom-es": {
+    "type": "card",
+    "title": "Feliz cumpleaños, mamá",
+    "lang": "es"
+   },
+   "card/birthday-mom-fr": {
+    "type": "card",
+    "title": "Joyeux anniversaire, maman",
+    "lang": "fr"
+   },
+   "card/birthday-mom-fil": {
+    "type": "card",
+    "title": "Maligayang kaarawan, Nanay",
+    "lang": "fil"
+   },
+   "card/birthday-mom-vi": {
+    "type": "card",
+    "title": "Chúc mừng sinh nhật mẹ",
+    "lang": "vi"
+   },
+   "card/birthday-mom-zh": {
+    "type": "card",
+    "title": "妈妈，生日快乐",
+    "lang": "zh"
+   },
+   "card/birthday-mom-ko": {
+    "type": "card",
+    "title": "엄마, 생신 축하해요",
+    "lang": "ko"
+   },
+   "card/birthday-mom-ru": {
+    "type": "card",
+    "title": "С днём рождения, мама",
+    "lang": "ru"
+   },
+   "card/birthday-mom-ar": {
+    "type": "card",
+    "title": "عيد ميلاد سعيد يا أمي",
+    "lang": "ar"
+   },
    "card/anniversary-gold": {
     "type": "card",
     "title": "Happy Anniversary",
@@ -92965,6 +91225,106 @@
    "card/anniversary-gold-ar": {
     "type": "card",
     "title": "ذكرى زواج سعيدة",
+    "lang": "ar"
+   },
+   "card/birthday-train": {
+    "type": "card",
+    "title": "Hooray, it’s your birthday!",
+    "lang": "en"
+   },
+   "card/birthday-train-pt": {
+    "type": "card",
+    "title": "Oba, é o seu aniversário!",
+    "lang": "pt"
+   },
+   "card/birthday-train-es": {
+    "type": "card",
+    "title": "¡Viva, es tu cumpleaños!",
+    "lang": "es"
+   },
+   "card/birthday-train-fr": {
+    "type": "card",
+    "title": "Hourra, c’est ton anniversaire !",
+    "lang": "fr"
+   },
+   "card/birthday-train-fil": {
+    "type": "card",
+    "title": "Yehey, kaarawan mo!",
+    "lang": "fil"
+   },
+   "card/birthday-train-vi": {
+    "type": "card",
+    "title": "Hoan hô, sinh nhật bạn!",
+    "lang": "vi"
+   },
+   "card/birthday-train-zh": {
+    "type": "card",
+    "title": "耶，你的生日到啦！",
+    "lang": "zh"
+   },
+   "card/birthday-train-ko": {
+    "type": "card",
+    "title": "야호, 생일이다!",
+    "lang": "ko"
+   },
+   "card/birthday-train-ru": {
+    "type": "card",
+    "title": "Ура, у тебя день рождения!",
+    "lang": "ru"
+   },
+   "card/birthday-train-ar": {
+    "type": "card",
+    "title": "مرحى، إنه عيد ميلادك!",
+    "lang": "ar"
+   },
+   "card/birthday-dad": {
+    "type": "card",
+    "title": "Happy Birthday, Dad",
+    "lang": "en"
+   },
+   "card/birthday-dad-pt": {
+    "type": "card",
+    "title": "Feliz aniversário, pai",
+    "lang": "pt"
+   },
+   "card/birthday-dad-es": {
+    "type": "card",
+    "title": "Feliz cumpleaños, papá",
+    "lang": "es"
+   },
+   "card/birthday-dad-fr": {
+    "type": "card",
+    "title": "Joyeux anniversaire, papa",
+    "lang": "fr"
+   },
+   "card/birthday-dad-fil": {
+    "type": "card",
+    "title": "Maligayang kaarawan, Tatay",
+    "lang": "fil"
+   },
+   "card/birthday-dad-vi": {
+    "type": "card",
+    "title": "Chúc mừng sinh nhật ba",
+    "lang": "vi"
+   },
+   "card/birthday-dad-zh": {
+    "type": "card",
+    "title": "爸爸，生日快乐",
+    "lang": "zh"
+   },
+   "card/birthday-dad-ko": {
+    "type": "card",
+    "title": "아빠, 생신 축하해요",
+    "lang": "ko"
+   },
+   "card/birthday-dad-ru": {
+    "type": "card",
+    "title": "С днём рождения, папа",
+    "lang": "ru"
+   },
+   "card/birthday-dad-ar": {
+    "type": "card",
+    "title": "عيد ميلاد سعيد يا أبي",
     "lang": "ar"
    },
    "card/teacher-pear": {
@@ -93017,6 +91377,106 @@
     "title": "شكرًا يا معلّمي",
     "lang": "ar"
    },
+   "card/new-year-toast": {
+    "type": "card",
+    "title": "Happy New Year",
+    "lang": "en"
+   },
+   "card/new-year-toast-pt": {
+    "type": "card",
+    "title": "Feliz Ano Novo",
+    "lang": "pt"
+   },
+   "card/new-year-toast-es": {
+    "type": "card",
+    "title": "Feliz Año Nuevo",
+    "lang": "es"
+   },
+   "card/new-year-toast-fr": {
+    "type": "card",
+    "title": "Bonne année",
+    "lang": "fr"
+   },
+   "card/new-year-toast-fil": {
+    "type": "card",
+    "title": "Manigong Bagong Taon",
+    "lang": "fil"
+   },
+   "card/new-year-toast-vi": {
+    "type": "card",
+    "title": "Chúc mừng năm mới",
+    "lang": "vi"
+   },
+   "card/new-year-toast-zh": {
+    "type": "card",
+    "title": "新年快乐",
+    "lang": "zh"
+   },
+   "card/new-year-toast-ko": {
+    "type": "card",
+    "title": "새해 복 많이 받으세요",
+    "lang": "ko"
+   },
+   "card/new-year-toast-ru": {
+    "type": "card",
+    "title": "С Новым годом",
+    "lang": "ru"
+   },
+   "card/new-year-toast-ar": {
+    "type": "card",
+    "title": "سنة جديدة سعيدة",
+    "lang": "ar"
+   },
+   "card/retirement-hammock": {
+    "type": "card",
+    "title": "Happy Retirement",
+    "lang": "en"
+   },
+   "card/retirement-hammock-pt": {
+    "type": "card",
+    "title": "Feliz aposentadoria",
+    "lang": "pt"
+   },
+   "card/retirement-hammock-es": {
+    "type": "card",
+    "title": "Feliz jubilación",
+    "lang": "es"
+   },
+   "card/retirement-hammock-fr": {
+    "type": "card",
+    "title": "Bonne retraite",
+    "lang": "fr"
+   },
+   "card/retirement-hammock-fil": {
+    "type": "card",
+    "title": "Maligayang pagreretiro",
+    "lang": "fil"
+   },
+   "card/retirement-hammock-vi": {
+    "type": "card",
+    "title": "Chúc nghỉ hưu vui vẻ",
+    "lang": "vi"
+   },
+   "card/retirement-hammock-zh": {
+    "type": "card",
+    "title": "退休快乐",
+    "lang": "zh"
+   },
+   "card/retirement-hammock-ko": {
+    "type": "card",
+    "title": "은퇴를 축하해요",
+    "lang": "ko"
+   },
+   "card/retirement-hammock-ru": {
+    "type": "card",
+    "title": "С выходом на пенсию",
+    "lang": "ru"
+   },
+   "card/retirement-hammock-ar": {
+    "type": "card",
+    "title": "تقاعد سعيد",
+    "lang": "ar"
+   },
    "card/christmas-tree": {
     "type": "card",
     "title": "Merry Christmas",
@@ -93065,6 +91525,106 @@
    "card/christmas-tree-ar": {
     "type": "card",
     "title": "عيد ميلاد مجيد",
+    "lang": "ar"
+   },
+   "card/baby-booties": {
+    "type": "card",
+    "title": "Welcome, little one",
+    "lang": "en"
+   },
+   "card/baby-booties-pt": {
+    "type": "card",
+    "title": "Bem-vindo, pequenino",
+    "lang": "pt"
+   },
+   "card/baby-booties-es": {
+    "type": "card",
+    "title": "Bienvenido, pequeñito",
+    "lang": "es"
+   },
+   "card/baby-booties-fr": {
+    "type": "card",
+    "title": "Bienvenue, petit trésor",
+    "lang": "fr"
+   },
+   "card/baby-booties-fil": {
+    "type": "card",
+    "title": "Maligayang pagdating, munti",
+    "lang": "fil"
+   },
+   "card/baby-booties-vi": {
+    "type": "card",
+    "title": "Chào bé yêu",
+    "lang": "vi"
+   },
+   "card/baby-booties-zh": {
+    "type": "card",
+    "title": "欢迎你，小宝贝",
+    "lang": "zh"
+   },
+   "card/baby-booties-ko": {
+    "type": "card",
+    "title": "반가워, 아가야",
+    "lang": "ko"
+   },
+   "card/baby-booties-ru": {
+    "type": "card",
+    "title": "С рождением, малыш",
+    "lang": "ru"
+   },
+   "card/baby-booties-ar": {
+    "type": "card",
+    "title": "أهلًا أيها الصغير",
+    "lang": "ar"
+   },
+   "card/good-luck-clover": {
+    "type": "card",
+    "title": "Good luck",
+    "lang": "en"
+   },
+   "card/good-luck-clover-pt": {
+    "type": "card",
+    "title": "Boa sorte",
+    "lang": "pt"
+   },
+   "card/good-luck-clover-es": {
+    "type": "card",
+    "title": "Buena suerte",
+    "lang": "es"
+   },
+   "card/good-luck-clover-fr": {
+    "type": "card",
+    "title": "Bonne chance",
+    "lang": "fr"
+   },
+   "card/good-luck-clover-fil": {
+    "type": "card",
+    "title": "Good luck sa iyo",
+    "lang": "fil"
+   },
+   "card/good-luck-clover-vi": {
+    "type": "card",
+    "title": "Chúc may mắn",
+    "lang": "vi"
+   },
+   "card/good-luck-clover-zh": {
+    "type": "card",
+    "title": "祝你好运",
+    "lang": "zh"
+   },
+   "card/good-luck-clover-ko": {
+    "type": "card",
+    "title": "행운을 빌어요",
+    "lang": "ko"
+   },
+   "card/good-luck-clover-ru": {
+    "type": "card",
+    "title": "Удачи",
+    "lang": "ru"
+   },
+   "card/good-luck-clover-ar": {
+    "type": "card",
+    "title": "حظًا سعيدًا",
     "lang": "ar"
    },
    "card/mom-coral": {
@@ -93117,6 +91677,106 @@
     "title": "أحبك يا أمي",
     "lang": "ar"
    },
+   "card/anniversary-champagne": {
+    "type": "card",
+    "title": "Happy Anniversary",
+    "lang": "en"
+   },
+   "card/anniversary-champagne-pt": {
+    "type": "card",
+    "title": "Feliz aniversário de casamento",
+    "lang": "pt"
+   },
+   "card/anniversary-champagne-es": {
+    "type": "card",
+    "title": "Feliz aniversario de bodas",
+    "lang": "es"
+   },
+   "card/anniversary-champagne-fr": {
+    "type": "card",
+    "title": "Joyeux anniversaire de mariage",
+    "lang": "fr"
+   },
+   "card/anniversary-champagne-fil": {
+    "type": "card",
+    "title": "Maligayang anibersaryo",
+    "lang": "fil"
+   },
+   "card/anniversary-champagne-vi": {
+    "type": "card",
+    "title": "Mừng kỷ niệm ngày cưới",
+    "lang": "vi"
+   },
+   "card/anniversary-champagne-zh": {
+    "type": "card",
+    "title": "结婚纪念日快乐",
+    "lang": "zh"
+   },
+   "card/anniversary-champagne-ko": {
+    "type": "card",
+    "title": "결혼기념일을 축하해요",
+    "lang": "ko"
+   },
+   "card/anniversary-champagne-ru": {
+    "type": "card",
+    "title": "С годовщиной свадьбы",
+    "lang": "ru"
+   },
+   "card/anniversary-champagne-ar": {
+    "type": "card",
+    "title": "ذكرى زواج سعيدة",
+    "lang": "ar"
+   },
+   "card/new-home-keys": {
+    "type": "card",
+    "title": "Home, sweet new home",
+    "lang": "en"
+   },
+   "card/new-home-keys-pt": {
+    "type": "card",
+    "title": "Lar, novo e doce lar",
+    "lang": "pt"
+   },
+   "card/new-home-keys-es": {
+    "type": "card",
+    "title": "Hogar, nuevo y dulce hogar",
+    "lang": "es"
+   },
+   "card/new-home-keys-fr": {
+    "type": "card",
+    "title": "Un nouveau chez-toi",
+    "lang": "fr"
+   },
+   "card/new-home-keys-fil": {
+    "type": "card",
+    "title": "Bagong tahanan, bagong saya",
+    "lang": "fil"
+   },
+   "card/new-home-keys-vi": {
+    "type": "card",
+    "title": "Mừng nhà mới",
+    "lang": "vi"
+   },
+   "card/new-home-keys-zh": {
+    "type": "card",
+    "title": "乔迁之喜",
+    "lang": "zh"
+   },
+   "card/new-home-keys-ko": {
+    "type": "card",
+    "title": "새 보금자리를 축하해요",
+    "lang": "ko"
+   },
+   "card/new-home-keys-ru": {
+    "type": "card",
+    "title": "С новосельем",
+    "lang": "ru"
+   },
+   "card/new-home-keys-ar": {
+    "type": "card",
+    "title": "بيت جديد مبارك",
+    "lang": "ar"
+   },
    "card/graduation-books": {
     "type": "card",
     "title": "Congratulations, graduate!",
@@ -93165,6 +91825,106 @@
    "card/graduation-books-ar": {
     "type": "card",
     "title": "مبارك التخرّج!",
+    "lang": "ar"
+   },
+   "card/wedding-rings": {
+    "type": "card",
+    "title": "To the two of you",
+    "lang": "en"
+   },
+   "card/wedding-rings-pt": {
+    "type": "card",
+    "title": "Para vocês dois",
+    "lang": "pt"
+   },
+   "card/wedding-rings-es": {
+    "type": "card",
+    "title": "Para ustedes dos",
+    "lang": "es"
+   },
+   "card/wedding-rings-fr": {
+    "type": "card",
+    "title": "À vous deux",
+    "lang": "fr"
+   },
+   "card/wedding-rings-fil": {
+    "type": "card",
+    "title": "Para sa inyong dalawa",
+    "lang": "fil"
+   },
+   "card/wedding-rings-vi": {
+    "type": "card",
+    "title": "Gửi hai bạn",
+    "lang": "vi"
+   },
+   "card/wedding-rings-zh": {
+    "type": "card",
+    "title": "献给你们",
+    "lang": "zh"
+   },
+   "card/wedding-rings-ko": {
+    "type": "card",
+    "title": "두 분께",
+    "lang": "ko"
+   },
+   "card/wedding-rings-ru": {
+    "type": "card",
+    "title": "Вам двоим",
+    "lang": "ru"
+   },
+   "card/wedding-rings-ar": {
+    "type": "card",
+    "title": "إليكما",
+    "lang": "ar"
+   },
+   "card/baby-shower-stars": {
+    "type": "card",
+    "title": "A little star is on the way",
+    "lang": "en"
+   },
+   "card/baby-shower-stars-pt": {
+    "type": "card",
+    "title": "Uma estrelinha está a caminho",
+    "lang": "pt"
+   },
+   "card/baby-shower-stars-es": {
+    "type": "card",
+    "title": "Una estrellita viene en camino",
+    "lang": "es"
+   },
+   "card/baby-shower-stars-fr": {
+    "type": "card",
+    "title": "Une petite étoile arrive",
+    "lang": "fr"
+   },
+   "card/baby-shower-stars-fil": {
+    "type": "card",
+    "title": "May munting bituing paparating",
+    "lang": "fil"
+   },
+   "card/baby-shower-stars-vi": {
+    "type": "card",
+    "title": "Một vì sao nhỏ sắp đến",
+    "lang": "vi"
+   },
+   "card/baby-shower-stars-zh": {
+    "type": "card",
+    "title": "小星星就要来了",
+    "lang": "zh"
+   },
+   "card/baby-shower-stars-ko": {
+    "type": "card",
+    "title": "작은 별이 오고 있어요",
+    "lang": "ko"
+   },
+   "card/baby-shower-stars-ru": {
+    "type": "card",
+    "title": "Маленькая звёздочка уже в пути",
+    "lang": "ru"
+   },
+   "card/baby-shower-stars-ar": {
+    "type": "card",
+    "title": "نجمة صغيرة في الطريق",
     "lang": "ar"
    },
    "card/dad-kraft": {
@@ -93217,6 +91977,106 @@
     "title": "شكرًا يا أبي",
     "lang": "ar"
    },
+   "card/you-did-it-trophy": {
+    "type": "card",
+    "title": "You did it!",
+    "lang": "en"
+   },
+   "card/you-did-it-trophy-pt": {
+    "type": "card",
+    "title": "Você conseguiu!",
+    "lang": "pt"
+   },
+   "card/you-did-it-trophy-es": {
+    "type": "card",
+    "title": "¡Lo lograste!",
+    "lang": "es"
+   },
+   "card/you-did-it-trophy-fr": {
+    "type": "card",
+    "title": "Tu as réussi !",
+    "lang": "fr"
+   },
+   "card/you-did-it-trophy-fil": {
+    "type": "card",
+    "title": "Nagawa mo!",
+    "lang": "fil"
+   },
+   "card/you-did-it-trophy-vi": {
+    "type": "card",
+    "title": "Bạn làm được rồi!",
+    "lang": "vi"
+   },
+   "card/you-did-it-trophy-zh": {
+    "type": "card",
+    "title": "你做到了！",
+    "lang": "zh"
+   },
+   "card/you-did-it-trophy-ko": {
+    "type": "card",
+    "title": "해냈어요!",
+    "lang": "ko"
+   },
+   "card/you-did-it-trophy-ru": {
+    "type": "card",
+    "title": "У тебя получилось!",
+    "lang": "ru"
+   },
+   "card/you-did-it-trophy-ar": {
+    "type": "card",
+    "title": "لقد فعلتها!",
+    "lang": "ar"
+   },
+   "card/sorry-violets": {
+    "type": "card",
+    "title": "I’m sorry",
+    "lang": "en"
+   },
+   "card/sorry-violets-pt": {
+    "type": "card",
+    "title": "Me desculpe",
+    "lang": "pt"
+   },
+   "card/sorry-violets-es": {
+    "type": "card",
+    "title": "Lo siento",
+    "lang": "es"
+   },
+   "card/sorry-violets-fr": {
+    "type": "card",
+    "title": "Je suis désolé",
+    "lang": "fr"
+   },
+   "card/sorry-violets-fil": {
+    "type": "card",
+    "title": "Patawad",
+    "lang": "fil"
+   },
+   "card/sorry-violets-vi": {
+    "type": "card",
+    "title": "Mình xin lỗi",
+    "lang": "vi"
+   },
+   "card/sorry-violets-zh": {
+    "type": "card",
+    "title": "对不起",
+    "lang": "zh"
+   },
+   "card/sorry-violets-ko": {
+    "type": "card",
+    "title": "미안해요",
+    "lang": "ko"
+   },
+   "card/sorry-violets-ru": {
+    "type": "card",
+    "title": "Прости меня",
+    "lang": "ru"
+   },
+   "card/sorry-violets-ar": {
+    "type": "card",
+    "title": "أنا آسف",
+    "lang": "ar"
+   },
    "card/christmas-wreath": {
     "type": "card",
     "title": "Merry Christmas",
@@ -93265,6 +92125,106 @@
    "card/christmas-wreath-ar": {
     "type": "card",
     "title": "عيد ميلاد مجيد",
+    "lang": "ar"
+   },
+   "card/farewell-suitcase": {
+    "type": "card",
+    "title": "We’ll miss you",
+    "lang": "en"
+   },
+   "card/farewell-suitcase-pt": {
+    "type": "card",
+    "title": "Vamos sentir sua falta",
+    "lang": "pt"
+   },
+   "card/farewell-suitcase-es": {
+    "type": "card",
+    "title": "Te vamos a extrañar",
+    "lang": "es"
+   },
+   "card/farewell-suitcase-fr": {
+    "type": "card",
+    "title": "Tu vas nous manquer",
+    "lang": "fr"
+   },
+   "card/farewell-suitcase-fil": {
+    "type": "card",
+    "title": "Mami-miss ka namin",
+    "lang": "fil"
+   },
+   "card/farewell-suitcase-vi": {
+    "type": "card",
+    "title": "Chúng mình sẽ nhớ bạn",
+    "lang": "vi"
+   },
+   "card/farewell-suitcase-zh": {
+    "type": "card",
+    "title": "我们会想你的",
+    "lang": "zh"
+   },
+   "card/farewell-suitcase-ko": {
+    "type": "card",
+    "title": "많이 그리울 거예요",
+    "lang": "ko"
+   },
+   "card/farewell-suitcase-ru": {
+    "type": "card",
+    "title": "Нам будет тебя не хватать",
+    "lang": "ru"
+   },
+   "card/farewell-suitcase-ar": {
+    "type": "card",
+    "title": "سنشتاق إليك",
+    "lang": "ar"
+   },
+   "card/mom-peonies": {
+    "type": "card",
+    "title": "I love you, Mom",
+    "lang": "en"
+   },
+   "card/mom-peonies-pt": {
+    "type": "card",
+    "title": "Eu te amo, mãe",
+    "lang": "pt"
+   },
+   "card/mom-peonies-es": {
+    "type": "card",
+    "title": "Te quiero, mamá",
+    "lang": "es"
+   },
+   "card/mom-peonies-fr": {
+    "type": "card",
+    "title": "Je t’aime, maman",
+    "lang": "fr"
+   },
+   "card/mom-peonies-fil": {
+    "type": "card",
+    "title": "Mahal kita, Nanay",
+    "lang": "fil"
+   },
+   "card/mom-peonies-vi": {
+    "type": "card",
+    "title": "Con yêu mẹ",
+    "lang": "vi"
+   },
+   "card/mom-peonies-zh": {
+    "type": "card",
+    "title": "妈妈，我爱你",
+    "lang": "zh"
+   },
+   "card/mom-peonies-ko": {
+    "type": "card",
+    "title": "엄마, 사랑해요",
+    "lang": "ko"
+   },
+   "card/mom-peonies-ru": {
+    "type": "card",
+    "title": "Мама, я тебя люблю",
+    "lang": "ru"
+   },
+   "card/mom-peonies-ar": {
+    "type": "card",
+    "title": "أحبك يا أمي",
     "lang": "ar"
    },
    "card/baby-stars": {
@@ -93317,6 +92277,106 @@
     "title": "أهلًا أيها الصغير",
     "lang": "ar"
    },
+   "card/valentine-roses": {
+    "type": "card",
+    "title": "Happy Valentine’s Day",
+    "lang": "en"
+   },
+   "card/valentine-roses-pt": {
+    "type": "card",
+    "title": "Feliz Dia de São Valentim",
+    "lang": "pt"
+   },
+   "card/valentine-roses-es": {
+    "type": "card",
+    "title": "Feliz Día de San Valentín",
+    "lang": "es"
+   },
+   "card/valentine-roses-fr": {
+    "type": "card",
+    "title": "Joyeuse Saint-Valentin",
+    "lang": "fr"
+   },
+   "card/valentine-roses-fil": {
+    "type": "card",
+    "title": "Maligayang Araw ng mga Puso",
+    "lang": "fil"
+   },
+   "card/valentine-roses-vi": {
+    "type": "card",
+    "title": "Lễ tình nhân hạnh phúc",
+    "lang": "vi"
+   },
+   "card/valentine-roses-zh": {
+    "type": "card",
+    "title": "情人节快乐",
+    "lang": "zh"
+   },
+   "card/valentine-roses-ko": {
+    "type": "card",
+    "title": "행복한 밸런타인데이",
+    "lang": "ko"
+   },
+   "card/valentine-roses-ru": {
+    "type": "card",
+    "title": "С Днём святого Валентина",
+    "lang": "ru"
+   },
+   "card/valentine-roses-ar": {
+    "type": "card",
+    "title": "عيد حب سعيد",
+    "lang": "ar"
+   },
+   "card/engagement-ring": {
+    "type": "card",
+    "title": "She said yes, he said yes!",
+    "lang": "en"
+   },
+   "card/engagement-ring-pt": {
+    "type": "card",
+    "title": "Os dois disseram sim!",
+    "lang": "pt"
+   },
+   "card/engagement-ring-es": {
+    "type": "card",
+    "title": "¡Los dos dijeron que sí!",
+    "lang": "es"
+   },
+   "card/engagement-ring-fr": {
+    "type": "card",
+    "title": "Ils ont dit oui !",
+    "lang": "fr"
+   },
+   "card/engagement-ring-fil": {
+    "type": "card",
+    "title": "Pareho silang nag-oo!",
+    "lang": "fil"
+   },
+   "card/engagement-ring-vi": {
+    "type": "card",
+    "title": "Cả hai đã nói đồng ý!",
+    "lang": "vi"
+   },
+   "card/engagement-ring-zh": {
+    "type": "card",
+    "title": "他们都说了“我愿意”！",
+    "lang": "zh"
+   },
+   "card/engagement-ring-ko": {
+    "type": "card",
+    "title": "두 사람 모두 “예”라고 했어요!",
+    "lang": "ko"
+   },
+   "card/engagement-ring-ru": {
+    "type": "card",
+    "title": "Они сказали «да»!",
+    "lang": "ru"
+   },
+   "card/engagement-ring-ar": {
+    "type": "card",
+    "title": "كلاهما قال نعم!",
+    "lang": "ar"
+   },
    "card/sympathy-lilies": {
     "type": "card",
     "title": "With love and sympathy",
@@ -93365,6 +92425,106 @@
    "card/sympathy-lilies-ar": {
     "type": "card",
     "title": "مع المحبة والمواساة",
+    "lang": "ar"
+   },
+   "card/new-job-pen": {
+    "type": "card",
+    "title": "Congratulations on the new job",
+    "lang": "en"
+   },
+   "card/new-job-pen-pt": {
+    "type": "card",
+    "title": "Parabéns pelo novo emprego",
+    "lang": "pt"
+   },
+   "card/new-job-pen-es": {
+    "type": "card",
+    "title": "Felicidades por el nuevo trabajo",
+    "lang": "es"
+   },
+   "card/new-job-pen-fr": {
+    "type": "card",
+    "title": "Bravo pour ce nouveau travail",
+    "lang": "fr"
+   },
+   "card/new-job-pen-fil": {
+    "type": "card",
+    "title": "Maligayang bati sa bagong trabaho",
+    "lang": "fil"
+   },
+   "card/new-job-pen-vi": {
+    "type": "card",
+    "title": "Chúc mừng công việc mới",
+    "lang": "vi"
+   },
+   "card/new-job-pen-zh": {
+    "type": "card",
+    "title": "恭喜找到新工作",
+    "lang": "zh"
+   },
+   "card/new-job-pen-ko": {
+    "type": "card",
+    "title": "새 직장을 축하해요",
+    "lang": "ko"
+   },
+   "card/new-job-pen-ru": {
+    "type": "card",
+    "title": "С новой работой",
+    "lang": "ru"
+   },
+   "card/new-job-pen-ar": {
+    "type": "card",
+    "title": "مبارك العمل الجديد",
+    "lang": "ar"
+   },
+   "card/thank-you-olive-letter": {
+    "type": "card",
+    "title": "Thank you",
+    "lang": "en"
+   },
+   "card/thank-you-olive-letter-pt": {
+    "type": "card",
+    "title": "Obrigado",
+    "lang": "pt"
+   },
+   "card/thank-you-olive-letter-es": {
+    "type": "card",
+    "title": "Gracias",
+    "lang": "es"
+   },
+   "card/thank-you-olive-letter-fr": {
+    "type": "card",
+    "title": "Merci",
+    "lang": "fr"
+   },
+   "card/thank-you-olive-letter-fil": {
+    "type": "card",
+    "title": "Salamat",
+    "lang": "fil"
+   },
+   "card/thank-you-olive-letter-vi": {
+    "type": "card",
+    "title": "Cảm ơn",
+    "lang": "vi"
+   },
+   "card/thank-you-olive-letter-zh": {
+    "type": "card",
+    "title": "谢谢你",
+    "lang": "zh"
+   },
+   "card/thank-you-olive-letter-ko": {
+    "type": "card",
+    "title": "고마워요",
+    "lang": "ko"
+   },
+   "card/thank-you-olive-letter-ru": {
+    "type": "card",
+    "title": "Спасибо",
+    "lang": "ru"
+   },
+   "card/thank-you-olive-letter-ar": {
+    "type": "card",
+    "title": "شكرًا",
     "lang": "ar"
    },
    "card/new-home-olive": {
@@ -93417,6 +92577,106 @@
     "title": "بيت جديد مبارك",
     "lang": "ar"
    },
+   "card/dad-morning-coffee": {
+    "type": "card",
+    "title": "Thank you, Dad",
+    "lang": "en"
+   },
+   "card/dad-morning-coffee-pt": {
+    "type": "card",
+    "title": "Obrigado, pai",
+    "lang": "pt"
+   },
+   "card/dad-morning-coffee-es": {
+    "type": "card",
+    "title": "Gracias, papá",
+    "lang": "es"
+   },
+   "card/dad-morning-coffee-fr": {
+    "type": "card",
+    "title": "Merci, papa",
+    "lang": "fr"
+   },
+   "card/dad-morning-coffee-fil": {
+    "type": "card",
+    "title": "Salamat, Tatay",
+    "lang": "fil"
+   },
+   "card/dad-morning-coffee-vi": {
+    "type": "card",
+    "title": "Cảm ơn ba",
+    "lang": "vi"
+   },
+   "card/dad-morning-coffee-zh": {
+    "type": "card",
+    "title": "谢谢你，爸爸",
+    "lang": "zh"
+   },
+   "card/dad-morning-coffee-ko": {
+    "type": "card",
+    "title": "아빠, 고마워요",
+    "lang": "ko"
+   },
+   "card/dad-morning-coffee-ru": {
+    "type": "card",
+    "title": "Спасибо, папа",
+    "lang": "ru"
+   },
+   "card/dad-morning-coffee-ar": {
+    "type": "card",
+    "title": "شكرًا يا أبي",
+    "lang": "ar"
+   },
+   "card/st-patrick-clovers": {
+    "type": "card",
+    "title": "Happy St. Patrick’s Day",
+    "lang": "en"
+   },
+   "card/st-patrick-clovers-pt": {
+    "type": "card",
+    "title": "Feliz Dia de São Patrício",
+    "lang": "pt"
+   },
+   "card/st-patrick-clovers-es": {
+    "type": "card",
+    "title": "Feliz Día de San Patricio",
+    "lang": "es"
+   },
+   "card/st-patrick-clovers-fr": {
+    "type": "card",
+    "title": "Joyeuse Saint-Patrick",
+    "lang": "fr"
+   },
+   "card/st-patrick-clovers-fil": {
+    "type": "card",
+    "title": "Maligayang Araw ni San Patricio",
+    "lang": "fil"
+   },
+   "card/st-patrick-clovers-vi": {
+    "type": "card",
+    "title": "Mừng ngày Thánh Patrick",
+    "lang": "vi"
+   },
+   "card/st-patrick-clovers-zh": {
+    "type": "card",
+    "title": "圣帕特里克节快乐",
+    "lang": "zh"
+   },
+   "card/st-patrick-clovers-ko": {
+    "type": "card",
+    "title": "성 패트릭의 날을 축하해요",
+    "lang": "ko"
+   },
+   "card/st-patrick-clovers-ru": {
+    "type": "card",
+    "title": "С Днём святого Патрика",
+    "lang": "ru"
+   },
+   "card/st-patrick-clovers-ar": {
+    "type": "card",
+    "title": "عيد القديس باتريك سعيد",
+    "lang": "ar"
+   },
    "card/easter-nest": {
     "type": "card",
     "title": "Happy Easter",
@@ -93465,6 +92725,106 @@
    "card/easter-nest-ar": {
     "type": "card",
     "title": "فصح سعيد",
+    "lang": "ar"
+   },
+   "card/miss-you-coffee": {
+    "type": "card",
+    "title": "I miss you",
+    "lang": "en"
+   },
+   "card/miss-you-coffee-pt": {
+    "type": "card",
+    "title": "Que saudade de você",
+    "lang": "pt"
+   },
+   "card/miss-you-coffee-es": {
+    "type": "card",
+    "title": "Te extraño",
+    "lang": "es"
+   },
+   "card/miss-you-coffee-fr": {
+    "type": "card",
+    "title": "Tu me manques",
+    "lang": "fr"
+   },
+   "card/miss-you-coffee-fil": {
+    "type": "card",
+    "title": "Nami-miss kita",
+    "lang": "fil"
+   },
+   "card/miss-you-coffee-vi": {
+    "type": "card",
+    "title": "Mình nhớ bạn",
+    "lang": "vi"
+   },
+   "card/miss-you-coffee-zh": {
+    "type": "card",
+    "title": "我想你了",
+    "lang": "zh"
+   },
+   "card/miss-you-coffee-ko": {
+    "type": "card",
+    "title": "보고 싶어요",
+    "lang": "ko"
+   },
+   "card/miss-you-coffee-ru": {
+    "type": "card",
+    "title": "Я скучаю по тебе",
+    "lang": "ru"
+   },
+   "card/miss-you-coffee-ar": {
+    "type": "card",
+    "title": "اشتقت إليك",
+    "lang": "ar"
+   },
+   "card/just-because-irises": {
+    "type": "card",
+    "title": "Just because",
+    "lang": "en"
+   },
+   "card/just-because-irises-pt": {
+    "type": "card",
+    "title": "Só porque sim",
+    "lang": "pt"
+   },
+   "card/just-because-irises-es": {
+    "type": "card",
+    "title": "Porque sí",
+    "lang": "es"
+   },
+   "card/just-because-irises-fr": {
+    "type": "card",
+    "title": "Juste comme ça",
+    "lang": "fr"
+   },
+   "card/just-because-irises-fil": {
+    "type": "card",
+    "title": "Dahil gusto ko lang",
+    "lang": "fil"
+   },
+   "card/just-because-irises-vi": {
+    "type": "card",
+    "title": "Chỉ vì mình muốn thế",
+    "lang": "vi"
+   },
+   "card/just-because-irises-zh": {
+    "type": "card",
+    "title": "没有理由",
+    "lang": "zh"
+   },
+   "card/just-because-irises-ko": {
+    "type": "card",
+    "title": "그냥, 좋아서",
+    "lang": "ko"
+   },
+   "card/just-because-irises-ru": {
+    "type": "card",
+    "title": "Просто так",
+    "lang": "ru"
+   },
+   "card/just-because-irises-ar": {
+    "type": "card",
+    "title": "بلا سبب",
     "lang": "ar"
    },
    "card/christmas-window": {
@@ -93517,6 +92877,106 @@
     "title": "عيد ميلاد مجيد",
     "lang": "ar"
    },
+   "card/fourth-of-july-stars": {
+    "type": "card",
+    "title": "Happy Fourth of July",
+    "lang": "en"
+   },
+   "card/fourth-of-july-stars-pt": {
+    "type": "card",
+    "title": "Feliz 4 de Julho",
+    "lang": "pt"
+   },
+   "card/fourth-of-july-stars-es": {
+    "type": "card",
+    "title": "Feliz 4 de Julio",
+    "lang": "es"
+   },
+   "card/fourth-of-july-stars-fr": {
+    "type": "card",
+    "title": "Joyeux 4 Juillet",
+    "lang": "fr"
+   },
+   "card/fourth-of-july-stars-fil": {
+    "type": "card",
+    "title": "Maligayang Ika-4 ng Hulyo",
+    "lang": "fil"
+   },
+   "card/fourth-of-july-stars-vi": {
+    "type": "card",
+    "title": "Mừng ngày 4 tháng 7",
+    "lang": "vi"
+   },
+   "card/fourth-of-july-stars-zh": {
+    "type": "card",
+    "title": "美国独立日快乐",
+    "lang": "zh"
+   },
+   "card/fourth-of-july-stars-ko": {
+    "type": "card",
+    "title": "미국 독립기념일을 축하해요",
+    "lang": "ko"
+   },
+   "card/fourth-of-july-stars-ru": {
+    "type": "card",
+    "title": "С Днём независимости",
+    "lang": "ru"
+   },
+   "card/fourth-of-july-stars-ar": {
+    "type": "card",
+    "title": "عيد استقلال سعيد",
+    "lang": "ar"
+   },
+   "card/love-hands": {
+    "type": "card",
+    "title": "Better with you",
+    "lang": "en"
+   },
+   "card/love-hands-pt": {
+    "type": "card",
+    "title": "Com você é melhor",
+    "lang": "pt"
+   },
+   "card/love-hands-es": {
+    "type": "card",
+    "title": "Contigo es mejor",
+    "lang": "es"
+   },
+   "card/love-hands-fr": {
+    "type": "card",
+    "title": "Tout est mieux avec toi",
+    "lang": "fr"
+   },
+   "card/love-hands-fil": {
+    "type": "card",
+    "title": "Mas masaya kapag kasama ka",
+    "lang": "fil"
+   },
+   "card/love-hands-vi": {
+    "type": "card",
+    "title": "Có bạn mọi thứ đẹp hơn",
+    "lang": "vi"
+   },
+   "card/love-hands-zh": {
+    "type": "card",
+    "title": "有你更好",
+    "lang": "zh"
+   },
+   "card/love-hands-ko": {
+    "type": "card",
+    "title": "너와 함께라서 더 좋아",
+    "lang": "ko"
+   },
+   "card/love-hands-ru": {
+    "type": "card",
+    "title": "С тобой лучше",
+    "lang": "ru"
+   },
+   "card/love-hands-ar": {
+    "type": "card",
+    "title": "معك أجمل",
+    "lang": "ar"
+   },
    "card/thanksgiving-pears": {
     "type": "card",
     "title": "Happy Thanksgiving",
@@ -93565,6 +93025,106 @@
    "card/thanksgiving-pears-ar": {
     "type": "card",
     "title": "عيد شكر سعيد",
+    "lang": "ar"
+   },
+   "card/love-kittens": {
+    "type": "card",
+    "title": "Better with you",
+    "lang": "en"
+   },
+   "card/love-kittens-pt": {
+    "type": "card",
+    "title": "Com você é melhor",
+    "lang": "pt"
+   },
+   "card/love-kittens-es": {
+    "type": "card",
+    "title": "Contigo es mejor",
+    "lang": "es"
+   },
+   "card/love-kittens-fr": {
+    "type": "card",
+    "title": "Tout est mieux avec toi",
+    "lang": "fr"
+   },
+   "card/love-kittens-fil": {
+    "type": "card",
+    "title": "Mas masaya kapag kasama ka",
+    "lang": "fil"
+   },
+   "card/love-kittens-vi": {
+    "type": "card",
+    "title": "Có bạn mọi thứ đẹp hơn",
+    "lang": "vi"
+   },
+   "card/love-kittens-zh": {
+    "type": "card",
+    "title": "有你更好",
+    "lang": "zh"
+   },
+   "card/love-kittens-ko": {
+    "type": "card",
+    "title": "너와 함께라서 더 좋아",
+    "lang": "ko"
+   },
+   "card/love-kittens-ru": {
+    "type": "card",
+    "title": "С тобой лучше",
+    "lang": "ru"
+   },
+   "card/love-kittens-ar": {
+    "type": "card",
+    "title": "معك أجمل",
+    "lang": "ar"
+   },
+   "card/love-mugs": {
+    "type": "card",
+    "title": "A perfect pair",
+    "lang": "en"
+   },
+   "card/love-mugs-pt": {
+    "type": "card",
+    "title": "Um par perfeito",
+    "lang": "pt"
+   },
+   "card/love-mugs-es": {
+    "type": "card",
+    "title": "La pareja perfecta",
+    "lang": "es"
+   },
+   "card/love-mugs-fr": {
+    "type": "card",
+    "title": "La paire parfaite",
+    "lang": "fr"
+   },
+   "card/love-mugs-fil": {
+    "type": "card",
+    "title": "Perpektong pares",
+    "lang": "fil"
+   },
+   "card/love-mugs-vi": {
+    "type": "card",
+    "title": "Một đôi hoàn hảo",
+    "lang": "vi"
+   },
+   "card/love-mugs-zh": {
+    "type": "card",
+    "title": "天生一对",
+    "lang": "zh"
+   },
+   "card/love-mugs-ko": {
+    "type": "card",
+    "title": "완벽한 한 쌍",
+    "lang": "ko"
+   },
+   "card/love-mugs-ru": {
+    "type": "card",
+    "title": "Идеальная пара",
+    "lang": "ru"
+   },
+   "card/love-mugs-ar": {
+    "type": "card",
+    "title": "ثنائي مثالي",
     "lang": "ar"
    },
    "card/halloween-porch": {
@@ -93617,6 +93177,106 @@
     "title": "هالوين سعيد",
     "lang": "ar"
    },
+   "card/love-swallows": {
+    "type": "card",
+    "title": "You are my home",
+    "lang": "en"
+   },
+   "card/love-swallows-pt": {
+    "type": "card",
+    "title": "Você é o meu lar",
+    "lang": "pt"
+   },
+   "card/love-swallows-es": {
+    "type": "card",
+    "title": "Tú eres mi hogar",
+    "lang": "es"
+   },
+   "card/love-swallows-fr": {
+    "type": "card",
+    "title": "Mon chez-moi, c’est toi",
+    "lang": "fr"
+   },
+   "card/love-swallows-fil": {
+    "type": "card",
+    "title": "Ikaw ang tahanan ko",
+    "lang": "fil"
+   },
+   "card/love-swallows-vi": {
+    "type": "card",
+    "title": "Bạn là mái nhà của mình",
+    "lang": "vi"
+   },
+   "card/love-swallows-zh": {
+    "type": "card",
+    "title": "你就是我的家",
+    "lang": "zh"
+   },
+   "card/love-swallows-ko": {
+    "type": "card",
+    "title": "당신이 나의 집이에요",
+    "lang": "ko"
+   },
+   "card/love-swallows-ru": {
+    "type": "card",
+    "title": "Ты — мой дом",
+    "lang": "ru"
+   },
+   "card/love-swallows-ar": {
+    "type": "card",
+    "title": "أنت بيتي",
+    "lang": "ar"
+   },
+   "card/love-climbing-roses": {
+    "type": "card",
+    "title": "I love you",
+    "lang": "en"
+   },
+   "card/love-climbing-roses-pt": {
+    "type": "card",
+    "title": "Eu te amo",
+    "lang": "pt"
+   },
+   "card/love-climbing-roses-es": {
+    "type": "card",
+    "title": "Te amo",
+    "lang": "es"
+   },
+   "card/love-climbing-roses-fr": {
+    "type": "card",
+    "title": "Je t’aime",
+    "lang": "fr"
+   },
+   "card/love-climbing-roses-fil": {
+    "type": "card",
+    "title": "Mahal kita",
+    "lang": "fil"
+   },
+   "card/love-climbing-roses-vi": {
+    "type": "card",
+    "title": "Anh yêu em",
+    "lang": "vi"
+   },
+   "card/love-climbing-roses-zh": {
+    "type": "card",
+    "title": "我爱你",
+    "lang": "zh"
+   },
+   "card/love-climbing-roses-ko": {
+    "type": "card",
+    "title": "사랑해",
+    "lang": "ko"
+   },
+   "card/love-climbing-roses-ru": {
+    "type": "card",
+    "title": "Я тебя люблю",
+    "lang": "ru"
+   },
+   "card/love-climbing-roses-ar": {
+    "type": "card",
+    "title": "أحبك",
+    "lang": "ar"
+   },
    "card/communion-chalice": {
     "type": "card",
     "title": "On your First Communion",
@@ -93665,6 +93325,106 @@
    "card/communion-chalice-ar": {
     "type": "card",
     "title": "في يوم مناولتك الأولى",
+    "lang": "ar"
+   },
+   "card/love-stitched-hearts": {
+    "type": "card",
+    "title": "My heart chose yours",
+    "lang": "en"
+   },
+   "card/love-stitched-hearts-pt": {
+    "type": "card",
+    "title": "Meu coração escolheu o seu",
+    "lang": "pt"
+   },
+   "card/love-stitched-hearts-es": {
+    "type": "card",
+    "title": "Mi corazón eligió el tuyo",
+    "lang": "es"
+   },
+   "card/love-stitched-hearts-fr": {
+    "type": "card",
+    "title": "Mon cœur a choisi le tien",
+    "lang": "fr"
+   },
+   "card/love-stitched-hearts-fil": {
+    "type": "card",
+    "title": "Pinili ng puso ko ang sa iyo",
+    "lang": "fil"
+   },
+   "card/love-stitched-hearts-vi": {
+    "type": "card",
+    "title": "Trái tim mình đã chọn bạn",
+    "lang": "vi"
+   },
+   "card/love-stitched-hearts-zh": {
+    "type": "card",
+    "title": "我的心选择了你",
+    "lang": "zh"
+   },
+   "card/love-stitched-hearts-ko": {
+    "type": "card",
+    "title": "내 마음이 당신을 골랐어요",
+    "lang": "ko"
+   },
+   "card/love-stitched-hearts-ru": {
+    "type": "card",
+    "title": "Моё сердце выбрало твоё",
+    "lang": "ru"
+   },
+   "card/love-stitched-hearts-ar": {
+    "type": "card",
+    "title": "قلبي اختار قلبك",
+    "lang": "ar"
+   },
+   "card/love-coffee-and-book": {
+    "type": "card",
+    "title": "You’re my favorite chapter",
+    "lang": "en"
+   },
+   "card/love-coffee-and-book-pt": {
+    "type": "card",
+    "title": "Você é o meu capítulo preferido",
+    "lang": "pt"
+   },
+   "card/love-coffee-and-book-es": {
+    "type": "card",
+    "title": "Eres mi capítulo favorito",
+    "lang": "es"
+   },
+   "card/love-coffee-and-book-fr": {
+    "type": "card",
+    "title": "Tu es mon chapitre préféré",
+    "lang": "fr"
+   },
+   "card/love-coffee-and-book-fil": {
+    "type": "card",
+    "title": "Ikaw ang paborito kong kabanata",
+    "lang": "fil"
+   },
+   "card/love-coffee-and-book-vi": {
+    "type": "card",
+    "title": "Bạn là chương mình yêu nhất",
+    "lang": "vi"
+   },
+   "card/love-coffee-and-book-zh": {
+    "type": "card",
+    "title": "你是我最爱的篇章",
+    "lang": "zh"
+   },
+   "card/love-coffee-and-book-ko": {
+    "type": "card",
+    "title": "당신은 내가 가장 좋아하는 장",
+    "lang": "ko"
+   },
+   "card/love-coffee-and-book-ru": {
+    "type": "card",
+    "title": "Ты — моя любимая глава",
+    "lang": "ru"
+   },
+   "card/love-coffee-and-book-ar": {
+    "type": "card",
+    "title": "أنت فصلي المفضل",
     "lang": "ar"
    },
    "card/baptism-shell": {
@@ -93717,6 +93477,106 @@
     "title": "في يوم معموديتك",
     "lang": "ar"
    },
+   "card/love-hedgehogs": {
+    "type": "card",
+    "title": "Always",
+    "lang": "en"
+   },
+   "card/love-hedgehogs-pt": {
+    "type": "card",
+    "title": "Sempre",
+    "lang": "pt"
+   },
+   "card/love-hedgehogs-es": {
+    "type": "card",
+    "title": "Siempre",
+    "lang": "es"
+   },
+   "card/love-hedgehogs-fr": {
+    "type": "card",
+    "title": "Toujours",
+    "lang": "fr"
+   },
+   "card/love-hedgehogs-fil": {
+    "type": "card",
+    "title": "Palagi",
+    "lang": "fil"
+   },
+   "card/love-hedgehogs-vi": {
+    "type": "card",
+    "title": "Mãi mãi",
+    "lang": "vi"
+   },
+   "card/love-hedgehogs-zh": {
+    "type": "card",
+    "title": "永远",
+    "lang": "zh"
+   },
+   "card/love-hedgehogs-ko": {
+    "type": "card",
+    "title": "언제나",
+    "lang": "ko"
+   },
+   "card/love-hedgehogs-ru": {
+    "type": "card",
+    "title": "Всегда",
+    "lang": "ru"
+   },
+   "card/love-hedgehogs-ar": {
+    "type": "card",
+    "title": "دائمًا",
+    "lang": "ar"
+   },
+   "card/thank-you-wildflowers": {
+    "type": "card",
+    "title": "Thank you",
+    "lang": "en"
+   },
+   "card/thank-you-wildflowers-pt": {
+    "type": "card",
+    "title": "Obrigado",
+    "lang": "pt"
+   },
+   "card/thank-you-wildflowers-es": {
+    "type": "card",
+    "title": "Gracias",
+    "lang": "es"
+   },
+   "card/thank-you-wildflowers-fr": {
+    "type": "card",
+    "title": "Merci",
+    "lang": "fr"
+   },
+   "card/thank-you-wildflowers-fil": {
+    "type": "card",
+    "title": "Salamat",
+    "lang": "fil"
+   },
+   "card/thank-you-wildflowers-vi": {
+    "type": "card",
+    "title": "Cảm ơn",
+    "lang": "vi"
+   },
+   "card/thank-you-wildflowers-zh": {
+    "type": "card",
+    "title": "谢谢你",
+    "lang": "zh"
+   },
+   "card/thank-you-wildflowers-ko": {
+    "type": "card",
+    "title": "고마워요",
+    "lang": "ko"
+   },
+   "card/thank-you-wildflowers-ru": {
+    "type": "card",
+    "title": "Спасибо",
+    "lang": "ru"
+   },
+   "card/thank-you-wildflowers-ar": {
+    "type": "card",
+    "title": "شكرًا",
+    "lang": "ar"
+   },
    "card/confirmation-dove": {
     "type": "card",
     "title": "On your Confirmation",
@@ -93765,6 +93625,106 @@
    "card/confirmation-dove-ar": {
     "type": "card",
     "title": "في يوم تثبيتك",
+    "lang": "ar"
+   },
+   "card/thank-you-chocolates": {
+    "type": "card",
+    "title": "Thank you so much",
+    "lang": "en"
+   },
+   "card/thank-you-chocolates-pt": {
+    "type": "card",
+    "title": "Muito obrigado, de coração",
+    "lang": "pt"
+   },
+   "card/thank-you-chocolates-es": {
+    "type": "card",
+    "title": "Muchísimas gracias",
+    "lang": "es"
+   },
+   "card/thank-you-chocolates-fr": {
+    "type": "card",
+    "title": "Merci infiniment",
+    "lang": "fr"
+   },
+   "card/thank-you-chocolates-fil": {
+    "type": "card",
+    "title": "Maraming, maraming salamat",
+    "lang": "fil"
+   },
+   "card/thank-you-chocolates-vi": {
+    "type": "card",
+    "title": "Cảm ơn bạn rất nhiều",
+    "lang": "vi"
+   },
+   "card/thank-you-chocolates-zh": {
+    "type": "card",
+    "title": "非常感谢你",
+    "lang": "zh"
+   },
+   "card/thank-you-chocolates-ko": {
+    "type": "card",
+    "title": "정말 고마워요",
+    "lang": "ko"
+   },
+   "card/thank-you-chocolates-ru": {
+    "type": "card",
+    "title": "Огромное спасибо",
+    "lang": "ru"
+   },
+   "card/thank-you-chocolates-ar": {
+    "type": "card",
+    "title": "شكرًا جزيلًا",
+    "lang": "ar"
+   },
+   "card/thank-you-pears": {
+    "type": "card",
+    "title": "Thank you",
+    "lang": "en"
+   },
+   "card/thank-you-pears-pt": {
+    "type": "card",
+    "title": "Obrigado",
+    "lang": "pt"
+   },
+   "card/thank-you-pears-es": {
+    "type": "card",
+    "title": "Gracias",
+    "lang": "es"
+   },
+   "card/thank-you-pears-fr": {
+    "type": "card",
+    "title": "Merci",
+    "lang": "fr"
+   },
+   "card/thank-you-pears-fil": {
+    "type": "card",
+    "title": "Salamat",
+    "lang": "fil"
+   },
+   "card/thank-you-pears-vi": {
+    "type": "card",
+    "title": "Cảm ơn",
+    "lang": "vi"
+   },
+   "card/thank-you-pears-zh": {
+    "type": "card",
+    "title": "谢谢你",
+    "lang": "zh"
+   },
+   "card/thank-you-pears-ko": {
+    "type": "card",
+    "title": "고마워요",
+    "lang": "ko"
+   },
+   "card/thank-you-pears-ru": {
+    "type": "card",
+    "title": "Спасибо",
+    "lang": "ru"
+   },
+   "card/thank-you-pears-ar": {
+    "type": "card",
+    "title": "شكرًا",
     "lang": "ar"
    },
    "card/risen-lilies": {
@@ -93817,6 +93777,106 @@
     "title": "المسيح قام",
     "lang": "ar"
    },
+   "card/thank-you-freesias": {
+    "type": "card",
+    "title": "Thank you",
+    "lang": "en"
+   },
+   "card/thank-you-freesias-pt": {
+    "type": "card",
+    "title": "Obrigado",
+    "lang": "pt"
+   },
+   "card/thank-you-freesias-es": {
+    "type": "card",
+    "title": "Gracias",
+    "lang": "es"
+   },
+   "card/thank-you-freesias-fr": {
+    "type": "card",
+    "title": "Merci",
+    "lang": "fr"
+   },
+   "card/thank-you-freesias-fil": {
+    "type": "card",
+    "title": "Salamat",
+    "lang": "fil"
+   },
+   "card/thank-you-freesias-vi": {
+    "type": "card",
+    "title": "Cảm ơn",
+    "lang": "vi"
+   },
+   "card/thank-you-freesias-zh": {
+    "type": "card",
+    "title": "谢谢你",
+    "lang": "zh"
+   },
+   "card/thank-you-freesias-ko": {
+    "type": "card",
+    "title": "고마워요",
+    "lang": "ko"
+   },
+   "card/thank-you-freesias-ru": {
+    "type": "card",
+    "title": "Спасибо",
+    "lang": "ru"
+   },
+   "card/thank-you-freesias-ar": {
+    "type": "card",
+    "title": "شكرًا",
+    "lang": "ar"
+   },
+   "card/thank-you-open-hands": {
+    "type": "card",
+    "title": "With gratitude",
+    "lang": "en"
+   },
+   "card/thank-you-open-hands-pt": {
+    "type": "card",
+    "title": "Com gratidão",
+    "lang": "pt"
+   },
+   "card/thank-you-open-hands-es": {
+    "type": "card",
+    "title": "Con gratitud",
+    "lang": "es"
+   },
+   "card/thank-you-open-hands-fr": {
+    "type": "card",
+    "title": "Avec gratitude",
+    "lang": "fr"
+   },
+   "card/thank-you-open-hands-fil": {
+    "type": "card",
+    "title": "Taos-pusong pasasalamat",
+    "lang": "fil"
+   },
+   "card/thank-you-open-hands-vi": {
+    "type": "card",
+    "title": "Với lòng biết ơn",
+    "lang": "vi"
+   },
+   "card/thank-you-open-hands-zh": {
+    "type": "card",
+    "title": "心怀感激",
+    "lang": "zh"
+   },
+   "card/thank-you-open-hands-ko": {
+    "type": "card",
+    "title": "감사한 마음을 담아",
+    "lang": "ko"
+   },
+   "card/thank-you-open-hands-ru": {
+    "type": "card",
+    "title": "С благодарностью",
+    "lang": "ru"
+   },
+   "card/thank-you-open-hands-ar": {
+    "type": "card",
+    "title": "مع الامتنان",
+    "lang": "ar"
+   },
    "card/feast-candle": {
     "type": "card",
     "title": "Happy Feast Day",
@@ -93866,6 +93926,696 @@
     "type": "card",
     "title": "عيد شفيع مبارك",
     "lang": "ar"
+   },
+   "card/thank-you-wheat": {
+    "type": "card",
+    "title": "Thank you",
+    "lang": "en"
+   },
+   "card/thank-you-wheat-pt": {
+    "type": "card",
+    "title": "Obrigado",
+    "lang": "pt"
+   },
+   "card/thank-you-wheat-es": {
+    "type": "card",
+    "title": "Gracias",
+    "lang": "es"
+   },
+   "card/thank-you-wheat-fr": {
+    "type": "card",
+    "title": "Merci",
+    "lang": "fr"
+   },
+   "card/thank-you-wheat-fil": {
+    "type": "card",
+    "title": "Salamat",
+    "lang": "fil"
+   },
+   "card/thank-you-wheat-vi": {
+    "type": "card",
+    "title": "Cảm ơn",
+    "lang": "vi"
+   },
+   "card/thank-you-wheat-zh": {
+    "type": "card",
+    "title": "谢谢你",
+    "lang": "zh"
+   },
+   "card/thank-you-wheat-ko": {
+    "type": "card",
+    "title": "고마워요",
+    "lang": "ko"
+   },
+   "card/thank-you-wheat-ru": {
+    "type": "card",
+    "title": "Спасибо",
+    "lang": "ru"
+   },
+   "card/thank-you-wheat-ar": {
+    "type": "card",
+    "title": "شكرًا",
+    "lang": "ar"
+   },
+   "card/thank-you-daisies": {
+    "type": "card",
+    "title": "Thank you so much",
+    "lang": "en"
+   },
+   "card/thank-you-daisies-pt": {
+    "type": "card",
+    "title": "Muito obrigado, de coração",
+    "lang": "pt"
+   },
+   "card/thank-you-daisies-es": {
+    "type": "card",
+    "title": "Muchísimas gracias",
+    "lang": "es"
+   },
+   "card/thank-you-daisies-fr": {
+    "type": "card",
+    "title": "Merci infiniment",
+    "lang": "fr"
+   },
+   "card/thank-you-daisies-fil": {
+    "type": "card",
+    "title": "Maraming, maraming salamat",
+    "lang": "fil"
+   },
+   "card/thank-you-daisies-vi": {
+    "type": "card",
+    "title": "Cảm ơn bạn rất nhiều",
+    "lang": "vi"
+   },
+   "card/thank-you-daisies-zh": {
+    "type": "card",
+    "title": "非常感谢你",
+    "lang": "zh"
+   },
+   "card/thank-you-daisies-ko": {
+    "type": "card",
+    "title": "정말 고마워요",
+    "lang": "ko"
+   },
+   "card/thank-you-daisies-ru": {
+    "type": "card",
+    "title": "Огромное спасибо",
+    "lang": "ru"
+   },
+   "card/thank-you-daisies-ar": {
+    "type": "card",
+    "title": "شكرًا جزيلًا",
+    "lang": "ar"
+   },
+   "card/baby-paper-clouds": {
+    "type": "card",
+    "title": "Hello, little one",
+    "lang": "en"
+   },
+   "card/baby-paper-clouds-pt": {
+    "type": "card",
+    "title": "Olá, pequenininho",
+    "lang": "pt"
+   },
+   "card/baby-paper-clouds-es": {
+    "type": "card",
+    "title": "Hola, pequeñito",
+    "lang": "es"
+   },
+   "card/baby-paper-clouds-fr": {
+    "type": "card",
+    "title": "Bonjour, petit trésor",
+    "lang": "fr"
+   },
+   "card/baby-paper-clouds-fil": {
+    "type": "card",
+    "title": "Kumusta, munting anghel",
+    "lang": "fil"
+   },
+   "card/baby-paper-clouds-vi": {
+    "type": "card",
+    "title": "Chào em bé",
+    "lang": "vi"
+   },
+   "card/baby-paper-clouds-zh": {
+    "type": "card",
+    "title": "你好，小宝贝",
+    "lang": "zh"
+   },
+   "card/baby-paper-clouds-ko": {
+    "type": "card",
+    "title": "안녕, 아가야",
+    "lang": "ko"
+   },
+   "card/baby-paper-clouds-ru": {
+    "type": "card",
+    "title": "Здравствуй, малыш",
+    "lang": "ru"
+   },
+   "card/baby-paper-clouds-ar": {
+    "type": "card",
+    "title": "أهلًا أيها الصغير",
+    "lang": "ar"
+   },
+   "card/baby-blanket": {
+    "type": "card",
+    "title": "Congratulations on your baby",
+    "lang": "en"
+   },
+   "card/baby-blanket-pt": {
+    "type": "card",
+    "title": "Parabéns pelo bebê",
+    "lang": "pt"
+   },
+   "card/baby-blanket-es": {
+    "type": "card",
+    "title": "Felicidades por su bebé",
+    "lang": "es"
+   },
+   "card/baby-blanket-fr": {
+    "type": "card",
+    "title": "Félicitations pour votre bébé",
+    "lang": "fr"
+   },
+   "card/baby-blanket-fil": {
+    "type": "card",
+    "title": "Maligayang bati sa inyong baby",
+    "lang": "fil"
+   },
+   "card/baby-blanket-vi": {
+    "type": "card",
+    "title": "Chúc mừng gia đình có em bé",
+    "lang": "vi"
+   },
+   "card/baby-blanket-zh": {
+    "type": "card",
+    "title": "恭喜喜得宝宝",
+    "lang": "zh"
+   },
+   "card/baby-blanket-ko": {
+    "type": "card",
+    "title": "아기의 탄생을 축하해요",
+    "lang": "ko"
+   },
+   "card/baby-blanket-ru": {
+    "type": "card",
+    "title": "Поздравляем с малышом",
+    "lang": "ru"
+   },
+   "card/baby-blanket-ar": {
+    "type": "card",
+    "title": "مبارك المولود الجديد",
+    "lang": "ar"
+   },
+   "card/baby-bunny": {
+    "type": "card",
+    "title": "Welcome, little one",
+    "lang": "en"
+   },
+   "card/baby-bunny-pt": {
+    "type": "card",
+    "title": "Bem-vindo, pequenino",
+    "lang": "pt"
+   },
+   "card/baby-bunny-es": {
+    "type": "card",
+    "title": "Bienvenido, pequeñito",
+    "lang": "es"
+   },
+   "card/baby-bunny-fr": {
+    "type": "card",
+    "title": "Bienvenue, petit trésor",
+    "lang": "fr"
+   },
+   "card/baby-bunny-fil": {
+    "type": "card",
+    "title": "Maligayang pagdating, munti",
+    "lang": "fil"
+   },
+   "card/baby-bunny-vi": {
+    "type": "card",
+    "title": "Chào bé yêu",
+    "lang": "vi"
+   },
+   "card/baby-bunny-zh": {
+    "type": "card",
+    "title": "欢迎你，小宝贝",
+    "lang": "zh"
+   },
+   "card/baby-bunny-ko": {
+    "type": "card",
+    "title": "반가워, 아가야",
+    "lang": "ko"
+   },
+   "card/baby-bunny-ru": {
+    "type": "card",
+    "title": "С рождением, малыш",
+    "lang": "ru"
+   },
+   "card/baby-bunny-ar": {
+    "type": "card",
+    "title": "أهلًا أيها الصغير",
+    "lang": "ar"
+   },
+   "card/baby-olive-socks": {
+    "type": "card",
+    "title": "Congratulations on your baby",
+    "lang": "en"
+   },
+   "card/baby-olive-socks-pt": {
+    "type": "card",
+    "title": "Parabéns pelo bebê",
+    "lang": "pt"
+   },
+   "card/baby-olive-socks-es": {
+    "type": "card",
+    "title": "Felicidades por su bebé",
+    "lang": "es"
+   },
+   "card/baby-olive-socks-fr": {
+    "type": "card",
+    "title": "Félicitations pour votre bébé",
+    "lang": "fr"
+   },
+   "card/baby-olive-socks-fil": {
+    "type": "card",
+    "title": "Maligayang bati sa inyong baby",
+    "lang": "fil"
+   },
+   "card/baby-olive-socks-vi": {
+    "type": "card",
+    "title": "Chúc mừng gia đình có em bé",
+    "lang": "vi"
+   },
+   "card/baby-olive-socks-zh": {
+    "type": "card",
+    "title": "恭喜喜得宝宝",
+    "lang": "zh"
+   },
+   "card/baby-olive-socks-ko": {
+    "type": "card",
+    "title": "아기의 탄생을 축하해요",
+    "lang": "ko"
+   },
+   "card/baby-olive-socks-ru": {
+    "type": "card",
+    "title": "Поздравляем с малышом",
+    "lang": "ru"
+   },
+   "card/baby-olive-socks-ar": {
+    "type": "card",
+    "title": "مبارك المولود الجديد",
+    "lang": "ar"
+   },
+   "card/baby-crib": {
+    "type": "card",
+    "title": "Hello, little one",
+    "lang": "en"
+   },
+   "card/baby-crib-pt": {
+    "type": "card",
+    "title": "Olá, pequenininho",
+    "lang": "pt"
+   },
+   "card/baby-crib-es": {
+    "type": "card",
+    "title": "Hola, pequeñito",
+    "lang": "es"
+   },
+   "card/baby-crib-fr": {
+    "type": "card",
+    "title": "Bonjour, petit trésor",
+    "lang": "fr"
+   },
+   "card/baby-crib-fil": {
+    "type": "card",
+    "title": "Kumusta, munting anghel",
+    "lang": "fil"
+   },
+   "card/baby-crib-vi": {
+    "type": "card",
+    "title": "Chào em bé",
+    "lang": "vi"
+   },
+   "card/baby-crib-zh": {
+    "type": "card",
+    "title": "你好，小宝贝",
+    "lang": "zh"
+   },
+   "card/baby-crib-ko": {
+    "type": "card",
+    "title": "안녕, 아가야",
+    "lang": "ko"
+   },
+   "card/baby-crib-ru": {
+    "type": "card",
+    "title": "Здравствуй, малыш",
+    "lang": "ru"
+   },
+   "card/baby-crib-ar": {
+    "type": "card",
+    "title": "أهلًا أيها الصغير",
+    "lang": "ar"
+   },
+   "card/baby-moon-balloons": {
+    "type": "card",
+    "title": "Welcome, little one",
+    "lang": "en"
+   },
+   "card/baby-moon-balloons-pt": {
+    "type": "card",
+    "title": "Bem-vindo, pequenino",
+    "lang": "pt"
+   },
+   "card/baby-moon-balloons-es": {
+    "type": "card",
+    "title": "Bienvenido, pequeñito",
+    "lang": "es"
+   },
+   "card/baby-moon-balloons-fr": {
+    "type": "card",
+    "title": "Bienvenue, petit trésor",
+    "lang": "fr"
+   },
+   "card/baby-moon-balloons-fil": {
+    "type": "card",
+    "title": "Maligayang pagdating, munti",
+    "lang": "fil"
+   },
+   "card/baby-moon-balloons-vi": {
+    "type": "card",
+    "title": "Chào bé yêu",
+    "lang": "vi"
+   },
+   "card/baby-moon-balloons-zh": {
+    "type": "card",
+    "title": "欢迎你，小宝贝",
+    "lang": "zh"
+   },
+   "card/baby-moon-balloons-ko": {
+    "type": "card",
+    "title": "반가워, 아가야",
+    "lang": "ko"
+   },
+   "card/baby-moon-balloons-ru": {
+    "type": "card",
+    "title": "С рождением, малыш",
+    "lang": "ru"
+   },
+   "card/baby-moon-balloons-ar": {
+    "type": "card",
+    "title": "أهلًا أيها الصغير",
+    "lang": "ar"
+   },
+   "card/baby-toy-basket": {
+    "type": "card",
+    "title": "Congratulations on your baby",
+    "lang": "en"
+   },
+   "card/baby-toy-basket-pt": {
+    "type": "card",
+    "title": "Parabéns pelo bebê",
+    "lang": "pt"
+   },
+   "card/baby-toy-basket-es": {
+    "type": "card",
+    "title": "Felicidades por su bebé",
+    "lang": "es"
+   },
+   "card/baby-toy-basket-fr": {
+    "type": "card",
+    "title": "Félicitations pour votre bébé",
+    "lang": "fr"
+   },
+   "card/baby-toy-basket-fil": {
+    "type": "card",
+    "title": "Maligayang bati sa inyong baby",
+    "lang": "fil"
+   },
+   "card/baby-toy-basket-vi": {
+    "type": "card",
+    "title": "Chúc mừng gia đình có em bé",
+    "lang": "vi"
+   },
+   "card/baby-toy-basket-zh": {
+    "type": "card",
+    "title": "恭喜喜得宝宝",
+    "lang": "zh"
+   },
+   "card/baby-toy-basket-ko": {
+    "type": "card",
+    "title": "아기의 탄생을 축하해요",
+    "lang": "ko"
+   },
+   "card/baby-toy-basket-ru": {
+    "type": "card",
+    "title": "Поздравляем с малышом",
+    "lang": "ru"
+   },
+   "card/baby-toy-basket-ar": {
+    "type": "card",
+    "title": "مبارك المولود الجديد",
+    "lang": "ar"
+   },
+   "sticker/cute-love-01": {
+    "type": "sticker",
+    "title": "Lovebirds",
+    "lang": "*"
+   },
+   "sticker/cute-love-02": {
+    "type": "sticker",
+    "title": "Love letter",
+    "lang": "*"
+   },
+   "sticker/cute-love-03": {
+    "type": "sticker",
+    "title": "Bear hug",
+    "lang": "*"
+   },
+   "sticker/cute-love-04": {
+    "type": "sticker",
+    "title": "Otters holding hands",
+    "lang": "*"
+   },
+   "sticker/cute-love-05": {
+    "type": "sticker",
+    "title": "Two strawberries",
+    "lang": "*"
+   },
+   "sticker/cute-love-06": {
+    "type": "sticker",
+    "title": "Cats in love",
+    "lang": "*"
+   },
+   "sticker/cute-love-07": {
+    "type": "sticker",
+    "title": "Heart full of chocolates",
+    "lang": "*"
+   },
+   "sticker/cute-love-08": {
+    "type": "sticker",
+    "title": "Happy tulips",
+    "lang": "*"
+   },
+   "sticker/cute-love-09": {
+    "type": "sticker",
+    "title": "Mushrooms in love",
+    "lang": "*"
+   },
+   "sticker/cute-love-10": {
+    "type": "sticker",
+    "title": "Tea for two",
+    "lang": "*"
+   },
+   "sticker/cute-love-11": {
+    "type": "sticker",
+    "title": "Bunny with a heart",
+    "lang": "*"
+   },
+   "sticker/cute-love-12": {
+    "type": "sticker",
+    "title": "A pair of cherries",
+    "lang": "*"
+   },
+   "sticker/cute-dino-01": {
+    "type": "sticker",
+    "title": "T-Rex with coffee",
+    "lang": "*"
+   },
+   "sticker/cute-dino-02": {
+    "type": "sticker",
+    "title": "Reading stegosaurus",
+    "lang": "*"
+   },
+   "sticker/cute-dino-03": {
+    "type": "sticker",
+    "title": "Long neck with a scarf",
+    "lang": "*"
+   },
+   "sticker/cute-dino-04": {
+    "type": "sticker",
+    "title": "Triceratops with a flower",
+    "lang": "*"
+   },
+   "sticker/cute-dino-05": {
+    "type": "sticker",
+    "title": "Roller skating raptor",
+    "lang": "*"
+   },
+   "sticker/cute-dino-06": {
+    "type": "sticker",
+    "title": "Backpack ankylosaurus",
+    "lang": "*"
+   },
+   "sticker/cute-dino-07": {
+    "type": "sticker",
+    "title": "Sleepy dino",
+    "lang": "*"
+   },
+   "sticker/cute-dino-08": {
+    "type": "sticker",
+    "title": "Ukulele dino",
+    "lang": "*"
+   },
+   "sticker/cute-dino-09": {
+    "type": "sticker",
+    "title": "Photographer T-Rex",
+    "lang": "*"
+   },
+   "sticker/cute-dino-10": {
+    "type": "sticker",
+    "title": "Ramen dino",
+    "lang": "*"
+   },
+   "sticker/cute-dino-11": {
+    "type": "sticker",
+    "title": "Rainy day triceratops",
+    "lang": "*"
+   },
+   "sticker/cute-dino-12": {
+    "type": "sticker",
+    "title": "Star-blowing dino",
+    "lang": "*"
+   },
+   "sticker/cute-cat-01": {
+    "type": "sticker",
+    "title": "Cat in a box",
+    "lang": "*"
+   },
+   "sticker/cute-cat-02": {
+    "type": "sticker",
+    "title": "Reading cat",
+    "lang": "*"
+   },
+   "sticker/cute-cat-03": {
+    "type": "sticker",
+    "title": "Cat in a teacup",
+    "lang": "*"
+   },
+   "sticker/cute-cat-04": {
+    "type": "sticker",
+    "title": "Potted cat",
+    "lang": "*"
+   },
+   "sticker/cute-cat-05": {
+    "type": "sticker",
+    "title": "Bread basket cat",
+    "lang": "*"
+   },
+   "sticker/cute-cat-06": {
+    "type": "sticker",
+    "title": "Yarn cat",
+    "lang": "*"
+   },
+   "sticker/cute-cat-07": {
+    "type": "sticker",
+    "title": "Donut cat",
+    "lang": "*"
+   },
+   "sticker/cute-cat-08": {
+    "type": "sticker",
+    "title": "Music cat",
+    "lang": "*"
+   },
+   "sticker/cute-cat-09": {
+    "type": "sticker",
+    "title": "Chef cat",
+    "lang": "*"
+   },
+   "sticker/cute-cat-10": {
+    "type": "sticker",
+    "title": "Cat with a flower",
+    "lang": "*"
+   },
+   "sticker/cute-cat-11": {
+    "type": "sticker",
+    "title": "Cat hugging a fish",
+    "lang": "*"
+   },
+   "sticker/cute-cat-12": {
+    "type": "sticker",
+    "title": "Goodnight cat",
+    "lang": "*"
+   },
+   "sticker/cute-dog-01": {
+    "type": "sticker",
+    "title": "Golden retriever",
+    "lang": "*"
+   },
+   "sticker/cute-dog-02": {
+    "type": "sticker",
+    "title": "Beagle",
+    "lang": "*"
+   },
+   "sticker/cute-dog-03": {
+    "type": "sticker",
+    "title": "Dachshund",
+    "lang": "*"
+   },
+   "sticker/cute-dog-04": {
+    "type": "sticker",
+    "title": "White poodle",
+    "lang": "*"
+   },
+   "sticker/cute-dog-05": {
+    "type": "sticker",
+    "title": "French bulldog",
+    "lang": "*"
+   },
+   "sticker/cute-dog-06": {
+    "type": "sticker",
+    "title": "German shepherd",
+    "lang": "*"
+   },
+   "sticker/cute-dog-07": {
+    "type": "sticker",
+    "title": "Corgi",
+    "lang": "*"
+   },
+   "sticker/cute-dog-08": {
+    "type": "sticker",
+    "title": "Dalmatian",
+    "lang": "*"
+   },
+   "sticker/cute-dog-09": {
+    "type": "sticker",
+    "title": "Husky",
+    "lang": "*"
+   },
+   "sticker/cute-dog-10": {
+    "type": "sticker",
+    "title": "Cavalier spaniel",
+    "lang": "*"
+   },
+   "sticker/cute-dog-11": {
+    "type": "sticker",
+    "title": "Chihuahua",
+    "lang": "*"
+   },
+   "sticker/cute-dog-12": {
+    "type": "sticker",
+    "title": "Schnauzer",
+    "lang": "*"
    }
   }
  },

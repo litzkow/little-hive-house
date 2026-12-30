@@ -12,7 +12,7 @@ B = None   # tools/build.py
 
 THEMES = {
     "bookmark": [("reading", "For readers"), ("nature", "Nature and calm"), ("gifts", "Gifts"), ("faith", "Faith"), ("words", "Words of the world"), ("places", "Places")],
-    "sticker": [("places", "Places"), ("home", "Food and home"), ("pets", "Pets"), ("words", "Kind words"), ("season", "Seasons"), ("art", "Art and stories"), ("sky", "Stars and flowers"), ("world", "Around the world"), ("faith", "Faith")],
+    "sticker": [("cute", "Cute and fun"), ("places", "Places"), ("home", "Food and home"), ("pets", "Pets"), ("words", "Kind words"), ("season", "Seasons"), ("art", "Art and stories"), ("sky", "Stars and flowers"), ("world", "Around the world"), ("faith", "Faith")],
     "card": [("birthday", "Birthday"), ("thanks", "Thank you"), ("love", "Love"), ("family", "Family and big days"), ("kind", "Kind words"), ("season", "Holidays"), ("faith", "Faith")],
 }
 STICKER_COLS = {"places": "places world watercolor-cities ink-cities city-sketches", "home": "kitchen-words home-notes american-flavors", "pets": "furry-friends",
@@ -27,9 +27,9 @@ PAGES = {
                      desc="Laminated 2 x 7 inch bookmarks for readers: flowers, places, faith and kind words, in 10 languages. $4.99 each, 3 for $12."),
     "sticker": dict(file="stickers.html", key="sticker", h1="Stickers", all="Pick your own pack", what="sticker", sets="Sticker packs", own="Make your own sticker",
                     lede="Our paintings, ready to stick on a laptop, a notebook or a water bottle. Printed on vinyl and cut by hand.",
-                    facts=("2 × 2 inches", "Vinyl", "Square, straight edges"), hero=("places/new-york-poster", "furry-friends/walk-time-painted", "great-masters/the-great-wave-painted", "night-sky/to-the-moon-and-back"),
+                    facts=("2 × 2 inches", "Vinyl", "Square, straight edges"), hero=("cute-love-06", "furry-friends/walk-time-painted", "great-masters/the-great-wave-painted", "night-sky/to-the-moon-and-back"),
                     title="Vinyl stickers from our own paintings",
-                    desc="2 x 2 inch vinyl stickers and sticker packs: places, pets, food, seasons, great paintings and kind words, in 10 languages. Packs of 6 for $12 and 12 for $18, by theme or picked by you."),
+                    desc="2 x 2 inch vinyl stickers and sticker packs: places, pets, food, seasons, great paintings and kind words, in 10 languages. Pick each one yourself: packs of 6 for $12, 12 for $18 or 20 for $28."),
     "card": dict(file="cards.html", key="card", h1="Cards", all="All cards", what="card", own="Make your own card",
                  lede="For birthdays, thank-yous and just because. A few words inside, room for yours, and a white envelope.",
                  facts=("5 × 7 inches folded", "Room to write inside", "White envelope included"), hero=("cozy-cat", "birthday-night", "communion-chalice"),
@@ -84,6 +84,7 @@ def pieces(kind, designs, printable):
         for b, v in langs.items():
             by.setdefault(v["theme"], []).append((b, v["theme"], v["en"], {k: t for k, t in v.items() if k in LANGS}))
     else:
+        by["cute"] = [(b, "cute", v["title"], {}) for b, v in ((v["base"], v) for v in CAT["items"].values() if v["type"] == kind and not v.get("set"))]   # little drawings, no words: the same in every language
         col_theme = {c: th for th, cs in STICKER_COLS.items() for c in cs.split()}
         cols = {}
         for d in designs:
@@ -94,7 +95,7 @@ def pieces(kind, designs, printable):
                 continue
             th = col_theme.get(col) or ("faith" if col.startswith("faith-") else "world")
             cols.setdefault(col, []).append((d, th, design_title(designs, d), {k: design_title(designs, f"{d}-{k}") for k in LANGS if f"{d}-{k}" in designs}))
-        for th, _ in THEMES[kind]:
+        for th, _ in THEMES[kind][1:]:
             by[th] = mixed([v for v in cols.values() if v[0][1] == th])
     return mixed([by.get(th, []) for th, _ in THEMES[kind]])
 
@@ -105,18 +106,18 @@ def money(p):
 
 def deals(t):
     """"3 for $12", or the two sizes of a sticker pack."""
-    return " ".join(f'<b class="deal">{n} for ${p}</b>' for n, p in (t["packs"][:2] if t.get("packs") else [(t["bundle"]["size"], t["bundle"]["price"])]))
+    return " ".join(f'<b class="deal">{n} for ${p}</b>' for n, p in (t["packs"] if t.get("packs") else [(t["bundle"]["size"], t["bundle"]["price"])]))
 
 
 def pack_size(t):
-    b = "".join(f'<button type="button" class="mk-b" data-pack-size="{n}" aria-pressed="{str(n == 6).lower()}"><span>{n} stickers</span> · {money(p)}</button>' for n, p in t["packs"][:2])
+    b = "".join(f'<button type="button" class="mk-b" data-pack-size="{n}" aria-pressed="{str(n == 6).lower()}"><span>{n} stickers</span> · {money(p)}</button>' for n, p in t["packs"])
     return f'''      <div class="pack-size"><p>Choose the size, then tap the ones you love. You can repeat.</p><div class="mk-row" role="group" aria-label="Size of the pack">{b}</div></div>'''
 
 
 def tray(t):
     """The pack they are filling, at the bottom of the screen (assets/paper.js)."""
     return f'''
-<div class="tray" data-tray="{B.E(json.dumps(dict(t["packs"][:2])))}" hidden><div class="wrap"><div class="tray-row"></div><div class="tray-buy"><p role="status"><strong data-tray-price></strong> <span data-tray-left></span></p><button type="button" class="btn btn-honey" data-tray-go disabled>Add to cart</button></div></div></div>'''
+<div class="tray" data-tray="{B.E(json.dumps(dict(t["packs"])))}" hidden><div class="wrap"><div class="tray-row"></div><div class="tray-buy"><p role="status"><strong data-tray-price></strong> <span data-tray-left></span></p><button type="button" class="btn btn-honey" data-tray-go disabled>Add to cart</button></div></div></div>'''
 
 
 def button(pid, kind, title, price, n=0, label="Add to cart"):
@@ -131,7 +132,7 @@ def card(pg, kind, base, theme, title, langs, hide=False):
     search = " ".join([title, *langs.values(), base.replace("-", " ").replace("/", " ")]).lower()
     return f"""<li class="product paper paper-{kind}" data-theme="{theme}" data-base="{pid}" data-search="{B.E(search)}"{" hidden" if hide else ""}>
   <button type="button" class="paper-art" data-paper-view="{pid}" aria-label="{"See both sides" if kind == "bookmark" else "See the inside" if kind == "card" else "See it larger"}">{pic(pg, pid)}</button>
-  <div class="product-info"><h3 translate="no">{B.E(title)}</h3>{"" if kind == "sticker" else f'<p class="price">{money(price)}</p>'}</div>
+  <div class="product-info"><h3{"" if theme == "cute" else ' translate="no"'}>{B.E(title)}</h3>{"" if kind == "sticker" else f'<p class="price">{money(price)}</p>'}</div>
   {f'<button type="button" class="btn btn-small" data-pick="{pid}">Add to pack</button>' if kind == "sticker" else button(pid, kind, title, price)}{f'''
   <a class="mk-link" href="{pg.p}make.html?type={kind}&amp;design={base}">Put your words on it</a>''' if any(x["s"] == base for x in BASES[kind]) else ""}
 </li>"""
@@ -146,6 +147,18 @@ def set_card(pg, kind, sid, it):
 
 
 FIRST = 36
+
+
+def sets_block(pg, kind, P, sets):
+    return f"""  <section class="tight">
+    <div class="wrap">
+      <div class="section-head"><h2>{P.get("sets", "Ready-made sets")}</h2></div>
+      <ul class="products paper-sets sets-{kind}">
+{chr(10).join(set_card(pg, kind, k, v) for k, v in sets.items() if v["lang"] == "en")}
+      </ul>
+    </div>
+  </section>
+"""
 
 
 def page(kind, designs, printable):
@@ -171,15 +184,7 @@ def page(kind, designs, printable):
     </div>
     <div class="paper-hero-art" aria-hidden="true">{hero}</div>
   </div>
-  <section class="tight">
-    <div class="wrap">
-      <div class="section-head"><h2>{P.get("sets", "Ready-made sets")}</h2></div>
-      <ul class="products paper-sets sets-{kind}">
-{chr(10).join(set_card(pg, kind, k, v) for k, v in sets.items() if v["lang"] == "en")}
-      </ul>
-    </div>
-  </section>
-  <section class="tight">
+{sets_block(pg, kind, P, sets) if sets else ""}  <section class="tight">
     <div class="wrap">
       <div class="section-head" id="all"><h2>{P["all"]}</h2>
         <label class="search"><span class="visually-hidden">Search</span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6"/><path d="M13 13l5 5"/></svg><input type="search" id="paper-q" placeholder="Search" autocomplete="off"></label></div>
@@ -248,7 +253,7 @@ def make():
         <fieldset data-for="inside" hidden><legend>3. Inside the card</legend>
           <label>Your message<textarea name="inside" rows="4" maxlength="300" dir="auto"></textarea></label><small>Leave it empty to write it by hand.</small></fieldset>
         <fieldset data-for="size" hidden><legend>3. Size</legend><div class="mk-row"><button type="button" class="mk-b" data-big="0" aria-pressed="true"><span>{T["sticker"]["size"]}</span></button><button type="button" class="mk-b" data-big="1" aria-pressed="false"><span>{T["sticker-big"]["size"]}</span></button></div></fieldset>
-        <fieldset data-for="many" hidden><legend>4. How many</legend><div class="mk-row">{"".join(f'<button type="button" class="mk-b" data-many="{n}" aria-pressed="{str(n == 6).lower()}"></button>' for n in (6, 12, 24))}</div><small>All the same: labels, party favors, wedding gifts, your little business.</small></fieldset>
+        <fieldset data-for="many" hidden><legend>4. How many</legend><div class="mk-row">{"".join(f'<button type="button" class="mk-b" data-many="{n}" aria-pressed="{str(n == 6).lower()}"></button>' for n in (6, 12, 20))}</div><small>All the same: labels, party favors, wedding gifts, your little business.</small></fieldset>
         <div class="mk-buy">
           <p class="mk-price"><strong data-mk-price></strong> <span data-mk-each>each</span> <span class="mk-deals" data-mk-deals></span></p>
           <button type="button" class="btn btn-honey" data-mk-buy>Add to cart</button>
@@ -376,7 +381,7 @@ def doors(b, pg):
     own = "".join(f'<span class="m"><img src="{pg.p}assets/occasions/{sl}.webp" alt="" width="360" height="360" loading="lazy" decoding="async"></span>' for sl in ("p-family-2", "p-pets-1", "p-baby-2"))
     ds = [("designs", "shop.html", mags, "Magnets", "Places, seasons, pets, great paintings and kind words. $5 each, 3 for $12.", "Shop magnets"),
           ("bookmarks", "bookmarks.html", fan(["bookmark/one-more-chapter", "bookmark/bloom", "bookmark/new-york", "bookmark/this-too-shall-pass"]), "Bookmarks", "Laminated, printed on both sides, with room for the books you loved. $4.99 each, 3 for $12.", "Shop bookmarks"),
-          ("stickers", "stickers.html", fan(["sticker/furry-friends/walk-time-painted", "sticker/world/santorini-poster", "sticker/night-sky/to-the-moon-and-back"]), "Stickers", "Packs of 6 or 12 by theme, or pick your own. From $12.", "Shop stickers"),
+          ("stickers", "stickers.html", fan(["sticker/furry-friends/walk-time-painted", "sticker/world/santorini-poster", "sticker/night-sky/to-the-moon-and-back"]), "Stickers", "Pick each one from all our designs: packs of 6, 12 or 20, from $12.", "Shop stickers"),
           ("cards", "cards.html", fan(["card/cozy-cat", "card/birthday-marigold"]), "Cards", "5 × 7 in, a few words and room to write inside, white envelope included. $5.99 each, 5 for $20.", "Shop cards"),
           ("photos", "photo-magnets.html", photos, "Your photos", "Magnets from your pictures: upload, move and zoom each photo. Any number from 1 to 100, from $4.", "Make photo magnets"),
           ("personalize", "personalize.html", own, "Personalize", "Magnets, bookmarks, stickers and cards with your name, your words or your photo.", "Make yours")]
@@ -394,8 +399,8 @@ def doors(b, pg):
   </section>"""
 
 
-MIX = [("magnet", "places/san-francisco-poster"), ("bookmark", "wild-and-free"), ("sticker-set", "dogs"), ("card", "thinking-of-you"),
-       ("bookmark", "savannah"), ("magnet", "kitchen-words/but-first-coffee-classic"), ("card", "love-burgundy"), ("sticker-set", "cats")]
+MIX = [("magnet", "places/san-francisco-poster"), ("bookmark", "wild-and-free"), ("sticker-pack", ["furry-friends/walk-time-painted", "places/new-york-poster", "_paper/sticker/cute-love-06", "wise-words/choose-joy-painted"]), ("card", "thinking-of-you"),
+       ("bookmark", "savannah"), ("magnet", "kitchen-words/but-first-coffee-classic"), ("card", "love-burgundy")]
 
 
 def mix(b, pg):
@@ -409,12 +414,11 @@ def mix(b, pg):
             c, s = x.split("/")
             out.append(b.lit(b.product(pg, b.BY_SLUG[c], s), c).replace('<p class="col">', '<p class="col"><span>Magnet</span> · ', 1))
             continue
-        if kind == "sticker-set":
-            it = CAT["items"][f"{kind}/{x}"]
+        if kind == "sticker-pack":
             out.append(f"""<li class="product mix mix-pack">
-  <a class="product-art" href="{pg.p}stickers.html" aria-label="{b.E(it["title"])}"><span class="pack-art">{"".join(pic(pg, q) for q in it["set"])}</span></a>
-  <div class="product-info"><h3>{b.E(it["title"])}</h3><p class="price">{money(it["price"])}</p></div>
-  {button(f"{kind}/{x}", "sticker", it["title"], it["price"], len(it["set"]))}
+  <a class="product-art" href="{pg.p}stickers.html" aria-label="Pick your own pack"><span class="pack-art">{"".join(f'<img src="{pg.p}assets/art/{q}.webp" width="600" height="600" alt="" loading="lazy" decoding="async">' for q in x)}</span></a>
+  <div class="product-info"><h3>Pick your own pack</h3><p class="col"><a href="{pg.p}stickers.html">Stickers</a></p><p class="price">{money(CAT["types"]["sticker"]["price"])}</p></div>
+  <a class="btn btn-small" href="{pg.p}stickers.html">Shop stickers</a>
 </li>""")
             continue
         pid, t = f"{kind}/{x}", CAT["types"][kind]

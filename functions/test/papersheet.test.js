@@ -37,7 +37,8 @@ test("paper sheets: everything fits on the paper and a bookmark's back falls beh
 
 test("cards: outside and inside on two pages, in the card's language, and sets bring theirs", () => {
   const P = require("../pricing"), c = require("../catalog.json");
-  const { items } = P.priceCart([{ kind: "paper", id: "card/cozy-cat-pt", qty: 2 }, { kind: "paper", id: "card-set/occasions-fr", qty: 1 }, { kind: "paper", id: "sticker-set/faith", qty: 1 }], c);
+  const { items } = P.priceCart([{ kind: "paper", id: "card/cozy-cat-pt", qty: 2 }, { kind: "paper", id: "card-set/occasions-fr", qty: 1 }, { kind: "paper", id: "sticker-pack/6", set: ["sticker/cute-love-06", "sticker/cute-dino-01", "sticker/places/new-york-poster", "sticker/furry-friends/walk-time-painted", "sticker/night-sky/to-the-moon-and-back", "sticker/cute-love-06"], qty: 1 }], c);
+  assert.equal(S.plan({ items }, "sticker")[0].front.url, "assets/print/_paper/sticker/cute-love-06.jpg");
   const p = S.plan({ items }, "card");
   assert.equal(p.length, 7);
   assert.deepEqual([p[0].front.url, p[0].left.url, p[0].inside.url], ["card/cozy-cat-pt", "card-left/cozy-cat", "card-in/cozy-cat-pt"].map((x) => `assets/print/_paper/${x}.jpg`));
@@ -45,7 +46,7 @@ test("cards: outside and inside on two pages, in the card's language, and sets b
   const g = S.pages(p, "card");
   assert.equal(g.length, 14);
   assert.ok(g.every((x, i) => !!x.back === (i % 2 === 1)));
-  assert.equal(P.priceCart([{ kind: "paper", id: "sticker-set/faith", qty: 1 }, { kind: "paper", id: "card/cozy-cat", qty: 5 }], c).pricing.total, 37.49);
+  assert.equal(P.priceCart([{ kind: "paper", id: "sticker-pack/6", set: ["sticker/cute-love-06", "sticker/cute-dino-01", "sticker/places/new-york-poster", "sticker/furry-friends/walk-time-painted", "sticker/night-sky/to-the-moon-and-back", "sticker/cute-love-06"], qty: 1 }, { kind: "paper", id: "card/cozy-cat", qty: 5 }], c).pricing.total, 37.49);
   for (const id of ["card/places/new-york-poster", "card/holidays/happy-birthday", "sticker/bee-kind/bee-kind"]) assert.throws(() => P.priceCart([{ kind: "paper", id, qty: 1 }], c));
 });
 

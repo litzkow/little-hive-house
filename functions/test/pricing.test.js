@@ -34,7 +34,7 @@ function loadSiteTotals() {
 }
 
 const designIds = Object.keys(catalog.designs);
-const paperIds = Object.keys(catalog.paper.items);
+const paperIds = Object.keys(catalog.paper.items).filter((k) => !/^sticker/.test(k));
 /** A paper line as the site holds it (assets/paper.js). */
 const paperLine = (id, qty) => { const it = P.paperItem(id, catalog); return { id, kind: "paper", type: it.type, price: it.price || catalog.paper.types[it.type].price, qty, ...(it.set ? { set: it.set.length } : {}) }; };
 const packSizes = Object.keys(catalog.packs).map(Number);
@@ -368,7 +368,6 @@ test("paper: 3 for $12 mixes designs, never mixes with magnets, and a set keeps 
   assert.equal(total([{ kind: "paper", id: one, qty: 2 }, { kind: "paper", id: two, qty: 1 }]), 1200);
   assert.equal(total([{ kind: "paper", id: one, qty: 2 }, { kind: "design", id: designIds[0], qty: 1 }]), 1498);
   assert.equal(total([{ kind: "paper", id: set, qty: 1 }, { kind: "paper", id: one, qty: 2 }]), 1200 + 998);
-  assert.equal(total([{ kind: "paper", id: "sticker-set/parks", qty: 2 }, { kind: "paper", id: "sticker-set/dogs", qty: 1 }]), 1800 * 2 + 1200);
   assert.equal(total([{ kind: "paper", id: one, qty: 30 }]), 12000);   // no big-order % on top
   const t = priceCart([{ kind: "paper", id: one, qty: 30 }, { kind: "design", id: designIds[0], qty: 3 }], catalog);
   assert.equal(t.totals.magnets, 3);
@@ -384,15 +383,16 @@ test("paper: a bookmark the customer made needs its file; unknown ones are refus
   }
 });
 
-test("stickers are sold in packs only: by theme, picked one by one, or the customer's own", () => {
+test("stickers are sold in packs only: picked one by one, or the customer's own", () => {
   const one = "sticker/places/new-york-poster", file = "uploads/abc123/p1/1.png", six = Array(5).fill(one).concat("sticker/world/paris-poster-pt");
   const go = (l) => priceCart([{ kind: "paper", qty: 1, ...l }], catalog);
   const r = go({ id: "sticker-pack/6", set: six, qty: 2 });
   assert.deepEqual([r.totals.goods, r.items[0].set, r.items[0].title], [2400, six, "Your own pack, 6 stickers"]);
   assert.equal(go({ id: "sticker-pack/12", set: six.concat(six) }).totals.goods, 1800);
+  assert.equal(go({ id: "sticker-pack/20", set: six.concat(six, six, six.slice(4)) }).totals.goods, 2800);
   const own = go({ id: "custom/sticker", file, count: 12 }), big = go({ id: "custom/sticker-big", file, count: 6 });
   assert.deepEqual([own.totals.goods, own.items[0].count, own.items[0].title, big.totals.goods], [1800, 12, "12 personalized stickers", 2100]);
   assert.equal(priceCart([{ kind: "paper", id: "sticker-pack/6", set: six, qty: 1 }, { kind: "paper", id: "sticker-pack/6", set: six.slice().reverse(), qty: 1 }], catalog).items.length, 2);
   for (const l of [{ id: one }, { id: one, qty: 12 }, { id: "sticker-pack/6", set: six.slice(1) }, { id: "sticker-pack/6" }, { id: "sticker-pack/3", set: six.slice(3) }, { id: "sticker-pack/6", set: six.slice(1).concat("bookmark/bloom") },
-    { id: "sticker-pack/6", set: six.slice(1).concat("sticker-set/dogs") }, { id: "custom/sticker", file }, { id: "custom/sticker", file, count: 5 }]) assert.throws(() => go(l), (e) => e.code === "invalid-argument", JSON.stringify(l));
+    { id: "sticker-pack/6", set: six.slice(1).concat("card-set/occasions") }, { id: "custom/sticker", file }, { id: "custom/sticker", file, count: 5 }, { id: "custom/sticker", file, count: 24 }]) assert.throws(() => go(l), (e) => e.code === "invalid-argument", JSON.stringify(l));
 });

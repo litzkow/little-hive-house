@@ -250,7 +250,7 @@ function priceCart(cart, catalog = loadCatalog(), now = Date.now()) {
     } else if (kind === "paper") {
       // bookmarks, stickers and cards (30 Dec 2026): ready-made, a ready-made set, or made by the customer (custom/<type>)
       const id = str(raw.id, 120), paper = catalog.paper || { types: {}, items: {} };
-      const own = /^custom\/([a-z0-9-]{2,30})$/.exec(id), mine = /^sticker-pack\/(6|12)$/.exec(id);
+      const own = /^custom\/([a-z0-9-]{2,30})$/.exec(id), mine = /^sticker-pack\/(6|12|20)$/.exec(id);
       let it = null;
       if (own && paper.types[own[1]]) {
         const t = paper.types[own[1]], n = t.packs ? Number(raw.count) : 0, price = t.packs ? packOf(t, n) : t.price;
@@ -261,7 +261,7 @@ function priceCart(cart, catalog = loadCatalog(), now = Date.now()) {
         if (set.length !== n || !set.every((x) => { const d = paperItem(x, catalog); return d && d.type === "sticker" && !d.set; })) throw bad("Something in your sticker pack isn't available anymore. Please pick the stickers again.");
         it = { type: "sticker", price: packOf(paper.types.sticker, n), set, title: `Your own pack, ${n} stickers` };
       } else if (!own) it = paperItem(id, catalog);
-      if (it && !own && !it.set && paper.types[it.type].packs) throw bad("Stickers come in packs of 6 or 12. Please choose a pack.");
+      if (it && !own && !it.set && paper.types[it.type].packs) throw bad("Stickers come in packs of 6, 12 or 20. Please choose a pack.");
       if (!it) throw bad(`We couldn't find "${id || "that item"}". Please remove it from your cart and add it again.`);
       const type = paper.types[it.type], qty = intQty(raw.qty, MAX_QTY, it.title);
       const unit = cents(it.set || own ? it.price : type.price);

@@ -955,7 +955,7 @@ def page_home():
     <div class="wrap hx-copy">
       <div>{sale_home()}<div class="hero-main">
         <p class="eyebrow">Magnets · Bookmarks · Stickers · Cards</p>
-        <h1>Lovely little things, <em>made by hand.</em></h1>
+        <h1>A little something <em>for someone you love.</em></h1>
         <p class="hero-facts">Our own art, or your names and photos. Free US shipping over $35.</p>
         <div class="hero-actions">
           <a class="btn" href="#everything">See everything</a>
@@ -973,6 +973,8 @@ def page_home():
 
 {doors(pg)}
 
+{photo_story(pg)}
+
   <section class="tight">
     <div class="wrap">
       <div class="section-head"><h2>A little of everything</h2></div>
@@ -982,8 +984,6 @@ def page_home():
       <script type="application/json" id="home-versions">{home_versions()}</script>
     </div>
   </section>
-
-{photo_story(pg)}
 
 {spotlight_block(pg)}
 {tabs_links(pg, None)}
