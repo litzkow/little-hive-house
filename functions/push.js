@@ -26,7 +26,7 @@ const U = require("./util");
 /* email kind -> preference key the owner can switch off in Settings */
 const KIND_PREF = {
   admin_new_order: "orders", admin_contact: "messages", admin_suggestion: "messages", admin_quote: "quotes", admin_dispute: "disputes",
-  admin_delivery_check: "delivery", admin_delivered: "delivery", admin_tracking: "delivery", admin_site_problem: "orders", admin_payment_hold: "payments", admin_sales_tax: "taxes", admin_newsletter: "messages", admin_return: "orders", admin_supplies: "orders", admin_ads: "orders", admin_social: "messages", admin_photo_swap: "orders", admin_tiktok_custom: "orders", admin_content: "messages", admin_tiktok_post: "messages", admin_amazon: "orders", admin_push_watch: null, admin_security: null, push_test: null, push_check: null,
+  admin_delivery_check: "delivery", admin_delivered: "delivery", admin_tracking: "delivery", admin_site_problem: "orders", admin_payment_hold: "payments", admin_sales_tax: "taxes", admin_newsletter: "messages", admin_return: "orders", admin_supplies: "orders", admin_ads: "orders", admin_social: "messages", admin_photo_swap: "orders", admin_tiktok_custom: "orders", admin_content: "messages", admin_tiktok_post: "messages", admin_amazon: "orders", admin_etsy: "orders", admin_push_watch: null, admin_security: null, push_test: null, push_check: null,
 };
 const PREFS = ["orders", "payments", "messages", "quotes", "disputes", "delivery", "taxes"];
 const COLL = "adminPush";
@@ -227,6 +227,10 @@ function message(kind, data) {
     case "admin_amazon": {
       if (!d.text) return null;
       return { title: "📦 Amazon", body: clip(d.text, 170), url: "/admin/#amazon", tag: d.tag || "amazon", urgency: "normal" };
+    }
+    case "admin_etsy": {
+      if (!d.text) return null;
+      return { title: "🧡 Etsy", body: clip(d.text, 170), url: "/admin/#etsy", tag: d.tag || "etsy", urgency: "normal" };
     }
     case "admin_push_watch": {
       const p = d.problems || [];

@@ -25,6 +25,9 @@ const PROCESSING = { min: 1, max: 2 };
 const RETURN_DAYS = 30;
 
 const LISTINGS = require("./etsy-listings.json");
+// one design per listing (tools/etsy_solo.py, 29 Dec 2026), kept apart: etsy-listings.json also feeds Amazon and TikTok
+const SOLO = require("./etsy-solo.json").listings;
+const SOLO_PER_RUN = 3, SOLO_TRIES = 6;
 let PAUSE_MS = 3000;
 const col = () => deps.db().collection("etsy");
 const r2 = (n) => Math.round(Number(n) * 100) / 100;
@@ -147,6 +150,10 @@ async function setup(shopId) {
 
 /* ---------- one listing ---------- */
 function inventory(l, readinessStateId) {
+  if (l.kind === "solo") {   // no menu: one product
+    return { products: [{ sku: l.id.slice(0, 32), property_values: [], offerings: [{ price: r2(l.price), quantity: QUANTITY, is_enabled: true, readiness_state_id: readinessStateId }] }],
+      price_on_property: [], quantity_on_property: [], sku_on_property: [], readiness_state_on_property: [] };
+  }
   const v = l.variations[0], w = l.variations[1];
   const offer = (i) => [{ price: r2(v.prices ? v.prices[i] : l.price), quantity: QUANTITY, is_enabled: true, readiness_state_id: readinessStateId }];
   if (w) {   // two menus (Faith: "Phrase" and "Language"): one product per pair, sku n = phrase * languages + language + 1
@@ -274,7 +281,7 @@ async function arrange(shopId) {
 }
 
 async function publishOne(l, shopId, s, fetchImage, resumeId) {
-  const minPrice = r2(Math.min(...(l.variations[0].prices || [l.price])));
+  const minPrice = r2(Math.min(...((l.variations && l.variations[0].prices) || [l.price])));
   const form = {
     quantity: String(QUANTITY), title: l.title, description: l.description, price: String(minPrice),
     who_made: "i_did", when_made: "made_to_order", taxonomy_id: String(s.taxonomyId), type: "physical",
@@ -401,6 +408,41 @@ async function adminEtsy(data, auth) {
   }
 }
 
+/** The one-design listings whose day (`from`) came, a few per run (etsyOrders, every 15 minutes). Etsy charges $0.20 for
+    each one when it goes live, so each is published once; one that fails is tried again a few times, then left with its
+    error. The owners hear once, when all of them are done. */
+async function publishDue(today) {
+  const due = SOLO.filter((l) => l.from <= today);
+  if (!due.length || !keys().ready) return { published: 0 };
+  const a = await readDoc("auth");
+  if (!a || !a.shopId || !a.refresh) return { published: 0 };
+  const done = (await readDoc("listings")) || {};
+  const open = (l) => { const d = done[l.id] || {}; return !d.state || (d.state === "draft" && d.listingId); };
+  const todo = due.filter((l) => open(l) && Number((done[l.id] || {}).tries || 0) < SOLO_TRIES).slice(0, SOLO_PER_RUN);
+  let published = 0;
+  if (todo.length) {
+    const s = await setup(a.shopId);
+    for (const l of todo) {
+      const d = done[l.id] || {};
+      try { done[l.id] = await publishOne(l, a.shopId, s, fetchImage, d.listingId); published += 1; } catch (err) {
+        console.error("etsy solo", l.id, String(err.message || err));
+        const now = ((await readDoc("listings")) || {})[l.id] || d;   // the draft made before it failed is kept
+        done[l.id] = { ...now, state: now.listingId ? "draft" : "", tries: Number(d.tries || 0) + 1, error: String(err.message || err).slice(0, 300), at: nowIso() };
+        await col().doc("listings").set({ [l.id]: done[l.id] }, { merge: true });
+      }
+    }
+  }
+  const left = due.filter((l) => open(l) && Number((done[l.id] || {}).tries || 0) < SOLO_TRIES).length;
+  if (!left && due.length === SOLO.length && !(await readDoc("solo"))) {
+    const live = SOLO.filter((l) => (done[l.id] || {}).state === "active").length;
+    await col().doc("solo").set({ at: nowIso(), live });
+    const text = live === SOLO.length ? `Os ${live} anúncios novos do Etsy (um desenho em cada) estão no ar.`
+      : `Anúncios novos do Etsy: ${live} de ${SOLO.length} no ar; ${SOLO.length - live} o Etsy não aceitou.`;
+    await require("./push").notifyAdmins("admin_etsy", { text, tag: "etsy-solo" }).catch(() => {});
+  }
+  return { published, left };
+}
+
 /** Maintenance: send only a listing's texts (title, description, tags, section) to Etsy. */
 async function patchTexts(l, listingId) {
   const a = await readDoc("auth");
@@ -408,4 +450,4 @@ async function patchTexts(l, listingId) {
   await call("PATCH", `/shops/${a.shopId}/listings/${listingId}`, { form: listingTexts(l, s) });
 }
 
-module.exports = { adminEtsy, setImageFetcher, _internal: { inventory, findTaxonomy, SCOPES, redirectUri, LISTINGS, patchTexts, call, readAuth: () => readDoc("auth") } };
+module.exports = { adminEtsy, setImageFetcher, publishDue, _internal: { SOLO, inventory, findTaxonomy, SCOPES, redirectUri, LISTINGS, patchTexts, call, readAuth: () => readDoc("auth") } };

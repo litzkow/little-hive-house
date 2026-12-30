@@ -23,7 +23,7 @@ async function listingMap() {
   const done = ((await deps.db().collection("etsy").doc("listings").get()).data()) || {};
   const byEtsy = {};
   for (const [id, row] of Object.entries(done)) if (row && row.listingId) byEtsy[String(row.listingId)] = id;
-  const L = E().LISTINGS.listings;
+  const L = E().LISTINGS.listings.concat(E().SOLO);
   return (etsyId) => L.find((l) => l.id === byEtsy[String(etsyId)]) || null;
 }
 
@@ -54,6 +54,10 @@ function itemFor(t, l) {
   const perso = vari(t, /personali/i);
   const note = perso ? `Etsy personalization: ${perso}` : "";
   if (!l) return { kind: "custom", title: String(t.title || "Etsy item").slice(0, 120), magnets: qty, price: unit, qty: 1, notes: note, etsy: { listingId: t.listing_id, transactionId: t.transaction_id } };
+  if (l.kind === "solo") {   // one design per listing (etsy-solo.json)
+    const c = require("./catalog.json").designs[l.design] || {};
+    return { kind: "design", id: l.design, title: c.title || l.name, collection: c.collection || l.design.split("/")[0], qty, unit, etsy: { listingId: t.listing_id, option: "" } };
+  }
   if (l.kind === "design") {
     const two = l.variations && l.variations[1];
     const opt = two ? `${vari(t, /phrase/i)} · ${vari(t, /language/i)}` : vari(t, /design/i);

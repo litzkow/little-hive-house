@@ -86,3 +86,17 @@ test("canceled on Etsy: canceled here once, out of the sales; a shipped one is l
   broken = true;
   assert.equal((await EO.importOrders()).added, 0);
 });
+
+test("a one-design listing (etsy-solo.json) becomes the design itself, ready to print", async () => {
+  Object.assign(process.env, { ETSY_KEYSTRING: "k", ETSY_SHARED_SECRET: "s" });
+  const db = new FakeDB();
+  deps.set({ db, auth: new FakeAuth(), bucket: new FakeBucket() });
+  db.docs.set("etsy/auth", { access: "tok", refresh: "r", expiresAt: Date.now() + 3600000, shopId: "777" });
+  db.docs.set("etsy/listings", { "solo-waheguru": { listingId: 333, state: "active" } });
+  const m = (n) => ({ amount: n, divisor: 100 });
+  globalThis.fetch = async (url) => (/receipts/.test(String(url)) ? { ok: true, status: 200, json: async () => ({ results: [{ receipt_id: 9100, name: "A", country_iso: "US", create_timestamp: 1798900000,
+    subtotal: m(1150), grandtotal: m(1849), transactions: [{ transaction_id: 1, listing_id: 333, title: "Waheguru Magnet", quantity: 2, price: m(575), variations: [] }] }] }) } : { ok: false, status: 404, json: async () => ({}) });
+  await EO.importOrders();
+  const it = db.get("orders/etsy-9100").items[0];
+  assert.equal(it.kind, "design"); assert.equal(it.id, "faith-sikh/waheguru"); assert.equal(it.qty, 2); assert.equal(it.unit, 5.75); assert.equal(it.collection, "faith-sikh");
+});

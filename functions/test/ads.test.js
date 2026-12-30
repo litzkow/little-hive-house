@@ -701,3 +701,29 @@ test("the plan on the Ads screen counts each channel only on its days", () => {
   assert.equal(A.plannedDaily(cfg, "2026-12-20"), 1);
   assert.equal(A.plannedLeft(cfg, "2027-01-01"), 62);          // Meta 31 + Amazon 31 (the robot trims Meta to fit $60)
 });
+
+test("Meta's last day (29 Dec 2026, Thiago: the Instagram ads stop on Jan 1): the usual until then, off from the next morning, and the switch turns it on again", async () => {
+  const { db, A } = setup();
+  const cfg = A.cleanConfig({ monthCap: 60, channels: { meta: { on: true, daily: 1, until: "2026-12-31" }, etsy: { on: false, daily: 1 } }, rules: { holiday: false } });
+  assert.equal(A.dailyAllowed(cfg, { total: 40 }, "2026-12-31"), 1);
+  assert.equal(A.dailyAllowed(cfg, { total: 0 }, "2027-01-01"), 0);
+  // the morning after: the shared ad set rests, a post with its own ad set too, no new post starts, the channel is off
+  db.docs.set("ads/auth", { meta: META });
+  db.docs.set("ads/config", { ...cfg, channels: { ...cfg.channels, meta: { on: true, daily: 1, until: A.addDays(A.dayKey(), -1) } } });
+  db.docs.set("ads/state", { metaCampaignId: "c1", adsetId: "shared1", adsetDaily: 1, adsetStatus: "ACTIVE", boosts: {
+    "18000000000000003": { id: "18000000000000003", adsetId: "shared1", adId: "ad3", shared: true, status: "active", caption: "Packing", by: "thiago", type: "reel" } } });
+  const calls = net({ meta: {
+    "GET act_123/insights": { data: [] }, "GET ad3/insights": { data: [{ spend: "9.00" }] },
+    [`GET ${META.igUserId}/media`]: { data: [{ id: "18000000000000006", caption: "New", media_product_type: "REELS", media_type: "VIDEO", timestamp: new Date(Date.now() - 2 * 86400000).toISOString(), like_count: 9 }] },
+    "GET search": { data: [] }, "POST shared1": { success: true }, "POST ad3": { success: true },
+  } });
+  await A.run();
+  assert.ok(calls.some((c) => c.method === "POST" && c.path === "shared1" && c.params.status === "PAUSED"), "the ad set is paused");
+  assert.equal(calls.filter((c) => c.path === "act_123/ads").length, 0, "nothing new is boosted");
+  assert.deepEqual(db.get("ads/config").channels.meta, { on: false, daily: 1 });
+  assert.equal(db.get("ads/state").adsetStatus, "PAUSED");
+  const v = await A.adminAds({ action: "view" }, ADMIN);
+  assert.ok(v.log.some((l) => /como vocês pediram/.test(l.pt)));
+  await A.adminAds({ action: "save", config: { channels: { meta: { on: true, daily: 1 } } } }, ADMIN);
+  assert.equal(A.dailyAllowed(A.cleanConfig(db.get("ads/config")), { total: 0 }, A.dayKey()) , 1);
+});

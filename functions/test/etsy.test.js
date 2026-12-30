@@ -295,3 +295,52 @@ test("one listing's own photo version (a real photo added) sends only its photos
   assert.equal(st.listings.find((l) => l.id === other.id).newPhotos, false);
   assert.equal((await E.adminEtsy({ action: "publish", id: other.id }, ADMIN)).skipped, true);
 });
+
+/* One design per listing (etsy-solo.json, 29 Dec 2026) */
+test("solo listings: the texts fit Etsy, every design exists, and nothing is due before Jan 1 2027", () => {
+  const { E } = setup();
+  const S = E._internal.SOLO, designs = require("../catalog.json").designs, ids = new Set(require("../etsy-listings.json").listings.map((l) => l.id));
+  const sections = new Set(require("../etsy-listings.json").listings.map((l) => l.section));
+  assert.equal(S.length, 20);
+  assert.equal(new Set(S.map((l) => l.id)).size, 20);
+  for (const l of S) {
+    assert.ok(designs[l.design], l.design); assert.ok(!ids.has(l.id)); assert.ok(sections.has(l.section), "no new section");
+    assert.ok(l.title.length <= 140 && l.id.length <= 32, l.id);
+    assert.equal(l.tags.length, 13); assert.equal(new Set(l.tags).size, 13);
+    l.tags.forEach((t) => assert.ok(t.length <= 20 && /^[\p{L}\p{N}\s'-]+$/u.test(t), t));
+    assert.ok(l.from >= "2027-01-01"); assert.equal(l.price, 5.75); assert.equal(l.images, 5);
+    assert.ok(!/—/.test(l.title + l.description));
+  }
+});
+test("solo listings: nothing before the day; then a few per run, one product each, once; one notice at the end", async () => {
+  const { db, calls, E } = setup();
+  const pushes = [];
+  require("../push").setSender(async (sub, p) => { pushes.push(JSON.parse(p)); return { statusCode: 201 }; });
+  db.docs.set("adminPush/phone1", { endpoint: "https://push.example/1", keys: { p256dh: "k", auth: "a" } });
+  db.docs.set("etsy/auth", { access: "777.abc", refresh: "r1", expiresAt: Date.now() + 3600e3, shopId: 55 });
+  assert.equal((await E.publishDue("2026-12-31")).published, 0);
+  assert.equal(calls.length, 0, "Etsy isn't even called");
+  assert.equal((await E.publishDue("2027-01-01")).published, 3);
+  const inv = JSON.parse(calls.find((c) => c.u.endsWith("/inventory")).body);
+  assert.equal(inv.products.length, 1); assert.deepEqual(inv.products[0].property_values, []); assert.equal(inv.products[0].offerings[0].price, 5.75);
+  assert.equal(calls.filter((c) => c.u.endsWith("/images") && c.m === "POST").length, 15);
+  for (let i = 0; i < 8; i++) await E.publishDue("2027-01-01");
+  const drafts = calls.filter((c) => /\/shops\/55\/listings$/.test(c.u) && c.m === "POST");
+  assert.equal(drafts.length, 20, "each one made once");
+  assert.equal(Object.values(db.get("etsy/listings")).filter((d) => d.state === "active").length, 20);
+  assert.equal(pushes.filter((p) => /20 anúncios novos do Etsy/.test(p.body)).length, 1);
+  assert.equal((await E.adminEtsy({ action: "status" }, ADMIN)).listings.filter((l) => /^solo-/.test(l.id)).length, 0, "not in the collections' Publish all");
+});
+test("solo listings: one Etsy refuses is tried 6 times on the same draft, then left; one taken off by the owners stays off", async () => {
+  const { db, calls, E } = setup();
+  db.docs.set("etsy/auth", { access: "777.abc", refresh: "r1", expiresAt: Date.now() + 3600e3, shopId: 55 });
+  const S = E._internal.SOLO;
+  db.docs.set("etsy/listings", Object.fromEntries(S.slice(1).map((l, i) => [l.id, { listingId: 9000 + i, state: i ? "active" : "inactive" }])));
+  const real = globalThis.fetch;
+  globalThis.fetch = async (u, o) => (String(u).endsWith("/inventory") ? { ok: false, status: 400, json: async () => ({ error: "no" }) } : real(u, o));
+  for (let i = 0; i < 9; i++) await E.publishDue("2027-01-02");
+  assert.equal(calls.filter((c) => /\/shops\/55\/listings$/.test(c.u) && c.m === "POST").length, 1, "one draft only");
+  const d = db.get("etsy/listings")[S[0].id];
+  assert.equal(d.tries, 6); assert.equal(d.state, "draft"); assert.equal(d.listingId, 4242);
+  assert.equal(db.get("etsy/listings")[S[1].id].state, "inactive");
+});

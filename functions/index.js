@@ -243,6 +243,8 @@ exports.pushWatch = onSchedule({ region: REGION, schedule: "every day 08:20", ti
 /* ---------- every 15 minutes: the paid Etsy orders come into Hive Admin (etsy-orders.js) ---------- */
 exports.etsyOrders = onSchedule({ region: REGION, schedule: "every 15 minutes", timeZone: "America/New_York", timeoutSeconds: 300, memory: "256MiB" }, async () => {
   try { await require("./etsy-orders").importOrders(); } catch (e) { console.warn("[etsyOrders]", e.message); }
+  // the one-design listings whose day came (etsy-solo.json): a few per run
+  try { await require("./etsy").publishDue(require("./ads").dayKey()); } catch (e) { console.warn("[etsySolo]", e.message); }
   // the TikTok Shop orders ready to ship come in the same way (tiktok-orders.js), and new products' review is checked
   try { await require("./tiktok-orders").importOrders(); } catch (e) { console.warn("[tiktokOrders]", e.message); }
   try { await require("./tiktok-products").refresh({ onlyPending: true }); } catch (e) { console.warn("[tiktokProducts]", e.message); }

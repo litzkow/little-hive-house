@@ -642,7 +642,8 @@ function capOf(cfg, month) { return cfg.monthCap > 0 ? r2(cfg.monthCap + extraOf
    their weight, at least Meta's $1 on a day with weight, never more than the usual daily budget times today's weight,
    and never past the cap. */
 function dailyAllowed(cfg, totals, today) {
-  if (!cfg.channels.meta.on) return 0;
+  const m0 = cfg.channels.meta;
+  if (!m0.on || (m0.until && today > m0.until) || (m0.from && today < m0.from)) return 0;
   const month = monthOf(today), last = daysInMonth(month);
   const left = last - dayOfMonth(today) + 1;
   // TikTok keeps what's left of its month (its runs are logged ahead); the others keep their daily for the days left
@@ -848,6 +849,13 @@ async function run({ by = "robot", onlyNext = false } = {}) {
   (await db().collection("adsDaily").get()).docs.forEach((d) => { if (monthOf(d.id) === month) saved[d.id] = d.data(); });
   for (const k of batchDays) if (monthOf(k) === month) saved[k] = { ...(saved[k] || {}), ...days[k] };
   const manual = (await db().collection("adsManual").get()).docs.map((d) => ({ id: d.id, ...d.data() }));
+  // Meta's last day passed (Dec 29 2026, Thiago: the ads stop on Jan 1): the channel goes off like with the switch on the
+  // Ads page, so turning it on again there just works. The boosted posts and the ad set are paused below (allowed = 0)
+  let metaEnded = false;
+  if (cfg.channels.meta.on && cfg.channels.meta.until && today > cfg.channels.meta.until) {
+    cfg.channels.meta.on = false; delete cfg.channels.meta.until; metaEnded = true;
+    await doc("config").set(cfg);
+  }
   const totals = monthTotals(saved, manual, month);
   await syncReports(manual);
 
@@ -964,8 +972,8 @@ async function run({ by = "robot", onlyNext = false } = {}) {
       const anyActive = Object.values(state.boosts).some((b) => b.status === "active" && b.shared);
       const before = state.adsetStatus;
       try { await setBudget(meta, state, anyActive ? P.budget : 0); } catch (e) { errors.meta = e.message; }
-      if (anyActive && before === "ACTIVE" && state.adsetStatus === "PAUSED" && !capReached) {
-        const why = season(today).why === "shipping" && cfg.rules.holiday !== false
+      if (anyActive && before === "ACTIVE" && state.adsetStatus === "PAUSED" && (metaEnded || !capReached)) {
+        const why = metaEnded ? "Pausei os anúncios do Instagram e do Facebook, como vocês pediram. Para voltar, é só ligar o canal na página de anúncios." : season(today).why === "shipping" && cfg.rules.holiday !== false
           ? "Os anúncios descansam até o fim do ano: depois de 15/dez os Correios não entregam antes do Natal." : "Os anúncios descansam hoje: não sobra orçamento dentro do teto.";
         await log("meta", "pause", why, "The ads rest for now.", {}); did.push(why);
       }

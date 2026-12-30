@@ -149,7 +149,7 @@ async function markets(days) {
   }
   const tt = (await db().collection("marketStats").doc("tiktok-days").get()).data() || null;
   let names = {};
-  try { names = Object.fromEntries(require("./etsy-listings.json").listings.map((l) => [l.id, l.name])); } catch (e) { names = {}; }
+  try { names = Object.fromEntries(require("./etsy-listings.json").listings.concat(require("./etsy-solo.json").listings).map((l) => [l.id, l.name])); } catch (e) { names = {}; }
   return shapeMarkets(snaps, orders, days, dayKey(), tt, names);
 }
 
