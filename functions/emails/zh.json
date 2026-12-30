@@ -343,8 +343,6 @@
  "Card, 5 × 7 in": "贺卡, 13 × 18 厘米",
  "Set of 5": "5件套",
  "The every occasion set, 5 cards": "万用贺卡套装，5张",
- "Personalized sticker": "定制贴纸",
- "Personalized large sticker": "定制大贴纸",
  "Personalized card": "定制贺卡",
  "Large sticker, 3 × 3 in": "大贴纸, 7.5 × 7.5 厘米",
  "The dog lover pack, 6 stickers": "爱狗人士套装，6 张贴纸",
@@ -363,5 +361,13 @@
  "The fairy tale pack, 12 stickers": "童话套装，12 张贴纸",
  "The Christmas pack, 12 stickers": "圣诞套装，12 张贴纸",
  "Set of 6": "6件套",
- "Set of 12": "12件套"
+ "Set of 12": "12件套",
+ "Your own pack, 6 stickers": "您的套装，6 张贴纸",
+ "Your own pack, 12 stickers": "您的套装，12 张贴纸",
+ "6 personalized stickers": "6 张定制贴纸",
+ "12 personalized stickers": "12 张定制贴纸",
+ "24 personalized stickers": "24 张定制贴纸",
+ "6 personalized large stickers": "6 张定制大贴纸",
+ "12 personalized large stickers": "12 张定制大贴纸",
+ "24 personalized large stickers": "24 张定制大贴纸"
 }

@@ -32,7 +32,7 @@ function rulesOf(catalog) {
     currency: r.currency || "usd",
     sale: r.sale || null,
     // the paper line (30 Dec 2026): each type has its price and its own "N for $X"
-    paper: Object.fromEntries(Object.entries((catalog.paper && catalog.paper.types) || {}).map(([k, t]) => [k, { price: cents(t.price), size: t.bundle.size, bundlePrice: cents(t.bundle.price), ...(t.more ? { steps: [[t.bundle.size, t.bundle.price], ...t.more].map(([n, p]) => [n, cents(p)]) } : {}) }])),
+    paper: Object.fromEntries(Object.entries((catalog.paper && catalog.paper.types) || {}).map(([k, t]) => [k, { price: cents(t.price), size: t.bundle ? t.bundle.size : 0, bundlePrice: t.bundle ? cents(t.bundle.price) : 0 }])),
   };
 }
 
@@ -66,12 +66,10 @@ function paperItem(id, catalog = loadCatalog()) {
   return { type: m[1], title: String(d.title).split(" · ")[0], design };
 }
 
-/* Stickers: the more they take, the less each one costs. steps [[3, 900], [6, 1500], [12, 2400]]: from 3 on they pay the
-   each-price of 3, from 6 on that of 6... and never more than the next step costs (11 pay what 12 do). Same as site.js. */
-function stepCost(n, price, steps) {
-  let each = price, best = Infinity;
-  for (const [s, p] of steps) if (n >= s) each = p / s; else best = Math.min(best, p);
-  return Math.min(Math.round(n * each), best);
+/* Stickers are sold in packs only, never one by one (30 Dec 2026): the price of a pack of n of this type, or null. */
+function packOf(type, n) {
+  const p = (type && type.packs || []).find((x) => x[0] === Number(n));
+  return p ? p[1] : null;
 }
 
 /* Paper pieces: what each type saves with its "N for $X", {bookmark: cents}. Ready-made sets already have their price. */
@@ -80,8 +78,7 @@ function paperBundles(lines, paper) {
   for (const l of lines) if (l.kind === "paper" && !l.set) n[l.type] = (n[l.type] || 0) + l.qty;
   for (const k of Object.keys(n)) {
     const t = paper && paper[k];
-    if (t && t.steps) { const off = n[k] * t.price - stepCost(n[k], t.price, t.steps); if (off > 0) out[k] = off; }
-    else if (t && n[k] >= t.size) out[k] = Math.floor(n[k] / t.size) * (t.size * t.price - t.bundlePrice);
+    if (t && t.size && n[k] >= t.size) out[k] = Math.floor(n[k] / t.size) * (t.size * t.price - t.bundlePrice);
   }
   return out;
 }
@@ -253,11 +250,21 @@ function priceCart(cart, catalog = loadCatalog(), now = Date.now()) {
     } else if (kind === "paper") {
       // bookmarks, stickers and cards (30 Dec 2026): ready-made, a ready-made set, or made by the customer (custom/<type>)
       const id = str(raw.id, 120), paper = catalog.paper || { types: {}, items: {} };
-      const own = /^custom\/([a-z0-9-]{2,30})$/.exec(id);
-      const it = own ? (paper.types[own[1]] ? { type: own[1], title: `Personalized ${paper.types[own[1]].name.toLowerCase()}` } : null) : paperItem(id, catalog);
+      const own = /^custom\/([a-z0-9-]{2,30})$/.exec(id), mine = /^sticker-pack\/(6|12)$/.exec(id);
+      let it = null;
+      if (own && paper.types[own[1]]) {
+        const t = paper.types[own[1]], n = t.packs ? Number(raw.count) : 0, price = t.packs ? packOf(t, n) : t.price;
+        if (price == null) throw bad("Please choose how many stickers you want in the pack.");
+        it = { type: own[1], price, count: n, title: n ? `${n} personalized ${t.name.toLowerCase()}s` : `Personalized ${t.name.toLowerCase()}` };
+      } else if (mine) {   // the customer picked each one
+        const n = Number(mine[1]), set = (Array.isArray(raw.set) ? raw.set : []).map((x) => str(x, 120));
+        if (set.length !== n || !set.every((x) => { const d = paperItem(x, catalog); return d && d.type === "sticker" && !d.set; })) throw bad("Something in your sticker pack isn't available anymore. Please pick the stickers again.");
+        it = { type: "sticker", price: packOf(paper.types.sticker, n), set, title: `Your own pack, ${n} stickers` };
+      } else if (!own) it = paperItem(id, catalog);
+      if (it && !own && !it.set && paper.types[it.type].packs) throw bad("Stickers come in packs of 6 or 12. Please choose a pack.");
       if (!it) throw bad(`We couldn't find "${id || "that item"}". Please remove it from your cart and add it again.`);
       const type = paper.types[it.type], qty = intQty(raw.qty, MAX_QTY, it.title);
-      const unit = cents(it.set ? it.price : type.price);
+      const unit = cents(it.set || own ? it.price : type.price);
       const item = { kind: "paper", id, type: it.type, typeName: type.name, size: it.size || type.size, title: it.title, qty, unit: dollars(unit) };
       if (it.design) item.design = it.design;
       if (it.lang) item.lang = it.lang;
@@ -265,18 +272,18 @@ function priceCart(cart, catalog = loadCatalog(), now = Date.now()) {
       if (own) {
         // the piece drawn at print size by the customer's browser, and what they wrote (to read it back and to remake it)
         if (!UPLOAD.test(String(raw.file || "")) || !/\.png$/i.test(raw.file)) throw bad("Your design didn't upload. Please try again.");
-        item.custom = true; item.file = raw.file; item.words = str(raw.words, 400);
+        item.custom = true; item.file = raw.file; if (it.count) item.count = it.count; item.words = str(raw.words, 400);
         if (/^[a-z0-9-]{2,40}$/.test(String(raw.base || ""))) item.base = raw.base;   // which of our designs it was made on: the back and the drawing inside
         if (own[1] === "card" && raw.inside) {   // the message inside the card, drawn the same way
           if (!UPLOAD.test(String(raw.inside)) || !/\.png$/i.test(raw.inside)) throw bad("Your design didn't upload. Please try again.");
           item.inside = raw.inside;
         }
-      } else if (paperIndex.has(id)) {
+      } else if (!mine && paperIndex.has(id)) {
         const k = paperIndex.get(id);
         lines[k].qty += qty; items[k].qty += qty;
         if (lines[k].qty > MAX_QTY) throw bad(`${it.title}: quantity must be a whole number from 1 to ${MAX_QTY}.`);
         return;
-      } else paperIndex.set(id, items.length);
+      } else if (!mine) paperIndex.set(id, items.length);
       items.push(item);
       lines.push({ kind: "paper", type: it.type, typeName: type.name, size: it.size || type.size, unit, qty, count: 0, name: it.set ? it.title : `${it.title} ${own ? "" : type.name.toLowerCase()}`.trim(), id, ...(it.design ? { design: it.design } : {}), ...(it.set ? { set: it.set.length } : {}), ...(own ? { custom: true } : {}) });
     } else {
@@ -360,4 +367,4 @@ function allocate(lines, totals) {
 }
 
 module.exports = {
-  paperItem, stepCost, photoPrice, priceCart, computeTotals, allocate, rulesOf, loadCatalog, cents, dollars, MAX_LINES, cleanDesign, cleanPhoto, UPLOAD, saleNow, freeOf };
+  paperItem, packOf, photoPrice, priceCart, computeTotals, allocate, rulesOf, loadCatalog, cents, dollars, MAX_LINES, cleanDesign, cleanPhoto, UPLOAD, saleNow, freeOf };

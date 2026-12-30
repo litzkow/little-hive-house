@@ -809,7 +809,7 @@
   function printCard(o) {
     var mags = R.magnetsOf(o), tiles = printableMagnets(o), sheets = Math.ceil(tiles / R.perSheet(S.settings && S.settings.printCutIn)), hasPhotos = photoItems(o).length > 0;
     var designs = designArgs(o).length, special = (o.items || []).filter(function (it) { return it.kind === 'package' || it.kind === 'custom'; });
-    var pc = function (kinds) { return (o.items || []).reduce(function (n, it) { return n + (it && it.kind === 'paper' && kinds.indexOf(it.type) >= 0 ? Math.max(1, R.num(it.qty) || 1) * (it.set ? it.set.length : 1) : 0); }, 0); };
+    var pc = function (kinds) { return (o.items || []).reduce(function (n, it) { return n + (it && it.kind === 'paper' && kinds.indexOf(it.type) >= 0 ? Math.max(1, R.num(it.qty) || 1) * (it.set ? it.set.length : it.count || 1) : 0); }, 0); };
     var marks = pc(['bookmark']), sticks = pc(['sticker', 'sticker-big']), cards = pc(['card']), paper = marks + sticks + cards;
     var cmd = printCommand(o);
     var steps = [];

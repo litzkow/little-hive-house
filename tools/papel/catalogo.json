@@ -12,31 +12,27 @@
   "sticker": {
    "name": "Sticker",
    "size": "2 × 2 in",
-   "price": 3.5,
-   "bundle": {
-    "size": 3,
-    "price": 9
-   },
-   "more": [
+   "price": 12,
+   "packs": [
     [
      6,
-     15
+     12
     ],
     [
      12,
-     24
+     18
+    ],
+    [
+     24,
+     30
     ]
    ]
   },
   "sticker-big": {
    "name": "Large sticker",
    "size": "3 × 3 in",
-   "price": 4.5,
-   "bundle": {
-    "size": 3,
-    "price": 12
-   },
-   "more": [
+   "price": 21,
+   "packs": [
     [
      6,
      21
@@ -44,6 +40,10 @@
     [
      12,
      36
+    ],
+    [
+     24,
+     60
     ]
    ]
   },

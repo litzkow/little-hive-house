@@ -343,8 +343,6 @@
  "Card, 5 × 7 in": "Carte, 13 × 18 cm",
  "Set of 5": "Lot de 5",
  "The every occasion set, 5 cards": "Le lot pour chaque occasion, 5 cartes",
- "Personalized sticker": "Autocollant personnalisé",
- "Personalized large sticker": "Grand autocollant personnalisé",
  "Personalized card": "Carte personnalisée",
  "Large sticker, 3 × 3 in": "Grand autocollant, 7,5 × 7,5 cm",
  "The dog lover pack, 6 stickers": "Le lot des amoureux des chiens, 6 autocollants",
@@ -363,5 +361,13 @@
  "The fairy tale pack, 12 stickers": "Le lot des contes de fées, 12 autocollants",
  "The Christmas pack, 12 stickers": "Le lot de Noël, 12 autocollants",
  "Set of 6": "Lot de 6",
- "Set of 12": "Lot de 12"
+ "Set of 12": "Lot de 12",
+ "Your own pack, 6 stickers": "Votre lot, 6 autocollants",
+ "Your own pack, 12 stickers": "Votre lot, 12 autocollants",
+ "6 personalized stickers": "6 autocollants personnalisés",
+ "12 personalized stickers": "12 autocollants personnalisés",
+ "24 personalized stickers": "24 autocollants personnalisés",
+ "6 personalized large stickers": "6 grands autocollants personnalisés",
+ "12 personalized large stickers": "12 grands autocollants personnalisés",
+ "24 personalized large stickers": "24 grands autocollants personnalisés"
 }

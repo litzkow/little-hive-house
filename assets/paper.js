@@ -14,11 +14,11 @@
   });
   /* one piece in a language: its picture, its name and what goes to the cart (English when it isn't drawn in it) */
   function put(li, title, lang) {
-    var base = li.getAttribute('data-base'), id = base + (lang ? '-' + lang : ''), h = li.querySelector('h3'), b = li.querySelector('[data-paper-add]'), v = li.querySelector('[data-paper-view]');
+    var base = li.getAttribute('data-base'), id = base + (lang ? '-' + lang : ''), h = li.querySelector('h3'), b = li.querySelector('[data-paper-add],[data-pick]'), at = b.hasAttribute('data-pick') ? 'data-pick' : 'data-paper-add', v = li.querySelector('[data-paper-view]');
     if (!li.lhhEn) li.lhhEn = h.textContent;
     title = title || li.lhhEn;
-    if (b.getAttribute('data-paper-add') === id) return;
-    li.querySelector('img').src = art(id); h.textContent = title; b.setAttribute('data-paper-add', id); b.setAttribute('data-name', title); if (v) v.setAttribute('data-paper-view', id);
+    if (b.getAttribute(at) === id) return;
+    li.querySelector('img').src = art(id); h.textContent = title; b.setAttribute(at, id); b.setAttribute('data-name', title); if (v) v.setAttribute('data-paper-view', id);
   }
   if (!main) {   /* the home page speaks the site's language */
     var g = window.LHH_LANG || 'en';
@@ -78,6 +78,41 @@
     if ((b = t.closest('[data-paper-view]'))) return view(b.getAttribute('data-paper-view').split(' '));
     if (t === dlg || t.closest('[data-paper-close]')) dlg.close();
   });
+  /* stickers.html: a pack of 6 or 12 they pick themselves, in the tray at the bottom of the screen; full, it goes to the cart */
+  var tray = document.querySelector('[data-tray]');
+  if (tray) (function () {
+    var KEY = 'lhh-pack', T = JSON.parse(tray.getAttribute('data-tray')), row = tray.querySelector('.tray-row'), go = tray.querySelector('[data-tray-go]'), left = tray.querySelector('[data-tray-left]'), size = 6, got = [];
+    try { var o = JSON.parse(localStorage.getItem(KEY)); if (o && T[o.n] && Array.isArray(o.s)) { size = o.n; got = o.s.slice(0, size); } } catch (e) {}
+    function show() {
+      row.textContent = '';
+      for (var n = 0; n < size; n++) {
+        var x = document.createElement(got[n] ? 'button' : 'span'); x.className = 'slot';
+        if (got[n]) { x.type = 'button'; x.setAttribute('data-unpick', n); x.setAttribute('aria-label', 'Take it out'); var i = document.createElement('img'); i.src = art(got[n]); i.alt = ''; x.appendChild(i); }
+        row.appendChild(x);
+      }
+      var miss = size - got.length;
+      go.disabled = miss > 0; left.textContent = miss ? (miss === 1 ? '1 to go' : miss + ' to go') : 'Your pack is ready';
+      tray.querySelector('[data-tray-price]').textContent = '$' + T[size]; tray.classList.toggle('n12', size === 12); tray.hidden = !got.length;
+      document.body.classList.toggle('has-tray', got.length > 0);
+      document.querySelectorAll('[data-pack-size]').forEach(function (b) { b.setAttribute('aria-pressed', String(Number(b.getAttribute('data-pack-size')) === size)); });
+      try { localStorage.setItem(KEY, JSON.stringify({ n: size, s: got })); } catch (e) {}
+    }
+    document.addEventListener('click', function (e) {
+      var t = e.target.closest && e.target.closest('[data-pick],[data-unpick],[data-pack-size],[data-tray-go]'); if (!t) return;
+      if (t.hasAttribute('data-pack-size')) { size = Number(t.getAttribute('data-pack-size')); got = got.slice(0, size); }
+      else if (t.hasAttribute('data-unpick')) got.splice(Number(t.getAttribute('data-unpick')), 1);
+      else if (t.hasAttribute('data-pick')) {
+        if (got.length >= size) { tray.classList.remove('nudge'); void tray.offsetWidth; tray.classList.add('nudge'); return; }
+        got.push(t.getAttribute('data-pick'));
+      } else {
+        if (got.length !== size) return;
+        L.addLine({ id: 'sticker-pack/' + size + '~' + Date.now().toString(36), kind: 'paper', type: 'sticker', typeName: 'Sticker', name: 'Your own pack, ' + size + ' stickers', detail: 'Sticker · 2 × 2 in', price: T[size], qty: 1, set: size, ids: got.slice(), thumb: art(got[0]) }, true);
+        got = []; show(); L.openCart(); return;
+      }
+      show();
+    });
+    show();
+  })();
   more.addEventListener('click', function () { shown += STEP; apply(); });
   q.addEventListener('input', function () { shown = STEP; apply(); });
   document.addEventListener('lhh-mlang', language);

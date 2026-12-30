@@ -343,8 +343,6 @@
  "Card, 5 × 7 in": "Tarjeta, 13 × 18 cm",
  "Set of 5": "Kit de 5",
  "The every occasion set, 5 cards": "Kit para toda ocasión, 5 tarjetas",
- "Personalized sticker": "Sticker personalizado",
- "Personalized large sticker": "Sticker grande personalizado",
  "Personalized card": "Tarjeta personalizada",
  "Large sticker, 3 × 3 in": "Sticker grande, 7,5 × 7,5 cm",
  "The dog lover pack, 6 stickers": "Paquete para quien ama a los perros, 6 stickers",
@@ -363,5 +361,13 @@
  "The fairy tale pack, 12 stickers": "Paquete de cuentos de hadas, 12 stickers",
  "The Christmas pack, 12 stickers": "Paquete de Navidad, 12 stickers",
  "Set of 6": "Kit de 6",
- "Set of 12": "Kit de 12"
+ "Set of 12": "Kit de 12",
+ "Your own pack, 6 stickers": "Tu paquete, 6 stickers",
+ "Your own pack, 12 stickers": "Tu paquete, 12 stickers",
+ "6 personalized stickers": "6 stickers personalizados",
+ "12 personalized stickers": "12 stickers personalizados",
+ "24 personalized stickers": "24 stickers personalizados",
+ "6 personalized large stickers": "6 stickers grandes personalizados",
+ "12 personalized large stickers": "12 stickers grandes personalizados",
+ "24 personalized large stickers": "24 stickers grandes personalizados"
 }

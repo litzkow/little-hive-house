@@ -5,8 +5,8 @@ import json,pathlib,sys
 from PIL import Image
 import linguas as G, lugares as U, arte as A, dentro as N, cartas as K
 R=pathlib.Path('/home/claude/little-hive-house')
-TIPOS={'bookmark':{'name':'Bookmark','size':'2 × 7 in','price':4.99,'bundle':{'size':3,'price':12}},'sticker':{'name':'Sticker','size':'2 × 2 in','price':3.5,'bundle':{'size':3,'price':9},'more':[[6,15],[12,24]]},
- 'sticker-big':{'name':'Large sticker','size':'3 × 3 in','price':4.5,'bundle':{'size':3,'price':12},'more':[[6,21],[12,36]]},'card':{'name':'Card','size':'5 × 7 in','price':5.99,'bundle':{'size':5,'price':20}}}
+TIPOS={'bookmark':{'name':'Bookmark','size':'2 × 7 in','price':4.99,'bundle':{'size':3,'price':12}},'sticker':{'name':'Sticker','size':'2 × 2 in','price':12,'packs':[[6,12],[12,18],[24,30]]},
+ 'sticker-big':{'name':'Large sticker','size':'3 × 3 in','price':21,'packs':[[6,21],[12,36],[24,60]]},'card':{'name':'Card','size':'5 × 7 in','price':5.99,'bundle':{'size':5,'price':20}}}
 EN={'one-more-chapter':'Just one more chapter','dream-a-little':'Dream a little longer','good-night-stories':'Good night stories','one-page-at-a-time':'One page at a time','stay-up-late':'Stay up, read late','bloom':'Bloom at your own pace','grow-slowly':'Grow slowly and strong','wild-and-free':'Wild and free, always','this-too-shall-pass':'This too shall pass','for-you-mom':'To the best mom','thank-you-teacher':'Thank you for helping me grow','grandma-garden':'Grandma’s garden of stories','lost-in-a-book':'Lost in a good book','into-the-woods':'Into the quiet woods','find-the-quiet':'Find your own quiet','the-mountains':'Hello from the trees','winter-reading':'Winter reading days','be-still':'Be still and know','love-never-fails':'Love never fails','the-lord-is-my-shepherd':'The Lord is my shepherd','faith-hope-love':'Faith, hope and love','be-strong':'Be strong and of good courage','tudo-posso':'I can do all things','page-by-page':'Slowly, page by page','breathe':'Breathe and read','one-day':'One day at a time'}
 SLUG={'tudo-posso':'i-can-do-all-things','the-mountains':'hello-from-the-trees'}
 TEMA={**{k:'reading' for k in ('one-more-chapter','dream-a-little','good-night-stories','one-page-at-a-time','stay-up-late','lost-in-a-book','winter-reading','page-by-page','breathe')},**{k:'nature' for k in ('bloom','grow-slowly','wild-and-free','this-too-shall-pass','into-the-woods','find-the-quiet','the-mountains','one-day')},**{k:'gifts' for k in ('for-you-mom','thank-you-teacher','grandma-garden')},**{k:'faith' for k in ('be-still','love-never-fails','the-lord-is-my-shepherd','faith-hope-love','be-strong','tudo-posso','waheguru')}}
@@ -26,7 +26,7 @@ def pecas():
 JOGOS={'readers':('The reader’s set',['one-more-chapter','lost-in-a-book','stay-up-late']),'garden':('The garden set',['bloom','grow-slowly','wild-and-free']),'faith':('The faith set',['the-lord-is-my-shepherd','be-still','faith-hope-love']),'calm':('The calm set',['page-by-page','breathe','one-day']),'usa':('The city set',['new-york','san-francisco','nashville'])}
 nid=lambda s,l:'bookmark/'+s+('' if l in('en','*') else '-'+l)
 FORA_ADESIVO=['bee-kind','_gift']
-# adesivo se vende em pacote (pesquisa de 30/dez/2026): 6 por $12 e 12 (uma folha inteira) por $18
+# adesivo só se vende em pacote, nunca avulso (Thiago, 30/dez/2026): 6 por $12 e 12 (uma folha inteira) por $18
 KITS={'sticker':{
  'dogs':('The dog lover pack, 6 stickers',12,['furry-friends/dog-mom-classic', 'furry-friends/who-rescued-who-classic', 'furry-friends/life-is-ruff', 'furry-friends/walk-time-painted', 'furry-friends/fetch-expert-painted', 'bumper-stickers/dog-on-board']),
  'cats':('The cat lover pack, 6 stickers',12,['furry-friends/cat-mom-classic', 'furry-friends/crazy-cat-lady-classic', 'furry-friends/if-i-fits-i-sits', 'furry-friends/personal-space-painted', 'furry-friends/purr-more-painted', 'furry-friends/bird-watcher']),

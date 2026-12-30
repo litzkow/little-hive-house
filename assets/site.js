@@ -4,7 +4,7 @@ window.LHH_LOCALE = { en: 'en-US', es: 'es-US', pt: 'pt-BR', zh: 'zh-CN', fil: '
   var PRICE = 5, BUNDLE_N = 3, BUNDLE_PRICE = 12;
   var SHIPPING = 5.49, FREE_SHIP_AT = 35;
   var VOLUME = [[100, 25], [50, 20], [20, 10]];
-  var PAPER = {"bookmark":[4.99,3,12],"sticker":[3.5,3,9,[[6,15],[12,24]]],"sticker-big":[4.5,3,12,[[6,21],[12,36]]],"card":[5.99,5,20]};   /* price, N for $X, more steps (tools/papel/catalogo.py) */
+  var PAPER = {"bookmark":[4.99,3,12],"sticker":[12],"sticker-big":[21],"card":[5.99,5,20]};   /* price, N for $X; the stickers: the smallest pack, they are never sold one by one (tools/papel/catalogo.py) */
   var SALE = {"name":"Black Friday","start":"2026-11-20T05:00:00Z","end":"2026-12-01T05:00:00Z","pct":20,"free":[[10,6],[6,3],[3,1]],"days":[{"name":"Black Friday","start":"2026-11-27T05:00:00Z","end":"2026-11-28T05:00:00Z","pct":30,"freeShipping":true}]};   /* the store-wide sale (tools/catalog.py SALE = catalog.json rules.sale): the server prices it the same way */
   /* when an order placed today arrives (assets/delivery.js), shown in the quick view, the cart and the shipping page */
   var ETA = '';
@@ -171,13 +171,6 @@ window.LHH_LOCALE = { en: 'en-US', es: 'es-US', pt: 'pt-BR', zh: 'zh-CN', fil: '
     clearTimeout(toastTimer); toastTimer = setTimeout(function () { t.hidden = true; }, Math.max(2200, Math.min(7000, String(msg).length * 55)));   /* long messages stay long enough to read */
   }
 
-  /* stickers: the more they take, the less each costs, and never more than the next step (functions/pricing.js stepCost) */
-  function stepCost(n, p) {
-    var each = p[0] * 100, best = Infinity;
-    [[p[1], p[2]]].concat(p[3]).forEach(function (s) { if (n >= s[0]) each = s[1] * 100 / s[0]; else best = Math.min(best, s[1] * 100); });
-    return Math.min(Math.round(n * each), best);
-  }
-
   function totals(now) {
     var sub = 0, designs = 0, own = 0, paperN = {}, paperDisc = 0;
     /* own: lines with their own quantity price (packages, paper), left out of the volume discount */
@@ -188,8 +181,7 @@ window.LHH_LOCALE = { en: 'en-US', es: 'es-US', pt: 'pt-BR', zh: 'zh-CN', fil: '
     });
     Object.keys(paperN).forEach(function (k) {   /* bookmarks 3 for $12, cards 5 for $20... each type on its own */
       var p = PAPER[k];
-      if (p && p[3]) paperDisc += Math.max(0, paperN[k] * Math.round(p[0] * 100) - stepCost(paperN[k], p));
-      else if (p) paperDisc += Math.floor(paperN[k] / p[1]) * (p[1] * Math.round(p[0] * 100) - p[2] * 100);
+      if (p && p[1]) paperDisc += Math.floor(paperN[k] / p[1]) * (p[1] * Math.round(p[0] * 100) - p[2] * 100);
     });
     paperDisc = Math.round(paperDisc) / 100;
     var bundleOf = function (n) { return Math.floor(n / BUNDLE_N) * (BUNDLE_N * PRICE - BUNDLE_PRICE); };
@@ -327,11 +319,6 @@ window.LHH_LOCALE = { en: 'en-US', es: 'es-US', pt: 'pt-BR', zh: 'zh-CN', fil: '
     var vn = $('vol-note');
     if (t.next && t.magnets >= 5 && cart.some(function (l) { return l.kind !== 'package' && l.kind !== 'paper'; })) {   /* packages have their own price */ vn.textContent = 'Add ' + (t.next[0] - t.magnets) + ' more magnets for ' + t.next[1] + '% off your whole order.'; vn.hidden = false; }
     else vn.hidden = true;
-    var pn = ['sticker', 'sticker-big'].map(function (k) {   /* the next sticker that costs nothing more (11 pay what 12 do) */
-      var n = cart.reduce(function (a, l) { return a + (l.kind === 'paper' && l.type === k && !l.set ? l.qty : 0); }, 0), p = PAPER[k];
-      return n > 1 && stepCost(n + 1, p) === stepCost(n, p) ? k : '';
-    }).filter(Boolean)[0];
-    if (pn && vn.hidden) { vn.textContent = 'Add one more sticker: the price stays the same.'; vn.hidden = false; }
     var sr = $('t-sale-row');
     if (sr) {
       sr.hidden = !t.promo;
@@ -746,7 +733,7 @@ window.LHH_LOCALE = { en: 'en-US', es: 'es-US', pt: 'pt-BR', zh: 'zh-CN', fil: '
       (r && r.lines || []).forEach(function (l) {
         if (cart.some(function (c) { return c.kind === l.kind && c.id === l.id; })) return;   /* already in this cart */
         if (l.kind === 'design') addLine({ id: l.id, kind: 'design', name: l.title + ' magnet', detail: '2 × 2 in · ' + l.collection, price: l.price, qty: l.qty }, true);
-        else if (l.kind === 'paper') addLine({ id: l.id, kind: 'paper', type: l.type, typeName: l.typeName, name: l.title, detail: l.typeName + ' · ' + l.size, price: l.price, qty: l.qty, set: l.set || undefined, thumb: l.art }, true);
+        else if (l.kind === 'paper') addLine({ id: l.id + (l.ids ? '~' + l.ids.join('.').length + l.ids[0].slice(-6) : ''), ids: l.ids || undefined, kind: 'paper', type: l.type, typeName: l.typeName, name: l.title, detail: l.typeName + ' · ' + l.size, price: l.price, qty: l.qty, set: l.set || undefined, thumb: l.art }, true);
         else addLine({ id: l.id, kind: 'package', name: l.title, count: l.size, price: l.price, qty: l.qty, style: l.style || undefined, detail: l.size + ' magnets · we plan the design with you by email after checkout' }, true);
       });
       clean(); openCart();

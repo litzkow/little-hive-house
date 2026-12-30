@@ -44,7 +44,7 @@ function plan(order, kind = "bookmark") {
       }
       return p;
     });
-    for (let q = 0; q < Math.max(1, Number(it.qty) || 1); q++) out.push(...one);
+    for (let q = 0; q < Math.max(1, Number(it.qty) || 1) * (it.count || 1); q++) out.push(...one);
   });
   return out;
 }

@@ -343,8 +343,6 @@
  "Card, 5 × 7 in": "بطاقة, 13 × 18 سم",
  "Set of 5": "مجموعة من 5",
  "The every occasion set, 5 cards": "طقم لكل مناسبة، 5 بطاقات",
- "Personalized sticker": "ملصق مخصص",
- "Personalized large sticker": "ملصق كبير مخصص",
  "Personalized card": "بطاقة مخصصة",
  "Large sticker, 3 × 3 in": "ملصق كبير، 7.5 × 7.5 سم",
  "The dog lover pack, 6 stickers": "مجموعة محبي الكلاب، 6 ملصقًا",
@@ -363,5 +361,13 @@
  "The fairy tale pack, 12 stickers": "مجموعة الحكايات الخيالية، 12 ملصقًا",
  "The Christmas pack, 12 stickers": "مجموعة عيد الميلاد، 12 ملصقًا",
  "Set of 6": "مجموعة من 6",
- "Set of 12": "مجموعة من 12"
+ "Set of 12": "مجموعة من 12",
+ "Your own pack, 6 stickers": "مجموعتك، 6 ملصقات",
+ "Your own pack, 12 stickers": "مجموعتك، 12 ملصقًا",
+ "6 personalized stickers": "6 ملصقات مخصصة",
+ "12 personalized stickers": "12 ملصقًا مخصصًا",
+ "24 personalized stickers": "24 ملصقًا مخصصًا",
+ "6 personalized large stickers": "6 ملصقات كبيرة مخصصة",
+ "12 personalized large stickers": "12 ملصقًا كبيرًا مخصصًا",
+ "24 personalized large stickers": "24 ملصقًا كبيرًا مخصصًا"
 }

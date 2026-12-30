@@ -343,8 +343,6 @@
  "Card, 5 × 7 in": "카드, 13 × 18 cm",
  "Set of 5": "5개 세트",
  "The every occasion set, 5 cards": "모든 날을 위한 세트, 카드 5장",
- "Personalized sticker": "나만의 스티커",
- "Personalized large sticker": "나만의 큰 스티커",
  "Personalized card": "나만의 카드",
  "Large sticker, 3 × 3 in": "큰 스티커, 7.5 × 7.5 cm",
  "The dog lover pack, 6 stickers": "강아지를 사랑하는 세트, 스티커 6장",
@@ -363,5 +361,13 @@
  "The fairy tale pack, 12 stickers": "동화 세트, 스티커 12장",
  "The Christmas pack, 12 stickers": "크리스마스 세트, 스티커 12장",
  "Set of 6": "6개 세트",
- "Set of 12": "12개 세트"
+ "Set of 12": "12개 세트",
+ "Your own pack, 6 stickers": "나만의 세트, 스티커 6장",
+ "Your own pack, 12 stickers": "나만의 세트, 스티커 12장",
+ "6 personalized stickers": "나만의 스티커 6장",
+ "12 personalized stickers": "나만의 스티커 12장",
+ "24 personalized stickers": "나만의 스티커 24장",
+ "6 personalized large stickers": "나만의 큰 스티커 6장",
+ "12 personalized large stickers": "나만의 큰 스티커 12장",
+ "24 personalized large stickers": "나만의 큰 스티커 24장"
 }

@@ -343,8 +343,6 @@
  "Card, 5 × 7 in": "Открытка, 13 × 18 см",
  "Set of 5": "Набор из 5",
  "The every occasion set, 5 cards": "Набор на все случаи, 5 открыток",
- "Personalized sticker": "Именная наклейка",
- "Personalized large sticker": "Именная большая наклейка",
  "Personalized card": "Именная открытка",
  "Large sticker, 3 × 3 in": "Большая наклейка, 7,5 × 7,5 см",
  "The dog lover pack, 6 stickers": "Набор для любителей собак, 6 наклеек",
@@ -363,5 +361,13 @@
  "The fairy tale pack, 12 stickers": "Набор сказок, 12 наклеек",
  "The Christmas pack, 12 stickers": "Рождественский набор, 12 наклеек",
  "Set of 6": "Набор из 6",
- "Set of 12": "Набор из 12"
+ "Set of 12": "Набор из 12",
+ "Your own pack, 6 stickers": "Ваш набор, 6 наклеек",
+ "Your own pack, 12 stickers": "Ваш набор, 12 наклеек",
+ "6 personalized stickers": "6 именных наклеек",
+ "12 personalized stickers": "12 именных наклеек",
+ "24 personalized stickers": "24 именные наклейки",
+ "6 personalized large stickers": "6 больших именных наклеек",
+ "12 personalized large stickers": "12 больших именных наклеек",
+ "24 personalized large stickers": "24 большие именные наклейки"
 }

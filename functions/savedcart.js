@@ -22,7 +22,10 @@ function keepable(lines, catalog = P.loadCatalog()) {
     if (!l || typeof l !== "object") return;
     const qty = Math.max(1, Math.min(100, Math.floor(Number(l.qty) || 1)));
     if (l.kind === "design" && catalog.designs[String(l.id)]) out.push({ kind: "design", id: String(l.id), qty });
-    else if (l.kind === "paper" && P.paperItem(String(l.id), catalog)) out.push({ kind: "paper", id: String(l.id), qty });
+    else if (l.kind === "paper" && /^sticker-pack\/(6|12)$/.test(String(l.id)) && Array.isArray(l.set) && l.set.length <= 12) {
+      const line = { kind: "paper", id: String(l.id), qty, set: l.set.map((x) => String(x).slice(0, 120)) };
+      try { P.priceCart([line], catalog); out.push(line); } catch (e) { /* a sticker that left the shop */ }
+    } else if (l.kind === "paper" && P.paperItem(String(l.id), catalog)) out.push({ kind: "paper", id: String(l.id), qty });
     else if (l.kind === "package" && catalog.packages[String(l.id)] && !l.design && !l.qr && !l.file) {
       const p = { kind: "package", id: String(l.id), qty };
       if (/^(sc:)?[a-z0-9-]{2,40}$/.test(String(l.style || ""))) p.style = String(l.style);
@@ -61,6 +64,10 @@ async function loadCart(data) {
   const catalog = P.loadCatalog();
   const lines = s.data().lines.map((l) => {
     if (l.kind === "design") { const d = catalog.designs[l.id]; return d ? { kind: "design", id: l.id, qty: l.qty, title: d.title, collection: d.collectionName || d.collection, price: d.price } : null; }
+    if (l.kind === "paper" && l.set) {
+      const n = l.set.length, t = catalog.paper.types.sticker;
+      return { kind: "paper", id: l.id, qty: l.qty, title: `Your own pack, ${n} stickers`, type: "sticker", typeName: t.name, size: t.size, price: P.packOf(t, n), art: paperArt(l.set[0]), set: n, ids: l.set };
+    }
     if (l.kind === "paper") {
       const d = P.paperItem(l.id, catalog), t = d && catalog.paper.types[d.type];
       return d ? { kind: "paper", id: l.id, qty: l.qty, title: d.title, type: d.type, typeName: t.name, size: d.size || t.size, price: d.set ? d.price : t.price, art: paperArt(d.set ? d.set[0] : l.id), set: d.set ? d.set.length : 0 } : null;
