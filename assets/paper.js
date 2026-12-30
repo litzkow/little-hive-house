@@ -37,8 +37,8 @@
   function speak() {
     document.querySelectorAll('.paper-hero-art img').forEach(function (i, n) {
       if (!i.lhhId) i.lhhId = i.getAttribute('src').replace(/^.*?assets\/art\/(_paper\/)?/, '').replace('.webp', '');
-      var base = i.lhhId.replace(/^bookmark\//, ''), has = data && data.t[base] && data.t[base][cur];
-      i.src = 'assets/art/' + (kind === 'bookmark' ? '_paper/' : '') + i.lhhId + (has ? '-' + cur : '') + '.webp';
+      var base = i.lhhId.replace(/^(bookmark|card)\//, ''), has = data && data.t[base] && data.t[base][cur];
+      i.src = 'assets/art/' + (/^(bookmark|card)\//.test(i.lhhId) ? '_paper/' : '') + i.lhhId + (has ? '-' + cur : '') + '.webp';
     });
     all.forEach(function (li) { var t = data && data.t[li.getAttribute('data-base').slice(kind.length + 1)]; t = t && t[cur]; put(li, t, t ? cur : ''); });
     document.querySelectorAll('[data-set-base]').forEach(function (li) {

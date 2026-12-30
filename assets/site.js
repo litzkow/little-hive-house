@@ -918,7 +918,7 @@ document.addEventListener("click", function (e) {
     try { V = JSON.parse(box.textContent); } catch (e) {}
     document.querySelectorAll('main li.product[data-mlang="en"]').forEach(function (li) {
       var add = li.querySelector('[data-add]'), id = add && add.getAttribute('data-add');
-      var name = cur !== 'en' && cur !== 'all' && Object.prototype.hasOwnProperty.call(V, id) && V[id][cur];
+      var name = cur !== 'en' && cur !== 'all' && Object.prototype.hasOwnProperty.call(V, id) && String(V[id][cur] || '').split(' · ')[0];
       if (!name) { li.setAttribute('data-mlang-fb', 'pt es fr fil vi zh ko ru ar'); return; }
       var old = add.getAttribute('data-name'), v = id + '-' + cur, a = li.querySelector('h3 a'), img = li.querySelector('img.mag'), see = li.querySelector('[data-view]');
       img.src = img.getAttribute('src').replace(id + '.webp', v + '.webp');
