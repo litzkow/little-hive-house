@@ -68,12 +68,16 @@
   "card": {
    "name": "Card",
    "size": "5 × 7 in",
-   "price": 5.99,
+   "price": 4.99,
    "bundle": {
-    "size": 5,
-    "price": 20
+    "size": 3,
+    "price": 12
    },
    "deals": [
+    [
+     3,
+     12
+    ],
     [
      5,
      20

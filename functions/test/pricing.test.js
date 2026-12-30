@@ -16,7 +16,7 @@ const SITE_JS = path.join(__dirname, "..", "..", "assets", "site.js");
 /** Pulls PRICE/BUNDLE/SHIPPING/VOLUME constants and totals() out of site.js and returns totals(cart). */
 function loadSiteTotals() {
   const src = fs.readFileSync(SITE_JS, "utf8");
-  const names = ["PRICE", "BUNDLE_N", "BUNDLE_PRICE", "SHIPPING", "FREE_SHIP_AT", "VOLUME", "PAPER", "SALE"];
+  const names = ["PRICE", "BUNDLE_N", "BUNDLE_PRICE", "SHIPPING", "FREE_SHIP_AT", "VOLUME", "PAPER", "LETTER", "SALE"];
   const decls = src.split("\n").filter((l) => /^\s*var\s/.test(l) && names.some((n) => new RegExp(`\\b${n}\\s*=`).test(l)));
   for (const n of names) assert.ok(decls.some((l) => new RegExp(`\\b${n}\\s*=`).test(l)), `site.js: constant ${n} not found`);
   const start = src.indexOf("function totals(");
@@ -369,7 +369,7 @@ test("paper: the steps mix designs, never mix with magnets, and always give the 
   assert.equal(total([{ kind: "paper", id: one, qty: 2 }, { kind: "paper", id: two, qty: 1 }]), 1200);
   assert.equal(total([{ kind: "paper", id: one, qty: 2 }, { kind: "design", id: designIds[0], qty: 1 }]), 1498);
   assert.equal(total([{ kind: "paper", id: one, qty: 7 }]), 2200 + 499);
-  assert.equal(total([{ kind: "paper", id: one, qty: 9 }, { kind: "paper", id: card, qty: 6 }]), 3400 + 2000 + 599);
+  assert.equal(total([{ kind: "paper", id: one, qty: 9 }, { kind: "paper", id: card, qty: 6 }]), 3400 + 2400);
   assert.equal(total([{ kind: "paper", id: one, qty: 30 }]), 7200 + 2200);   // no big-order % on top
   for (let n = 1; n < 60; n++) assert.ok(total([{ kind: "paper", id: card, qty: n }]) <= total([{ kind: "paper", id: card, qty: n + 1 }]), String(n));
   const t = priceCart([{ kind: "paper", id: one, qty: 30 }, { kind: "design", id: designIds[0], qty: 3 }], catalog);
@@ -398,4 +398,27 @@ test("stickers are sold in packs only: picked one by one, or the customer's own"
   assert.equal(priceCart([{ kind: "paper", id: "sticker-pack/6", set: six, qty: 1 }, { kind: "paper", id: "sticker-pack/6", set: six.slice().reverse(), qty: 1 }], catalog).items.length, 2);
   for (const l of [{ id: one }, { id: one, qty: 12 }, { id: "sticker-pack/6", set: six.slice(1) }, { id: "sticker-pack/6" }, { id: "sticker-pack/3", set: six.slice(3) }, { id: "sticker-pack/6", set: six.slice(1).concat("bookmark/bloom") },
     { id: "sticker-pack/6", set: six.slice(1).concat("card/cozy-cat") }, { id: "custom/sticker", file }, { id: "custom/sticker", file, count: 5 }, { id: "custom/sticker", file, count: 24 }]) assert.throws(() => go(l), (e) => e.code === "invalid-argument", JSON.stringify(l));
+});
+
+test("letter mail: small orders of only cards, bookmarks or stickers ship for $1.50; anything else pays the package", () => {
+  const siteTotals = loadSiteTotals(), of = (t) => paperIds.find((k) => catalog.paper.items[k].type === t && !catalog.paper.items[k].set);
+  const card = of("card"), mark = of("bookmark"), st = Object.keys(catalog.paper.items).find((k) => catalog.paper.items[k].type === "sticker" && !catalog.paper.items[k].set);
+  const pack = (n) => ({ kind: "paper", id: `sticker-pack/${n}`, set: Array(n).fill(st), qty: 1 });
+  const L = (id, qty) => ({ kind: "paper", id, qty });
+  const packLine = (n) => ({ id: `sticker-pack/${n}~a`, kind: "paper", type: "sticker", price: { 6: 12, 12: 18, 20: 28 }[n], qty: 1, set: n });
+  const cases = [
+    [[L(card, 1)], [paperLine(card, 1)], 150], [[L(card, 3)], [paperLine(card, 3)], 150], [[L(card, 4)], [paperLine(card, 4)], 549],
+    [[L(mark, 6)], [paperLine(mark, 6)], 150], [[L(mark, 7)], [paperLine(mark, 7)], 549], [[pack(20)], [packLine(20)], 150],
+    [[pack(12), L(card, 1)], [packLine(12), paperLine(card, 1)], 150], [[pack(20), L(card, 2)], [packLine(20), paperLine(card, 2)], 0],
+    [[L(card, 1), { kind: "design", id: designIds[0], qty: 1 }], [paperLine(card, 1), { id: designIds[0], kind: "design", price: 5, qty: 1 }], 549],
+  ];
+  for (const [cart, site, ship] of cases) {
+    const r = priceCart(cart, catalog, NO_SALE), a = siteTotals(site, NO_SALE);
+    assert.equal(r.totals.ship, ship, JSON.stringify(cart).slice(0, 120));
+    assert.equal(c(a.ship), ship);
+    assert.equal(!!r.pricing.letter, ship === 150);
+    assert.equal(!!a.letter, ship === 150);
+  }
+  assert.equal(priceCart([L(card, 1)], catalog, NO_SALE).pricing.total, 6.49);
+  assert.equal(priceCart([L(card, 3)], catalog, NO_SALE).pricing.total, 13.5);
 });

@@ -116,7 +116,7 @@
  "For birthdays, thank-yous and just because. A few words inside, room for yours, and a white envelope.": "Cho sinh nhật, lời cảm ơn hay chẳng vì lý do gì. Bên trong có vài lời, chỗ để bạn viết, và phong bì trắng.",
  "Room to write inside": "Có chỗ viết bên trong",
  "Greeting cards with room for your words": "Thiệp có chỗ cho lời của bạn",
- "5 × 7 in, a few words and room to write inside, white envelope included. $5.99 each, 5 for $20.": "13 × 18 cm, bên trong có vài lời và chỗ để viết, kèm phong bì trắng. $5.99 mỗi tấm, 5 tấm $20.",
+ "5 × 7 in, a few words and room to write inside, white envelope included. $4.99 each, 3 for $12.": "13 × 18 cm, bên trong có vài lời và chỗ để viết, kèm phong bì trắng. $4.99 mỗi tấm, 3 tấm $12.",
  "See the inside": "Xem bên trong",
  "Faith gifts: magnets, stickers, cards and bookmarks": "Quà đức tin: nam châm, nhãn dán, thiệp và đánh dấu trang",
  "The every occasion set, 5 cards": "Bộ thiệp cho mọi dịp, 5 tấm",
@@ -390,7 +390,7 @@
  "Shop faith": "Xem đức tin",
  "Shop funny cards": "Xem thiệp hài hước",
  "Saints, blessings and holy days from ten traditions: magnets, bookmarks, cards and stickers.": "Các thánh, lời chúc phúc và ngày lễ của mười truyền thống: nam châm, đánh dấu sách, thiệp và sticker.",
- "For the friend who laughs at everything. $5.99 each, 5 for $20.": "Cho người bạn cười mọi lúc. $5.99 mỗi cái, 5 cái $20.",
+ "For the friend who laughs at everything. $4.99 each, 3 for $12.": "Cho người bạn cười mọi lúc. $4.99 mỗi cái, 3 cái $12.",
  "Pick the ones you love, all different or all the same. The price drops by itself in your cart.": "Chọn những cái bạn thích, khác nhau hay giống nhau đều được. Giá tự giảm trong giỏ hàng.",
  "See cart": "Xem giỏ hàng",
  "Blessings, saints, sacred words and holy days from ten traditions, as magnets, bookmarks, cards and stickers.": "Lời chúc phúc, các thánh, lời thiêng và ngày lễ của mười truyền thống, trên nam châm, đánh dấu sách, thiệp và sticker.",
@@ -503,5 +503,12 @@
  "Sympathy": "Chia buồn",
  "Pet lovers": "Người yêu thú cưng",
  "Christmas and New Year": "Giáng sinh và Năm mới",
- "Other holidays": "Các ngày lễ khác"
+ "Other holidays": "Các ngày lễ khác",
+ "Small paper order: it goes by letter mail, with no tracking.": "Đơn giấy nhỏ: gửi dạng thư, không có mã theo dõi.",
+ "Small orders ship for $1.50": "Đơn nhỏ: phí gửi $1.50",
+ "<strong>$1.50</strong> for a small order of only cards, bookmarks or stickers (up to 3 cards, 6 bookmarks or 30 small stickers). It goes by letter mail, with no tracking, and usually takes 3 to 7 business days.": "<strong>$1.50</strong> cho đơn nhỏ chỉ gồm thiệp, kẹp sách hoặc sticker (tối đa 3 thiệp, 6 kẹp sách hoặc 30 sticker nhỏ). Đơn được gửi dạng thư, không có mã theo dõi, thường mất 3 đến 7 ngày làm việc.",
+ "Made by hand in 1–2 business days, then 3–7 days in the mail.": "Làm thủ công trong 1–2 ngày làm việc, rồi 3–7 ngày gửi thư.",
+ "It’s in the mail. Letter mail usually takes 3 to 7 business days and has no tracking.": "Đơn đã được gửi qua bưu điện. Thư thường mất 3 đến 7 ngày làm việc và không có mã theo dõi.",
+ "We’re making it by hand. We email you when it’s in the mail. Letter mail has no tracking.": "Chúng tôi đang làm thủ công. Chúng tôi sẽ gửi email khi đơn được gửi đi. Thư không có mã theo dõi.",
+ "Shipping $1.50–$5.49 · free on US orders over $35": "Phí giao hàng $1.50–$5.49 · miễn phí ở Mỹ cho đơn trên $35"
 }

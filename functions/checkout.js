@@ -119,9 +119,9 @@ function sessionParams({ orderId, priced, email, tax = false, lang = "en", marke
       shipping_rate_data: {
         type: "fixed_amount", fixed_amount: { amount: ship, currency: "usd" },
         // in Christmas season, while an order still makes it by Dec 24 (assets/delivery.js), the line says so (3 Dec 2026)
-        display_name: xmas ? (pt ? (ship ? "Frete padrão · chega antes do Natal" : "Frete grátis · chega antes do Natal") : inLang(lang, ship ? "Standard shipping · arrives before Christmas" : "Free shipping · arrives before Christmas"))
+        display_name: priced.totals.letter ? (pt ? "Correio comum (carta), sem rastreio" : inLang(lang, "Letter mail, no tracking")) : xmas ? (pt ? (ship ? "Frete padrão · chega antes do Natal" : "Frete grátis · chega antes do Natal") : inLang(lang, ship ? "Standard shipping · arrives before Christmas" : "Free shipping · arrives before Christmas"))
           : pt ? (ship ? "Frete padrão" : "Frete grátis") : inLang(lang, ship ? "Standard shipping" : "Free shipping"),
-        delivery_estimate: { minimum: { unit: "business_day", value: Delivery.MAKE[0] + Delivery.SHIP[0] }, maximum: { unit: "business_day", value: Delivery.MAKE[1] + 1 + Delivery.SHIP[1] } },
+        delivery_estimate: { minimum: { unit: "business_day", value: Delivery.MAKE[0] + Delivery.SHIP[0] }, maximum: { unit: "business_day", value: Delivery.MAKE[1] + 1 + Delivery.SHIP[1] + (priced.totals.letter ? 2 : 0) } },
         ...(tax ? { tax_behavior: "exclusive", tax_code: TAX_SHIPPING } : {}),
       },
     }],

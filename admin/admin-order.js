@@ -555,6 +555,19 @@
       (lines.length ? '<button class="btn btn-ghost btn-sm" type="button" data-act="copy" data-copy="' + esc(lines.join('\n')) + '">' + icon('copy') + 'Copy address</button>' : '') +
       '<a class="btn btn-ghost btn-sm" href="https://ship.pirateship.com/ship" target="_blank" rel="noopener">' + icon('external') + 'Open Pirate Ship</a></div></div>';
   }
+  /* small paper orders (cards, bookmarks, stickers) go as a letter, no tracking: the postage is bought with the same
+     "Buy label" button (functions/labels.js letterQuote). With a stamp of your own, mark it here (30 Dec 2026). */
+  function isLetter(o) { return !!(o.pricing && o.pricing.letter); }
+  function letterBox(o) {
+    if (!isLetter(o)) return '';
+    return '<p class="callout calm small">' + icon('info') + '<span><b>' + T('This one goes as a letter.', 'Este vai como carta.') + '</b> ' + T('Buy the postage below and print it like the other labels. It has the address already.', 'Compre o selo abaixo e imprima como as outras etiquetas. Já sai com o endereço.') + '</span></p>' +
+      '<details class="panel"><summary>' + T('Used a stamp of your own?', 'Usou um selo seu?') + '</summary><div class="row between wrap" style="gap:8px"><span class="small muted">' + T('No label: just mark it as mailed.', 'Sem etiqueta: é só marcar que foi para o correio.') + '</span>' +
+      '<button class="btn btn-ghost btn-sm" type="button" data-act="letterSent">' + icon('truck') + T('It is in the mail', 'Já coloquei no correio') + '</button></div></details>';
+  }
+  ACT.letterSent = function (el) {
+    var o = current; if (!o) return;
+    run(el, 'adminShip', { orderId: o.id, carrier: 'usps', tracking: '', labelCost: 1.11 }, T('Marked as mailed. The customer got the email.', 'Marcado como enviado. O cliente recebeu o e-mail.')).catch(function () {});
+  };
   /* USPS label bought right here (functions/labels.js, Shippo): price first, then buy; tracking, charge and email follow */
   function labelBox(o) {
     var L = (o.fulfillment || {}).label;
@@ -665,13 +678,13 @@
       return '<section class="card tint"><div class="card-head"><div><h2>Make &amp; ship</h2><p class="sub">Paid ' + esc(h.ago(R.orderDate(o))) + ' · ' + h.plural(R.magnetsOf(o), 'magnet') + '</p></div>' +
         '<button class="btn btn-sm" data-act="startProd">Start production</button></div>' + holdBox(o) +
         (o.source === 'tiktok' ? tiktokBox(o) + '</section>' : o.source === 'amazon' ? labelBox(o) + amazonBox(o) + '</section>' :
-        labelBox(o) + '<details class="panel" open><summary>Bought the label somewhere else? Type the tracking</summary><div>' + pirateBox(o) + shipForm(o) + '</div></details></section>');
+        letterBox(o) + labelBox(o) + '<details class="panel" open><summary>Bought the label somewhere else? Type the tracking</summary><div>' + pirateBox(o) + shipForm(o) + '</div></details></section>');
     }
     if (st === 'in_production') {
       var since = (o.timeline || []).filter(function (t) { return t.status === 'in_production'; }).pop();
       if (o.source === 'tiktok') return '<section class="card tint">' + head('Ship it', 'In production' + (since ? ' since ' + esc(h.fmtDate(since.at)) : '') + '. Close the parcel, then get the TikTok label.') + tiktokBox(o) + '</section>';
       if (o.source === 'amazon') return '<section class="card tint">' + head('Ship it', 'In production' + (since ? ' since ' + esc(h.fmtDate(since.at)) : '') + '. Close the parcel, then buy the label.') + labelBox(o) + amazonBox(o) + '</section>';
-      return '<section class="card tint">' + head('Ship it', 'In production' + (since ? ' since ' + esc(h.fmtDate(since.at)) : '') + '. Close the parcel, then buy the label.') + holdBox(o) + labelBox(o) +
+      return '<section class="card tint">' + head('Ship it', 'In production' + (since ? ' since ' + esc(h.fmtDate(since.at)) : '') + '. Close the parcel, then buy the label.') + holdBox(o) + letterBox(o) + labelBox(o) +
         '<details class="panel" open><summary>Bought the label somewhere else? Type the tracking</summary><div>' + pirateBox(o) + shipForm(o) + '</div></details></section>';
     }
     if (st === 'shipped') {
@@ -1391,11 +1404,11 @@
       };
       box.innerHTML = '<div class="labelq">' +
         (q.test ? '<p class="callout calm small">' + icon('info') + '<span>Test key: this makes a sample label, the order stays as it is.</span></p>' : '') +
-        '<div><p class="small"><b>Package</b></p><div class="row wrap" style="gap:8px">' + pkgBtn('envelope', 'Kraft envelope') + pkgBtn('box', 'Box in a bubble mailer') + '</div></div>' +
+        '<div><p class="small"><b>Package</b></p><div class="row wrap" style="gap:8px">' + (isLetter(o) ? pkgBtn('letter', T('Letter', 'Carta')) : '') + pkgBtn('envelope', 'Kraft envelope') + pkgBtn('box', 'Box in a bubble mailer') + '</div></div>' +
         '<div class="row wrap" style="align-items:flex-end;gap:10px"><label class="field" style="flex:1;min-width:140px"><span>What the scale shows <span class="hint">(ounces, exactly)</span></span>' +
         '<input class="input" id="label-oz" type="number" inputmode="decimal" min="0.1" step="0.1" placeholder="' + esc(String(q.suggestedOz)) + '" value="' + (q.scaleOz != null ? esc(String(q.scaleOz)) : '') + '"></label>' +
         '<button class="btn btn-ghost btn-sm" type="button" data-act="labelQuote">New price</button></div>' +
-        '<p class="small">' + (q.scaleOz != null ? '<span>Scale: ' + esc(String(q.scaleOz)) + ' oz.</span> ' : '<span>Not weighed yet: the app’s guess for ' + h.plural(n, 'magnet') + ' with the extras is ' + esc(String(q.suggestedOz)) + ' oz.</span> ') +
+        '<p class="small">' + (q.scaleOz != null ? '<span>Scale: ' + esc(String(q.scaleOz)) + ' oz.</span> ' : q.letter ? T('No need to weigh: the estimate is ', 'Não precisa pesar: a estimativa é ') + esc(String(q.suggestedOz)) + ' oz' + (q.stiff ? T(', and a laminated bookmark pays the stiff-letter price', ', e marca-página plastificado paga o preço de carta dura') : '') + '. ' : '<span>Not weighed yet: the app’s guess for ' + h.plural(n, 'magnet') + ' with the extras is ' + esc(String(q.suggestedOz)) + ' oz.</span> ') +
           '<b>The label goes out at ' + esc(String(q.oz)) + ' oz</b>, <span>the most it can say for this same price, with room for the label and the tape. Never underpaid.</span></p>' +
         '<div class="row between wrap gap-top"><div><b class="big">' + money(r.amount) + '</b> <span class="small muted">' + esc(r.service) + (r.days ? ' · <span>about ' + h.plural(r.days, 'day') + '</span>' : '') + '</span></div>' +
         '<button class="btn btn-honey" type="button" data-act="labelBuy" data-rate="' + esc(r.rateId) + '" data-amount="' + esc(String(r.amount)) + '" data-oz="' + esc(String(q.oz)) + '" data-pkg="' + esc(q.pkg || '') + '">' + icon('truck') + 'Buy and ship · ' + money(r.amount) + '</button></div>' +
@@ -1419,6 +1432,7 @@
         h.updateBadges();
         if (res.amazon) h.toast('Amazon label bought and marked shipped. Print the label.');
         else if (res.test) h.toast('Test label made. Open it from the order.');
+        else if (res.letter && res.shipped) h.toast(T('Postage bought and marked as mailed. Print the label.', 'Selo comprado e pedido marcado como enviado. Imprima a etiqueta.'));
         else if (res.shipped) h.toast(held(o) ? 'Label bought, card charged and marked shipped. Print the label.' : 'Label bought and marked shipped. Print the label.');
         else h.toast('Label bought, but marking it shipped failed: ' + (res.shipError || '') + ' Use the tracking form with ' + res.label.tracking + '.', true);
         rerender();

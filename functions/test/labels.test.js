@@ -215,3 +215,45 @@ test("top and bottom are swapped on the page, so the label lands on the sticker 
   assert.equal(labels.halfTop("bottom"), 54);          // the first half of the page = the bottom sticker as it comes out
   assert.equal(labels.halfTop("top"), 396 + 54);
 });
+
+/* letters: small paper orders, postage from EasyPost (30 Dec 2026) */
+function setupLetter({ items, key = "EZAK_x", letter = true } = {}) {
+  const s = setup(), calls = [], base = globalThis.fetch;
+  process.env.EASYPOST_API_KEY = key;
+  globalThis.fetch = async (url, init = {}) => {
+    const u = new URL(url);
+    if (u.host !== "api.easypost.com") return base(url, init);
+    const body = JSON.parse(init.body); calls.push({ path: u.pathname, body, auth: init.headers.Authorization });
+    if (/\/buy$/.test(u.pathname)) return { ok: true, status: 200, json: async () => ({ id: "shp_a1", tracking_code: "00310", selected_rate: { rate: "1.07" }, postage_label: { label_url: "https://easypost-files.s3.amazonaws.com/l.png" } }) };
+    return { ok: true, status: 200, json: async () => ({ id: "shp_a1", rates: [{ id: "rate_ga", carrier: "USPS", service: "GroundAdvantage", rate: "5.10" }, { id: "rate_f", carrier: "USPS", service: "First", rate: "1.07", currency: "USD" }] }) };
+  };
+  s.db.docs.set("orders/p1", { status: "in_production", email: "ana@example.com", number: 1002, items: items || [{ kind: "paper", type: "card", id: "card/cozy-cat", title: "Cozy cat", qty: 1, unit: 4.99 }],
+    shipping: { name: "Ana Souza", address: { line1: "1 Palm Ave", city: "Orlando", state: "FL", postal_code: "32801", country: "US" } },
+    pricing: { subtotal: 4.99, shipping: letter ? 1.5 : 5.49, total: 6.49, ...(letter ? { letter: true } : {}) }, timeline: [] });
+  return { ...s, calls };
+}
+
+test("a letter order: the postage is bought with no weighing, the order turns shipped without a tracking number", async () => {
+  const { db, labels, calls, shippo } = setupLetter();
+  const q = await labels.adminLabelQuote({ orderId: "p1" }, ADMIN);
+  assert.deepEqual([q.pkg, q.letter, q.oz, q.suggestedOz, q.stiff, q.rate.amount], ["letter", true, 2, 1.4, false, 1.07]);
+  assert.equal(calls[0].body.shipment.parcel.predefined_package, "Letter"); assert.equal(calls[0].body.shipment.to_address.zip, "32801");
+  assert.equal(shippo.length, 0);
+  const r = await labels.adminBuyLabel({ orderId: "p1", rateId: q.rate.rateId, oz: q.oz, amount: q.rate.amount }, ADMIN);
+  assert.equal(r.shipped, true); assert.equal(r.letter, true);
+  const o = db.docs.get("orders/p1");
+  assert.deepEqual([o.status, o.fulfillment.tracking, o.fulfillment.labelCost, o.fulfillment.label.by], ["shipped", "", 1.07, "easypost"]);
+  await assert.rejects(labels.adminBuyLabel({ orderId: "p1", rateId: q.rate.rateId }, ADMIN), (e) => ["already-exists", "failed-precondition"].includes(e.code));
+});
+
+test("letters: a stiff bookmark pays the surcharge, too heavy is refused, a package can still be picked, no key says so", async () => {
+  let s = setupLetter({ items: [{ kind: "paper", type: "bookmark", id: "bookmark/bloom", title: "Bloom", qty: 2, unit: 4.99 }] });
+  const q = await s.labels.adminLabelQuote({ orderId: "p1" }, ADMIN);
+  assert.equal(q.stiff, true); assert.equal(q.oz, 1); assert.equal(s.calls[0].body.shipment.options.machinable, false);
+  await assert.rejects(s.labels.adminLabelQuote({ orderId: "p1", oz: 4 }, ADMIN), (e) => /too heavy/.test(e.message));
+  assert.equal((await s.labels.adminLabelQuote({ orderId: "p1", pkg: "envelope" }, ADMIN)).pkg, "envelope");
+  s = setupLetter({ key: "" });
+  await assert.rejects(s.labels.adminLabelQuote({ orderId: "p1" }, ADMIN), (e) => /EasyPost key/.test(e.message));
+  s = setupLetter({ letter: false });
+  assert.equal((await s.labels.adminLabelQuote({ orderId: "p1", pkg: "letter" }, ADMIN)).pkg, "envelope");
+});

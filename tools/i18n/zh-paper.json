@@ -116,7 +116,7 @@
  "For birthdays, thank-yous and just because. A few words inside, room for yours, and a white envelope.": "生日、感谢，或只是想起你。内页有几句话，也留了位置给你写，配白色信封。",
  "Room to write inside": "内页可书写",
  "Greeting cards with room for your words": "可写下心意的贺卡",
- "5 × 7 in, a few words and room to write inside, white envelope included. $5.99 each, 5 for $20.": "13 × 18 厘米，内页有几句话和书写空间，配白色信封。每张 $5.99，5张 $20。",
+ "5 × 7 in, a few words and room to write inside, white envelope included. $4.99 each, 3 for $12.": "13 × 18 厘米，内页有几句话和书写空间，配白色信封。每张 $4.99，3张 $12。",
  "See the inside": "看内页",
  "Faith gifts: magnets, stickers, cards and bookmarks": "信仰礼物：冰箱贴、贴纸、贺卡和书签",
  "The every occasion set, 5 cards": "万用贺卡套装，5张",
@@ -390,7 +390,7 @@
  "Shop faith": "选购信仰系列",
  "Shop funny cards": "选购搞笑贺卡",
  "Saints, blessings and holy days from ten traditions: magnets, bookmarks, cards and stickers.": "来自十种传统的圣人、祝福与圣日：冰箱贴、书签、贺卡和贴纸。",
- "For the friend who laughs at everything. $5.99 each, 5 for $20.": "送给爱笑的朋友。每张 $5.99，5 张 $20。",
+ "For the friend who laughs at everything. $4.99 each, 3 for $12.": "送给爱笑的朋友。每张 $4.99，3 张 $12。",
  "Pick the ones you love, all different or all the same. The price drops by itself in your cart.": "随意挑选喜欢的，可以各不相同，也可以全都一样。购物车里价格会自动降低。",
  "See cart": "查看购物车",
  "Blessings, saints, sacred words and holy days from ten traditions, as magnets, bookmarks, cards and stickers.": "来自十种传统的祝福、圣人、圣言与圣日，制成冰箱贴、书签、贺卡和贴纸。",
@@ -503,5 +503,12 @@
  "Sympathy": "慰问",
  "Pet lovers": "爱宠人士",
  "Christmas and New Year": "圣诞与新年",
- "Other holidays": "其他节日"
+ "Other holidays": "其他节日",
+ "Small paper order: it goes by letter mail, with no tracking.": "小额纸品订单：以平信寄出，无物流跟踪。",
+ "Small orders ship for $1.50": "小额订单运费 $1.50",
+ "<strong>$1.50</strong> for a small order of only cards, bookmarks or stickers (up to 3 cards, 6 bookmarks or 30 small stickers). It goes by letter mail, with no tracking, and usually takes 3 to 7 business days.": "仅含贺卡、书签或贴纸的小额订单运费 <strong>$1.50</strong>（最多 3 张贺卡、6 张书签或 30 张小贴纸）。以平信寄出，无物流跟踪，通常需要 3 到 7 个工作日。",
+ "Made by hand in 1–2 business days, then 3–7 days in the mail.": "1–2 个工作日手工制作，之后邮寄 3–7 天。",
+ "It’s in the mail. Letter mail usually takes 3 to 7 business days and has no tracking.": "已经寄出。平信通常需要 3 到 7 个工作日，无物流跟踪。",
+ "We’re making it by hand. We email you when it’s in the mail. Letter mail has no tracking.": "我们正在手工制作，寄出时会给你发邮件。平信无物流跟踪。",
+ "Shipping $1.50–$5.49 · free on US orders over $35": "运费 $1.50–$5.49 · 美国境内订单满 $35 免运费"
 }

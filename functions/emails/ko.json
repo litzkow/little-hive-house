@@ -523,5 +523,12 @@
  "20 personalized stickers": "나만의 스티커 20장",
  "6 personalized large stickers": "나만의 큰 스티커 6장",
  "12 personalized large stickers": "나만의 큰 스티커 12장",
- "20 personalized large stickers": "나만의 큰 스티커 20장"
+ "20 personalized large stickers": "나만의 큰 스티커 20장",
+ "Letter mail, no tracking": "일반 우편, 배송 조회 없음",
+ "We mail it to you": "우편으로 보내 드려요",
+ "We email you when it's in the mail. It goes by letter mail, so there is no tracking number.": "우편으로 보내면 이메일로 알려 드려요. 일반 우편이라 배송 조회 번호가 없어요.",
+ "Your order is in the mail!": "주문하신 상품을 우편으로 보냈어요!",
+ "Letter mail usually takes 3 to 7 business days.": "일반 우편은 보통 영업일 3~7일 걸려요.",
+ "We packed it by hand.": "손으로 정성껏 포장했어요.",
+ "This kind of mail has no tracking number. If it isn't there in 2 weeks, just reply and we'll make it right.": "이 우편은 배송 조회 번호가 없어요. 2주 안에 도착하지 않으면 답장해 주세요. 해결해 드릴게요."
 }

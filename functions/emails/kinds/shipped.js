@@ -15,6 +15,7 @@ module.exports = function shipped(data, { L }) {
   // charge on ship: the card was charged just now, so this email is also the receipt (items, shipping, tax, total)
   const charged = !!(order.payment && order.payment.state === "captured");
   const ad = O.address(order.shipping);
+  const letter = !!(order.pricing && order.pricing.letter) && !tracking;   // stamps, no tracking (pricing.js)
   const country = String((order.shipping && order.shipping.address && order.shipping.address.country) || "US").toUpperCase();
   const eta = F.arrival(f.shippedAt || new Date(), { shipped: true, country });
 
@@ -26,24 +27,25 @@ module.exports = function shipped(data, { L }) {
     `Carrier: ${carrier}\nTracking number: ${tracking || "coming soon"}`, "honey", { pad: "20px 22px" });
 
   return {
-    subject: `Your magnets are on the way!${num ? ` (${num})` : ""}`,
-    preheader: `${carrier}${tracking ? ` tracking ${tracking}` : ""}. Follow your package all the way to your door.`,
+    subject: letter ? "Your order is in the mail!" : `Your magnets are on the way!${num ? ` (${num})` : ""}`,
+    preheader: letter ? "Letter mail usually takes 3 to 7 business days." : `${carrier}${tracking ? ` tracking ${tracking}` : ""}. Follow your package all the way to your door.`,
     blocks: [
       Lay.hero({
         eyebrow: num ? `Order ${num}` : "Shipped",
-        title: "They're on their way!",
-        lead: [first ? `Good news, ${first}! ` : "Good news! ", "Your magnets are packed snug and headed your way. ",
+        title: letter ? "Your order is in the mail!" : "They're on their way!",
+        lead: letter ? ["We packed it by hand. ", "Letter mail usually takes 3 to 7 business days."] : [first ? `Good news, ${first}! ` : "Good news! ", "Your magnets are packed snug and headed your way. ",
           eta ? (country === "CA" ? ["Canadian packages usually take 1 to 3 weeks, so expect it about ", { b: eta }, "."] : ["USPS usually delivers in 2 to 5 business days, so expect it about ", { b: eta }, "."]) : "The tracking page shows the expected delivery date."].flat(),
       }),
       Lay.progress(2),
-      trackBox,
-      Lay.buttons([{ href: url, label: "Track your package", variant: "honey" }], { full: true, pad: "0 0 28px" }),
+      letter ? null : trackBox,
+      letter ? null : Lay.buttons([{ href: url, label: "Track your package", variant: "honey" }], { full: true, pad: "0 0 28px" }),
       Lay.h2(charged ? "Your receipt" : "In the box"),
       O.itemList(order, L, { prices: charged }),
       charged ? O.totals(order) : null,
       charged ? Lay.p([`Charged to your card today, when your order shipped${num ? ` (order ${num})` : ""}. Keep this email as your receipt.`], { muted: true, small: true }) : null,
       ad.lines.length ? Lay.columns([{ label: "Shipping to", html: Lay.bodyText(ad.html, { size: 15, lh: 23 }), text: ad.text }]) : null,
       f.autoUpdates ? Lay.p(["We'll email you again when it's out for delivery, and when it arrives. No need to keep checking!"], { small: true }) : null,
+      letter ? Lay.p(["This kind of mail has no tracking number. If it isn't there in 2 weeks, just reply and we'll make it right."], { muted: true, small: true }) :
       Lay.p(["Tracking can take a day to wake up after we drop the package off. If anything looks stuck, just reply and we'll chase it for you."], { muted: true, small: true }),
     ],
     reason: "You're getting this email because you placed an order at littlehivehouse.com.",

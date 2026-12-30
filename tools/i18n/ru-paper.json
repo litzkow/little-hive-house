@@ -116,7 +116,7 @@
  "For birthdays, thank-yous and just because. A few words inside, room for yours, and a white envelope.": "На день рождения, в благодарность и просто так. Внутри несколько слов, место для ваших и белый конверт.",
  "Room to write inside": "Внутри есть место для слов",
  "Greeting cards with room for your words": "Открытки с местом для ваших слов",
- "5 × 7 in, a few words and room to write inside, white envelope included. $5.99 each, 5 for $20.": "13 × 18 см, внутри несколько слов и место для ваших, белый конверт в комплекте. $5.99 за штуку, 5 за $20.",
+ "5 × 7 in, a few words and room to write inside, white envelope included. $4.99 each, 3 for $12.": "13 × 18 см, внутри несколько слов и место для ваших, белый конверт в комплекте. $4.99 за штуку, 3 за $12.",
  "See the inside": "Посмотреть внутри",
  "Faith gifts: magnets, stickers, cards and bookmarks": "Подарки о вере: магниты, наклейки, открытки и закладки",
  "The every occasion set, 5 cards": "Набор на все случаи, 5 открыток",
@@ -390,7 +390,7 @@
  "Shop faith": "Смотреть",
  "Shop funny cards": "Смотреть смешные",
  "Saints, blessings and holy days from ten traditions: magnets, bookmarks, cards and stickers.": "Святые, благословения и праздники десяти традиций: магниты, закладки, открытки и наклейки.",
- "For the friend who laughs at everything. $5.99 each, 5 for $20.": "Для друга, который смеётся над всем. $5.99 за шт., 5 за $20.",
+ "For the friend who laughs at everything. $4.99 each, 3 for $12.": "Для друга, который смеётся над всем. $4.99 за шт., 3 за $12.",
  "Pick the ones you love, all different or all the same. The price drops by itself in your cart.": "Выбирайте любые, разные или одинаковые. Цена снизится в корзине сама.",
  "See cart": "В корзину",
  "Blessings, saints, sacred words and holy days from ten traditions, as magnets, bookmarks, cards and stickers.": "Благословения, святые, священные слова и праздники десяти традиций: магниты, закладки, открытки и наклейки.",
@@ -503,5 +503,12 @@
  "Sympathy": "Соболезнования",
  "Pet lovers": "Любителям животных",
  "Christmas and New Year": "Рождество и Новый год",
- "Other holidays": "Другие праздники"
+ "Other holidays": "Другие праздники",
+ "Small paper order: it goes by letter mail, with no tracking.": "Небольшой бумажный заказ: отправим письмом, без отслеживания.",
+ "Small orders ship for $1.50": "Небольшие заказы: доставка $1.50",
+ "<strong>$1.50</strong> for a small order of only cards, bookmarks or stickers (up to 3 cards, 6 bookmarks or 30 small stickers). It goes by letter mail, with no tracking, and usually takes 3 to 7 business days.": "<strong>$1.50</strong> за небольшой заказ только из открыток, закладок или стикеров (до 3 открыток, 6 закладок или 30 маленьких стикеров). Отправляем письмом, без отслеживания, обычно 3–7 рабочих дней.",
+ "Made by hand in 1–2 business days, then 3–7 days in the mail.": "Делаем вручную 1–2 рабочих дня, затем 3–7 дней по почте.",
+ "It’s in the mail. Letter mail usually takes 3 to 7 business days and has no tracking.": "Заказ уже на почте. Письмо обычно идёт 3–7 рабочих дней и не отслеживается.",
+ "We’re making it by hand. We email you when it’s in the mail. Letter mail has no tracking.": "Делаем вручную. Напишем вам, когда отправим. Письмо не отслеживается.",
+ "Shipping $1.50–$5.49 · free on US orders over $35": "Доставка $1.50–$5.49 · бесплатно по США от $35"
 }

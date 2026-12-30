@@ -70,7 +70,7 @@ PAGES = {
                  lede="For birthdays, thank-yous and just because. A few words inside, room for yours, and a white envelope.",
                  facts=("5 × 7 inches folded", "Room to write inside", "White envelope included"), hero=("cozy-cat", "birthday-night", "communion-chalice"),
                  title="Greeting cards with room for your words",
-                 desc="5 x 7 inch greeting cards for birthdays, thank-yous, love and holidays, with a few words and room to write inside, and a white envelope. $5.99 each, 5 for $20, 10 for $36."),
+                 desc="5 x 7 inch greeting cards for birthdays, thank-yous, love and holidays, with a few words and room to write inside, and a white envelope. $4.99 each, 3 for $12, 10 for $36."),
 }
 
 
@@ -249,7 +249,7 @@ def page(kind, designs, printable):
       <h1>{P["h1"]}</h1>
       <p class="lede">{P["lede"]}</p>
       <p class="paper-price">{"<span>Packs:</span>" if t.get("packs") else f'<strong>{money(t["price"])}</strong> <span>each</span>'} {deals(t)}</p>{steps_block(t)}
-      <p class="paper-facts">{"".join(f"<span>{x}</span>" for x in P["facts"])}</p>
+      <p class="paper-facts">{"".join(f"<span>{x}</span>" for x in (*P["facts"], "Small orders ship for $1.50"))}</p>
       <p class="paper-own"><a class="btn btn-ghost" href="make.html?type={kind}">{P["own"]}</a></p>
       {B.mlang_picker(P["what"]).replace('<option value="all">All</option>', "")}
     </div>
@@ -484,9 +484,9 @@ def doors(b, pg):
     ds = [("designs", "shop.html", mags, "Magnets", "Places, seasons, pets, great paintings and kind words. $5 each, 3 for $12.", "Shop magnets"),
           ("bookmarks", "bookmarks.html", fan(["bookmark/one-more-chapter", "bookmark/bloom", "bookmark/new-york", "bookmark/this-too-shall-pass"]), "Bookmarks", "Laminated, printed on both sides, with room for the books you loved. $4.99 each, 3 for $12.", "Shop bookmarks"),
           ("stickers", "stickers.html", fan(["sticker/furry-friends/walk-time-painted", "sticker/world/santorini-poster", "sticker/night-sky/to-the-moon-and-back"]), "Stickers", "Pick each one from all our designs: packs of 6, 12 or 20, from $12.", "Shop stickers"),
-          ("cards", "cards.html", fan(["card/cozy-cat", "card/birthday-marigold"]), "Cards", "5 × 7 in, a few words and room to write inside, white envelope included. $5.99 each, 5 for $20.", "Shop cards"),
+          ("cards", "cards.html", fan(["card/cozy-cat", "card/birthday-marigold"]), "Cards", "5 × 7 in, a few words and room to write inside, white envelope included. $4.99 each, 3 for $12.", "Shop cards"),
           ("faith", "faith.html", fan(["bookmark/saint-francis", "card/hanukkah-menorah", "bookmark/faith-hope-love"]), "Faith", "Blessings, sacred words and holy days from ten traditions: magnets, bookmarks, cards and stickers.", "Shop faith"),
-          ("funny", "cards.html?theme=funny", fan(["card/funny-cake-crash", "card/funny-proud-llama"]), "Funny cards", "For the friend who laughs at everything. $5.99 each, 5 for $20.", "Shop funny cards"),
+          ("funny", "cards.html?theme=funny", fan(["card/funny-cake-crash", "card/funny-proud-llama"]), "Funny cards", "For the friend who laughs at everything. $4.99 each, 3 for $12.", "Shop funny cards"),
           ("photos", "photo-magnets.html", photos, "Your photos", "Magnets from your pictures: upload, move and zoom each photo. Any number from 1 to 100, from $4.", "Make photo magnets"),
           ("personalize", "personalize.html", own, "Personalize", "Magnets, bookmarks, stickers and cards with your name, your words or your photo.", "Make yours")]
     lis = "\n".join(f"""        <li><a class="col-card door door-{k}" href="{pg.p}{href}">

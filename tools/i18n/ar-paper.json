@@ -116,7 +116,7 @@
  "For birthdays, thank-yous and just because. A few words inside, room for yours, and a white envelope.": "لأعياد الميلاد والشكر وبلا سبب. بضع كلمات في الداخل، ومساحة لكلماتك، وظرف أبيض.",
  "Room to write inside": "مساحة للكتابة في الداخل",
  "Greeting cards with room for your words": "بطاقات فيها مساحة لكلماتك",
- "5 × 7 in, a few words and room to write inside, white envelope included. $5.99 each, 5 for $20.": "13 × 18 سم، بضع كلمات ومساحة للكتابة في الداخل، مع ظرف أبيض. 5.99$ للواحدة، 5 مقابل 20$.",
+ "5 × 7 in, a few words and room to write inside, white envelope included. $4.99 each, 3 for $12.": "13 × 18 سم، بضع كلمات ومساحة للكتابة في الداخل، مع ظرف أبيض. 4.99$ للواحدة، 3 مقابل 12$.",
  "See the inside": "شاهد الداخل",
  "Faith gifts: magnets, stickers, cards and bookmarks": "هدايا إيمانية: مغناطيس وملصقات وبطاقات وفواصل",
  "The every occasion set, 5 cards": "طقم لكل مناسبة، 5 بطاقات",
@@ -390,7 +390,7 @@
  "Shop faith": "تسوّق الإيمان",
  "Shop funny cards": "تسوّق البطاقات المضحكة",
  "Saints, blessings and holy days from ten traditions: magnets, bookmarks, cards and stickers.": "قديسون وبركات وأيام مقدسة من عشرة تقاليد: مغناطيس وفواصل كتب وبطاقات وملصقات.",
- "For the friend who laughs at everything. $5.99 each, 5 for $20.": "للصديق الذي يضحك على كل شيء. $5.99 للقطعة، 5 مقابل $20.",
+ "For the friend who laughs at everything. $4.99 each, 3 for $12.": "للصديق الذي يضحك على كل شيء. $4.99 للقطعة، 3 مقابل $12.",
  "Pick the ones you love, all different or all the same. The price drops by itself in your cart.": "اختر ما تحب، مختلفة كلها أو متشابهة. ينخفض السعر تلقائيًا في السلة.",
  "See cart": "عرض السلة",
  "Blessings, saints, sacred words and holy days from ten traditions, as magnets, bookmarks, cards and stickers.": "بركات وقديسون وكلمات مقدسة وأيام مقدسة من عشرة تقاليد، على مغناطيس وفواصل كتب وبطاقات وملصقات.",
@@ -503,5 +503,12 @@
  "Sympathy": "تعازٍ",
  "Pet lovers": "محبو الحيوانات الأليفة",
  "Christmas and New Year": "عيد الميلاد والسنة الجديدة",
- "Other holidays": "أعياد أخرى"
+ "Other holidays": "أعياد أخرى",
+ "Small paper order: it goes by letter mail, with no tracking.": "طلب ورقي صغير: يُرسل كرسالة بريدية، بدون تتبّع.",
+ "Small orders ship for $1.50": "الطلبات الصغيرة: الشحن $1.50",
+ "<strong>$1.50</strong> for a small order of only cards, bookmarks or stickers (up to 3 cards, 6 bookmarks or 30 small stickers). It goes by letter mail, with no tracking, and usually takes 3 to 7 business days.": "<strong>$1.50</strong> للطلب الصغير من البطاقات أو فواصل الكتب أو الملصقات فقط (حتى 3 بطاقات أو 6 فواصل أو 30 ملصقًا صغيرًا). يُرسل كرسالة بريدية، بدون تتبّع، ويستغرق عادةً من 3 إلى 7 أيام عمل.",
+ "Made by hand in 1–2 business days, then 3–7 days in the mail.": "يُصنع يدويًا خلال 1–2 يوم عمل، ثم 3–7 أيام في البريد.",
+ "It’s in the mail. Letter mail usually takes 3 to 7 business days and has no tracking.": "طلبك في البريد. تستغرق الرسالة عادةً من 3 إلى 7 أيام عمل ولا يمكن تتبّعها.",
+ "We’re making it by hand. We email you when it’s in the mail. Letter mail has no tracking.": "نصنعه يدويًا. سنراسلك عندما يصبح في البريد. الرسائل البريدية بلا تتبّع.",
+ "Shipping $1.50–$5.49 · free on US orders over $35": "الشحن $1.50–$5.49 · مجاني داخل أمريكا للطلبات فوق $35"
 }

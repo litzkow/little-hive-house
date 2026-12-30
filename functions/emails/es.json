@@ -523,5 +523,12 @@
  "20 personalized stickers": "20 stickers personalizados",
  "6 personalized large stickers": "6 stickers grandes personalizados",
  "12 personalized large stickers": "12 stickers grandes personalizados",
- "20 personalized large stickers": "20 stickers grandes personalizados"
+ "20 personalized large stickers": "20 stickers grandes personalizados",
+ "Letter mail, no tracking": "Correo tipo carta, sin seguimiento",
+ "We mail it to you": "Te lo enviamos por correo",
+ "We email you when it's in the mail. It goes by letter mail, so there is no tracking number.": "Te escribimos cuando esté en el correo. Va como carta, así que no tiene número de seguimiento.",
+ "Your order is in the mail!": "¡Tu pedido ya está en el correo!",
+ "Letter mail usually takes 3 to 7 business days.": "La carta suele tardar de 3 a 7 días hábiles.",
+ "We packed it by hand.": "Lo empacamos a mano.",
+ "This kind of mail has no tracking number. If it isn't there in 2 weeks, just reply and we'll make it right.": "Este tipo de correo no tiene seguimiento. Si no llega en 2 semanas, responde este correo y lo solucionamos."
 }

@@ -116,7 +116,7 @@
  "For birthdays, thank-yous and just because. A few words inside, room for yours, and a white envelope.": "Para sa kaarawan, pasasalamat at kahit walang dahilan. May ilang salita sa loob, may espasyo para sa iyo, at puting sobre.",
  "Room to write inside": "May espasyong pagsulatan sa loob",
  "Greeting cards with room for your words": "Mga card na may espasyo para sa salita mo",
- "5 × 7 in, a few words and room to write inside, white envelope included. $5.99 each, 5 for $20.": "5 × 7 in, may ilang salita at espasyong pagsulatan sa loob, kasama ang puting sobre. $5.99 bawat isa, 5 sa $20.",
+ "5 × 7 in, a few words and room to write inside, white envelope included. $4.99 each, 3 for $12.": "5 × 7 in, may ilang salita at espasyong pagsulatan sa loob, kasama ang puting sobre. $4.99 bawat isa, 3 sa $12.",
  "See the inside": "Tingnan ang loob",
  "Faith gifts: magnets, stickers, cards and bookmarks": "Regalong pananampalataya: magnet, sticker, card at bookmark",
  "The every occasion set, 5 cards": "Set para sa bawat okasyon, 5 card",
@@ -390,7 +390,7 @@
  "Shop faith": "Tingnan ang pananampalataya",
  "Shop funny cards": "Tingnan ang nakakatawa",
  "Saints, blessings and holy days from ten traditions: magnets, bookmarks, cards and stickers.": "Mga santo, pagpapala at banal na araw mula sa sampung tradisyon: magnet, bookmark, card at sticker.",
- "For the friend who laughs at everything. $5.99 each, 5 for $20.": "Para sa kaibigang tumatawa sa lahat. $5.99 bawat isa, 5 sa $20.",
+ "For the friend who laughs at everything. $4.99 each, 3 for $12.": "Para sa kaibigang tumatawa sa lahat. $4.99 bawat isa, 3 sa $12.",
  "Pick the ones you love, all different or all the same. The price drops by itself in your cart.": "Piliin ang mga gusto mo, magkakaiba man o pare-pareho. Kusang bababa ang presyo sa cart.",
  "See cart": "Tingnan ang cart",
  "Blessings, saints, sacred words and holy days from ten traditions, as magnets, bookmarks, cards and stickers.": "Mga pagpapala, santo, banal na salita at banal na araw mula sa sampung tradisyon, bilang magnet, bookmark, card at sticker.",
@@ -503,5 +503,12 @@
  "Sympathy": "Pakikiramay",
  "Pet lovers": "Mahilig sa alagang hayop",
  "Christmas and New Year": "Pasko at Bagong Taon",
- "Other holidays": "Iba pang pista"
+ "Other holidays": "Iba pang pista",
+ "Small paper order: it goes by letter mail, with no tracking.": "Maliit na order na papel: ipapadala bilang sulat, walang tracking.",
+ "Small orders ship for $1.50": "Maliit na order: $1.50 ang shipping",
+ "<strong>$1.50</strong> for a small order of only cards, bookmarks or stickers (up to 3 cards, 6 bookmarks or 30 small stickers). It goes by letter mail, with no tracking, and usually takes 3 to 7 business days.": "<strong>$1.50</strong> para sa maliit na order na puro card, bookmark o sticker lang (hanggang 3 card, 6 bookmark o 30 maliit na sticker). Ipapadala bilang sulat, walang tracking, at karaniwang 3 hanggang 7 business day.",
+ "Made by hand in 1–2 business days, then 3–7 days in the mail.": "Gawa sa kamay sa 1–2 business day, tapos 3–7 araw sa koreo.",
+ "It’s in the mail. Letter mail usually takes 3 to 7 business days and has no tracking.": "Nasa koreo na. Ang sulat ay karaniwang 3 hanggang 7 business day at walang tracking.",
+ "We’re making it by hand. We email you when it’s in the mail. Letter mail has no tracking.": "Ginagawa na namin ito sa kamay. Mag-e-email kami kapag nasa koreo na. Walang tracking ang sulat.",
+ "Shipping $1.50–$5.49 · free on US orders over $35": "Shipping $1.50–$5.49 · libre sa US order na lampas $35"
 }

@@ -23,7 +23,7 @@ const DEFAULTS = { packageBaseOz: 2.5, magnetOz: 0.45, parcelLengthIn: 7, parcel
   // the kraft box 9 x 6 x 2 inside a #4 bubble mailer (9.5 x 14.5): its size, and what the box and mailer add to the weight
   boxLengthIn: 14.5, boxWidthIn: 9.5, boxHeightIn: 2.5, boxExtraOz: 3.5 };
 /* envelope: the kraft A7 envelope (small orders); box: the kraft box in the bubble mailer (big orders) */
-const PACKAGES = ["envelope", "box"];
+const PACKAGES = ["envelope", "box", "letter"];
 const MAX_OZ = 70 * 16;
 
 function key() {
@@ -147,14 +147,73 @@ async function loadOrder(orderId) {
 }
 const SHIPPABLE = ["paid", "in_production", "partially_refunded"];
 
+/* ---------- letters (30 Dec 2026) ----------
+   Small paper orders (pricing.js letterFits) go as USPS First-Class letters: stamps, no tracking. Shippo doesn't sell letter
+   postage, so it comes from EasyPost (https://www.easypost.com, no monthly fee; GitHub secret EASYPOST_API_KEY; test keys start
+   with EZTK). The label carries the address and the postage, and prints on the same half-sheet labels. A letter's postage can't
+   be refunded. A laminated bookmark is stiff: it pays the USPS surcharge for letters that don't go through the machines. */
+const LETTER_BANDS = [1, 2, 3, 3.5], LETTER_EXTRA_OZ = 0.5;   // the envelope and the thank-you card
+const letterKey = () => env("EASYPOST_API_KEY");
+const stiff = (order) => (order.items || []).some((it) => it && it.type === "bookmark");
+const letterGuess = (order) => Math.round((paperOz(order) + LETTER_EXTRA_OZ) * 10) / 10;
+function letterBand(oz) {
+  const b = LETTER_BANDS.find((x) => oz <= x + 1e-9);
+  if (!b) fail("failed-precondition", "This is too heavy for a letter (3.5 oz at most). Pick the kraft envelope instead.");
+  return b;
+}
+async function easypost(path, body) {
+  if (!letterKey()) fail("failed-precondition", "Letter postage isn't set up yet: the EasyPost key (EASYPOST_API_KEY) is missing. Until then, use a stamp and tap “It is in the mail”.");
+  const res = await globalThis.fetch(`https://api.easypost.com/v2${path}`, { method: "POST",
+    headers: { Authorization: `Basic ${Buffer.from(`${letterKey()}:`).toString("base64")}`, "Content-Type": "application/json" }, body: JSON.stringify(body) });
+  let json = null;
+  try { json = await res.json(); } catch (e) { json = null; }
+  if (!res.ok) {
+    const why = json && json.error && (json.error.message || json.error.code);
+    console.error(`[labels] EasyPost ${path.split("/")[1]} ${res.status}`, why);
+    if (res.status === 401 || res.status === 403) fail("failed-precondition", "EasyPost didn't accept the key. Check EASYPOST_API_KEY.");
+    fail("aborted", `EasyPost said: ${typeof why === "string" ? why : res.status}`);
+  }
+  return json || {};
+}
+async function letterQuote(order, s, scale) {
+  const guess = letterGuess(order), oz = letterBand(scale == null ? guess : scale), hard = stiff(order);
+  const sh = await easypost("/shipments", { shipment: { from_address: fromAddress(s), to_address: toAddress(order),
+    parcel: { predefined_package: "Letter", weight: oz }, options: { label_format: "PNG", ...(hard ? { machinable: false } : {}) } } });
+  const r = (sh.rates || []).filter((x) => x && /usps/i.test(x.carrier || "") && x.service === "First").sort((a, b) => Number(a.rate) - Number(b.rate))[0];
+  if (!r) fail("aborted", "USPS gave no letter price for this address. Check the address on the order.");
+  return { ok: true, oz, bandOz: oz, pkg: "letter", letter: true, stiff: hard, scaleOz: scale, suggestedOz: guess, test: /^EZTK/.test(letterKey()),
+    rate: { rateId: `letter:${sh.id}:${r.id}`, shipmentId: sh.id, amount: Math.round(Number(r.rate) * 100) / 100, currency: r.currency || "USD", service: "USPS letter, no tracking", days: r.delivery_days || null } };
+}
+async function buyLetter({ ref, id, order }, rateId, data, auth) {
+  const m = /^letter:([A-Za-z0-9_]+):([A-Za-z0-9_]+)$/.exec(rateId);
+  if (!m) fail("invalid-argument", "That price is not valid. Get a new one.");
+  const prev = (order.fulfillment && order.fulfillment.label) || null;
+  if (prev && prev.url && !prev.test && !(data && data.again)) fail("already-exists", "This order already has a label. Open it from the order.");
+  const sh = await easypost(`/shipments/${m[1]}/buy`, { rate: { id: m[2] } });
+  const url = sh.postage_label && (sh.postage_label.label_png_url || sh.postage_label.label_url);
+  if (!url) fail("aborted", "The letter postage came without a label. Check EasyPost before buying again.");
+  const cost = Math.round(Number(sh.selected_rate && sh.selected_rate.rate) * 100) / 100 || null, test = /^EZTK/.test(letterKey());
+  const label = { by: "easypost", letter: true, url, tracking: "", imb: sh.tracking_code || "", transaction: sh.id || m[1], rate: m[2], cost, fee: 0,
+    oz: cleanOz(data && data.oz, null), pkg: "letter", at: nowIso(), who: U.who(auth), test };
+  await ref.update({ "fulfillment.label": label, "fulfillment.labels": ((order.fulfillment && order.fulfillment.labels) || []).concat([label]) });
+  if (test) return { ok: true, test: true, letter: true, label, shipped: false };
+  try {
+    const ship = await require("./admin").adminShip({ orderId: id, carrier: "usps", tracking: "", labelCost: cost == null ? "" : cost }, auth);
+    return { ok: true, test: false, letter: true, label, shipped: true, ship };
+  } catch (err) {
+    return { ok: true, test: false, letter: true, label, shipped: false, shipError: err && err.message ? err.message : String(err) };
+  }
+}
+
 /** The suggested weight and the price, before buying. {orderId, oz?} */
 async function adminLabelQuote(data, auth) {
   U.requireAdmin(auth);
   const loaded = await loadOrder(data && data.orderId), { order } = loaded;
-  if (order.source !== "amazon") key();
   if (!SHIPPABLE.includes(order.status)) fail("failed-precondition", `An order that is "${O.STATUS_LABELS[order.status] || order.status}" can't get a label.`);
   const s = await settings();
   const pkg = await packageFor(order, data && data.pkg);
+  if (pkg === "letter") return letterQuote(order, s, cleanOz(data && data.oz, null));
+  if (order.source !== "amazon") key();
   const suggested = suggestOz(order, s, pkg);
   const scale = cleanOz(data && data.oz, null);          // what the scale showed (empty: the app's guess)
   const oz = prudentOz(scale == null ? suggested : scale);
@@ -185,7 +244,9 @@ async function adminLabelQuote(data, auth) {
 /** The package for the label: what the owners picked, or the box when the order has as many magnets as a big order
    (Materiais › when an order is big), otherwise the kraft envelope. */
 async function packageFor(order, picked) {
-  if (PACKAGES.includes(picked)) return picked;
+  const letter = !!(order.pricing && order.pricing.letter);
+  if (PACKAGES.includes(picked) && (picked !== "letter" || letter)) return picked;
+  if (letter) return "letter";
   try {
     const cfg = await deps.db().collection("settings").doc("supplies").get();
     const big = Number(cfg.exists && cfg.data().bigOrder) || 0;
@@ -199,8 +260,9 @@ async function adminBuyLabel(data, auth) {
   U.requireAdmin(auth);
   const rateId = U.text(data && data.rateId, 200, { required: true, field: "the price" });
   const { ref, id, order } = await loadOrder(data && data.orderId);
-  if (order.source !== "amazon") key();
   if (!SHIPPABLE.includes(order.status)) fail("failed-precondition", `An order that is "${O.STATUS_LABELS[order.status] || order.status}" can't get a label.`);
+  if (/^letter:/.test(rateId)) return buyLetter({ ref, id, order }, rateId, data, auth);
+  if (order.source !== "amazon") key();
   if (order.source === "amazon") {
     const prevA = (order.fulfillment && order.fulfillment.label) || null;
     if (prevA && prevA.by === "amazon" && prevA.shipmentId && !(data && data.again)) fail("already-exists", "This order already has an Amazon label. Print it from the order.");
@@ -267,8 +329,9 @@ function halfSheetPdf(png, half) {
     const doc = new PDFDocument({ size: "LETTER", margin: 0, info: { Title: "USPS label · Little Hive House" } });
     const out = [];
     doc.on("data", (b) => out.push(b)); doc.on("end", () => resolve(Buffer.concat(out))); doc.on("error", reject);
-    const W = 612, LW = 432, LH = 288;                      // points: the page, the label lying down (6 x 4 in)
-    const x0 = (W - LW) / 2, y0 = halfTop(half);
+    const long = Math.max(size.w, size.h) / Math.min(size.w, size.h) > 2;   // letter labels can come 7 x 3 in
+    const W = 612, LW = long ? 504 : 432, LH = long ? 216 : 288;             // points: the page, the label lying down (6 x 4 in)
+    const x0 = (W - LW) / 2, y0 = halfTop(half) + (288 - LH) / 2;
     if (size.w > size.h) doc.image(png, x0, y0, { width: LW, height: LH });
     else { doc.save(); doc.translate(x0 + LW, y0); doc.rotate(90); doc.image(png, 0, 0, { width: LH, height: LW }); doc.restore(); }
     doc.end();
@@ -294,7 +357,7 @@ async function adminLabelPdf(data, auth) {
     if (L.path) [png] = await bucket.file(L.path).download();      // Amazon labels: the picture kept on the order
     else {
       const res = await globalThis.fetch(L.url);
-      if (!res.ok) fail("unavailable", `Couldn't get the label from Shippo (${res.status}). Try again in a minute.`);
+      if (!res.ok) fail("unavailable", `Couldn't get the label (${res.status}). Try again in a minute.`);
       png = Buffer.from(await res.arrayBuffer());
     }
     const pdf = await makeHalf(png, half);

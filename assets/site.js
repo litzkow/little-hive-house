@@ -3,8 +3,9 @@ window.LHH_LOCALE = { en: 'en-US', es: 'es-US', pt: 'pt-BR', zh: 'zh-CN', fil: '
 (function () {
   var PRICE = 5, BUNDLE_N = 3, BUNDLE_PRICE = 12;
   var SHIPPING = 5.49, FREE_SHIP_AT = 35;
+  var LETTER = {price: 1.5, max: 3, size: {'card': 1, 'bookmark': 0.5, 'sticker': 0.1, 'sticker-big': 0.15}};   /* small paper orders go with stamps, no tracking: same as functions/pricing.js */
   var VOLUME = [[100, 25], [50, 20], [20, 10]];
-  var PAPER = {"bookmark":[4.99,[[3,12],[6,22],[12,40],[24,72]]],"sticker":[12],"sticker-big":[21],"card":[5.99,[[5,20],[10,36],[20,64],[50,140]]]};   /* price, [N, $X] steps; the stickers: the smallest pack, they are never sold one by one (tools/papel/catalogo.py) */
+  var PAPER = {"bookmark":[4.99,[[3,12],[6,22],[12,40],[24,72]]],"sticker":[12],"sticker-big":[21],"card":[4.99,[[3,12],[5,20],[10,36],[20,64],[50,140]]]};   /* price, [N, $X] steps; the stickers: the smallest pack, they are never sold one by one (tools/papel/catalogo.py) */
   var SALE = {"name":"Black Friday","start":"2026-11-20T05:00:00Z","end":"2026-12-01T05:00:00Z","pct":20,"free":[[10,6],[6,3],[3,1]],"days":[{"name":"Black Friday","start":"2026-11-27T05:00:00Z","end":"2026-11-28T05:00:00Z","pct":30,"freeShipping":true}]};   /* the store-wide sale (tools/catalog.py SALE = catalog.json rules.sale): the server prices it the same way */
   /* when an order placed today arrives (assets/delivery.js), shown in the quick view, the cart and the shipping page */
   var ETA = '';
@@ -218,10 +219,12 @@ window.LHH_LOCALE = { en: 'en-US', es: 'es-US', pt: 'pt-BR', zh: 'zh-CN', fil: '
       if (byFree > byPct) { promoC = byFree; kind = 'free'; free = f; } else if (byPct > 0) { promoC = byPct; kind = 'pct'; }
     }
     var promo = promoC / 100;
-    var ship = cart.length && cart.every(function (l) { return l.digital; }) ? 0 : sale && sale.freeShipping ? 0 : goods >= FREE_SHIP_AT ? 0 : SHIPPING;   /* design files only: nothing to ship */
+    var fits = cart.length > 0 && cart.every(function (l) { return l.kind === 'paper' && LETTER.size[l.type]; }) &&
+      cart.reduce(function (a, l) { return a + Math.round(LETTER.size[l.type] * 100) * (l.set || l.count || 1) * l.qty; }, 0) <= LETTER.max * 100;
+    var ship = cart.length && cart.every(function (l) { return l.digital; }) ? 0 : sale && sale.freeShipping ? 0 : goods >= FREE_SHIP_AT ? 0 : fits ? LETTER.price : SHIPPING;   /* design files only: nothing to ship */
     var next = VOLUME.slice().reverse().find(function (v) { return magnets < v[0]; });
     var paid = (goodsC - promoC) / 100;
-    return { sub: sub, paper: paperDisc, disc: Math.round((disc + paperDisc) * 100) / 100, vol: vol, pct: pct, magnets: magnets, next: next, goods: paid, before: goods, ship: ship, total: (goodsC - promoC + Math.round(ship * 100)) / 100,
+    return { sub: sub, paper: paperDisc, disc: Math.round((disc + paperDisc) * 100) / 100, vol: vol, pct: pct, magnets: magnets, next: next, goods: paid, before: goods, ship: ship, letter: ship > 0 && goods < FREE_SHIP_AT && fits, total: (goodsC - promoC + Math.round(ship * 100)) / 100,
       promo: promo, sale: sale, saleKind: kind, free: free, count: cart.reduce(function (a, l) { return a + l.qty; }, 0) };
   }
 
@@ -351,22 +354,26 @@ window.LHH_LOCALE = { en: 'en-US', es: 'es-US', pt: 'pt-BR', zh: 'zh-CN', fil: '
     if (t.ship) { sn.textContent = 'Add ' + money(FREE_SHIP_AT - t.before) + ' more for free US shipping.'; sn.classList.remove('free'); }
     else if (t.sale && t.sale.freeShipping) { sn.textContent = t.sale.name + ': free shipping on every order today.'; sn.classList.add('free'); }
     else { sn.textContent = 'Your order ships free.'; sn.classList.add('free'); }
-    etaNote();
+    var ln = $('letter-note');
+    if (!ln && t.letter) { ln = document.createElement('p'); ln.id = 'letter-note'; ln.className = 'ship-note'; ln.textContent = 'Small paper order: it goes by letter mail, with no tracking.'; sn.parentNode.insertBefore(ln, sn); }
+    if (ln) ln.hidden = !t.letter;
+    etaNote(t.letter);
   }
 
   /* when it arrives (assets/delivery.js): the strip, the quick view and the cart all show the same dates */
-  function etaNote() {
+  function etaNote(letter) {
     var en = $('eta-note'); if (!en) return;
     var pkg = cart.some(function (l) { return l.kind === 'package'; });
     var other = cart.some(function (l) { return l.kind !== 'package'; });
     en.textContent = '';
     var txt = [];
-    if (other) txt.push(ETA ? 'Order today and it arrives about ' + ETA + ' in the US.' : 'Made by hand in 1–2 business days, then 2–5 days in the mail.');
+    if (letter) txt.push('Made by hand in 1–2 business days, then 3–7 days in the mail.');
+    else if (other) txt.push(ETA ? 'Order today and it arrives about ' + ETA + ' in the US.' : 'Made by hand in 1–2 business days, then 2–5 days in the mail.');
     if (pkg) txt.push('Big orders ship 3–5 business days after you approve the proof.');
     en.appendChild(document.createTextNode(txt.join(' ') + ' '));
     var xn = $('xmas-cart');
     if (!xn && XMAS_LINE) { xn = document.createElement('p'); xn.id = 'xmas-cart'; xn.className = 'ship-note xmas-note'; en.parentNode.insertBefore(xn, en.nextSibling); }
-    if (xn) { xn.textContent = XMAS_LINE; xn.hidden = !(XMAS_LINE && other); }
+    if (xn) { xn.textContent = XMAS_LINE; xn.hidden = !(XMAS_LINE && other) || !!letter; }
     var a = document.createElement('a'); a.href = ROOT + 'shipping.html'; a.textContent = 'Shipping details';
     en.appendChild(a);
   }

@@ -116,7 +116,7 @@
  "For birthdays, thank-yous and just because. A few words inside, room for yours, and a white envelope.": "Para cumpleaños, dar las gracias o porque sí. Unas palabras por dentro, espacio para las tuyas y un sobre blanco.",
  "Room to write inside": "Espacio para escribir dentro",
  "Greeting cards with room for your words": "Tarjetas con espacio para tus palabras",
- "5 × 7 in, a few words and room to write inside, white envelope included. $5.99 each, 5 for $20.": "13 × 18 cm, con unas palabras y espacio para escribir dentro, y sobre blanco. $5.99 cada una, 5 por $20.",
+ "5 × 7 in, a few words and room to write inside, white envelope included. $4.99 each, 3 for $12.": "13 × 18 cm, con unas palabras y espacio para escribir dentro, y sobre blanco. $4.99 cada una, 3 por $12.",
  "See the inside": "Ver por dentro",
  "Faith gifts: magnets, stickers, cards and bookmarks": "Regalos de fe: imanes, stickers, tarjetas y separadores",
  "The every occasion set, 5 cards": "Kit para toda ocasión, 5 tarjetas",
@@ -390,7 +390,7 @@
  "Shop faith": "Ver fe",
  "Shop funny cards": "Ver divertidas",
  "Saints, blessings and holy days from ten traditions: magnets, bookmarks, cards and stickers.": "Santos, bendiciones y días sagrados de diez tradiciones: imanes, separadores, tarjetas y stickers.",
- "For the friend who laughs at everything. $5.99 each, 5 for $20.": "Para quien se ríe de todo. $5.99 c/u, 5 por $20.",
+ "For the friend who laughs at everything. $4.99 each, 3 for $12.": "Para quien se ríe de todo. $4.99 c/u, 3 por $12.",
  "Pick the ones you love, all different or all the same. The price drops by itself in your cart.": "Elige los que quieras, todos distintos o iguales. El precio baja solo en el carrito.",
  "See cart": "Ver carrito",
  "Blessings, saints, sacred words and holy days from ten traditions, as magnets, bookmarks, cards and stickers.": "Bendiciones, santos, palabras sagradas y días santos de diez tradiciones, en imanes, separadores, tarjetas y stickers.",
@@ -503,5 +503,12 @@
  "Sympathy": "Condolencias",
  "Pet lovers": "Amantes de las mascotas",
  "Christmas and New Year": "Navidad y Año Nuevo",
- "Other holidays": "Otras fiestas"
+ "Other holidays": "Otras fiestas",
+ "Small paper order: it goes by letter mail, with no tracking.": "Pedido pequeño de papelería: va por correo como carta, sin seguimiento.",
+ "Small orders ship for $1.50": "Pedidos pequeños: envío de $1.50",
+ "<strong>$1.50</strong> for a small order of only cards, bookmarks or stickers (up to 3 cards, 6 bookmarks or 30 small stickers). It goes by letter mail, with no tracking, and usually takes 3 to 7 business days.": "<strong>$1.50</strong> para un pedido pequeño de solo tarjetas, separadores o stickers (hasta 3 tarjetas, 6 separadores o 30 stickers pequeños). Va por correo como carta, sin seguimiento, y suele tardar de 3 a 7 días hábiles.",
+ "Made by hand in 1–2 business days, then 3–7 days in the mail.": "Hecho a mano en 1–2 días hábiles, luego 3–7 días en el correo.",
+ "It’s in the mail. Letter mail usually takes 3 to 7 business days and has no tracking.": "Ya está en el correo. La carta suele tardar de 3 a 7 días hábiles y no tiene seguimiento.",
+ "We’re making it by hand. We email you when it’s in the mail. Letter mail has no tracking.": "Lo estamos haciendo a mano. Te escribimos cuando esté en el correo. La carta no tiene seguimiento.",
+ "Shipping $1.50–$5.49 · free on US orders over $35": "Envío $1.50–$5.49 · gratis en pedidos de EE. UU. de más de $35"
 }

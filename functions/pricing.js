@@ -29,6 +29,7 @@ function rulesOf(catalog) {
     volume: r.volume.map((v) => [v.min, v.pct]).sort((a, b) => b[0] - a[0]),
     shipping: cents(r.shipping),
     freeShippingAt: cents(r.freeShippingAt),
+    letter: r.letter ? { price: cents(r.letter.price), max: r.letter.max, size: r.letter.size } : null,
     currency: r.currency || "usd",
     sale: r.sale || null,
     // the paper line (30 Dec 2026): each type has its price and its own "N for $X" steps
@@ -91,6 +92,12 @@ function paperBundles(lines, paper) {
   return out;
 }
 
+/** Does it fit in an envelope with stamps? Only cards, bookmarks and stickers, up to rules.letter.max (30 Dec 2026). */
+function letterFits(lines, letter) {
+  if (!letter || !lines.length || !lines.every((l) => l.kind === "paper" && letter.size[l.type])) return false;
+  return lines.reduce((a, l) => a + Math.round(letter.size[l.type] * 100) * (l.pieces || 1) * l.qty, 0) <= letter.max * 100;
+}
+
 /** The same steps as site.js totals(), in cents. lines: [{kind, unit (cents), qty, count}] */
 function computeTotals(lines, rules, now = Date.now()) {
   // packages already have their quantity price (and a service, like mailing to a list, is no magnet: count 0), so the
@@ -124,9 +131,10 @@ function computeTotals(lines, rules, now = Date.now()) {
     if (byFree > byPct) { promo = byFree; promoKind = "free"; free = f; } else if (byPct > 0) { promo = byPct; promoKind = "pct"; }
   }
   // a cart of design files only ships nothing; free shipping goes by the order before the sale discount
-  const ship = lines.length && lines.every((l) => l.digital) ? 0 : sale && sale.freeShipping ? 0 : goods >= rules.freeShippingAt ? 0 : rules.shipping;
+  const ship = lines.length && lines.every((l) => l.digital) ? 0 : sale && sale.freeShipping ? 0 : goods >= rules.freeShippingAt ? 0 : letterFits(lines, rules.letter) ? rules.letter.price : rules.shipping;
+  const letter = ship > 0 && goods < rules.freeShippingAt && letterFits(lines, rules.letter);   // goes with stamps, no tracking
   return {
-    sub, bundle, designBundle, paperOff, pct, vol, goods: goods - promo, ship, total: goods - promo + ship, magnets, designs, promo,
+    sub, bundle, designBundle, paperOff, pct, vol, goods: goods - promo, ship, total: goods - promo + ship, magnets, designs, promo, ...(letter ? { letter: true } : {}),
     sale: sale && promo ? { name: sale.name, kind: promoKind, pct: promoKind === "pct" ? sale.pct : 0, free, freeShipping: sale.freeShipping } : sale && sale.freeShipping ? { name: sale.name, kind: "", pct: 0, free: 0, freeShipping: true } : null,
   };
 }
@@ -293,7 +301,7 @@ function priceCart(cart, catalog = loadCatalog(), now = Date.now()) {
         return;
       } else if (!mine) paperIndex.set(id, items.length);
       items.push(item);
-      lines.push({ kind: "paper", type: it.type, typeName: type.name, size: it.size || type.size, unit, qty, count: 0, name: it.set ? it.title : `${it.title} ${own ? "" : type.name.toLowerCase()}`.trim(), id, ...(it.design ? { design: it.design } : {}), ...(it.set ? { set: it.set.length } : {}), ...(own ? { custom: true } : {}) });
+      lines.push({ kind: "paper", type: it.type, typeName: type.name, size: it.size || type.size, unit, qty, count: 0, name: it.set ? it.title : `${it.title} ${own ? "" : type.name.toLowerCase()}`.trim(), id, ...(it.design ? { design: it.design } : {}), ...(it.set ? { set: it.set.length } : {}), ...(own ? { custom: true } : {}), pieces: it.set ? it.set.length : it.count || 1 });
     } else {
       throw bad(`Cart line ${i + 1} has an unknown kind "${String(raw.kind)}".`);
     }
@@ -339,7 +347,7 @@ function cleanDesign(d, { admin = false } = {}) {
 function pricingDollars(t, currency = "usd") {
   return {
     subtotal: dollars(t.sub), bundleDiscount: dollars(t.bundle), volumePct: t.pct, volumeDiscount: dollars(t.vol),
-    promo: null, shipping: dollars(t.ship), total: dollars(t.total), currency, magnets: t.magnets,
+    promo: null, shipping: dollars(t.ship), total: dollars(t.total), currency, magnets: t.magnets, ...(t.letter ? { letter: true } : {}),
     sale: t.sale ? { ...t.sale, amount: dollars(t.promo || 0) } : null,
   };
 }

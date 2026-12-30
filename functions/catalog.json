@@ -83768,12 +83768,16 @@
    "card": {
     "name": "Card",
     "size": "5 × 7 in",
-    "price": 5.99,
+    "price": 4.99,
     "bundle": {
-     "size": 5,
-     "price": 20
+     "size": 3,
+     "price": 12
     },
     "deals": [
+     [
+      3,
+      12
+     ],
      [
       5,
       20
@@ -111547,6 +111551,16 @@
   ],
   "shipping": 5.49,
   "freeShippingAt": 35,
+  "letter": {
+   "price": 1.5,
+   "max": 3,
+   "size": {
+    "card": 1,
+    "bookmark": 0.5,
+    "sticker": 0.1,
+    "sticker-big": 0.15
+   }
+  },
   "currency": "usd",
   "sale": {
    "name": "Black Friday",

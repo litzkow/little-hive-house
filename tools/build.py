@@ -622,7 +622,7 @@ def footer(pg):
     </div>
     <div class="foot-bottom">
       <span>© 2026 Little Hive House · <a href="{pg.p}privacy.html">Privacy</a> · <a href="{pg.p}terms.html">Terms</a></span>
-      <span>Shipping $5.49 · free on US orders over $35</span>
+      <span>Shipping $1.50–$5.49 · free on US orders over $35</span>
     </div>
   </div>
 </footer>
@@ -2316,6 +2316,10 @@ STORE_PHOTO_PACKS = [(4, 14), (9, 25), (16, 40), (25, 62), (50, 120)]   # 25: $6
 STORE_PHOTO_EXTRA = {0: 4, 4: 3, 9: 2.75, 16: 2.5, 25: 2.5, 50: 2.4}
 STORE_PHOTO_MAX = 100
 STORE_SHIPPING, STORE_FREE_SHIP_AT = 5.49, 35
+# letter mail (Thiago, 30 Dec 2026): an order of only cards, bookmarks or stickers, small and under the free shipping,
+# goes in an envelope with stamps, no tracking. size: how much of the envelope each piece takes; up to `max` in all.
+# Same numbers in assets/site.js (LETTER).
+STORE_LETTER = {"price": 1.5, "max": 3, "size": {"card": 1, "bookmark": 0.5, "sticker": 0.1, "sticker-big": 0.15}}
 
 
 def photo_pricing_json():
@@ -2343,7 +2347,7 @@ def export_store_catalog():
         "paper": {"types": PAPER["types"], "off": PAPER["off"], "items": {k: {x: v[x] for x in ("type", "title", "lang", "price", "set", "size", "paper", "ink") if x in v} for k, v in PAPER["items"].items()}},
         "rules": {"designPrice": PRICE, "bundle": {"size": BUNDLE[0], "price": BUNDLE[1]},
                   "volume": [{"min": n, "pct": pct} for n, pct in VOLUME], "shipping": STORE_SHIPPING,
-                  "freeShippingAt": STORE_FREE_SHIP_AT, "currency": "usd", "sale": SALE},
+                  "freeShippingAt": STORE_FREE_SHIP_AT, "letter": STORE_LETTER, "currency": "usd", "sale": SALE},
         # the calendar of the home page spotlight, for the automatic emails to subscribers (functions/newsletter.js)
         "seasons": [{"start": a, "end": b, "title": t, "label": lab, "blurb": bl, "collection": col,
                      "picks": [f"{c}/{sl}" for c, sl in picks if any(x["slug"] == c and sl in x["order"] for x in COLLECTIONS)]}

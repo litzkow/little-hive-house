@@ -29,6 +29,7 @@ module.exports = function orderConfirmation(data, { L }) {
     hasPackage
       ? { title: "We send you a proof", body: "Within 1 business day we'll email you to collect your names, date, logo or photos, then send a proof to approve before anything is printed." }
       : { title: "We make them by hand", body: paperOnly ? "We print, laminate and cut everything by hand. That takes 1 to 2 business days." : hasPhotos ? "We print your photos, frame them and press every magnet by hand. That takes 1 to 2 business days." : "We print and press every magnet by hand. That takes 1 to 2 business days." },
+    order.pricing && order.pricing.letter ? { title: "We mail it to you", body: "We email you when it's in the mail. It goes by letter mail, so there is no tracking number." } :
     { title: "We ship them to you", body: held ? "Your card is charged when your order ships, and you get an email with your tracking number the moment it leaves the hive." : "You'll get an email with your tracking number the moment they leave the hive." },
     paperOnly ? { title: "Happy reading", body: "Open a good book, find your page and enjoy. Tag us on Instagram if you share a photo, we love seeing them." } : { title: "Fridge time", body: "Unwrap, stick, smile. Tag us on Instagram if you share a photo, we love seeing them." },
   ];

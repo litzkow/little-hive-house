@@ -164,7 +164,8 @@
     var head = { paid: 'We have your order', in_production: 'We’re making your magnets', shipped: ofd ? 'Out for delivery today!' : 'Your order is on its way',
                  delivered: 'Delivered', canceled: 'This order was canceled', refunded: 'This order was refunded',
                  partially_refunded: 'Part of this order was refunded', pending: 'Waiting for payment' }[st] || 'Order status';
-    var lead = {
+    var letter = !!(o.pricing && o.pricing.letter) && (st === 'paid' || st === 'in_production' || st === 'shipped');
+    var lead = letter ? (st === 'shipped' ? 'It’s in the mail. Letter mail usually takes 3 to 7 business days and has no tracking.' : 'We’re making it by hand. We email you when it’s in the mail. Letter mail has no tracking.') : {
       paid: 'We’ll start printing soon. Most orders ship within 1 to 2 business days, and we email you the tracking link when it ships.',
       in_production: 'Your magnets are being printed, pressed and packed by hand. We email you the tracking link when it ships.',
       shipped: ofd ? carrierName(f.carrier, f) + ' has your package out for delivery. Keep an eye on the porch!'

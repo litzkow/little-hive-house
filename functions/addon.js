@@ -56,6 +56,7 @@ function blockReason(o, now = Date.now()) {
   const a = o && o.addOn;
   if (!a || !a.allowed) return "Adding to an order isn't open for this order. Please contact us and we'll help.";
   if (a.until && Date.parse(a.until) < now) return "The time to add to this order has ended. Please contact us and we'll help.";
+  if (o.pricing && o.pricing.letter) return "This order goes by letter mail, so nothing can be added to it. Please place a new order.";
   if (o.status !== "paid") return "We've already started making this order, so nothing can be added anymore. Please contact us and we'll help.";
   // card held (pays the whole new total, the hold moves) or already charged ("Charge now" before a hold ends: pays
   // only the added magnets, charged right away) (3 Dec 2026)
