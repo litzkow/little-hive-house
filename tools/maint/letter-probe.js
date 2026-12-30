@@ -26,6 +26,8 @@ async function call(path, body) {
     const b = await call(`/shipments/${first[0]}/buy`, { rate: { id: first[1] } }), p = b.postage_label || {}, url = p.label_png_url || p.label_url;
     say(`compra de teste: ok, $${b.selected_rate && b.selected_rate.rate}, tamanho ${p.label_size}, rastreio ${b.tracking_code ? "tem" : "não tem"}`);
     const png = Buffer.from(await (await fetch(url)).arrayBuffer()); fs.writeFileSync("letter-label.png", png);
+    // endereços de exemplo: a etiqueta vai no registro para ser conferida
+    for (let i = 0, b64 = png.toString("base64"); i < b64.length; i += 4000) console.log(`PNG64:${b64.slice(i, i + 4000)}`);
     say(`imagem: ${png.readUInt32BE(16)} x ${png.readUInt32BE(20)}`);
   }
 })().catch((e) => { console.log(`::error title=letter-probe::${e.message}`); process.exit(1); });
