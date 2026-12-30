@@ -26,6 +26,7 @@ ubVFXYwPEkLYZbE6YS5XaG+t1ebQ6FG2vLZAOvK82O0zAgMBAAE=
   await t("market", async () => (await db.collection("marketStats").get()).docs.map((d) => ({ id: d.id, ...d.data() })));
   await t("ads", async () => (await db.collection("adsDaily").get()).docs.map((d) => ({ id: d.id, ...d.data() })));
   await t("adsManual", async () => (await db.collection("adsManual").get()).docs.map((d) => d.data()));
+  await t("cfg", async () => ({ c: (await db.collection("ads").doc("config").get()).data(), b: Object.values((((await db.collection("ads").doc("state").get()).data()) || {}).boosts || {}).filter((x) => x.status === "active").map((x) => ({ id: x.id, by: x.by, spend: x.spend, at: x.startedAt, end: x.endsAt })), el: ((await db.collection("etsy").doc("listings").get()).data()) }));
   await t("etsy", async () => { const E = require("../../functions/etsy")._internal, a = await E.readAuth(), l = [];
     for (let off = 0; off < 1000; off += 100) { const j = await E.call("GET", `/shops/${a.shopId}/listings/active?limit=100&offset=${off}`); const r = (j && j.results) || [];
       r.forEach((x) => l.push({ t: x.title, v: x.views, f: x.num_favorers, p: x.price && x.price.amount / x.price.divisor, c: x.original_creation_timestamp, tags: x.tags, sec: x.shop_section_id, tax: x.taxonomy_id })); if (r.length < 100) break; }
