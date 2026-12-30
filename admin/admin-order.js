@@ -476,6 +476,7 @@
     var o = current; if (!o) return;
     var rows = (o.items || []).map(function (it) {
       if (it.kind === 'design') return [R.num(it.qty || 1), esc(it.title || it.id), esc(h.colName(R.collectionOf(it))) + ' · 2 × 2 in magnet'];
+      if (it.kind === 'paper') return [R.num(it.qty || 1), esc(it.title || it.id), esc(it.typeName + ' · ' + it.size) + (it.set ? ' · set of ' + it.set.length : '')];
       if (it.kind === 'photos') {
         var ph = it.photos || [], size = R.num(it.packSize) * R.num(it.qty || 1);
         return [R.num(it.qty || 1), 'Photo magnets, ' + R.num(it.packSize) + '-pack', '<ol class="slip-photos">' + ph.map(function (p, j) {
@@ -683,6 +684,7 @@
   }
   function thumb(it) {
     if (it.kind === 'design' && it.id) return '<img class="thumb" src="' + h.ART_URL + esc(it.id) + '.webp" alt="" loading="lazy" width="64" height="64" data-fallback>';
+    if (it.kind === 'paper' && !it.custom) return '<img class="thumb thumb-paper" src="/assets/art/_paper/' + esc(it.set ? it.set[0] : it.id) + '.webp" alt="" loading="lazy" width="64" height="64" style="object-fit:contain" data-fallback>';
     return '<span class="thumb">' + icon(it.kind === 'photos' ? 'image' : it.kind === 'package' ? 'orders' : 'hex') + '</span>';
   }
   function itemsCard(o) {
@@ -692,6 +694,11 @@
       if (it.kind === 'design') {
         return '<li>' + thumb(it) + '<div><h3>' + esc(it.title || it.id) + '</h3><p class="d">' + esc(h.colName(R.collectionOf(it))) + ' · <span class="faint">' + esc(it.id || '') + '</span></p></div>' +
           '<div class="p"><b>' + qty + ' × ' + money(it.unit) + '</b><span>' + money(R.itemPrice(it)) + '</span></div></li>';
+      }
+      if (it.kind === 'paper') {
+        var pt = { bookmark: 'Marca-página', card: 'Cartão', sticker: 'Adesivo', 'sticker-big': 'Adesivo' }[it.type] || it.typeName;
+        return '<li>' + thumb(it) + '<div><h3>' + esc(it.title || it.id) + '</h3><p class="d">' + esc(T(it.typeName, pt)) + ' · ' + esc(it.size || '') + (it.set ? ' · ' + T('set of ', 'jogo de ') + it.set.length : '') +
+          (it.words ? ' · “' + esc(it.words) + '”' : '') + '</p></div><div class="p"><b>' + qty + ' × ' + money(it.unit) + '</b><span>' + money(R.itemPrice(it)) + '</span></div></li>';
       }
       if (it.kind === 'photos') {
         pi++;
@@ -802,8 +809,11 @@
   function printCard(o) {
     var mags = R.magnetsOf(o), tiles = printableMagnets(o), sheets = Math.ceil(tiles / R.perSheet(S.settings && S.settings.printCutIn)), hasPhotos = photoItems(o).length > 0;
     var designs = designArgs(o).length, special = (o.items || []).filter(function (it) { return it.kind === 'package' || it.kind === 'custom'; });
+    var marks = (o.items || []).reduce(function (n, it) { return n + (it && it.kind === 'paper' && it.type === 'bookmark' ? Math.max(1, R.num(it.qty) || 1) * (it.set ? it.set.length : 1) : 0); }, 0);
     var cmd = printCommand(o);
     var steps = [];
+    if (marks) steps.push(T('<b>Bookmarks PDF</b> (' + marks + ', ' + Math.ceil(marks / 4) + ' sheet(s) of 4) on card stock: <b>2-Sided</b> on, <b>Long Edge</b>, paper type <b>Matte</b>, size <b>100%</b>. Let the ink dry a day, cut on the marks, then laminate and trim with a 3 mm border.',
+      '<b>PDF dos marca-páginas</b> (' + marks + ', ' + Math.ceil(marks / 4) + ' folha(s) de 4) no papel duro: <b>2-Sided</b> ligado, <b>Long Edge</b>, tipo de papel <b>Matte</b>, tamanho <b>100%</b>. Deixe a tinta secar um dia, corte nas marcas, plastifique e apare deixando 3 mm de borda.'));
     steps.push('<b>Magnets PDF</b> on glossy photo paper, US Letter. In the printer app pick the paper type <b>Glossy photo paper</b>, quality <b>Best</b>, size <b>100% / “Actual size”</b> (never “Fit to page”), no borderless. ' +
       'Each picture has white paper around it for the edge: centre the picture in the punch.' +
       (tiles ? ' ' + h.plural(tiles, 'magnet') + ' on ' + h.plural(sheets, 'sheet') + '.' : ' Nothing to print from this order: the artwork is made by hand.'));
@@ -822,7 +832,8 @@
       '<button class="btn btn-ghost btn-sm" data-act="slip">' + icon('print') + 'Packing slip</button></div>' +
       '<div class="row wrap" style="gap:10px;margin-bottom:8px">' +
       (tiles ? '<button class="btn btn-honey" data-act="printSheet" data-which="sheet">' + icon('print') + 'Magnets PDF (glossy)</button>' : '') +
-      '<button class="btn ' + (tiles ? 'btn-ghost' : 'btn-honey') + '" data-act="printSheet" data-which="slip">' + icon('print') + 'Packing slip PDF</button>' +
+      (marks ? '<button class="btn btn-honey" data-act="printSheet" data-which="paper">' + icon('print') + esc(T('Bookmarks PDF (both sides)', 'PDF dos marca-páginas (frente e verso)')) + '</button>' : '') +
+      '<button class="btn ' + (tiles || marks ? 'btn-ghost' : 'btn-honey') + '" data-act="printSheet" data-which="slip">' + icon('print') + 'Packing slip PDF</button>' +
       '<button class="btn btn-ghost btn-sm" data-act="printSheet" data-rebuild="1" title="Make the PDFs again from the photos and designs">' + icon('refresh') + 'Rebuild</button>' +
       (o.status !== 'pending' ? '<button class="btn btn-ghost btn-sm" data-act="printPlus" data-order="' + esc(o.id) + '" title="Put other designs or logo magnets on this order’s sheets">' + icon('plus') + 'Add magnets to the sheet</button>' : '') +
       (o.status !== 'pending' && photoItems(o).length ? '<button class="btn btn-ghost btn-sm" data-act="reprint" title="A PDF with only the photos you pick, to make them again">' + icon('refresh') + 'Print photos again</button>' : '') + '</div>' +
@@ -1057,7 +1068,7 @@
   ACT.printSheet = function (btn) {
     var o = current; if (!o) return;
     var borders = btn.getAttribute('data-borders') === '1' ? collectBorders() : null;
-    var rebuild = btn.getAttribute('data-rebuild') === '1' || !!borders, which = btn.getAttribute('data-which') === 'slip' || !printableMagnets(o) ? 'slip' : 'sheet';
+    var rebuild = btn.getAttribute('data-rebuild') === '1' || !!borders, which = btn.getAttribute('data-which') === 'paper' ? 'paper' : btn.getAttribute('data-which') === 'slip' || !printableMagnets(o) ? 'slip' : 'sheet';
     var openLink = function (url) { return '<a class="btn btn-honey" href="' + esc(url) + '" target="_blank" rel="noopener">' + icon('external') + 'Open the PDF</a>'; };
     var go = function (openTab) {
       var tab = null;
@@ -1073,7 +1084,7 @@
         h.busy(btn, false);
         if (!res || !res.url) throw new Error('No link came back.');
         if (tab && !tab.closed) tab.location.href = res.url;
-        else h.dialog({ title: rebuild ? 'Print sheets made again' : which === 'slip' ? 'Packing slip ready' : 'Magnets ready', html: '<p class="small muted">' + (rebuild ? 'The magnets PDF (' + h.plural(R.num(res.printSheet && res.printSheet.sheets), 'sheet') + ' of ' + (R.num(res.printSheet && res.printSheet.perPage) || 9) + ') and the packing slip are ready. Here is the magnets one.' : which === 'slip' ? 'Print it on plain paper.' : h.plural(R.num(res.printSheet && res.printSheet.sheets), 'sheet') + ' of ' + (R.num(res.printSheet && res.printSheet.perPage) || 9) + ' magnets. Print on glossy photo paper at 100%.') + ' The link works for about an hour.</p><p>' + openLink(res.url) + '</p>', ok: false, cancel: 'Close' });
+        else h.dialog({ title: which === 'paper' ? T('Bookmarks ready', 'Marca-páginas prontos') : rebuild ? 'Print sheets made again' : which === 'slip' ? 'Packing slip ready' : 'Magnets ready', html: '<p class="small muted">' + (which === 'paper' ? T('Card stock, 2-Sided on, Long Edge, 100%.', 'Papel duro, 2-Sided ligado, Long Edge, 100%.') : rebuild ? 'The magnets PDF (' + h.plural(R.num(res.printSheet && res.printSheet.sheets), 'sheet') + ' of ' + (R.num(res.printSheet && res.printSheet.perPage) || 9) + ') and the packing slip are ready. Here is the magnets one.' : which === 'slip' ? 'Print it on plain paper.' : h.plural(R.num(res.printSheet && res.printSheet.sheets), 'sheet') + ' of ' + (R.num(res.printSheet && res.printSheet.perPage) || 9) + ' magnets. Print on glossy photo paper at 100%.') + ' The link works for about an hour.</p><p>' + openLink(res.url) + '</p>', ok: false, cancel: 'Close' });
         return h.refreshOrder(o.id).then(function () {
           var st = document.getElementById('sheet-status'), fresh = h.findOrder(o.id);
           if (st && fresh) { current = fresh; st.innerHTML = sheetStatus(fresh); }

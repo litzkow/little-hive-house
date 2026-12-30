@@ -22,11 +22,12 @@ function keepable(lines, catalog = P.loadCatalog()) {
     if (!l || typeof l !== "object") return;
     const qty = Math.max(1, Math.min(100, Math.floor(Number(l.qty) || 1)));
     if (l.kind === "design" && catalog.designs[String(l.id)]) out.push({ kind: "design", id: String(l.id), qty });
+    else if (l.kind === "paper" && catalog.paper && catalog.paper.items[String(l.id)]) out.push({ kind: "paper", id: String(l.id), qty });
     else if (l.kind === "package" && catalog.packages[String(l.id)] && !l.design && !l.qr && !l.file) {
       const p = { kind: "package", id: String(l.id), qty };
       if (/^(sc:)?[a-z0-9-]{2,40}$/.test(String(l.style || ""))) p.style = String(l.style);
       out.push(p);
-    } else if (l.kind === "custom" || l.kind === "photos" || l.kind === "package") photos += 1;
+    } else if (l.kind === "custom" || l.kind === "photos" || l.kind === "package" || l.kind === "paper") photos += 1;
   });
   return { lines: out, photos };
 }
@@ -58,6 +59,10 @@ async function loadCart(data) {
   const catalog = P.loadCatalog();
   const lines = s.data().lines.map((l) => {
     if (l.kind === "design") { const d = catalog.designs[l.id]; return d ? { kind: "design", id: l.id, qty: l.qty, title: d.title, collection: d.collectionName || d.collection, price: d.price } : null; }
+    if (l.kind === "paper") {
+      const d = catalog.paper && catalog.paper.items[l.id], t = d && catalog.paper.types[d.type];
+      return d ? { kind: "paper", id: l.id, qty: l.qty, title: d.title, type: d.type, typeName: t.name, size: t.size, price: d.set ? d.price : t.price, set: d.set ? d.set.length : 0 } : null;
+    }
     const p = catalog.packages[l.id];
     return p ? { kind: "package", id: l.id, qty: l.qty, title: p.title, size: p.size, price: p.price, style: l.style || "" } : null;
   }).filter(Boolean);

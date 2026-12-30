@@ -10,7 +10,7 @@ const { esc, str, money, num } = F;
 function lineTotal(it) {
   if (!it) return 0;
   if (typeof it.lineTotal === "number" && Number.isFinite(it.lineTotal)) return it.lineTotal;
-  if (it.kind === "design") return num(it.unit) * Math.max(1, num(it.qty) || 1);
+  if (it.kind === "design" || it.kind === "paper") return num(it.unit) * Math.max(1, num(it.qty) || 1);
   if (it.kind === "photos") return (num(it.price) || num(it.unit)) * Math.max(1, num(it.qty) || 1);
   if (it.kind === "package") return num(it.price) * Math.max(1, num(it.qty) || 1);
   if (it.kind === "custom") return num(it.amount);
@@ -51,6 +51,15 @@ function describe(it, opts = {}) {
       details: [F.collectionName(col), qty > 1 ? (opts.prices === false ? `Qty ${qty}` : `${qty} × ${money(it.unit)}`) : ""].filter(Boolean),
       thumbId: str(it.id),
       alt: `${str(it.title) || F.pretty(slug)} magnet`,
+    };
+  }
+  if (it.kind === "paper") {
+    return {
+      title: str(it.title) || str(it.typeName),
+      details: [`${str(it.typeName)}, ${str(it.size)}`, it.set ? `Set of ${it.set.length}` : "", it.custom && it.words ? `“${F.line(it.words, 80)}”` : "",
+        qty > 1 ? (opts.prices === false ? `Qty ${qty}` : `${qty} × ${money(it.unit)}`) : ""].filter(Boolean),
+      thumbUrl: /^https?:\/\/[^"'<>\s]+\.jpg$/.test(str(it.thumb)) ? str(it.thumb) : "",
+      alt: str(it.title), badge: "✎", badgeSub: "yours",
     };
   }
   if (it.kind === "photos") {

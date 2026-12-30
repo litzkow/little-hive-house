@@ -74,6 +74,10 @@
       return { title: (it.title || it.id) + ' magnet', detail: [colName(it.collection), '2 × 2 in'].filter(Boolean).join(' · '),
                qty: q, amount: (it.unit != null ? it.unit : 5) * q, art: 'img', src: BASE + 'assets/art/' + it.id + '.webp' };
     }
+    if (it.kind === 'paper') {
+      return { title: it.title, detail: [it.typeName, it.size, it.set ? 'Set of ' + it.set.length : ''].filter(Boolean).join(' · '), qty: q, amount: (it.unit || 0) * q,
+               art: it.custom ? HIVE_ART : 'img', src: it.custom ? '' : BASE + 'assets/art/_paper/' + (it.set ? it.set[0] : it.id) + '.webp' };
+    }
     if (it.kind === 'photos') {
       var n = it.photoCount || (it.photos || it.frames || []).length;
       return { title: 'Custom photo magnets', detail: it.packSize + ' magnets' + (n ? ' · ' + n + ' photo' + (n > 1 ? 's' : '') : ''), qty: q,

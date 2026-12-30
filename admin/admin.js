@@ -932,6 +932,7 @@
   function itemsSummary(o) {
     return (o.items || []).map(function (it) {
       if (it.kind === 'design') return R.num(it.qty || 1) + '× ' + (it.title || it.id);
+      if (it.kind === 'paper') return R.num(it.qty || 1) + '× ' + (it.title || it.id) + ' (' + (LANG() === 'pt' ? { bookmark: 'marca-página', card: 'cartão' }[it.type] || 'adesivo' : String(it.typeName).toLowerCase()) + ')';
       if (it.kind === 'photos') return R.num(it.packSize) + '-photo pack';
       if (it.kind === 'package') return (it.title || it.id) + ' (' + R.num(it.size) + ')';
       if (it.kind === 'custom') return it.title || 'Custom order';

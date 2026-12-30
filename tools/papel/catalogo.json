@@ -1,0 +1,2841 @@
+{
+ "types": {
+  "bookmark": {
+   "name": "Bookmark",
+   "size": "2 × 7 in",
+   "price": 4.99,
+   "bundle": {
+    "size": 3,
+    "price": 12
+   }
+  },
+  "sticker": {
+   "name": "Sticker",
+   "size": "2 × 2 in",
+   "price": 3.5,
+   "bundle": {
+    "size": 3,
+    "price": 9
+   }
+  },
+  "sticker-big": {
+   "name": "Large sticker",
+   "size": "3 × 3 in",
+   "price": 4.5,
+   "bundle": {
+    "size": 3,
+    "price": 12
+   }
+  },
+  "card": {
+   "name": "Card",
+   "size": "5 × 7 in",
+   "price": 5.99,
+   "bundle": {
+    "size": 5,
+    "price": 20
+   }
+  }
+ },
+ "items": {
+  "bookmark/new-york": {
+   "type": "bookmark",
+   "title": "New York",
+   "theme": "places",
+   "lang": "en",
+   "base": "new-york"
+  },
+  "bookmark/new-york-pt": {
+   "type": "bookmark",
+   "title": "Nova York",
+   "theme": "places",
+   "lang": "pt",
+   "base": "new-york"
+  },
+  "bookmark/new-york-es": {
+   "type": "bookmark",
+   "title": "Nueva York",
+   "theme": "places",
+   "lang": "es",
+   "base": "new-york"
+  },
+  "bookmark/new-york-fr": {
+   "type": "bookmark",
+   "title": "New York",
+   "theme": "places",
+   "lang": "fr",
+   "base": "new-york"
+  },
+  "bookmark/new-york-fil": {
+   "type": "bookmark",
+   "title": "New York",
+   "theme": "places",
+   "lang": "fil",
+   "base": "new-york"
+  },
+  "bookmark/new-york-vi": {
+   "type": "bookmark",
+   "title": "New York",
+   "theme": "places",
+   "lang": "vi",
+   "base": "new-york"
+  },
+  "bookmark/new-york-zh": {
+   "type": "bookmark",
+   "title": "纽约",
+   "theme": "places",
+   "lang": "zh",
+   "base": "new-york"
+  },
+  "bookmark/new-york-ko": {
+   "type": "bookmark",
+   "title": "뉴욕",
+   "theme": "places",
+   "lang": "ko",
+   "base": "new-york"
+  },
+  "bookmark/new-york-ru": {
+   "type": "bookmark",
+   "title": "Нью-Йорк",
+   "theme": "places",
+   "lang": "ru",
+   "base": "new-york"
+  },
+  "bookmark/new-york-ar": {
+   "type": "bookmark",
+   "title": "نيويورك",
+   "theme": "places",
+   "lang": "ar",
+   "base": "new-york"
+  },
+  "bookmark/san-francisco": {
+   "type": "bookmark",
+   "title": "San Francisco",
+   "theme": "places",
+   "lang": "en",
+   "base": "san-francisco"
+  },
+  "bookmark/san-francisco-pt": {
+   "type": "bookmark",
+   "title": "San Francisco",
+   "theme": "places",
+   "lang": "pt",
+   "base": "san-francisco"
+  },
+  "bookmark/san-francisco-es": {
+   "type": "bookmark",
+   "title": "San Francisco",
+   "theme": "places",
+   "lang": "es",
+   "base": "san-francisco"
+  },
+  "bookmark/san-francisco-fr": {
+   "type": "bookmark",
+   "title": "San Francisco",
+   "theme": "places",
+   "lang": "fr",
+   "base": "san-francisco"
+  },
+  "bookmark/san-francisco-fil": {
+   "type": "bookmark",
+   "title": "San Francisco",
+   "theme": "places",
+   "lang": "fil",
+   "base": "san-francisco"
+  },
+  "bookmark/san-francisco-vi": {
+   "type": "bookmark",
+   "title": "San Francisco",
+   "theme": "places",
+   "lang": "vi",
+   "base": "san-francisco"
+  },
+  "bookmark/san-francisco-zh": {
+   "type": "bookmark",
+   "title": "旧金山",
+   "theme": "places",
+   "lang": "zh",
+   "base": "san-francisco"
+  },
+  "bookmark/san-francisco-ko": {
+   "type": "bookmark",
+   "title": "샌프란시스코",
+   "theme": "places",
+   "lang": "ko",
+   "base": "san-francisco"
+  },
+  "bookmark/san-francisco-ru": {
+   "type": "bookmark",
+   "title": "Сан-Франциско",
+   "theme": "places",
+   "lang": "ru",
+   "base": "san-francisco"
+  },
+  "bookmark/san-francisco-ar": {
+   "type": "bookmark",
+   "title": "سان فرانسيسكو",
+   "theme": "places",
+   "lang": "ar",
+   "base": "san-francisco"
+  },
+  "bookmark/nashville": {
+   "type": "bookmark",
+   "title": "Nashville",
+   "theme": "places",
+   "lang": "en",
+   "base": "nashville"
+  },
+  "bookmark/nashville-pt": {
+   "type": "bookmark",
+   "title": "Nashville",
+   "theme": "places",
+   "lang": "pt",
+   "base": "nashville"
+  },
+  "bookmark/nashville-es": {
+   "type": "bookmark",
+   "title": "Nashville",
+   "theme": "places",
+   "lang": "es",
+   "base": "nashville"
+  },
+  "bookmark/nashville-fr": {
+   "type": "bookmark",
+   "title": "Nashville",
+   "theme": "places",
+   "lang": "fr",
+   "base": "nashville"
+  },
+  "bookmark/nashville-fil": {
+   "type": "bookmark",
+   "title": "Nashville",
+   "theme": "places",
+   "lang": "fil",
+   "base": "nashville"
+  },
+  "bookmark/nashville-vi": {
+   "type": "bookmark",
+   "title": "Nashville",
+   "theme": "places",
+   "lang": "vi",
+   "base": "nashville"
+  },
+  "bookmark/nashville-zh": {
+   "type": "bookmark",
+   "title": "纳什维尔",
+   "theme": "places",
+   "lang": "zh",
+   "base": "nashville"
+  },
+  "bookmark/nashville-ko": {
+   "type": "bookmark",
+   "title": "내슈빌",
+   "theme": "places",
+   "lang": "ko",
+   "base": "nashville"
+  },
+  "bookmark/nashville-ru": {
+   "type": "bookmark",
+   "title": "Нэшвилл",
+   "theme": "places",
+   "lang": "ru",
+   "base": "nashville"
+  },
+  "bookmark/nashville-ar": {
+   "type": "bookmark",
+   "title": "ناشفيل",
+   "theme": "places",
+   "lang": "ar",
+   "base": "nashville"
+  },
+  "bookmark/one-more-chapter": {
+   "type": "bookmark",
+   "title": "Just one more chapter",
+   "theme": "reading",
+   "lang": "en",
+   "base": "one-more-chapter"
+  },
+  "bookmark/one-more-chapter-pt": {
+   "type": "bookmark",
+   "title": "Só mais um capítulo",
+   "theme": "reading",
+   "lang": "pt",
+   "base": "one-more-chapter"
+  },
+  "bookmark/one-more-chapter-es": {
+   "type": "bookmark",
+   "title": "Un capítulo más",
+   "theme": "reading",
+   "lang": "es",
+   "base": "one-more-chapter"
+  },
+  "bookmark/one-more-chapter-fr": {
+   "type": "bookmark",
+   "title": "Encore un chapitre",
+   "theme": "reading",
+   "lang": "fr",
+   "base": "one-more-chapter"
+  },
+  "bookmark/one-more-chapter-fil": {
+   "type": "bookmark",
+   "title": "Isang kabanata na lang",
+   "theme": "reading",
+   "lang": "fil",
+   "base": "one-more-chapter"
+  },
+  "bookmark/one-more-chapter-vi": {
+   "type": "bookmark",
+   "title": "Thêm một chương nữa",
+   "theme": "reading",
+   "lang": "vi",
+   "base": "one-more-chapter"
+  },
+  "bookmark/one-more-chapter-zh": {
+   "type": "bookmark",
+   "title": "再看一章",
+   "theme": "reading",
+   "lang": "zh",
+   "base": "one-more-chapter"
+  },
+  "bookmark/one-more-chapter-ko": {
+   "type": "bookmark",
+   "title": "딱 한 장만 더",
+   "theme": "reading",
+   "lang": "ko",
+   "base": "one-more-chapter"
+  },
+  "bookmark/one-more-chapter-ru": {
+   "type": "bookmark",
+   "title": "Ещё одна глава",
+   "theme": "reading",
+   "lang": "ru",
+   "base": "one-more-chapter"
+  },
+  "bookmark/one-more-chapter-ar": {
+   "type": "bookmark",
+   "title": "فصل واحد بعد",
+   "theme": "reading",
+   "lang": "ar",
+   "base": "one-more-chapter"
+  },
+  "bookmark/dream-a-little": {
+   "type": "bookmark",
+   "title": "Dream a little longer",
+   "theme": "reading",
+   "lang": "en",
+   "base": "dream-a-little"
+  },
+  "bookmark/dream-a-little-pt": {
+   "type": "bookmark",
+   "title": "Sonhe mais um pouquinho",
+   "theme": "reading",
+   "lang": "pt",
+   "base": "dream-a-little"
+  },
+  "bookmark/dream-a-little-es": {
+   "type": "bookmark",
+   "title": "Sueña un poco más",
+   "theme": "reading",
+   "lang": "es",
+   "base": "dream-a-little"
+  },
+  "bookmark/dream-a-little-fr": {
+   "type": "bookmark",
+   "title": "Rêve encore un peu",
+   "theme": "reading",
+   "lang": "fr",
+   "base": "dream-a-little"
+  },
+  "bookmark/dream-a-little-fil": {
+   "type": "bookmark",
+   "title": "Mangarap pa nang kaunti",
+   "theme": "reading",
+   "lang": "fil",
+   "base": "dream-a-little"
+  },
+  "bookmark/dream-a-little-vi": {
+   "type": "bookmark",
+   "title": "Mơ thêm chút nữa",
+   "theme": "reading",
+   "lang": "vi",
+   "base": "dream-a-little"
+  },
+  "bookmark/dream-a-little-zh": {
+   "type": "bookmark",
+   "title": "再多做一会儿梦",
+   "theme": "reading",
+   "lang": "zh",
+   "base": "dream-a-little"
+  },
+  "bookmark/dream-a-little-ko": {
+   "type": "bookmark",
+   "title": "조금만 더 꿈꿔요",
+   "theme": "reading",
+   "lang": "ko",
+   "base": "dream-a-little"
+  },
+  "bookmark/dream-a-little-ru": {
+   "type": "bookmark",
+   "title": "Помечтай ещё немного",
+   "theme": "reading",
+   "lang": "ru",
+   "base": "dream-a-little"
+  },
+  "bookmark/dream-a-little-ar": {
+   "type": "bookmark",
+   "title": "احلم قليلًا بعد",
+   "theme": "reading",
+   "lang": "ar",
+   "base": "dream-a-little"
+  },
+  "bookmark/good-night-stories": {
+   "type": "bookmark",
+   "title": "Good night stories",
+   "theme": "reading",
+   "lang": "en",
+   "base": "good-night-stories"
+  },
+  "bookmark/good-night-stories-pt": {
+   "type": "bookmark",
+   "title": "Histórias de boa-noite",
+   "theme": "reading",
+   "lang": "pt",
+   "base": "good-night-stories"
+  },
+  "bookmark/good-night-stories-es": {
+   "type": "bookmark",
+   "title": "Cuentos de buenas noches",
+   "theme": "reading",
+   "lang": "es",
+   "base": "good-night-stories"
+  },
+  "bookmark/good-night-stories-fr": {
+   "type": "bookmark",
+   "title": "Histoires du soir",
+   "theme": "reading",
+   "lang": "fr",
+   "base": "good-night-stories"
+  },
+  "bookmark/good-night-stories-fil": {
+   "type": "bookmark",
+   "title": "Mga kuwento bago matulog",
+   "theme": "reading",
+   "lang": "fil",
+   "base": "good-night-stories"
+  },
+  "bookmark/good-night-stories-vi": {
+   "type": "bookmark",
+   "title": "Chuyện kể trước giờ ngủ",
+   "theme": "reading",
+   "lang": "vi",
+   "base": "good-night-stories"
+  },
+  "bookmark/good-night-stories-zh": {
+   "type": "bookmark",
+   "title": "睡前故事",
+   "theme": "reading",
+   "lang": "zh",
+   "base": "good-night-stories"
+  },
+  "bookmark/good-night-stories-ko": {
+   "type": "bookmark",
+   "title": "잠자리 이야기",
+   "theme": "reading",
+   "lang": "ko",
+   "base": "good-night-stories"
+  },
+  "bookmark/good-night-stories-ru": {
+   "type": "bookmark",
+   "title": "Сказки на ночь",
+   "theme": "reading",
+   "lang": "ru",
+   "base": "good-night-stories"
+  },
+  "bookmark/good-night-stories-ar": {
+   "type": "bookmark",
+   "title": "حكايات قبل النوم",
+   "theme": "reading",
+   "lang": "ar",
+   "base": "good-night-stories"
+  },
+  "bookmark/one-page-at-a-time": {
+   "type": "bookmark",
+   "title": "One page at a time",
+   "theme": "reading",
+   "lang": "en",
+   "base": "one-page-at-a-time"
+  },
+  "bookmark/one-page-at-a-time-pt": {
+   "type": "bookmark",
+   "title": "Uma página de cada vez",
+   "theme": "reading",
+   "lang": "pt",
+   "base": "one-page-at-a-time"
+  },
+  "bookmark/one-page-at-a-time-es": {
+   "type": "bookmark",
+   "title": "Una página a la vez",
+   "theme": "reading",
+   "lang": "es",
+   "base": "one-page-at-a-time"
+  },
+  "bookmark/one-page-at-a-time-fr": {
+   "type": "bookmark",
+   "title": "Une page à la fois",
+   "theme": "reading",
+   "lang": "fr",
+   "base": "one-page-at-a-time"
+  },
+  "bookmark/one-page-at-a-time-fil": {
+   "type": "bookmark",
+   "title": "Isa-isang pahina",
+   "theme": "reading",
+   "lang": "fil",
+   "base": "one-page-at-a-time"
+  },
+  "bookmark/one-page-at-a-time-vi": {
+   "type": "bookmark",
+   "title": "Từng trang một",
+   "theme": "reading",
+   "lang": "vi",
+   "base": "one-page-at-a-time"
+  },
+  "bookmark/one-page-at-a-time-zh": {
+   "type": "bookmark",
+   "title": "一页一页慢慢读",
+   "theme": "reading",
+   "lang": "zh",
+   "base": "one-page-at-a-time"
+  },
+  "bookmark/one-page-at-a-time-ko": {
+   "type": "bookmark",
+   "title": "한 번에 한 쪽씩",
+   "theme": "reading",
+   "lang": "ko",
+   "base": "one-page-at-a-time"
+  },
+  "bookmark/one-page-at-a-time-ru": {
+   "type": "bookmark",
+   "title": "Страница за страницей",
+   "theme": "reading",
+   "lang": "ru",
+   "base": "one-page-at-a-time"
+  },
+  "bookmark/one-page-at-a-time-ar": {
+   "type": "bookmark",
+   "title": "صفحة بعد صفحة",
+   "theme": "reading",
+   "lang": "ar",
+   "base": "one-page-at-a-time"
+  },
+  "bookmark/stay-up-late": {
+   "type": "bookmark",
+   "title": "Stay up, read late",
+   "theme": "reading",
+   "lang": "en",
+   "base": "stay-up-late"
+  },
+  "bookmark/stay-up-late-pt": {
+   "type": "bookmark",
+   "title": "Durma tarde, leia mais",
+   "theme": "reading",
+   "lang": "pt",
+   "base": "stay-up-late"
+  },
+  "bookmark/stay-up-late-es": {
+   "type": "bookmark",
+   "title": "Trasnocha leyendo",
+   "theme": "reading",
+   "lang": "es",
+   "base": "stay-up-late"
+  },
+  "bookmark/stay-up-late-fr": {
+   "type": "bookmark",
+   "title": "Veille tard, lis encore",
+   "theme": "reading",
+   "lang": "fr",
+   "base": "stay-up-late"
+  },
+  "bookmark/stay-up-late-fil": {
+   "type": "bookmark",
+   "title": "Magpuyat sa pagbabasa",
+   "theme": "reading",
+   "lang": "fil",
+   "base": "stay-up-late"
+  },
+  "bookmark/stay-up-late-vi": {
+   "type": "bookmark",
+   "title": "Thức khuya đọc sách",
+   "theme": "reading",
+   "lang": "vi",
+   "base": "stay-up-late"
+  },
+  "bookmark/stay-up-late-zh": {
+   "type": "bookmark",
+   "title": "熬夜看书",
+   "theme": "reading",
+   "lang": "zh",
+   "base": "stay-up-late"
+  },
+  "bookmark/stay-up-late-ko": {
+   "type": "bookmark",
+   "title": "밤늦도록 책 읽기",
+   "theme": "reading",
+   "lang": "ko",
+   "base": "stay-up-late"
+  },
+  "bookmark/stay-up-late-ru": {
+   "type": "bookmark",
+   "title": "Читай допоздна",
+   "theme": "reading",
+   "lang": "ru",
+   "base": "stay-up-late"
+  },
+  "bookmark/stay-up-late-ar": {
+   "type": "bookmark",
+   "title": "اسهر مع كتاب",
+   "theme": "reading",
+   "lang": "ar",
+   "base": "stay-up-late"
+  },
+  "bookmark/bloom": {
+   "type": "bookmark",
+   "title": "Bloom at your own pace",
+   "theme": "nature",
+   "lang": "en",
+   "base": "bloom"
+  },
+  "bookmark/bloom-pt": {
+   "type": "bookmark",
+   "title": "Floresça no seu tempo",
+   "theme": "nature",
+   "lang": "pt",
+   "base": "bloom"
+  },
+  "bookmark/bloom-es": {
+   "type": "bookmark",
+   "title": "Florece a tu ritmo",
+   "theme": "nature",
+   "lang": "es",
+   "base": "bloom"
+  },
+  "bookmark/bloom-fr": {
+   "type": "bookmark",
+   "title": "Fleuris à ton rythme",
+   "theme": "nature",
+   "lang": "fr",
+   "base": "bloom"
+  },
+  "bookmark/bloom-fil": {
+   "type": "bookmark",
+   "title": "Mamukadkad sa sarili mong panahon",
+   "theme": "nature",
+   "lang": "fil",
+   "base": "bloom"
+  },
+  "bookmark/bloom-vi": {
+   "type": "bookmark",
+   "title": "Nở hoa theo nhịp của bạn",
+   "theme": "nature",
+   "lang": "vi",
+   "base": "bloom"
+  },
+  "bookmark/bloom-zh": {
+   "type": "bookmark",
+   "title": "按自己的节奏绽放",
+   "theme": "nature",
+   "lang": "zh",
+   "base": "bloom"
+  },
+  "bookmark/bloom-ko": {
+   "type": "bookmark",
+   "title": "나만의 속도로 피어나요",
+   "theme": "nature",
+   "lang": "ko",
+   "base": "bloom"
+  },
+  "bookmark/bloom-ru": {
+   "type": "bookmark",
+   "title": "Расцветай в своём ритме",
+   "theme": "nature",
+   "lang": "ru",
+   "base": "bloom"
+  },
+  "bookmark/bloom-ar": {
+   "type": "bookmark",
+   "title": "أزهر على مهلك",
+   "theme": "nature",
+   "lang": "ar",
+   "base": "bloom"
+  },
+  "bookmark/grow-slowly": {
+   "type": "bookmark",
+   "title": "Grow slowly and strong",
+   "theme": "nature",
+   "lang": "en",
+   "base": "grow-slowly"
+  },
+  "bookmark/grow-slowly-pt": {
+   "type": "bookmark",
+   "title": "Cresça devagar e forte",
+   "theme": "nature",
+   "lang": "pt",
+   "base": "grow-slowly"
+  },
+  "bookmark/grow-slowly-es": {
+   "type": "bookmark",
+   "title": "Crece despacio y fuerte",
+   "theme": "nature",
+   "lang": "es",
+   "base": "grow-slowly"
+  },
+  "bookmark/grow-slowly-fr": {
+   "type": "bookmark",
+   "title": "Grandis lentement et sûrement",
+   "theme": "nature",
+   "lang": "fr",
+   "base": "grow-slowly"
+  },
+  "bookmark/grow-slowly-fil": {
+   "type": "bookmark",
+   "title": "Lumago nang dahan-dahan at matatag",
+   "theme": "nature",
+   "lang": "fil",
+   "base": "grow-slowly"
+  },
+  "bookmark/grow-slowly-vi": {
+   "type": "bookmark",
+   "title": "Lớn chậm mà vững",
+   "theme": "nature",
+   "lang": "vi",
+   "base": "grow-slowly"
+  },
+  "bookmark/grow-slowly-zh": {
+   "type": "bookmark",
+   "title": "慢慢长稳稳长",
+   "theme": "nature",
+   "lang": "zh",
+   "base": "grow-slowly"
+  },
+  "bookmark/grow-slowly-ko": {
+   "type": "bookmark",
+   "title": "천천히 단단하게 자라요",
+   "theme": "nature",
+   "lang": "ko",
+   "base": "grow-slowly"
+  },
+  "bookmark/grow-slowly-ru": {
+   "type": "bookmark",
+   "title": "Расти медленно, но крепко",
+   "theme": "nature",
+   "lang": "ru",
+   "base": "grow-slowly"
+  },
+  "bookmark/grow-slowly-ar": {
+   "type": "bookmark",
+   "title": "انمُ ببطء وبقوة",
+   "theme": "nature",
+   "lang": "ar",
+   "base": "grow-slowly"
+  },
+  "bookmark/wild-and-free": {
+   "type": "bookmark",
+   "title": "Wild and free, always",
+   "theme": "nature",
+   "lang": "en",
+   "base": "wild-and-free"
+  },
+  "bookmark/wild-and-free-pt": {
+   "type": "bookmark",
+   "title": "Livre e selvagem",
+   "theme": "nature",
+   "lang": "pt",
+   "base": "wild-and-free"
+  },
+  "bookmark/wild-and-free-es": {
+   "type": "bookmark",
+   "title": "Salvaje y libre",
+   "theme": "nature",
+   "lang": "es",
+   "base": "wild-and-free"
+  },
+  "bookmark/wild-and-free-fr": {
+   "type": "bookmark",
+   "title": "Sauvage et libre",
+   "theme": "nature",
+   "lang": "fr",
+   "base": "wild-and-free"
+  },
+  "bookmark/wild-and-free-fil": {
+   "type": "bookmark",
+   "title": "Malaya at ligaw",
+   "theme": "nature",
+   "lang": "fil",
+   "base": "wild-and-free"
+  },
+  "bookmark/wild-and-free-vi": {
+   "type": "bookmark",
+   "title": "Hoang dã và tự do",
+   "theme": "nature",
+   "lang": "vi",
+   "base": "wild-and-free"
+  },
+  "bookmark/wild-and-free-zh": {
+   "type": "bookmark",
+   "title": "自由自在",
+   "theme": "nature",
+   "lang": "zh",
+   "base": "wild-and-free"
+  },
+  "bookmark/wild-and-free-ko": {
+   "type": "bookmark",
+   "title": "자유롭게",
+   "theme": "nature",
+   "lang": "ko",
+   "base": "wild-and-free"
+  },
+  "bookmark/wild-and-free-ru": {
+   "type": "bookmark",
+   "title": "Дикая и свободная",
+   "theme": "nature",
+   "lang": "ru",
+   "base": "wild-and-free"
+  },
+  "bookmark/wild-and-free-ar": {
+   "type": "bookmark",
+   "title": "حُرّ وطليق",
+   "theme": "nature",
+   "lang": "ar",
+   "base": "wild-and-free"
+  },
+  "bookmark/this-too-shall-pass": {
+   "type": "bookmark",
+   "title": "This too shall pass",
+   "theme": "nature",
+   "lang": "en",
+   "base": "this-too-shall-pass"
+  },
+  "bookmark/this-too-shall-pass-pt": {
+   "type": "bookmark",
+   "title": "Isso também vai passar",
+   "theme": "nature",
+   "lang": "pt",
+   "base": "this-too-shall-pass"
+  },
+  "bookmark/this-too-shall-pass-es": {
+   "type": "bookmark",
+   "title": "Esto también pasará",
+   "theme": "nature",
+   "lang": "es",
+   "base": "this-too-shall-pass"
+  },
+  "bookmark/this-too-shall-pass-fr": {
+   "type": "bookmark",
+   "title": "Ça aussi, ça passera",
+   "theme": "nature",
+   "lang": "fr",
+   "base": "this-too-shall-pass"
+  },
+  "bookmark/this-too-shall-pass-fil": {
+   "type": "bookmark",
+   "title": "Lilipas din ito",
+   "theme": "nature",
+   "lang": "fil",
+   "base": "this-too-shall-pass"
+  },
+  "bookmark/this-too-shall-pass-vi": {
+   "type": "bookmark",
+   "title": "Rồi chuyện này cũng sẽ qua",
+   "theme": "nature",
+   "lang": "vi",
+   "base": "this-too-shall-pass"
+  },
+  "bookmark/this-too-shall-pass-zh": {
+   "type": "bookmark",
+   "title": "这也会过去的",
+   "theme": "nature",
+   "lang": "zh",
+   "base": "this-too-shall-pass"
+  },
+  "bookmark/this-too-shall-pass-ko": {
+   "type": "bookmark",
+   "title": "이 또한 지나가리라",
+   "theme": "nature",
+   "lang": "ko",
+   "base": "this-too-shall-pass"
+  },
+  "bookmark/this-too-shall-pass-ru": {
+   "type": "bookmark",
+   "title": "И это пройдёт",
+   "theme": "nature",
+   "lang": "ru",
+   "base": "this-too-shall-pass"
+  },
+  "bookmark/this-too-shall-pass-ar": {
+   "type": "bookmark",
+   "title": "وهذا أيضًا سيمضي",
+   "theme": "nature",
+   "lang": "ar",
+   "base": "this-too-shall-pass"
+  },
+  "bookmark/for-you-mom": {
+   "type": "bookmark",
+   "title": "To the best mom",
+   "theme": "gifts",
+   "lang": "en",
+   "base": "for-you-mom"
+  },
+  "bookmark/for-you-mom-pt": {
+   "type": "bookmark",
+   "title": "Para a melhor mãe do mundo",
+   "theme": "gifts",
+   "lang": "pt",
+   "base": "for-you-mom"
+  },
+  "bookmark/for-you-mom-es": {
+   "type": "bookmark",
+   "title": "Para la mejor mamá del mundo",
+   "theme": "gifts",
+   "lang": "es",
+   "base": "for-you-mom"
+  },
+  "bookmark/for-you-mom-fr": {
+   "type": "bookmark",
+   "title": "À la meilleure maman du monde",
+   "theme": "gifts",
+   "lang": "fr",
+   "base": "for-you-mom"
+  },
+  "bookmark/for-you-mom-fil": {
+   "type": "bookmark",
+   "title": "Para sa pinakamahusay na nanay",
+   "theme": "gifts",
+   "lang": "fil",
+   "base": "for-you-mom"
+  },
+  "bookmark/for-you-mom-vi": {
+   "type": "bookmark",
+   "title": "Tặng mẹ tuyệt vời nhất",
+   "theme": "gifts",
+   "lang": "vi",
+   "base": "for-you-mom"
+  },
+  "bookmark/for-you-mom-zh": {
+   "type": "bookmark",
+   "title": "献给最棒的妈妈",
+   "theme": "gifts",
+   "lang": "zh",
+   "base": "for-you-mom"
+  },
+  "bookmark/for-you-mom-ko": {
+   "type": "bookmark",
+   "title": "세상에서 제일 좋은 엄마에게",
+   "theme": "gifts",
+   "lang": "ko",
+   "base": "for-you-mom"
+  },
+  "bookmark/for-you-mom-ru": {
+   "type": "bookmark",
+   "title": "Лучшей маме на свете",
+   "theme": "gifts",
+   "lang": "ru",
+   "base": "for-you-mom"
+  },
+  "bookmark/for-you-mom-ar": {
+   "type": "bookmark",
+   "title": "إلى أفضل أم في العالم",
+   "theme": "gifts",
+   "lang": "ar",
+   "base": "for-you-mom"
+  },
+  "bookmark/thank-you-teacher": {
+   "type": "bookmark",
+   "title": "Thank you for helping me grow",
+   "theme": "gifts",
+   "lang": "en",
+   "base": "thank-you-teacher"
+  },
+  "bookmark/thank-you-teacher-pt": {
+   "type": "bookmark",
+   "title": "Obrigado por me ajudar a crescer",
+   "theme": "gifts",
+   "lang": "pt",
+   "base": "thank-you-teacher"
+  },
+  "bookmark/thank-you-teacher-es": {
+   "type": "bookmark",
+   "title": "Gracias por ayudarme a crecer",
+   "theme": "gifts",
+   "lang": "es",
+   "base": "thank-you-teacher"
+  },
+  "bookmark/thank-you-teacher-fr": {
+   "type": "bookmark",
+   "title": "Merci de m’avoir aidé à grandir",
+   "theme": "gifts",
+   "lang": "fr",
+   "base": "thank-you-teacher"
+  },
+  "bookmark/thank-you-teacher-fil": {
+   "type": "bookmark",
+   "title": "Salamat sa pagtulong mong lumago ako",
+   "theme": "gifts",
+   "lang": "fil",
+   "base": "thank-you-teacher"
+  },
+  "bookmark/thank-you-teacher-vi": {
+   "type": "bookmark",
+   "title": "Cảm ơn thầy cô đã giúp em trưởng thành",
+   "theme": "gifts",
+   "lang": "vi",
+   "base": "thank-you-teacher"
+  },
+  "bookmark/thank-you-teacher-zh": {
+   "type": "bookmark",
+   "title": "谢谢您陪我成长",
+   "theme": "gifts",
+   "lang": "zh",
+   "base": "thank-you-teacher"
+  },
+  "bookmark/thank-you-teacher-ko": {
+   "type": "bookmark",
+   "title": "자라게 도와주셔서 감사해요",
+   "theme": "gifts",
+   "lang": "ko",
+   "base": "thank-you-teacher"
+  },
+  "bookmark/thank-you-teacher-ru": {
+   "type": "bookmark",
+   "title": "Спасибо, что помогли мне вырасти",
+   "theme": "gifts",
+   "lang": "ru",
+   "base": "thank-you-teacher"
+  },
+  "bookmark/thank-you-teacher-ar": {
+   "type": "bookmark",
+   "title": "شكرًا لأنك ساعدتني على النمو",
+   "theme": "gifts",
+   "lang": "ar",
+   "base": "thank-you-teacher"
+  },
+  "bookmark/grandma-garden": {
+   "type": "bookmark",
+   "title": "Grandma’s garden of stories",
+   "theme": "gifts",
+   "lang": "en",
+   "base": "grandma-garden"
+  },
+  "bookmark/grandma-garden-pt": {
+   "type": "bookmark",
+   "title": "O jardim de histórias da vovó",
+   "theme": "gifts",
+   "lang": "pt",
+   "base": "grandma-garden"
+  },
+  "bookmark/grandma-garden-es": {
+   "type": "bookmark",
+   "title": "El jardín de cuentos de la abuela",
+   "theme": "gifts",
+   "lang": "es",
+   "base": "grandma-garden"
+  },
+  "bookmark/grandma-garden-fr": {
+   "type": "bookmark",
+   "title": "Le jardin d’histoires de mamie",
+   "theme": "gifts",
+   "lang": "fr",
+   "base": "grandma-garden"
+  },
+  "bookmark/grandma-garden-fil": {
+   "type": "bookmark",
+   "title": "Hardin ng mga kuwento ni lola",
+   "theme": "gifts",
+   "lang": "fil",
+   "base": "grandma-garden"
+  },
+  "bookmark/grandma-garden-vi": {
+   "type": "bookmark",
+   "title": "Vườn chuyện của bà",
+   "theme": "gifts",
+   "lang": "vi",
+   "base": "grandma-garden"
+  },
+  "bookmark/grandma-garden-zh": {
+   "type": "bookmark",
+   "title": "奶奶的故事花园",
+   "theme": "gifts",
+   "lang": "zh",
+   "base": "grandma-garden"
+  },
+  "bookmark/grandma-garden-ko": {
+   "type": "bookmark",
+   "title": "할머니의 이야기 정원",
+   "theme": "gifts",
+   "lang": "ko",
+   "base": "grandma-garden"
+  },
+  "bookmark/grandma-garden-ru": {
+   "type": "bookmark",
+   "title": "Бабушкин сад историй",
+   "theme": "gifts",
+   "lang": "ru",
+   "base": "grandma-garden"
+  },
+  "bookmark/grandma-garden-ar": {
+   "type": "bookmark",
+   "title": "حديقة حكايات جدتي",
+   "theme": "gifts",
+   "lang": "ar",
+   "base": "grandma-garden"
+  },
+  "bookmark/lost-in-a-book": {
+   "type": "bookmark",
+   "title": "Lost in a good book",
+   "theme": "reading",
+   "lang": "en",
+   "base": "lost-in-a-book"
+  },
+  "bookmark/lost-in-a-book-pt": {
+   "type": "bookmark",
+   "title": "Perdido num bom livro",
+   "theme": "reading",
+   "lang": "pt",
+   "base": "lost-in-a-book"
+  },
+  "bookmark/lost-in-a-book-es": {
+   "type": "bookmark",
+   "title": "Perdido en un buen libro",
+   "theme": "reading",
+   "lang": "es",
+   "base": "lost-in-a-book"
+  },
+  "bookmark/lost-in-a-book-fr": {
+   "type": "bookmark",
+   "title": "Perdu dans un bon livre",
+   "theme": "reading",
+   "lang": "fr",
+   "base": "lost-in-a-book"
+  },
+  "bookmark/lost-in-a-book-fil": {
+   "type": "bookmark",
+   "title": "Nawawala sa magandang aklat",
+   "theme": "reading",
+   "lang": "fil",
+   "base": "lost-in-a-book"
+  },
+  "bookmark/lost-in-a-book-vi": {
+   "type": "bookmark",
+   "title": "Lạc vào một cuốn sách hay",
+   "theme": "reading",
+   "lang": "vi",
+   "base": "lost-in-a-book"
+  },
+  "bookmark/lost-in-a-book-zh": {
+   "type": "bookmark",
+   "title": "沉浸在一本好书里",
+   "theme": "reading",
+   "lang": "zh",
+   "base": "lost-in-a-book"
+  },
+  "bookmark/lost-in-a-book-ko": {
+   "type": "bookmark",
+   "title": "좋은 책에 푹 빠져",
+   "theme": "reading",
+   "lang": "ko",
+   "base": "lost-in-a-book"
+  },
+  "bookmark/lost-in-a-book-ru": {
+   "type": "bookmark",
+   "title": "С головой в книге",
+   "theme": "reading",
+   "lang": "ru",
+   "base": "lost-in-a-book"
+  },
+  "bookmark/lost-in-a-book-ar": {
+   "type": "bookmark",
+   "title": "تائه في كتاب جميل",
+   "theme": "reading",
+   "lang": "ar",
+   "base": "lost-in-a-book"
+  },
+  "bookmark/into-the-woods": {
+   "type": "bookmark",
+   "title": "Into the quiet woods",
+   "theme": "nature",
+   "lang": "en",
+   "base": "into-the-woods"
+  },
+  "bookmark/into-the-woods-pt": {
+   "type": "bookmark",
+   "title": "No silêncio da floresta",
+   "theme": "nature",
+   "lang": "pt",
+   "base": "into-the-woods"
+  },
+  "bookmark/into-the-woods-es": {
+   "type": "bookmark",
+   "title": "En la calma del bosque",
+   "theme": "nature",
+   "lang": "es",
+   "base": "into-the-woods"
+  },
+  "bookmark/into-the-woods-fr": {
+   "type": "bookmark",
+   "title": "Au calme de la forêt",
+   "theme": "nature",
+   "lang": "fr",
+   "base": "into-the-woods"
+  },
+  "bookmark/into-the-woods-fil": {
+   "type": "bookmark",
+   "title": "Sa tahimik na gubat",
+   "theme": "nature",
+   "lang": "fil",
+   "base": "into-the-woods"
+  },
+  "bookmark/into-the-woods-vi": {
+   "type": "bookmark",
+   "title": "Vào rừng yên tĩnh",
+   "theme": "nature",
+   "lang": "vi",
+   "base": "into-the-woods"
+  },
+  "bookmark/into-the-woods-zh": {
+   "type": "bookmark",
+   "title": "走进安静的森林",
+   "theme": "nature",
+   "lang": "zh",
+   "base": "into-the-woods"
+  },
+  "bookmark/into-the-woods-ko": {
+   "type": "bookmark",
+   "title": "고요한 숲속으로",
+   "theme": "nature",
+   "lang": "ko",
+   "base": "into-the-woods"
+  },
+  "bookmark/into-the-woods-ru": {
+   "type": "bookmark",
+   "title": "В тихий лес",
+   "theme": "nature",
+   "lang": "ru",
+   "base": "into-the-woods"
+  },
+  "bookmark/into-the-woods-ar": {
+   "type": "bookmark",
+   "title": "إلى هدوء الغابة",
+   "theme": "nature",
+   "lang": "ar",
+   "base": "into-the-woods"
+  },
+  "bookmark/find-the-quiet": {
+   "type": "bookmark",
+   "title": "Find your own quiet",
+   "theme": "nature",
+   "lang": "en",
+   "base": "find-the-quiet"
+  },
+  "bookmark/find-the-quiet-pt": {
+   "type": "bookmark",
+   "title": "Encontre o seu silêncio",
+   "theme": "nature",
+   "lang": "pt",
+   "base": "find-the-quiet"
+  },
+  "bookmark/find-the-quiet-es": {
+   "type": "bookmark",
+   "title": "Encuentra tu calma",
+   "theme": "nature",
+   "lang": "es",
+   "base": "find-the-quiet"
+  },
+  "bookmark/find-the-quiet-fr": {
+   "type": "bookmark",
+   "title": "Trouve ton calme",
+   "theme": "nature",
+   "lang": "fr",
+   "base": "find-the-quiet"
+  },
+  "bookmark/find-the-quiet-fil": {
+   "type": "bookmark",
+   "title": "Hanapin ang iyong katahimikan",
+   "theme": "nature",
+   "lang": "fil",
+   "base": "find-the-quiet"
+  },
+  "bookmark/find-the-quiet-vi": {
+   "type": "bookmark",
+   "title": "Tìm khoảng lặng của mình",
+   "theme": "nature",
+   "lang": "vi",
+   "base": "find-the-quiet"
+  },
+  "bookmark/find-the-quiet-zh": {
+   "type": "bookmark",
+   "title": "找到自己的那份宁静",
+   "theme": "nature",
+   "lang": "zh",
+   "base": "find-the-quiet"
+  },
+  "bookmark/find-the-quiet-ko": {
+   "type": "bookmark",
+   "title": "나만의 고요를 찾아서",
+   "theme": "nature",
+   "lang": "ko",
+   "base": "find-the-quiet"
+  },
+  "bookmark/find-the-quiet-ru": {
+   "type": "bookmark",
+   "title": "Найди свою тишину",
+   "theme": "nature",
+   "lang": "ru",
+   "base": "find-the-quiet"
+  },
+  "bookmark/find-the-quiet-ar": {
+   "type": "bookmark",
+   "title": "جِد سكينتك",
+   "theme": "nature",
+   "lang": "ar",
+   "base": "find-the-quiet"
+  },
+  "bookmark/hello-from-the-trees": {
+   "type": "bookmark",
+   "title": "Hello from the trees",
+   "theme": "nature",
+   "lang": "en",
+   "base": "hello-from-the-trees"
+  },
+  "bookmark/hello-from-the-trees-pt": {
+   "type": "bookmark",
+   "title": "As árvores mandam um oi",
+   "theme": "nature",
+   "lang": "pt",
+   "base": "hello-from-the-trees"
+  },
+  "bookmark/hello-from-the-trees-es": {
+   "type": "bookmark",
+   "title": "Saludos desde los árboles",
+   "theme": "nature",
+   "lang": "es",
+   "base": "hello-from-the-trees"
+  },
+  "bookmark/hello-from-the-trees-fr": {
+   "type": "bookmark",
+   "title": "Bonjour de la part des arbres",
+   "theme": "nature",
+   "lang": "fr",
+   "base": "hello-from-the-trees"
+  },
+  "bookmark/hello-from-the-trees-fil": {
+   "type": "bookmark",
+   "title": "Kumusta mula sa mga puno",
+   "theme": "nature",
+   "lang": "fil",
+   "base": "hello-from-the-trees"
+  },
+  "bookmark/hello-from-the-trees-vi": {
+   "type": "bookmark",
+   "title": "Lời chào từ rừng cây",
+   "theme": "nature",
+   "lang": "vi",
+   "base": "hello-from-the-trees"
+  },
+  "bookmark/hello-from-the-trees-zh": {
+   "type": "bookmark",
+   "title": "来自树林的问候",
+   "theme": "nature",
+   "lang": "zh",
+   "base": "hello-from-the-trees"
+  },
+  "bookmark/hello-from-the-trees-ko": {
+   "type": "bookmark",
+   "title": "나무들이 보내는 인사",
+   "theme": "nature",
+   "lang": "ko",
+   "base": "hello-from-the-trees"
+  },
+  "bookmark/hello-from-the-trees-ru": {
+   "type": "bookmark",
+   "title": "Привет от деревьев",
+   "theme": "nature",
+   "lang": "ru",
+   "base": "hello-from-the-trees"
+  },
+  "bookmark/hello-from-the-trees-ar": {
+   "type": "bookmark",
+   "title": "تحية من الأشجار",
+   "theme": "nature",
+   "lang": "ar",
+   "base": "hello-from-the-trees"
+  },
+  "bookmark/winter-reading": {
+   "type": "bookmark",
+   "title": "Winter reading days",
+   "theme": "reading",
+   "lang": "en",
+   "base": "winter-reading"
+  },
+  "bookmark/winter-reading-pt": {
+   "type": "bookmark",
+   "title": "Dias frios, bons livros",
+   "theme": "reading",
+   "lang": "pt",
+   "base": "winter-reading"
+  },
+  "bookmark/winter-reading-es": {
+   "type": "bookmark",
+   "title": "Días de frío, buenos libros",
+   "theme": "reading",
+   "lang": "es",
+   "base": "winter-reading"
+  },
+  "bookmark/winter-reading-fr": {
+   "type": "bookmark",
+   "title": "Jours d’hiver, bons livres",
+   "theme": "reading",
+   "lang": "fr",
+   "base": "winter-reading"
+  },
+  "bookmark/winter-reading-fil": {
+   "type": "bookmark",
+   "title": "Malamig na araw, magandang aklat",
+   "theme": "reading",
+   "lang": "fil",
+   "base": "winter-reading"
+  },
+  "bookmark/winter-reading-vi": {
+   "type": "bookmark",
+   "title": "Ngày đông đọc sách",
+   "theme": "reading",
+   "lang": "vi",
+   "base": "winter-reading"
+  },
+  "bookmark/winter-reading-zh": {
+   "type": "bookmark",
+   "title": "冬日读书天",
+   "theme": "reading",
+   "lang": "zh",
+   "base": "winter-reading"
+  },
+  "bookmark/winter-reading-ko": {
+   "type": "bookmark",
+   "title": "겨울날의 독서",
+   "theme": "reading",
+   "lang": "ko",
+   "base": "winter-reading"
+  },
+  "bookmark/winter-reading-ru": {
+   "type": "bookmark",
+   "title": "Зимние дни с книгой",
+   "theme": "reading",
+   "lang": "ru",
+   "base": "winter-reading"
+  },
+  "bookmark/winter-reading-ar": {
+   "type": "bookmark",
+   "title": "أيام الشتاء والكتب",
+   "theme": "reading",
+   "lang": "ar",
+   "base": "winter-reading"
+  },
+  "bookmark/be-still": {
+   "type": "bookmark",
+   "title": "Be still and know",
+   "theme": "faith",
+   "lang": "en",
+   "base": "be-still"
+  },
+  "bookmark/be-still-pt": {
+   "type": "bookmark",
+   "title": "Aquietai-vos e sabei que eu sou Deus",
+   "theme": "faith",
+   "lang": "pt",
+   "base": "be-still"
+  },
+  "bookmark/be-still-es": {
+   "type": "bookmark",
+   "title": "Estad quietos, y conoced que yo soy Dios",
+   "theme": "faith",
+   "lang": "es",
+   "base": "be-still"
+  },
+  "bookmark/be-still-fr": {
+   "type": "bookmark",
+   "title": "Arrêtez, et sachez que je suis Dieu",
+   "theme": "faith",
+   "lang": "fr",
+   "base": "be-still"
+  },
+  "bookmark/be-still-fil": {
+   "type": "bookmark",
+   "title": "Magsitigil kayo, at kilalanin na ako ang Dios",
+   "theme": "faith",
+   "lang": "fil",
+   "base": "be-still"
+  },
+  "bookmark/be-still-vi": {
+   "type": "bookmark",
+   "title": "Hãy yên lặng và biết rằng ta là Đức Chúa Trời",
+   "theme": "faith",
+   "lang": "vi",
+   "base": "be-still"
+  },
+  "bookmark/be-still-zh": {
+   "type": "bookmark",
+   "title": "你们要休息，要知道我是神",
+   "theme": "faith",
+   "lang": "zh",
+   "base": "be-still"
+  },
+  "bookmark/be-still-ko": {
+   "type": "bookmark",
+   "title": "가만히 있어 내가 하나님 됨을 알지어다",
+   "theme": "faith",
+   "lang": "ko",
+   "base": "be-still"
+  },
+  "bookmark/be-still-ru": {
+   "type": "bookmark",
+   "title": "Остановитесь и познайте, что Я — Бог",
+   "theme": "faith",
+   "lang": "ru",
+   "base": "be-still"
+  },
+  "bookmark/be-still-ar": {
+   "type": "bookmark",
+   "title": "كفّوا واعلموا أني أنا الله",
+   "theme": "faith",
+   "lang": "ar",
+   "base": "be-still"
+  },
+  "bookmark/love-never-fails": {
+   "type": "bookmark",
+   "title": "Love never fails",
+   "theme": "faith",
+   "lang": "en",
+   "base": "love-never-fails"
+  },
+  "bookmark/love-never-fails-pt": {
+   "type": "bookmark",
+   "title": "O amor nunca falha",
+   "theme": "faith",
+   "lang": "pt",
+   "base": "love-never-fails"
+  },
+  "bookmark/love-never-fails-es": {
+   "type": "bookmark",
+   "title": "El amor nunca deja de ser",
+   "theme": "faith",
+   "lang": "es",
+   "base": "love-never-fails"
+  },
+  "bookmark/love-never-fails-fr": {
+   "type": "bookmark",
+   "title": "L’amour ne périt jamais",
+   "theme": "faith",
+   "lang": "fr",
+   "base": "love-never-fails"
+  },
+  "bookmark/love-never-fails-fil": {
+   "type": "bookmark",
+   "title": "Ang pag-ibig ay hindi nagkukulang",
+   "theme": "faith",
+   "lang": "fil",
+   "base": "love-never-fails"
+  },
+  "bookmark/love-never-fails-vi": {
+   "type": "bookmark",
+   "title": "Tình yêu thương chẳng hề hư mất",
+   "theme": "faith",
+   "lang": "vi",
+   "base": "love-never-fails"
+  },
+  "bookmark/love-never-fails-zh": {
+   "type": "bookmark",
+   "title": "爱是永不止息",
+   "theme": "faith",
+   "lang": "zh",
+   "base": "love-never-fails"
+  },
+  "bookmark/love-never-fails-ko": {
+   "type": "bookmark",
+   "title": "사랑은 언제까지든지 떨어지지 아니하나",
+   "theme": "faith",
+   "lang": "ko",
+   "base": "love-never-fails"
+  },
+  "bookmark/love-never-fails-ru": {
+   "type": "bookmark",
+   "title": "Любовь никогда не перестаёт",
+   "theme": "faith",
+   "lang": "ru",
+   "base": "love-never-fails"
+  },
+  "bookmark/love-never-fails-ar": {
+   "type": "bookmark",
+   "title": "المحبة لا تسقط أبداً",
+   "theme": "faith",
+   "lang": "ar",
+   "base": "love-never-fails"
+  },
+  "bookmark/the-lord-is-my-shepherd": {
+   "type": "bookmark",
+   "title": "The Lord is my shepherd",
+   "theme": "faith",
+   "lang": "en",
+   "base": "the-lord-is-my-shepherd"
+  },
+  "bookmark/the-lord-is-my-shepherd-pt": {
+   "type": "bookmark",
+   "title": "O Senhor é o meu pastor",
+   "theme": "faith",
+   "lang": "pt",
+   "base": "the-lord-is-my-shepherd"
+  },
+  "bookmark/the-lord-is-my-shepherd-es": {
+   "type": "bookmark",
+   "title": "El Señor es mi pastor",
+   "theme": "faith",
+   "lang": "es",
+   "base": "the-lord-is-my-shepherd"
+  },
+  "bookmark/the-lord-is-my-shepherd-fr": {
+   "type": "bookmark",
+   "title": "L’Éternel est mon berger",
+   "theme": "faith",
+   "lang": "fr",
+   "base": "the-lord-is-my-shepherd"
+  },
+  "bookmark/the-lord-is-my-shepherd-fil": {
+   "type": "bookmark",
+   "title": "Ang Panginoon ay aking pastor",
+   "theme": "faith",
+   "lang": "fil",
+   "base": "the-lord-is-my-shepherd"
+  },
+  "bookmark/the-lord-is-my-shepherd-vi": {
+   "type": "bookmark",
+   "title": "Đức Giê-hô-va là Đấng chăn giữ tôi",
+   "theme": "faith",
+   "lang": "vi",
+   "base": "the-lord-is-my-shepherd"
+  },
+  "bookmark/the-lord-is-my-shepherd-zh": {
+   "type": "bookmark",
+   "title": "耶和华是我的牧者",
+   "theme": "faith",
+   "lang": "zh",
+   "base": "the-lord-is-my-shepherd"
+  },
+  "bookmark/the-lord-is-my-shepherd-ko": {
+   "type": "bookmark",
+   "title": "여호와는 나의 목자시니",
+   "theme": "faith",
+   "lang": "ko",
+   "base": "the-lord-is-my-shepherd"
+  },
+  "bookmark/the-lord-is-my-shepherd-ru": {
+   "type": "bookmark",
+   "title": "Господь — Пастырь мой",
+   "theme": "faith",
+   "lang": "ru",
+   "base": "the-lord-is-my-shepherd"
+  },
+  "bookmark/the-lord-is-my-shepherd-ar": {
+   "type": "bookmark",
+   "title": "الرب راعيّ",
+   "theme": "faith",
+   "lang": "ar",
+   "base": "the-lord-is-my-shepherd"
+  },
+  "bookmark/faith-hope-love": {
+   "type": "bookmark",
+   "title": "Faith, hope and love",
+   "theme": "faith",
+   "lang": "en",
+   "base": "faith-hope-love"
+  },
+  "bookmark/faith-hope-love-pt": {
+   "type": "bookmark",
+   "title": "Fé, esperança e amor",
+   "theme": "faith",
+   "lang": "pt",
+   "base": "faith-hope-love"
+  },
+  "bookmark/faith-hope-love-es": {
+   "type": "bookmark",
+   "title": "Fe, esperanza y amor",
+   "theme": "faith",
+   "lang": "es",
+   "base": "faith-hope-love"
+  },
+  "bookmark/faith-hope-love-fr": {
+   "type": "bookmark",
+   "title": "Foi, espérance, amour",
+   "theme": "faith",
+   "lang": "fr",
+   "base": "faith-hope-love"
+  },
+  "bookmark/faith-hope-love-fil": {
+   "type": "bookmark",
+   "title": "Pananalig, pag-asa, pag-ibig",
+   "theme": "faith",
+   "lang": "fil",
+   "base": "faith-hope-love"
+  },
+  "bookmark/faith-hope-love-vi": {
+   "type": "bookmark",
+   "title": "Đức tin, hy vọng, yêu thương",
+   "theme": "faith",
+   "lang": "vi",
+   "base": "faith-hope-love"
+  },
+  "bookmark/faith-hope-love-zh": {
+   "type": "bookmark",
+   "title": "信、望、爱",
+   "theme": "faith",
+   "lang": "zh",
+   "base": "faith-hope-love"
+  },
+  "bookmark/faith-hope-love-ko": {
+   "type": "bookmark",
+   "title": "믿음, 소망, 사랑",
+   "theme": "faith",
+   "lang": "ko",
+   "base": "faith-hope-love"
+  },
+  "bookmark/faith-hope-love-ru": {
+   "type": "bookmark",
+   "title": "Вера, надежда, любовь",
+   "theme": "faith",
+   "lang": "ru",
+   "base": "faith-hope-love"
+  },
+  "bookmark/faith-hope-love-ar": {
+   "type": "bookmark",
+   "title": "الإيمان والرجاء والمحبة",
+   "theme": "faith",
+   "lang": "ar",
+   "base": "faith-hope-love"
+  },
+  "bookmark/be-strong": {
+   "type": "bookmark",
+   "title": "Be strong and of good courage",
+   "theme": "faith",
+   "lang": "en",
+   "base": "be-strong"
+  },
+  "bookmark/be-strong-pt": {
+   "type": "bookmark",
+   "title": "Seja forte e corajoso",
+   "theme": "faith",
+   "lang": "pt",
+   "base": "be-strong"
+  },
+  "bookmark/be-strong-es": {
+   "type": "bookmark",
+   "title": "Esfuérzate y sé valiente",
+   "theme": "faith",
+   "lang": "es",
+   "base": "be-strong"
+  },
+  "bookmark/be-strong-fr": {
+   "type": "bookmark",
+   "title": "Fortifie-toi et prends courage",
+   "theme": "faith",
+   "lang": "fr",
+   "base": "be-strong"
+  },
+  "bookmark/be-strong-fil": {
+   "type": "bookmark",
+   "title": "Magpakalakas ka at magpakatapang",
+   "theme": "faith",
+   "lang": "fil",
+   "base": "be-strong"
+  },
+  "bookmark/be-strong-vi": {
+   "type": "bookmark",
+   "title": "Hãy vững lòng bền chí",
+   "theme": "faith",
+   "lang": "vi",
+   "base": "be-strong"
+  },
+  "bookmark/be-strong-zh": {
+   "type": "bookmark",
+   "title": "你当刚强壮胆",
+   "theme": "faith",
+   "lang": "zh",
+   "base": "be-strong"
+  },
+  "bookmark/be-strong-ko": {
+   "type": "bookmark",
+   "title": "강하고 담대하라",
+   "theme": "faith",
+   "lang": "ko",
+   "base": "be-strong"
+  },
+  "bookmark/be-strong-ru": {
+   "type": "bookmark",
+   "title": "Будь твёрд и мужествен",
+   "theme": "faith",
+   "lang": "ru",
+   "base": "be-strong"
+  },
+  "bookmark/be-strong-ar": {
+   "type": "bookmark",
+   "title": "تشدّد وتشجّع",
+   "theme": "faith",
+   "lang": "ar",
+   "base": "be-strong"
+  },
+  "bookmark/i-can-do-all-things": {
+   "type": "bookmark",
+   "title": "I can do all things",
+   "theme": "faith",
+   "lang": "en",
+   "base": "i-can-do-all-things"
+  },
+  "bookmark/i-can-do-all-things-pt": {
+   "type": "bookmark",
+   "title": "Tudo posso naquele que me fortalece",
+   "theme": "faith",
+   "lang": "pt",
+   "base": "i-can-do-all-things"
+  },
+  "bookmark/i-can-do-all-things-es": {
+   "type": "bookmark",
+   "title": "Todo lo puedo en Cristo que me fortalece",
+   "theme": "faith",
+   "lang": "es",
+   "base": "i-can-do-all-things"
+  },
+  "bookmark/i-can-do-all-things-fr": {
+   "type": "bookmark",
+   "title": "Je puis tout par celui qui me fortifie",
+   "theme": "faith",
+   "lang": "fr",
+   "base": "i-can-do-all-things"
+  },
+  "bookmark/i-can-do-all-things-fil": {
+   "type": "bookmark",
+   "title": "Lahat ay magagawa ko sa kaniya na nagpapalakas sa akin",
+   "theme": "faith",
+   "lang": "fil",
+   "base": "i-can-do-all-things"
+  },
+  "bookmark/i-can-do-all-things-vi": {
+   "type": "bookmark",
+   "title": "Tôi làm được mọi sự nhờ Đấng ban thêm sức",
+   "theme": "faith",
+   "lang": "vi",
+   "base": "i-can-do-all-things"
+  },
+  "bookmark/i-can-do-all-things-zh": {
+   "type": "bookmark",
+   "title": "我靠着那加给我力量的，凡事都能做",
+   "theme": "faith",
+   "lang": "zh",
+   "base": "i-can-do-all-things"
+  },
+  "bookmark/i-can-do-all-things-ko": {
+   "type": "bookmark",
+   "title": "내게 능력 주시는 자 안에서 모든 것을 할 수 있느니라",
+   "theme": "faith",
+   "lang": "ko",
+   "base": "i-can-do-all-things"
+  },
+  "bookmark/i-can-do-all-things-ru": {
+   "type": "bookmark",
+   "title": "Всё могу в укрепляющем меня Иисусе",
+   "theme": "faith",
+   "lang": "ru",
+   "base": "i-can-do-all-things"
+  },
+  "bookmark/i-can-do-all-things-ar": {
+   "type": "bookmark",
+   "title": "أستطيع كل شيء في المسيح الذي يقويني",
+   "theme": "faith",
+   "lang": "ar",
+   "base": "i-can-do-all-things"
+  },
+  "bookmark/page-by-page": {
+   "type": "bookmark",
+   "title": "Slowly, page by page",
+   "theme": "reading",
+   "lang": "en",
+   "base": "page-by-page"
+  },
+  "bookmark/page-by-page-pt": {
+   "type": "bookmark",
+   "title": "Devagar, página por página",
+   "theme": "reading",
+   "lang": "pt",
+   "base": "page-by-page"
+  },
+  "bookmark/page-by-page-es": {
+   "type": "bookmark",
+   "title": "Despacio, página a página",
+   "theme": "reading",
+   "lang": "es",
+   "base": "page-by-page"
+  },
+  "bookmark/page-by-page-fr": {
+   "type": "bookmark",
+   "title": "Doucement, page après page",
+   "theme": "reading",
+   "lang": "fr",
+   "base": "page-by-page"
+  },
+  "bookmark/page-by-page-fil": {
+   "type": "bookmark",
+   "title": "Dahan-dahan, pahina bawat pahina",
+   "theme": "reading",
+   "lang": "fil",
+   "base": "page-by-page"
+  },
+  "bookmark/page-by-page-vi": {
+   "type": "bookmark",
+   "title": "Chậm rãi, từng trang một",
+   "theme": "reading",
+   "lang": "vi",
+   "base": "page-by-page"
+  },
+  "bookmark/page-by-page-zh": {
+   "type": "bookmark",
+   "title": "慢慢来，一页又一页",
+   "theme": "reading",
+   "lang": "zh",
+   "base": "page-by-page"
+  },
+  "bookmark/page-by-page-ko": {
+   "type": "bookmark",
+   "title": "천천히, 한 쪽 한 쪽",
+   "theme": "reading",
+   "lang": "ko",
+   "base": "page-by-page"
+  },
+  "bookmark/page-by-page-ru": {
+   "type": "bookmark",
+   "title": "Не спеша, страница за страницей",
+   "theme": "reading",
+   "lang": "ru",
+   "base": "page-by-page"
+  },
+  "bookmark/page-by-page-ar": {
+   "type": "bookmark",
+   "title": "على مهل، صفحة بعد صفحة",
+   "theme": "reading",
+   "lang": "ar",
+   "base": "page-by-page"
+  },
+  "bookmark/breathe": {
+   "type": "bookmark",
+   "title": "Breathe and read",
+   "theme": "reading",
+   "lang": "en",
+   "base": "breathe"
+  },
+  "bookmark/breathe-pt": {
+   "type": "bookmark",
+   "title": "Respire e leia",
+   "theme": "reading",
+   "lang": "pt",
+   "base": "breathe"
+  },
+  "bookmark/breathe-es": {
+   "type": "bookmark",
+   "title": "Respira y lee",
+   "theme": "reading",
+   "lang": "es",
+   "base": "breathe"
+  },
+  "bookmark/breathe-fr": {
+   "type": "bookmark",
+   "title": "Respire et lis",
+   "theme": "reading",
+   "lang": "fr",
+   "base": "breathe"
+  },
+  "bookmark/breathe-fil": {
+   "type": "bookmark",
+   "title": "Huminga at magbasa",
+   "theme": "reading",
+   "lang": "fil",
+   "base": "breathe"
+  },
+  "bookmark/breathe-vi": {
+   "type": "bookmark",
+   "title": "Hít thở và đọc",
+   "theme": "reading",
+   "lang": "vi",
+   "base": "breathe"
+  },
+  "bookmark/breathe-zh": {
+   "type": "bookmark",
+   "title": "呼吸，阅读",
+   "theme": "reading",
+   "lang": "zh",
+   "base": "breathe"
+  },
+  "bookmark/breathe-ko": {
+   "type": "bookmark",
+   "title": "숨 쉬고 읽어요",
+   "theme": "reading",
+   "lang": "ko",
+   "base": "breathe"
+  },
+  "bookmark/breathe-ru": {
+   "type": "bookmark",
+   "title": "Дыши и читай",
+   "theme": "reading",
+   "lang": "ru",
+   "base": "breathe"
+  },
+  "bookmark/breathe-ar": {
+   "type": "bookmark",
+   "title": "تنفّس واقرأ",
+   "theme": "reading",
+   "lang": "ar",
+   "base": "breathe"
+  },
+  "bookmark/one-day": {
+   "type": "bookmark",
+   "title": "One day at a time",
+   "theme": "nature",
+   "lang": "en",
+   "base": "one-day"
+  },
+  "bookmark/one-day-pt": {
+   "type": "bookmark",
+   "title": "Um dia de cada vez",
+   "theme": "nature",
+   "lang": "pt",
+   "base": "one-day"
+  },
+  "bookmark/one-day-es": {
+   "type": "bookmark",
+   "title": "Un día a la vez",
+   "theme": "nature",
+   "lang": "es",
+   "base": "one-day"
+  },
+  "bookmark/one-day-fr": {
+   "type": "bookmark",
+   "title": "Un jour à la fois",
+   "theme": "nature",
+   "lang": "fr",
+   "base": "one-day"
+  },
+  "bookmark/one-day-fil": {
+   "type": "bookmark",
+   "title": "Isang araw sa bawat pagkakataon",
+   "theme": "nature",
+   "lang": "fil",
+   "base": "one-day"
+  },
+  "bookmark/one-day-vi": {
+   "type": "bookmark",
+   "title": "Từng ngày một",
+   "theme": "nature",
+   "lang": "vi",
+   "base": "one-day"
+  },
+  "bookmark/one-day-zh": {
+   "type": "bookmark",
+   "title": "一天一天来",
+   "theme": "nature",
+   "lang": "zh",
+   "base": "one-day"
+  },
+  "bookmark/one-day-ko": {
+   "type": "bookmark",
+   "title": "하루 하루씩",
+   "theme": "nature",
+   "lang": "ko",
+   "base": "one-day"
+  },
+  "bookmark/one-day-ru": {
+   "type": "bookmark",
+   "title": "День за днём",
+   "theme": "nature",
+   "lang": "ru",
+   "base": "one-day"
+  },
+  "bookmark/one-day-ar": {
+   "type": "bookmark",
+   "title": "يومًا بيوم",
+   "theme": "nature",
+   "lang": "ar",
+   "base": "one-day"
+  },
+  "bookmark/saudade": {
+   "type": "bookmark",
+   "title": "Saudade",
+   "theme": "words",
+   "lang": "*",
+   "base": "saudade"
+  },
+  "bookmark/cafune": {
+   "type": "bookmark",
+   "title": "Cafuné",
+   "theme": "words",
+   "lang": "*",
+   "base": "cafune"
+  },
+  "bookmark/aconchego": {
+   "type": "bookmark",
+   "title": "Aconchego",
+   "theme": "words",
+   "lang": "*",
+   "base": "aconchego"
+  },
+  "bookmark/gratidao": {
+   "type": "bookmark",
+   "title": "Gratidão",
+   "theme": "words",
+   "lang": "*",
+   "base": "gratidao"
+  },
+  "bookmark/wanderlust": {
+   "type": "bookmark",
+   "title": "Wanderlust",
+   "theme": "words",
+   "lang": "*",
+   "base": "wanderlust"
+  },
+  "bookmark/amore": {
+   "type": "bookmark",
+   "title": "Amore",
+   "theme": "words",
+   "lang": "*",
+   "base": "amore"
+  },
+  "bookmark/dolce-vita": {
+   "type": "bookmark",
+   "title": "Dolce vita",
+   "theme": "words",
+   "lang": "*",
+   "base": "dolce-vita"
+  },
+  "bookmark/gracias": {
+   "type": "bookmark",
+   "title": "Gracias",
+   "theme": "words",
+   "lang": "*",
+   "base": "gracias"
+  },
+  "bookmark/te-quiero": {
+   "type": "bookmark",
+   "title": "Te quiero",
+   "theme": "words",
+   "lang": "*",
+   "base": "te-quiero"
+  },
+  "bookmark/merci": {
+   "type": "bookmark",
+   "title": "Merci",
+   "theme": "words",
+   "lang": "*",
+   "base": "merci"
+  },
+  "bookmark/mon-amour": {
+   "type": "bookmark",
+   "title": "Mon amour",
+   "theme": "words",
+   "lang": "*",
+   "base": "mon-amour"
+  },
+  "bookmark/salamat": {
+   "type": "bookmark",
+   "title": "Salamat",
+   "theme": "words",
+   "lang": "*",
+   "base": "salamat"
+  },
+  "bookmark/mahal-kita": {
+   "type": "bookmark",
+   "title": "Mahal kita",
+   "theme": "words",
+   "lang": "*",
+   "base": "mahal-kita"
+  },
+  "bookmark/slainte": {
+   "type": "bookmark",
+   "title": "Sláinte",
+   "theme": "words",
+   "lang": "*",
+   "base": "slainte"
+  },
+  "bookmark/mi-isla": {
+   "type": "bookmark",
+   "title": "Mi isla",
+   "theme": "words",
+   "lang": "*",
+   "base": "mi-isla"
+  },
+  "bookmark/waheguru": {
+   "type": "bookmark",
+   "title": "Waheguru",
+   "theme": "faith",
+   "lang": "*",
+   "base": "waheguru"
+  },
+  "bookmark/ganbatte": {
+   "type": "bookmark",
+   "title": "Ganbatte",
+   "theme": "words",
+   "lang": "*",
+   "base": "ganbatte"
+  },
+  "bookmark-set/readers": {
+   "type": "bookmark",
+   "title": "The reader’s set, 3 bookmarks",
+   "theme": "sets",
+   "lang": "en",
+   "base": "readers",
+   "price": 12,
+   "set": [
+    "bookmark/one-more-chapter",
+    "bookmark/lost-in-a-book",
+    "bookmark/stay-up-late"
+   ]
+  },
+  "bookmark-set/readers-pt": {
+   "type": "bookmark",
+   "title": "The reader’s set, 3 bookmarks",
+   "theme": "sets",
+   "lang": "pt",
+   "base": "readers",
+   "price": 12,
+   "set": [
+    "bookmark/one-more-chapter-pt",
+    "bookmark/lost-in-a-book-pt",
+    "bookmark/stay-up-late-pt"
+   ]
+  },
+  "bookmark-set/readers-es": {
+   "type": "bookmark",
+   "title": "The reader’s set, 3 bookmarks",
+   "theme": "sets",
+   "lang": "es",
+   "base": "readers",
+   "price": 12,
+   "set": [
+    "bookmark/one-more-chapter-es",
+    "bookmark/lost-in-a-book-es",
+    "bookmark/stay-up-late-es"
+   ]
+  },
+  "bookmark-set/readers-fr": {
+   "type": "bookmark",
+   "title": "The reader’s set, 3 bookmarks",
+   "theme": "sets",
+   "lang": "fr",
+   "base": "readers",
+   "price": 12,
+   "set": [
+    "bookmark/one-more-chapter-fr",
+    "bookmark/lost-in-a-book-fr",
+    "bookmark/stay-up-late-fr"
+   ]
+  },
+  "bookmark-set/readers-fil": {
+   "type": "bookmark",
+   "title": "The reader’s set, 3 bookmarks",
+   "theme": "sets",
+   "lang": "fil",
+   "base": "readers",
+   "price": 12,
+   "set": [
+    "bookmark/one-more-chapter-fil",
+    "bookmark/lost-in-a-book-fil",
+    "bookmark/stay-up-late-fil"
+   ]
+  },
+  "bookmark-set/readers-vi": {
+   "type": "bookmark",
+   "title": "The reader’s set, 3 bookmarks",
+   "theme": "sets",
+   "lang": "vi",
+   "base": "readers",
+   "price": 12,
+   "set": [
+    "bookmark/one-more-chapter-vi",
+    "bookmark/lost-in-a-book-vi",
+    "bookmark/stay-up-late-vi"
+   ]
+  },
+  "bookmark-set/readers-zh": {
+   "type": "bookmark",
+   "title": "The reader’s set, 3 bookmarks",
+   "theme": "sets",
+   "lang": "zh",
+   "base": "readers",
+   "price": 12,
+   "set": [
+    "bookmark/one-more-chapter-zh",
+    "bookmark/lost-in-a-book-zh",
+    "bookmark/stay-up-late-zh"
+   ]
+  },
+  "bookmark-set/readers-ko": {
+   "type": "bookmark",
+   "title": "The reader’s set, 3 bookmarks",
+   "theme": "sets",
+   "lang": "ko",
+   "base": "readers",
+   "price": 12,
+   "set": [
+    "bookmark/one-more-chapter-ko",
+    "bookmark/lost-in-a-book-ko",
+    "bookmark/stay-up-late-ko"
+   ]
+  },
+  "bookmark-set/readers-ru": {
+   "type": "bookmark",
+   "title": "The reader’s set, 3 bookmarks",
+   "theme": "sets",
+   "lang": "ru",
+   "base": "readers",
+   "price": 12,
+   "set": [
+    "bookmark/one-more-chapter-ru",
+    "bookmark/lost-in-a-book-ru",
+    "bookmark/stay-up-late-ru"
+   ]
+  },
+  "bookmark-set/readers-ar": {
+   "type": "bookmark",
+   "title": "The reader’s set, 3 bookmarks",
+   "theme": "sets",
+   "lang": "ar",
+   "base": "readers",
+   "price": 12,
+   "set": [
+    "bookmark/one-more-chapter-ar",
+    "bookmark/lost-in-a-book-ar",
+    "bookmark/stay-up-late-ar"
+   ]
+  },
+  "bookmark-set/garden": {
+   "type": "bookmark",
+   "title": "The garden set, 3 bookmarks",
+   "theme": "sets",
+   "lang": "en",
+   "base": "garden",
+   "price": 12,
+   "set": [
+    "bookmark/bloom",
+    "bookmark/grow-slowly",
+    "bookmark/wild-and-free"
+   ]
+  },
+  "bookmark-set/garden-pt": {
+   "type": "bookmark",
+   "title": "The garden set, 3 bookmarks",
+   "theme": "sets",
+   "lang": "pt",
+   "base": "garden",
+   "price": 12,
+   "set": [
+    "bookmark/bloom-pt",
+    "bookmark/grow-slowly-pt",
+    "bookmark/wild-and-free-pt"
+   ]
+  },
+  "bookmark-set/garden-es": {
+   "type": "bookmark",
+   "title": "The garden set, 3 bookmarks",
+   "theme": "sets",
+   "lang": "es",
+   "base": "garden",
+   "price": 12,
+   "set": [
+    "bookmark/bloom-es",
+    "bookmark/grow-slowly-es",
+    "bookmark/wild-and-free-es"
+   ]
+  },
+  "bookmark-set/garden-fr": {
+   "type": "bookmark",
+   "title": "The garden set, 3 bookmarks",
+   "theme": "sets",
+   "lang": "fr",
+   "base": "garden",
+   "price": 12,
+   "set": [
+    "bookmark/bloom-fr",
+    "bookmark/grow-slowly-fr",
+    "bookmark/wild-and-free-fr"
+   ]
+  },
+  "bookmark-set/garden-fil": {
+   "type": "bookmark",
+   "title": "The garden set, 3 bookmarks",
+   "theme": "sets",
+   "lang": "fil",
+   "base": "garden",
+   "price": 12,
+   "set": [
+    "bookmark/bloom-fil",
+    "bookmark/grow-slowly-fil",
+    "bookmark/wild-and-free-fil"
+   ]
+  },
+  "bookmark-set/garden-vi": {
+   "type": "bookmark",
+   "title": "The garden set, 3 bookmarks",
+   "theme": "sets",
+   "lang": "vi",
+   "base": "garden",
+   "price": 12,
+   "set": [
+    "bookmark/bloom-vi",
+    "bookmark/grow-slowly-vi",
+    "bookmark/wild-and-free-vi"
+   ]
+  },
+  "bookmark-set/garden-zh": {
+   "type": "bookmark",
+   "title": "The garden set, 3 bookmarks",
+   "theme": "sets",
+   "lang": "zh",
+   "base": "garden",
+   "price": 12,
+   "set": [
+    "bookmark/bloom-zh",
+    "bookmark/grow-slowly-zh",
+    "bookmark/wild-and-free-zh"
+   ]
+  },
+  "bookmark-set/garden-ko": {
+   "type": "bookmark",
+   "title": "The garden set, 3 bookmarks",
+   "theme": "sets",
+   "lang": "ko",
+   "base": "garden",
+   "price": 12,
+   "set": [
+    "bookmark/bloom-ko",
+    "bookmark/grow-slowly-ko",
+    "bookmark/wild-and-free-ko"
+   ]
+  },
+  "bookmark-set/garden-ru": {
+   "type": "bookmark",
+   "title": "The garden set, 3 bookmarks",
+   "theme": "sets",
+   "lang": "ru",
+   "base": "garden",
+   "price": 12,
+   "set": [
+    "bookmark/bloom-ru",
+    "bookmark/grow-slowly-ru",
+    "bookmark/wild-and-free-ru"
+   ]
+  },
+  "bookmark-set/garden-ar": {
+   "type": "bookmark",
+   "title": "The garden set, 3 bookmarks",
+   "theme": "sets",
+   "lang": "ar",
+   "base": "garden",
+   "price": 12,
+   "set": [
+    "bookmark/bloom-ar",
+    "bookmark/grow-slowly-ar",
+    "bookmark/wild-and-free-ar"
+   ]
+  },
+  "bookmark-set/faith": {
+   "type": "bookmark",
+   "title": "The faith set, 3 bookmarks",
+   "theme": "sets",
+   "lang": "en",
+   "base": "faith",
+   "price": 12,
+   "set": [
+    "bookmark/the-lord-is-my-shepherd",
+    "bookmark/be-still",
+    "bookmark/faith-hope-love"
+   ]
+  },
+  "bookmark-set/faith-pt": {
+   "type": "bookmark",
+   "title": "The faith set, 3 bookmarks",
+   "theme": "sets",
+   "lang": "pt",
+   "base": "faith",
+   "price": 12,
+   "set": [
+    "bookmark/the-lord-is-my-shepherd-pt",
+    "bookmark/be-still-pt",
+    "bookmark/faith-hope-love-pt"
+   ]
+  },
+  "bookmark-set/faith-es": {
+   "type": "bookmark",
+   "title": "The faith set, 3 bookmarks",
+   "theme": "sets",
+   "lang": "es",
+   "base": "faith",
+   "price": 12,
+   "set": [
+    "bookmark/the-lord-is-my-shepherd-es",
+    "bookmark/be-still-es",
+    "bookmark/faith-hope-love-es"
+   ]
+  },
+  "bookmark-set/faith-fr": {
+   "type": "bookmark",
+   "title": "The faith set, 3 bookmarks",
+   "theme": "sets",
+   "lang": "fr",
+   "base": "faith",
+   "price": 12,
+   "set": [
+    "bookmark/the-lord-is-my-shepherd-fr",
+    "bookmark/be-still-fr",
+    "bookmark/faith-hope-love-fr"
+   ]
+  },
+  "bookmark-set/faith-fil": {
+   "type": "bookmark",
+   "title": "The faith set, 3 bookmarks",
+   "theme": "sets",
+   "lang": "fil",
+   "base": "faith",
+   "price": 12,
+   "set": [
+    "bookmark/the-lord-is-my-shepherd-fil",
+    "bookmark/be-still-fil",
+    "bookmark/faith-hope-love-fil"
+   ]
+  },
+  "bookmark-set/faith-vi": {
+   "type": "bookmark",
+   "title": "The faith set, 3 bookmarks",
+   "theme": "sets",
+   "lang": "vi",
+   "base": "faith",
+   "price": 12,
+   "set": [
+    "bookmark/the-lord-is-my-shepherd-vi",
+    "bookmark/be-still-vi",
+    "bookmark/faith-hope-love-vi"
+   ]
+  },
+  "bookmark-set/faith-zh": {
+   "type": "bookmark",
+   "title": "The faith set, 3 bookmarks",
+   "theme": "sets",
+   "lang": "zh",
+   "base": "faith",
+   "price": 12,
+   "set": [
+    "bookmark/the-lord-is-my-shepherd-zh",
+    "bookmark/be-still-zh",
+    "bookmark/faith-hope-love-zh"
+   ]
+  },
+  "bookmark-set/faith-ko": {
+   "type": "bookmark",
+   "title": "The faith set, 3 bookmarks",
+   "theme": "sets",
+   "lang": "ko",
+   "base": "faith",
+   "price": 12,
+   "set": [
+    "bookmark/the-lord-is-my-shepherd-ko",
+    "bookmark/be-still-ko",
+    "bookmark/faith-hope-love-ko"
+   ]
+  },
+  "bookmark-set/faith-ru": {
+   "type": "bookmark",
+   "title": "The faith set, 3 bookmarks",
+   "theme": "sets",
+   "lang": "ru",
+   "base": "faith",
+   "price": 12,
+   "set": [
+    "bookmark/the-lord-is-my-shepherd-ru",
+    "bookmark/be-still-ru",
+    "bookmark/faith-hope-love-ru"
+   ]
+  },
+  "bookmark-set/faith-ar": {
+   "type": "bookmark",
+   "title": "The faith set, 3 bookmarks",
+   "theme": "sets",
+   "lang": "ar",
+   "base": "faith",
+   "price": 12,
+   "set": [
+    "bookmark/the-lord-is-my-shepherd-ar",
+    "bookmark/be-still-ar",
+    "bookmark/faith-hope-love-ar"
+   ]
+  },
+  "bookmark-set/calm": {
+   "type": "bookmark",
+   "title": "The calm set, 3 bookmarks",
+   "theme": "sets",
+   "lang": "en",
+   "base": "calm",
+   "price": 12,
+   "set": [
+    "bookmark/page-by-page",
+    "bookmark/breathe",
+    "bookmark/one-day"
+   ]
+  },
+  "bookmark-set/calm-pt": {
+   "type": "bookmark",
+   "title": "The calm set, 3 bookmarks",
+   "theme": "sets",
+   "lang": "pt",
+   "base": "calm",
+   "price": 12,
+   "set": [
+    "bookmark/page-by-page-pt",
+    "bookmark/breathe-pt",
+    "bookmark/one-day-pt"
+   ]
+  },
+  "bookmark-set/calm-es": {
+   "type": "bookmark",
+   "title": "The calm set, 3 bookmarks",
+   "theme": "sets",
+   "lang": "es",
+   "base": "calm",
+   "price": 12,
+   "set": [
+    "bookmark/page-by-page-es",
+    "bookmark/breathe-es",
+    "bookmark/one-day-es"
+   ]
+  },
+  "bookmark-set/calm-fr": {
+   "type": "bookmark",
+   "title": "The calm set, 3 bookmarks",
+   "theme": "sets",
+   "lang": "fr",
+   "base": "calm",
+   "price": 12,
+   "set": [
+    "bookmark/page-by-page-fr",
+    "bookmark/breathe-fr",
+    "bookmark/one-day-fr"
+   ]
+  },
+  "bookmark-set/calm-fil": {
+   "type": "bookmark",
+   "title": "The calm set, 3 bookmarks",
+   "theme": "sets",
+   "lang": "fil",
+   "base": "calm",
+   "price": 12,
+   "set": [
+    "bookmark/page-by-page-fil",
+    "bookmark/breathe-fil",
+    "bookmark/one-day-fil"
+   ]
+  },
+  "bookmark-set/calm-vi": {
+   "type": "bookmark",
+   "title": "The calm set, 3 bookmarks",
+   "theme": "sets",
+   "lang": "vi",
+   "base": "calm",
+   "price": 12,
+   "set": [
+    "bookmark/page-by-page-vi",
+    "bookmark/breathe-vi",
+    "bookmark/one-day-vi"
+   ]
+  },
+  "bookmark-set/calm-zh": {
+   "type": "bookmark",
+   "title": "The calm set, 3 bookmarks",
+   "theme": "sets",
+   "lang": "zh",
+   "base": "calm",
+   "price": 12,
+   "set": [
+    "bookmark/page-by-page-zh",
+    "bookmark/breathe-zh",
+    "bookmark/one-day-zh"
+   ]
+  },
+  "bookmark-set/calm-ko": {
+   "type": "bookmark",
+   "title": "The calm set, 3 bookmarks",
+   "theme": "sets",
+   "lang": "ko",
+   "base": "calm",
+   "price": 12,
+   "set": [
+    "bookmark/page-by-page-ko",
+    "bookmark/breathe-ko",
+    "bookmark/one-day-ko"
+   ]
+  },
+  "bookmark-set/calm-ru": {
+   "type": "bookmark",
+   "title": "The calm set, 3 bookmarks",
+   "theme": "sets",
+   "lang": "ru",
+   "base": "calm",
+   "price": 12,
+   "set": [
+    "bookmark/page-by-page-ru",
+    "bookmark/breathe-ru",
+    "bookmark/one-day-ru"
+   ]
+  },
+  "bookmark-set/calm-ar": {
+   "type": "bookmark",
+   "title": "The calm set, 3 bookmarks",
+   "theme": "sets",
+   "lang": "ar",
+   "base": "calm",
+   "price": 12,
+   "set": [
+    "bookmark/page-by-page-ar",
+    "bookmark/breathe-ar",
+    "bookmark/one-day-ar"
+   ]
+  },
+  "bookmark-set/usa": {
+   "type": "bookmark",
+   "title": "The city set, 3 bookmarks",
+   "theme": "sets",
+   "lang": "en",
+   "base": "usa",
+   "price": 12,
+   "set": [
+    "bookmark/new-york",
+    "bookmark/san-francisco",
+    "bookmark/nashville"
+   ]
+  },
+  "bookmark-set/usa-pt": {
+   "type": "bookmark",
+   "title": "The city set, 3 bookmarks",
+   "theme": "sets",
+   "lang": "pt",
+   "base": "usa",
+   "price": 12,
+   "set": [
+    "bookmark/new-york-pt",
+    "bookmark/san-francisco-pt",
+    "bookmark/nashville-pt"
+   ]
+  },
+  "bookmark-set/usa-es": {
+   "type": "bookmark",
+   "title": "The city set, 3 bookmarks",
+   "theme": "sets",
+   "lang": "es",
+   "base": "usa",
+   "price": 12,
+   "set": [
+    "bookmark/new-york-es",
+    "bookmark/san-francisco-es",
+    "bookmark/nashville-es"
+   ]
+  },
+  "bookmark-set/usa-fr": {
+   "type": "bookmark",
+   "title": "The city set, 3 bookmarks",
+   "theme": "sets",
+   "lang": "fr",
+   "base": "usa",
+   "price": 12,
+   "set": [
+    "bookmark/new-york-fr",
+    "bookmark/san-francisco-fr",
+    "bookmark/nashville-fr"
+   ]
+  },
+  "bookmark-set/usa-fil": {
+   "type": "bookmark",
+   "title": "The city set, 3 bookmarks",
+   "theme": "sets",
+   "lang": "fil",
+   "base": "usa",
+   "price": 12,
+   "set": [
+    "bookmark/new-york-fil",
+    "bookmark/san-francisco-fil",
+    "bookmark/nashville-fil"
+   ]
+  },
+  "bookmark-set/usa-vi": {
+   "type": "bookmark",
+   "title": "The city set, 3 bookmarks",
+   "theme": "sets",
+   "lang": "vi",
+   "base": "usa",
+   "price": 12,
+   "set": [
+    "bookmark/new-york-vi",
+    "bookmark/san-francisco-vi",
+    "bookmark/nashville-vi"
+   ]
+  },
+  "bookmark-set/usa-zh": {
+   "type": "bookmark",
+   "title": "The city set, 3 bookmarks",
+   "theme": "sets",
+   "lang": "zh",
+   "base": "usa",
+   "price": 12,
+   "set": [
+    "bookmark/new-york-zh",
+    "bookmark/san-francisco-zh",
+    "bookmark/nashville-zh"
+   ]
+  },
+  "bookmark-set/usa-ko": {
+   "type": "bookmark",
+   "title": "The city set, 3 bookmarks",
+   "theme": "sets",
+   "lang": "ko",
+   "base": "usa",
+   "price": 12,
+   "set": [
+    "bookmark/new-york-ko",
+    "bookmark/san-francisco-ko",
+    "bookmark/nashville-ko"
+   ]
+  },
+  "bookmark-set/usa-ru": {
+   "type": "bookmark",
+   "title": "The city set, 3 bookmarks",
+   "theme": "sets",
+   "lang": "ru",
+   "base": "usa",
+   "price": 12,
+   "set": [
+    "bookmark/new-york-ru",
+    "bookmark/san-francisco-ru",
+    "bookmark/nashville-ru"
+   ]
+  },
+  "bookmark-set/usa-ar": {
+   "type": "bookmark",
+   "title": "The city set, 3 bookmarks",
+   "theme": "sets",
+   "lang": "ar",
+   "base": "usa",
+   "price": 12,
+   "set": [
+    "bookmark/new-york-ar",
+    "bookmark/san-francisco-ar",
+    "bookmark/nashville-ar"
+   ]
+  }
+ }
+}

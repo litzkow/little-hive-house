@@ -191,6 +191,8 @@ function planTiles(order, photoBorder = null) {
       for (let q = 0; q < n; q++) tiles.push({ kind: "face", item: index, path: it.printFace, title: it.title || it.id || "Design", key, ...(border ? { border } : {}) });
     } else if (it.kind === "package") {
       skipped.push({ kind: "package", title: it.title || it.id || "Package", qty, size: toInt(it.size) * qty });
+    } else if (it.kind === "paper") {
+      // bookmarks, stickers and cards have their own sheets (papersheet.js)
     } else if (it.kind === "custom") {
       skipped.push({ kind: "custom", title: it.title || "Custom order", qty: 1, size: toInt(it.magnets) });
     }
@@ -312,6 +314,7 @@ function slipRows(order, frames = {}) {
       });
       return { qty, title: `Photo magnets, ${toInt(it.packSize) || photos.length}-pack`, sub: `${size} magnets${photos.length && size > photos.length ? ` from ${photos.length} photos (they repeat in order)` : ""}`, lines };
     }
+    if (it.kind === "paper") return { qty, title: it.title || it.id, sub: `${it.typeName} · ${it.size}${it.set ? ` · set of ${it.set.length}` : ""}`, lines: it.custom && it.words ? [`“${it.words}”`] : [] };
     if (it.kind === "package") return { qty, title: it.title || it.id || "Package", sub: it.addresses ? `mail to ${toInt(it.addresses)} addresses from the customer's list` : `${toInt(it.size)} custom magnets · artwork by email${it.style ? ` · style ${String(it.style).replace(/^sc:/, "")}` : ""}`, lines: [] };
     return { qty: 1, title: it.title || "Custom order", sub: "Made to order", lines: [] };
   });

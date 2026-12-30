@@ -4,6 +4,7 @@ window.LHH_LOCALE = { en: 'en-US', es: 'es-US', pt: 'pt-BR', zh: 'zh-CN', fil: '
   var PRICE = 5, BUNDLE_N = 3, BUNDLE_PRICE = 12;
   var SHIPPING = 5.49, FREE_SHIP_AT = 35;
   var VOLUME = [[100, 25], [50, 20], [20, 10]];
+  var PAPER = {"bookmark":[4.99,3,12],"sticker":[3.5,3,9],"sticker-big":[4.5,3,12],"card":[5.99,5,20]};   /* price, N for $X (tools/papel/catalogo.py) */
   var SALE = {"name":"Black Friday","start":"2026-11-20T05:00:00Z","end":"2026-12-01T05:00:00Z","pct":20,"free":[[10,6],[6,3],[3,1]],"days":[{"name":"Black Friday","start":"2026-11-27T05:00:00Z","end":"2026-11-28T05:00:00Z","pct":30,"freeShipping":true}]};   /* the store-wide sale (tools/catalog.py SALE = catalog.json rules.sale): the server prices it the same way */
   /* when an order placed today arrives (assets/delivery.js), shown in the quick view, the cart and the shipping page */
   var ETA = '';
@@ -61,7 +62,7 @@ window.LHH_LOCALE = { en: 'en-US', es: 'es-US', pt: 'pt-BR', zh: 'zh-CN', fil: '
     report('js_error', { msg: e.message + (e.lineno ? ' (line ' + e.lineno + ')' : ''), src: src.replace(location.origin, '') });
   });
   /* store: a package line, or a photo pack (its photos wait in this browser, see PB, or are already uploaded to the store) */
-  function keep(l) { return l && (l.kind === 'package' || (l.kind === 'custom' && Array.isArray(l.photos) && l.photos.length > 0)); }
+  function keep(l) { return l && (l.kind === 'package' || (l.kind === 'paper' && PAPER[l.type]) || (l.kind === 'custom' && Array.isArray(l.photos) && l.photos.length > 0)); }
   /* The photos of a photo pack, kept in this browser (IndexedDB) until the order is placed, so the pack stays in the cart
      when the customer goes to other pages (to add designs for free shipping, say) or the phone reloads the page.
      Key: "<line id>/<photo n>". Anything failing here (private browsing, old browser) only means nothing is kept. */
@@ -171,16 +172,25 @@ window.LHH_LOCALE = { en: 'en-US', es: 'es-US', pt: 'pt-BR', zh: 'zh-CN', fil: '
   }
 
   function totals(now) {
-    var sub = 0, designs = 0, pkg = 0;
-    cart.forEach(function (l) { sub += l.price * l.qty; if (l.kind === 'design') designs += l.qty; if (l.kind === 'package') pkg += l.price * l.qty; });
+    var sub = 0, designs = 0, own = 0, paperN = {}, paperDisc = 0;
+    /* own: lines with their own quantity price (packages, paper), left out of the volume discount */
+    cart.forEach(function (l) {
+      sub += l.price * l.qty; if (l.kind === 'design') designs += l.qty;
+      if (l.kind !== 'package' && l.kind !== 'paper') own += l.price * l.qty;
+      if (l.kind === 'paper' && !l.set) paperN[l.type] = (paperN[l.type] || 0) + l.qty;
+    });
+    Object.keys(paperN).forEach(function (k) {   /* bookmarks 3 for $12, cards 5 for $20... each type on its own */
+      var p = PAPER[k]; if (p) paperDisc += Math.floor(paperN[k] / p[1]) * (p[1] * Math.round(p[0] * 100) - p[2] * 100);
+    });
+    paperDisc = Math.round(paperDisc) / 100;
     var bundleOf = function (n) { return Math.floor(n / BUNDLE_N) * (BUNDLE_N * PRICE - BUNDLE_PRICE); };
     var disc = bundleOf(designs);
     /* packages already have their quantity price (a service like mailing is count 0): the volume discount is on the rest */
-    var magnets = cart.reduce(function (a, l) { return a + l.qty * (l.count == null ? 1 : l.count); }, 0);
+    var magnets = cart.reduce(function (a, l) { return a + (l.kind === 'paper' ? 0 : l.qty * (l.count == null ? 1 : l.count)); }, 0);
     var tier = VOLUME.find(function (v) { return magnets >= v[0]; });
     var pct = tier ? tier[1] : 0;
-    var vol = Math.round((sub - disc - pkg) * pct) / 100;
-    var goods = sub - disc - vol;
+    var vol = Math.round((own - disc) * pct) / 100;
+    var goods = sub - disc - paperDisc - vol;
     /* the sale (same as functions/pricing.js): % off what they pay, or some designs free; the better one, never both */
     var t = now == null ? Date.now() : now, sale = null;
     if (SALE && t >= Date.parse(SALE.start) && t < Date.parse(SALE.end)) {
@@ -194,8 +204,8 @@ window.LHH_LOCALE = { en: 'en-US', es: 'es-US', pt: 'pt-BR', zh: 'zh-CN', fil: '
         var g = tr[0] + tr[1]; while (g > 0 && left >= g) { f += tr[1]; left -= g; }
       });
       if (f > 0) {
-        var subF = sub - f * PRICE, bundleF = bundleOf(designs - f), volF = Math.round((subF - bundleF - pkg) * pct) / 100;
-        byFree = goodsC - Math.round((subF - bundleF - volF) * 100);
+        var subF = sub - f * PRICE, bundleF = bundleOf(designs - f), volF = Math.round((own - f * PRICE - bundleF) * pct) / 100;
+        byFree = goodsC - Math.round((subF - bundleF - paperDisc - volF) * 100);
       }
       if (byFree > byPct) { promoC = byFree; kind = 'free'; free = f; } else if (byPct > 0) { promoC = byPct; kind = 'pct'; }
     }
@@ -203,7 +213,7 @@ window.LHH_LOCALE = { en: 'en-US', es: 'es-US', pt: 'pt-BR', zh: 'zh-CN', fil: '
     var ship = cart.length && cart.every(function (l) { return l.digital; }) ? 0 : sale && sale.freeShipping ? 0 : goods >= FREE_SHIP_AT ? 0 : SHIPPING;   /* design files only: nothing to ship */
     var next = VOLUME.slice().reverse().find(function (v) { return magnets < v[0]; });
     var paid = (goodsC - promoC) / 100;
-    return { sub: sub, disc: disc, vol: vol, pct: pct, magnets: magnets, next: next, goods: paid, before: goods, ship: ship, total: (goodsC - promoC + Math.round(ship * 100)) / 100,
+    return { sub: sub, paper: paperDisc, disc: Math.round((disc + paperDisc) * 100) / 100, vol: vol, pct: pct, magnets: magnets, next: next, goods: paid, before: goods, ship: ship, total: (goodsC - promoC + Math.round(ship * 100)) / 100,
       promo: promo, sale: sale, saleKind: kind, free: free, count: cart.reduce(function (a, l) { return a + l.qty; }, 0) };
   }
 
@@ -212,11 +222,12 @@ window.LHH_LOCALE = { en: 'en-US', es: 'es-US', pt: 'pt-BR', zh: 'zh-CN', fil: '
   function lineThumb(l) {
     var src = '';
     if (l.kind === 'design' && /^[a-z0-9-]+\/[a-z0-9-]+$/.test(l.id || '')) src = ROOT + 'assets/art/' + l.id + '.webp';
+    else if (l.kind === 'paper' && l.thumb && /^(assets\/art\/_paper\/|data:image\/)/.test(l.thumb)) src = /^data:/.test(l.thumb) ? l.thumb : ROOT + l.thumb;
     else if (l.photos && l.photos.length && /^[a-z0-9-]+$/.test(l.photos[0].frame || '')) src = ROOT + 'assets/email/thumbs/frames/' + l.photos[0].frame + '.jpg';
     else if (l.kind === 'package' && /^[a-z0-9-]{2,40}$/.test(l.style || '') && l.style !== 'own' && l.style !== 'qr') src = ROOT + 'assets/occasions/' + l.style + '.webp';
     else src = ROOT + 'assets/favicon.svg';
     var img = document.createElement('img');
-    img.className = 'line-thumb' + (l.kind === 'design' || /occasions/.test(src) ? '' : ' line-thumb-icon');
+    img.className = 'line-thumb' + (l.kind === 'paper' ? ' line-thumb-paper' : l.kind === 'design' || /occasions/.test(src) ? '' : ' line-thumb-icon');
     img.src = src; img.alt = ''; img.width = 56; img.height = 56; img.loading = 'lazy'; img.decoding = 'async';
     img.onerror = function () { img.remove(); };
     return img;
@@ -299,11 +310,13 @@ window.LHH_LOCALE = { en: 'en-US', es: 'es-US', pt: 'pt-BR', zh: 'zh-CN', fil: '
     $('t-sub').textContent = money(t.sub);
     $('t-disc-row').hidden = t.disc === 0;
     $('t-disc').textContent = '−' + money(t.disc);
+    var dl = $('t-disc-row').firstElementChild;   /* bookmarks and other paper pieces have their own "N for $X" */
+    if (dl) { if (!dl.lhhText) dl.lhhText = dl.textContent; dl.textContent = t.paper ? 'Bundle savings' : dl.lhhText; }
     $('t-vol-row').hidden = t.vol === 0;
     $('t-vol-label').textContent = 'Big order, ' + t.magnets + ' magnets (' + t.pct + '% off)';
     $('t-vol').textContent = '−' + money(t.vol);
     var vn = $('vol-note');
-    if (t.next && t.magnets >= 5 && cart.some(function (l) { return l.kind !== 'package'; })) {   /* packages have their own price */ vn.textContent = 'Add ' + (t.next[0] - t.magnets) + ' more magnets for ' + t.next[1] + '% off your whole order.'; vn.hidden = false; }
+    if (t.next && t.magnets >= 5 && cart.some(function (l) { return l.kind !== 'package' && l.kind !== 'paper'; })) {   /* packages have their own price */ vn.textContent = 'Add ' + (t.next[0] - t.magnets) + ' more magnets for ' + t.next[1] + '% off your whole order.'; vn.hidden = false; }
     else vn.hidden = true;
     var sr = $('t-sale-row');
     if (sr) {
@@ -719,6 +732,7 @@ window.LHH_LOCALE = { en: 'en-US', es: 'es-US', pt: 'pt-BR', zh: 'zh-CN', fil: '
       (r && r.lines || []).forEach(function (l) {
         if (cart.some(function (c) { return c.kind === l.kind && c.id === l.id; })) return;   /* already in this cart */
         if (l.kind === 'design') addLine({ id: l.id, kind: 'design', name: l.title + ' magnet', detail: '2 × 2 in · ' + l.collection, price: l.price, qty: l.qty }, true);
+        else if (l.kind === 'paper') addLine({ id: l.id, kind: 'paper', type: l.type, typeName: l.typeName, name: l.title, detail: l.typeName + ' · ' + l.size, price: l.price, qty: l.qty, set: l.set || undefined, thumb: l.set ? undefined : 'assets/art/_paper/' + l.id + '.webp' }, true);
         else addLine({ id: l.id, kind: 'package', name: l.title, count: l.size, price: l.price, qty: l.qty, style: l.style || undefined, detail: l.size + ' magnets · we plan the design with you by email after checkout' }, true);
       });
       clean(); openCart();
@@ -866,7 +880,7 @@ document.addEventListener("click", function (e) {
   }
   function fit() {
     h.classList.remove('nav-tight', 'nav-squeeze');
-    if (h.getAttribute('data-lang') === 'en' || !over()) return;
+    if (!over()) return;   /* English too since the Bookmarks link (30 Dec 2026) */
     h.classList.add('nav-tight');
     if (over()) { h.classList.remove('nav-tight'); h.classList.add('nav-squeeze'); }
   }

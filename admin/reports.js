@@ -117,12 +117,13 @@
   function qtyOf(it) { return it.qty == null ? 1 : num(it.qty); }
   function itemMagnets(it) {
     if (it.kind === 'design') return qtyOf(it);
+    if (it.kind === 'paper') return 0;   /* bookmarks, stickers and cards are not magnets */
     if (it.kind === 'photos') return num(it.packSize) * qtyOf(it);
     if (it.kind === 'package') return num(it.size) * qtyOf(it);
     return num(it.magnets) * qtyOf(it);   /* custom quotes: only if the quote says how many */
   }
   function itemPrice(it) {
-    if (it.kind === 'design') return num(it.unit) * qtyOf(it);
+    if (it.kind === 'design' || it.kind === 'paper') return num(it.unit) * qtyOf(it);
     if (it.kind === 'photos' || it.kind === 'package') return num(it.price) * qtyOf(it);
     if (it.kind === 'custom') return num(it.amount);
     return num(it.price || it.amount) * qtyOf(it);
@@ -394,6 +395,8 @@
           var c = collectionOf(it);
           add(designs, it.id || it.title, it.title || it.id, { collection: c, id: it.id }, qtyOf(it), itemPrice(it));
           add(cols, c, it.collection || c, {}, qtyOf(it), itemPrice(it));
+        } else if (it.kind === 'paper') {
+          add(cols, '_paper', 'Bookmarks, stickers and cards', { special: true }, qtyOf(it), itemPrice(it));
         } else if (it.kind === 'photos') {
           add(cols, '_photos', 'Photo magnets', { special: true }, itemMagnets(it), itemPrice(it));
         } else if (it.kind === 'package') {

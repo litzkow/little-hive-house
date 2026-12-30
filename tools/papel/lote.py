@@ -82,7 +82,7 @@ def onda(k,l,pal=None,s=(84,72)):
 onda('breathe',['breathe','and','read'],('#e8dff0','#f5eef7','#b4708c','#7a6a96','#55487a','#63568a'),(78,72)); onda('one-day',['one day','at a','time'],('#dcebe6','#eef6f1','#d98a5b','#5c8a86','#2f625f','#3b716d'),(80,72)); onda('ganbatte',['ganbatte','you can','do it'],None,(68,62))
 K=[k for k in A.D if not k.startswith('pet-')]+list(V)
 def svgk(k):
-    o=out(k); return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 1800" width="100%" height="100%" style="display:block">'+o.replace('id="','id="'+k+'_').replace('url(#','url(#'+k+'_')+'</svg>'
+    o=out(k); return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 2100" width="100%" height="100%" style="display:block">'+o.replace('id="','id="'+k+'_').replace('url(#','url(#'+k+'_')+'</svg>'
 if __name__=='__main__':
     print(len(K))
     for a in range(0,len(K),16):

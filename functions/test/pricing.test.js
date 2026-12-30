@@ -16,7 +16,7 @@ const SITE_JS = path.join(__dirname, "..", "..", "assets", "site.js");
 /** Pulls PRICE/BUNDLE/SHIPPING/VOLUME constants and totals() out of site.js and returns totals(cart). */
 function loadSiteTotals() {
   const src = fs.readFileSync(SITE_JS, "utf8");
-  const names = ["PRICE", "BUNDLE_N", "BUNDLE_PRICE", "SHIPPING", "FREE_SHIP_AT", "VOLUME", "SALE"];
+  const names = ["PRICE", "BUNDLE_N", "BUNDLE_PRICE", "SHIPPING", "FREE_SHIP_AT", "VOLUME", "PAPER", "SALE"];
   const decls = src.split("\n").filter((l) => /^\s*var\s/.test(l) && names.some((n) => new RegExp(`\\b${n}\\s*=`).test(l)));
   for (const n of names) assert.ok(decls.some((l) => new RegExp(`\\b${n}\\s*=`).test(l)), `site.js: constant ${n} not found`);
   const start = src.indexOf("function totals(");
@@ -34,6 +34,9 @@ function loadSiteTotals() {
 }
 
 const designIds = Object.keys(catalog.designs);
+const paperIds = Object.keys(catalog.paper.items);
+/** A paper line as the site holds it (assets/paper.js). */
+const paperLine = (id, qty) => { const it = catalog.paper.items[id]; return { id, kind: "paper", type: it.type, price: it.price || catalog.paper.types[it.type].price, qty, ...(it.set ? { set: it.set.length } : {}) }; };
 const packSizes = Object.keys(catalog.packs).map(Number);
 const packageIds = Object.keys(catalog.packages).filter((id) => !catalog.packages[id].digital);   // the design file needs a design (own test)
 
@@ -62,6 +65,12 @@ function randomCart(rnd) {
       const q = 1 + Math.floor(rnd() * 3);
       site.push({ id: `custom-${i}`, kind: "custom", count: size, price: catalog.packs[size].price, qty: q });
       payload.push({ kind: "photos", packSize: size, qty: q, photos: [{ path: "", frame: "none", caption: "" }] });
+    } else if (r < 0.95) {
+      const id = paperIds[Math.floor(rnd() * paperIds.length)];
+      if (used.has(id)) continue;
+      used.add(id);
+      site.push(paperLine(id, qty));
+      payload.push({ kind: "paper", id, qty });
     } else {
       const id = packageIds[Math.floor(rnd() * packageIds.length)];
       const p = catalog.packages[id];
@@ -339,4 +348,37 @@ test("buy N, get M free: the biggest deal first", () => {
   const { freeOf } = P;
   const tiers = catalog.rules.sale.free;
   assert.deepEqual([3, 4, 8, 9, 12, 13, 16, 25, 32].map((n) => freeOf(n, tiers)), [0, 1, 2, 3, 3, 4, 6, 9, 12]);
+});
+
+/* ---- the paper line (30 Dec 2026): bookmarks $4.99 or 3 for $12, ready-made sets, and pieces the customer made ---- */
+test("paper: the site and the server have the same prices per type", () => {
+  const src = fs.readFileSync(SITE_JS, "utf8"), P2 = JSON.parse(/var PAPER = (\{.*?\});/.exec(src)[1]);
+  assert.deepEqual(P2, Object.fromEntries(Object.entries(catalog.paper.types).map(([k, t]) => [k, [t.price, t.bundle.size, t.bundle.price]])));
+});
+
+test("paper: 3 for $12 mixes designs, never mixes with magnets, and a set keeps its price", () => {
+  const siteTotals = loadSiteTotals(), one = "bookmark/one-more-chapter", two = "bookmark/bloom-pt", set = "bookmark-set/readers";
+  const total = (cart) => {
+    const site = cart.map((l) => (l.kind === "paper" ? paperLine(l.id, l.qty) : { ...l, price: 5 }));
+    const t = priceCart(cart, catalog).totals;
+    assert.equal(t.total, c(siteTotals(site, NO_SALE).total), JSON.stringify(cart));
+    return t.goods;
+  };
+  assert.equal(total([{ kind: "paper", id: one, qty: 1 }]), 499);
+  assert.equal(total([{ kind: "paper", id: one, qty: 2 }, { kind: "paper", id: two, qty: 1 }]), 1200);
+  assert.equal(total([{ kind: "paper", id: one, qty: 2 }, { kind: "design", id: designIds[0], qty: 1 }]), 1498);
+  assert.equal(total([{ kind: "paper", id: set, qty: 1 }, { kind: "paper", id: one, qty: 2 }]), 1200 + 998);
+  assert.equal(total([{ kind: "paper", id: one, qty: 30 }]), 12000);   // no big-order % on top
+  const t = priceCart([{ kind: "paper", id: one, qty: 30 }, { kind: "design", id: designIds[0], qty: 3 }], catalog);
+  assert.equal(t.totals.magnets, 3);
+  assert.equal(allocate(t.lines, t.totals).reduce((a, x) => a + x.net, 0), t.totals.goods);
+});
+
+test("paper: a bookmark the customer made needs its file; unknown ones are refused", () => {
+  const file = "uploads/abc123def/line-1/1.png";
+  const r = priceCart([{ kind: "paper", id: "custom/bookmark", file, words: "Luna", qty: 2 }], catalog);
+  assert.deepEqual([r.items[0].custom, r.items[0].file, r.items[0].words, r.items[0].unit], [true, file, "Luna", 4.99]);
+  for (const l of [{ id: "custom/bookmark" }, { id: "custom/nope", file }, { id: "bookmark/nope" }, { id: "custom/bookmark", file: "prints/x/y.png" }]) {
+    assert.throws(() => priceCart([{ kind: "paper", qty: 1, ...l }], catalog), (e) => e.code === "invalid-argument", JSON.stringify(l));
+  }
 });

@@ -31,10 +31,17 @@ function isTaxSetupError(err) {
 
 const PHOTO_PATH = /^uploads\/([^/]+)\/([A-Za-z0-9_-]{1,64})\/(\d{1,3})\.(jpe?g|png|heic|heif|webp)$/i;
 
+/* paper pieces: "Só mais um capítulo · Marca-página"; the title is what is printed on it */
+function paperName(l, lang) {
+  const I = require("./emails/i18n");
+  I.set(lang);
+  try { return l.custom ? I.tx(l.name) : l.set ? I.tx(l.name) : `${l.name.slice(0, l.name.length - l.typeName.length).trim()} · ${I.tx(l.typeName)}`; } finally { I.set("en"); }
+}
 /** A cart line's name on Stripe's page in Portuguese (design names stay as printed on the magnet). */
 function ptName(l) {
   const n = String(l.name || "");
   if (l.kind === "design") return `Ímã ${n.replace(/ magnet$/, "")}`;
+  if (l.kind === "paper") return paperName(l, "pt");
   if (l.kind === "photos") return `Ímãs com foto (${l.count})`;
   const I = require("./emails/i18n");
   I.set("pt");
@@ -51,6 +58,7 @@ function inLang(lang, en) {
 }
 function otherName(l, lang) {
   if (l.kind === "design") return inLang(lang, `${String(l.name || "").replace(/ magnet$/, "")} magnet`);
+  if (l.kind === "paper") return paperName(l, lang);
   if (l.kind === "photos") return inLang(lang, `${l.count} photo magnets`);
   return inLang(lang, String(l.name || ""));
 }
@@ -68,6 +76,10 @@ function stripeLineItems(priced, base = siteUrl(), tax = false, lang = "en") {
       product.description = pt ? "Ímã de 2 × 2 pol. (5 cm)" : T("2 × 2 in magnet");
     } else if (l.kind === "photos") {
       product.description = pt ? `${l.count} ímãs com foto personalizados, 2 × 2 pol. (5 cm)` : T(`${l.count} custom photo magnets, 2 × 2 in`);
+    } else if (l.kind === "paper") {
+      if (!l.custom && !l.set) product.images = [`${base}/assets/email/paper/${l.id}.jpg`];
+      const what = `${l.typeName}, ${l.size}`;
+      if (pt) { const I = require("./emails/i18n"); I.set("pt"); try { product.description = I.tx(what); } finally { I.set("en"); } } else product.description = T(what);
     } else if (l.kind === "package" && l.digital) {
       product.description = pt ? "Arquivo digital do seu design, em alta resolução, enviado por e-mail. Não vem ímã." : T("Your design as a high-resolution digital file, sent by email. No magnet.");
     } else if (l.kind === "package") {

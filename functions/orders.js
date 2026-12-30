@@ -174,6 +174,8 @@ function publicItem(it) {
     };
     case "package": return { kind: "package", id: it.id, title: it.title, size: it.size, price: it.price, qty: it.qty || 1,
       ...(it.style ? { style: it.style } : {}), ...(it.addresses ? { addresses: it.addresses } : {}), ...(it.qr ? { qr: it.qr } : {}), ...(it.design ? { design: it.design } : {}) };
+    case "paper": return { kind: "paper", id: it.id, type: it.type, typeName: it.typeName, size: it.size, title: it.title, qty: it.qty, unit: it.unit,
+      ...(it.lang ? { lang: it.lang } : {}), ...(it.set ? { set: it.set } : {}), ...(it.custom ? { custom: true, words: it.words || "" } : {}) };
     case "custom": return { kind: "custom", title: it.title, amount: it.amount };
     default: return null;
   }
@@ -238,6 +240,9 @@ function emailItems(o) {
     if (it.kind === "design") {
       const slug = String(it.id || "").split("/").pop();
       return { ...it, lineTotal: dollars(cents(it.unit) * it.qty), thumb: `${base}/assets/email/thumbs/${it.collection}/${slug}.jpg` };
+    }
+    if (it.kind === "paper") {
+      return { ...it, file: undefined, lineTotal: dollars(cents(it.unit) * it.qty), thumb: it.custom ? "" : `${base}/assets/email/paper/${it.set ? it.set[0] : it.id}.jpg` };
     }
     if (it.kind === "photos") {
       const first = (it.photos && it.photos[0] && it.photos[0].frame) || "none";

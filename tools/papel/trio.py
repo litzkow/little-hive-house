@@ -30,7 +30,7 @@ def cor(ims):
     c=(m if len(m)>200 else a).mean(0); return tuple(int(v*.62+14) for v in c)
 def trio(ids,escala=2):
     ims=[Image.open(R/f'assets/art/{i}.webp').convert('RGB') for i in ids]; q=D*escala
-    W,H=2*q,6*q; fundo=cor(ims); im=Image.new('RGB',(W,H),(250,244,230)); m=round(.13*q); g=round(.11*q); lado=W-2*m; topo=(H-3*lado-2*g)//2
+    W,H=2*q,7*q; fundo=cor(ims); im=Image.new('RGB',(W,H),(250,244,230)); m=round(.13*q); g=round(.26*q); lado=W-2*m; topo=(H-3*lado-2*g)//2
     d=ImageDraw.Draw(im)
     for n,a in enumerate(ims):
         y=topo+n*(lado+g); d.rectangle([m-escala*2,y-escala*2,m+lado+escala*2-1,y+lado+escala*2-1],fill=fundo); im.paste(a.resize((lado,lado),Image.LANCZOS),(m,y))
@@ -41,14 +41,14 @@ def sangra(im,px):
     return Image.fromarray(np.pad(np.asarray(im),((px,px),(px,px),(0,0)),mode='reflect'))
 F=str(R/'tools/fonts/')+'/'
 def verso(c,escala=2,bg=(250,244,230)):
-    q=D*escala; im=Image.new('RGB',(2*q,6*q),bg); d=ImageDraw.Draw(im)
+    q=D*escala; im=Image.new('RGB',(2*q,7*q),bg); d=ImageDraw.Draw(im)
     f=ImageFont.truetype(F+'PlayfairDisplay-Italic[wght].ttf',int(.31*q)); f.set_variation_by_axes([600])
     d.text((q,int(.82*q)),'books',font=f,fill=c,anchor='ms'); d.text((q,int(1.12*q)),'I loved',font=f,fill=c,anchor='ms')
     cl=tuple(int(v*.5+b*.5) for v,b in zip(c,bg))
-    for i in range(11): y=int((1.6+.33*i)*q); d.rectangle([int(.34*q),y,int(1.66*q),y+escala*2],fill=cl)
+    for i in range(14): y=int((1.6+.33*i)*q); d.rectangle([int(.34*q),y,int(1.66*q),y+escala*2],fill=cl)
     j=ImageFont.truetype(F+'JosefinSans[wght].ttf',int(.077*q)); j.set_variation_by_axes([600]); t='LITTLE HIVE HOUSE'; sp=.017*q
     w=sum(j.getlength(x)+sp for x in t)-sp; x=q-w/2
-    for ch in t: d.text((x,int(5.66*q)),ch,font=j,fill=c,anchor='ls'); x+=j.getlength(ch)+sp
+    for ch in t: d.text((x,int(6.69*q)),ch,font=j,fill=c,anchor='ls'); x+=j.getlength(ch)+sp
     return im
 def folha_dobra(pares):
     """Letter em pé, tudo de um lado só. Dobra no meio (5,5 pol.). Frentes em cima, versos embaixo, à mesma distância da dobra."""

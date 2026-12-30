@@ -1,0 +1,45 @@
+"""O catálogo da papelaria: escreve tools/papel/catalogo.json (lido por tools/build.py) e as imagens da loja.
+assets/art/_paper/<id>.webp (site), assets/email/paper/<id>.jpg (e-mails, Stripe), assets/print/_paper/<id>.jpg e <id>_v.jpg (impressão)."""
+import json,pathlib,sys
+from PIL import Image
+import linguas as G, lugares as U, arte as A
+R=pathlib.Path('/home/claude/little-hive-house')
+TIPOS={'bookmark':{'name':'Bookmark','size':'2 × 7 in','price':4.99,'bundle':{'size':3,'price':12}},'sticker':{'name':'Sticker','size':'2 × 2 in','price':3.5,'bundle':{'size':3,'price':9}},
+ 'sticker-big':{'name':'Large sticker','size':'3 × 3 in','price':4.5,'bundle':{'size':3,'price':12}},'card':{'name':'Card','size':'5 × 7 in','price':5.99,'bundle':{'size':5,'price':20}}}
+EN={'one-more-chapter':'Just one more chapter','dream-a-little':'Dream a little longer','good-night-stories':'Good night stories','one-page-at-a-time':'One page at a time','stay-up-late':'Stay up, read late','bloom':'Bloom at your own pace','grow-slowly':'Grow slowly and strong','wild-and-free':'Wild and free, always','this-too-shall-pass':'This too shall pass','for-you-mom':'To the best mom','thank-you-teacher':'Thank you for helping me grow','grandma-garden':'Grandma’s garden of stories','lost-in-a-book':'Lost in a good book','into-the-woods':'Into the quiet woods','find-the-quiet':'Find your own quiet','the-mountains':'Hello from the trees','winter-reading':'Winter reading days','be-still':'Be still and know','love-never-fails':'Love never fails','the-lord-is-my-shepherd':'The Lord is my shepherd','faith-hope-love':'Faith, hope and love','be-strong':'Be strong and of good courage','tudo-posso':'I can do all things','page-by-page':'Slowly, page by page','breathe':'Breathe and read','one-day':'One day at a time'}
+SLUG={'tudo-posso':'i-can-do-all-things','the-mountains':'hello-from-the-trees'}
+TEMA={**{k:'reading' for k in ('one-more-chapter','dream-a-little','good-night-stories','one-page-at-a-time','stay-up-late','lost-in-a-book','winter-reading','page-by-page','breathe')},**{k:'nature' for k in ('bloom','grow-slowly','wild-and-free','this-too-shall-pass','into-the-woods','find-the-quiet','the-mountains','one-day')},**{k:'gifts' for k in ('for-you-mom','thank-you-teacher','grandma-garden')},**{k:'faith' for k in ('be-still','love-never-fails','the-lord-is-my-shepherd','faith-hope-love','be-strong','tudo-posso','waheguru')}}
+PAL={'saudade':'pt','cafune':'pt','aconchego':'pt','gratidao':'pt','amore':'it','dolce-vita':'it','gracias':'es','te-quiero':'es','mi-isla':'es','merci':'fr','mon-amour':'fr','salamat':'fil','mahal-kita':'fil'}
+NOME={'cafune':'Cafuné','gratidao':'Gratidão','slainte':'Sláinte','dolce-vita':'Dolce vita','te-quiero':'Te quiero','mi-isla':'Mi isla','mon-amour':'Mon amour','mahal-kita':'Mahal kita'}
+cap=lambda s:s[:1].upper()+s[1:]
+junta=lambda t,l:t.replace('|','' if l=='zh' else ' ')
+def pecas():
+    """(slug, língua, tema, título, frente, verso) na ordem da vitrine"""
+    for c,(slug,_,_,_,t) in U.L.items():
+        for l in ['en']+G.LG: yield slug,l,'places',t[l][0],(lambda c=c,l=l:U.svg(c,l)),(lambda c=c,l=l:U.verso(c,l))
+    for k in G.BASE:
+        for l in ['en']+G.LG: yield SLUG.get(k,k),l,TEMA[k],(EN[k] if l=='en' else cap(junta(G.FR[k][l],l))),(lambda k=k,l=l:G.svg(k,l)),(lambda k=k,l=l:G.verso(k,l))
+    for k in G.PALAVRAS: yield k,'*',TEMA.get(k,'words'),NOME.get(k,cap(k)),(lambda k=k:G.svg(k,'en')),(lambda k=k:G.verso(k,PAL.get(k,'en') if PAL.get(k)!='it' else 'en'))
+JOGOS={'readers':('The reader’s set',['one-more-chapter','lost-in-a-book','stay-up-late']),'garden':('The garden set',['bloom','grow-slowly','wild-and-free']),'faith':('The faith set',['the-lord-is-my-shepherd','be-still','faith-hope-love']),'calm':('The calm set',['page-by-page','breathe','one-day']),'usa':('The city set',['new-york','san-francisco','nashville'])}
+nid=lambda s,l:'bookmark/'+s+('' if l in('en','*') else '-'+l)
+def catalogo():
+    it={}
+    for s,l,t,n,_,_ in pecas(): it[nid(s,l)]={'type':'bookmark','title':n,'theme':t,'lang':l,'base':s}
+    for j,(n,ks) in JOGOS.items():
+        for l in ['en']+G.LG: it['bookmark-set/'+j+('' if l=='en' else '-'+l)]={'type':'bookmark','title':f'{n}, 3 bookmarks','theme':'sets','lang':l,'base':j,'price':12,'set':[nid(k,l) for k in ks]}
+    return {'types':TIPOS,'items':it}
+def imagens(so=None):
+    P=[p for p in pecas() if not so or p[0] in so]
+    for a in range(0,len(P),4):
+        g=P[a:a+4]
+        A.shot(G.css()+'<div style="display:flex;width:2400px">'+''.join(f'<div style="width:300px;height:1050px;flex:none">{x()}</div>' for p in g for x in p[4:6])+'</div>'+G.JS,'/tmp/lote.png',2400,1050,3)
+        im=Image.open('/tmp/lote.png').convert('RGB')
+        for n,(s,l,*_) in enumerate(g):
+            i=nid(s,l); f,v=[im.crop(((2*n+k)*900,0,(2*n+k)*900+900,3150)) for k in(0,1)]
+            for pasta,nome,img,kw in(('assets/art/_paper',i+'.webp',f.resize((400,1400),Image.LANCZOS),{'quality':82,'method':6}),('assets/email/paper',i+'.jpg',ImageMail(f),{'quality':84}),('assets/print/_paper',i+'.jpg',f,{'quality':93,'subsampling':0,'dpi':(450,450)}),('assets/print/_paper',i+'_v.jpg',v,{'quality':90,'subsampling':0,'dpi':(450,450)})):
+                q=R/pasta/nome; q.parent.mkdir(parents=True,exist_ok=True); img.save(q,**kw)
+def ImageMail(f):
+    c=Image.new('RGB',(240,240),(255,246,229)); t=f.resize((63,220),Image.LANCZOS); c.paste(t,(88,10)); return c
+if __name__=='__main__':
+    c=catalogo(); (R/'tools/papel/catalogo.json').write_text(json.dumps(c,ensure_ascii=False,indent=1)+'\n'); print(len(c['items']))
+    if 'json' not in sys.argv: imagens(set(sys.argv[1:]) or None)

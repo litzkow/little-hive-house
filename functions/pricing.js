@@ -31,6 +31,8 @@ function rulesOf(catalog) {
     freeShippingAt: cents(r.freeShippingAt),
     currency: r.currency || "usd",
     sale: r.sale || null,
+    // the paper line (30 Dec 2026): each type has its price and its own "N for $X"
+    paper: Object.fromEntries(Object.entries((catalog.paper && catalog.paper.types) || {}).map(([k, t]) => [k, { price: cents(t.price), size: t.bundle.size, bundlePrice: cents(t.bundle.price) }])),
   };
 }
 
@@ -52,22 +54,34 @@ function freeOf(n, tiers) {
   return free;
 }
 
+/* Paper pieces: what each type saves with its "N for $X", {bookmark: cents}. Ready-made sets already have their price. */
+function paperBundles(lines, paper) {
+  const n = {}, out = {};
+  for (const l of lines) if (l.kind === "paper" && !l.set) n[l.type] = (n[l.type] || 0) + l.qty;
+  for (const k of Object.keys(n)) {
+    const t = paper && paper[k];
+    if (t && n[k] >= t.size) out[k] = Math.floor(n[k] / t.size) * (t.size * t.price - t.bundlePrice);
+  }
+  return out;
+}
+
 /** The same steps as site.js totals(), in cents. lines: [{kind, unit (cents), qty, count}] */
 function computeTotals(lines, rules, now = Date.now()) {
   // packages already have their quantity price (and a service, like mailing to a list, is no magnet: count 0), so the
   // volume discount is only on designs and photo packs; their magnets still count toward its tier
-  let sub = 0, designs = 0, magnets = 0, pkg = 0;
+  let sub = 0, designs = 0, magnets = 0, pkg = 0;   // pkg: what has its own quantity price (packages and paper)
   for (const l of lines) {
     sub += l.unit * l.qty;
     if (l.kind === "design") designs += l.qty;
-    if (l.kind === "package") pkg += l.unit * l.qty;
-    magnets += l.qty * (l.count == null ? 1 : l.count);
+    if (l.kind === "package" || l.kind === "paper") pkg += l.unit * l.qty;
+    if (l.kind !== "paper") magnets += l.qty * (l.count == null ? 1 : l.count);
   }
   const bundleOf = (n) => Math.floor(n / rules.bundleSize) * (rules.bundleSize * rules.designPrice - rules.bundlePrice);
-  const bundle = bundleOf(designs);
+  const paperOff = paperBundles(lines, rules.paper), paperSaved = Object.values(paperOff).reduce((a, b) => a + b, 0);
+  const designBundle = bundleOf(designs), bundle = designBundle + paperSaved;
   const tier = rules.volume.find((v) => magnets >= v[0]);
   const pct = tier ? tier[1] : 0;
-  const vol = Math.round(((sub - bundle - pkg) * pct) / 100);
+  const vol = Math.round(((sub - designBundle - pkg) * pct) / 100);
   const goods = sub - bundle - vol;
   // the sale: % off what they pay, or some designs free (the rest keep the 3-for-$12 and big-order prices); never both
   const sale = saleNow(rules.sale, now);
@@ -79,14 +93,14 @@ function computeTotals(lines, rules, now = Date.now()) {
     if (f > 0) {
       const subF = sub - f * rules.designPrice, bundleF = bundleOf(designs - f);
       const volF = Math.round(((subF - bundleF - pkg) * pct) / 100);
-      byFree = goods - (subF - bundleF - volF);
+      byFree = goods - (subF - bundleF - paperSaved - volF);
     }
     if (byFree > byPct) { promo = byFree; promoKind = "free"; free = f; } else if (byPct > 0) { promo = byPct; promoKind = "pct"; }
   }
   // a cart of design files only ships nothing; free shipping goes by the order before the sale discount
   const ship = lines.length && lines.every((l) => l.digital) ? 0 : sale && sale.freeShipping ? 0 : goods >= rules.freeShippingAt ? 0 : rules.shipping;
   return {
-    sub, bundle, pct, vol, goods: goods - promo, ship, total: goods - promo + ship, magnets, designs, promo,
+    sub, bundle, designBundle, paperOff, pct, vol, goods: goods - promo, ship, total: goods - promo + ship, magnets, designs, promo,
     sale: sale && promo ? { name: sale.name, kind: promoKind, pct: promoKind === "pct" ? sale.pct : 0, free, freeShipping: sale.freeShipping } : sale && sale.freeShipping ? { name: sale.name, kind: "", pct: 0, free: 0, freeShipping: true } : null,
   };
 }
@@ -142,6 +156,7 @@ function cleanPhoto(p, n, frames = loadCatalog().frames || {}) {
  *   {kind:"design", id:"places/new-york", qty}
  *   {kind:"photos"|"custom", packSize|count, qty?, photos:[{path, frame, caption, crop?, w?, h?}], notes}
  *   {kind:"package", id:"weddings-50", qty}
+ *   {kind:"paper", id:"bookmark/one-more-chapter", qty} | {kind:"paper", id:"custom/bookmark", file, note, qty}
  * Returns {items (order items, dollars), lines (cents, for Stripe), totals (cents), pricing (dollars)}.
  */
 function priceCart(cart, catalog = loadCatalog(), now = Date.now()) {
@@ -150,7 +165,7 @@ function priceCart(cart, catalog = loadCatalog(), now = Date.now()) {
   const rules = rulesOf(catalog);
   const frames = catalog.frames || {};
   const items = [], lines = [];
-  const designIndex = new Map();
+  const designIndex = new Map(), paperIndex = new Map();
 
   cart.forEach((raw, i) => {
     if (!raw || typeof raw !== "object") throw bad(`Cart line ${i + 1} is not valid.`);
@@ -214,6 +229,29 @@ function priceCart(cart, catalog = loadCatalog(), now = Date.now()) {
       }
       items.push(item);
       lines.push({ kind: "package", unit, qty, count: p.size, name: p.title, ...(p.digital ? { digital: true } : {}) });
+    } else if (kind === "paper") {
+      // bookmarks, stickers and cards (30 Dec 2026): ready-made, a ready-made set, or made by the customer (custom/<type>)
+      const id = str(raw.id, 120), paper = catalog.paper || { types: {}, items: {} };
+      const own = /^custom\/([a-z0-9-]{2,30})$/.exec(id);
+      const it = own ? (paper.types[own[1]] ? { type: own[1], title: `Personalized ${paper.types[own[1]].name.toLowerCase()}` } : null) : paper.items[id];
+      if (!it) throw bad(`We couldn't find "${id || "that item"}". Please remove it from your cart and add it again.`);
+      const type = paper.types[it.type], qty = intQty(raw.qty, MAX_QTY, it.title);
+      const unit = cents(it.set ? it.price : type.price);
+      const item = { kind: "paper", id, type: it.type, typeName: type.name, size: type.size, title: it.title, qty, unit: dollars(unit) };
+      if (it.lang) item.lang = it.lang;
+      if (it.set) item.set = it.set.slice();
+      if (own) {
+        // the piece drawn at print size by the customer's browser, and what they wrote (to read it back and to remake it)
+        if (!UPLOAD.test(String(raw.file || "")) || !/\.png$/i.test(raw.file)) throw bad("Your design didn't upload. Please try again.");
+        item.custom = true; item.file = raw.file; item.words = str(raw.words, 200);
+      } else if (paperIndex.has(id)) {
+        const k = paperIndex.get(id);
+        lines[k].qty += qty; items[k].qty += qty;
+        if (lines[k].qty > MAX_QTY) throw bad(`${it.title}: quantity must be a whole number from 1 to ${MAX_QTY}.`);
+        return;
+      } else paperIndex.set(id, items.length);
+      items.push(item);
+      lines.push({ kind: "paper", type: it.type, typeName: type.name, size: type.size, unit, qty, count: 0, name: it.set ? it.title : `${it.title} ${own ? "" : type.name.toLowerCase()}`.trim(), id, ...(it.set ? { set: it.set.length } : {}), ...(own ? { custom: true } : {}) });
     } else {
       throw bad(`Cart line ${i + 1} has an unknown kind "${String(raw.kind)}".`);
     }
@@ -281,7 +319,10 @@ function allocate(lines, totals) {
     return out;
   };
   const gross = lines.map((l) => l.unit * l.qty);
-  const b = share(lines.map((l, i) => (l.kind === "design" ? gross[i] : 0)), totals.bundle);
+  const b = share(lines.map((l, i) => (l.kind === "design" ? gross[i] : 0)), totals.designBundle == null ? totals.bundle : totals.designBundle);
+  Object.keys(totals.paperOff || {}).forEach((type) => {   // each paper type's "N for $X" comes off its own lines
+    share(lines.map((l, i) => (l.kind === "paper" && !l.set && l.type === type ? gross[i] : 0)), totals.paperOff[type]).forEach((c, i) => { b[i] += c; });
+  });
   const afterBundle = gross.map((g, i) => g - b[i]);
   const v = share(afterBundle, totals.vol);
   const afterVol = afterBundle.map((a, i) => a - v[i]);

@@ -82,7 +82,12 @@ function suggestOz(order, s, pkg = "envelope") {
   const st = { ...DEFAULTS, ...(s || {}) };
   const gifts = Array.isArray(order && order.printGifts) ? order.printGifts.length : 1;
   const n = countMagnets(order) + Math.max(0, gifts - 1);
-  return Math.ceil((Number(st.packageBaseOz) + n * Number(st.magnetOz) + (pkg === "box" ? Number(st.boxExtraOz) : 0)) * 10) / 10;
+  return Math.ceil((Number(st.packageBaseOz) + n * Number(st.magnetOz) + paperOz(order) + (pkg === "box" ? Number(st.boxExtraOz) : 0)) * 10) / 10;
+}
+/* a laminated bookmark, a sticker, a folded card with its envelope: ounces each, a bit over what they weigh */
+const PAPER_OZ = { bookmark: 0.25, sticker: 0.1, "sticker-big": 0.15, card: 0.9 };
+function paperOz(order) {
+  return (order.items || []).reduce((t, it) => (it && it.kind === "paper" ? t + (PAPER_OZ[it.type] || 0.9) * (it.set ? it.set.length : 1) * (Number(it.qty) || 1) : t), 0);
 }
 /** Magnets in the order, counted like the admin's reports (admin/reports.js itemMagnets). */
 function countMagnets(order) {

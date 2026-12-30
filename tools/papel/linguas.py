@@ -49,7 +49,7 @@ REPETE=['so-mais-um-capitulo','un-capitulo-mas','para-minha-mae','o-senhor-e-o-m
 PALAVRAS=[k for k in B.K if k=='saudade' or (k in B.V and B.V[k][0]=='saudade')]+['waheguru','ganbatte']
 BASE=list(FR)
 VENDA=BASE+PALAVRAS
-NO={'one-more-chapter':(300,865,430,320),'bloom':(300,275,430,270),'lost-in-a-book':(300,265,480,310),'page-by-page':(300,1345,320,280),'be-still':(300,1138,365,230)}
+NO={'one-more-chapter':(300,985,430,330),'bloom':(300,300,430,300),'lost-in-a-book':(300,300,480,320),'page-by-page':(300,1555,320,280),'be-still':(300,1348,365,230)}
 FON={'zh':'nsc','ko':'nkr','ar':'ami'}
 TEXTO=re.compile(r'<text [^>]*>[^<]*</text>')
 def base(k): return B.V[k][0] if k in B.V else k
@@ -63,17 +63,17 @@ def corpo(k,l):
     return s
 def svg(k,l):
     if l=='en' or k not in FR: return B.svgk(k)
-    u=f'{k}-{l}'; return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 1800" width="100%" height="100%" style="display:block">'+corpo(k,l).replace('id="','id="'+u+'_').replace('url(#','url(#'+u+'_')+'</svg>'
+    u=f'{k}-{l}'; return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 2100" width="100%" height="100%" style="display:block">'+corpo(k,l).replace('id="','id="'+u+'_').replace('url(#','url(#'+u+'_')+'</svg>'
 JS=r'''<script>document.fonts.ready.then(async()=>{const NS='http://www.w3.org/2000/svg';
 const fam=new Set([...document.querySelectorAll('.cabe,.ref')].map(g=>[g.getAttribute('font-style')||'normal',g.getAttribute('font-weight'),g.getAttribute('font-family'),g.dataset.t].join('~')));
 await Promise.all([...fam].map(x=>{const[s,w,f,t]=x.split('~');return document.fonts.load(`${s} ${w} 40px ${f}`,t)}));
-document.querySelectorAll('.cabe').forEach(g=>{let L=g.dataset.t.split('|');const d=g.dataset,W=+d.w,H=+d.h,k={zh:1.28,ko:1.3,ar:1.5}[d.l]||1.08,mx={zh:104,ko:92,ar:104}[d.l]||100;
+document.querySelectorAll('.cabe').forEach(g=>{let L=g.dataset.t.split('|');const d=g.dataset,W=+d.w,H=+d.h,k={zh:1.28,ko:1.3,ar:1.5}[d.l]||1.08,mx=+d.max||{zh:104,ko:92,ar:104}[d.l]||100;
 let L2=L;if(d.l!=='zh'){const W0=d.t.replace(/\|/g,' ').split(' '),m=document.createElementNS(NS,'text');m.setAttribute('font-size',100);g.append(m);const len=t=>{m.textContent=t;return m.getComputedTextLength()};
 const sz=A=>Math.min(mx,100*W/Math.max(...A.map(len)),H/(A.length*k));let best=sz(L)*1.16;for(let b=0;b<(1<<(W0.length-1));b++){const A=[[W0[0]]];for(let i=1;i<W0.length;i++)(b>>(i-1)&1)?A.push([W0[i]]):A[A.length-1].push(W0[i]);if(A.length>4)continue;const T=A.map(x=>x.join(' ')),z=sz(T);if(z>best+.5){best=z;L2=T}}m.remove()}L=L2;
 const els=L.map(t=>{const e=document.createElementNS(NS,'text');e.textContent=t;e.setAttribute('font-size',100);g.append(e);return e});
 const w=Math.max(...els.map(e=>e.getComputedTextLength())),s=Math.min(mx,100*W/w,H/(L.length*k));const T=L.length*s*k;let y=+d.y-T/2;
 els.forEach(e=>{e.setAttribute('font-size',s.toFixed(1));e.setAttribute('x',d.x);e.setAttribute('y',(y+s*k*({ar:.68}[d.l]||.77)).toFixed(1));y+=s*k});g.dataset.s=s.toFixed(0)});
-document.querySelectorAll('.ref').forEach(g=>{const e=document.createElementNS(NS,'text');e.textContent=g.dataset.t;if(g.dataset.l==='ar')e.setAttribute('direction','rtl');e.setAttribute('x',300);e.setAttribute('y',1304);e.setAttribute('font-size',26);if(!['ar','zh','ko'].includes(g.dataset.l))e.setAttribute('letter-spacing',4);g.append(e);const w=e.getComputedTextLength();if(w>340)e.setAttribute('font-size',26*340/w)})});</script>'''
+document.querySelectorAll('.ref').forEach(g=>{const e=document.createElementNS(NS,'text');e.textContent=g.dataset.t;if(g.dataset.l==='ar')e.setAttribute('direction','rtl');e.setAttribute('x',300);e.setAttribute('y',1514);e.setAttribute('font-size',26);if(!['ar','zh','ko'].includes(g.dataset.l))e.setAttribute('letter-spacing',4);g.append(e);const w=e.getComputedTextLength();if(w>340)e.setAttribute('font-size',26*340/w)})});</script>'''
 N=pathlib.Path('/home/claude/papel/f/node_modules/@fontsource')
 def css():
     o=''
@@ -88,11 +88,13 @@ def verso(k,l):
         for x,y in B.V[k][1]:
             if x==bg: bg=y
             if x==c: c=y
-    f=FON.get(l,'play'); o=A.R(0,0,600,1800,bg)+f'<g class="cabe" data-w="440" data-h="230" data-x="300" data-y="265" data-l="{l}" font-family="{f}" font-style="{"italic" if f=="play" else "normal"}" font-weight="{600 if f=="play" else 700}" fill="{c}" text-anchor="middle" data-t="{LV[l]}"></g>'
-    for i in range(11): o+=A.R(90,470+i*100,420,3,c,0,'opacity=".45"')
-    return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 1800" width="100%" height="100%" style="display:block">'+o+A.P(A.hexa(300,1630,30),'none',A.st(c,4))+A.T(300,1712,'LITTLE HIVE HOUSE','jos',23,c,600,5)+'</svg>'
+    return papel_verso(l,bg,c)
+def papel_verso(l,bg,c):
+    f=FON.get(l,'play'); o=A.R(0,0,600,2100,bg)+f'<g class="cabe" data-w="440" data-h="230" data-x="300" data-y="265" data-l="{l}" font-family="{f}" font-style="{"italic" if f=="play" else "normal"}" font-weight="{600 if f=="play" else 700}" fill="{c}" text-anchor="middle" data-t="{LV[l]}"></g>'
+    for i in range(14): o+=A.R(90,470+i*100,420,3,c,0,'opacity=".45"')
+    return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 2100" width="100%" height="100%" style="display:block">'+o+A.P(A.hexa(300,1925,30),'none',A.st(c,4))+A.T(300,2008,'LITTLE HIVE HOUSE','jos',23,c,600,5)+'</svg>'
 if __name__=='__main__':
     print(len(BASE),'frases x 10 =',len(BASE)*10,'+',len(PALAVRAS),'palavras; empresa',SO_EMPRESA)
     todos=[(k,l) for k in BASE for l in ['en']+LG]
     for a in range(0,len(todos),60):
-        A.shot(css()+'<div style="padding:10px;background:#ddd;display:flex;flex-wrap:wrap;gap:8px;width:2000px">'+''.join(f'<div style="width:190px;height:570px">{svg(k,l)}</div>' for k,l in todos[a:a+60])+'</div>'+JS,f'/tmp/L{a//60}.png',2000,3490)
+        A.shot(css()+'<div style="padding:10px;background:#ddd;display:flex;flex-wrap:wrap;gap:8px;width:2000px">'+''.join(f'<div style="width:190px;height:665px">{svg(k,l)}</div>' for k,l in todos[a:a+60])+'</div>'+JS,f'/tmp/L{a//60}.png',2000,4060)

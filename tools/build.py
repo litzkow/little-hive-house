@@ -150,7 +150,7 @@ def seal(idp):
 
 
 NAV = [("shop.html", "Shop all", "shop"), ("collections/index.html", "Collections", "collections"),
-       ("photo-magnets.html", "Photo magnets", "photo"), ("personalize.html", "Personalize", "personalize"), ("business.html", "For business", "business"), ("big-orders.html", "Bulk orders", "big"),
+       ("photo-magnets.html", "Photo magnets", "photo"), ("personalize.html", "Personalize", "personalize"), ("bookmarks.html", "Bookmarks", "paper"), ("business.html", "For business", "business"), ("big-orders.html", "Bulk orders", "big"),
        ("shipping.html", "Shipping", "shipping"), ("suggestions.html", "Share an idea", "ideas")]
 
 
@@ -283,7 +283,7 @@ def head(pg, title, desc, path):
 
 def header(pg, active):
     links = "\n".join(
-        f'      <a href="{pg.p}{href}"{" class=" + chr(34) + ("minor" if key in ("shipping", "ideas") else "biz") + chr(34) if key in ("shipping", "ideas", "business") else ""}{CUR if key == active else ""}>{label}</a>'
+        f'      <a href="{pg.p}{href}"{" class=" + chr(34) + ("minor" if key in ("shipping", "ideas", "big") else "biz") + chr(34) if key in ("shipping", "ideas", "big", "business") else ""}{CUR if key == active else ""}>{label}</a>'
         for href, label, key in NAV)   # "biz": a pill, still shown on tablets   # "minor": only on wide screens (the strip, the menu and the footer have them too)
     mobile = []
     for href, label, key in NAV:
@@ -590,6 +590,7 @@ def footer(pg):
           <li><a href="{pg.p}shop.html">All designs</a></li>
           <li><a href="{pg.p}collections/index.html">Collections</a></li>
           <li><a href="{pg.p}photo-magnets.html">Photo magnets</a></li>
+          <li><a href="{pg.p}bookmarks.html">Bookmarks</a></li>
           <li><a href="{pg.p}big-orders.html">Big orders</a></li>
           <li><a href="https://www.amazon.com/s?me=AOOYLNV4NSVZU" target="_blank" rel="noopener">Our Amazon store</a></li>
         </ul>
@@ -1169,6 +1170,74 @@ def page_shop():
 </main>
 {footer(pg)}"""
     write("shop.html", head(pg, "Shop all designs", f"All {TOTAL_TEXT} Little Hive House magnet designs. Filter by collection or search.", "shop.html") + body + chrome_end(pg))
+
+
+PAPER = __import__("json").loads((ROOT / "tools" / "papel" / "catalogo.json").read_text(encoding="utf-8"))   # tools/papel/catalogo.py
+PAPER_THEMES = [("places", "Places"), ("reading", "For readers"), ("nature", "Nature and calm"), ("faith", "Faith"), ("gifts", "Gifts"), ("words", "Words of the world")]
+
+
+def paper_card(pg, pid, it):
+    """One bookmark or ready-made set: the front (tap to see both sides) and its own Add to cart (assets/paper.js)."""
+    kind = PAPER["types"][it["type"]]
+    price = it.get("price") or kind["price"]
+    ml = "" if it["lang"] == "*" else f' data-mlang="{it["lang"]}"'
+    pics = it.get("set") or [pid]
+    img = "".join(f'<img src="{pg.p}assets/art/_paper/{p}.webp" width="400" height="1400" alt="" loading="lazy" decoding="async">' for p in pics)
+    t = E(it["title"])
+    en = PAPER["items"][pid.rsplit("-" + it["lang"], 1)[0]]["title"] if it["lang"] not in ("en", "*") else it["title"]
+    return f"""<li class="product paper{" paper-set" if it.get("set") else ""}" data-theme="{it["theme"]}" data-search="{E((it["title"] + " " + en).lower())}"{ml}>
+  <button type="button" class="paper-art" data-paper-view="{" ".join(pics)}" aria-label="See both sides">{img}</button>
+  <div class="product-info">
+    <h3{"" if it.get("set") else ' translate="no"'}>{t}</h3>
+    <p class="price">${price:g}</p>
+  </div>
+  <button type="button" class="btn btn-small" data-paper-add="{pid}" data-type="{it["type"]}" data-price="{price}" data-size="{kind["size"]}" data-kind="{kind["name"]}"{f' data-set="{len(pics)}"' if it.get("set") else ""} data-name="{t}">Add to cart</button>
+</li>"""
+
+
+def page_bookmarks():
+    """bookmarks.html (30 Dec 2026): the paper line starts with bookmarks, every phrase in the 10 languages."""
+    pg = Page("")
+    sets = "\n".join(paper_card(pg, k, v) for k, v in PAPER["items"].items() if v.get("set"))
+    rows = "\n".join(paper_card(pg, k, v) for th, _ in PAPER_THEMES for k, v in PAPER["items"].items() if not v.get("set") and v["theme"] == th)
+    chips = "".join(f'<button type="button" class="chip" data-paper-theme="{k}" aria-pressed="false">{E(n)}</button>' for k, n in PAPER_THEMES)
+    k = PAPER["types"]["bookmark"]
+    hero = "".join(f'<img src="assets/art/_paper/bookmark/{s}.webp" width="400" height="1400" alt="">' for s in ("one-more-chapter", "new-york", "bloom", "page-by-page"))
+    body = f"""{header(pg, "paper")}
+<main id="main">
+  <div class="wrap page-head paper-hero">
+    <div class="paper-hero-txt">
+      <ol class="crumbs"><li><a href="index.html">Home</a></li><li aria-current="page">Bookmarks</li></ol>
+      <h1>Bookmarks</h1>
+      <p class="lede">For the page you’ll come back to. Printed on both sides, laminated and cut by hand, with room on the back for the books you loved.</p>
+      <p class="paper-price"><strong>${k["price"]}</strong> <span>each</span> <b class="deal">{k["bundle"]["size"]} for ${k["bundle"]["price"]}</b></p>
+      <p class="paper-facts"><span>2 × 7 inches</span><span>Laminated</span><span>Printed on both sides</span></p>
+      {mlang_picker("bookmark")}
+    </div>
+    <div class="paper-hero-art" aria-hidden="true">{hero}</div>
+  </div>
+  <section class="tight">
+    <div class="wrap">
+      <div class="section-head"><h2>Ready-made sets</h2></div>
+      <ul class="products paper-sets">
+{sets}
+      </ul>
+    </div>
+  </section>
+  <section class="tight">
+    <div class="wrap">
+      <div class="section-head"><h2>All bookmarks</h2></div>
+      <div class="chips paper-chips" role="group" aria-label="Themes"><button type="button" class="chip" data-paper-theme="" aria-pressed="true">All</button>{chips}</div>
+      <ul class="products paper-grid">
+{rows}
+      </ul>
+    </div>
+  </section>
+</main>
+<dialog class="paper-dlg" id="paper-dlg" aria-label="Both sides"><button type="button" class="paper-x" data-paper-close aria-label="Close">×</button><div class="paper-sides" id="paper-sides"></div></dialog>
+{footer(pg)}"""
+    write("bookmarks.html", head(pg, "Bookmarks, laminated and printed on both sides", "Laminated 2 x 7 inch bookmarks for readers: places, nature, faith and kind words, in 10 languages. $4.99 each, 3 for $12.", "bookmarks.html")
+          + body + chrome_end(pg, ("paper.js",)))
 
 
 def shop_designs():
@@ -2365,6 +2434,7 @@ def export_store_catalog():
                     | {f"mailing-{n}": {"title": f"Mailed to your list, {n} addresses", "group": "mailing", "size": 0, "addresses": n, "price": p}
                        for n, p in MAILING[3]}
                     | {"digital-file": {"title": DIGITAL_TITLE, "group": "digital", "size": 0, "price": DIGITAL_PRICE, "digital": True}},
+        "paper": {"types": PAPER["types"], "items": {k: {x: v[x] for x in ("type", "title", "lang", "price", "set") if x in v} for k, v in PAPER["items"].items()}},
         "rules": {"designPrice": PRICE, "bundle": {"size": BUNDLE[0], "price": BUNDLE[1]},
                   "volume": [{"min": n, "pct": pct} for n, pct in VOLUME], "shipping": STORE_SHIPPING,
                   "freeShippingAt": STORE_FREE_SHIP_AT, "currency": "usd", "sale": SALE},
@@ -2387,7 +2457,7 @@ def write_sitemap():
         return (f"\n    <image:image><image:loc>{site}assets/art/{col_slug}/{slug}.webp</image:loc>"
                 f"<image:title>{E(title)} magnet</image:title></image:image>")
     entries = [("", "1.0", ""), ("shop.html", "0.9", ""), ("collections/", "0.9", ""),
-               ("photo-magnets.html", "0.8", ""), ("personalize.html", "0.8", ""), ("big-orders.html", "0.8", "")] + [(f'{o["slug"]}.html', "0.8", "") for o in BULK_PAGES]
+               ("photo-magnets.html", "0.8", ""), ("personalize.html", "0.8", ""), ("bookmarks.html", "0.8", ""), ("big-orders.html", "0.8", "")] + [(f'{o["slug"]}.html', "0.8", "") for o in BULK_PAGES]
     for g in GROUPS:
         entries.append((f"collections/{g['slug']}.html", "0.8", ""))
     for c in COLLECTIONS + MORE_COLLECTIONS:
@@ -2433,6 +2503,7 @@ if __name__ == "__main__":
     page_big()
     page_occasions()        # business.html, weddings.html, graduation.html, parties.html
     page_personalize()      # personalize.html
+    page_bookmarks()        # bookmarks.html
     page_sale()             # black-friday.html (the sale bar's link)
     page_404()
     page_cart()             # cart.html: checkout link for the Facebook/Instagram shop

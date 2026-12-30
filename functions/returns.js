@@ -66,13 +66,14 @@ function lines(order, returns = []) {
     if (it.kind === "design") { magnets = Number(it.qty) || 0; listEach = Number(it.unit) || 0; collection = it.collection || ""; }
     else if (it.kind === "photos") { const n = Number(it.packSize) || (it.photos || []).length || 0; magnets = n * (Number(it.qty) || 1); listEach = n ? (Number(it.price) || 0) / n : 0; title = title || `Custom photo magnets (${n})`; }
     else if (it.kind === "package") { const n = Number(it.size) || 0; magnets = n * (Number(it.qty) || 1); listEach = n ? (Number(it.price) || 0) / n : 0; }
+    else if (it.kind === "paper") { magnets = Number(it.qty) || 0; listEach = Number(it.unit) || 0; }
     else return null;
     if (!magnets) return null;
     return {
       index, kind: it.kind, title, collection, designId: it.kind === "design" ? it.id || "" : "",
       magnets, left: Math.max(0, magnets - (taken[index] || 0)),
       valueEach: Math.round(listEach * f * 100) / 100,
-      changeMind: it.kind === "design",       // ready-made designs only; photos and packages are made for this customer
+      changeMind: it.kind === "design" || (it.kind === "paper" && !it.custom),       // ready-made designs only; photos and packages are made for this customer
     };
   }).filter(Boolean);
 }
@@ -238,7 +239,7 @@ async function makeReprint(r, { by, photos }) {
   r.ret.lines.forEach((l) => {
     const it = o.order.items[l.index];
     if (!it) return;
-    if (it.kind === "design") items.push({ ...it, qty: l.qty });
+    if (it.kind === "design" || it.kind === "paper") items.push({ ...it, qty: l.qty });
     else if (it.kind === "photos") {
       // the photos to print again: the ones the owners ticked, or the first ones of the pack
       const chosen = Array.isArray(photos) && photos.length ? photos.map(Number).filter((n) => it.photos[n]) : it.photos.map((p, n) => n).slice(0, l.qty);

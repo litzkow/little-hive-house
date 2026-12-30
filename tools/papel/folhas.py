@@ -7,21 +7,21 @@ Q=450; SB=round(.14*Q)
 def png(pares,pasta='/tmp/mp'):
     import os; os.makedirs(pasta,exist_ok=True); r={}
     for a in range(0,len(pares),4):
-        g=pares[a:a+4]; h=''.join(f'<div style="width:300px;height:900px;flex:none">{x}</div>' for k,l in g for x in (G.svg(k,l),G.verso(k,l)))
-        A.shot(G.css()+f'<div style="display:flex;width:2400px">{h}</div>'+G.JS,'/tmp/lote.png',2400,900,3)
+        g=pares[a:a+4]; h=''.join(f'<div style="width:300px;height:1050px;flex:none">{x}</div>' for k,l in g for x in (G.svg(k,l),G.verso(k,l)))
+        A.shot(G.css()+f'<div style="display:flex;width:2400px">{h}</div>'+G.JS,'/tmp/lote.png',2400,1050,3)
         im=Image.open('/tmp/lote.png').convert('RGB')
         for n,(k,l) in enumerate(g):
             for v in (0,1):
-                f=f'{pasta}/{k}-{l}-{v}.png'; x=(2*n+v)*900; im.crop((x,0,x+900,2700)).save(f); r[k,l,v]=f
+                f=f'{pasta}/{k}-{l}-{v}.png'; x=(2*n+v)*900; im.crop((x,0,x+900,3150)).save(f); r[k,l,v]=f
     return r
 def pagina(ims,frente):
-    p=Image.new('RGB',(round(8.5*Q),11*Q),'white'); d=ImageDraw.Draw(p); x=round(1.25*Q)
+    p=Image.new('RGB',(round(8.5*Q),11*Q),'white'); d=ImageDraw.Draw(p); x=round(.75*Q)
     for n,im in enumerate(ims):
-        y=round((.75+2.5*n)*Q); p.paste(T.sangra(im.resize((2*Q,6*Q),Image.LANCZOS),SB).rotate(90 if frente else -90,expand=True),(x-SB,y-SB))
+        y=round((.75+2.5*n)*Q); p.paste(T.sangra(im.resize((2*Q,7*Q),Image.LANCZOS),SB).rotate(90 if frente else -90,expand=True),(x-SB,y-SB))
     if frente:
         for n in range(len(ims)):
             y=round((.75+2.5*n)*Q); a,b=round(.19*Q),round(.36*Q)
-            for X in (x,x+6*Q):
+            for X in (x,x+7*Q):
                 for Y in (y,y+2*Q):
                     sx=-1 if X==x else 1; d.line([(X+sx*a,Y),(X+sx*b,Y)],fill='#777',width=3)
                     # em cima e embaixo só cabe um risquinho entre uma peça e outra
