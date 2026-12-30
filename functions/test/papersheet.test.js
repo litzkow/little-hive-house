@@ -9,8 +9,8 @@ const order = { lang: "pt", items: [
   { kind: "paper", type: "bookmark", id: "custom/bookmark", custom: true, file: "uploads/abc123/l/1.png", words: "Luna", qty: 1 },
   { kind: "paper", type: "sticker", id: "sticker/places/new-york-poster", size: "2 × 2 in", qty: 13 },
   { kind: "paper", type: "sticker-big", id: "sticker-big/cat-1", size: "3 × 2 in", qty: 1 },
-  { kind: "paper", type: "card", id: "card/holidays/happy-birthday-pt", size: "5 × 7 in", qty: 2 },
-  { kind: "paper", type: "card", id: "card/roses", size: "5 × 7 in", qty: 1 },
+  { kind: "paper", type: "card", id: "card/birthday-night-pt", size: "5 × 7 in", qty: 2 },
+  { kind: "paper", type: "card", id: "card/cozy-cat", size: "5 × 7 in", qty: 1 },
 ] };
 
 test("paper sheets: each kind apart, sets opened, one entry per copy, magnets left out", () => {
@@ -21,8 +21,7 @@ test("paper sheets: each kind apart, sets opened, one entry per copy, magnets le
   assert.deepEqual(b[5].front, { path: "uploads/abc123/l/1.png" });
   assert.deepEqual(s[0].front, { url: "assets/print/places/new-york-poster.jpg", or: "assets/art/places/new-york-poster.webp" });
   assert.equal(s[13].front.url, "assets/print/_paper/sticker-big/cat-1.jpg");
-  assert.deepEqual([c[0].mat, c[2].mat], [true, undefined]);
-  assert.deepEqual(["bookmark", "sticker", "card"].map((k) => S.pages(S.plan(order, k), k).length), [4, 3, 3]);
+  assert.deepEqual(["bookmark", "sticker", "card"].map((k) => S.pages(S.plan(order, k), k).length), [4, 3, 6]);
 });
 
 test("paper sheets: everything fits on the paper and a bookmark's back falls behind its front", () => {
@@ -36,19 +35,17 @@ test("paper sheets: everything fits on the paper and a bookmark's back falls beh
   }
 });
 
-test("cards: the line inside is on a second page, in the card's language, and sets bring theirs", () => {
+test("cards: outside and inside on two pages, in the card's language, and sets bring theirs", () => {
   const P = require("../pricing"), c = require("../catalog.json");
-  const { items } = P.priceCart([{ kind: "paper", id: "card/cozy-cat-pt", qty: 2 }, { kind: "paper", id: "card/faith-hindu/happy-diwali", qty: 1 }, { kind: "paper", id: "card-set/kind-fr", qty: 1 }, { kind: "paper", id: "sticker/faith-hindu/happy-diwali", qty: 3 }], c);
+  const { items } = P.priceCart([{ kind: "paper", id: "card/cozy-cat-pt", qty: 2 }, { kind: "paper", id: "card-set/occasions-fr", qty: 1 }, { kind: "paper", id: "sticker/faith-hindu/happy-diwali", qty: 3 }], c);
   const p = S.plan({ items }, "card");
-  assert.equal(p.length, 8);
-  assert.equal(p[0].inside.url, "assets/print/_paper/card-in/pet-pt.jpg");
-  assert.equal(p[0].mat, undefined);
-  assert.equal(p[2].inside.url, "assets/print/_paper/card-in/season.jpg");
-  assert.ok(p.slice(3).every((x) => /card-in\/[a-z]+-fr\.jpg$/.test(x.inside.url)), JSON.stringify(p.slice(3)));
+  assert.equal(p.length, 7);
+  assert.deepEqual([p[0].front.url, p[0].left.url, p[0].inside.url], ["card/cozy-cat-pt", "card-left/cozy-cat", "card-in/cozy-cat-pt"].map((x) => `assets/print/_paper/${x}.jpg`));
+  assert.ok(p.every((x) => /^#[0-9A-F]{6}$/i.test(x.paper) && /^#[0-9A-F]{6}$/i.test(x.ink)));
+  assert.ok(p.slice(2).every((x) => /card-in\/[a-z-]+-fr\.jpg$/.test(x.inside.url) && !/-fr/.test(x.left.url)), JSON.stringify(p.slice(2)));
   const g = S.pages(p, "card");
-  assert.equal(g.length, 16);
+  assert.equal(g.length, 14);
   assert.ok(g.every((x, i) => !!x.back === (i % 2 === 1)));
-  assert.deepEqual(P.priceCart([{ kind: "paper", id: "sticker/faith-hindu/happy-diwali", qty: 3 }, { kind: "paper", id: "card/cozy-cat", qty: 5 }], c).pricing.total, 29 + 5.49);
-  assert.throws(() => P.priceCart([{ kind: "paper", id: "card/places/new-york-poster", qty: 1 }], c));
-  assert.throws(() => P.priceCart([{ kind: "paper", id: "sticker/bee-kind/bee-kind", qty: 1 }], c));
+  assert.equal(P.priceCart([{ kind: "paper", id: "sticker/faith-hindu/happy-diwali", qty: 3 }, { kind: "paper", id: "card/cozy-cat", qty: 5 }], c).pricing.total, 34.49);
+  for (const id of ["card/places/new-york-poster", "card/holidays/happy-birthday", "sticker/bee-kind/bee-kind"]) assert.throws(() => P.priceCart([{ kind: "paper", id, qty: 1 }], c));
 });

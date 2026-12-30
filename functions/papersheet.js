@@ -1,9 +1,9 @@
 "use strict";
 /* The print sheets of the paper line (30 Dec 2026), US Letter, one PDF per kind of paper:
-     bookmark  2 x 7 in, four a page, both sides: page 1 is the fronts, page 2 their backs (2-Sided on, Long Edge)
+     bookmark  2 x 7 in, four a page, both sides: page 1 is the fronts, page 2 their backs (turned like a book page: his printer has no automatic 2-Sided)
      sticker   2 x 2 in, twelve a page on sticker paper; the rectangles (3 x 2 in) eight a page
-     card      5 x 7 in folded, one a page (Landscape): cut 10 x 7, fold in the middle. Page 1 is the outside, page 2 the inside: a line
-             and room to write (2-Sided on, Long Edge, like the bookmarks)
+     card      5 x 7 in folded, one a page (Landscape): cut 10 x 7, fold in the middle. Page 1 is the outside (back and front), page 2 the
+             inside (a painting, and a line with room to write) (turned like the bookmarks)
    Every picture goes a little past the cut, so a small shift leaves no white line, and there is white paper between the
    pieces, so each straight cut is only one piece's. Same measures as tools/papel/folhas.py. */
 const { siteUrl, nowIso, AppError } = require("./config");
@@ -13,6 +13,8 @@ const IN = 72, DPI = 450, PER = 4, GAP = 0.3;
 const LANGS = ["pt", "es", "fr", "fil", "vi", "zh", "ko", "ru", "ar"];
 const KINDS = { bookmark: "bookmarks", sticker: "stickers", card: "cards" };
 const OF_SHOP = /^(?:sticker|card)\/([a-z0-9-]+\/[a-z0-9-]+)$/;
+const LANG = new RegExp(`-(${LANGS.join("|")})$`);
+const card = (id) => (require("./pricing").loadCatalog().paper.items || {})[id] || {};
 const kindOf = (type) => (type === "sticker-big" ? "sticker" : type);
 const inches = (size) => { const m = /([\d.]+)\s*×\s*([\d.]+)/.exec(String(size || "")); return m ? [Number(m[1]), Number(m[2])] : null; };
 
@@ -27,11 +29,12 @@ function plan(order, kind = "bookmark") {
       const shop = OF_SHOP.exec(id), url = shop ? `assets/print/${shop[1]}.jpg` : `assets/print/_paper/${id}.jpg`;
       const p = { front: it.custom ? { path: it.file } : { url, ...(shop ? { or: `assets/art/${shop[1]}.webp` } : {}) }, w, h, title: it.words || it.title };
       if (kind === "bookmark") p.back = { url: it.custom ? `assets/print/_paper/bookmark/page-by-page${lang}_v.jpg` : `assets/print/_paper/${id}_v.jpg` };
-      if (kind === "card") {
-        const l = it.inside ? it.inside + (it.lang && it.lang !== "en" ? `-${it.lang}` : "") : (it.insides || [])[i];
-        if (l) p.inside = { url: `assets/print/_paper/card-in/${l}.jpg` };
+      if (kind === "card" && !it.custom) {   // the two inside pages; the back is drawn here, in the paper's color
+        const c = card(id);
+        p.left = { url: `assets/print/_paper/${id.replace(/^card\//, "card-left/").replace(LANG, "")}.jpg` };
+        p.inside = { url: `assets/print/_paper/${id.replace(/^card\//, "card-in/")}.jpg` };
+        p.paper = c.paper; p.ink = c.ink;
       }
-      if (kind === "card" && shop) p.mat = true;   // a square painting on a white card, with paper around it
       return p;
     });
     for (let q = 0; q < Math.max(1, Number(it.qty) || 1); q++) out.push(...one);
@@ -98,23 +101,29 @@ async function build(order, { kind = "bookmark", fetchImpl, readFile } = {}) {
     for (const s of pg.at) {
       const p = pieces[s.n], B = kind === "bookmark" ? 0.14 : 0.1;
       if (kind === "bookmark") put(await picture(pg.back ? p.back : p.front, 2, 7, B, pg.back ? 90 : 270), s.x - B, s.y - B, s.w + 2 * B, s.h + 2 * B);
-      else if (kind === "card" && pg.back) {
-        if (!p.inside) continue;
-        doc.save().rotate(180, { origin: [5.5 * IN, 4.25 * IN] });   // upright once the sheet is turned on its long edge and the card opened
-        put(await picture(p.inside, 5, 7, 0), s.x + 5, s.y, 5, 7);
-        doc.restore();
-      } else if (kind === "card") {
-        if (p.mat) {
-          put(await picture(p.front, 4.2, 4.2, 0), s.x + 5.4, s.y + 1.05, 4.2, 4.2);
-          doc.lineWidth(0.6).strokeColor("#c9b98f").rect((s.x + 5.32) * IN, (s.y + 0.97) * IN, 4.36 * IN, 4.36 * IN).stroke();
-        } else {
-          const full = await picture(p.front, 5, 7, B);   // the painting on the whole front; it stops at the fold
-          doc.save().rect((s.x + 5) * IN, (s.y - B) * IN, (5 + B) * IN, (7 + 2 * B) * IN).clip();
-          put(full, s.x + 5 - B, s.y - B, 5 + 2 * B, 7 + 2 * B);
+      else if (kind === "card") {
+        const x = s.x, y = s.y, half = async (src, left) => {   // one page of the card with its bleed; it stops at the fold
+          const pic = await picture(src, 5, 7, B), x0 = left ? x : x + 5;
+          doc.save().rect((left ? x - B : x + 5) * IN, (y - B) * IN, (5 + B) * IN, (7 + 2 * B) * IN).clip();
+          put(pic, x0 - B, y - B, 5 + 2 * B, 7 + 2 * B);
           doc.restore();
+        };
+        if (pg.back) {
+          doc.save().rotate(180, { origin: [5.5 * IN, 4.25 * IN] });   // upright once the sheet is turned on its long edge
+          if (p.left) await half(p.left, true);
+          if (p.inside) await half(p.inside, false);
+          doc.restore();
+        } else {
+          const ink = p.ink || "#6a5845";
+          if (p.paper) {
+            doc.rect((x - B) * IN, (y - B) * IN, (5 + B) * IN, (7 + 2 * B) * IN).fill(p.paper);
+            doc.strokeColor(ink).strokeOpacity(0.55).lineWidth(1.2).roundedRect((x + 0.21) * IN, (y + 0.21) * IN, 4.58 * IN, 6.58 * IN, 5).stroke()
+              .lineWidth(0.5).roundedRect((x + 0.29) * IN, (y + 0.29) * IN, 4.42 * IN, 6.42 * IN, 3).stroke().strokeOpacity(1);
+          }
+          await half(p.front, false);
+          doc.font("Helvetica").fontSize(7).fillColor(ink).text("LITTLE HIVE HOUSE", x * IN, (y + 6.28) * IN, { width: 5 * IN, align: "center", characterSpacing: 1.6, lineBreak: false });
+          doc.fontSize(6.5).text("littlehivehouse.com", x * IN, (y + 6.45) * IN, { width: 5 * IN, align: "center", lineBreak: false });
         }
-        doc.font("Helvetica").fontSize(7).fillColor("#6a5845").text("LITTLE HIVE HOUSE", s.x * IN, (s.y + 6.35) * IN, { width: 5 * IN, align: "center", characterSpacing: 1.6, lineBreak: false });
-        doc.fontSize(6.5).text("littlehivehouse.com", s.x * IN, (s.y + 6.5) * IN, { width: 5 * IN, align: "center", lineBreak: false });
       } else put(await picture(p.front, p.w, p.h, B), s.x - B, s.y - B, s.w + 2 * B, s.h + 2 * B);
     }
     if (pg.back) continue;

@@ -29,11 +29,15 @@ def qual(d,tema=None):
     if d in QUAL: return QUAL[d]
     if d.startswith('faith-'): return 'season' if d.split('/')[1] in ('happy-diwali','eid-mubarak','happy-gurpurab','happy-vaisakhi') else 'faith' if d.startswith('faith-christian') else 'peace'
     return TEMA[tema]
+def linhas(t,l):
+    """A frase em linhas de tamanho parecido, separadas por |."""
+    import re,textwrap
+    if l=='zh': return '|'.join(x for x in re.split(r'(?<=[，。：、])',t) if x)
+    n=16 if l=='ko' else max(18,min(30,round((len(t)*24)**.5))); q=lambda m:textwrap.wrap(t,m,break_long_words=False); k0=len(q(n))
+    return '|'.join(min((q(m) for m in range(10,n+9)),key=lambda L:(len(L)!=k0,max(map(len,L))-min(map(len,L)))))
 def svg(k,l,cor='#4a3a2c'):
     f=G.FON.get(l,'play'); it='italic' if f=='play' else 'normal'; t=M[k][l]
-    if l=='zh': import re; t='|'.join(x for x in re.split(r'(?<=[，。：、])',t) if x)
-    else:   # linhas de tamanho parecido
-        import textwrap; n=max(18,min(30,round((len(t)*24)**.5))); n=16 if l=='ko' else n; k0=len(textwrap.wrap(t,n,break_long_words=False)); t='|'.join(min((textwrap.wrap(t,m,break_long_words=False) for m in range(10,n+9)),key=lambda L:(len(L)!=k0,max(map(len,L))-min(map(len,L)))))
+    t=linhas(t,l)
     rm='<g transform="translate(500,930)" fill="none" stroke="#c9a866" stroke-width="3" stroke-linecap="round"><path d="M-90 0 H-22 M22 0 H90"/><path d="M0 -13 L11.3 -6.5 V6.5 L0 13 L-11.3 6.5 V-6.5Z"/></g>'
     return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1400" width="100%" height="100%" style="display:block"><rect width="1000" height="1400" fill="#fff"/><g class="cabe" data-max="{66 if l in ("zh","ko","ar") else 62}" data-w="760" data-h="520" data-x="500" data-y="440" data-l="{l if l in ("zh","ko","ar") else "pt"}" {"direction='rtl'" if l=="ar" else ""} data-t="{t}" font-family="{f}" font-style="{it}" font-weight="{600 if f=="play" else 700}" fill="{cor}" text-anchor="middle"></g></svg>'
 def tudo(so=None):

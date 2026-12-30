@@ -855,8 +855,8 @@ def hero_fridge(pg):
         if img is None:
             slot, (img, href, name) = ' data-season-slot="0"', hero_season_magnet(now[3][0])
         src = hero_small(img) if kind == "sq" and img.startswith("assets/art/") else img + ".webp"
-        lang = f' data-hero="{src[:-5]}"' if kind == "bm" else ""
-        out.append(f"""<li class="hx-{kind}"{slot} style="--i:{i};--x:{x}%;--y:{y}%;--tx:{tx}%;--ty:{ty}%;--r:{rot}deg"><a href="{pg.p}{href}" draggable="false" aria-label="{E(name)}"><img src="{pg.p}{src}"{lang} width="400" height="{1400 if kind == "bm" else 400}" alt="" decoding="async" draggable="false"></a><span class="hx-tag" aria-hidden="true"><span>{E(name)}</span> <b translate="no">{price}</b></span></li>""")
+        lang = f' data-hero="{src[:-5]}"' if kind in ("bm", "card") else ""
+        out.append(f"""<li class="hx-{kind}"{slot} style="--i:{i};--x:{x}%;--y:{y}%;--tx:{tx}%;--ty:{ty}%;--r:{rot}deg"><a href="{pg.p}{href}" draggable="false" aria-label="{E(name)}"><img src="{pg.p}{src}"{lang} width="400" height="{1400 if kind == "bm" else 560 if kind == "card" else 400}" alt="" decoding="async" draggable="false"></a><span class="hx-tag" aria-hidden="true"><span>{E(name)}</span> <b translate="no">{price}</b></span></li>""")
     # the page is built once, the year goes on: the visitor's date picks the season's magnet before it shows
     seasons = []
     for a, b, sid, picks in HERO_SEASONS:
@@ -2332,7 +2332,7 @@ def export_store_catalog():
                     | {f"mailing-{n}": {"title": f"Mailed to your list, {n} addresses", "group": "mailing", "size": 0, "addresses": n, "price": p}
                        for n, p in MAILING[3]}
                     | {"digital-file": {"title": DIGITAL_TITLE, "group": "digital", "size": 0, "price": DIGITAL_PRICE, "digital": True}},
-        "paper": {"types": PAPER["types"], "cards": PAPER["cards"], "cardIn": PAPER["cardIn"], "off": PAPER["off"], "items": {k: {x: v[x] for x in ("type", "title", "lang", "price", "set", "size", "in") if x in v} for k, v in PAPER["items"].items()}},
+        "paper": {"types": PAPER["types"], "off": PAPER["off"], "items": {k: {x: v[x] for x in ("type", "title", "lang", "price", "set", "size", "paper", "ink") if x in v} for k, v in PAPER["items"].items()}},
         "rules": {"designPrice": PRICE, "bundle": {"size": BUNDLE[0], "price": BUNDLE[1]},
                   "volume": [{"min": n, "pct": pct} for n, pct in VOLUME], "shipping": STORE_SHIPPING,
                   "freeShippingAt": STORE_FREE_SHIP_AT, "currency": "usd", "sale": SALE},

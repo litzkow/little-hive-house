@@ -8877,1005 +8877,245 @@
     "sticker/great-masters/almond-blossom-painted"
    ]
   },
-  "card-set/birthday": {
+  "card-set/occasions": {
    "type": "card",
-   "title": "The birthday set, 5 cards",
+   "title": "The every occasion set, 5 cards",
    "theme": "sets",
    "lang": "en",
-   "base": "birthday",
+   "base": "occasions",
    "price": 20,
    "set": [
-    "card/holidays/happy-birthday",
-    "card/birth-flowers/may-lily-of-the-valley-painted",
-    "card/birth-flowers/june-rose-painted",
-    "card/birth-flowers/july-larkspur-painted",
-    "card/birth-flowers/august-poppy-painted"
+    "card/birthday-blush",
+    "card/thank-you-sage",
+    "card/thinking-of-you",
+    "card/love-burgundy",
+    "card/get-well-tea"
    ]
   },
-  "card-set/birthday-pt": {
+  "card-set/occasions-pt": {
    "type": "card",
-   "title": "The birthday set, 5 cards",
+   "title": "The every occasion set, 5 cards",
    "theme": "sets",
    "lang": "pt",
-   "base": "birthday",
+   "base": "occasions",
    "price": 20,
    "set": [
-    "card/holidays/happy-birthday-pt",
-    "card/birth-flowers/may-lily-of-the-valley-painted-pt",
-    "card/birth-flowers/june-rose-painted-pt",
-    "card/birth-flowers/july-larkspur-painted-pt",
-    "card/birth-flowers/august-poppy-painted-pt"
+    "card/birthday-blush-pt",
+    "card/thank-you-sage-pt",
+    "card/thinking-of-you-pt",
+    "card/love-burgundy-pt",
+    "card/get-well-tea-pt"
    ]
   },
-  "card-set/birthday-es": {
+  "card-set/occasions-es": {
    "type": "card",
-   "title": "The birthday set, 5 cards",
+   "title": "The every occasion set, 5 cards",
    "theme": "sets",
    "lang": "es",
-   "base": "birthday",
+   "base": "occasions",
    "price": 20,
    "set": [
-    "card/holidays/happy-birthday-es",
-    "card/birth-flowers/may-lily-of-the-valley-painted-es",
-    "card/birth-flowers/june-rose-painted-es",
-    "card/birth-flowers/july-larkspur-painted-es",
-    "card/birth-flowers/august-poppy-painted-es"
+    "card/birthday-blush-es",
+    "card/thank-you-sage-es",
+    "card/thinking-of-you-es",
+    "card/love-burgundy-es",
+    "card/get-well-tea-es"
    ]
   },
-  "card-set/birthday-fr": {
+  "card-set/occasions-fr": {
    "type": "card",
-   "title": "The birthday set, 5 cards",
+   "title": "The every occasion set, 5 cards",
    "theme": "sets",
    "lang": "fr",
-   "base": "birthday",
+   "base": "occasions",
    "price": 20,
    "set": [
-    "card/holidays/happy-birthday-fr",
-    "card/birth-flowers/may-lily-of-the-valley-painted-fr",
-    "card/birth-flowers/june-rose-painted-fr",
-    "card/birth-flowers/july-larkspur-painted-fr",
-    "card/birth-flowers/august-poppy-painted-fr"
+    "card/birthday-blush-fr",
+    "card/thank-you-sage-fr",
+    "card/thinking-of-you-fr",
+    "card/love-burgundy-fr",
+    "card/get-well-tea-fr"
    ]
   },
-  "card-set/birthday-fil": {
+  "card-set/occasions-fil": {
    "type": "card",
-   "title": "The birthday set, 5 cards",
+   "title": "The every occasion set, 5 cards",
    "theme": "sets",
    "lang": "fil",
-   "base": "birthday",
+   "base": "occasions",
    "price": 20,
    "set": [
-    "card/holidays/happy-birthday-fil",
-    "card/birth-flowers/may-lily-of-the-valley-painted-fil",
-    "card/birth-flowers/june-rose-painted-fil",
-    "card/birth-flowers/july-larkspur-painted-fil",
-    "card/birth-flowers/august-poppy-painted-fil"
+    "card/birthday-blush-fil",
+    "card/thank-you-sage-fil",
+    "card/thinking-of-you-fil",
+    "card/love-burgundy-fil",
+    "card/get-well-tea-fil"
    ]
   },
-  "card-set/birthday-vi": {
+  "card-set/occasions-vi": {
    "type": "card",
-   "title": "The birthday set, 5 cards",
+   "title": "The every occasion set, 5 cards",
    "theme": "sets",
    "lang": "vi",
-   "base": "birthday",
+   "base": "occasions",
    "price": 20,
    "set": [
-    "card/holidays/happy-birthday-vi",
-    "card/birth-flowers/may-lily-of-the-valley-painted-vi",
-    "card/birth-flowers/june-rose-painted-vi",
-    "card/birth-flowers/july-larkspur-painted-vi",
-    "card/birth-flowers/august-poppy-painted-vi"
+    "card/birthday-blush-vi",
+    "card/thank-you-sage-vi",
+    "card/thinking-of-you-vi",
+    "card/love-burgundy-vi",
+    "card/get-well-tea-vi"
    ]
   },
-  "card-set/birthday-zh": {
+  "card-set/occasions-zh": {
    "type": "card",
-   "title": "The birthday set, 5 cards",
+   "title": "The every occasion set, 5 cards",
    "theme": "sets",
    "lang": "zh",
-   "base": "birthday",
+   "base": "occasions",
    "price": 20,
    "set": [
-    "card/holidays/happy-birthday-zh",
-    "card/birth-flowers/may-lily-of-the-valley-painted",
-    "card/birth-flowers/june-rose-painted",
-    "card/birth-flowers/july-larkspur-painted",
-    "card/birth-flowers/august-poppy-painted"
+    "card/birthday-blush-zh",
+    "card/thank-you-sage-zh",
+    "card/thinking-of-you-zh",
+    "card/love-burgundy-zh",
+    "card/get-well-tea-zh"
    ]
   },
-  "card-set/birthday-ko": {
+  "card-set/occasions-ko": {
    "type": "card",
-   "title": "The birthday set, 5 cards",
+   "title": "The every occasion set, 5 cards",
    "theme": "sets",
    "lang": "ko",
-   "base": "birthday",
+   "base": "occasions",
    "price": 20,
    "set": [
-    "card/holidays/happy-birthday-ko",
-    "card/birth-flowers/may-lily-of-the-valley-painted",
-    "card/birth-flowers/june-rose-painted",
-    "card/birth-flowers/july-larkspur-painted",
-    "card/birth-flowers/august-poppy-painted"
+    "card/birthday-blush-ko",
+    "card/thank-you-sage-ko",
+    "card/thinking-of-you-ko",
+    "card/love-burgundy-ko",
+    "card/get-well-tea-ko"
    ]
   },
-  "card-set/birthday-ru": {
+  "card-set/occasions-ru": {
    "type": "card",
-   "title": "The birthday set, 5 cards",
+   "title": "The every occasion set, 5 cards",
    "theme": "sets",
    "lang": "ru",
-   "base": "birthday",
+   "base": "occasions",
    "price": 20,
    "set": [
-    "card/holidays/happy-birthday-ru",
-    "card/birth-flowers/may-lily-of-the-valley-painted",
-    "card/birth-flowers/june-rose-painted",
-    "card/birth-flowers/july-larkspur-painted",
-    "card/birth-flowers/august-poppy-painted"
+    "card/birthday-blush-ru",
+    "card/thank-you-sage-ru",
+    "card/thinking-of-you-ru",
+    "card/love-burgundy-ru",
+    "card/get-well-tea-ru"
    ]
   },
-  "card-set/birthday-ar": {
+  "card-set/occasions-ar": {
    "type": "card",
-   "title": "The birthday set, 5 cards",
+   "title": "The every occasion set, 5 cards",
    "theme": "sets",
    "lang": "ar",
-   "base": "birthday",
+   "base": "occasions",
    "price": 20,
    "set": [
-    "card/holidays/happy-birthday-ar",
-    "card/birth-flowers/may-lily-of-the-valley-painted",
-    "card/birth-flowers/june-rose-painted",
-    "card/birth-flowers/july-larkspur-painted",
-    "card/birth-flowers/august-poppy-painted"
+    "card/birthday-blush-ar",
+    "card/thank-you-sage-ar",
+    "card/thinking-of-you-ar",
+    "card/love-burgundy-ar",
+    "card/get-well-tea-ar"
    ]
   },
-  "card-set/holiday": {
+  "card/birthday-blush": {
    "type": "card",
-   "title": "The holiday set, 5 cards",
-   "theme": "sets",
+   "title": "Happy Birthday",
+   "theme": "birthday",
    "lang": "en",
-   "base": "holiday",
-   "price": 20,
-   "set": [
-    "card/christmas/merry-christmas-painted",
-    "card/christmas/santas-workshop-painted",
-    "card/christmas/warm-wishes-painted",
-    "card/christmas/the-nutcracker-painted",
-    "card/christmas/noel-painted"
-   ]
+   "base": "birthday-blush",
+   "paper": "#FCF1EC",
+   "ink": "#7a3b34"
   },
-  "card-set/holiday-pt": {
+  "card/birthday-blush-pt": {
    "type": "card",
-   "title": "The holiday set, 5 cards",
-   "theme": "sets",
+   "title": "Feliz aniversário",
+   "theme": "birthday",
    "lang": "pt",
-   "base": "holiday",
-   "price": 20,
-   "set": [
-    "card/christmas/merry-christmas-painted-pt",
-    "card/christmas/santas-workshop-painted-pt",
-    "card/christmas/warm-wishes-painted-pt",
-    "card/christmas/the-nutcracker-painted-pt",
-    "card/christmas/noel-painted-pt"
-   ]
+   "base": "birthday-blush",
+   "paper": "#FCF1EC",
+   "ink": "#7a3b34"
   },
-  "card-set/holiday-es": {
+  "card/birthday-blush-es": {
    "type": "card",
-   "title": "The holiday set, 5 cards",
-   "theme": "sets",
+   "title": "Feliz cumpleaños",
+   "theme": "birthday",
    "lang": "es",
-   "base": "holiday",
-   "price": 20,
-   "set": [
-    "card/christmas/merry-christmas-painted-es",
-    "card/christmas/santas-workshop-painted-es",
-    "card/christmas/warm-wishes-painted-es",
-    "card/christmas/the-nutcracker-painted-es",
-    "card/christmas/noel-painted-es"
-   ]
+   "base": "birthday-blush",
+   "paper": "#FCF1EC",
+   "ink": "#7a3b34"
   },
-  "card-set/holiday-fr": {
+  "card/birthday-blush-fr": {
    "type": "card",
-   "title": "The holiday set, 5 cards",
-   "theme": "sets",
+   "title": "Joyeux anniversaire",
+   "theme": "birthday",
    "lang": "fr",
-   "base": "holiday",
-   "price": 20,
-   "set": [
-    "card/christmas/merry-christmas-painted-fr",
-    "card/christmas/santas-workshop-painted-fr",
-    "card/christmas/warm-wishes-painted-fr",
-    "card/christmas/the-nutcracker-painted-fr",
-    "card/christmas/noel-painted-fr"
-   ]
+   "base": "birthday-blush",
+   "paper": "#FCF1EC",
+   "ink": "#7a3b34"
   },
-  "card-set/holiday-fil": {
+  "card/birthday-blush-fil": {
    "type": "card",
-   "title": "The holiday set, 5 cards",
-   "theme": "sets",
+   "title": "Maligayang kaarawan",
+   "theme": "birthday",
    "lang": "fil",
-   "base": "holiday",
-   "price": 20,
-   "set": [
-    "card/christmas/merry-christmas-painted-fil",
-    "card/christmas/santas-workshop-painted-fil",
-    "card/christmas/warm-wishes-painted-fil",
-    "card/christmas/the-nutcracker-painted-fil",
-    "card/christmas/noel-painted-fil"
-   ]
+   "base": "birthday-blush",
+   "paper": "#FCF1EC",
+   "ink": "#7a3b34"
   },
-  "card-set/holiday-vi": {
+  "card/birthday-blush-vi": {
    "type": "card",
-   "title": "The holiday set, 5 cards",
-   "theme": "sets",
+   "title": "Chúc mừng sinh nhật",
+   "theme": "birthday",
    "lang": "vi",
-   "base": "holiday",
-   "price": 20,
-   "set": [
-    "card/christmas/merry-christmas-painted-vi",
-    "card/christmas/santas-workshop-painted-vi",
-    "card/christmas/warm-wishes-painted-vi",
-    "card/christmas/the-nutcracker-painted-vi",
-    "card/christmas/noel-painted-vi"
-   ]
+   "base": "birthday-blush",
+   "paper": "#FCF1EC",
+   "ink": "#7a3b34"
   },
-  "card-set/holiday-zh": {
+  "card/birthday-blush-zh": {
    "type": "card",
-   "title": "The holiday set, 5 cards",
-   "theme": "sets",
+   "title": "生日快乐",
+   "theme": "birthday",
    "lang": "zh",
-   "base": "holiday",
-   "price": 20,
-   "set": [
-    "card/christmas/merry-christmas-painted",
-    "card/christmas/santas-workshop-painted",
-    "card/christmas/warm-wishes-painted",
-    "card/christmas/the-nutcracker-painted-zh",
-    "card/christmas/noel-painted"
-   ]
+   "base": "birthday-blush",
+   "paper": "#FCF1EC",
+   "ink": "#7a3b34"
   },
-  "card-set/holiday-ko": {
+  "card/birthday-blush-ko": {
    "type": "card",
-   "title": "The holiday set, 5 cards",
-   "theme": "sets",
+   "title": "생일 축하해요",
+   "theme": "birthday",
    "lang": "ko",
-   "base": "holiday",
-   "price": 20,
-   "set": [
-    "card/christmas/merry-christmas-painted",
-    "card/christmas/santas-workshop-painted",
-    "card/christmas/warm-wishes-painted",
-    "card/christmas/the-nutcracker-painted",
-    "card/christmas/noel-painted"
-   ]
+   "base": "birthday-blush",
+   "paper": "#FCF1EC",
+   "ink": "#7a3b34"
   },
-  "card-set/holiday-ru": {
+  "card/birthday-blush-ru": {
    "type": "card",
-   "title": "The holiday set, 5 cards",
-   "theme": "sets",
+   "title": "С днём рождения",
+   "theme": "birthday",
    "lang": "ru",
-   "base": "holiday",
-   "price": 20,
-   "set": [
-    "card/christmas/merry-christmas-painted",
-    "card/christmas/santas-workshop-painted",
-    "card/christmas/warm-wishes-painted",
-    "card/christmas/the-nutcracker-painted",
-    "card/christmas/noel-painted"
-   ]
+   "base": "birthday-blush",
+   "paper": "#FCF1EC",
+   "ink": "#7a3b34"
   },
-  "card-set/holiday-ar": {
+  "card/birthday-blush-ar": {
    "type": "card",
-   "title": "The holiday set, 5 cards",
-   "theme": "sets",
+   "title": "عيد ميلاد سعيد",
+   "theme": "birthday",
    "lang": "ar",
-   "base": "holiday",
-   "price": 20,
-   "set": [
-    "card/christmas/merry-christmas-painted",
-    "card/christmas/santas-workshop-painted",
-    "card/christmas/warm-wishes-painted",
-    "card/christmas/the-nutcracker-painted",
-    "card/christmas/noel-painted"
-   ]
-  },
-  "card-set/kind": {
-   "type": "card",
-   "title": "The kind words set, 5 cards",
-   "theme": "sets",
-   "lang": "en",
-   "base": "kind",
-   "price": 20,
-   "set": [
-    "card/wise-words/you-are-enough-painted",
-    "card/home-notes/hugs-are-free-painted",
-    "card/wise-words/take-a-breath-painted",
-    "card/home-notes/youve-got-this",
-    "card/wise-words/this-too-shall-pass-painted"
-   ]
-  },
-  "card-set/kind-pt": {
-   "type": "card",
-   "title": "The kind words set, 5 cards",
-   "theme": "sets",
-   "lang": "pt",
-   "base": "kind",
-   "price": 20,
-   "set": [
-    "card/wise-words/you-are-enough-painted-pt",
-    "card/home-notes/hugs-are-free-painted-pt",
-    "card/wise-words/take-a-breath-painted-pt",
-    "card/home-notes/youve-got-this-pt",
-    "card/wise-words/this-too-shall-pass-painted-pt"
-   ]
-  },
-  "card-set/kind-es": {
-   "type": "card",
-   "title": "The kind words set, 5 cards",
-   "theme": "sets",
-   "lang": "es",
-   "base": "kind",
-   "price": 20,
-   "set": [
-    "card/wise-words/you-are-enough-painted-es",
-    "card/home-notes/hugs-are-free-painted-es",
-    "card/wise-words/take-a-breath-painted-es",
-    "card/home-notes/youve-got-this-es",
-    "card/wise-words/this-too-shall-pass-painted-es"
-   ]
-  },
-  "card-set/kind-fr": {
-   "type": "card",
-   "title": "The kind words set, 5 cards",
-   "theme": "sets",
-   "lang": "fr",
-   "base": "kind",
-   "price": 20,
-   "set": [
-    "card/wise-words/you-are-enough-painted-fr",
-    "card/home-notes/hugs-are-free-painted-fr",
-    "card/wise-words/take-a-breath-painted-fr",
-    "card/home-notes/youve-got-this-fr",
-    "card/wise-words/this-too-shall-pass-painted-fr"
-   ]
-  },
-  "card-set/kind-fil": {
-   "type": "card",
-   "title": "The kind words set, 5 cards",
-   "theme": "sets",
-   "lang": "fil",
-   "base": "kind",
-   "price": 20,
-   "set": [
-    "card/wise-words/you-are-enough-painted-fil",
-    "card/home-notes/hugs-are-free-painted",
-    "card/wise-words/take-a-breath-painted-fil",
-    "card/home-notes/youve-got-this-fil",
-    "card/wise-words/this-too-shall-pass-painted-fil"
-   ]
-  },
-  "card-set/kind-vi": {
-   "type": "card",
-   "title": "The kind words set, 5 cards",
-   "theme": "sets",
-   "lang": "vi",
-   "base": "kind",
-   "price": 20,
-   "set": [
-    "card/wise-words/you-are-enough-painted-vi",
-    "card/home-notes/hugs-are-free-painted-vi",
-    "card/wise-words/take-a-breath-painted-vi",
-    "card/home-notes/youve-got-this-vi",
-    "card/wise-words/this-too-shall-pass-painted-vi"
-   ]
-  },
-  "card-set/kind-zh": {
-   "type": "card",
-   "title": "The kind words set, 5 cards",
-   "theme": "sets",
-   "lang": "zh",
-   "base": "kind",
-   "price": 20,
-   "set": [
-    "card/wise-words/you-are-enough-painted-zh",
-    "card/home-notes/hugs-are-free-painted-zh",
-    "card/wise-words/take-a-breath-painted-zh",
-    "card/home-notes/youve-got-this-zh",
-    "card/wise-words/this-too-shall-pass-painted-zh"
-   ]
-  },
-  "card-set/kind-ko": {
-   "type": "card",
-   "title": "The kind words set, 5 cards",
-   "theme": "sets",
-   "lang": "ko",
-   "base": "kind",
-   "price": 20,
-   "set": [
-    "card/wise-words/you-are-enough-painted",
-    "card/home-notes/hugs-are-free-painted",
-    "card/wise-words/take-a-breath-painted",
-    "card/home-notes/youve-got-this-ko",
-    "card/wise-words/this-too-shall-pass-painted"
-   ]
-  },
-  "card-set/kind-ru": {
-   "type": "card",
-   "title": "The kind words set, 5 cards",
-   "theme": "sets",
-   "lang": "ru",
-   "base": "kind",
-   "price": 20,
-   "set": [
-    "card/wise-words/you-are-enough-painted",
-    "card/home-notes/hugs-are-free-painted",
-    "card/wise-words/take-a-breath-painted",
-    "card/home-notes/youve-got-this-ru",
-    "card/wise-words/this-too-shall-pass-painted"
-   ]
-  },
-  "card-set/kind-ar": {
-   "type": "card",
-   "title": "The kind words set, 5 cards",
-   "theme": "sets",
-   "lang": "ar",
-   "base": "kind",
-   "price": 20,
-   "set": [
-    "card/wise-words/you-are-enough-painted",
-    "card/home-notes/hugs-are-free-painted",
-    "card/wise-words/take-a-breath-painted",
-    "card/home-notes/youve-got-this-ar",
-    "card/wise-words/this-too-shall-pass-painted"
-   ]
-  },
-  "card-set/love": {
-   "type": "card",
-   "title": "The love set, 5 cards",
-   "theme": "sets",
-   "lang": "en",
-   "base": "love",
-   "price": 20,
-   "set": [
-    "card/holidays/be-mine-painted",
-    "card/night-sky/to-the-moon-and-back",
-    "card/holidays/xoxo",
-    "card/holidays/be-my-valentine",
-    "card/wise-words/better-together-painted"
-   ]
-  },
-  "card-set/love-pt": {
-   "type": "card",
-   "title": "The love set, 5 cards",
-   "theme": "sets",
-   "lang": "pt",
-   "base": "love",
-   "price": 20,
-   "set": [
-    "card/holidays/be-mine-painted-pt",
-    "card/night-sky/to-the-moon-and-back-pt",
-    "card/holidays/xoxo-pt",
-    "card/holidays/be-my-valentine-pt",
-    "card/wise-words/better-together-painted-pt"
-   ]
-  },
-  "card-set/love-es": {
-   "type": "card",
-   "title": "The love set, 5 cards",
-   "theme": "sets",
-   "lang": "es",
-   "base": "love",
-   "price": 20,
-   "set": [
-    "card/holidays/be-mine-painted-es",
-    "card/night-sky/to-the-moon-and-back-es",
-    "card/holidays/xoxo-es",
-    "card/holidays/be-my-valentine-es",
-    "card/wise-words/better-together-painted-es"
-   ]
-  },
-  "card-set/love-fr": {
-   "type": "card",
-   "title": "The love set, 5 cards",
-   "theme": "sets",
-   "lang": "fr",
-   "base": "love",
-   "price": 20,
-   "set": [
-    "card/holidays/be-mine-painted-fr",
-    "card/night-sky/to-the-moon-and-back-fr",
-    "card/holidays/xoxo-fr",
-    "card/holidays/be-my-valentine-fr",
-    "card/wise-words/better-together-painted-fr"
-   ]
-  },
-  "card-set/love-fil": {
-   "type": "card",
-   "title": "The love set, 5 cards",
-   "theme": "sets",
-   "lang": "fil",
-   "base": "love",
-   "price": 20,
-   "set": [
-    "card/holidays/be-mine-painted-fil",
-    "card/night-sky/to-the-moon-and-back-fil",
-    "card/holidays/xoxo-fil",
-    "card/holidays/be-my-valentine-fil",
-    "card/wise-words/better-together-painted-fil"
-   ]
-  },
-  "card-set/love-vi": {
-   "type": "card",
-   "title": "The love set, 5 cards",
-   "theme": "sets",
-   "lang": "vi",
-   "base": "love",
-   "price": 20,
-   "set": [
-    "card/holidays/be-mine-painted-vi",
-    "card/night-sky/to-the-moon-and-back-vi",
-    "card/holidays/xoxo-vi",
-    "card/holidays/be-my-valentine-vi",
-    "card/wise-words/better-together-painted-vi"
-   ]
-  },
-  "card-set/love-zh": {
-   "type": "card",
-   "title": "The love set, 5 cards",
-   "theme": "sets",
-   "lang": "zh",
-   "base": "love",
-   "price": 20,
-   "set": [
-    "card/holidays/be-mine-painted",
-    "card/night-sky/to-the-moon-and-back-zh",
-    "card/holidays/xoxo-zh",
-    "card/holidays/be-my-valentine-zh",
-    "card/wise-words/better-together-painted"
-   ]
-  },
-  "card-set/love-ko": {
-   "type": "card",
-   "title": "The love set, 5 cards",
-   "theme": "sets",
-   "lang": "ko",
-   "base": "love",
-   "price": 20,
-   "set": [
-    "card/holidays/be-mine-painted",
-    "card/night-sky/to-the-moon-and-back-ko",
-    "card/holidays/xoxo-ko",
-    "card/holidays/be-my-valentine-ko",
-    "card/wise-words/better-together-painted"
-   ]
-  },
-  "card-set/love-ru": {
-   "type": "card",
-   "title": "The love set, 5 cards",
-   "theme": "sets",
-   "lang": "ru",
-   "base": "love",
-   "price": 20,
-   "set": [
-    "card/holidays/be-mine-painted",
-    "card/night-sky/to-the-moon-and-back-ru",
-    "card/holidays/xoxo-ru",
-    "card/holidays/be-my-valentine-ru",
-    "card/wise-words/better-together-painted"
-   ]
-  },
-  "card-set/love-ar": {
-   "type": "card",
-   "title": "The love set, 5 cards",
-   "theme": "sets",
-   "lang": "ar",
-   "base": "love",
-   "price": 20,
-   "set": [
-    "card/holidays/be-mine-painted",
-    "card/night-sky/to-the-moon-and-back-ar",
-    "card/holidays/xoxo-ar",
-    "card/holidays/be-my-valentine-ar",
-    "card/wise-words/better-together-painted"
-   ]
-  },
-  "card/graduation-books": {
-   "type": "card",
-   "title": "Congratulations, graduate!",
-   "theme": "family",
-   "lang": "en",
-   "base": "graduation-books",
-   "in": "grad"
-  },
-  "card/graduation-books-pt": {
-   "type": "card",
-   "title": "Parabéns pela formatura!",
-   "theme": "family",
-   "lang": "pt",
-   "base": "graduation-books",
-   "in": "grad"
-  },
-  "card/graduation-books-es": {
-   "type": "card",
-   "title": "¡Felicidades por tu graduación!",
-   "theme": "family",
-   "lang": "es",
-   "base": "graduation-books",
-   "in": "grad"
-  },
-  "card/graduation-books-fr": {
-   "type": "card",
-   "title": "Félicitations pour ton diplôme !",
-   "theme": "family",
-   "lang": "fr",
-   "base": "graduation-books",
-   "in": "grad"
-  },
-  "card/graduation-books-fil": {
-   "type": "card",
-   "title": "Maligayang pagtatapos!",
-   "theme": "family",
-   "lang": "fil",
-   "base": "graduation-books",
-   "in": "grad"
-  },
-  "card/graduation-books-vi": {
-   "type": "card",
-   "title": "Chúc mừng tốt nghiệp!",
-   "theme": "family",
-   "lang": "vi",
-   "base": "graduation-books",
-   "in": "grad"
-  },
-  "card/graduation-books-zh": {
-   "type": "card",
-   "title": "毕业快乐！",
-   "theme": "family",
-   "lang": "zh",
-   "base": "graduation-books",
-   "in": "grad"
-  },
-  "card/graduation-books-ko": {
-   "type": "card",
-   "title": "졸업을 축하해요!",
-   "theme": "family",
-   "lang": "ko",
-   "base": "graduation-books",
-   "in": "grad"
-  },
-  "card/graduation-books-ru": {
-   "type": "card",
-   "title": "С выпуском!",
-   "theme": "family",
-   "lang": "ru",
-   "base": "graduation-books",
-   "in": "grad"
-  },
-  "card/graduation-books-ar": {
-   "type": "card",
-   "title": "مبارك التخرّج!",
-   "theme": "family",
-   "lang": "ar",
-   "base": "graduation-books",
-   "in": "grad"
-  },
-  "card/get-well-tea": {
-   "type": "card",
-   "title": "Get well soon",
-   "theme": "kind",
-   "lang": "en",
-   "base": "get-well-tea",
-   "in": "getwell"
-  },
-  "card/get-well-tea-pt": {
-   "type": "card",
-   "title": "Melhoras!",
-   "theme": "kind",
-   "lang": "pt",
-   "base": "get-well-tea",
-   "in": "getwell"
-  },
-  "card/get-well-tea-es": {
-   "type": "card",
-   "title": "Que te mejores pronto",
-   "theme": "kind",
-   "lang": "es",
-   "base": "get-well-tea",
-   "in": "getwell"
-  },
-  "card/get-well-tea-fr": {
-   "type": "card",
-   "title": "Bon rétablissement",
-   "theme": "kind",
-   "lang": "fr",
-   "base": "get-well-tea",
-   "in": "getwell"
-  },
-  "card/get-well-tea-fil": {
-   "type": "card",
-   "title": "Magpagaling ka",
-   "theme": "kind",
-   "lang": "fil",
-   "base": "get-well-tea",
-   "in": "getwell"
-  },
-  "card/get-well-tea-vi": {
-   "type": "card",
-   "title": "Mau khỏe nhé",
-   "theme": "kind",
-   "lang": "vi",
-   "base": "get-well-tea",
-   "in": "getwell"
-  },
-  "card/get-well-tea-zh": {
-   "type": "card",
-   "title": "早日康复",
-   "theme": "kind",
-   "lang": "zh",
-   "base": "get-well-tea",
-   "in": "getwell"
-  },
-  "card/get-well-tea-ko": {
-   "type": "card",
-   "title": "얼른 나으세요",
-   "theme": "kind",
-   "lang": "ko",
-   "base": "get-well-tea",
-   "in": "getwell"
-  },
-  "card/get-well-tea-ru": {
-   "type": "card",
-   "title": "Выздоравливай!",
-   "theme": "kind",
-   "lang": "ru",
-   "base": "get-well-tea",
-   "in": "getwell"
-  },
-  "card/get-well-tea-ar": {
-   "type": "card",
-   "title": "سلامتك",
-   "theme": "kind",
-   "lang": "ar",
-   "base": "get-well-tea",
-   "in": "getwell"
-  },
-  "card/christmas-window": {
-   "type": "card",
-   "title": "Merry Christmas",
-   "theme": "season",
-   "lang": "en",
-   "base": "christmas-window",
-   "in": "season"
-  },
-  "card/christmas-window-pt": {
-   "type": "card",
-   "title": "Feliz Natal",
-   "theme": "season",
-   "lang": "pt",
-   "base": "christmas-window",
-   "in": "season"
-  },
-  "card/christmas-window-es": {
-   "type": "card",
-   "title": "Feliz Navidad",
-   "theme": "season",
-   "lang": "es",
-   "base": "christmas-window",
-   "in": "season"
-  },
-  "card/christmas-window-fr": {
-   "type": "card",
-   "title": "Joyeux Noël",
-   "theme": "season",
-   "lang": "fr",
-   "base": "christmas-window",
-   "in": "season"
-  },
-  "card/christmas-window-fil": {
-   "type": "card",
-   "title": "Maligayang Pasko",
-   "theme": "season",
-   "lang": "fil",
-   "base": "christmas-window",
-   "in": "season"
-  },
-  "card/christmas-window-vi": {
-   "type": "card",
-   "title": "Giáng sinh an lành",
-   "theme": "season",
-   "lang": "vi",
-   "base": "christmas-window",
-   "in": "season"
-  },
-  "card/christmas-window-zh": {
-   "type": "card",
-   "title": "圣诞快乐",
-   "theme": "season",
-   "lang": "zh",
-   "base": "christmas-window",
-   "in": "season"
-  },
-  "card/christmas-window-ko": {
-   "type": "card",
-   "title": "메리 크리스마스",
-   "theme": "season",
-   "lang": "ko",
-   "base": "christmas-window",
-   "in": "season"
-  },
-  "card/christmas-window-ru": {
-   "type": "card",
-   "title": "С Рождеством!",
-   "theme": "season",
-   "lang": "ru",
-   "base": "christmas-window",
-   "in": "season"
-  },
-  "card/christmas-window-ar": {
-   "type": "card",
-   "title": "عيد ميلاد مجيد",
-   "theme": "season",
-   "lang": "ar",
-   "base": "christmas-window",
-   "in": "season"
-  },
-  "card/thinking-of-you": {
-   "type": "card",
-   "title": "Thinking of you",
-   "theme": "kind",
-   "lang": "en",
-   "base": "thinking-of-you",
-   "in": "thinking"
-  },
-  "card/thinking-of-you-pt": {
-   "type": "card",
-   "title": "Pensando em você",
-   "theme": "kind",
-   "lang": "pt",
-   "base": "thinking-of-you",
-   "in": "thinking"
-  },
-  "card/thinking-of-you-es": {
-   "type": "card",
-   "title": "Pensando en ti",
-   "theme": "kind",
-   "lang": "es",
-   "base": "thinking-of-you",
-   "in": "thinking"
-  },
-  "card/thinking-of-you-fr": {
-   "type": "card",
-   "title": "Je pense à toi",
-   "theme": "kind",
-   "lang": "fr",
-   "base": "thinking-of-you",
-   "in": "thinking"
-  },
-  "card/thinking-of-you-fil": {
-   "type": "card",
-   "title": "Iniisip kita",
-   "theme": "kind",
-   "lang": "fil",
-   "base": "thinking-of-you",
-   "in": "thinking"
-  },
-  "card/thinking-of-you-vi": {
-   "type": "card",
-   "title": "Nhớ đến bạn",
-   "theme": "kind",
-   "lang": "vi",
-   "base": "thinking-of-you",
-   "in": "thinking"
-  },
-  "card/thinking-of-you-zh": {
-   "type": "card",
-   "title": "想念你",
-   "theme": "kind",
-   "lang": "zh",
-   "base": "thinking-of-you",
-   "in": "thinking"
-  },
-  "card/thinking-of-you-ko": {
-   "type": "card",
-   "title": "당신을 생각하며",
-   "theme": "kind",
-   "lang": "ko",
-   "base": "thinking-of-you",
-   "in": "thinking"
-  },
-  "card/thinking-of-you-ru": {
-   "type": "card",
-   "title": "Думаю о тебе",
-   "theme": "kind",
-   "lang": "ru",
-   "base": "thinking-of-you",
-   "in": "thinking"
-  },
-  "card/thinking-of-you-ar": {
-   "type": "card",
-   "title": "أفكّر فيك",
-   "theme": "kind",
-   "lang": "ar",
-   "base": "thinking-of-you",
-   "in": "thinking"
-  },
-  "card/sympathy-lilies": {
-   "type": "card",
-   "title": "With love and sympathy",
-   "theme": "kind",
-   "lang": "en",
-   "base": "sympathy-lilies",
-   "in": "sympathy"
-  },
-  "card/sympathy-lilies-pt": {
-   "type": "card",
-   "title": "Com carinho e pesar",
-   "theme": "kind",
-   "lang": "pt",
-   "base": "sympathy-lilies",
-   "in": "sympathy"
-  },
-  "card/sympathy-lilies-es": {
-   "type": "card",
-   "title": "Con cariño y consuelo",
-   "theme": "kind",
-   "lang": "es",
-   "base": "sympathy-lilies",
-   "in": "sympathy"
-  },
-  "card/sympathy-lilies-fr": {
-   "type": "card",
-   "title": "Avec toute notre affection",
-   "theme": "kind",
-   "lang": "fr",
-   "base": "sympathy-lilies",
-   "in": "sympathy"
-  },
-  "card/sympathy-lilies-fil": {
-   "type": "card",
-   "title": "Taos-pusong pakikiramay",
-   "theme": "kind",
-   "lang": "fil",
-   "base": "sympathy-lilies",
-   "in": "sympathy"
-  },
-  "card/sympathy-lilies-vi": {
-   "type": "card",
-   "title": "Xin chia buồn cùng bạn",
-   "theme": "kind",
-   "lang": "vi",
-   "base": "sympathy-lilies",
-   "in": "sympathy"
-  },
-  "card/sympathy-lilies-zh": {
-   "type": "card",
-   "title": "深切慰问",
-   "theme": "kind",
-   "lang": "zh",
-   "base": "sympathy-lilies",
-   "in": "sympathy"
-  },
-  "card/sympathy-lilies-ko": {
-   "type": "card",
-   "title": "깊은 위로를 전합니다",
-   "theme": "kind",
-   "lang": "ko",
-   "base": "sympathy-lilies",
-   "in": "sympathy"
-  },
-  "card/sympathy-lilies-ru": {
-   "type": "card",
-   "title": "С любовью и сочувствием",
-   "theme": "kind",
-   "lang": "ru",
-   "base": "sympathy-lilies",
-   "in": "sympathy"
-  },
-  "card/sympathy-lilies-ar": {
-   "type": "card",
-   "title": "مع المحبة والمواساة",
-   "theme": "kind",
-   "lang": "ar",
-   "base": "sympathy-lilies",
-   "in": "sympathy"
+   "base": "birthday-blush",
+   "paper": "#FCF1EC",
+   "ink": "#7a3b34"
   },
   "card/cozy-cat": {
    "type": "card",
@@ -9883,7 +9123,8 @@
    "theme": "kind",
    "lang": "en",
    "base": "cozy-cat",
-   "in": "pet"
+   "paper": "#FAEDEA",
+   "ink": "#5a3d33"
   },
   "card/cozy-cat-pt": {
    "type": "card",
@@ -9891,7 +9132,8 @@
    "theme": "kind",
    "lang": "pt",
    "base": "cozy-cat",
-   "in": "pet"
+   "paper": "#FAEDEA",
+   "ink": "#5a3d33"
   },
   "card/cozy-cat-es": {
    "type": "card",
@@ -9899,7 +9141,8 @@
    "theme": "kind",
    "lang": "es",
    "base": "cozy-cat",
-   "in": "pet"
+   "paper": "#FAEDEA",
+   "ink": "#5a3d33"
   },
   "card/cozy-cat-fr": {
    "type": "card",
@@ -9907,7 +9150,8 @@
    "theme": "kind",
    "lang": "fr",
    "base": "cozy-cat",
-   "in": "pet"
+   "paper": "#FAEDEA",
+   "ink": "#5a3d33"
   },
   "card/cozy-cat-fil": {
    "type": "card",
@@ -9915,7 +9159,8 @@
    "theme": "kind",
    "lang": "fil",
    "base": "cozy-cat",
-   "in": "pet"
+   "paper": "#FAEDEA",
+   "ink": "#5a3d33"
   },
   "card/cozy-cat-vi": {
    "type": "card",
@@ -9923,7 +9168,8 @@
    "theme": "kind",
    "lang": "vi",
    "base": "cozy-cat",
-   "in": "pet"
+   "paper": "#FAEDEA",
+   "ink": "#5a3d33"
   },
   "card/cozy-cat-zh": {
    "type": "card",
@@ -9931,7 +9177,8 @@
    "theme": "kind",
    "lang": "zh",
    "base": "cozy-cat",
-   "in": "pet"
+   "paper": "#FAEDEA",
+   "ink": "#5a3d33"
   },
   "card/cozy-cat-ko": {
    "type": "card",
@@ -9939,7 +9186,8 @@
    "theme": "kind",
    "lang": "ko",
    "base": "cozy-cat",
-   "in": "pet"
+   "paper": "#FAEDEA",
+   "ink": "#5a3d33"
   },
   "card/cozy-cat-ru": {
    "type": "card",
@@ -9947,7 +9195,8 @@
    "theme": "kind",
    "lang": "ru",
    "base": "cozy-cat",
-   "in": "pet"
+   "paper": "#FAEDEA",
+   "ink": "#5a3d33"
   },
   "card/cozy-cat-ar": {
    "type": "card",
@@ -9955,7 +9204,728 @@
    "theme": "kind",
    "lang": "ar",
    "base": "cozy-cat",
-   "in": "pet"
+   "paper": "#FAEDEA",
+   "ink": "#5a3d33"
+  },
+  "card/wedding-eucalyptus": {
+   "type": "card",
+   "title": "To the two of you",
+   "theme": "family",
+   "lang": "en",
+   "base": "wedding-eucalyptus",
+   "paper": "#FAF7F0",
+   "ink": "#4d5f55"
+  },
+  "card/wedding-eucalyptus-pt": {
+   "type": "card",
+   "title": "Para vocês dois",
+   "theme": "family",
+   "lang": "pt",
+   "base": "wedding-eucalyptus",
+   "paper": "#FAF7F0",
+   "ink": "#4d5f55"
+  },
+  "card/wedding-eucalyptus-es": {
+   "type": "card",
+   "title": "Para ustedes dos",
+   "theme": "family",
+   "lang": "es",
+   "base": "wedding-eucalyptus",
+   "paper": "#FAF7F0",
+   "ink": "#4d5f55"
+  },
+  "card/wedding-eucalyptus-fr": {
+   "type": "card",
+   "title": "À vous deux",
+   "theme": "family",
+   "lang": "fr",
+   "base": "wedding-eucalyptus",
+   "paper": "#FAF7F0",
+   "ink": "#4d5f55"
+  },
+  "card/wedding-eucalyptus-fil": {
+   "type": "card",
+   "title": "Para sa inyong dalawa",
+   "theme": "family",
+   "lang": "fil",
+   "base": "wedding-eucalyptus",
+   "paper": "#FAF7F0",
+   "ink": "#4d5f55"
+  },
+  "card/wedding-eucalyptus-vi": {
+   "type": "card",
+   "title": "Gửi hai bạn",
+   "theme": "family",
+   "lang": "vi",
+   "base": "wedding-eucalyptus",
+   "paper": "#FAF7F0",
+   "ink": "#4d5f55"
+  },
+  "card/wedding-eucalyptus-zh": {
+   "type": "card",
+   "title": "献给你们",
+   "theme": "family",
+   "lang": "zh",
+   "base": "wedding-eucalyptus",
+   "paper": "#FAF7F0",
+   "ink": "#4d5f55"
+  },
+  "card/wedding-eucalyptus-ko": {
+   "type": "card",
+   "title": "두 분께",
+   "theme": "family",
+   "lang": "ko",
+   "base": "wedding-eucalyptus",
+   "paper": "#FAF7F0",
+   "ink": "#4d5f55"
+  },
+  "card/wedding-eucalyptus-ru": {
+   "type": "card",
+   "title": "Вам двоим",
+   "theme": "family",
+   "lang": "ru",
+   "base": "wedding-eucalyptus",
+   "paper": "#FAF7F0",
+   "ink": "#4d5f55"
+  },
+  "card/wedding-eucalyptus-ar": {
+   "type": "card",
+   "title": "إليكما",
+   "theme": "family",
+   "lang": "ar",
+   "base": "wedding-eucalyptus",
+   "paper": "#FAF7F0",
+   "ink": "#4d5f55"
+  },
+  "card/thank-you-sage": {
+   "type": "card",
+   "title": "Thank you",
+   "theme": "thanks",
+   "lang": "en",
+   "base": "thank-you-sage",
+   "paper": "#F2F5EE",
+   "ink": "#2f4534"
+  },
+  "card/thank-you-sage-pt": {
+   "type": "card",
+   "title": "Obrigado",
+   "theme": "thanks",
+   "lang": "pt",
+   "base": "thank-you-sage",
+   "paper": "#F2F5EE",
+   "ink": "#2f4534"
+  },
+  "card/thank-you-sage-es": {
+   "type": "card",
+   "title": "Gracias",
+   "theme": "thanks",
+   "lang": "es",
+   "base": "thank-you-sage",
+   "paper": "#F2F5EE",
+   "ink": "#2f4534"
+  },
+  "card/thank-you-sage-fr": {
+   "type": "card",
+   "title": "Merci",
+   "theme": "thanks",
+   "lang": "fr",
+   "base": "thank-you-sage",
+   "paper": "#F2F5EE",
+   "ink": "#2f4534"
+  },
+  "card/thank-you-sage-fil": {
+   "type": "card",
+   "title": "Salamat",
+   "theme": "thanks",
+   "lang": "fil",
+   "base": "thank-you-sage",
+   "paper": "#F2F5EE",
+   "ink": "#2f4534"
+  },
+  "card/thank-you-sage-vi": {
+   "type": "card",
+   "title": "Cảm ơn",
+   "theme": "thanks",
+   "lang": "vi",
+   "base": "thank-you-sage",
+   "paper": "#F2F5EE",
+   "ink": "#2f4534"
+  },
+  "card/thank-you-sage-zh": {
+   "type": "card",
+   "title": "谢谢你",
+   "theme": "thanks",
+   "lang": "zh",
+   "base": "thank-you-sage",
+   "paper": "#F2F5EE",
+   "ink": "#2f4534"
+  },
+  "card/thank-you-sage-ko": {
+   "type": "card",
+   "title": "고마워요",
+   "theme": "thanks",
+   "lang": "ko",
+   "base": "thank-you-sage",
+   "paper": "#F2F5EE",
+   "ink": "#2f4534"
+  },
+  "card/thank-you-sage-ru": {
+   "type": "card",
+   "title": "Спасибо",
+   "theme": "thanks",
+   "lang": "ru",
+   "base": "thank-you-sage",
+   "paper": "#F2F5EE",
+   "ink": "#2f4534"
+  },
+  "card/thank-you-sage-ar": {
+   "type": "card",
+   "title": "شكرًا",
+   "theme": "thanks",
+   "lang": "ar",
+   "base": "thank-you-sage",
+   "paper": "#F2F5EE",
+   "ink": "#2f4534"
+  },
+  "card/birthday-night": {
+   "type": "card",
+   "title": "Happy Birthday",
+   "theme": "birthday",
+   "lang": "en",
+   "base": "birthday-night",
+   "paper": "#EDF0F5",
+   "ink": "#1F2F4F"
+  },
+  "card/birthday-night-pt": {
+   "type": "card",
+   "title": "Feliz aniversário",
+   "theme": "birthday",
+   "lang": "pt",
+   "base": "birthday-night",
+   "paper": "#EDF0F5",
+   "ink": "#1F2F4F"
+  },
+  "card/birthday-night-es": {
+   "type": "card",
+   "title": "Feliz cumpleaños",
+   "theme": "birthday",
+   "lang": "es",
+   "base": "birthday-night",
+   "paper": "#EDF0F5",
+   "ink": "#1F2F4F"
+  },
+  "card/birthday-night-fr": {
+   "type": "card",
+   "title": "Joyeux anniversaire",
+   "theme": "birthday",
+   "lang": "fr",
+   "base": "birthday-night",
+   "paper": "#EDF0F5",
+   "ink": "#1F2F4F"
+  },
+  "card/birthday-night-fil": {
+   "type": "card",
+   "title": "Maligayang kaarawan",
+   "theme": "birthday",
+   "lang": "fil",
+   "base": "birthday-night",
+   "paper": "#EDF0F5",
+   "ink": "#1F2F4F"
+  },
+  "card/birthday-night-vi": {
+   "type": "card",
+   "title": "Chúc mừng sinh nhật",
+   "theme": "birthday",
+   "lang": "vi",
+   "base": "birthday-night",
+   "paper": "#EDF0F5",
+   "ink": "#1F2F4F"
+  },
+  "card/birthday-night-zh": {
+   "type": "card",
+   "title": "生日快乐",
+   "theme": "birthday",
+   "lang": "zh",
+   "base": "birthday-night",
+   "paper": "#EDF0F5",
+   "ink": "#1F2F4F"
+  },
+  "card/birthday-night-ko": {
+   "type": "card",
+   "title": "생일 축하해요",
+   "theme": "birthday",
+   "lang": "ko",
+   "base": "birthday-night",
+   "paper": "#EDF0F5",
+   "ink": "#1F2F4F"
+  },
+  "card/birthday-night-ru": {
+   "type": "card",
+   "title": "С днём рождения",
+   "theme": "birthday",
+   "lang": "ru",
+   "base": "birthday-night",
+   "paper": "#EDF0F5",
+   "ink": "#1F2F4F"
+  },
+  "card/birthday-night-ar": {
+   "type": "card",
+   "title": "عيد ميلاد سعيد",
+   "theme": "birthday",
+   "lang": "ar",
+   "base": "birthday-night",
+   "paper": "#EDF0F5",
+   "ink": "#1F2F4F"
+  },
+  "card/thinking-of-you": {
+   "type": "card",
+   "title": "Thinking of you",
+   "theme": "kind",
+   "lang": "en",
+   "base": "thinking-of-you",
+   "paper": "#FBEFEA",
+   "ink": "#29484a"
+  },
+  "card/thinking-of-you-pt": {
+   "type": "card",
+   "title": "Pensando em você",
+   "theme": "kind",
+   "lang": "pt",
+   "base": "thinking-of-you",
+   "paper": "#FBEFEA",
+   "ink": "#29484a"
+  },
+  "card/thinking-of-you-es": {
+   "type": "card",
+   "title": "Pensando en ti",
+   "theme": "kind",
+   "lang": "es",
+   "base": "thinking-of-you",
+   "paper": "#FBEFEA",
+   "ink": "#29484a"
+  },
+  "card/thinking-of-you-fr": {
+   "type": "card",
+   "title": "Je pense à toi",
+   "theme": "kind",
+   "lang": "fr",
+   "base": "thinking-of-you",
+   "paper": "#FBEFEA",
+   "ink": "#29484a"
+  },
+  "card/thinking-of-you-fil": {
+   "type": "card",
+   "title": "Iniisip kita",
+   "theme": "kind",
+   "lang": "fil",
+   "base": "thinking-of-you",
+   "paper": "#FBEFEA",
+   "ink": "#29484a"
+  },
+  "card/thinking-of-you-vi": {
+   "type": "card",
+   "title": "Nhớ đến bạn",
+   "theme": "kind",
+   "lang": "vi",
+   "base": "thinking-of-you",
+   "paper": "#FBEFEA",
+   "ink": "#29484a"
+  },
+  "card/thinking-of-you-zh": {
+   "type": "card",
+   "title": "想念你",
+   "theme": "kind",
+   "lang": "zh",
+   "base": "thinking-of-you",
+   "paper": "#FBEFEA",
+   "ink": "#29484a"
+  },
+  "card/thinking-of-you-ko": {
+   "type": "card",
+   "title": "당신을 생각하며",
+   "theme": "kind",
+   "lang": "ko",
+   "base": "thinking-of-you",
+   "paper": "#FBEFEA",
+   "ink": "#29484a"
+  },
+  "card/thinking-of-you-ru": {
+   "type": "card",
+   "title": "Думаю о тебе",
+   "theme": "kind",
+   "lang": "ru",
+   "base": "thinking-of-you",
+   "paper": "#FBEFEA",
+   "ink": "#29484a"
+  },
+  "card/thinking-of-you-ar": {
+   "type": "card",
+   "title": "أفكّر فيك",
+   "theme": "kind",
+   "lang": "ar",
+   "base": "thinking-of-you",
+   "paper": "#FBEFEA",
+   "ink": "#29484a"
+  },
+  "card/love-burgundy": {
+   "type": "card",
+   "title": "I love you",
+   "theme": "love",
+   "lang": "en",
+   "base": "love-burgundy",
+   "paper": "#FAEEEC",
+   "ink": "#6B2230"
+  },
+  "card/love-burgundy-pt": {
+   "type": "card",
+   "title": "Eu te amo",
+   "theme": "love",
+   "lang": "pt",
+   "base": "love-burgundy",
+   "paper": "#FAEEEC",
+   "ink": "#6B2230"
+  },
+  "card/love-burgundy-es": {
+   "type": "card",
+   "title": "Te amo",
+   "theme": "love",
+   "lang": "es",
+   "base": "love-burgundy",
+   "paper": "#FAEEEC",
+   "ink": "#6B2230"
+  },
+  "card/love-burgundy-fr": {
+   "type": "card",
+   "title": "Je t’aime",
+   "theme": "love",
+   "lang": "fr",
+   "base": "love-burgundy",
+   "paper": "#FAEEEC",
+   "ink": "#6B2230"
+  },
+  "card/love-burgundy-fil": {
+   "type": "card",
+   "title": "Mahal kita",
+   "theme": "love",
+   "lang": "fil",
+   "base": "love-burgundy",
+   "paper": "#FAEEEC",
+   "ink": "#6B2230"
+  },
+  "card/love-burgundy-vi": {
+   "type": "card",
+   "title": "Anh yêu em",
+   "theme": "love",
+   "lang": "vi",
+   "base": "love-burgundy",
+   "paper": "#FAEEEC",
+   "ink": "#6B2230"
+  },
+  "card/love-burgundy-zh": {
+   "type": "card",
+   "title": "我爱你",
+   "theme": "love",
+   "lang": "zh",
+   "base": "love-burgundy",
+   "paper": "#FAEEEC",
+   "ink": "#6B2230"
+  },
+  "card/love-burgundy-ko": {
+   "type": "card",
+   "title": "사랑해",
+   "theme": "love",
+   "lang": "ko",
+   "base": "love-burgundy",
+   "paper": "#FAEEEC",
+   "ink": "#6B2230"
+  },
+  "card/love-burgundy-ru": {
+   "type": "card",
+   "title": "Я тебя люблю",
+   "theme": "love",
+   "lang": "ru",
+   "base": "love-burgundy",
+   "paper": "#FAEEEC",
+   "ink": "#6B2230"
+  },
+  "card/love-burgundy-ar": {
+   "type": "card",
+   "title": "أحبك",
+   "theme": "love",
+   "lang": "ar",
+   "base": "love-burgundy",
+   "paper": "#FAEEEC",
+   "ink": "#6B2230"
+  },
+  "card/get-well-tea": {
+   "type": "card",
+   "title": "Get well soon",
+   "theme": "kind",
+   "lang": "en",
+   "base": "get-well-tea",
+   "paper": "#FBF3DC",
+   "ink": "#3f4f33"
+  },
+  "card/get-well-tea-pt": {
+   "type": "card",
+   "title": "Melhoras!",
+   "theme": "kind",
+   "lang": "pt",
+   "base": "get-well-tea",
+   "paper": "#FBF3DC",
+   "ink": "#3f4f33"
+  },
+  "card/get-well-tea-es": {
+   "type": "card",
+   "title": "Que te mejores pronto",
+   "theme": "kind",
+   "lang": "es",
+   "base": "get-well-tea",
+   "paper": "#FBF3DC",
+   "ink": "#3f4f33"
+  },
+  "card/get-well-tea-fr": {
+   "type": "card",
+   "title": "Bon rétablissement",
+   "theme": "kind",
+   "lang": "fr",
+   "base": "get-well-tea",
+   "paper": "#FBF3DC",
+   "ink": "#3f4f33"
+  },
+  "card/get-well-tea-fil": {
+   "type": "card",
+   "title": "Magpagaling ka",
+   "theme": "kind",
+   "lang": "fil",
+   "base": "get-well-tea",
+   "paper": "#FBF3DC",
+   "ink": "#3f4f33"
+  },
+  "card/get-well-tea-vi": {
+   "type": "card",
+   "title": "Mau khỏe nhé",
+   "theme": "kind",
+   "lang": "vi",
+   "base": "get-well-tea",
+   "paper": "#FBF3DC",
+   "ink": "#3f4f33"
+  },
+  "card/get-well-tea-zh": {
+   "type": "card",
+   "title": "早日康复",
+   "theme": "kind",
+   "lang": "zh",
+   "base": "get-well-tea",
+   "paper": "#FBF3DC",
+   "ink": "#3f4f33"
+  },
+  "card/get-well-tea-ko": {
+   "type": "card",
+   "title": "얼른 나으세요",
+   "theme": "kind",
+   "lang": "ko",
+   "base": "get-well-tea",
+   "paper": "#FBF3DC",
+   "ink": "#3f4f33"
+  },
+  "card/get-well-tea-ru": {
+   "type": "card",
+   "title": "Выздоравливай!",
+   "theme": "kind",
+   "lang": "ru",
+   "base": "get-well-tea",
+   "paper": "#FBF3DC",
+   "ink": "#3f4f33"
+  },
+  "card/get-well-tea-ar": {
+   "type": "card",
+   "title": "سلامتك",
+   "theme": "kind",
+   "lang": "ar",
+   "base": "get-well-tea",
+   "paper": "#FBF3DC",
+   "ink": "#3f4f33"
+  },
+  "card/birthday-marigold": {
+   "type": "card",
+   "title": "Happy Birthday",
+   "theme": "birthday",
+   "lang": "en",
+   "base": "birthday-marigold",
+   "paper": "#FDF4E0",
+   "ink": "#4a2c17"
+  },
+  "card/birthday-marigold-pt": {
+   "type": "card",
+   "title": "Feliz aniversário",
+   "theme": "birthday",
+   "lang": "pt",
+   "base": "birthday-marigold",
+   "paper": "#FDF4E0",
+   "ink": "#4a2c17"
+  },
+  "card/birthday-marigold-es": {
+   "type": "card",
+   "title": "Feliz cumpleaños",
+   "theme": "birthday",
+   "lang": "es",
+   "base": "birthday-marigold",
+   "paper": "#FDF4E0",
+   "ink": "#4a2c17"
+  },
+  "card/birthday-marigold-fr": {
+   "type": "card",
+   "title": "Joyeux anniversaire",
+   "theme": "birthday",
+   "lang": "fr",
+   "base": "birthday-marigold",
+   "paper": "#FDF4E0",
+   "ink": "#4a2c17"
+  },
+  "card/birthday-marigold-fil": {
+   "type": "card",
+   "title": "Maligayang kaarawan",
+   "theme": "birthday",
+   "lang": "fil",
+   "base": "birthday-marigold",
+   "paper": "#FDF4E0",
+   "ink": "#4a2c17"
+  },
+  "card/birthday-marigold-vi": {
+   "type": "card",
+   "title": "Chúc mừng sinh nhật",
+   "theme": "birthday",
+   "lang": "vi",
+   "base": "birthday-marigold",
+   "paper": "#FDF4E0",
+   "ink": "#4a2c17"
+  },
+  "card/birthday-marigold-zh": {
+   "type": "card",
+   "title": "生日快乐",
+   "theme": "birthday",
+   "lang": "zh",
+   "base": "birthday-marigold",
+   "paper": "#FDF4E0",
+   "ink": "#4a2c17"
+  },
+  "card/birthday-marigold-ko": {
+   "type": "card",
+   "title": "생일 축하해요",
+   "theme": "birthday",
+   "lang": "ko",
+   "base": "birthday-marigold",
+   "paper": "#FDF4E0",
+   "ink": "#4a2c17"
+  },
+  "card/birthday-marigold-ru": {
+   "type": "card",
+   "title": "С днём рождения",
+   "theme": "birthday",
+   "lang": "ru",
+   "base": "birthday-marigold",
+   "paper": "#FDF4E0",
+   "ink": "#4a2c17"
+  },
+  "card/birthday-marigold-ar": {
+   "type": "card",
+   "title": "عيد ميلاد سعيد",
+   "theme": "birthday",
+   "lang": "ar",
+   "base": "birthday-marigold",
+   "paper": "#FDF4E0",
+   "ink": "#4a2c17"
+  },
+  "card/anniversary-gold": {
+   "type": "card",
+   "title": "Happy Anniversary",
+   "theme": "family",
+   "lang": "en",
+   "base": "anniversary-gold",
+   "paper": "#EEF3EE",
+   "ink": "#24483C"
+  },
+  "card/anniversary-gold-pt": {
+   "type": "card",
+   "title": "Feliz aniversário de casamento",
+   "theme": "family",
+   "lang": "pt",
+   "base": "anniversary-gold",
+   "paper": "#EEF3EE",
+   "ink": "#24483C"
+  },
+  "card/anniversary-gold-es": {
+   "type": "card",
+   "title": "Feliz aniversario de bodas",
+   "theme": "family",
+   "lang": "es",
+   "base": "anniversary-gold",
+   "paper": "#EEF3EE",
+   "ink": "#24483C"
+  },
+  "card/anniversary-gold-fr": {
+   "type": "card",
+   "title": "Joyeux anniversaire de mariage",
+   "theme": "family",
+   "lang": "fr",
+   "base": "anniversary-gold",
+   "paper": "#EEF3EE",
+   "ink": "#24483C"
+  },
+  "card/anniversary-gold-fil": {
+   "type": "card",
+   "title": "Maligayang anibersaryo",
+   "theme": "family",
+   "lang": "fil",
+   "base": "anniversary-gold",
+   "paper": "#EEF3EE",
+   "ink": "#24483C"
+  },
+  "card/anniversary-gold-vi": {
+   "type": "card",
+   "title": "Mừng kỷ niệm ngày cưới",
+   "theme": "family",
+   "lang": "vi",
+   "base": "anniversary-gold",
+   "paper": "#EEF3EE",
+   "ink": "#24483C"
+  },
+  "card/anniversary-gold-zh": {
+   "type": "card",
+   "title": "结婚纪念日快乐",
+   "theme": "family",
+   "lang": "zh",
+   "base": "anniversary-gold",
+   "paper": "#EEF3EE",
+   "ink": "#24483C"
+  },
+  "card/anniversary-gold-ko": {
+   "type": "card",
+   "title": "결혼기념일을 축하해요",
+   "theme": "family",
+   "lang": "ko",
+   "base": "anniversary-gold",
+   "paper": "#EEF3EE",
+   "ink": "#24483C"
+  },
+  "card/anniversary-gold-ru": {
+   "type": "card",
+   "title": "С годовщиной свадьбы",
+   "theme": "family",
+   "lang": "ru",
+   "base": "anniversary-gold",
+   "paper": "#EEF3EE",
+   "ink": "#24483C"
+  },
+  "card/anniversary-gold-ar": {
+   "type": "card",
+   "title": "ذكرى زواج سعيدة",
+   "theme": "family",
+   "lang": "ar",
+   "base": "anniversary-gold",
+   "paper": "#EEF3EE",
+   "ink": "#24483C"
   },
   "card/teacher-pear": {
    "type": "card",
@@ -9963,7 +9933,8 @@
    "theme": "thanks",
    "lang": "en",
    "base": "teacher-pear",
-   "in": "thanks"
+   "paper": "#F8F0E0",
+   "ink": "#4f4030"
   },
   "card/teacher-pear-pt": {
    "type": "card",
@@ -9971,7 +9942,8 @@
    "theme": "thanks",
    "lang": "pt",
    "base": "teacher-pear",
-   "in": "thanks"
+   "paper": "#F8F0E0",
+   "ink": "#4f4030"
   },
   "card/teacher-pear-es": {
    "type": "card",
@@ -9979,7 +9951,8 @@
    "theme": "thanks",
    "lang": "es",
    "base": "teacher-pear",
-   "in": "thanks"
+   "paper": "#F8F0E0",
+   "ink": "#4f4030"
   },
   "card/teacher-pear-fr": {
    "type": "card",
@@ -9987,7 +9960,8 @@
    "theme": "thanks",
    "lang": "fr",
    "base": "teacher-pear",
-   "in": "thanks"
+   "paper": "#F8F0E0",
+   "ink": "#4f4030"
   },
   "card/teacher-pear-fil": {
    "type": "card",
@@ -9995,7 +9969,8 @@
    "theme": "thanks",
    "lang": "fil",
    "base": "teacher-pear",
-   "in": "thanks"
+   "paper": "#F8F0E0",
+   "ink": "#4f4030"
   },
   "card/teacher-pear-vi": {
    "type": "card",
@@ -10003,7 +9978,8 @@
    "theme": "thanks",
    "lang": "vi",
    "base": "teacher-pear",
-   "in": "thanks"
+   "paper": "#F8F0E0",
+   "ink": "#4f4030"
   },
   "card/teacher-pear-zh": {
    "type": "card",
@@ -10011,7 +9987,8 @@
    "theme": "thanks",
    "lang": "zh",
    "base": "teacher-pear",
-   "in": "thanks"
+   "paper": "#F8F0E0",
+   "ink": "#4f4030"
   },
   "card/teacher-pear-ko": {
    "type": "card",
@@ -10019,7 +9996,8 @@
    "theme": "thanks",
    "lang": "ko",
    "base": "teacher-pear",
-   "in": "thanks"
+   "paper": "#F8F0E0",
+   "ink": "#4f4030"
   },
   "card/teacher-pear-ru": {
    "type": "card",
@@ -10027,7 +10005,8 @@
    "theme": "thanks",
    "lang": "ru",
    "base": "teacher-pear",
-   "in": "thanks"
+   "paper": "#F8F0E0",
+   "ink": "#4f4030"
   },
   "card/teacher-pear-ar": {
    "type": "card",
@@ -10035,520 +10014,1539 @@
    "theme": "thanks",
    "lang": "ar",
    "base": "teacher-pear",
-   "in": "thanks"
+   "paper": "#F8F0E0",
+   "ink": "#4f4030"
+  },
+  "card/christmas-tree": {
+   "type": "card",
+   "title": "Merry Christmas",
+   "theme": "season",
+   "lang": "en",
+   "base": "christmas-tree",
+   "paper": "#F8F2E8",
+   "ink": "#2F4A3A"
+  },
+  "card/christmas-tree-pt": {
+   "type": "card",
+   "title": "Feliz Natal",
+   "theme": "season",
+   "lang": "pt",
+   "base": "christmas-tree",
+   "paper": "#F8F2E8",
+   "ink": "#2F4A3A"
+  },
+  "card/christmas-tree-es": {
+   "type": "card",
+   "title": "Feliz Navidad",
+   "theme": "season",
+   "lang": "es",
+   "base": "christmas-tree",
+   "paper": "#F8F2E8",
+   "ink": "#2F4A3A"
+  },
+  "card/christmas-tree-fr": {
+   "type": "card",
+   "title": "Joyeux Noël",
+   "theme": "season",
+   "lang": "fr",
+   "base": "christmas-tree",
+   "paper": "#F8F2E8",
+   "ink": "#2F4A3A"
+  },
+  "card/christmas-tree-fil": {
+   "type": "card",
+   "title": "Maligayang Pasko",
+   "theme": "season",
+   "lang": "fil",
+   "base": "christmas-tree",
+   "paper": "#F8F2E8",
+   "ink": "#2F4A3A"
+  },
+  "card/christmas-tree-vi": {
+   "type": "card",
+   "title": "Giáng sinh an lành",
+   "theme": "season",
+   "lang": "vi",
+   "base": "christmas-tree",
+   "paper": "#F8F2E8",
+   "ink": "#2F4A3A"
+  },
+  "card/christmas-tree-zh": {
+   "type": "card",
+   "title": "圣诞快乐",
+   "theme": "season",
+   "lang": "zh",
+   "base": "christmas-tree",
+   "paper": "#F8F2E8",
+   "ink": "#2F4A3A"
+  },
+  "card/christmas-tree-ko": {
+   "type": "card",
+   "title": "메리 크리스마스",
+   "theme": "season",
+   "lang": "ko",
+   "base": "christmas-tree",
+   "paper": "#F8F2E8",
+   "ink": "#2F4A3A"
+  },
+  "card/christmas-tree-ru": {
+   "type": "card",
+   "title": "С Рождеством",
+   "theme": "season",
+   "lang": "ru",
+   "base": "christmas-tree",
+   "paper": "#F8F2E8",
+   "ink": "#2F4A3A"
+  },
+  "card/christmas-tree-ar": {
+   "type": "card",
+   "title": "عيد ميلاد مجيد",
+   "theme": "season",
+   "lang": "ar",
+   "base": "christmas-tree",
+   "paper": "#F8F2E8",
+   "ink": "#2F4A3A"
+  },
+  "card/mom-coral": {
+   "type": "card",
+   "title": "I love you, Mom",
+   "theme": "family",
+   "lang": "en",
+   "base": "mom-coral",
+   "paper": "#FCF0EC",
+   "ink": "#7b2f34"
+  },
+  "card/mom-coral-pt": {
+   "type": "card",
+   "title": "Eu te amo, mãe",
+   "theme": "family",
+   "lang": "pt",
+   "base": "mom-coral",
+   "paper": "#FCF0EC",
+   "ink": "#7b2f34"
+  },
+  "card/mom-coral-es": {
+   "type": "card",
+   "title": "Te quiero, mamá",
+   "theme": "family",
+   "lang": "es",
+   "base": "mom-coral",
+   "paper": "#FCF0EC",
+   "ink": "#7b2f34"
+  },
+  "card/mom-coral-fr": {
+   "type": "card",
+   "title": "Je t’aime, maman",
+   "theme": "family",
+   "lang": "fr",
+   "base": "mom-coral",
+   "paper": "#FCF0EC",
+   "ink": "#7b2f34"
+  },
+  "card/mom-coral-fil": {
+   "type": "card",
+   "title": "Mahal kita, Nanay",
+   "theme": "family",
+   "lang": "fil",
+   "base": "mom-coral",
+   "paper": "#FCF0EC",
+   "ink": "#7b2f34"
+  },
+  "card/mom-coral-vi": {
+   "type": "card",
+   "title": "Con yêu mẹ",
+   "theme": "family",
+   "lang": "vi",
+   "base": "mom-coral",
+   "paper": "#FCF0EC",
+   "ink": "#7b2f34"
+  },
+  "card/mom-coral-zh": {
+   "type": "card",
+   "title": "妈妈，我爱你",
+   "theme": "family",
+   "lang": "zh",
+   "base": "mom-coral",
+   "paper": "#FCF0EC",
+   "ink": "#7b2f34"
+  },
+  "card/mom-coral-ko": {
+   "type": "card",
+   "title": "엄마, 사랑해요",
+   "theme": "family",
+   "lang": "ko",
+   "base": "mom-coral",
+   "paper": "#FCF0EC",
+   "ink": "#7b2f34"
+  },
+  "card/mom-coral-ru": {
+   "type": "card",
+   "title": "Мама, я тебя люблю",
+   "theme": "family",
+   "lang": "ru",
+   "base": "mom-coral",
+   "paper": "#FCF0EC",
+   "ink": "#7b2f34"
+  },
+  "card/mom-coral-ar": {
+   "type": "card",
+   "title": "أحبك يا أمي",
+   "theme": "family",
+   "lang": "ar",
+   "base": "mom-coral",
+   "paper": "#FCF0EC",
+   "ink": "#7b2f34"
+  },
+  "card/graduation-books": {
+   "type": "card",
+   "title": "Congratulations, graduate!",
+   "theme": "family",
+   "lang": "en",
+   "base": "graduation-books",
+   "paper": "#EEF5F6",
+   "ink": "#26313f"
+  },
+  "card/graduation-books-pt": {
+   "type": "card",
+   "title": "Parabéns pela formatura!",
+   "theme": "family",
+   "lang": "pt",
+   "base": "graduation-books",
+   "paper": "#EEF5F6",
+   "ink": "#26313f"
+  },
+  "card/graduation-books-es": {
+   "type": "card",
+   "title": "¡Felicidades por tu graduación!",
+   "theme": "family",
+   "lang": "es",
+   "base": "graduation-books",
+   "paper": "#EEF5F6",
+   "ink": "#26313f"
+  },
+  "card/graduation-books-fr": {
+   "type": "card",
+   "title": "Félicitations pour ton diplôme !",
+   "theme": "family",
+   "lang": "fr",
+   "base": "graduation-books",
+   "paper": "#EEF5F6",
+   "ink": "#26313f"
+  },
+  "card/graduation-books-fil": {
+   "type": "card",
+   "title": "Maligayang pagtatapos!",
+   "theme": "family",
+   "lang": "fil",
+   "base": "graduation-books",
+   "paper": "#EEF5F6",
+   "ink": "#26313f"
+  },
+  "card/graduation-books-vi": {
+   "type": "card",
+   "title": "Chúc mừng tốt nghiệp!",
+   "theme": "family",
+   "lang": "vi",
+   "base": "graduation-books",
+   "paper": "#EEF5F6",
+   "ink": "#26313f"
+  },
+  "card/graduation-books-zh": {
+   "type": "card",
+   "title": "毕业快乐！",
+   "theme": "family",
+   "lang": "zh",
+   "base": "graduation-books",
+   "paper": "#EEF5F6",
+   "ink": "#26313f"
+  },
+  "card/graduation-books-ko": {
+   "type": "card",
+   "title": "졸업을 축하해요!",
+   "theme": "family",
+   "lang": "ko",
+   "base": "graduation-books",
+   "paper": "#EEF5F6",
+   "ink": "#26313f"
+  },
+  "card/graduation-books-ru": {
+   "type": "card",
+   "title": "С выпуском!",
+   "theme": "family",
+   "lang": "ru",
+   "base": "graduation-books",
+   "paper": "#EEF5F6",
+   "ink": "#26313f"
+  },
+  "card/graduation-books-ar": {
+   "type": "card",
+   "title": "مبارك التخرّج!",
+   "theme": "family",
+   "lang": "ar",
+   "base": "graduation-books",
+   "paper": "#EEF5F6",
+   "ink": "#26313f"
+  },
+  "card/dad-kraft": {
+   "type": "card",
+   "title": "Thank you, Dad",
+   "theme": "family",
+   "lang": "en",
+   "base": "dad-kraft",
+   "paper": "#F6EDE0",
+   "ink": "#2b2a22"
+  },
+  "card/dad-kraft-pt": {
+   "type": "card",
+   "title": "Obrigado, pai",
+   "theme": "family",
+   "lang": "pt",
+   "base": "dad-kraft",
+   "paper": "#F6EDE0",
+   "ink": "#2b2a22"
+  },
+  "card/dad-kraft-es": {
+   "type": "card",
+   "title": "Gracias, papá",
+   "theme": "family",
+   "lang": "es",
+   "base": "dad-kraft",
+   "paper": "#F6EDE0",
+   "ink": "#2b2a22"
+  },
+  "card/dad-kraft-fr": {
+   "type": "card",
+   "title": "Merci, papa",
+   "theme": "family",
+   "lang": "fr",
+   "base": "dad-kraft",
+   "paper": "#F6EDE0",
+   "ink": "#2b2a22"
+  },
+  "card/dad-kraft-fil": {
+   "type": "card",
+   "title": "Salamat, Tatay",
+   "theme": "family",
+   "lang": "fil",
+   "base": "dad-kraft",
+   "paper": "#F6EDE0",
+   "ink": "#2b2a22"
+  },
+  "card/dad-kraft-vi": {
+   "type": "card",
+   "title": "Cảm ơn ba",
+   "theme": "family",
+   "lang": "vi",
+   "base": "dad-kraft",
+   "paper": "#F6EDE0",
+   "ink": "#2b2a22"
+  },
+  "card/dad-kraft-zh": {
+   "type": "card",
+   "title": "谢谢你，爸爸",
+   "theme": "family",
+   "lang": "zh",
+   "base": "dad-kraft",
+   "paper": "#F6EDE0",
+   "ink": "#2b2a22"
+  },
+  "card/dad-kraft-ko": {
+   "type": "card",
+   "title": "아빠, 고마워요",
+   "theme": "family",
+   "lang": "ko",
+   "base": "dad-kraft",
+   "paper": "#F6EDE0",
+   "ink": "#2b2a22"
+  },
+  "card/dad-kraft-ru": {
+   "type": "card",
+   "title": "Спасибо, папа",
+   "theme": "family",
+   "lang": "ru",
+   "base": "dad-kraft",
+   "paper": "#F6EDE0",
+   "ink": "#2b2a22"
+  },
+  "card/dad-kraft-ar": {
+   "type": "card",
+   "title": "شكرًا يا أبي",
+   "theme": "family",
+   "lang": "ar",
+   "base": "dad-kraft",
+   "paper": "#F6EDE0",
+   "ink": "#2b2a22"
+  },
+  "card/christmas-wreath": {
+   "type": "card",
+   "title": "Merry Christmas",
+   "theme": "season",
+   "lang": "en",
+   "base": "christmas-wreath",
+   "paper": "#FBEFEB",
+   "ink": "#A8322D"
+  },
+  "card/christmas-wreath-pt": {
+   "type": "card",
+   "title": "Feliz Natal",
+   "theme": "season",
+   "lang": "pt",
+   "base": "christmas-wreath",
+   "paper": "#FBEFEB",
+   "ink": "#A8322D"
+  },
+  "card/christmas-wreath-es": {
+   "type": "card",
+   "title": "Feliz Navidad",
+   "theme": "season",
+   "lang": "es",
+   "base": "christmas-wreath",
+   "paper": "#FBEFEB",
+   "ink": "#A8322D"
+  },
+  "card/christmas-wreath-fr": {
+   "type": "card",
+   "title": "Joyeux Noël",
+   "theme": "season",
+   "lang": "fr",
+   "base": "christmas-wreath",
+   "paper": "#FBEFEB",
+   "ink": "#A8322D"
+  },
+  "card/christmas-wreath-fil": {
+   "type": "card",
+   "title": "Maligayang Pasko",
+   "theme": "season",
+   "lang": "fil",
+   "base": "christmas-wreath",
+   "paper": "#FBEFEB",
+   "ink": "#A8322D"
+  },
+  "card/christmas-wreath-vi": {
+   "type": "card",
+   "title": "Giáng sinh an lành",
+   "theme": "season",
+   "lang": "vi",
+   "base": "christmas-wreath",
+   "paper": "#FBEFEB",
+   "ink": "#A8322D"
+  },
+  "card/christmas-wreath-zh": {
+   "type": "card",
+   "title": "圣诞快乐",
+   "theme": "season",
+   "lang": "zh",
+   "base": "christmas-wreath",
+   "paper": "#FBEFEB",
+   "ink": "#A8322D"
+  },
+  "card/christmas-wreath-ko": {
+   "type": "card",
+   "title": "메리 크리스마스",
+   "theme": "season",
+   "lang": "ko",
+   "base": "christmas-wreath",
+   "paper": "#FBEFEB",
+   "ink": "#A8322D"
+  },
+  "card/christmas-wreath-ru": {
+   "type": "card",
+   "title": "С Рождеством",
+   "theme": "season",
+   "lang": "ru",
+   "base": "christmas-wreath",
+   "paper": "#FBEFEB",
+   "ink": "#A8322D"
+  },
+  "card/christmas-wreath-ar": {
+   "type": "card",
+   "title": "عيد ميلاد مجيد",
+   "theme": "season",
+   "lang": "ar",
+   "base": "christmas-wreath",
+   "paper": "#FBEFEB",
+   "ink": "#A8322D"
+  },
+  "card/baby-stars": {
+   "type": "card",
+   "title": "Welcome, little one",
+   "theme": "family",
+   "lang": "en",
+   "base": "baby-stars",
+   "paper": "#F1F6F8",
+   "ink": "#3d5a69"
+  },
+  "card/baby-stars-pt": {
+   "type": "card",
+   "title": "Bem-vindo, pequenino",
+   "theme": "family",
+   "lang": "pt",
+   "base": "baby-stars",
+   "paper": "#F1F6F8",
+   "ink": "#3d5a69"
+  },
+  "card/baby-stars-es": {
+   "type": "card",
+   "title": "Bienvenido, pequeñito",
+   "theme": "family",
+   "lang": "es",
+   "base": "baby-stars",
+   "paper": "#F1F6F8",
+   "ink": "#3d5a69"
+  },
+  "card/baby-stars-fr": {
+   "type": "card",
+   "title": "Bienvenue, petit trésor",
+   "theme": "family",
+   "lang": "fr",
+   "base": "baby-stars",
+   "paper": "#F1F6F8",
+   "ink": "#3d5a69"
+  },
+  "card/baby-stars-fil": {
+   "type": "card",
+   "title": "Maligayang pagdating, munti",
+   "theme": "family",
+   "lang": "fil",
+   "base": "baby-stars",
+   "paper": "#F1F6F8",
+   "ink": "#3d5a69"
+  },
+  "card/baby-stars-vi": {
+   "type": "card",
+   "title": "Chào bé yêu",
+   "theme": "family",
+   "lang": "vi",
+   "base": "baby-stars",
+   "paper": "#F1F6F8",
+   "ink": "#3d5a69"
+  },
+  "card/baby-stars-zh": {
+   "type": "card",
+   "title": "欢迎你，小宝贝",
+   "theme": "family",
+   "lang": "zh",
+   "base": "baby-stars",
+   "paper": "#F1F6F8",
+   "ink": "#3d5a69"
+  },
+  "card/baby-stars-ko": {
+   "type": "card",
+   "title": "반가워, 아가야",
+   "theme": "family",
+   "lang": "ko",
+   "base": "baby-stars",
+   "paper": "#F1F6F8",
+   "ink": "#3d5a69"
+  },
+  "card/baby-stars-ru": {
+   "type": "card",
+   "title": "С рождением, малыш",
+   "theme": "family",
+   "lang": "ru",
+   "base": "baby-stars",
+   "paper": "#F1F6F8",
+   "ink": "#3d5a69"
+  },
+  "card/baby-stars-ar": {
+   "type": "card",
+   "title": "أهلًا أيها الصغير",
+   "theme": "family",
+   "lang": "ar",
+   "base": "baby-stars",
+   "paper": "#F1F6F8",
+   "ink": "#3d5a69"
+  },
+  "card/sympathy-lilies": {
+   "type": "card",
+   "title": "With love and sympathy",
+   "theme": "kind",
+   "lang": "en",
+   "base": "sympathy-lilies",
+   "paper": "#F0F3F1",
+   "ink": "#2c4460"
+  },
+  "card/sympathy-lilies-pt": {
+   "type": "card",
+   "title": "Com carinho e pesar",
+   "theme": "kind",
+   "lang": "pt",
+   "base": "sympathy-lilies",
+   "paper": "#F0F3F1",
+   "ink": "#2c4460"
+  },
+  "card/sympathy-lilies-es": {
+   "type": "card",
+   "title": "Con cariño y consuelo",
+   "theme": "kind",
+   "lang": "es",
+   "base": "sympathy-lilies",
+   "paper": "#F0F3F1",
+   "ink": "#2c4460"
+  },
+  "card/sympathy-lilies-fr": {
+   "type": "card",
+   "title": "Avec toute notre affection",
+   "theme": "kind",
+   "lang": "fr",
+   "base": "sympathy-lilies",
+   "paper": "#F0F3F1",
+   "ink": "#2c4460"
+  },
+  "card/sympathy-lilies-fil": {
+   "type": "card",
+   "title": "Taos-pusong pakikiramay",
+   "theme": "kind",
+   "lang": "fil",
+   "base": "sympathy-lilies",
+   "paper": "#F0F3F1",
+   "ink": "#2c4460"
+  },
+  "card/sympathy-lilies-vi": {
+   "type": "card",
+   "title": "Xin chia buồn cùng bạn",
+   "theme": "kind",
+   "lang": "vi",
+   "base": "sympathy-lilies",
+   "paper": "#F0F3F1",
+   "ink": "#2c4460"
+  },
+  "card/sympathy-lilies-zh": {
+   "type": "card",
+   "title": "深切慰问",
+   "theme": "kind",
+   "lang": "zh",
+   "base": "sympathy-lilies",
+   "paper": "#F0F3F1",
+   "ink": "#2c4460"
+  },
+  "card/sympathy-lilies-ko": {
+   "type": "card",
+   "title": "깊은 위로를 전합니다",
+   "theme": "kind",
+   "lang": "ko",
+   "base": "sympathy-lilies",
+   "paper": "#F0F3F1",
+   "ink": "#2c4460"
+  },
+  "card/sympathy-lilies-ru": {
+   "type": "card",
+   "title": "С любовью и сочувствием",
+   "theme": "kind",
+   "lang": "ru",
+   "base": "sympathy-lilies",
+   "paper": "#F0F3F1",
+   "ink": "#2c4460"
+  },
+  "card/sympathy-lilies-ar": {
+   "type": "card",
+   "title": "مع المحبة والمواساة",
+   "theme": "kind",
+   "lang": "ar",
+   "base": "sympathy-lilies",
+   "paper": "#F0F3F1",
+   "ink": "#2c4460"
+  },
+  "card/new-home-olive": {
+   "type": "card",
+   "title": "Home, sweet new home",
+   "theme": "family",
+   "lang": "en",
+   "base": "new-home-olive",
+   "paper": "#FBF6EA",
+   "ink": "#4b4a2c"
+  },
+  "card/new-home-olive-pt": {
+   "type": "card",
+   "title": "Lar, novo e doce lar",
+   "theme": "family",
+   "lang": "pt",
+   "base": "new-home-olive",
+   "paper": "#FBF6EA",
+   "ink": "#4b4a2c"
+  },
+  "card/new-home-olive-es": {
+   "type": "card",
+   "title": "Hogar, nuevo y dulce hogar",
+   "theme": "family",
+   "lang": "es",
+   "base": "new-home-olive",
+   "paper": "#FBF6EA",
+   "ink": "#4b4a2c"
+  },
+  "card/new-home-olive-fr": {
+   "type": "card",
+   "title": "Un nouveau chez-toi",
+   "theme": "family",
+   "lang": "fr",
+   "base": "new-home-olive",
+   "paper": "#FBF6EA",
+   "ink": "#4b4a2c"
+  },
+  "card/new-home-olive-fil": {
+   "type": "card",
+   "title": "Bagong tahanan, bagong saya",
+   "theme": "family",
+   "lang": "fil",
+   "base": "new-home-olive",
+   "paper": "#FBF6EA",
+   "ink": "#4b4a2c"
+  },
+  "card/new-home-olive-vi": {
+   "type": "card",
+   "title": "Mừng nhà mới",
+   "theme": "family",
+   "lang": "vi",
+   "base": "new-home-olive",
+   "paper": "#FBF6EA",
+   "ink": "#4b4a2c"
+  },
+  "card/new-home-olive-zh": {
+   "type": "card",
+   "title": "乔迁之喜",
+   "theme": "family",
+   "lang": "zh",
+   "base": "new-home-olive",
+   "paper": "#FBF6EA",
+   "ink": "#4b4a2c"
+  },
+  "card/new-home-olive-ko": {
+   "type": "card",
+   "title": "새 보금자리를 축하해요",
+   "theme": "family",
+   "lang": "ko",
+   "base": "new-home-olive",
+   "paper": "#FBF6EA",
+   "ink": "#4b4a2c"
+  },
+  "card/new-home-olive-ru": {
+   "type": "card",
+   "title": "С новосельем",
+   "theme": "family",
+   "lang": "ru",
+   "base": "new-home-olive",
+   "paper": "#FBF6EA",
+   "ink": "#4b4a2c"
+  },
+  "card/new-home-olive-ar": {
+   "type": "card",
+   "title": "بيت جديد مبارك",
+   "theme": "family",
+   "lang": "ar",
+   "base": "new-home-olive",
+   "paper": "#FBF6EA",
+   "ink": "#4b4a2c"
+  },
+  "card/easter-nest": {
+   "type": "card",
+   "title": "Happy Easter",
+   "theme": "season",
+   "lang": "en",
+   "base": "easter-nest",
+   "paper": "#FBF6DA",
+   "ink": "#3d5232"
+  },
+  "card/easter-nest-pt": {
+   "type": "card",
+   "title": "Feliz Páscoa",
+   "theme": "season",
+   "lang": "pt",
+   "base": "easter-nest",
+   "paper": "#FBF6DA",
+   "ink": "#3d5232"
+  },
+  "card/easter-nest-es": {
+   "type": "card",
+   "title": "Felices Pascuas",
+   "theme": "season",
+   "lang": "es",
+   "base": "easter-nest",
+   "paper": "#FBF6DA",
+   "ink": "#3d5232"
+  },
+  "card/easter-nest-fr": {
+   "type": "card",
+   "title": "Joyeuses Pâques",
+   "theme": "season",
+   "lang": "fr",
+   "base": "easter-nest",
+   "paper": "#FBF6DA",
+   "ink": "#3d5232"
+  },
+  "card/easter-nest-fil": {
+   "type": "card",
+   "title": "Maligayang Pasko ng Pagkabuhay",
+   "theme": "season",
+   "lang": "fil",
+   "base": "easter-nest",
+   "paper": "#FBF6DA",
+   "ink": "#3d5232"
+  },
+  "card/easter-nest-vi": {
+   "type": "card",
+   "title": "Phục sinh vui vẻ",
+   "theme": "season",
+   "lang": "vi",
+   "base": "easter-nest",
+   "paper": "#FBF6DA",
+   "ink": "#3d5232"
+  },
+  "card/easter-nest-zh": {
+   "type": "card",
+   "title": "复活节快乐",
+   "theme": "season",
+   "lang": "zh",
+   "base": "easter-nest",
+   "paper": "#FBF6DA",
+   "ink": "#3d5232"
+  },
+  "card/easter-nest-ko": {
+   "type": "card",
+   "title": "부활절을 축하해요",
+   "theme": "season",
+   "lang": "ko",
+   "base": "easter-nest",
+   "paper": "#FBF6DA",
+   "ink": "#3d5232"
+  },
+  "card/easter-nest-ru": {
+   "type": "card",
+   "title": "Счастливой Пасхи",
+   "theme": "season",
+   "lang": "ru",
+   "base": "easter-nest",
+   "paper": "#FBF6DA",
+   "ink": "#3d5232"
+  },
+  "card/easter-nest-ar": {
+   "type": "card",
+   "title": "فصح سعيد",
+   "theme": "season",
+   "lang": "ar",
+   "base": "easter-nest",
+   "paper": "#FBF6DA",
+   "ink": "#3d5232"
+  },
+  "card/christmas-window": {
+   "type": "card",
+   "title": "Merry Christmas",
+   "theme": "season",
+   "lang": "en",
+   "base": "christmas-window",
+   "paper": "#EDF3F4",
+   "ink": "#24465a"
+  },
+  "card/christmas-window-pt": {
+   "type": "card",
+   "title": "Feliz Natal",
+   "theme": "season",
+   "lang": "pt",
+   "base": "christmas-window",
+   "paper": "#EDF3F4",
+   "ink": "#24465a"
+  },
+  "card/christmas-window-es": {
+   "type": "card",
+   "title": "Feliz Navidad",
+   "theme": "season",
+   "lang": "es",
+   "base": "christmas-window",
+   "paper": "#EDF3F4",
+   "ink": "#24465a"
+  },
+  "card/christmas-window-fr": {
+   "type": "card",
+   "title": "Joyeux Noël",
+   "theme": "season",
+   "lang": "fr",
+   "base": "christmas-window",
+   "paper": "#EDF3F4",
+   "ink": "#24465a"
+  },
+  "card/christmas-window-fil": {
+   "type": "card",
+   "title": "Maligayang Pasko",
+   "theme": "season",
+   "lang": "fil",
+   "base": "christmas-window",
+   "paper": "#EDF3F4",
+   "ink": "#24465a"
+  },
+  "card/christmas-window-vi": {
+   "type": "card",
+   "title": "Giáng sinh an lành",
+   "theme": "season",
+   "lang": "vi",
+   "base": "christmas-window",
+   "paper": "#EDF3F4",
+   "ink": "#24465a"
+  },
+  "card/christmas-window-zh": {
+   "type": "card",
+   "title": "圣诞快乐",
+   "theme": "season",
+   "lang": "zh",
+   "base": "christmas-window",
+   "paper": "#EDF3F4",
+   "ink": "#24465a"
+  },
+  "card/christmas-window-ko": {
+   "type": "card",
+   "title": "메리 크리스마스",
+   "theme": "season",
+   "lang": "ko",
+   "base": "christmas-window",
+   "paper": "#EDF3F4",
+   "ink": "#24465a"
+  },
+  "card/christmas-window-ru": {
+   "type": "card",
+   "title": "С Рождеством",
+   "theme": "season",
+   "lang": "ru",
+   "base": "christmas-window",
+   "paper": "#EDF3F4",
+   "ink": "#24465a"
+  },
+  "card/christmas-window-ar": {
+   "type": "card",
+   "title": "عيد ميلاد مجيد",
+   "theme": "season",
+   "lang": "ar",
+   "base": "christmas-window",
+   "paper": "#EDF3F4",
+   "ink": "#24465a"
+  },
+  "card/thanksgiving-pears": {
+   "type": "card",
+   "title": "Happy Thanksgiving",
+   "theme": "season",
+   "lang": "en",
+   "base": "thanksgiving-pears",
+   "paper": "#FAF1DC",
+   "ink": "#4a3a22"
+  },
+  "card/thanksgiving-pears-pt": {
+   "type": "card",
+   "title": "Feliz Ação de Graças",
+   "theme": "season",
+   "lang": "pt",
+   "base": "thanksgiving-pears",
+   "paper": "#FAF1DC",
+   "ink": "#4a3a22"
+  },
+  "card/thanksgiving-pears-es": {
+   "type": "card",
+   "title": "Feliz Acción de Gracias",
+   "theme": "season",
+   "lang": "es",
+   "base": "thanksgiving-pears",
+   "paper": "#FAF1DC",
+   "ink": "#4a3a22"
+  },
+  "card/thanksgiving-pears-fr": {
+   "type": "card",
+   "title": "Joyeux Thanksgiving",
+   "theme": "season",
+   "lang": "fr",
+   "base": "thanksgiving-pears",
+   "paper": "#FAF1DC",
+   "ink": "#4a3a22"
+  },
+  "card/thanksgiving-pears-fil": {
+   "type": "card",
+   "title": "Maligayang Thanksgiving",
+   "theme": "season",
+   "lang": "fil",
+   "base": "thanksgiving-pears",
+   "paper": "#FAF1DC",
+   "ink": "#4a3a22"
+  },
+  "card/thanksgiving-pears-vi": {
+   "type": "card",
+   "title": "Mừng Lễ Tạ ơn",
+   "theme": "season",
+   "lang": "vi",
+   "base": "thanksgiving-pears",
+   "paper": "#FAF1DC",
+   "ink": "#4a3a22"
+  },
+  "card/thanksgiving-pears-zh": {
+   "type": "card",
+   "title": "感恩节快乐",
+   "theme": "season",
+   "lang": "zh",
+   "base": "thanksgiving-pears",
+   "paper": "#FAF1DC",
+   "ink": "#4a3a22"
+  },
+  "card/thanksgiving-pears-ko": {
+   "type": "card",
+   "title": "추수감사절을 축하해요",
+   "theme": "season",
+   "lang": "ko",
+   "base": "thanksgiving-pears",
+   "paper": "#FAF1DC",
+   "ink": "#4a3a22"
+  },
+  "card/thanksgiving-pears-ru": {
+   "type": "card",
+   "title": "С Днём благодарения",
+   "theme": "season",
+   "lang": "ru",
+   "base": "thanksgiving-pears",
+   "paper": "#FAF1DC",
+   "ink": "#4a3a22"
+  },
+  "card/thanksgiving-pears-ar": {
+   "type": "card",
+   "title": "عيد شكر سعيد",
+   "theme": "season",
+   "lang": "ar",
+   "base": "thanksgiving-pears",
+   "paper": "#FAF1DC",
+   "ink": "#4a3a22"
+  },
+  "card/halloween-porch": {
+   "type": "card",
+   "title": "Happy Halloween",
+   "theme": "season",
+   "lang": "en",
+   "base": "halloween-porch",
+   "paper": "#FBEBDB",
+   "ink": "#5a2f18"
+  },
+  "card/halloween-porch-pt": {
+   "type": "card",
+   "title": "Feliz Halloween",
+   "theme": "season",
+   "lang": "pt",
+   "base": "halloween-porch",
+   "paper": "#FBEBDB",
+   "ink": "#5a2f18"
+  },
+  "card/halloween-porch-es": {
+   "type": "card",
+   "title": "Feliz Halloween",
+   "theme": "season",
+   "lang": "es",
+   "base": "halloween-porch",
+   "paper": "#FBEBDB",
+   "ink": "#5a2f18"
+  },
+  "card/halloween-porch-fr": {
+   "type": "card",
+   "title": "Joyeux Halloween",
+   "theme": "season",
+   "lang": "fr",
+   "base": "halloween-porch",
+   "paper": "#FBEBDB",
+   "ink": "#5a2f18"
+  },
+  "card/halloween-porch-fil": {
+   "type": "card",
+   "title": "Maligayang Halloween",
+   "theme": "season",
+   "lang": "fil",
+   "base": "halloween-porch",
+   "paper": "#FBEBDB",
+   "ink": "#5a2f18"
+  },
+  "card/halloween-porch-vi": {
+   "type": "card",
+   "title": "Halloween vui vẻ",
+   "theme": "season",
+   "lang": "vi",
+   "base": "halloween-porch",
+   "paper": "#FBEBDB",
+   "ink": "#5a2f18"
+  },
+  "card/halloween-porch-zh": {
+   "type": "card",
+   "title": "万圣节快乐",
+   "theme": "season",
+   "lang": "zh",
+   "base": "halloween-porch",
+   "paper": "#FBEBDB",
+   "ink": "#5a2f18"
+  },
+  "card/halloween-porch-ko": {
+   "type": "card",
+   "title": "해피 핼러윈",
+   "theme": "season",
+   "lang": "ko",
+   "base": "halloween-porch",
+   "paper": "#FBEBDB",
+   "ink": "#5a2f18"
+  },
+  "card/halloween-porch-ru": {
+   "type": "card",
+   "title": "Счастливого Хэллоуина",
+   "theme": "season",
+   "lang": "ru",
+   "base": "halloween-porch",
+   "paper": "#FBEBDB",
+   "ink": "#5a2f18"
+  },
+  "card/halloween-porch-ar": {
+   "type": "card",
+   "title": "هالوين سعيد",
+   "theme": "season",
+   "lang": "ar",
+   "base": "halloween-porch",
+   "paper": "#FBEBDB",
+   "ink": "#5a2f18"
+  },
+  "card/communion-chalice": {
+   "type": "card",
+   "title": "On your First Communion",
+   "theme": "faith",
+   "lang": "en",
+   "base": "communion-chalice",
+   "paper": "#FEFBF6",
+   "ink": "#6b4a3a"
+  },
+  "card/communion-chalice-pt": {
+   "type": "card",
+   "title": "Na sua Primeira Comunhão",
+   "theme": "faith",
+   "lang": "pt",
+   "base": "communion-chalice",
+   "paper": "#FEFBF6",
+   "ink": "#6b4a3a"
+  },
+  "card/communion-chalice-es": {
+   "type": "card",
+   "title": "En tu Primera Comunión",
+   "theme": "faith",
+   "lang": "es",
+   "base": "communion-chalice",
+   "paper": "#FEFBF6",
+   "ink": "#6b4a3a"
+  },
+  "card/communion-chalice-fr": {
+   "type": "card",
+   "title": "Pour ta première communion",
+   "theme": "faith",
+   "lang": "fr",
+   "base": "communion-chalice",
+   "paper": "#FEFBF6",
+   "ink": "#6b4a3a"
+  },
+  "card/communion-chalice-fil": {
+   "type": "card",
+   "title": "Sa iyong Unang Komunyon",
+   "theme": "faith",
+   "lang": "fil",
+   "base": "communion-chalice",
+   "paper": "#FEFBF6",
+   "ink": "#6b4a3a"
+  },
+  "card/communion-chalice-vi": {
+   "type": "card",
+   "title": "Mừng Rước lễ lần đầu",
+   "theme": "faith",
+   "lang": "vi",
+   "base": "communion-chalice",
+   "paper": "#FEFBF6",
+   "ink": "#6b4a3a"
+  },
+  "card/communion-chalice-zh": {
+   "type": "card",
+   "title": "初领圣体之喜",
+   "theme": "faith",
+   "lang": "zh",
+   "base": "communion-chalice",
+   "paper": "#FEFBF6",
+   "ink": "#6b4a3a"
+  },
+  "card/communion-chalice-ko": {
+   "type": "card",
+   "title": "첫영성체를 축하합니다",
+   "theme": "faith",
+   "lang": "ko",
+   "base": "communion-chalice",
+   "paper": "#FEFBF6",
+   "ink": "#6b4a3a"
+  },
+  "card/communion-chalice-ru": {
+   "type": "card",
+   "title": "С Первым Причастием",
+   "theme": "faith",
+   "lang": "ru",
+   "base": "communion-chalice",
+   "paper": "#FEFBF6",
+   "ink": "#6b4a3a"
+  },
+  "card/communion-chalice-ar": {
+   "type": "card",
+   "title": "في يوم مناولتك الأولى",
+   "theme": "faith",
+   "lang": "ar",
+   "base": "communion-chalice",
+   "paper": "#FEFBF6",
+   "ink": "#6b4a3a"
+  },
+  "card/baptism-shell": {
+   "type": "card",
+   "title": "On your Baptism",
+   "theme": "faith",
+   "lang": "en",
+   "base": "baptism-shell",
+   "paper": "#FEF9F1",
+   "ink": "#6b5638"
+  },
+  "card/baptism-shell-pt": {
+   "type": "card",
+   "title": "No seu batizado",
+   "theme": "faith",
+   "lang": "pt",
+   "base": "baptism-shell",
+   "paper": "#FEF9F1",
+   "ink": "#6b5638"
+  },
+  "card/baptism-shell-es": {
+   "type": "card",
+   "title": "En tu bautizo",
+   "theme": "faith",
+   "lang": "es",
+   "base": "baptism-shell",
+   "paper": "#FEF9F1",
+   "ink": "#6b5638"
+  },
+  "card/baptism-shell-fr": {
+   "type": "card",
+   "title": "Pour ton baptême",
+   "theme": "faith",
+   "lang": "fr",
+   "base": "baptism-shell",
+   "paper": "#FEF9F1",
+   "ink": "#6b5638"
+  },
+  "card/baptism-shell-fil": {
+   "type": "card",
+   "title": "Sa iyong binyag",
+   "theme": "faith",
+   "lang": "fil",
+   "base": "baptism-shell",
+   "paper": "#FEF9F1",
+   "ink": "#6b5638"
+  },
+  "card/baptism-shell-vi": {
+   "type": "card",
+   "title": "Mừng ngày rửa tội",
+   "theme": "faith",
+   "lang": "vi",
+   "base": "baptism-shell",
+   "paper": "#FEF9F1",
+   "ink": "#6b5638"
+  },
+  "card/baptism-shell-zh": {
+   "type": "card",
+   "title": "受洗之喜",
+   "theme": "faith",
+   "lang": "zh",
+   "base": "baptism-shell",
+   "paper": "#FEF9F1",
+   "ink": "#6b5638"
+  },
+  "card/baptism-shell-ko": {
+   "type": "card",
+   "title": "세례를 축하합니다",
+   "theme": "faith",
+   "lang": "ko",
+   "base": "baptism-shell",
+   "paper": "#FEF9F1",
+   "ink": "#6b5638"
+  },
+  "card/baptism-shell-ru": {
+   "type": "card",
+   "title": "С крещением",
+   "theme": "faith",
+   "lang": "ru",
+   "base": "baptism-shell",
+   "paper": "#FEF9F1",
+   "ink": "#6b5638"
+  },
+  "card/baptism-shell-ar": {
+   "type": "card",
+   "title": "في يوم معموديتك",
+   "theme": "faith",
+   "lang": "ar",
+   "base": "baptism-shell",
+   "paper": "#FEF9F1",
+   "ink": "#6b5638"
+  },
+  "card/confirmation-dove": {
+   "type": "card",
+   "title": "On your Confirmation",
+   "theme": "faith",
+   "lang": "en",
+   "base": "confirmation-dove",
+   "paper": "#FDFAF8",
+   "ink": "#6b4a3a"
+  },
+  "card/confirmation-dove-pt": {
+   "type": "card",
+   "title": "Na sua Crisma",
+   "theme": "faith",
+   "lang": "pt",
+   "base": "confirmation-dove",
+   "paper": "#FDFAF8",
+   "ink": "#6b4a3a"
+  },
+  "card/confirmation-dove-es": {
+   "type": "card",
+   "title": "En tu Confirmación",
+   "theme": "faith",
+   "lang": "es",
+   "base": "confirmation-dove",
+   "paper": "#FDFAF8",
+   "ink": "#6b4a3a"
+  },
+  "card/confirmation-dove-fr": {
+   "type": "card",
+   "title": "Pour ta confirmation",
+   "theme": "faith",
+   "lang": "fr",
+   "base": "confirmation-dove",
+   "paper": "#FDFAF8",
+   "ink": "#6b4a3a"
+  },
+  "card/confirmation-dove-fil": {
+   "type": "card",
+   "title": "Sa iyong Kumpil",
+   "theme": "faith",
+   "lang": "fil",
+   "base": "confirmation-dove",
+   "paper": "#FDFAF8",
+   "ink": "#6b4a3a"
+  },
+  "card/confirmation-dove-vi": {
+   "type": "card",
+   "title": "Mừng ngày Thêm sức",
+   "theme": "faith",
+   "lang": "vi",
+   "base": "confirmation-dove",
+   "paper": "#FDFAF8",
+   "ink": "#6b4a3a"
+  },
+  "card/confirmation-dove-zh": {
+   "type": "card",
+   "title": "坚振之喜",
+   "theme": "faith",
+   "lang": "zh",
+   "base": "confirmation-dove",
+   "paper": "#FDFAF8",
+   "ink": "#6b4a3a"
+  },
+  "card/confirmation-dove-ko": {
+   "type": "card",
+   "title": "견진성사를 축하합니다",
+   "theme": "faith",
+   "lang": "ko",
+   "base": "confirmation-dove",
+   "paper": "#FDFAF8",
+   "ink": "#6b4a3a"
+  },
+  "card/confirmation-dove-ru": {
+   "type": "card",
+   "title": "С Миропомазанием",
+   "theme": "faith",
+   "lang": "ru",
+   "base": "confirmation-dove",
+   "paper": "#FDFAF8",
+   "ink": "#6b4a3a"
+  },
+  "card/confirmation-dove-ar": {
+   "type": "card",
+   "title": "في يوم تثبيتك",
+   "theme": "faith",
+   "lang": "ar",
+   "base": "confirmation-dove",
+   "paper": "#FDFAF8",
+   "ink": "#6b4a3a"
+  },
+  "card/risen-lilies": {
+   "type": "card",
+   "title": "He is risen",
+   "theme": "faith",
+   "lang": "en",
+   "base": "risen-lilies",
+   "paper": "#FEF7E7",
+   "ink": "#1f4474"
+  },
+  "card/risen-lilies-pt": {
+   "type": "card",
+   "title": "Ele ressuscitou",
+   "theme": "faith",
+   "lang": "pt",
+   "base": "risen-lilies",
+   "paper": "#FEF7E7",
+   "ink": "#1f4474"
+  },
+  "card/risen-lilies-es": {
+   "type": "card",
+   "title": "Ha resucitado",
+   "theme": "faith",
+   "lang": "es",
+   "base": "risen-lilies",
+   "paper": "#FEF7E7",
+   "ink": "#1f4474"
+  },
+  "card/risen-lilies-fr": {
+   "type": "card",
+   "title": "Il est ressuscité",
+   "theme": "faith",
+   "lang": "fr",
+   "base": "risen-lilies",
+   "paper": "#FEF7E7",
+   "ink": "#1f4474"
+  },
+  "card/risen-lilies-fil": {
+   "type": "card",
+   "title": "Siya ay nabuhay",
+   "theme": "faith",
+   "lang": "fil",
+   "base": "risen-lilies",
+   "paper": "#FEF7E7",
+   "ink": "#1f4474"
+  },
+  "card/risen-lilies-vi": {
+   "type": "card",
+   "title": "Người đã sống lại",
+   "theme": "faith",
+   "lang": "vi",
+   "base": "risen-lilies",
+   "paper": "#FEF7E7",
+   "ink": "#1f4474"
+  },
+  "card/risen-lilies-zh": {
+   "type": "card",
+   "title": "他已复活",
+   "theme": "faith",
+   "lang": "zh",
+   "base": "risen-lilies",
+   "paper": "#FEF7E7",
+   "ink": "#1f4474"
+  },
+  "card/risen-lilies-ko": {
+   "type": "card",
+   "title": "그가 부활하셨네",
+   "theme": "faith",
+   "lang": "ko",
+   "base": "risen-lilies",
+   "paper": "#FEF7E7",
+   "ink": "#1f4474"
+  },
+  "card/risen-lilies-ru": {
+   "type": "card",
+   "title": "Христос воскрес",
+   "theme": "faith",
+   "lang": "ru",
+   "base": "risen-lilies",
+   "paper": "#FEF7E7",
+   "ink": "#1f4474"
+  },
+  "card/risen-lilies-ar": {
+   "type": "card",
+   "title": "المسيح قام",
+   "theme": "faith",
+   "lang": "ar",
+   "base": "risen-lilies",
+   "paper": "#FEF7E7",
+   "ink": "#1f4474"
+  },
+  "card/feast-candle": {
+   "type": "card",
+   "title": "Happy Feast Day",
+   "theme": "faith",
+   "lang": "en",
+   "base": "feast-candle",
+   "paper": "#FDF9F8",
+   "ink": "#5f3b34"
+  },
+  "card/feast-candle-pt": {
+   "type": "card",
+   "title": "Feliz dia do seu santo",
+   "theme": "faith",
+   "lang": "pt",
+   "base": "feast-candle",
+   "paper": "#FDF9F8",
+   "ink": "#5f3b34"
+  },
+  "card/feast-candle-es": {
+   "type": "card",
+   "title": "Feliz día de tu santo",
+   "theme": "faith",
+   "lang": "es",
+   "base": "feast-candle",
+   "paper": "#FDF9F8",
+   "ink": "#5f3b34"
+  },
+  "card/feast-candle-fr": {
+   "type": "card",
+   "title": "Bonne fête",
+   "theme": "faith",
+   "lang": "fr",
+   "base": "feast-candle",
+   "paper": "#FDF9F8",
+   "ink": "#5f3b34"
+  },
+  "card/feast-candle-fil": {
+   "type": "card",
+   "title": "Maligayang kapistahan",
+   "theme": "faith",
+   "lang": "fil",
+   "base": "feast-candle",
+   "paper": "#FDF9F8",
+   "ink": "#5f3b34"
+  },
+  "card/feast-candle-vi": {
+   "type": "card",
+   "title": "Mừng lễ bổn mạng",
+   "theme": "faith",
+   "lang": "vi",
+   "base": "feast-candle",
+   "paper": "#FDF9F8",
+   "ink": "#5f3b34"
+  },
+  "card/feast-candle-zh": {
+   "type": "card",
+   "title": "主保瞻礼快乐",
+   "theme": "faith",
+   "lang": "zh",
+   "base": "feast-candle",
+   "paper": "#FDF9F8",
+   "ink": "#5f3b34"
+  },
+  "card/feast-candle-ko": {
+   "type": "card",
+   "title": "축일을 축하합니다",
+   "theme": "faith",
+   "lang": "ko",
+   "base": "feast-candle",
+   "paper": "#FDF9F8",
+   "ink": "#5f3b34"
+  },
+  "card/feast-candle-ru": {
+   "type": "card",
+   "title": "С днём ангела",
+   "theme": "faith",
+   "lang": "ru",
+   "base": "feast-candle",
+   "paper": "#FDF9F8",
+   "ink": "#5f3b34"
+  },
+  "card/feast-candle-ar": {
+   "type": "card",
+   "title": "عيد شفيع مبارك",
+   "theme": "faith",
+   "lang": "ar",
+   "base": "feast-candle",
+   "paper": "#FDF9F8",
+   "ink": "#5f3b34"
   }
- },
- "cards": [
-  "holidays/happy-birthday",
-  "birth-flowers/january-carnation-painted",
-  "birth-flowers/february-violet-painted",
-  "birth-flowers/march-daffodil-painted",
-  "birth-flowers/april-daisy-painted",
-  "birth-flowers/may-lily-of-the-valley-painted",
-  "birth-flowers/june-rose-painted",
-  "birth-flowers/july-larkspur-painted",
-  "birth-flowers/august-poppy-painted",
-  "birth-flowers/september-aster-painted",
-  "birth-flowers/october-cosmos-painted",
-  "birth-flowers/november-chrysanthemum-painted",
-  "birth-flowers/december-holly-painted",
-  "holidays/thank-you-teacher",
-  "home-notes/thank-you-for-being-you",
-  "holidays/grateful",
-  "holidays/thankful",
-  "holidays/be-mine-painted",
-  "night-sky/to-the-moon-and-back",
-  "holidays/xoxo",
-  "holidays/be-my-valentine",
-  "wise-words/better-together-painted",
-  "home-notes/you-are-my-sunshine",
-  "home-notes/love-you-more",
-  "holidays/best-mom-ever",
-  "holidays/best-dad-ever",
-  "holidays/welcome-baby",
-  "holidays/new-home",
-  "holidays/just-married",
-  "holidays/happy-anniversary",
-  "holidays/congrats-grad",
-  "furry-friends/dog-mom-classic",
-  "furry-friends/cat-mom-classic",
-  "wise-words/you-are-enough-painted",
-  "home-notes/hugs-are-free-painted",
-  "wise-words/take-a-breath-painted",
-  "home-notes/youve-got-this",
-  "wise-words/this-too-shall-pass-painted",
-  "wise-words/look-for-the-light-painted",
-  "home-notes/you-are-loved",
-  "christmas/merry-christmas-painted",
-  "christmas/santas-workshop-painted",
-  "holidays/happy-new-year-painted",
-  "holidays/happy-easter-painted",
-  "halloween/happy-halloween-painted",
-  "holidays/give-thanks-painted",
-  "christmas/warm-wishes-painted",
-  "christmas/the-nutcracker-painted",
-  "christmas/noel-painted",
-  "christmas/seasons-greetings-painted",
-  "christmas/let-it-snow-painted",
-  "christmas/silent-night-painted",
-  "holidays/happy-hanukkah",
-  "holidays/happy-fourth-painted",
-  "faith-christian/the-lord-bless-thee",
-  "faith-jewish/shalom",
-  "faith-islamic/eid-mubarak",
-  "faith-hindu/happy-diwali",
-  "faith-buddhist/like-the-lotus",
-  "faith-sikh/happy-gurpurab",
-  "faith-umbanda-candomble/odoya-iemanja",
-  "faith-bahai/happy-naw-ruz",
-  "faith-taoist/harmony",
-  "faith-spiritist/peace-and-light",
-  "faith-christian/love-never-fails",
-  "faith-jewish/happy-hanukkah",
-  "faith-islamic/ramadan-kareem",
-  "faith-hindu/namaste",
-  "faith-buddhist/happy-vesak",
-  "faith-sikh/happy-vaisakhi",
-  "faith-umbanda-candomble/ora-ye-ye-o-oxum",
-  "faith-bahai/happy-ridvan",
-  "faith-taoist/blessings",
-  "faith-spiritist/gratitude",
-  "faith-christian/faith-hope-love",
-  "faith-christian/be-still-and-know",
-  "faith-christian/the-lord-is-my-shepherd",
-  "faith-christian/a-lamp-unto-my-feet",
-  "faith-christian/be-strong-and-courageous",
-  "faith-christian/for-god-so-loved-the-world",
-  "faith-christian/rejoice-in-the-lord",
-  "faith-christian/i-can-do-all-things",
-  "faith-christian/as-for-me-and-my-house",
-  "faith-christian/this-is-the-day",
-  "faith-christian/give-thanks",
-  "faith-christian/in-the-beginning-was-the-word",
-  "faith-christian/the-joy-of-the-lord",
-  "faith-christian/god-is-love",
-  "faith-christian/trust-in-the-lord",
-  "faith-christian/the-lord-is-my-shepherd-vintage",
-  "faith-christian/be-still-vintage",
-  "faith-jewish/shabbat-shalom",
-  "faith-jewish/lchaim",
-  "faith-jewish/shema-yisrael",
-  "faith-jewish/mazel-tov",
-  "faith-jewish/baruch-haba",
-  "faith-jewish/shanah-tovah",
-  "faith-jewish/tikkun-olam",
-  "faith-jewish/hinei-ma-tov",
-  "faith-jewish/love-your-neighbor",
-  "faith-jewish/yevarechecha",
-  "faith-jewish/chai",
-  "faith-jewish/let-there-be-light",
-  "faith-jewish/bless-this-home",
-  "faith-islamic/bismillah",
-  "faith-islamic/assalamu-alaikum",
-  "faith-islamic/alhamdulillah",
-  "faith-islamic/subhanallah",
-  "faith-islamic/inshallah",
-  "faith-islamic/mashallah",
-  "faith-islamic/with-hardship-comes-ease",
-  "faith-islamic/he-is-with-you",
-  "faith-islamic/god-is-with-the-patient",
-  "faith-islamic/remember-me",
-  "faith-islamic/god-is-the-light",
-  "faith-islamic/bless-this-home",
-  "faith-islamic/my-mercy",
-  "faith-hindu/om-shanti",
-  "faith-hindu/om",
-  "faith-hindu/lead-me-to-light",
-  "faith-hindu/the-world-is-one-family",
-  "faith-hindu/do-your-duty",
-  "faith-hindu/the-soul-is-never-born",
-  "faith-hindu/truth-alone-triumphs",
-  "faith-hindu/shubh-labh",
-  "faith-hindu/the-guest-is-god",
-  "faith-hindu/happy-holi",
-  "faith-hindu/may-all-be-happy",
-  "faith-hindu/lift-yourself-up",
-  "faith-hindu/jai-shri-krishna",
-  "faith-buddhist/may-all-beings-be-happy",
-  "faith-buddhist/hatred-ceases-by-love",
-  "faith-buddhist/all-that-we-are",
-  "faith-buddhist/overcome-anger-with-love",
-  "faith-buddhist/om-mani-padme-hum",
-  "faith-buddhist/be-a-lamp-unto-yourself",
-  "faith-buddhist/avoid-evil-do-good",
-  "faith-buddhist/namo-buddhaya",
-  "faith-buddhist/may-you-be-well",
-  "faith-buddhist/contentment",
-  "faith-buddhist/one-word-of-peace",
-  "faith-buddhist/treasure-this-moment",
-  "faith-buddhist/awaken",
-  "faith-spiritist/without-charity",
-  "faith-spiritist/be-born-die-be-reborn",
-  "faith-spiritist/love-one-another-and-learn",
-  "faith-spiritist/unshakable-faith",
-  "faith-spiritist/moral-transformation",
-  "faith-spiritist/god-is-supreme-intelligence",
-  "faith-spiritist/work-solidarity-tolerance",
-  "faith-spiritist/do-good",
-  "faith-spiritist/no-effect-without-cause",
-  "faith-spiritist/life-goes-on",
-  "faith-spiritist/home-of-peace-and-light",
-  "faith-spiritist/forgive",
-  "faith-spiritist/god-our-father",
-  "faith-sikh/ik-onkar",
-  "faith-sikh/waheguru",
-  "faith-sikh/sat-sri-akal",
-  "faith-sikh/chardi-kala",
-  "faith-sikh/sarbat-da-bhala",
-  "faith-sikh/three-pillars",
-  "faith-sikh/khalsa-fateh",
-  "faith-sikh/all-humanity-as-one",
-  "faith-sikh/welcome-to-our-table",
-  "faith-sikh/truthful-living",
-  "faith-sikh/seva",
-  "faith-sikh/fear-no-one",
-  "faith-sikh/nanak-naam-chardi-kala",
-  "faith-umbanda-candomble/axe",
-  "faith-umbanda-candomble/sarava",
-  "faith-umbanda-candomble/ogunhe-ogum",
-  "faith-umbanda-candomble/kao-kabecile-xango",
-  "faith-umbanda-candomble/oke-aro-oxossi",
-  "faith-umbanda-candomble/eparrei-iansa",
-  "faith-umbanda-candomble/epa-baba-oxala",
-  "faith-umbanda-candomble/saluba-nana",
-  "faith-umbanda-candomble/atoto-obaluae",
-  "faith-umbanda-candomble/ibeji",
-  "faith-umbanda-candomble/arroboboi-oxumare",
-  "faith-umbanda-candomble/laroye-exu",
-  "faith-umbanda-candomble/ewe-o-ossain",
-  "faith-bahai/one-country",
-  "faith-bahai/light-of-unity",
-  "faith-bahai/fruits-of-one-tree",
-  "faith-bahai/world-embracing",
-  "faith-bahai/generous-and-thankful",
-  "faith-bahai/justice",
-  "faith-bahai/ya-baha-ul-abha",
-  "faith-bahai/friendliness-and-fellowship",
-  "faith-bahai/mine-of-gems",
-  "faith-bahai/unity-in-diversity",
-  "faith-bahai/allah-u-abha",
-  "faith-bahai/blessed-is-the-house",
-  "faith-bahai/a-pure-heart",
-  "faith-taoist/the-way",
-  "faith-taoist/a-journey-of-a-thousand-miles",
-  "faith-taoist/softest-water",
-  "faith-taoist/know-yourself",
-  "faith-taoist/like-water",
-  "faith-taoist/balance",
-  "faith-taoist/content-is-rich",
-  "faith-taoist/wu-wei",
-  "faith-taoist/return-to-stillness",
-  "faith-taoist/know-when-to-stop",
-  "faith-taoist/three-treasures",
-  "faith-taoist/small-deeds",
-  "faith-taoist/the-tao-that-can-be-told"
- ],
- "cardIn": {
-  "holidays/happy-birthday": "birthday",
-  "birth-flowers/january-carnation-painted": "birthday",
-  "birth-flowers/february-violet-painted": "birthday",
-  "birth-flowers/march-daffodil-painted": "birthday",
-  "birth-flowers/april-daisy-painted": "birthday",
-  "birth-flowers/may-lily-of-the-valley-painted": "birthday",
-  "birth-flowers/june-rose-painted": "birthday",
-  "birth-flowers/july-larkspur-painted": "birthday",
-  "birth-flowers/august-poppy-painted": "birthday",
-  "birth-flowers/september-aster-painted": "birthday",
-  "birth-flowers/october-cosmos-painted": "birthday",
-  "birth-flowers/november-chrysanthemum-painted": "birthday",
-  "birth-flowers/december-holly-painted": "birthday",
-  "holidays/thank-you-teacher": "thanks",
-  "home-notes/thank-you-for-being-you": "thanks",
-  "holidays/grateful": "thanks",
-  "holidays/thankful": "thanks",
-  "holidays/be-mine-painted": "love",
-  "night-sky/to-the-moon-and-back": "love",
-  "holidays/xoxo": "love",
-  "holidays/be-my-valentine": "love",
-  "wise-words/better-together-painted": "love",
-  "home-notes/you-are-my-sunshine": "love",
-  "home-notes/love-you-more": "love",
-  "holidays/best-mom-ever": "mom",
-  "holidays/best-dad-ever": "dad",
-  "holidays/welcome-baby": "baby",
-  "holidays/new-home": "home",
-  "holidays/just-married": "wedding",
-  "holidays/happy-anniversary": "anniversary",
-  "holidays/congrats-grad": "grad",
-  "furry-friends/dog-mom-classic": "pet",
-  "furry-friends/cat-mom-classic": "pet",
-  "wise-words/you-are-enough-painted": "kind",
-  "home-notes/hugs-are-free-painted": "kind",
-  "wise-words/take-a-breath-painted": "kind",
-  "home-notes/youve-got-this": "kind",
-  "wise-words/this-too-shall-pass-painted": "kind",
-  "wise-words/look-for-the-light-painted": "kind",
-  "home-notes/you-are-loved": "kind",
-  "christmas/merry-christmas-painted": "season",
-  "christmas/santas-workshop-painted": "season",
-  "holidays/happy-new-year-painted": "season",
-  "holidays/happy-easter-painted": "season",
-  "halloween/happy-halloween-painted": "season",
-  "holidays/give-thanks-painted": "season",
-  "christmas/warm-wishes-painted": "season",
-  "christmas/the-nutcracker-painted": "season",
-  "christmas/noel-painted": "season",
-  "christmas/seasons-greetings-painted": "season",
-  "christmas/let-it-snow-painted": "season",
-  "christmas/silent-night-painted": "season",
-  "holidays/happy-hanukkah": "peace",
-  "holidays/happy-fourth-painted": "season",
-  "faith-christian/the-lord-bless-thee": "faith",
-  "faith-jewish/shalom": "peace",
-  "faith-islamic/eid-mubarak": "season",
-  "faith-hindu/happy-diwali": "season",
-  "faith-buddhist/like-the-lotus": "peace",
-  "faith-sikh/happy-gurpurab": "season",
-  "faith-umbanda-candomble/odoya-iemanja": "peace",
-  "faith-bahai/happy-naw-ruz": "peace",
-  "faith-taoist/harmony": "peace",
-  "faith-spiritist/peace-and-light": "peace",
-  "faith-christian/love-never-fails": "faith",
-  "faith-jewish/happy-hanukkah": "peace",
-  "faith-islamic/ramadan-kareem": "peace",
-  "faith-hindu/namaste": "peace",
-  "faith-buddhist/happy-vesak": "peace",
-  "faith-sikh/happy-vaisakhi": "season",
-  "faith-umbanda-candomble/ora-ye-ye-o-oxum": "peace",
-  "faith-bahai/happy-ridvan": "peace",
-  "faith-taoist/blessings": "peace",
-  "faith-spiritist/gratitude": "peace",
-  "faith-christian/faith-hope-love": "faith",
-  "faith-christian/be-still-and-know": "faith",
-  "faith-christian/the-lord-is-my-shepherd": "faith",
-  "faith-christian/a-lamp-unto-my-feet": "faith",
-  "faith-christian/be-strong-and-courageous": "faith",
-  "faith-christian/for-god-so-loved-the-world": "faith",
-  "faith-christian/rejoice-in-the-lord": "faith",
-  "faith-christian/i-can-do-all-things": "faith",
-  "faith-christian/as-for-me-and-my-house": "faith",
-  "faith-christian/this-is-the-day": "faith",
-  "faith-christian/give-thanks": "faith",
-  "faith-christian/in-the-beginning-was-the-word": "faith",
-  "faith-christian/the-joy-of-the-lord": "faith",
-  "faith-christian/god-is-love": "faith",
-  "faith-christian/trust-in-the-lord": "faith",
-  "faith-christian/the-lord-is-my-shepherd-vintage": "faith",
-  "faith-christian/be-still-vintage": "faith",
-  "faith-jewish/shabbat-shalom": "peace",
-  "faith-jewish/lchaim": "peace",
-  "faith-jewish/shema-yisrael": "peace",
-  "faith-jewish/mazel-tov": "peace",
-  "faith-jewish/baruch-haba": "peace",
-  "faith-jewish/shanah-tovah": "peace",
-  "faith-jewish/tikkun-olam": "peace",
-  "faith-jewish/hinei-ma-tov": "peace",
-  "faith-jewish/love-your-neighbor": "peace",
-  "faith-jewish/yevarechecha": "peace",
-  "faith-jewish/chai": "peace",
-  "faith-jewish/let-there-be-light": "peace",
-  "faith-jewish/bless-this-home": "peace",
-  "faith-islamic/bismillah": "peace",
-  "faith-islamic/assalamu-alaikum": "peace",
-  "faith-islamic/alhamdulillah": "peace",
-  "faith-islamic/subhanallah": "peace",
-  "faith-islamic/inshallah": "peace",
-  "faith-islamic/mashallah": "peace",
-  "faith-islamic/with-hardship-comes-ease": "peace",
-  "faith-islamic/he-is-with-you": "peace",
-  "faith-islamic/god-is-with-the-patient": "peace",
-  "faith-islamic/remember-me": "peace",
-  "faith-islamic/god-is-the-light": "peace",
-  "faith-islamic/bless-this-home": "peace",
-  "faith-islamic/my-mercy": "peace",
-  "faith-hindu/om-shanti": "peace",
-  "faith-hindu/om": "peace",
-  "faith-hindu/lead-me-to-light": "peace",
-  "faith-hindu/the-world-is-one-family": "peace",
-  "faith-hindu/do-your-duty": "peace",
-  "faith-hindu/the-soul-is-never-born": "peace",
-  "faith-hindu/truth-alone-triumphs": "peace",
-  "faith-hindu/shubh-labh": "peace",
-  "faith-hindu/the-guest-is-god": "peace",
-  "faith-hindu/happy-holi": "peace",
-  "faith-hindu/may-all-be-happy": "peace",
-  "faith-hindu/lift-yourself-up": "peace",
-  "faith-hindu/jai-shri-krishna": "peace",
-  "faith-buddhist/may-all-beings-be-happy": "peace",
-  "faith-buddhist/hatred-ceases-by-love": "peace",
-  "faith-buddhist/all-that-we-are": "peace",
-  "faith-buddhist/overcome-anger-with-love": "peace",
-  "faith-buddhist/om-mani-padme-hum": "peace",
-  "faith-buddhist/be-a-lamp-unto-yourself": "peace",
-  "faith-buddhist/avoid-evil-do-good": "peace",
-  "faith-buddhist/namo-buddhaya": "peace",
-  "faith-buddhist/may-you-be-well": "peace",
-  "faith-buddhist/contentment": "peace",
-  "faith-buddhist/one-word-of-peace": "peace",
-  "faith-buddhist/treasure-this-moment": "peace",
-  "faith-buddhist/awaken": "peace",
-  "faith-spiritist/without-charity": "peace",
-  "faith-spiritist/be-born-die-be-reborn": "peace",
-  "faith-spiritist/love-one-another-and-learn": "peace",
-  "faith-spiritist/unshakable-faith": "peace",
-  "faith-spiritist/moral-transformation": "peace",
-  "faith-spiritist/god-is-supreme-intelligence": "peace",
-  "faith-spiritist/work-solidarity-tolerance": "peace",
-  "faith-spiritist/do-good": "peace",
-  "faith-spiritist/no-effect-without-cause": "peace",
-  "faith-spiritist/life-goes-on": "peace",
-  "faith-spiritist/home-of-peace-and-light": "peace",
-  "faith-spiritist/forgive": "peace",
-  "faith-spiritist/god-our-father": "peace",
-  "faith-sikh/ik-onkar": "peace",
-  "faith-sikh/waheguru": "peace",
-  "faith-sikh/sat-sri-akal": "peace",
-  "faith-sikh/chardi-kala": "peace",
-  "faith-sikh/sarbat-da-bhala": "peace",
-  "faith-sikh/three-pillars": "peace",
-  "faith-sikh/khalsa-fateh": "peace",
-  "faith-sikh/all-humanity-as-one": "peace",
-  "faith-sikh/welcome-to-our-table": "peace",
-  "faith-sikh/truthful-living": "peace",
-  "faith-sikh/seva": "peace",
-  "faith-sikh/fear-no-one": "peace",
-  "faith-sikh/nanak-naam-chardi-kala": "peace",
-  "faith-umbanda-candomble/axe": "peace",
-  "faith-umbanda-candomble/sarava": "peace",
-  "faith-umbanda-candomble/ogunhe-ogum": "peace",
-  "faith-umbanda-candomble/kao-kabecile-xango": "peace",
-  "faith-umbanda-candomble/oke-aro-oxossi": "peace",
-  "faith-umbanda-candomble/eparrei-iansa": "peace",
-  "faith-umbanda-candomble/epa-baba-oxala": "peace",
-  "faith-umbanda-candomble/saluba-nana": "peace",
-  "faith-umbanda-candomble/atoto-obaluae": "peace",
-  "faith-umbanda-candomble/ibeji": "peace",
-  "faith-umbanda-candomble/arroboboi-oxumare": "peace",
-  "faith-umbanda-candomble/laroye-exu": "peace",
-  "faith-umbanda-candomble/ewe-o-ossain": "peace",
-  "faith-bahai/one-country": "peace",
-  "faith-bahai/light-of-unity": "peace",
-  "faith-bahai/fruits-of-one-tree": "peace",
-  "faith-bahai/world-embracing": "peace",
-  "faith-bahai/generous-and-thankful": "peace",
-  "faith-bahai/justice": "peace",
-  "faith-bahai/ya-baha-ul-abha": "peace",
-  "faith-bahai/friendliness-and-fellowship": "peace",
-  "faith-bahai/mine-of-gems": "peace",
-  "faith-bahai/unity-in-diversity": "peace",
-  "faith-bahai/allah-u-abha": "peace",
-  "faith-bahai/blessed-is-the-house": "peace",
-  "faith-bahai/a-pure-heart": "peace",
-  "faith-taoist/the-way": "peace",
-  "faith-taoist/a-journey-of-a-thousand-miles": "peace",
-  "faith-taoist/softest-water": "peace",
-  "faith-taoist/know-yourself": "peace",
-  "faith-taoist/like-water": "peace",
-  "faith-taoist/balance": "peace",
-  "faith-taoist/content-is-rich": "peace",
-  "faith-taoist/wu-wei": "peace",
-  "faith-taoist/return-to-stillness": "peace",
-  "faith-taoist/know-when-to-stop": "peace",
-  "faith-taoist/three-treasures": "peace",
-  "faith-taoist/small-deeds": "peace",
-  "faith-taoist/the-tao-that-can-be-told": "peace"
- },
- "cardThemes": {
-  "birthday": [
-   "holidays/happy-birthday",
-   "birth-flowers/january-carnation-painted",
-   "birth-flowers/february-violet-painted",
-   "birth-flowers/march-daffodil-painted",
-   "birth-flowers/april-daisy-painted",
-   "birth-flowers/may-lily-of-the-valley-painted",
-   "birth-flowers/june-rose-painted",
-   "birth-flowers/july-larkspur-painted",
-   "birth-flowers/august-poppy-painted",
-   "birth-flowers/september-aster-painted",
-   "birth-flowers/october-cosmos-painted",
-   "birth-flowers/november-chrysanthemum-painted",
-   "birth-flowers/december-holly-painted"
-  ],
-  "thanks": [
-   "holidays/thank-you-teacher",
-   "home-notes/thank-you-for-being-you",
-   "holidays/grateful",
-   "holidays/thankful"
-  ],
-  "love": [
-   "holidays/be-mine-painted",
-   "night-sky/to-the-moon-and-back",
-   "holidays/xoxo",
-   "holidays/be-my-valentine",
-   "wise-words/better-together-painted",
-   "home-notes/you-are-my-sunshine",
-   "home-notes/love-you-more"
-  ],
-  "family": [
-   "holidays/best-mom-ever",
-   "holidays/best-dad-ever",
-   "holidays/welcome-baby",
-   "holidays/new-home",
-   "holidays/just-married",
-   "holidays/happy-anniversary",
-   "holidays/congrats-grad",
-   "furry-friends/dog-mom-classic",
-   "furry-friends/cat-mom-classic"
-  ],
-  "kind": [
-   "wise-words/you-are-enough-painted",
-   "home-notes/hugs-are-free-painted",
-   "wise-words/take-a-breath-painted",
-   "home-notes/youve-got-this",
-   "wise-words/this-too-shall-pass-painted",
-   "wise-words/look-for-the-light-painted",
-   "home-notes/you-are-loved"
-  ],
-  "season": [
-   "christmas/merry-christmas-painted",
-   "christmas/santas-workshop-painted",
-   "holidays/happy-new-year-painted",
-   "holidays/happy-easter-painted",
-   "halloween/happy-halloween-painted",
-   "holidays/give-thanks-painted",
-   "christmas/warm-wishes-painted",
-   "christmas/the-nutcracker-painted",
-   "christmas/noel-painted",
-   "christmas/seasons-greetings-painted",
-   "christmas/let-it-snow-painted",
-   "christmas/silent-night-painted",
-   "holidays/happy-hanukkah",
-   "holidays/happy-fourth-painted"
-  ],
-  "faith": [
-   "faith-christian/the-lord-bless-thee",
-   "faith-jewish/shalom",
-   "faith-islamic/eid-mubarak",
-   "faith-hindu/happy-diwali",
-   "faith-buddhist/like-the-lotus",
-   "faith-sikh/happy-gurpurab",
-   "faith-umbanda-candomble/odoya-iemanja",
-   "faith-bahai/happy-naw-ruz",
-   "faith-taoist/harmony",
-   "faith-spiritist/peace-and-light",
-   "faith-christian/love-never-fails",
-   "faith-jewish/happy-hanukkah",
-   "faith-islamic/ramadan-kareem",
-   "faith-hindu/namaste",
-   "faith-buddhist/happy-vesak",
-   "faith-sikh/happy-vaisakhi",
-   "faith-umbanda-candomble/ora-ye-ye-o-oxum",
-   "faith-bahai/happy-ridvan",
-   "faith-taoist/blessings",
-   "faith-spiritist/gratitude",
-   "faith-christian/faith-hope-love",
-   "faith-christian/be-still-and-know"
-  ]
  },
  "off": [
   "bee-kind",

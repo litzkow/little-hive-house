@@ -31,7 +31,7 @@ PAGES = {
                     desc="2 x 2 inch vinyl stickers: places, pets, food, seasons, great paintings and kind words, in 10 languages. $3.50 each, 3 for $9."),
     "card": dict(file="cards.html", key="card", h1="Cards", all="All cards", what="card",
                  lede="For birthdays, thank-yous and just because. A few words inside, room for yours, and a white envelope.",
-                 facts=("5 × 7 inches folded", "Room to write inside", "White envelope included"), hero=("cozy-cat", "birth-flowers/june-rose-painted", "thinking-of-you"),
+                 facts=("5 × 7 inches folded", "Room to write inside", "White envelope included"), hero=("cozy-cat", "birthday-night", "communion-chalice"),
                  title="Greeting cards with room for your words",
                  desc="5 x 7 inch greeting cards for birthdays, thank-yous, love and holidays, with a few words and room to write inside, and a white envelope. $5.99 each, 5 for $20."),
 }
@@ -82,8 +82,6 @@ def pieces(kind, designs, printable):
                 langs.setdefault(v["base"], {"theme": v["theme"]})[v["lang"]] = v["title"]
         for b, v in langs.items():
             by.setdefault(v["theme"], []).append((b, v["theme"], v["en"], {k: t for k, t in v.items() if k in LANGS}))
-        for th, ds in CAT["cardThemes"].items():
-            by[th] = by.get(th, []) + [(d, th, design_title(designs, d), {k: design_title(designs, f"{d}-{k}") for k in LANGS if f"{d}-{k}" in designs}) for d in ds]
     else:
         col_theme = {c: th for th, cs in STICKER_COLS.items() for c in cs.split()}
         cols = {}
@@ -110,15 +108,11 @@ def button(pid, kind, title, price, n=0, label="Add to cart"):
             f'{f" data-set={chr(34)}{n}{chr(34)}" if n else ""} data-name="{B.E(title)}">{label}</button>')
 
 
-def inside(base):
-    return CAT["cardIn"].get(base) or CAT["items"][f"card/{base}"]["in"]
-
-
 def card(pg, kind, base, theme, title, langs, hide=False):
     pid = f"{kind}/{base}"
     price = CAT["types"][kind]["price"]
     search = " ".join([title, *langs.values(), base.replace("-", " ").replace("/", " ")]).lower()
-    return f"""<li class="product paper paper-{kind}" data-theme="{theme}" data-base="{pid}" data-search="{B.E(search)}"{f' data-in="{inside(base)}"' if kind == "card" else ""}{" hidden" if hide else ""}>
+    return f"""<li class="product paper paper-{kind}" data-theme="{theme}" data-base="{pid}" data-search="{B.E(search)}"{" hidden" if hide else ""}>
   <button type="button" class="paper-art" data-paper-view="{pid}" aria-label="{"See both sides" if kind == "bookmark" else "See the inside" if kind == "card" else "See it larger"}">{pic(pg, pid)}</button>
   <div class="product-info"><h3 translate="no">{B.E(title)}</h3><p class="price">{money(price)}</p></div>
   {button(pid, kind, title, price)}
@@ -217,7 +211,7 @@ DAYS = [("01-15", "Guru Gobind Singh’s birthday", "sikh", "khalsa-fateh"), ("0
 
 
 def faith(designs):
-    """Every Faith painting once: pick a tradition, then take it as a magnet, a sticker or a card. The bookmarks are the fourth kind."""
+    """Every Faith painting once: pick a tradition, then take it as a magnet or a sticker. The cards and the bookmarks have their own art."""
     pg, t = B.Page(""), CAT["types"]
     title = lambda d: design_title(designs, d)
     groups, names = [], dict(FAITHS)
@@ -228,7 +222,7 @@ def faith(designs):
     for i, (d, f) in enumerate(rows):
         data[d] = {k: title(f"{d}-{k}") for k in LANGS if f"{d}-{k}" in designs}
         search = " ".join([title(d), *data[d].values(), names[f], d.replace("-", " ").replace("/", " ")]).lower()
-        lis.append(f"""<li class="product paper faith-one" id="{d.split("/")[1] if f == "christian" else f + "-" + d.split("/")[1]}" data-of="art" data-theme="{f}" data-base="{d}" data-in="{inside(d)}" data-search="{B.E(search)}"{" hidden" if i >= FIRST else ""}>
+        lis.append(f"""<li class="product paper faith-one" id="{d.split("/")[1] if f == "christian" else f + "-" + d.split("/")[1]}" data-of="art" data-theme="{f}" data-base="{d}" data-search="{B.E(search)}"{" hidden" if i >= FIRST else ""}>
   <button type="button" class="paper-art" data-faith-view aria-label="See it larger"><img src="{pg.p}assets/art/{d}.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></button>
   <div class="product-info"><h3 translate="no">{B.E(title(d))}</h3><p class="col">{B.E(names[f])}</p><p class="price">{money(B.PRICE)}</p></div>
   <button type="button" class="btn btn-small" data-add="{d}" data-name="{B.E(title(d))}" data-collection="{B.E(B.BY_SLUG[f"faith-{f}"]["name"])}" data-href="faith.html">Add to cart</button>
@@ -237,6 +231,9 @@ def faith(designs):
         f = "sikh" if b == "waheguru" else "christian"
         data[f"bookmark/{b}"] = ls
         lis.append(card(pg, "bookmark", b, f, ti, ls, hide=True).replace('data-theme="', 'data-of="bookmark" data-theme="', 1).replace(f'data-paper-view="bookmark/{b}"', "data-faith-view"))
+    for b, _, ti, ls in [r for r in pieces("card", designs, ()) if r[1] == "faith"]:
+        data[f"card/{b}"] = ls
+        lis.append(card(pg, "card", b, "christian", ti, ls, hide=True).replace('data-theme="', 'data-of="card" data-theme="', 1).replace(f'data-paper-view="card/{b}"', "data-faith-view"))
     B.write("assets/paper-faith.json", json.dumps(data, ensure_ascii=False, separators=(",", ":")))
     take = "".join(f'<button type="button" class="take" data-take="{k}" data-kind="{n}" data-size="{sz}" data-price="{p}" aria-pressed="{"true" if k == "magnet" else "false"}"><b>{n}</b><small>{money(p)} · <span>{b[0]} for ${b[1]}</span></small></button>' for k, n, sz, p, b in kinds)
     chips = "".join(f'<button type="button" class="chip" data-faith="{f}" aria-pressed="false">{B.E(n)}</button>' for f, n in FAITHS)
@@ -276,7 +273,7 @@ def faith(designs):
 </main>
 <dialog class="paper-dlg" id="paper-dlg" aria-label="See it larger"><button type="button" class="paper-x" data-paper-close aria-label="Close">×</button><div class="paper-sides" id="paper-sides"></div></dialog>
 {B.footer(pg)}"""
-    B.write("faith.html", B.head(pg, "Faith gifts: magnets, stickers, cards and bookmarks", "Blessings, sacred words and holy days from ten traditions, painted by us, in 10 languages. Take each one as a magnet, a sticker or a card.", "faith.html") + body + B.chrome_end(pg, ("paper.js", "faith.js")))
+    B.write("faith.html", B.head(pg, "Faith gifts: magnets, stickers, cards and bookmarks", "Blessings, sacred words and holy days from ten traditions, painted by us, in 10 languages. Magnets, stickers, cards and bookmarks.", "faith.html") + body + B.chrome_end(pg, ("paper.js", "faith.js")))
     print(f"faith.html: {len(rows)} paintings, {len(DAYS)} holy days")
 
 
@@ -292,7 +289,7 @@ def doors(b, pg):
     ds = [("designs", "shop.html", mags, "Magnets", "Places, seasons, pets, great paintings and kind words. $5 each, 3 for $12.", "Shop magnets"),
           ("bookmarks", "bookmarks.html", fan(["bookmark/one-more-chapter", "bookmark/bloom", "bookmark/new-york", "bookmark/this-too-shall-pass"]), "Bookmarks", "Laminated, printed on both sides, with room for the books you loved. $4.99 each, 3 for $12.", "Shop bookmarks"),
           ("stickers", "stickers.html", fan(["sticker/furry-friends/walk-time-painted", "sticker/world/santorini-poster", "sticker/night-sky/to-the-moon-and-back"]), "Stickers", "Our paintings on 2 × 2 in vinyl, for laptops, notebooks and bottles. $3.50 each, 3 for $9.", "Shop stickers"),
-          ("cards", "cards.html", fan(["card/cozy-cat", "card/birth-flowers/june-rose-painted"]), "Cards", "5 × 7 in, a few words and room to write inside, white envelope included. $5.99 each, 5 for $20.", "Shop cards"),
+          ("cards", "cards.html", fan(["card/cozy-cat", "card/birthday-marigold"]), "Cards", "5 × 7 in, a few words and room to write inside, white envelope included. $5.99 each, 5 for $20.", "Shop cards"),
           ("photos", "photo-magnets.html", photos, "Your photos", "Magnets from your pictures: upload, move and zoom each photo. Any number from 1 to 100, from $4.", "Make photo magnets"),
           ("personalize", "personalize.html", own, "Personalize", f"Your name, your pet, your family: change the words and colors, add a photo. From ${b.PERSONAL[3][0][1]}.", "Make yours")]
     lis = "\n".join(f"""        <li><a class="col-card door door-{k}" href="{pg.p}{href}">
@@ -310,7 +307,7 @@ def doors(b, pg):
 
 
 MIX = [("magnet", "places/san-francisco-poster"), ("bookmark", "wild-and-free"), ("sticker", "furry-friends/dog-mom-classic"), ("card", "thinking-of-you"),
-       ("bookmark", "savannah"), ("magnet", "kitchen-words/but-first-coffee-classic"), ("card", "wise-words/better-together-painted"), ("sticker", "great-masters/the-great-wave-painted")]
+       ("bookmark", "savannah"), ("magnet", "kitchen-words/but-first-coffee-classic"), ("card", "love-burgundy"), ("sticker", "great-masters/the-great-wave-painted")]
 
 
 def mix(b, pg):

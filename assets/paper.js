@@ -3,6 +3,8 @@
 (function () {
   var L = window.LHH, main = document.querySelector('[data-paper]'), kind = main && main.getAttribute('data-paper'), LG = /^(pt|es|fr|fil|vi|zh|ko|ru|ar)$/;
   function art(id) { var m = /^(?:sticker|card)\/([a-z0-9-]+\/[a-z0-9-]+)$/.exec(id); return 'assets/art/' + (m ? m[1] : '_paper/' + id) + '.webp'; }
+  /* a folded card: the front, the two pages inside, the back */
+  L.cardSides = function (id) { var s = id.slice(5), b = s.replace(/-(pt|es|fr|fil|vi|zh|ko|ru|ar)$/, ''); return [id, 'card-left/' + b, 'card-in/' + s, 'card-back/' + b]; };
   document.addEventListener('click', function (e) {
     var b = e.target.closest && e.target.closest('[data-paper-add]');
     if (!b) return;
@@ -56,17 +58,12 @@
     if (data || l === 'en') return speak();
     fetch('assets/paper-' + kind + '.json').then(function (r) { return r.json(); }).then(function (d) { data = d; speak(); }).catch(function () { cur = 'en'; });
   }
-  /* the line printed inside a card, in the language of the card shown */
-  function inside(id) {
-    var li = document.querySelector('.paper-grid [data-paper-view="' + id + '"]').closest('[data-in]'), l = id.slice(li.getAttribute('data-base').length);
-    return 'card-in/' + li.getAttribute('data-in') + l;
-  }
   function view(ids) {
-    sides.textContent = ''; sides.className = 'paper-sides ps-' + kind + (ids.length > 1 && kind !== 'card' || ids.length > 2 ? ' ps-many' : kind === 'card' ? ' ps-in' : '');
-    if (kind === 'card') ids = ids.length > 1 ? ids : [ids[0], inside(ids[0])];
+    if (kind === 'card' && ids.length === 1) ids = L.cardSides(ids[0]);
+    sides.textContent = ''; sides.className = 'paper-sides ps-' + kind + (ids[1] && /^card-left/.test(ids[1]) ? ' ps-open' : ids.length > 1 ? ' ps-many' : '');
     ids.forEach(function (id) {
       (kind === 'bookmark' && ids.length === 1 ? ['', '_v'] : ['']).forEach(function (v) {
-        var s = document.createElement('span'), i = document.createElement('img'); i.src = art(id).replace('.webp', v + '.webp'); i.alt = ''; if (/^card(-in)?\/[^/]+$/.test(id)) i.className = 'full'; s.appendChild(i); sides.appendChild(s);
+        var s = document.createElement('span'), i = document.createElement('img'); i.src = art(id).replace('.webp', v + '.webp'); i.alt = ''; if (/^card/.test(id)) i.className = 'full'; s.appendChild(i); sides.appendChild(s);
       });
     });
     if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', '');

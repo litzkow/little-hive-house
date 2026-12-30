@@ -34,7 +34,7 @@ HERO_MAGNETS = [
 # same scale. (kind, picture, page, name, price, place in % of the wide picture, place in % of the tall one, tilt)
 _B = "assets/art/_paper/bookmark/"
 HERO_TABLE = [
-    ("card", _A + "birth-flowers/june-rose-painted", "cards.html", "Card", "$5.99", (59, 25), (5, 57.2), -2.2),
+    ("card", "assets/art/_paper/card/birthday-blush", "cards.html", "Card", "$5.99", (59, 25), (5, 57.2), -2.2),
     ("bm", _B + "one-more-chapter", "bookmarks.html", "Bookmark", "$4.99", (76.6, 24.5), (46.5, 57.2), 1.6),
     ("bm", _B + "bloom", "bookmarks.html", "Bookmark", "$4.99", (84, 26), (63.5, 57.8), -1.4),
     ("sq", _A + "places/new-york-poster", "shop.html", "Magnet", "$5", (91.8, 25), (81, 57.2), 2),

@@ -62,10 +62,8 @@ function paperItem(id, catalog = loadCatalog()) {
   if (Object.prototype.hasOwnProperty.call(paper.items, id)) return paper.items[id];
   const m = PAPER_OF.exec(String(id || "")), design = m && `${m[2]}/${m[3]}`, d = m && catalog.designs[design];
   if (!d || !paper.types[m[1]] || (paper.off || []).includes(m[2])) return null;
-  const base = design.replace(/-(pt|es|fr|fil|vi|zh|ko|ru|ar)$/, "");
-  if (m[1] === "card" && !(paper.cards || []).includes(base)) return null;
-  const inside = m[1] === "card" && (paper.cardIn || {})[base];   // the line printed inside the card (tools/papel/dentro.py)
-  return { type: m[1], title: String(d.title).split(" · ")[0], design, ...(inside ? { in: inside, lang: design === base ? "en" : design.slice(base.length + 1) } : {}) };
+  if (m[1] === "card") return null;   // the cards have their own art (tools/papel/cartas.py)
+  return { type: m[1], title: String(d.title).split(" · ")[0], design };
 }
 
 /* Paper pieces: what each type saves with its "N for $X", {bookmark: cents}. Ready-made sets already have their price. */
@@ -255,8 +253,6 @@ function priceCart(cart, catalog = loadCatalog(), now = Date.now()) {
       if (it.design) item.design = it.design;
       if (it.lang) item.lang = it.lang;
       if (it.set) item.set = it.set.slice();
-      if (it.in) item.inside = it.in;
-      if (it.type === "card" && it.set) item.insides = it.set.map((x) => { const c = paperItem(x, catalog) || {}; return c.in ? c.in + (c.lang && c.lang !== "en" ? `-${c.lang}` : "") : ""; });
       if (own) {
         // the piece drawn at print size by the customer's browser, and what they wrote (to read it back and to remake it)
         if (!UPLOAD.test(String(raw.file || "")) || !/\.png$/i.test(raw.file)) throw bad("Your design didn't upload. Please try again.");
