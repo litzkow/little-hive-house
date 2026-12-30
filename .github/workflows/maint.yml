@@ -202,6 +202,14 @@ jobs:
         run: |
           (cd functions && npm install --no-audit --no-fund --omit=dev >/dev/null)
           node tools/maint/label-probe.js
+      - name: "Selo de carta (EasyPost): teste que não gasta nada"
+        if: always() && inputs.task == 'letter-probe'
+        env: { EASYPOST_API_KEY: "${{ secrets.EASYPOST_API_KEY }}" }
+        run: node tools/maint/letter-probe.js
+      - name: "Selo de carta: guarda a etiqueta de exemplo por 1 dia"
+        if: always() && inputs.task == 'letter-probe'
+        uses: actions/upload-artifact@v4
+        with: { name: letter-label, path: letter-label.png, retention-days: 1, if-no-files-found: ignore }
       - name: "Pedido: tem etiqueta comprada"
         if: always() && inputs.task == 'check-order'
         env: { ORDER: "${{ inputs.value }}", CHECK: label, SHIPPO_API_KEY: "${{ secrets.SHIPPO_API_KEY }}" }
@@ -529,7 +537,7 @@ jobs:
             ads-next-reel) node tools/maint/ads-next-reel.js ;;
             ads-check-ad) node tools/maint/ads-check-ad.js ;;
             check-ads) echo "(feito nos passos acima)" ;;
-            client-errors|fix-crops|autocrop-check|check-order|check-shippo|check-analytics|addon-allow|batch-check|reprint|ads-state|ads-tune|stripe-wallets|ads-relink|ads-run|market-probe|amazon-probe|amazon-check|amazon-queue|amazon-status|fn-logs|ads-owner-boost|ads-pause-all|set-ads|tiktok-probe|amazon-orders-now|costs-probe|gift-sheet-test|amazon-asins|amazon-kits|amazon-packages|amazon-watch|etsy-off|label-probe|profit-probe|payouts-probe|sales-tax-check|set-label-cost) echo "(done in its own steps above)" ;;
+            client-errors|fix-crops|autocrop-check|check-order|check-shippo|check-analytics|addon-allow|batch-check|reprint|ads-state|ads-tune|stripe-wallets|ads-relink|ads-run|market-probe|amazon-probe|amazon-check|amazon-queue|amazon-status|fn-logs|ads-owner-boost|ads-pause-all|set-ads|tiktok-probe|amazon-orders-now|costs-probe|gift-sheet-test|amazon-asins|amazon-kits|amazon-packages|amazon-watch|etsy-off|label-probe|letter-probe|profit-probe|payouts-probe|sales-tax-check|set-label-cost) echo "(done in its own steps above)" ;;
             *) echo "::error::Unknown task $TASK"; exit 1 ;;
           esac
 
