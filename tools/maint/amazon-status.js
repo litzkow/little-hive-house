@@ -10,5 +10,7 @@ const say = (s) => console.log(`::warning title=amazon::${String(s).replace(/\n/
   const by = {};
   for (const c of s.collections) { const k = c.state || (c.checked ? `checked-${c.checked}` : "nada"); (by[k] = by[k] || []).push(c.id); }
   for (const [k, ids] of Object.entries(by)) say(`${k} (${ids.length}): ${ids.join(", ")}`);
+  // quando cada coleção foi conferida (modo de teste) e quantos anúncios teriam erro (29 dez 2026)
+  say(`conferidas: ${s.collections.filter((c) => c.checkedAt).map((c) => `${c.id} ${c.checkedAt.slice(5, 16)} ${c.bad || 0}`).join(" | ")}`);
   for (const c of s.collections) for (const x of c.issues || []) if (x.severity === "ERROR") say(`${c.id}: ${x.count}× ${x.message}`);
 })().catch((e) => { say(`ERRO ${e.message}`); process.exit(1); });

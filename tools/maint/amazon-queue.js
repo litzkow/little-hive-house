@@ -12,7 +12,7 @@ const say = (s) => console.log(`::warning title=amazon::${String(s).replace(/\n/
      Amazon's review note are left alone, so the review isn't started again. */
   if (mode === "update") {
     const s = await require("../../functions/amazon-listings").status();
-    const live = s.collections.filter((c) => (c.state === "live" || c.state === "sent") && !(c.issues || []).some((x) => /reviewing this listing/i.test(x.message || "")))
+    const live = s.collections.filter((c) => ["live", "sent", "update"].includes(c.state) && !(c.issues || []).some((x) => /reviewing this listing/i.test(x.message || "")))
       .map((c) => c.id).filter((id) => !ids || ids.split(",").includes(id));
     const q = await require("../../functions/amazon-listings").enqueue("publish", live, "maint-update");
     say(`na fila para atualizar: ${q && q.total} coleções (${live.join(", ")})`);
