@@ -17,7 +17,7 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: "inbox, main, raw ou backup"
+        description: "inbox, main, raw, paginas ou backup"
         default: inbox
       prefix:
         description: "Para backup: pasta do R2 (ex.: originals/ ou assets/art/places/)"
@@ -61,6 +61,8 @@ jobs:
         uses: actions/checkout@v4
         with:
           ref: ${{ env.MODE == 'inbox' && 'r2-inbox' || (env.MODE == 'raw' && 'raw-assets' || 'main') }}
+          sparse-checkout-cone-mode: false
+          sparse-checkout: ${{ env.MODE == 'paginas' && '/m/' || '/*' }}
           fetch-depth: 1
           lfs: false
 
@@ -78,6 +80,12 @@ jobs:
               for d in assets/art assets/print assets/feed assets/occasions assets/email etsy tiktok originals; do
                 [ -d "$d" ] && { echo "== $d ($(find "$d" -type f | wc -l) arquivos)"; up "$d" "$d"; }
               done ;;
+            paginas)
+              # as páginas dos ímãs (29 dez 2026): saem do GitHub Pages para o R2, para o catálogo poder crescer
+              echo "== m ($(find m -type f | wc -l) páginas)"
+              aws s3 sync m "$BUCKET/m" --endpoint-url "$R2" --no-progress --only-show-errors \
+                --content-type "text/html; charset=utf-8" --cache-control "public, max-age=600"
+              echo "No R2: $(aws s3 ls "$BUCKET/m/" --recursive --summarize --endpoint-url "$R2" | tail -2 | tr '\n' ' ')" ;;
             raw)
               mkdir -p /tmp/orig && find . -maxdepth 1 -type f ! -name '.*' -exec mv {} /tmp/orig/ \;
               echo "== originais ($(ls /tmp/orig | wc -l))"; up /tmp/orig originals ;;
