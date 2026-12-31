@@ -15,6 +15,16 @@ const say = (s) => console.log(`::warning title=etsy::${String(s).replace(/\n/g,
   say(`categorias de papel: ${Object.entries(t).map(([k, n]) => `${k} = ${n ? `${n.id} ${n.path}` : "NÃO ACHEI"}`).join(" | ")}`);
   const sp = (await E.call("GET", `/shops/${a.shopId}/shipping-profiles`)).results || [];
   say(`fretes: ${sp.map((p) => `${p.title}: ${(p.shipping_profile_destinations || []).map((d) => `${d.primary_cost.amount / d.primary_cost.divisor}+${d.secondary_cost.amount / d.secondary_cost.divisor}`).join("/")}`).join(" | ")}`);
+  // 31 dez 2026: os produtos de papel como o Etsy os gravou (só leitura)
+  const done = (await db.collection("etsy").doc("listings").get()).data() || {};
+  for (const l of require("../../functions/etsy-paper.json").listings) {
+    const d = done[l.id]; if (!d || !d.listingId) { say(`${l.id}: ainda não está no Etsy ${d && d.error ? d.error : ""}`); continue; }
+    try {
+      const x = await E.call("GET", `/listings/${d.listingId}?includes=Images,Inventory,Shipping,Personalization`);
+      const p = ((x.inventory || {}).products || []), pr = p.map((q) => q.offerings[0].price.amount / q.offerings[0].price.divisor);
+      say(`${l.id}: ${x.state} · ${x.url} · fotos ${(x.images || []).length}/${l.images} (${((x.images || [])[0] || {}).full_width}x${((x.images || [])[0] || {}).full_height}) · opções ${p.length} · $${Math.min(...pr)} a $${Math.max(...pr)} · frete ${((x.shipping_profile || {}).title) || x.shipping_profile_id} · categoria ${x.taxonomy_id} · perguntas ${l.questions ? JSON.stringify(x.personalization || x.is_personalizable).slice(0, 160) : "-"} · foto1 ${((x.images || [])[0] || {}).url_570xN}`);
+    } catch (e) { say(`${l.id}: erro ao ler ${e.message}`); }
+  }
   const r = await require("../../functions/etsy-orders").importOrders({ days: 30 });
   say(`pedidos: ${JSON.stringify(r)}`);
   // the last Etsy orders, without the buyer's data: number, status and what to make (the repo's logs are public)
