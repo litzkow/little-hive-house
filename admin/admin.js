@@ -897,7 +897,7 @@
     var html =
       '<div class="hello"><p class="eyebrow">' + esc(new Date().toLocaleDateString(LOC(), { weekday: 'long', month: 'long', day: 'numeric' })) + '</p>' +
       '<h1>' + hi + (name ? ', ' + esc(name) : '') + '</h1>' +
-      '<p>' + (h.toFulfil ? 'You have <b>' + plural(h.toFulfil, 'order') + '</b> to fulfil.' : 'Every order is out the door. Nice work.') + '</p></div>' +
+      '<p>' + (h.toFulfil ? 'You have <b>' + plural(h.toFulfil, 'order') + '</b> to fulfil.' : 'Every order is out the door. Nice work.') + '</p></div>' + printCallout() +
       '<div class="tiles lead">' +
       tile('Sales today', money(h.today.total), plural(h.today.orders, 'order'), true) +
       tile('Last 7 days', money(h.week.total), plural(h.week.orders, 'order')) +
@@ -905,7 +905,6 @@
       '<a class="tile" href="#orders?tab=to_fulfil"><span class="label">Orders to fulfil</span><span class="value">' + int(h.toFulfil) + '</span><span class="meta">' + int(h.newToFulfil) + ' new · ' + int(h.inProduction) + ' in production</span></a>' +
       '<a class="tile" href="#reports"><span class="label">Refunds this month</span><span class="value' + (h.refundsThisMonth.total ? ' neg' : '') + '">' + money(h.refundsThisMonth.total) + '</span><span class="meta">' + plural(h.refundsThisMonth.count, 'refund') + '</span></a>' +
       '</div>' +
-      printCallout() +
       '<div class="cols"><div>' +
       '<section class="card"><div class="card-head"><div><h2>Sales, last 30 days</h2><p class="sub">What customers paid each day, shipping included</p></div><a class="btn btn-ghost btn-sm" href="#reports">Reports</a></div>' +
       chart('ch-daily', { data: daily, height: 210, highlight: null, labelLast: false, aria: 'Daily sales for the last 30 days. Total ' + money(h.month30.total) }) + '</section>' +
@@ -1121,7 +1120,7 @@
     if (!list.length) return first ? '<section class="card tint print-now" translate="no"><div>' + first + '</div></section>' : '';
     var x = piecesText(list), n = list.length;
     return '<section class="card tint print-now" translate="no"><div><h2>' + (n === 1 ? pt('1 order to print', '1 pedido para imprimir') : pt(n + ' orders to print', n + ' pedidos para imprimir')) + '</h2>' +
-      '<p class="sub">' + esc(x.text) + savedText(x.saved) + '</p>' + first + '</div>' +
+      '<p class="sub">' + esc(x.text) + (x.saved > 0 ? ' ·' : '') + savedText(x.saved) + '</p>' + first + '</div>' +
       '<button class="btn btn-honey" type="button" data-act="printWaiting">' + icon('print') + (n === 1 ? pt('Print', 'Imprimir') : pt('Print all together', 'Imprimir tudo junto')) + '</button></section>';
   }
   ACT.printWaiting = function (el) { printTogether(el, openToPrint(), toPrint()); };
@@ -1183,7 +1182,7 @@
       var t = { sticker: 0, bookmark: 0, card: 0 };
       orders.forEach(function (o) { var p = paperOf(o); t.sticker += p.sticker; t.bookmark += p.bookmark; t.card += p.card; });
       var w = [t.sticker ? t.sticker + ' ' + pt(t.sticker === 1 ? 'sticker' : 'stickers', t.sticker === 1 ? 'adesivo' : 'adesivos') : '', t.bookmark ? t.bookmark + ' ' + pt(t.bookmark === 1 ? 'bookmark' : 'bookmarks', t.bookmark === 1 ? 'marca-página' : 'marca-páginas') : '', t.card ? t.card + ' ' + pt(t.card === 1 ? 'card' : 'cards', t.card === 1 ? 'cartão' : 'cartões') : ''].filter(Boolean);
-      return w.length ? '<br><span translate="no">' + pt('Also: ', 'Também: ') + '<b>' + w.join(', ') + '</b>' + pt(', each on its own paper', ', cada um no seu papel') + '</span>' : '';
+      return w.length ? '<br><span translate="no">' + pt('Also: ', 'Também: ') + '<b>' + w.join(', ') + '</b>' + (w.length > 1 ? pt(', each kind on its own paper', ', cada tipo no seu papel') : t.sticker ? pt(', on sticker paper', ', no papel adesivo') : pt(', on card stock', ', no papel duro')) + '</span>' : '';
     };
     var list = pickable ? all.map(function (o) {
       return '<li translate="no"><label class="check"><input type="checkbox" data-pbo="' + esc(o.id) + '"' + (orders.indexOf(o) >= 0 ? ' checked' : '') + '><span><b>' + esc(orderNo(o)) + '</b> <span class="muted">' + esc(custName(o)) + ' · ' + esc(piecesText([o]).text.replace(/ (em|on) \d+ (folhas?|sheets?)/, '')) +
@@ -1220,6 +1219,7 @@
     });
     var d = document.querySelector('dialog.modal:last-of-type');
     if (!d) return;
+    d.scrollTop = 0; if (d.firstElementChild) d.firstElementChild.scrollTop = 0;   /* opens at its title, not at the buttons */
     Array.prototype.forEach.call(d.querySelectorAll('[data-pbo]'), function (c) {
       c.addEventListener('change', function () {
         var on = {}; Array.prototype.forEach.call(d.querySelectorAll('[data-pbo]'), function (x) { if (x.checked) on[x.getAttribute('data-pbo')] = 1; });
