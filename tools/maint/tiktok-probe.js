@@ -15,6 +15,19 @@ const out = {};
   const tryCall = async (label, ...args) => {
     try { const d = await T.call(...args); out[label] = d; return d; } catch (e) { say(`${label}: ERRO ${e.message}`); out[label] = { error: e.message }; return null; }
   };
+  // 31 dez 2026: os produtos de papel (só leitura): categoria sugerida, o que é obrigatório e as regras
+  if (process.env.VALUE === "papel") {
+    for (const title of ["Laminated Bookmark 2x7 Inch Double Sided Book Lover Gift", "Birthday Greeting Card 5x7 Folded with White Envelope", "Vinyl Sticker Pack of 6, 3x3 Inch Square Stickers for Laptop"]) {
+      const r = await tryCall(`rec ${title.slice(0, 12)}`, "POST", "/product/202309/categories/recommend", { json: { product_title: title, category_version: "v2" } });
+      if (!r) continue;
+      say(`${title.slice(0, 30)}: ${(r.categories || []).map((c) => c.name || c.local_name || c.id).join(" > ")} (${r.leaf_category_id})`);
+      const at = await tryCall(`at ${r.leaf_category_id}`, "GET", `/product/202309/categories/${r.leaf_category_id}/attributes`, { query: { locale: "en-US", category_version: "v2" } });
+      if (at) say(`obrigatórios: ${(at.attributes || []).filter((x) => x.is_requried || x.is_required).map((x) => x.name).join(", ") || "nenhum"}`);
+      const ru = await tryCall(`ru ${r.leaf_category_id}`, "GET", `/product/202309/categories/${r.leaf_category_id}/rules`, { query: { category_version: "v2" } });
+      if (ru) say(`regras: ${JSON.stringify(ru).slice(0, 700)}`);
+    }
+    return;
+  }
   const wh = await tryCall("warehouses", "GET", "/logistics/202309/warehouses");
   if (wh) {
     for (const w of wh.warehouses || []) {

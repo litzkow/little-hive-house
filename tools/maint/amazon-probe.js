@@ -12,6 +12,24 @@ const get = (url) => new Promise((ok, no) => https.get(url, (r) => { let b = "";
   const st = await M.status();
   say(`conectado: ${st.connected} · loja: ${st.store || "-"} · ${(st.marketplaces || []).map((m) => `${m.country}${m.active ? "" : "(inativo)"}`).join(", ")}`);
   if (!st.connected) return;
+  // 31 dez 2026: os produtos de papel (só leitura): o tipo que a Amazon sugere, o que ela exige e se a loja pode vender
+  if (process.env.VALUE === "papel") {
+    for (const t of ["BOOKMARK", "GREETING_CARD", "STICKER_DECAL", "STICKER", "DECORATIVE_LABEL"]) {
+      try {
+        const d = await M.call("GET", `/definitions/2020-09-01/productTypes/${t}`, { query: { marketplaceIds: M.US, requirements: "LISTING", locale: "en_US", sellerId: st.sellerId } });
+        const sc = JSON.parse(await get(d.schema.link.resource)), pr = sc.properties || {};
+        say(`${t}: existe · obrigatórios: ${(sc.required || []).join(", ")}`);
+        say(`${t}: feito à mão/personalizar: ${Object.keys(pr).filter((k) => /handmade|guild|custom/i.test(k)).join(", ") || "nada"} · temas: ${JSON.stringify(pr.variation_theme || {}).match(/"enum":\[[^\]]*\]/) || "-"}`.slice(0, 900));
+      } catch (e) { say(`${t}: ERRO ${e.message}`); }
+    }
+    for (const w of ["bookmark", "greeting card", "vinyl sticker pack"]) {
+      try {
+        const r = await M.call("GET", "/definitions/2020-09-01/productTypes", { query: { marketplaceIds: M.US, itemName: w } });
+        say(`sugestão para "${w}": ${(r.productTypes || []).map((x) => x.name).join(", ")}`);
+      } catch (e) { say(`sugestão ${w}: ERRO ${e.message}`); }
+    }
+    return;
+  }
   const d = await M.call("GET", "/definitions/2020-09-01/productTypes/DECORATIVE_MAGNET", { query: { marketplaceIds: M.US, requirements: "LISTING", locale: "en_US", sellerId: st.sellerId } });
   say(`tipo: ${d.productType} versão ${d.productTypeVersion && d.productTypeVersion.version} · propriedades: ${Object.keys(d.propertyGroups || {}).join(", ")}`);
   const schema = JSON.parse(await get(d.schema.link.resource));
