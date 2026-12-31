@@ -87,6 +87,8 @@ def push(files):
         subprocess.run(["git", "add", "-A"], cwd=t, check=True)
         subprocess.run(g + ["commit", "-qm", f"Imagens para o R2 ({len(files)})"], cwd=t, check=True)
         subprocess.run(["git", "push", "-q", "-f", url or REPO, "r2-inbox"], cwd=t, check=True)
+        # o ramo só tem imagens (sem o workflow dentro), então o envio não começa sozinho: aciona aqui
+        subprocess.run(["gh", "workflow", "run", "r2-sync.yml", "-R", "litzkow/little-hive-house", "--ref", "main", "-f", "mode=inbox"], cwd=ROOT, check=False)
 
 
 def main(dry=False, only_manifest=False):
