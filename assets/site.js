@@ -110,10 +110,10 @@ window.LHH_LOCALE = { en: 'en-US', es: 'es-US', pt: 'pt-BR', zh: 'zh-CN', fil: '
       /* forget photos of packs no longer in the saved cart (read from storage: another tab may hold newer packs) */
       prune: function () {
         var lines = readSaved();
-        var live = {};
-        lines.forEach(function (l) { if (l.kind === 'custom') live[l.id] = 1; });
+        var live = new Set();
+        lines.forEach(function (l) { if (l.kind === 'custom') live.add(l.id); });
         return run('readonly', function (s) { return s.getAllKeys ? s.getAllKeys() : null; }).then(function (keys) {
-          var dead = (keys || []).filter(function (k) { return !live[String(k).split('/')[0]]; });
+          var dead = (keys || []).filter(function (k) { return !live.has(String(k).split('/')[0]); });
           if (dead.length) return run('readwrite', function (s) { dead.forEach(function (k) { s.delete(k); }); return null; });
         });
       },
