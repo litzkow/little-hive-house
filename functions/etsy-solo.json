@@ -3,7 +3,7 @@
   {
    "id": "solo-ik-onkar",
    "kind": "solo",
-   "from": "2027-01-08",
+   "from": "2027-01-01",
    "design": "faith-sikh/ik-onkar",
    "name": "Ik Onkar",
    "section": "Faith",
@@ -31,7 +31,7 @@
   {
    "id": "solo-waheguru",
    "kind": "solo",
-   "from": "2027-01-08",
+   "from": "2027-01-01",
    "design": "faith-sikh/waheguru",
    "name": "Waheguru",
    "section": "Faith",
@@ -59,7 +59,7 @@
   {
    "id": "solo-chardi-kala",
    "kind": "solo",
-   "from": "2027-01-08",
+   "from": "2027-01-01",
    "design": "faith-sikh/chardi-kala",
    "name": "Chardi Kala",
    "section": "Faith",
@@ -87,7 +87,7 @@
   {
    "id": "solo-sat-sri-akal",
    "kind": "solo",
-   "from": "2027-01-08",
+   "from": "2027-01-01",
    "design": "faith-sikh/sat-sri-akal",
    "name": "Sat Sri Akal",
    "section": "Faith",
@@ -115,7 +115,7 @@
   {
    "id": "solo-sarbat-da-bhala",
    "kind": "solo",
-   "from": "2027-01-08",
+   "from": "2027-01-01",
    "design": "faith-sikh/sarbat-da-bhala",
    "name": "Sarbat da Bhala",
    "section": "Faith",
@@ -143,7 +143,7 @@
   {
    "id": "solo-three-pillars",
    "kind": "solo",
-   "from": "2027-01-08",
+   "from": "2027-01-01",
    "design": "faith-sikh/three-pillars",
    "name": "Three Pillars",
    "section": "Faith",
@@ -171,7 +171,7 @@
   {
    "id": "solo-kain-na",
    "kind": "solo",
-   "from": "2027-01-08",
+   "from": "2027-01-01",
    "design": "philippines/kain-na",
    "name": "Kain Na!",
    "section": "Heritage",
@@ -199,7 +199,7 @@
   {
    "id": "solo-lola",
    "kind": "solo",
-   "from": "2027-01-08",
+   "from": "2027-01-01",
    "design": "philippines/lola",
    "name": "Lola",
    "section": "Heritage",
@@ -227,7 +227,7 @@
   {
    "id": "solo-halo-halo",
    "kind": "solo",
-   "from": "2027-01-08",
+   "from": "2027-01-01",
    "design": "philippines/halo-halo",
    "name": "Halo-Halo",
    "section": "Heritage",
@@ -255,7 +255,7 @@
   {
    "id": "solo-balikbayan-box",
    "kind": "solo",
-   "from": "2027-01-08",
+   "from": "2027-01-01",
    "design": "philippines/balikbayan-box",
    "name": "Balikbayan Box",
    "section": "Heritage",
@@ -283,7 +283,7 @@
   {
    "id": "solo-saudade",
    "kind": "solo",
-   "from": "2027-01-08",
+   "from": "2027-01-01",
    "design": "brasil/saudade",
    "name": "Saudade",
    "section": "Heritage",
@@ -311,7 +311,7 @@
   {
    "id": "solo-cafune",
    "kind": "solo",
-   "from": "2027-01-08",
+   "from": "2027-01-01",
    "design": "brasil/cafune",
    "name": "Cafuné",
    "section": "Heritage",
@@ -339,7 +339,7 @@
   {
    "id": "solo-pao-de-queijo",
    "kind": "solo",
-   "from": "2027-01-08",
+   "from": "2027-01-01",
    "design": "brasil/pao-de-queijo",
    "name": "Pão de Queijo",
    "section": "Heritage",
@@ -367,7 +367,7 @@
   {
    "id": "solo-coxinha",
    "kind": "solo",
-   "from": "2027-01-08",
+   "from": "2027-01-01",
    "design": "brasil/coxinha",
    "name": "Coxinha",
    "section": "Heritage",
@@ -395,7 +395,7 @@
   {
    "id": "solo-matcha",
    "kind": "solo",
-   "from": "2027-01-08",
+   "from": "2027-01-01",
    "design": "japan/matcha",
    "name": "Matcha",
    "section": "Heritage",
@@ -423,7 +423,7 @@
   {
    "id": "solo-ramen",
    "kind": "solo",
-   "from": "2027-01-08",
+   "from": "2027-01-01",
    "design": "japan/ramen",
    "name": "Ramen",
    "section": "Heritage",
@@ -451,7 +451,7 @@
   {
    "id": "solo-maneki-neko",
    "kind": "solo",
-   "from": "2027-01-08",
+   "from": "2027-01-01",
    "design": "japan/maneki-neko",
    "name": "Maneki-neko",
    "section": "Heritage",
@@ -479,7 +479,7 @@
   {
    "id": "solo-cead-mile-failte",
    "kind": "solo",
-   "from": "2027-01-08",
+   "from": "2027-01-01",
    "design": "ireland/cead-mile-failte",
    "name": "Céad Míle Fáilte",
    "section": "Heritage",
@@ -507,7 +507,7 @@
   {
    "id": "solo-slainte",
    "kind": "solo",
-   "from": "2027-01-08",
+   "from": "2027-01-01",
    "design": "ireland/slainte",
    "name": "Sláinte",
    "section": "Heritage",
@@ -535,7 +535,7 @@
   {
    "id": "solo-may-the-road-rise",
    "kind": "solo",
-   "from": "2027-01-08",
+   "from": "2027-01-01",
    "design": "ireland/may-the-road-rise",
    "name": "May the Road Rise to Meet You",
    "section": "Heritage",

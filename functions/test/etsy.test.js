@@ -320,11 +320,11 @@ test("solo listings: nothing before the day; then a few per run, one product eac
   db.docs.set("etsy/auth", { access: "777.abc", refresh: "r1", expiresAt: Date.now() + 3600e3, shopId: 55 });
   assert.equal((await E.publishDue("2026-12-31")).published, 0);
   assert.equal(calls.length, 0, "Etsy isn't even called");
-  assert.equal((await E.publishDue("2027-01-08")).published, 3);
+  assert.equal((await E.publishDue("2027-01-01")).published, 3);
   const inv = JSON.parse(calls.find((c) => c.u.endsWith("/inventory")).body);
   assert.equal(inv.products.length, 1); assert.deepEqual(inv.products[0].property_values, []); assert.equal(inv.products[0].offerings[0].price, 5.75);
   assert.equal(calls.filter((c) => c.u.endsWith("/images") && c.m === "POST").length, 15);
-  for (let i = 0; i < 8; i++) await E.publishDue("2027-01-08");
+  for (let i = 0; i < 8; i++) await E.publishDue("2027-01-01");
   const drafts = calls.filter((c) => /\/shops\/55\/listings$/.test(c.u) && c.m === "POST");
   assert.equal(drafts.length, 20, "each one made once");
   assert.equal(Object.values(db.get("etsy/listings")).filter((d) => d.state === "active").length, 20);
@@ -338,7 +338,7 @@ test("solo listings: one Etsy refuses is tried 6 times on the same draft, then l
   db.docs.set("etsy/listings", Object.fromEntries(S.slice(1).map((l, i) => [l.id, { listingId: 9000 + i, state: i ? "active" : "inactive" }])));
   const real = globalThis.fetch;
   globalThis.fetch = async (u, o) => (String(u).endsWith("/inventory") ? { ok: false, status: 400, json: async () => ({ error: "no" }) } : real(u, o));
-  for (let i = 0; i < 9; i++) await E.publishDue("2027-01-08");
+  for (let i = 0; i < 9; i++) await E.publishDue("2027-01-01");
   assert.equal(calls.filter((c) => /\/shops\/55\/listings$/.test(c.u) && c.m === "POST").length, 1, "one draft only");
   const d = db.get("etsy/listings")[S[0].id];
   assert.equal(d.tries, 6); assert.equal(d.state, "draft"); assert.equal(d.listingId, 4242);

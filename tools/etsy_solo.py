@@ -7,7 +7,7 @@ import json, sys
 from PIL import Image
 import etsy_photos as P
 
-FROM = "2027-01-08"   # era 1/jan: segurado até o Thiago decidir sobre a foto real (regra do Etsy de out/2026)
+FROM = "2027-01-01"
 PRICE = 5.75      # o mesmo dos ímãs das coleções
 COL = {
  "faith-sikh": ("Sikh", "Faith", ["sikh gift", "sikh magnet", "punjabi gift", "sikh home decor", "gurmukhi", "gurpurab gift", "vaisakhi gift"]),
