@@ -155,6 +155,21 @@ jobs:
         if: inputs.task == 'reprint'
         uses: actions/upload-artifact@v4
         with: { name: reprint, path: handoff/, retention-days: 1 }
+      - name: "Pedidos abertos numa folha só (value vazio = só lista; value = números separados por vírgula)"
+        if: inputs.task == 'print-together'
+        env: { VALUE: "${{ inputs.value }}", GCLOUD_PROJECT: "${{ vars.FIREBASE_PROJECT || 'little-hive-house' }}" }
+        run: |
+          (cd functions && npm install --no-audit --no-fund --omit=dev >/dev/null)
+          node tools/maint/print-together.js
+          [ -f /tmp/out.pdf ] || exit 0
+          mkdir -p handoff && openssl rand -out /tmp/k.bin 32
+          openssl pkeyutl -encrypt -pubin -inkey tools/maint/handoff.pub.pem -pkeyopt rsa_padding_mode:oaep -in /tmp/k.bin -out handoff/k.enc
+          openssl enc -aes-256-cbc -pbkdf2 -salt -in /tmp/out.pdf -out handoff/pdf.enc -pass file:/tmp/k.bin
+          rm -f /tmp/k.bin /tmp/out.pdf
+      - name: "Folha junta: guarda o arquivo trancado por 1 dia"
+        if: inputs.task == 'print-together'
+        uses: actions/upload-artifact@v4
+        with: { name: reprint, path: handoff/, retention-days: 1, if-no-files-found: ignore }
       - name: "Stripe: Apple Pay, Google Pay e Link no pagamento (value = on para ligar)"
         if: inputs.task == 'stripe-wallets'
         env: { VALUE: "${{ inputs.value }}", STRIPE_SECRET_KEY: "${{ secrets.STRIPE_SECRET_KEY }}" }
@@ -537,7 +552,7 @@ jobs:
             ads-next-reel) node tools/maint/ads-next-reel.js ;;
             ads-check-ad) node tools/maint/ads-check-ad.js ;;
             check-ads) echo "(feito nos passos acima)" ;;
-            client-errors|fix-crops|autocrop-check|check-order|check-shippo|check-analytics|addon-allow|batch-check|reprint|ads-state|ads-tune|stripe-wallets|ads-relink|ads-run|market-probe|amazon-probe|amazon-check|amazon-queue|amazon-status|fn-logs|ads-owner-boost|ads-pause-all|set-ads|tiktok-probe|amazon-orders-now|costs-probe|gift-sheet-test|amazon-asins|amazon-kits|amazon-packages|amazon-watch|etsy-off|label-probe|letter-probe|profit-probe|payouts-probe|sales-tax-check|set-label-cost) echo "(done in its own steps above)" ;;
+            client-errors|fix-crops|autocrop-check|check-order|check-shippo|check-analytics|addon-allow|batch-check|reprint|print-together|ads-state|ads-tune|stripe-wallets|ads-relink|ads-run|market-probe|amazon-probe|amazon-check|amazon-queue|amazon-status|fn-logs|ads-owner-boost|ads-pause-all|set-ads|tiktok-probe|amazon-orders-now|costs-probe|gift-sheet-test|amazon-asins|amazon-kits|amazon-packages|amazon-watch|etsy-off|label-probe|letter-probe|profit-probe|payouts-probe|sales-tax-check|set-label-cost) echo "(done in its own steps above)" ;;
             *) echo "::error::Unknown task $TASK"; exit 1 ;;
           esac
 
