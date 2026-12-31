@@ -997,8 +997,9 @@ async function generateBatch(entries, { by = "admin", logos = 0, logoStyle = "cr
     await savePdf(bucket, `${dir}/packing-slips.pdf`, out.slip, label, stamp, by, "slip");
     slipUrl = (await downloadUrl(`${dir}/packing-slips.pdf`, `LHH-packing-slips-${stamp.slice(0, 8)}.pdf`)).url;
   }
+  const paper = await require("./papersheet").forBatch(entries, dir, by);   // bookmarks, stickers and cards of these orders, shared too
   console.log(`[printsheet] batch ${stamp}: ${(out.numbers || []).length} orders, ${out.tiles} tiles, ${out.sheets} sheets`);
-  return { url, slipUrl, sheets: out.sheets, perPage: out.perPage || PER_PAGE, tiles: out.tiles, spaces: out.spaces, logos: out.logos, extras: out.extras || 0, extraSheets: out.extraSheets || [], warnings: out.warnings || [] };
+  return { url, slipUrl, paper, sheets: out.sheets, perPage: out.perPage || PER_PAGE, tiles: out.tiles, spaces: out.spaces, logos: out.logos, extras: out.extras || 0, extraSheets: out.extraSheets || [], warnings: out.warnings || [] };
 }
 
 /** buildPrintSheet(orderId, order) -> Buffer (the magnets PDF). */

@@ -28,15 +28,16 @@ const inches = (size) => { const m = /([\d.]+)\s*×\s*([\d.]+)/.exec(String(size
 
 /** Pure: the pieces of one kind to print, one entry per copy: [{front, back?, w, h, title}]. */
 function plan(order, kind = "bookmark") {
-  const out = [], lang = LANGS.includes(order && order.lang) ? `-${order.lang}` : "";
+  const out = [];
   (order && Array.isArray(order.items) ? order.items : []).forEach((it) => {
     if (!it || it.kind !== "paper" || kindOf(it.type) !== kind) return;
+    const its = it._lang === undefined ? order.lang : it._lang, lang = LANGS.includes(its) ? `-${its}` : "";   // several orders together: each in its own language
     const [w, h] = kind === "bookmark" ? [2, 7] : kind === "card" ? [5, 7] : inches(it.size) || [2, 2];
     const ids = it.custom ? [""] : it.set || [it.id];
     const one = ids.map((id, i) => {
       const [pw, ph] = kind === "sticker" && Array.isArray(it.sizes) && it.sizes[i] ? [it.sizes[i], it.sizes[i]] : [w, h];
       const shop = OF_SHOP.exec(id), url = shop ? `assets/print/${shop[1]}.jpg` : `assets/print/_paper/${id}.jpg`;
-      const p = { front: it.custom ? { path: it.file } : { url, ...(shop ? { or: `assets/art/${shop[1]}.webp` } : {}) }, w: pw, h: ph, title: it.words || it.title };
+      const p = { front: it.custom ? { path: it.file } : { url, ...(shop ? { or: `assets/art/${shop[1]}.webp` } : {}) }, w: pw, h: ph, title: it.words || it.title, ...(it._order ? { order: it._order } : {}) };
       if (kind === "bookmark") p.back = { url: it.custom ? `assets/print/_paper/bookmark/${backOf(it.base)}${lang}_v.jpg` : `assets/print/_paper/${id}_v.jpg` };
       if (kind === "card" && it.custom) {   // made by the customer: our small drawing on the left, their message (or white) on the right
         const base = String(it.base || "").replace(/^(photo|full)-/, "");
@@ -147,6 +148,15 @@ async function build(order, { kind = "bookmark", fetchImpl, readFile } = {}) {
       } else put(await picture(p.front, p.w, p.h, B), s.x - B, s.y - B, s.w + 2 * B, s.h + 2 * B);
     }
     if (pg.back) continue;
+    // several orders on the same sheets: whose piece it is, small and outside the cut
+    for (const s of pg.at) {
+      const num = pieces[s.n].order;
+      if (!num) continue;
+      doc.font("Helvetica").fontSize(5).fillColor("#6a5845");
+      if (kind === "bookmark") doc.text(num, (s.x + s.w + 0.42) * IN, (s.y + s.h / 2 - 0.03) * IN, { width: 0.6 * IN, lineBreak: false });
+      else if (kind === "card") doc.fontSize(7).text(num, (s.x + 0.5) * IN, (s.y - 0.3) * IN, { width: 1.5 * IN, lineBreak: false });
+      else doc.text(num, s.x * IN, (s.y + s.h + 0.115) * IN, { width: s.w * IN, align: "center", lineBreak: false });
+    }
     doc.lineWidth(0.5).strokeColor("#777777");
     for (const s of pg.at) {
       const [a, c] = kind === "bookmark" ? [0.19, 0.36] : kind === "card" ? [0.14, 0.32] : [0.11, 0.15], v = kind === "bookmark" ? [0.17, 0.24] : [a, c];
@@ -181,4 +191,26 @@ async function forOrder(ref, id, order, by, kind = "bookmark") {
   return { meta, link: await require("./printsheet").downloadUrl(path, `${order.number || id}-${KINDS[kind]}.pdf`) };
 }
 
-module.exports = { plan, pages, build, forOrder, setBuilder, KINDS };
+/** Several orders' paper on the same sheets, one PDF per kind of paper (31 Dec 2026): [{kind, url, sheets, pieces, numbers}].
+    A kind that can't be made (a personalized piece still to make) comes back with its reason and doesn't stop the others. */
+async function forBatch(entries, dir, by) {
+  const bucket = deps.bucket(), out = [];
+  for (const kind of Object.keys(KINDS)) {
+    const mine = entries.filter((e) => plan(e.order, kind).length);
+    if (!mine.length) continue;
+    const numbers = mine.map((e) => String(e.order.number || e.id));
+    const all = { number: numbers.join("-"), items: mine.flatMap((e) => (e.order.items || []).map((it) => ({ ...it, _lang: e.order.lang || "", _order: mine.length > 1 ? String(e.order.number || e.id) : "" }))) };
+    try {
+      const r = await builder(all, { kind, readFile: async (p) => (await bucket.file(p).download())[0] });
+      const path = `${dir}/${KINDS[kind]}.pdf`;
+      await bucket.file(path).save(r.pdf, { contentType: "application/pdf", resumable: false, metadata: { cacheControl: "private, max-age=0", metadata: { by } } });
+      out.push({ kind, sheets: r.sheets, pieces: r.pieces, numbers, url: (await require("./printsheet").downloadUrl(path, `LHH-print-together-${KINDS[kind]}.pdf`)).url });
+    } catch (err) {
+      console.error(`[papersheet] batch ${kind}`, err);
+      out.push({ kind, numbers, url: null, error: err instanceof AppError ? err.message : "These sheets could not be made. Try again in a minute." });
+    }
+  }
+  return out;
+}
+
+module.exports = { plan, pages, build, forOrder, forBatch, setBuilder, KINDS };

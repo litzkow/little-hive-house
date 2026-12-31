@@ -905,6 +905,7 @@
       '<a class="tile" href="#orders?tab=to_fulfil"><span class="label">Orders to fulfil</span><span class="value">' + int(h.toFulfil) + '</span><span class="meta">' + int(h.newToFulfil) + ' new · ' + int(h.inProduction) + ' in production</span></a>' +
       '<a class="tile" href="#reports"><span class="label">Refunds this month</span><span class="value' + (h.refundsThisMonth.total ? ' neg' : '') + '">' + money(h.refundsThisMonth.total) + '</span><span class="meta">' + plural(h.refundsThisMonth.count, 'refund') + '</span></a>' +
       '</div>' +
+      printCallout() +
       '<div class="cols"><div>' +
       '<section class="card"><div class="card-head"><div><h2>Sales, last 30 days</h2><p class="sub">What customers paid each day, shipping included</p></div><a class="btn btn-ghost btn-sm" href="#reports">Reports</a></div>' +
       chart('ch-daily', { data: daily, height: 210, highlight: null, labelLast: false, aria: 'Daily sales for the last 30 days. Total ' + money(h.month30.total) }) + '</section>' +
@@ -1026,7 +1027,7 @@
       [['any', 'Any date'], ['today', 'Today'], ['7d', 'Last 7 days'], ['30d', 'Last 30 days'], ['month', 'This month'], ['lastmonth', 'Last month'], ['custom', 'Custom dates…']]
         .map(function (x) { return '<option value="' + x[0] + '"' + (u.range === x[0] ? ' selected' : '') + '>' + x[1] + '</option>'; }).join('') + '</select></label>' +
       '<div class="dates" id="o-dates"' + (u.range === 'custom' ? '' : ' hidden') + '><input class="input" type="date" id="o-from" value="' + esc(u.from) + '" aria-label="From"><span class="muted">to</span><input class="input" type="date" id="o-to" value="' + esc(u.to) + '" aria-label="To"></div></div>' +
-      '<div id="o-bulk"></div><section class="card flush" id="o-list"></section>';
+      '<div id="o-print">' + printCallout() + '</div><div id="o-bulk"></div><section class="card flush" id="o-list"></section>';
     return {
       title: 'Orders', html: html, after: function (main) {
         renderOrderList();
@@ -1077,6 +1078,61 @@
       return a;
     }, 0);
   }
+  /* ---- everything waiting, on the same sheets (31 Dec 2026): the owners never pick orders one by one. An order leaves
+     the list once it was printed (order.printedAt, set by the server when the shared sheets are made). ---- */
+  function pt(en, br) { return LANG() === 'pt' ? br : en; }
+  function paperOf(o) {   /* {sticker, bookmark, card}: how many pieces of each kind */
+    var n = { sticker: 0, bookmark: 0, card: 0 };
+    (o.items || []).forEach(function (it) {
+      if (!it || it.kind !== 'paper') return;
+      var k = /^sticker/.test(it.type) ? 'sticker' : it.type;
+      if (n[k] !== undefined) n[k] += Math.max(1, R.num(it.qty) || 1) * (it.set ? it.set.length : it.count || 1);
+    });
+    return n;
+  }
+  function onSheets(o) {   /* the order's magnets with its gift magnets (the server's usual rule until it chooses them) and extras */
+    var m = printableOf(o), ex = (Array.isArray(o.printExtras) ? o.printExtras : []).reduce(function (a, x) { return a + (x && x.id ? R.num(x.qty) || 1 : 0); }, 0);
+    var g = Array.isArray(o.printGifts) ? o.printGifts.filter(function (x) { return x && x.id; }).length : m ? Math.min(3, 1 + Math.floor(m / 10)) : 0;
+    return { magnets: m, gifts: g, extras: ex, all: m + g + ex };
+  }
+  function hasPrint(o) { var p = paperOf(o); return printableOf(o) + p.sticker + p.bookmark + p.card > 0; }
+  function openToPrint() { return S.orders.filter(function (o) { var st = R.stage(o); return (st === 'to_fulfil' || st === 'in_production') && !waitingCustomer(o) && hasPrint(o); }); }
+  /* a studio design whose print picture isn't drawn yet: the order page draws it when it opens */
+  function toDraw() {
+    return S.orders.filter(function (o) {
+      var st = R.stage(o);
+      return (st === 'to_fulfil' || st === 'in_production') && !waitingCustomer(o) && !o.printedAt && (o.items || []).some(function (it) { return it && it.kind === 'package' && !it.digital && it.design && it.design.slug && typeof it.printFace !== 'string'; });
+    });
+  }
+  function toPrint() { return openToPrint().filter(function (o) { return !o.printedAt; }); }
+  function piecesText(orders) {
+    var t = { m: 0, sticker: 0, bookmark: 0, card: 0 };
+    orders.forEach(function (o) { var p = paperOf(o); t.m += onSheets(o).all; t.sticker += p.sticker; t.bookmark += p.bookmark; t.card += p.card; });
+    var per = R.perSheet(S.settings && S.settings.printCutIn), sheets = Math.ceil(t.m / per);
+    var apart = orders.reduce(function (a, o) { return a + Math.ceil(onSheets(o).all / per); }, 0);
+    var w = function (n, a, b, c, d) { return n ? n + ' ' + (n === 1 ? pt(a, c) : pt(b, d)) : ''; };
+    return { sheets: sheets, saved: apart - sheets, text: [t.m ? w(t.m, 'magnet', 'magnets', 'ímã', 'ímãs') + ' ' + pt('on', 'em') + ' ' + w(sheets, 'sheet', 'sheets', 'folha', 'folhas') : '',
+      w(t.sticker, 'sticker', 'stickers', 'adesivo', 'adesivos'), w(t.bookmark, 'bookmark', 'bookmarks', 'marca-página', 'marca-páginas'), w(t.card, 'card', 'cards', 'cartão', 'cartões')].filter(Boolean).join(' · ') };
+  }
+  function savedText(n) { return n > 0 ? ' <span class="ok-text">' + (n === 1 ? pt('1 sheet saved', 'economiza 1 folha') : pt(n + ' sheets saved', 'economiza ' + n + ' folhas')) + '</span>' : ''; }
+  function printCallout() {
+    var draw = toDraw(), list = toPrint().filter(function (o) { return draw.indexOf(o) < 0; });
+    var first = draw.length ? '<p class="sub">' + pt('Open first, so its artwork gets ready: ', 'Abra antes, para a arte ficar pronta: ') + draw.map(function (o) { return '<a href="#order/' + encodeURIComponent(o.id) + '">' + esc(orderNo(o)) + '</a>'; }).join(', ') + '</p>' : '';
+    if (!list.length) return first ? '<section class="card tint print-now" translate="no"><div>' + first + '</div></section>' : '';
+    var x = piecesText(list), n = list.length;
+    return '<section class="card tint print-now" translate="no"><div><h2>' + (n === 1 ? pt('1 order to print', '1 pedido para imprimir') : pt(n + ' orders to print', n + ' pedidos para imprimir')) + '</h2>' +
+      '<p class="sub">' + esc(x.text) + savedText(x.saved) + '</p>' + first + '</div>' +
+      '<button class="btn btn-honey" type="button" data-act="printWaiting">' + icon('print') + (n === 1 ? pt('Print', 'Imprimir') : pt('Print all together', 'Imprimir tudo junto')) + '</button></section>';
+  }
+  ACT.printWaiting = function (el) { printTogether(el, openToPrint(), toPrint()); };
+  /* on an order's page: this one with the others that are waiting */
+  ACT.printWith = function (el) {
+    var o = findOrder(el.getAttribute('data-order'));
+    if (!o) return;
+    var list = toPrint();
+    if (list.indexOf(o) < 0) list = list.concat([o]);
+    printTogether(el, openToPrint(), list);
+  };
   ACT.bulkPrint = function (el) {
     var ids = Object.keys(S.ui.orders.sel).filter(function (k) { return S.ui.orders.sel[k]; });
     printTogether(el, ids.map(findOrder).filter(Boolean));
@@ -1102,26 +1158,39 @@
       return allDesigns;
     });
   }
-  function printTogether(el, orders) {
+  function printTogether(el, orders, ticked) {
+    var all = orders, pickable = !!ticked && all.length > 1;   /* with a list to pick from, only the ticked ones print */
+    if (ticked) orders = pickable ? ticked : all;
+    var byDate = function (a, b) { return (R.orderDate(a) || R.toMs(a.createdAt)) - (R.orderDate(b) || R.toMs(b.createdAt)); };
+    all = all.slice().sort(byDate);
     orders = orders.slice().sort(function (a, b) { return (R.orderDate(a) || R.toMs(a.createdAt)) - (R.orderDate(b) || R.toMs(b.createdAt)); });
-    var one = orders.length === 1;
+    var one = orders.length === 1 && !pickable;
     /* extras saved on an order (for printing only): with one order they are in the list below to change; with several
        they print after their order's magnets */
     var saved = function (o) { return (Array.isArray(o.printExtras) ? o.printExtras : []).filter(function (x) { return x && x.id; }); };
     var savedN = function (o) { return saved(o).reduce(function (a, x) { return a + (R.num(x.qty) || 1); }, 0); };
-    var mags = orders.reduce(function (a, o) { return a + printableOf(o) + (one ? 0 : savedN(o)); }, 0);
+    var magsOf = function () { return orders.reduce(function (a, o) { var s = onSheets(o); return a + s.magnets + s.gifts + (one ? 0 : savedN(o)); }, 0); };
     var per = R.perSheet(S.settings && S.settings.printCutIn);
     var st = { logos: 0, style: 'cream', extras: one ? saved(orders[0]).map(function (x) { return { id: x.id, title: String(x.title || x.id), coll: String(x.coll || ''), qty: Math.max(1, R.num(x.qty) || 1), border: x.border === 'auto' ? 'auto' : normColour(x.border) }; }) : [] };
     var nExtras = function () { return st.extras.reduce(function (a, x) { return a + x.qty; }, 0); };
     var summary = function () {
-      var n = mags + nExtras() + st.logos, sheets = Math.ceil(n / per), empty = sheets * per - n;
-      var apart = orders.reduce(function (a, o) { return a + Math.ceil(printableOf(o) / per); }, 0) + Math.ceil((nExtras() + st.logos) / per);
+      var n = magsOf() + nExtras() + st.logos, sheets = Math.ceil(n / per), empty = sheets * per - n;
+      var apart = orders.reduce(function (a, o) { return a + Math.ceil((onSheets(o).magnets + onSheets(o).gifts) / per); }, 0) + Math.ceil((nExtras() + st.logos) / per);
       return '<b>' + plural(n, 'magnet') + '</b> · <b>' + plural(sheets, 'sheet') + '</b>' + (sheets ? '<span> · ' + plural(empty, 'empty space') + '</span>' : '') +
-        (apart > sheets ? '<span class="ok-text"> · ' + plural(apart - sheets, 'sheet') + ' saved</span>' : '');
+        (apart > sheets ? '<span class="ok-text"> · ' + plural(apart - sheets, 'sheet') + ' saved</span>' : '') + paperLine();
     };
-    var list = orders.map(function (o) { return '<li><b>' + esc(orderNo(o)) + '</b> <span class="muted">' + esc(custName(o)) + ' · ' + plural(printableOf(o), 'magnet') + (!one && savedN(o) ? ' + ' + plural(savedN(o), 'extra') : '') + '</span></li>'; }).join('');
-    dialog({ title: orders.length === 1 ? 'Print with extra magnets' : 'Print together', ok: 'Make the sheets', html:
-      '<p class="small muted">' + (orders.length === 1 ? 'This order’s magnets, plus any designs and logo magnets you add here, on the same sheets.' : 'These orders share the magnet sheets, one after the other. Each piece has its order number printed small under it, outside the cut.') + '</p>' +
+    var paperLine = function () {
+      var t = { sticker: 0, bookmark: 0, card: 0 };
+      orders.forEach(function (o) { var p = paperOf(o); t.sticker += p.sticker; t.bookmark += p.bookmark; t.card += p.card; });
+      var w = [t.sticker ? t.sticker + ' ' + pt(t.sticker === 1 ? 'sticker' : 'stickers', t.sticker === 1 ? 'adesivo' : 'adesivos') : '', t.bookmark ? t.bookmark + ' ' + pt(t.bookmark === 1 ? 'bookmark' : 'bookmarks', t.bookmark === 1 ? 'marca-página' : 'marca-páginas') : '', t.card ? t.card + ' ' + pt(t.card === 1 ? 'card' : 'cards', t.card === 1 ? 'cartão' : 'cartões') : ''].filter(Boolean);
+      return w.length ? '<br><span translate="no">' + pt('Also: ', 'Também: ') + '<b>' + w.join(', ') + '</b>' + pt(', each on its own paper', ', cada um no seu papel') + '</span>' : '';
+    };
+    var list = pickable ? all.map(function (o) {
+      return '<li translate="no"><label class="check"><input type="checkbox" data-pbo="' + esc(o.id) + '"' + (orders.indexOf(o) >= 0 ? ' checked' : '') + '><span><b>' + esc(orderNo(o)) + '</b> <span class="muted">' + esc(custName(o)) + ' · ' + esc(piecesText([o]).text.replace(/ (em|on) \d+ (folhas?|sheets?)/, '')) +
+        (o.printedAt ? ' · ' + pt('already printed', 'já impresso') : '') + '</span></span></label></li>';
+    }).join('') : orders.map(function (o) { return '<li><b>' + esc(orderNo(o)) + '</b> <span class="muted">' + esc(custName(o)) + ' · ' + plural(printableOf(o), 'magnet') + (!one && savedN(o) ? ' + ' + plural(savedN(o), 'extra') : '') + '</span></li>'; }).join('');
+    dialog({ title: one ? 'Print with extra magnets' : 'Print together', ok: 'Make the sheets', html:
+      '<p class="small muted">' + (one ? 'This order’s magnets, plus any designs and logo magnets you add here, on the same sheets.' : 'These orders share the magnet sheets, one after the other. Each piece has its order number printed small under it, outside the cut.') + '</p>' +
       '<ul class="pb-list">' + list + '</ul>' +
       '<div class="pb-extra"><span><b>Other designs</b><span class="tiny muted">Any design from the shop, as many as you want</span></span>' +
       '<input type="search" id="pb-q" placeholder="Search: a name, a place, a collection" autocomplete="off" enterkeyhint="search">' +
@@ -1131,21 +1200,32 @@
       '<div class="pb-style" role="radiogroup" aria-label="Logo magnet colour"><label><input type="radio" name="pb-style" value="cream" checked> Cream</label><label><input type="radio" name="pb-style" value="honey"> Honey</label></div>' +
       '<p class="small" id="pb-sum">' + summary() + '</p>' }).then(function (ok) {
       if (!ok) return;
+      if (!orders.length && !nExtras() && !st.logos) { toast(pt('Tick at least one order.', 'Marque pelo menos um pedido.'), true); return; }
       busy(el, true, 'Making the sheets…');
+      /* one ticked in a longer list: what is saved on it goes along, so nothing of it is lost */
+      if (!one && orders.length === 1) st.extras = saved(orders[0]).concat(st.extras);
       call('adminPrintBatch', { orderIds: orders.map(function (o) { return o.id; }), logos: st.logos, logoStyle: st.style,
         extras: st.extras.map(function (x) { return x.border ? { id: x.id, qty: x.qty, border: x.border } : { id: x.id, qty: x.qty }; }) }).then(function (res) {
         busy(el, false);
-        if (one) refreshOrder(orders[0].id).then(function () { var y = window.scrollY; route(); window.scrollTo(0, y); });
-        var xs = Array.isArray(res.extraSheets) ? res.extraSheets : [];
+        Promise.all(orders.map(function (o) { return refreshOrder(o.id).catch(function () {}); })).then(function () { var y = window.scrollY; route(); window.scrollTo(0, y); });
+        var xs = Array.isArray(res.extraSheets) ? res.extraSheets : [], papers = Array.isArray(res.paper) ? res.paper : [];
+        var names = { sticker: pt('Stickers', 'Adesivos'), bookmark: pt('Bookmarks', 'Marca-páginas'), card: pt('Cards', 'Cartões') };
         var a = function (url, label) { return url ? '<a class="btn btn-honey" href="' + esc(url) + '" target="_blank" rel="noopener">' + icon('external') + label + '</a>' : ''; };
         dialog({ title: 'Sheets ready', ok: false, cancel: 'Close', html:
-          '<p class="small muted">' + plural(R.num(res.sheets), 'sheet') + ' of ' + (R.num(res.perPage) || 9) + ' magnets: ' + plural(R.num(res.tiles), 'magnet') + ' and ' + plural(R.num(res.spaces), 'empty space') + '. Print the magnets on glossy photo paper at 100%, and the packing slips on plain paper. The links work for about an hour.</p>' +
+          (!res.url ? '' : '<p class="small muted">' + plural(R.num(res.sheets), 'sheet') + ' of ' + (R.num(res.perPage) || 9) + ' magnets: ' + plural(R.num(res.tiles), 'magnet') + ' and ' + plural(R.num(res.spaces), 'empty space') + '. Print the magnets on glossy photo paper at 100%, and the packing slips on plain paper. The links work for about an hour.</p>') +
           (R.num(res.extras) && xs.length ? '<p class="small"><b>' + plural(R.num(res.extras), 'extra magnet') + '</b> <span>' + (xs.length === 1 ? 'on sheet ' + xs[0] : 'on sheets ' + xs.join(', ')) + '</span></p>' : '') +
-          '<p class="row">' + a(res.url, 'Magnets PDF') + a(res.slipUrl, 'Packing slips') + '</p>' });
+          '<p class="row wrap">' + a(res.url, 'Magnets PDF') + papers.map(function (p) { return a(p.url, '<span translate="no">' + names[p.kind] + ' (' + R.num(p.pieces) + ')</span>'); }).join('') + a(res.slipUrl, 'Packing slips') + '</p>' +
+          papers.filter(function (p) { return !p.url; }).map(function (p) { return '<p class="small neg" translate="no"><b>' + names[p.kind] + ' (' + esc((p.numbers || []).join(', ')) + '):</b> ' + pt('couldn’t be made. If a piece is personalized, open the order and make it first.', 'não saiu. Se a peça é personalizada, abra o pedido e faça a peça antes.') + '</p>'; }).join('') });
       }).catch(function (e) { busy(el, false); toast('Couldn’t make the sheets: ' + friendlyError(e), true); });
     });
     var d = document.querySelector('dialog.modal:last-of-type');
     if (!d) return;
+    Array.prototype.forEach.call(d.querySelectorAll('[data-pbo]'), function (c) {
+      c.addEventListener('change', function () {
+        var on = {}; Array.prototype.forEach.call(d.querySelectorAll('[data-pbo]'), function (x) { if (x.checked) on[x.getAttribute('data-pbo')] = 1; });
+        orders = all.filter(function (o) { return on[o.id]; }); sync();
+      });
+    });
     var sync = function () { d.querySelector('#pb-logos').textContent = String(st.logos); d.querySelector('#pb-sum').innerHTML = summary(); };
     Array.prototype.forEach.call(d.querySelectorAll('[data-pb]'), function (b) {
       b.addEventListener('click', function () { st.logos = Math.max(0, Math.min(45, st.logos + Number(b.getAttribute('data-pb')))); sync(); });
@@ -1253,7 +1333,7 @@
     ], 'orders-' + S.ui.orders.tab + '-' + today() + '.csv');
   };
 
-  window.LHHAdmin = { parseHash: parseHash, S: S, VIEWS: VIEWS, ACT: ACT, R: R, h: { esc: esc, money: money, moneyShort: moneyShort, signedMoney: signedMoney, pct: pct, int: int, plural: plural,
+  window.LHHAdmin = { toPrint: toPrint, printPieces: piecesText, parseHash: parseHash, S: S, VIEWS: VIEWS, ACT: ACT, R: R, h: { esc: esc, money: money, moneyShort: moneyShort, signedMoney: signedMoney, pct: pct, int: int, plural: plural,
     fmtDate: fmtDate, fmtDT: fmtDT, ago: ago, days: days, colName: colName, custName: custName, orderNo: orderNo, findOrder: findOrder, qs: qs, icon: icon, chip: chip,
     toast: toast, friendlyError: friendlyError, busy: busy, copyText: copyText, downloadBlob: downloadBlob, downloadCSV: downloadCSV, printDoc: printDoc, pdfTable: pdfTable, today: today, dialog: dialog,
     call: call, refreshOrder: refreshOrder, loadOrders: loadOrders, loadCol: loadCol, loadSettings: loadSettings, loadFrames: loadFrames, chart: chart, hbars: hbars, tile: tile,

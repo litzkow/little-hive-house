@@ -185,3 +185,40 @@ test("reprint: only the picked photos, once each, with the border asked for; the
   await assert.rejects(A.adminPrintBatch({ orderIds: ["r"], reprint: { photos: [] } }, ADMIN), /Pick at least one photo/);
   P.setBatchBuilder(null);
 });
+
+test("everything waiting: paper of several orders shares the sheets too, and the orders are remembered as printed (31 Dec 2026)", async () => {
+  process.env.ADMIN_EMAILS = "owner@lhh.com";
+  const db = new FakeDB(), bucket = new FakeBucket();
+  db.docs.set("settings/supplies", { giftMax: 0 });
+  deps.set({ db, auth: new FakeAuth(), bucket, getDownloadURL: async (f) => `https://dl.example/${f.name}` });
+  const sticker = (n, more) => ({ kind: "paper", type: "sticker", id: "sticker/faith-sikh/chardi-kala", size: "2 × 2 in", qty: n, title: "Chardi Kala", ...more });
+  db.docs.set("orders/a", { number: "LHH-1016", status: "paid", paidAt: "2026-12-30T10:00:00Z", items: [design(5), sticker(5)] });
+  db.docs.set("orders/b", { number: "LHH-1017", status: "paid", paidAt: "2026-12-31T10:00:00Z", lang: "pt", items: [design(1), sticker(6)] });
+  P.setBatchBuilder(async (entries, opts) => {
+    const plan = P.planBatch(entries, opts);
+    return { pdf: Buffer.from("%PDF fake"), slip: null, sheets: plan.sheets, perPage: 9, tiles: plan.tiles.length, spaces: plan.spaces, logos: 0, numbers: plan.numbers, warnings: [] };
+  });
+  const S = require("../papersheet");
+  let fails = false;
+  S.setBuilder(async (order, { kind }) => {
+    if (fails) throw new Error("no");
+    const pieces = S.plan(order, kind);
+    return { pdf: Buffer.from("%PDF paper"), sheets: S.pages(pieces, kind).length, pieces: pieces.length, seen: pieces };
+  });
+  const A = require("../admin");
+  const r = await A.adminPrintBatch({ orderIds: ["a", "b"] }, ADMIN);
+  assert.equal(r.sheets, 1, "6 magnets on one sheet");
+  assert.deepEqual(r.paper.map((p) => [p.kind, p.pieces, p.sheets, p.numbers]), [["sticker", 11, 1, ["LHH-1016", "LHH-1017"]]], "11 stickers on one sheet, not two");
+  assert.ok(r.paper[0].url);
+  assert.ok(db.docs.get("orders/a").printedAt && db.docs.get("orders/b").printedAt);
+  // a kind that fails doesn't stop the magnets, and the orders keep waiting
+  db.docs.set("orders/c", { number: "LHH-1018", status: "paid", items: [design(1), sticker(1)] });
+  fails = true;
+  const f = await A.adminPrintBatch({ orderIds: ["c"] }, ADMIN);
+  assert.ok(f.url && f.paper[0].error && !f.paper[0].url);
+  assert.equal(db.docs.get("orders/c").printedAt, undefined);
+  // each piece knows its order and speaks its order's language
+  const pieces = S.plan({ items: [{ ...sticker(1), _lang: "pt", _order: "LHH-1017" }] }, "sticker");
+  assert.equal(pieces[0].order, "LHH-1017");
+  S.setBuilder(null); P.setBatchBuilder(null);
+});

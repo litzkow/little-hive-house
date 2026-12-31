@@ -718,11 +718,16 @@ async function adminPrintBatch(data, auth) {
     e.order = { ...e.order, printExtras: extras };
     more = [];
   }
+  const refs = data && data.reprint ? [] : entries.map((e) => e.ref);
   entries.forEach((e) => delete e.ref);
   // oldest first, so the pieces follow the order list
   entries.sort((a, b) => String(a.order.paidAt || a.order.createdAt || "").localeCompare(String(b.order.paidAt || b.order.createdAt || "")));
   try {
-    return { ok: true, ...(await printsheet.generateBatch(entries, { by: U.who(auth), logos, logoStyle, extras: more })) };
+    const made = await printsheet.generateBatch(entries, { by: U.who(auth), logos, logoStyle, extras: more });
+    // remembered as printed, so the next "print everything waiting" brings only the new orders (31 Dec 2026)
+    const printedAt = nowIso();
+    if (!(made.paper || []).some((p) => p.error)) await Promise.all(refs.map((r) => r.update({ printedAt }).catch(() => {})));
+    return { ok: true, ...made };
   } catch (err) {
     if (err instanceof AppError) throw err;
     console.error("[adminPrintBatch] build failed", ids, err);
@@ -749,6 +754,13 @@ async function adminPaperMade(data, auth) {
   return { ok: true, id };
 }
 
+/** Everything of the order comes out in one PDF, so opening it means it was printed (order.printedAt, 31 Dec 2026). With
+    magnets and paper together, or two kinds of paper, only "print together" (all of them at once) marks it. */
+function oneSheetOnly(order) {
+  const kinds = new Set((order.items || []).filter(Boolean).map((it) => (it.kind !== "paper" ? "magnets" : /^sticker/.test(it.type) ? "sticker" : it.type)));
+  return kinds.size === 1;
+}
+
 async function adminPrintSheet(data, auth) {
   U.requireAdmin(auth);
   const printsheet = require("./printsheet");
@@ -757,6 +769,7 @@ async function adminPrintSheet(data, auth) {
   if (data && data.which === "paper") {   // bookmarks, stickers, cards: each kind has its own sheets (papersheet.js)
     try {
       const r = await require("./papersheet").forOrder(ref, id, order, U.who(auth), String(data.paper || "bookmark"));
+      if (oneSheetOnly(order)) await ref.update({ printedAt: nowIso() }).catch(() => {});
       return { ok: true, url: r.link.url, expiresAt: r.link.expiresAt, signed: r.link.signed, rebuilt: true, which: "paper", paperSheet: r.meta };
     } catch (err) {
       if (err && err.code === "failed-precondition") throw err;
@@ -827,6 +840,7 @@ async function adminPrintSheet(data, auth) {
   }
   if (!pathOf(meta)) fail("failed-precondition", which === "slip" ? "The packing slip could not be made." : "Nothing in this order prints on the magnet sheets (packages and custom orders are made by hand).");
   const link = await printsheet.downloadUrl(pathOf(meta), printsheet.fileName(order, which));
+  if (which === "sheet" && !(data && data.faces) && oneSheetOnly(order)) await ref.update({ printedAt: nowIso() }).catch(() => {});
   return { ok: true, url: link.url, expiresAt: link.expiresAt, signed: link.signed, rebuilt, which, printSheet: meta };
 }
 

@@ -12,7 +12,9 @@ const P = require("../../functions/printsheet");
 const say = (s) => console.log(`::notice title=juntos::${s}`);
 (async () => {
   const db = deps.db(), bucket = deps.bucket();
-  const nums = String(process.env.VALUE || "").split(",").map((s) => s.trim()).filter((s) => /^LHH-\d+$/.test(s));
+  // "LHH-1,LHH-2|auto|LHH-1:0:thank-you-serif": a cor da borda de todos (auto = a cor do ímã) e trocas de brinde
+  const [who, border, swaps] = String(process.env.VALUE || "").split("|");
+  const nums = who.split(",").map((s) => s.trim()).filter((s) => /^LHH-\d+$/.test(s));
   const open = [];
   for (const st of ["paid", "in_production", "partially_refunded"]) (await db.collection("orders").where("status", "==", st).get()).docs.forEach((d) => open.push(d));
   open.sort((a, b) => String(a.data().paidAt || a.data().createdAt).localeCompare(String(b.data().paidAt || b.data().createdAt)));
@@ -30,7 +32,18 @@ const say = (s) => console.log(`::notice title=juntos::${s}`);
   if (process.env.VALUE === "ultima") return latest();   // a folha que já foi feita, sem montar outra
   if (!nums.length) return;
   const ids = nums.map((n) => { const d = open.find((x) => x.data().number === n); if (!d) throw new Error(`${n} não está aberto`); return d.id; });
-  const r = await require("../../functions/admin").adminPrintBatch({ orderIds: ids }, { uid: "github-maint", token: { admin: true, email: "maint@littlehivehouse.com" } });
+  const auth = { uid: "github-maint", token: { admin: true, email: "maint@littlehivehouse.com" } }, A = require("../../functions/admin");
+  for (const x of String(swaps || "").split(",").filter(Boolean)) {
+    const [n, i, slug] = x.split(":");
+    const look = await A.adminGiftSwap({ orderId: ids[nums.indexOf(n)], look: true }, auth);
+    say(`brinde ${slug}: já saiu ${(look.used || {})[`_gift/${slug}`] || 0} vez(es)`);
+    await A.adminGiftSwap({ orderId: ids[nums.indexOf(n)], index: Number(i), slug }, auth);
+  }
+  if (P.borderColour(border, null)) for (const id of ids) {
+    const d = await db.collection("orders").doc(id).get(), o = d.data();
+    await d.ref.update({ printBorders: { all: P.borderColour(border, null), items: {}, photos: {} }, ...(o.printSheet ? { printSheet: { ...o.printSheet, v: 0, stale: "framing" } } : {}) });
+  }
+  const r = await A.adminPrintBatch({ orderIds: ids }, { uid: "github-maint", token: { admin: true, email: "maint@littlehivehouse.com" } });
   say(`pronto: ${r.sheets} folha(s), ${r.tiles} ímãs, ${r.spaces} espaços livres, avisos: ${(r.warnings || []).join("; ") || "nenhum"}`);
   await latest();
 })().catch((e) => { console.log(`::error title=juntos::${e.message}`); process.exit(1); });

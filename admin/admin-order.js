@@ -869,12 +869,19 @@
       '<p class="small">Then, in Terminal, in the <b>little-hive-house</b> folder:</p><code class="code">' + esc(cmd) +
       '<button class="icon-btn" type="button" data-act="copy" data-copy="' + esc(cmd.replace(/ \\\n {2}/g, ' ')) + '" aria-label="Copy command">' + icon('copy') + '</button></code>' +
       '<span class="small muted">It saves <b>' + esc(folderOf(o)) + '.pdf</b> on your Desktop.' + (!hasPhotos && !designs ? ' Change <code>--copies</code> if the order mixes designs.' : '') + '</span></div></details>';
+    /* other orders waiting: together they use less paper (31 Dec 2026) */
+    var A = window.LHHAdmin, mates = A.toPrint ? A.toPrint().filter(function (x) { return x.id !== o.id; }) : [], together = '';
+    if (mates.length && (tiles || paper) && ['paid', 'in_production', 'partially_refunded'].indexOf(o.status) >= 0) {
+      var tx = A.printPieces(mates.concat([o]));
+      together = '<div class="print-with" translate="no"><p><b>' + (mates.length === 1 ? T('1 more order is waiting', 'Tem mais 1 pedido esperando') : T(mates.length + ' more orders are waiting', 'Tem mais ' + mates.length + ' pedidos esperando')) + '</b><span class="small muted">' + T('Together: ', 'Juntos: ') + esc(tx.text) + '</span></p>' +
+        '<button class="btn btn-honey" type="button" data-act="printWith" data-order="' + esc(o.id) + '">' + icon('print') + T('Print together', 'Imprimir junto') + '</button></div>';
+    }
     return '<section class="card tint"><div class="card-head"><div><h2>Print this order</h2><p class="sub">' + h.plural(mags, 'magnet') + (tiles !== mags ? ' · ' + tiles + ' on the sheets' : '') + '</p></div>' +
       '<button class="btn btn-ghost btn-sm" data-act="slip">' + icon('print') + 'Packing slip</button></div>' +
-      '<div class="row wrap" style="gap:10px;margin-bottom:8px">' +
-      (tiles ? '<button class="btn btn-honey" data-act="printSheet" data-which="sheet">' + icon('print') + 'Magnets PDF (glossy)</button>' : '') +
+      together + '<div class="row wrap" style="gap:10px;margin-bottom:8px">' +
+      (tiles ? '<button class="btn ' + (together ? 'btn-ghost' : 'btn-honey') + '" data-act="printSheet" data-which="sheet">' + icon('print') + 'Magnets PDF (glossy)</button>' : '') +
       [[marks, 'bookmark', T('Bookmarks PDF', 'PDF dos marca-páginas')], [sticks, 'sticker', T('Stickers PDF', 'PDF dos adesivos')], [cards, 'card', T('Cards PDF', 'PDF dos cartões')]].map(function (x) {
-        return x[0] ? '<button class="btn btn-honey" data-act="printSheet" data-which="paper" data-paper="' + x[1] + '">' + icon('print') + esc(x[2]) + '</button>' : ''; }).join('') +
+        return x[0] ? '<button class="btn ' + (together ? 'btn-ghost' : 'btn-honey') + '" data-act="printSheet" data-which="paper" data-paper="' + x[1] + '">' + icon('print') + esc(x[2]) + '</button>' : ''; }).join('') +
       '<button class="btn ' + (tiles || paper ? 'btn-ghost' : 'btn-honey') + '" data-act="printSheet" data-which="slip">' + icon('print') + 'Packing slip PDF</button>' +
       '<button class="btn btn-ghost btn-sm" data-act="printSheet" data-rebuild="1" title="Make the PDFs again from the photos and designs">' + icon('refresh') + 'Rebuild</button>' +
       (o.status !== 'pending' ? '<button class="btn btn-ghost btn-sm" data-act="printPlus" data-order="' + esc(o.id) + '" title="Put other designs or logo magnets on this order’s sheets">' + icon('plus') + 'Add magnets to the sheet</button>' : '') +
