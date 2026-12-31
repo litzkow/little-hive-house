@@ -351,7 +351,7 @@ test("buy N, get M free: the biggest deal first", () => {
   assert.deepEqual([3, 4, 8, 9, 12, 13, 16, 25, 32].map((n) => freeOf(n, tiers)), [0, 1, 2, 3, 3, 4, 6, 9, 12]);
 });
 
-/* ---- the paper line (30 Dec 2026): bookmarks $4.99, 3 for $12, 6 for $22..., no ready-made sets, and pieces the customer made ---- */
+/* ---- the paper line (30 Dec 2026): bookmarks $4.50, 3 for $11, 6 for $20..., no ready-made sets, and pieces the customer made ---- */
 test("paper: the site and the server have the same prices per type", () => {
   const src = fs.readFileSync(SITE_JS, "utf8"), P2 = JSON.parse(/var PAPER = (\{.*?\});/.exec(src)[1]);
   assert.deepEqual(P2, Object.fromEntries(Object.entries(catalog.paper.types).map(([k, t]) => [k, t.deals ? [t.price, t.deals] : [t.price]])));
@@ -365,12 +365,12 @@ test("paper: the steps mix designs, never mix with magnets, and always give the 
     assert.equal(t.total, c(siteTotals(site, NO_SALE).total), JSON.stringify(cart));
     return t.goods;
   };
-  assert.equal(total([{ kind: "paper", id: one, qty: 1 }]), 499);
-  assert.equal(total([{ kind: "paper", id: one, qty: 2 }, { kind: "paper", id: two, qty: 1 }]), 1200);
-  assert.equal(total([{ kind: "paper", id: one, qty: 2 }, { kind: "design", id: designIds[0], qty: 1 }]), 1498);
-  assert.equal(total([{ kind: "paper", id: one, qty: 7 }]), 2200 + 499);
-  assert.equal(total([{ kind: "paper", id: one, qty: 9 }, { kind: "paper", id: card, qty: 6 }]), 3400 + 2400);
-  assert.equal(total([{ kind: "paper", id: one, qty: 30 }]), 7200 + 2200);   // no big-order % on top
+  assert.equal(total([{ kind: "paper", id: one, qty: 1 }]), 450);
+  assert.equal(total([{ kind: "paper", id: one, qty: 2 }, { kind: "paper", id: two, qty: 1 }]), 1100);
+  assert.equal(total([{ kind: "paper", id: one, qty: 2 }, { kind: "design", id: designIds[0], qty: 1 }]), 1400);
+  assert.equal(total([{ kind: "paper", id: one, qty: 7 }]), 2000 + 450);
+  assert.equal(total([{ kind: "paper", id: one, qty: 9 }, { kind: "paper", id: card, qty: 6 }]), 3100 + 2400);
+  assert.equal(total([{ kind: "paper", id: one, qty: 30 }]), 6600 + 2000);   // no big-order % on top
   for (let n = 1; n < 60; n++) assert.ok(total([{ kind: "paper", id: card, qty: n }]) <= total([{ kind: "paper", id: card, qty: n + 1 }]), String(n));
   const t = priceCart([{ kind: "paper", id: one, qty: 30 }, { kind: "design", id: designIds[0], qty: 3 }], catalog);
   assert.equal(t.totals.magnets, 3);
@@ -380,7 +380,7 @@ test("paper: the steps mix designs, never mix with magnets, and always give the 
 test("paper: a bookmark the customer made needs its file; unknown ones are refused", () => {
   const file = "uploads/abc123def/line-1/1.png";
   const r = priceCart([{ kind: "paper", id: "custom/bookmark", file, words: "Luna", qty: 2 }], catalog);
-  assert.deepEqual([r.items[0].custom, r.items[0].file, r.items[0].words, r.items[0].unit], [true, file, "Luna", 4.99]);
+  assert.deepEqual([r.items[0].custom, r.items[0].file, r.items[0].words, r.items[0].unit], [true, file, "Luna", 4.5]);
   for (const l of [{ id: "custom/bookmark" }, { id: "custom/nope", file }, { id: "bookmark/nope" }, { id: "custom/bookmark", file: "prints/x/y.png" }]) {
     assert.throws(() => priceCart([{ kind: "paper", qty: 1, ...l }], catalog), (e) => e.code === "invalid-argument", JSON.stringify(l));
   }
@@ -390,11 +390,11 @@ test("stickers are sold in packs only: picked one by one, or the customer's own"
   const one = "sticker/places/new-york-poster", file = "uploads/abc123/p1/1.png", six = Array(5).fill(one).concat("sticker/world/paris-poster-pt");
   const go = (l) => priceCart([{ kind: "paper", qty: 1, ...l }], catalog);
   const r = go({ id: "sticker-pack/6", set: six, qty: 2 });
-  assert.deepEqual([r.totals.goods, r.items[0].set, r.items[0].title], [2400, six, "Your own pack, 6 stickers"]);
-  assert.equal(go({ id: "sticker-pack/12", set: six.concat(six) }).totals.goods, 1800);
-  assert.equal(go({ id: "sticker-pack/20", set: six.concat(six, six, six.slice(4)) }).totals.goods, 2800);
+  assert.deepEqual([r.totals.goods, r.items[0].set, r.items[0].title], [1800, six, "Your own pack, 6 stickers"]);
+  assert.equal(go({ id: "sticker-pack/12", set: six.concat(six) }).totals.goods, 1500);
+  assert.equal(go({ id: "sticker-pack/20", set: six.concat(six, six, six.slice(4)) }).totals.goods, 2000);
   const own = go({ id: "custom/sticker", file, count: 12 }), big = go({ id: "custom/sticker-big", file, count: 6 });
-  assert.deepEqual([own.totals.goods, own.items[0].count, own.items[0].title, big.totals.goods], [1800, 12, "12 personalized stickers", 2100]);
+  assert.deepEqual([own.totals.goods, own.items[0].count, own.items[0].title, big.totals.goods], [1500, 12, "12 personalized stickers", 1350]);
   assert.equal(priceCart([{ kind: "paper", id: "sticker-pack/6", set: six, qty: 1 }, { kind: "paper", id: "sticker-pack/6", set: six.slice().reverse(), qty: 1 }], catalog).items.length, 2);
   for (const l of [{ id: one }, { id: one, qty: 12 }, { id: "sticker-pack/6", set: six.slice(1) }, { id: "sticker-pack/6" }, { id: "sticker-pack/3", set: six.slice(3) }, { id: "sticker-pack/6", set: six.slice(1).concat("bookmark/bloom") },
     { id: "sticker-pack/6", set: six.slice(1).concat("card/cozy-cat") }, { id: "custom/sticker", file }, { id: "custom/sticker", file, count: 5 }, { id: "custom/sticker", file, count: 24 }]) assert.throws(() => go(l), (e) => e.code === "invalid-argument", JSON.stringify(l));
@@ -403,7 +403,7 @@ test("stickers are sold in packs only: picked one by one, or the customer's own"
 test("a sticker pack mixes sizes: each one at its size's price for that many, and it prints at its size", () => {
   const one = "sticker/places/new-york-poster", go = (sizes, n = sizes.length) => priceCart([{ kind: "paper", id: `sticker-pack/${n}`, set: Array(n).fill(one), sizes, qty: 1 }], catalog);
   const r = go([2, 2, 3, 2, 3, 2]);
-  assert.deepEqual([r.totals.goods, r.items[0].type, r.items[0].size, r.items[0].sizes], [1500, "sticker", "2 in (4) · 3 in (2)", [2, 2, 3, 2, 3, 2]]);
+  assert.deepEqual([r.totals.goods, r.items[0].type, r.items[0].size, r.items[0].sizes], [1050, "sticker", "2 in (4) · 3 in (2)", [2, 2, 3, 2, 3, 2]]);
   for (const [s, k] of [[2, "sticker"], [3, "sticker-big"], [4, "sticker-xl"]]) for (const [n, p] of catalog.paper.types[k].packs) {
     const x = go(Array(n).fill(s));
     assert.deepEqual([x.totals.goods, x.items[0].type, x.items[0].size, x.items[0].sizes], [p * 100, k, `${s} × ${s} in`, undefined]);
@@ -418,11 +418,11 @@ test("letter mail: small orders of only cards, bookmarks or stickers ship for $1
   const card = of("card"), mark = of("bookmark"), st = Object.keys(catalog.paper.items).find((k) => catalog.paper.items[k].type === "sticker" && !catalog.paper.items[k].set);
   const pack = (n) => ({ kind: "paper", id: `sticker-pack/${n}`, set: Array(n).fill(st), qty: 1 });
   const L = (id, qty) => ({ kind: "paper", id, qty });
-  const packLine = (n) => ({ id: `sticker-pack/${n}~a`, kind: "paper", type: "sticker", price: { 6: 12, 12: 18, 20: 28 }[n], qty: 1, set: n });
+  const packLine = (n) => ({ id: `sticker-pack/${n}~a`, kind: "paper", type: "sticker", price: { 6: 9, 12: 15, 20: 20 }[n], qty: 1, set: n });
   const cases = [
     [[L(card, 1)], [paperLine(card, 1)], 150], [[L(card, 3)], [paperLine(card, 3)], 150], [[L(card, 4)], [paperLine(card, 4)], 549],
     [[L(mark, 6)], [paperLine(mark, 6)], 150], [[L(mark, 7)], [paperLine(mark, 7)], 549], [[pack(20)], [packLine(20)], 150],
-    [[pack(12), L(card, 1)], [packLine(12), paperLine(card, 1)], 150], [[pack(20), L(card, 2)], [packLine(20), paperLine(card, 2)], 0],
+    [[pack(12), L(card, 1)], [packLine(12), paperLine(card, 1)], 150], [[pack(20), L(card, 2)], [packLine(20), paperLine(card, 2)], 549],
     [[L(card, 1), { kind: "design", id: designIds[0], qty: 1 }], [paperLine(card, 1), { id: designIds[0], kind: "design", price: 5, qty: 1 }], 549],
   ];
   for (const [cart, site, ship] of cases) {

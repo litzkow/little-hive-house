@@ -5,7 +5,7 @@ window.LHH_LOCALE = { en: 'en-US', es: 'es-US', pt: 'pt-BR', zh: 'zh-CN', fil: '
   var SHIPPING = 5.49, FREE_SHIP_AT = 35;
   var LETTER = {price: 1.5, max: 3, size: {'card': 1, 'bookmark': 0.5, 'sticker': 0.1, 'sticker-big': 0.15, 'sticker-xl': 0.2}};   /* small paper orders go with stamps, no tracking: same as functions/pricing.js */
   var VOLUME = [[100, 25], [50, 20], [20, 10]];
-  var PAPER = {"bookmark":[4.99,[[3,12],[6,22],[12,40],[24,72]]],"sticker":[12],"sticker-big":[21],"sticker-xl":[30],"card":[4.99,[[3,12],[5,20],[10,36],[20,64],[50,140]]]};   /* price, [N, $X] steps; the stickers: the smallest pack, they are never sold one by one (tools/papel/catalogo.py) */
+  var PAPER = {"bookmark":[4.5,[[3,11],[6,20],[12,36],[24,66]]],"sticker":[9],"sticker-big":[13.5],"sticker-xl":[21],"card":[4.99,[[3,12],[5,20],[10,36],[20,64],[50,140]]]};   /* price, [N, $X] steps; the stickers: the smallest pack, they are never sold one by one (tools/papel/catalogo.py) */
   var SALE = {"name":"Black Friday","start":"2026-11-20T05:00:00Z","end":"2026-12-01T05:00:00Z","pct":20,"free":[[10,6],[6,3],[3,1]],"days":[{"name":"Black Friday","start":"2026-11-27T05:00:00Z","end":"2026-11-28T05:00:00Z","pct":30,"freeShipping":true}]};   /* the store-wide sale (tools/catalog.py SALE = catalog.json rules.sale): the server prices it the same way */
   /* when an order placed today arrives (assets/delivery.js), shown in the quick view, the cart and the shipping page */
   var ETA = '';
@@ -187,7 +187,7 @@ window.LHH_LOCALE = { en: 'en-US', es: 'es-US', pt: 'pt-BR', zh: 'zh-CN', fil: '
       if (l.kind !== 'package' && l.kind !== 'paper') own += l.price * l.qty;
       if (l.kind === 'paper' && !l.set) paperN[l.type] = (paperN[l.type] || 0) + l.qty;
     });
-    Object.keys(paperN).forEach(function (k) {   /* bookmarks 3 for $12, cards 5 for $20... each type on its own */
+    Object.keys(paperN).forEach(function (k) {   /* bookmarks 3 for $11, cards 5 for $20... each type on its own */
       var p = PAPER[k];
       if (p) paperDisc += paperN[k] * Math.round(p[0] * 100) - bestOf(paperN[k], Math.round(p[0] * 100), p[1]);
     });

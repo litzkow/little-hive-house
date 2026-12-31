@@ -63,12 +63,12 @@ PAGES = {
                      lede="For the page you’ll come back to. Printed on both sides, laminated and cut by hand, with room on the back for the books you loved.",
                      facts=("2 × 7 inches", "Laminated", "Printed on both sides"), hero=("one-more-chapter", "bloom", "new-york", "page-by-page"),
                      title="Bookmarks, laminated and printed on both sides",
-                     desc="Laminated 2 x 7 inch bookmarks for readers: flowers, places, faith and kind words, in 10 languages. $4.99 each, 3 for $12, 6 for $22."),
+                     desc="Laminated 2 x 7 inch bookmarks for readers: flowers, places, faith and kind words, in 10 languages. $4.50 each, 3 for $11, 6 for $20."),
     "sticker": dict(file="stickers.html", key="sticker", h1="Stickers", all="Pick your own pack", what="sticker", sets="Sticker packs", own="Make your own sticker",
                     lede="Our paintings, ready to stick on a laptop, a notebook or a water bottle. Printed on vinyl and cut by hand.",
                     facts=("2, 3 or 4 inches", "Vinyl", "Square, straight edges"), hero=("cute-love-06", "furry-friends/walk-time-painted", "great-masters/the-great-wave-painted", "night-sky/to-the-moon-and-back"),
                     title="Vinyl stickers from our own paintings",
-                    desc="Vinyl stickers in three sizes, 2, 3 and 4 inches: places, pets, food, seasons, great paintings and kind words, in 10 languages. Pick each one and its size: packs of 6, 12 or 20, from $12."),
+                    desc="Vinyl stickers in three sizes, 2, 3 and 4 inches: places, pets, food, seasons, great paintings and kind words, in 10 languages. Pick each one and its size: packs of 6, 12 or 20, from $9."),
     "card": dict(file="cards.html", key="card", h1="Cards", all="All cards", what="card", own="Make your own card",
                  lede="For birthdays, thank-yous and just because. A few words inside, room for yours, and a white envelope.",
                  facts=("5 × 7 inches folded", "Room to write inside", "White envelope included"), hero=("cozy-cat", "birthday-night", "communion-chalice"),
@@ -154,7 +154,7 @@ def money(p):
 
 
 def deals(t):
-    """Every step: "3 for $12", "6 for $22"... or the sizes of a sticker pack (Thiago, 30 Dec 2026: all the prices in sight)."""
+    """Every step: "3 for $11", "6 for $20"... or the sizes of a sticker pack (Thiago, 30 Dec 2026: all the prices in sight)."""
     return " ".join(f'<b class="deal">{n} for {money(p)}</b>' for n, p in t.get("packs") or t["deals"])
 
 
@@ -563,8 +563,8 @@ def doors(b, pg):
     photos = "".join(f'<span class="m">{b.showcase_img(pg, o, n, lazy=False)}</span>' for o, n in (("pets", 3), ("wedding", 1), ("baby", 1)))
     own = "".join(f'<span class="m"><img src="{pg.p}assets/occasions/{sl}.webp" alt="" width="360" height="360" loading="lazy" decoding="async"></span>' for sl in ("p-family-2", "p-pets-1", "p-baby-2"))
     ds = [("designs", "shop.html", mags, "Magnets", "Places, seasons, pets, great paintings and kind words. $5 each, 3 for $12.", "Shop magnets"),
-          ("bookmarks", "bookmarks.html", fan(["bookmark/one-more-chapter", "bookmark/bloom", "bookmark/new-york", "bookmark/this-too-shall-pass"]), "Bookmarks", "Laminated, printed on both sides, with room for the books you loved. $4.99 each, 3 for $12.", "Shop bookmarks"),
-          ("stickers", "stickers.html", fan(["sticker/furry-friends/walk-time-painted", "sticker/world/santorini-poster", "sticker/night-sky/to-the-moon-and-back"]), "Stickers", "Pick each one from all our designs: packs of 6, 12 or 20, from $12.", "Shop stickers"),
+          ("bookmarks", "bookmarks.html", fan(["bookmark/one-more-chapter", "bookmark/bloom", "bookmark/new-york", "bookmark/this-too-shall-pass"]), "Bookmarks", "Laminated, printed on both sides, with room for the books you loved. $4.50 each, 3 for $11.", "Shop bookmarks"),
+          ("stickers", "stickers.html", fan(["sticker/furry-friends/walk-time-painted", "sticker/world/santorini-poster", "sticker/night-sky/to-the-moon-and-back"]), "Stickers", "Pick each one from all our designs: packs of 6, 12 or 20, from $9.", "Shop stickers"),
           ("cards", "cards.html", fan(["card/cozy-cat", "card/birthday-marigold"]), "Cards", "5 × 7 in, a few words and room to write inside, white envelope included. $4.99 each, 3 for $12.", "Shop cards"),
           ("faith", "faith.html", fan(["bookmark/saint-francis", "card/hanukkah-menorah", "bookmark/faith-hope-love"]), "Faith", "Blessings, sacred words and holy days from ten traditions: magnets, bookmarks, cards and stickers.", "Shop faith"),
           ("funny", "cards.html?theme=funny", fan(["card/funny-cake-crash", "card/funny-proud-llama"]), "Funny cards", "For the friend who laughs at everything. $4.99 each, 3 for $12.", "Shop funny cards"),

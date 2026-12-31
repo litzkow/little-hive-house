@@ -83703,52 +83703,71 @@
    "bookmark": {
     "name": "Bookmark",
     "size": "2 × 7 in",
-    "price": 4.99,
+    "price": 4.5,
     "bundle": {
      "size": 3,
-     "price": 12
+     "price": 11
     },
     "deals": [
      [
       3,
-      12
+      11
      ],
      [
       6,
-      22
+      20
      ],
      [
       12,
-      40
+      36
      ],
      [
       24,
-      72
+      66
      ]
     ]
    },
    "sticker": {
     "name": "Sticker",
     "size": "2 × 2 in",
-    "price": 12,
+    "price": 9,
     "packs": [
      [
       6,
-      12
+      9
      ],
      [
       12,
-      18
+      15
      ],
      [
       20,
-      28
+      20
      ]
     ]
    },
    "sticker-big": {
     "name": "Large sticker",
     "size": "3 × 3 in",
+    "price": 13.5,
+    "packs": [
+     [
+      6,
+      13.5
+     ],
+     [
+      12,
+      21
+     ],
+     [
+      20,
+      30
+     ]
+    ]
+   },
+   "sticker-xl": {
+    "name": "Extra large sticker",
+    "size": "4 × 4 in",
     "price": 21,
     "packs": [
      [
@@ -83761,26 +83780,7 @@
      ],
      [
       20,
-      56
-     ]
-    ]
-   },
-   "sticker-xl": {
-    "name": "Extra large sticker",
-    "size": "4 × 4 in",
-    "price": 30,
-    "packs": [
-     [
-      6,
-      30
-     ],
-     [
-      12,
-      54
-     ],
-     [
-      20,
-      84
+      50
      ]
     ]
    },

@@ -135,7 +135,7 @@
       $('.tray-edit').hidden = open < 0; $('.tray-buy').hidden = open >= 0; if (open >= 0) press('data-slot-size', sizes[open]);
       document.body.classList.toggle('has-tray', got.length > 0);
       press('data-pack-size', size); press('data-size', next);
-      document.querySelectorAll('[data-pack-price]').forEach(function (b) { b.textContent = '$' + T[next][b.getAttribute('data-pack-price')]; });
+      document.querySelectorAll('[data-pack-price]').forEach(function (b) { b.textContent = usd(T[next][b.getAttribute('data-pack-price')] * 100); });
       document.querySelectorAll('[data-size-each]').forEach(function (b) { b.textContent = usd(each(b.getAttribute('data-size-each'))); });
       try { localStorage.setItem(KEY, JSON.stringify({ n: size, s: got, z: sizes, x: next })); } catch (e) {}
     }

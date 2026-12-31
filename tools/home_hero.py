@@ -35,13 +35,13 @@ HERO_MAGNETS = [
 _B = "assets/art/_paper/bookmark/"
 HERO_TABLE = [
     ("card", "assets/art/_paper/card/birthday-blush", "cards.html", "Card", "$4.99", (59, 25), (5, 57.2), -2.2),
-    ("bm", _B + "one-more-chapter", "bookmarks.html", "Bookmark", "$4.99", (76.6, 24.5), (46.5, 57.2), 1.6),
-    ("bm", _B + "bloom", "bookmarks.html", "Bookmark", "$4.99", (84, 26), (63.5, 57.8), -1.4),
+    ("bm", _B + "one-more-chapter", "bookmarks.html", "Bookmark", "$4.50", (76.6, 24.5), (46.5, 57.2), 1.6),
+    ("bm", _B + "bloom", "bookmarks.html", "Bookmark", "$4.50", (84, 26), (63.5, 57.8), -1.4),
     ("sq", _A + "places/new-york-poster", "shop.html", "Magnet", "$5", (91.8, 25), (81, 57.2), 2),
     ("sq", _S + "family-1", "photo-magnets.html", "Your photos", "$4", (91.6, 41.5), (80.6, 67.8), -2),
-    ("sq", _A + "great-masters/the-great-wave-painted", "stickers.html", "Sticker packs", "$12", (92, 58), (81.2, 78.4), 1.4),
+    ("sq", _A + "great-masters/the-great-wave-painted", "stickers.html", "Sticker packs", "$9", (92, 58), (81.2, 78.4), 1.4),
     ("sq", None, "", "", "$5", (59.4, 77.5), (5, 89.4), 1.8),
-    ("sq", _A + "world/santorini-poster", "stickers.html", "Sticker packs", "$12", (67.4, 78.3), (24, 90), -1.6),
+    ("sq", _A + "world/santorini-poster", "stickers.html", "Sticker packs", "$9", (67.4, 78.3), (24, 90), -1.6),
     ("sq", _S + "pets-1", "photo-magnets.html", "Your photos", "$4", (75.4, 77.6), (43, 89.3), 2.2),
     ("sq", _A + "kitchen-words/just-a-pinch-painted", "shop.html", "Magnet", "$5", (83.4, 78.4), (62, 90), -1.8),
 ]

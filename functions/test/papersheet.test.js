@@ -60,7 +60,7 @@ test("cards: outside and inside on two pages, in the card's language", () => {
   const g = S.pages(p, "card");
   assert.equal(g.length, 14);
   assert.ok(g.every((x, i) => !!x.back === (i % 2 === 1)));
-  assert.equal(P.priceCart([{ kind: "paper", id: "sticker-pack/6", set: ["sticker/cute-love-06", "sticker/cute-dino-01", "sticker/places/new-york-poster", "sticker/furry-friends/walk-time-painted", "sticker/night-sky/to-the-moon-and-back", "sticker/cute-love-06"], qty: 1 }, { kind: "paper", id: "card/cozy-cat", qty: 5 }], c).pricing.total, 37.49);
+  assert.equal(P.priceCart([{ kind: "paper", id: "sticker-pack/6", set: ["sticker/cute-love-06", "sticker/cute-dino-01", "sticker/places/new-york-poster", "sticker/furry-friends/walk-time-painted", "sticker/night-sky/to-the-moon-and-back", "sticker/cute-love-06"], qty: 1 }, { kind: "paper", id: "card/cozy-cat", qty: 5 }], c).pricing.total, 34.49);
   for (const id of ["card/places/new-york-poster", "card/holidays/happy-birthday", "sticker/bee-kind/bee-kind"]) assert.throws(() => P.priceCart([{ kind: "paper", id, qty: 1 }], c));
 });
 
