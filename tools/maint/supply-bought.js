@@ -27,6 +27,12 @@ const ADMIN = { uid: "claude", token: { admin: true, email: "claude" } };
       continue;
     }
     let s = v0.supplies.find((x) => x.id === p.id);
+    if (p.use) {   // how it's used from now on: {"id":"vinyl-stickers","use":{"per":"sticker_sheet","rate":1}}
+      if (!s) throw new Error(`no material "${p.id}"`);
+      console.log(`${DRY ? "would set" : "set"} "${s.name}": ${p.use.rate} per ${p.use.per} (was ${s.rate} per ${s.per})`);
+      if (!DRY) await db.collection("supplies").doc(p.id).update({ per: p.use.per, rate: p.use.rate, since: new Date().toISOString(), qty: s.left, usedExtra: 0 });
+      continue;
+    }
     if (!s && p.new) {   // a material the shop didn't have: {"new":{"name","unit","per","rate","low","group"}}
       if (DRY) { console.log(`would create "${p.new.name}" with ${p.qty} ${p.new.unit} and log $${p.cost}`); continue; }
       await S.adminSupplies({ action: "list" }, ADMIN);
