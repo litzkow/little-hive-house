@@ -370,28 +370,37 @@ def piece(l, i, k="en", n=0):
     return f'<img src="{art(i, k)}">'
 
 
-# Fundo da primeira foto (Thiago, 31/dez/2026: "o fundo tem que ser mais liso, focar mais no produto e esquecer o que está em volta"):
-# uma cor só, com uma luz suave, sem objeto nenhum. A cor é escolhida pelas peças da foto, para elas saltarem.
-LISO = {"creme": "#EFE5D6", "areia": "#DFD0BC", "salvia": "#CDD6C3", "rosa": "#F0D9D2", "ceu": "#CFDDE4", "lilas": "#DDD6E6", "manteiga": "#F4E5BC", "terra": "#DDB49B", "cinza": "#DCDAD6"}
-COR = {"bookmark-words": "ceu", "sticker-kitchen": "salvia", "card-birthday": "creme", "card-sympathy": "creme", "card-easter": "rosa", "own-card": "ceu"}   # id do produto: nome da cor; sem nada aqui, a cor sai de cor_de()
+# Fundo da primeira foto (Thiago, 31/dez/2026): nem cheio de coisa, nem vazio. Uma mesa de verdade e calma, e UM canto com
+# um ou dois objetos, um pouco desfocados, para o olho ir no produto. "cenário canto" (te/td em cima, be/bd embaixo).
+FUNDO = {k: v.split() for k, v in {
+    "card-birthday": "gift td", "card-birthday-kids": "korea td", "card-birthday-family": "europe td", "card-birthday-funny": "sketch td", "card-funny": "kitchen td",
+    "card-thank-you": "linen te", "card-love": "faith-bahai te", "card-wedding": "holidays te", "card-baby": "holidays td", "card-mom": "flowers td", "card-dad": "wise te",
+    "card-graduation": "ink bd", "card-new-home": "kitchen te", "card-congrats": "gift te", "card-thinking": "linen td", "card-get-well": "greece te", "card-sympathy": "faith-spiritist te",
+    "card-easter": "europe te", "card-saints": "faith-christian te", "card-holy-days": "ink te", "bookmark-readers": "france bd", "bookmark-parks": "world td", "bookmark-cities": "places td",
+    "bookmark-faith": "faith-christian td", "bookmark-words": "greece bd", "sticker-cute": "sketch te", "sticker-places": "world te", "sticker-kitchen": "france te", "sticker-sky": "night td",
+    "sticker-art": "faith-spiritist td", "sticker-words": "linen bd", "card-mix": "france td", "bookmark-mix": "europe bd", "own-card": "gift bd", "own-photo-card": "holidays bd",
+    "own-bookmark": "faith-spiritist bd", "own-sticker": "korea te"}.items()}
 
 
-def cor_de(l, hero):
-    """a cor lisa mais diferente das peças da foto (nenhuma peça pode sumir no fundo)."""
-    if l["id"] in COR:
-        return LISO[COR[l["id"]]]
-    from PIL import Image
-    import urllib.parse, urllib.request
-    cs = []
-    for i in hero:
-        p = (ART / "_paper/base" / (l["type"] + "-" + i + ".webp")).as_uri() if l["kind"] == "paper-own" else art(i)
-        im = Image.open(urllib.request.url2pathname(urllib.parse.urlparse(p).path)).convert("RGB").resize((40, 40))
-        px = [im.getpixel(q) for q in [(1, y) for y in range(2, 38, 4)] + [(38, y) for y in range(2, 38, 4)] + [(x, 1) for x in range(2, 38, 4)] + [(x, 38) for x in range(2, 38, 4)]]
-        cs.append([sum(c[k] for c in px) / len(px) for k in range(3)])
-    rgb = lambda h: [int(h[k:k + 2], 16) for k in (1, 3, 5)]
-    dist = lambda h: min(sum((u - v) ** 2 for u, v in zip(rgb(h), c)) ** .5 for c in cs)
-    best = sorted(LISO.values(), key=dist, reverse=True)[:3]
-    return best[sum(map(ord, l["id"])) % len(best)]
+def fundo(l):
+    from PIL import Image, ImageFilter, ImageEnhance, ImageDraw
+    cen, c = FUNDO[l["id"]]
+    im = Image.open(ROOT / f"tools/etsy_scenes/bg-{cen}.jpg").convert("RGB")
+    k = im.width / 1280
+    w, h = int(860 * k), int(645 * k)
+    x, y = (0 if c[1] == "e" else im.width - w), (0 if c[0] == "t" else im.height - h)
+    im = im.crop((x, y, x + w, y + h)).resize((2560, 1920), Image.LANCZOS)
+    im = ImageEnhance.Color(im).enhance(.86)
+    px, py = (0 if c[1] == "e" else 2560), (0 if c[0] == "t" else 1920)   # o canto dos objetos
+    m = Image.new("L", (256, 192), 0); d = ImageDraw.Draw(m); d.ellipse((px / 10 - 125, py / 10 - 110, px / 10 + 125, py / 10 + 110), fill=255)
+    m = m.filter(ImageFilter.GaussianBlur(14)).resize(im.size)
+    im = Image.composite(im.filter(ImageFilter.GaussianBlur(11)), im.filter(ImageFilter.GaussianBlur(2)), m)
+    # os outros cantos: o que sobrar de objeto lá some na própria mesa
+    grao = Image.effect_noise(im.size, 9).convert("L")
+    im = Image.blend(im, Image.merge("RGB", [grao] * 3), .03)
+    out = pathlib.Path(tempfile.gettempdir()) / f"fundo-{l['id']}.jpg"
+    im.save(out, quality=92)
+    return out.as_uri()
 
 
 def scene(l):
@@ -400,7 +409,7 @@ def scene(l):
     n = len(hero)
     env = ""
     if kind == "card":
-        w, step = (700, 765) if n <= 3 else (600, 440)
+        w, step = (690, 750) if n <= 3 else (600, 440)
         spots = [(1280 + (i - (n - 1) / 2) * step, 960 + (26 if i % 2 == 0 else -26), [-3, 0, 3][i] if n <= 3 else [-4, 2, -1, 3, 4][i], w) for i in range(n)]
     elif kind == "bookmark":
         w, step = (415, 505) if n <= 4 else (380, 450)
@@ -412,7 +421,7 @@ def scene(l):
     for k, (i, (x, y, a, w)) in enumerate(zip(hero, spots)):
         h = w * R[kind]
         out += f'<div class="pc" style="width:{w}px;height:{h}px;left:{x - w / 2}px;top:{y - h / 2}px;transform:rotate({a}deg)">{piece(l, i, n=k)}</div>'
-    return f'<body class="s" style="background:radial-gradient(120% 110% at 28% 12%,rgba(255,255,255,.42),rgba(255,255,255,0) 55%),radial-gradient(130% 130% at 40% 35%,rgba(60,40,20,0) 55%,rgba(60,40,20,.13)),{cor_de(l, hero)}">{out}'
+    return f'<body class="s" style="background:url({fundo(l)}) center/cover">{out}'
 
 
 def guides(l):

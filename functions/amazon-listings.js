@@ -186,6 +186,7 @@ function description(l) {
   t = t.replace(/\bhand-painted\b/gi, "painted");
   t = t.replace(/\n*Questions\? Send us a message\.[^\n]*/g, "");
   t = t.replace(/,? and some listing photos are digital mockups of the real magnet/, "");
+  t = t.replace(/ Some listing photos are digital mockups of the real magnet\./, "");
   return t.replace(/\n{3,}/g, "\n\n").trim().slice(0, 2000);
 }
 const firstPara = (l) => untrademarked(l.description, FALLBACK_LEAD).split(/\n{2,}/)[0].replace(/\s+/g, " ").trim();
@@ -193,7 +194,7 @@ function bullets(l) {
   return [
     firstPara(l),
     "2 x 2 inch square magnet with square corners, a glossy wipe-clean front and a strong magnet back that holds notes and photos.",
-    "Handmade to order by Little Hive House: designed by us, then printed, pressed and packed by hand in our small studio in the USA.",
+    "Handmade to order by Little Hive House: our own ideas made into art with the help of AI tools, then printed, pressed and packed by hand in our small studio in the USA.",
     "Arrives in a protective sleeve, ready to give: a little gift for a birthday, a housewarming, a teacher or a friend.",
     // 29 Dec 2026: most orders were one magnet and nobody saw the kits (no prices or shipping here: Amazon refuses them)
     `Want more than one? This collection also comes as a set of 3, 7, 10 or 20 magnets, and you choose the designs. Look for "Little Hive House ${l.name.replace(/\s*·\s*/g, " ")} Pick Your Own Set".`,
