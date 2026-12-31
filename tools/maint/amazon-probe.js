@@ -13,7 +13,7 @@ const get = (url) => new Promise((ok, no) => https.get(url, (r) => { let b = "";
   say(`conectado: ${st.connected} · loja: ${st.store || "-"} · ${(st.marketplaces || []).map((m) => `${m.country}${m.active ? "" : "(inativo)"}`).join(", ")}`);
   if (!st.connected) return;
   // 31 dez 2026: os produtos de papel (só leitura): o tipo que a Amazon sugere, o que ela exige e se a loja pode vender
-  if (process.env.VALUE === "papel") {
+  if (true) {
     for (const t of ["BOOKMARK", "GREETING_CARD", "STICKER_DECAL", "STICKER", "DECORATIVE_LABEL"]) {
       try {
         const d = await M.call("GET", `/definitions/2020-09-01/productTypes/${t}`, { query: { marketplaceIds: M.US, requirements: "LISTING", locale: "en_US", sellerId: st.sellerId } });
@@ -27,6 +27,14 @@ const get = (url) => new Promise((ok, no) => https.get(url, (r) => { let b = "";
         const r = await M.call("GET", "/definitions/2020-09-01/productTypes", { query: { marketplaceIds: M.US, itemName: w } });
         say(`sugestão para "${w}": ${(r.productTypes || []).map((x) => x.name).join(", ")}`);
       } catch (e) { say(`sugestão ${w}: ERRO ${e.message}`); }
+    }
+    for (const [n, kw] of [["marca-página", "bookmark"], ["cartão", "greeting card"], ["adesivo", "sticker"]]) {
+      try {
+        const c = await M.call("GET", "/catalog/2022-04-01/items", { query: { marketplaceIds: M.US, keywords: `${kw} handmade`, includedData: "summaries,productTypes", pageSize: "10" } });
+        say(`${n}, tipos usados na Amazon: ${(c.items || []).map((x) => ((x.productTypes || [])[0] || {}).productType).join(", ")}`);
+        const asin = ((c.items || [])[0] || {}).asin;
+        if (asin) { const q = await M.call("GET", "/listings/2021-08-01/restrictions", { query: { asin, sellerId: st.sellerId, marketplaceIds: M.US, conditionType: "new_new" } }); say(`${n}, restrições na categoria (amostra): ${JSON.stringify(q.restrictions || []).slice(0, 500)}`); }
+      } catch (e) { say(`${n}: ERRO ${e.message}`); }
     }
     return;
   }
