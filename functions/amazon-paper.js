@@ -24,6 +24,8 @@ const TYPES = {
   bookmark: { product: "BOOKMARK", keyword: "bookmarks", size: "2 x 7 Inch", dim: "2x7 Inch", material: "Paper", oz: 0.2, w: 2, l: 7, theme: "NUMBER_OF_ITEMS" },
   sticker: { product: "STICKER_DECAL", keyword: "decorative-stickers", dim: "", material: "Vinyl", oz: 0.08, theme: "SIZE/NUMBER_OF_ITEMS" },
 };
+const THEME = { "cards-birthday": "Floral", "cards-kids-birthday": "Animal", "cards-thank-you": "Floral", "cards-funny": "Funny", "cards-love": "Love", "cards-wedding": "Floral", "cards-baby": "Animal", "cards-sympathy": "Floral", "cards-get-well": "Floral",
+  "cards-congrats": "Inspirational", "cards-saints": "Religious", "cards-holy-days": "Holiday", "cards-all": "Floral", "stickers-cute": "Animal", "stickers-travel": "City", "stickers-kitchen": "Food", "stickers-zodiac": "Zodiac", "stickers-art": "Aesthetic", "stickers-pets": "Motivational", own: "Floral" };
 const many = (f, n) => `${n} ${f.type}s`;
 
 /** Every size of a family: {n, inches, price, sku}. */
@@ -98,8 +100,13 @@ function parentBody(f) {
 }
 function childBody(f, k, stock) {
   const t = TYPES[f.type], area = k.inches ? (k.inches * k.inches) / 4 : 1, oz = 1 + t.oz * k.n * area, len = f.type === "sticker" ? Math.max(6, k.inches + 2) : 9;
-  const facts = { card: { paper_finish: val("matte"), ...(f.occasion ? { occasion: lang(f.occasion) } : {}), is_assortment: val(!isOwn(f)) }, bookmark: {},
-    sticker: { finish_type: lang("Matte"), adhesive_type: lang("Self-Adhesive") } }[f.type];
+  const LW = (l, w) => [{ length: { value: l, unit: "inches" }, width: { value: w, unit: "inches" }, marketplace_id: MP() }], th = THEME[f.id.replace(/^own-.*/, "own")] || "Aesthetic";
+  const facts = {
+    card: { paper_finish: val("matte"), paper_size: lang("5 x 7 Inch"), orientation: lang("Portrait"), item_length_width: LW(7, 5), theme: lang(th), is_assortment: val(!isOwn(f)), ...(f.occasion ? { occasion: lang(f.occasion), occasion_type: lang(f.occasion) } : {}) },
+    bookmark: { item_length_width: LW(7, 2), orientation: lang("Portrait"), set_name: lang(f.name) },
+    sticker: { finish_type: lang("Matte"), adhesive_type: lang("Self-Adhesive"), item_length_width: LW(k.inches, k.inches), theme: lang(th), special_feature: lang("Peel and Stick"), surface_recommendation: lang("Plastic"),
+      subject_character: lang("Original Art"), required_product_compliance_certificate: val("Not Applicable"), model_name: lang(f.name) },
+  }[f.type];
   return { productType: t.product, requirements: "LISTING", attributes: {
     ...common(f), ...facts, item_name: lang(title(f, k)), product_description: lang(description(f, k)), parentage_level: val("child"),
     child_parent_sku_relationship: [{ child_relationship_type: "variation", parent_sku: `paper-${f.id}`, marketplace_id: MP() }],
