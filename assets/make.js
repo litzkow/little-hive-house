@@ -6,14 +6,14 @@
   var J = JSON.parse(document.getElementById('mk-data').textContent), $ = function (q) { return root.querySelector(q); }, $$ = function (q) { return [].slice.call(root.querySelectorAll(q)); };
   var cv = $('canvas'), cx = cv.getContext('2d'), DIM = { bookmark: [600, 2100, 900, 3150], card: [1000, 1400, 1500, 2100], sticker: [1000, 1000, 900, 900] };
   var FONT = { play: ['italic', 'mk-play', 'Georgia, serif'], cav: ['normal', 'mk-cav', 'cursive'], dm: ['normal', 'mk-dm', 'Georgia, serif'], jos: ['normal', 'mk-jos', 'sans-serif'] };
-  var q = new URLSearchParams(location.search), st = { k: J[q.get('type')] ? q.get('type') : 'bookmark', d: {}, font: 'play', color: '', side: 'front', sz: 'sticker-big', many: new Map([['bookmark', 1], ['sticker', 6], ['card', 1]]), mode: 'art', g: '', shown: 0, photo: null, z: 1, x: 0, y: 0, auto: true }, imgs = {};
+  var q = new URLSearchParams(location.search), st = { k: J[q.get('type')] ? q.get('type') : 'bookmark', d: new Map(), font: 'play', color: '', side: 'front', sz: 'sticker-big', many: new Map([['bookmark', 1], ['sticker', 6], ['card', 1]]), mode: 'art', g: '', shown: 0, photo: null, z: 1, x: 0, y: 0, auto: true }, imgs = {};
   function list(k) { return J[k || st.k].filter(function (b) { return !!b.f === (st.mode === 'photo'); }); }
-  function first() { Object.keys(J).forEach(function (k) { if (!st.d[k] || !!st.d[k].f !== (st.mode === 'photo')) st.d[k] = list(k)[0]; }); }
+  function first() { Object.keys(J).forEach(function (k) { if (!st.d.get(k) || !!st.d.get(k).f !== (st.mode === 'photo')) st.d.set(k, list(k)[0]); }); }
   var want = (J[st.k] || []).filter(function (b) { return b.s === q.get('design'); })[0]; if ((want && want.f) || q.get('start') === 'photo') st.mode = 'photo';
-  first(); if (want) st.d[st.k] = want;
+  first(); if (want) st.d.set(st.k, want);
   function msg(id) { return $('[data-msg="' + id + '"]').textContent; }
   function load(src) { return imgs[src] || (imgs[src] = new Promise(function (ok, no) { var i = new Image(); i.onload = function () { ok(i); }; i.onerror = function () { delete imgs[src]; no(new Error('no image')); }; i.src = src; })); }
-  function base() { return st.d[st.k]; }
+  function base() { return st.d.get(st.k); }
   function css(size) { var f = FONT[st.font]; return f[0] + ' 400 ' + size + 'px ' + f[1] + ', "Playfair Display", "Noto Serif", ' + f[2]; }
   /* the words in the box: the split into lines that lets them be the biggest */
   function fit(g, text, w, h, max) {
@@ -122,7 +122,7 @@
     else if (t.hasAttribute('data-mode')) { st.mode = t.getAttribute('data-mode'); st.side = 'front'; st.color = ''; st.g = ''; st.shown = 0; first(); shelf(); }
     else if (t.hasAttribute('data-g')) { st.g = t.getAttribute('data-g'); st.shown = 0; shelf(); }
     else if (t.hasAttribute('data-mk-more')) { st.shown = Math.max(st.shown, PAGE[st.k]) + 30; shelf(); }
-    else if (t.lhhB) { st.d[st.k] = t.lhhB; st.side = 'front'; st.color = ''; }
+    else if (t.lhhB) { st.d.set(st.k, t.lhhB); st.side = 'front'; st.color = ''; }
     else if (t.hasAttribute('data-font')) st.font = t.getAttribute('data-font');
     else if (t.hasAttribute('data-color')) st.color = t.getAttribute('data-color');
     else if (t.hasAttribute('data-side')) st.side = t.getAttribute('data-side');

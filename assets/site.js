@@ -158,7 +158,7 @@ window.LHH_LOCALE = { en: 'en-US', es: 'es-US', pt: 'pt-BR', zh: 'zh-CN', fil: '
     try {
       localStorage.setItem(KEY, JSON.stringify(cart.filter(function (l) { return l.kind === 'design' || keep(l); }).map(function (l) {
         if (!l.photos) return l;
-        var c = {}; for (var k in l) c[k] = l[k];   /* Blobs and blob: URLs only live on this page */
+        var c = Object.assign({}, l);   /* Blobs and blob: URLs only live on this page */
         c.photos = l.photos.map(function (ph) { return { n: ph.n, file: ph.file, frame: ph.frame, frameName: ph.frameName, caption: ph.caption, path: ph.path, pathUid: ph.pathUid || null, crop: ph.crop || null, w: ph.w || 0, h: ph.h || 0, capStyle: ph.capStyle || null }; });
         return c;
       })));
@@ -252,7 +252,7 @@ window.LHH_LOCALE = { en: 'en-US', es: 'es-US', pt: 'pt-BR', zh: 'zh-CN', fil: '
     var row = document.createElement('div'); row.className = 'line-pics-row';
     l.photos.slice(0, PICS_SHOWN).forEach(function (ph) {
       var img = document.createElement('img'); img.alt = ''; img.width = 44; img.height = 44; img.decoding = 'async';
-      if (ph.url) img.src = ph.url;
+      if (/^blob:/.test(ph.url || '')) img.src = encodeURI(ph.url);   /* only pictures made on this page */
       else {
         img.hidden = true;
         PB.get(l.id + '/' + ph.n + '/t').then(function (b) {
