@@ -21,7 +21,7 @@ test("paper sheets: each kind apart, sets opened, one entry per copy, magnets le
   assert.deepEqual(b[5].front, { path: "uploads/abc123/l/1.png" });
   assert.deepEqual(s[0].front, { url: "assets/print/places/new-york-poster.jpg", or: "assets/art/places/new-york-poster.webp" });
   assert.equal(s[13].front.url, "assets/print/_paper/sticker-big/cat-1.jpg");
-  assert.deepEqual(["bookmark", "sticker", "card"].map((k) => S.pages(S.plan(order, k), k).length), [4, 3, 6]);
+  assert.deepEqual(["bookmark", "sticker", "card"].map((k) => S.pages(S.plan(order, k), k).length), [4, 2, 6]);
 });
 
 test("paper sheets: everything fits on the paper and a bookmark's back falls behind its front", () => {
@@ -31,6 +31,20 @@ test("paper sheets: everything fits on the paper and a bookmark's back falls beh
       assert.ok(s.x >= 0.3 && s.y >= 0.3 && s.x + s.w <= W - 0.3 && s.y + s.h <= H - 0.3, JSON.stringify([k, s]));
       if (k === "bookmark") assert.equal(s.x * 2 + s.w, 8.5);
       for (const t of p.at) if (t.n !== s.n) assert.ok(t.x >= s.x + s.w + 0.29 || s.x >= t.x + t.w + 0.29 || t.y >= s.y + s.h + 0.29 || s.y >= t.y + t.h + 0.29);
+    }
+  }
+});
+
+test("stickers: every mix of sizes fits with its margins, each one once, and the plain packs take 12, 6 and 2 a page", () => {
+  const all = (z) => S.pages(z.map((w) => ({ w, h: w })), "sticker");
+  for (const [w, n, pages] of [[2, 20, 2], [3, 20, 4], [4, 20, 10], [2, 12, 1], [3, 6, 1], [4, 6, 3]]) assert.equal(all(Array(n).fill(w)).length, pages);
+  for (let t = 0; t < 300; t++) {
+    const z = Array.from({ length: [6, 12, 20][t % 3] }, (_, i) => 2 + ((t * 7 + i * i * 3 + i * t) % 3)), pg = all(z);
+    assert.deepEqual(pg.flatMap((p) => p.at.map((s) => s.n)).sort((a, b) => a - b), z.map((_, i) => i));
+    for (const p of pg) for (const s of p.at) {
+      assert.equal(s.w, z[s.n]);
+      assert.ok(s.x >= 0.39 && s.y >= 0.39 && s.x + s.w <= 8.11 && s.y + s.h <= 10.61, JSON.stringify([z, s]));
+      for (const o of p.at) if (o.n !== s.n) assert.ok(o.x >= s.x + s.w + 0.29 || s.x >= o.x + o.w + 0.29 || o.y >= s.y + s.h + 0.29 || s.y >= o.y + o.h + 0.29);
     }
   }
 });

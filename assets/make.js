@@ -6,7 +6,7 @@
   var J = JSON.parse(document.getElementById('mk-data').textContent), $ = function (q) { return root.querySelector(q); }, $$ = function (q) { return [].slice.call(root.querySelectorAll(q)); };
   var cv = $('canvas'), cx = cv.getContext('2d'), DIM = { bookmark: [600, 2100, 900, 3150], card: [1000, 1400, 1500, 2100], sticker: [1000, 1000, 900, 900] };
   var FONT = { play: ['italic', 'mk-play', 'Georgia, serif'], cav: ['normal', 'mk-cav', 'cursive'], dm: ['normal', 'mk-dm', 'Georgia, serif'], jos: ['normal', 'mk-jos', 'sans-serif'] };
-  var q = new URLSearchParams(location.search), st = { k: J[q.get('type')] ? q.get('type') : 'bookmark', d: {}, font: 'play', color: '', side: 'front', big: false, many: { bookmark: 1, sticker: 6, card: 1 }, mode: 'art', g: '', shown: 0, photo: null, z: 1, x: 0, y: 0, auto: true }, imgs = {};
+  var q = new URLSearchParams(location.search), st = { k: J[q.get('type')] ? q.get('type') : 'bookmark', d: {}, font: 'play', color: '', side: 'front', sz: 'sticker-big', many: { bookmark: 1, sticker: 6, card: 1 }, mode: 'art', g: '', shown: 0, photo: null, z: 1, x: 0, y: 0, auto: true }, imgs = {};
   function list(k) { return J[k || st.k].filter(function (b) { return !!b.f === (st.mode === 'photo'); }); }
   function first() { Object.keys(J).forEach(function (k) { if (!st.d[k] || !!st.d[k].f !== (st.mode === 'photo')) st.d[k] = list(k)[0]; }); }
   var want = (J[st.k] || []).filter(function (b) { return b.s === q.get('design'); })[0]; if ((want && want.f) || q.get('start') === 'photo') st.mode = 'photo';
@@ -89,7 +89,7 @@
     L.slice(0, n).forEach(function (b, i) { var e = document.createElement('button'), m = document.createElement('img'); e.type = 'button'; e.setAttribute('aria-label', String(i + 1)); m.src = 'assets/art/_paper/base/' + st.k + '-' + b.s + '-s.webp'; m.alt = ''; m.loading = 'lazy'; e.appendChild(m); e.lhhB = b; box.appendChild(e); });
     var left = L.length - n; $('[data-mk-more]').hidden = left <= 0;
   }
-  function price() { return J_PRICE[st.k === 'sticker' && st.big ? 'sticker-big' : st.k]; }
+  function price() { return J_PRICE[st.k === 'sticker' ? st.sz : st.k]; }
   var J_PRICE = JSON.parse(root.getAttribute('data-price'));
   function steps() { var P = price(); return P.packs || [[1, P.price]].concat(P.deals); }
   function cost(n) { return (steps().filter(function (p) { return p[0] === n; })[0] || [0, 0])[1]; }
@@ -107,7 +107,7 @@
     var b = base(), P = price(), n = st.many[st.k];
     press($$('[data-kind-tab]'), function (x) { return x.getAttribute('data-kind-tab') === st.k; }); press($$('.mk-art button'), function (x) { return x.lhhB === b; }); press($$('[data-mode]'), function (x) { return x.getAttribute('data-mode') === st.mode; });
     press($$('[data-font]'), function (x) { return x.getAttribute('data-font') === st.font; }); press($$('[data-color]'), function (x) { return x.getAttribute('data-color') === st.color; });
-    press($$('[data-side]'), function (x) { return x.getAttribute('data-side') === st.side; }); press($$('[data-big]'), function (x) { return (x.getAttribute('data-big') === '1') === st.big; });
+    press($$('[data-side]'), function (x) { return x.getAttribute('data-side') === st.side; }); press($$('[data-sz]'), function (x) { return x.getAttribute('data-sz') === st.sz; });
     $('[data-for="photo"]').hidden = !b.f; $('[data-for="tools"]').hidden = !b.f || !st.photo; $('[data-file-label]').textContent = st.photo ? 'Change the photo' : 'Choose your photo'; $('[data-art-legend]').textContent = b.f ? '2. Pick the layout' : '2. Pick the art';
     $('[data-for="inside"]').hidden = st.k !== 'card'; $('.mk-side').hidden = st.k !== 'card'; $('[data-for="size"]').hidden = st.k !== 'sticker';
     amounts(); press($$('[data-many]'), function (x) { return Number(x.getAttribute('data-many')) === n; });
@@ -126,7 +126,7 @@
     else if (t.hasAttribute('data-font')) st.font = t.getAttribute('data-font');
     else if (t.hasAttribute('data-color')) st.color = t.getAttribute('data-color');
     else if (t.hasAttribute('data-side')) st.side = t.getAttribute('data-side');
-    else if (t.hasAttribute('data-big')) st.big = t.getAttribute('data-big') === '1';
+    else if (t.hasAttribute('data-sz')) st.sz = t.getAttribute('data-sz');
     else if (t.hasAttribute('data-many')) st.many[st.k] = Number(t.getAttribute('data-many'));
     else if (t.hasAttribute('data-move')) { var m = t.getAttribute('data-move').split(','); st.auto = false; st.x += Number(m[0]) * 18; st.y += Number(m[1]) * 18; }
     else if (t.hasAttribute('data-mk-buy')) return buy(t);
@@ -157,7 +157,7 @@
   cv.addEventListener('pointermove', function (e) { if (!grab) return; st.auto = false; var k = DIM[st.k][0] / cv.getBoundingClientRect().width; st.x = grab[2] + (e.clientX - grab[0]) * k; st.y = grab[3] + (e.clientY - grab[1]) * k; draw(); });
   ['pointerup', 'pointercancel'].forEach(function (n) { cv.addEventListener(n, function () { grab = null; }); });
   ['contextmenu', 'dragstart'].forEach(function (n) { cv.addEventListener(n, function (e) { e.preventDefault(); }); });
-  function file(side, w) { var D = DIM[st.k], c = document.createElement('canvas'); c.width = w || D[2]; c.height = Math.round(c.width * D[1] / D[0]); return paint(c.getContext('2d'), c.width, side).then(function () { return c; }); }
+  function file(side, w) { var D = DIM[st.k], c = document.createElement('canvas'); c.width = w || (st.k === 'sticker' && st.sz === 'sticker-xl' ? 1200 : D[2]); c.height = Math.round(c.width * D[1] / D[0]); return paint(c.getContext('2d'), c.width, side).then(function () { return c; }); }
   function png(c) { return new Promise(function (ok, no) { c.toBlob(function (b) { if (b) ok(b); else no(new Error('no-encode')); }, 'image/png'); }); }
   var busy = false;
   function buy(btn) {
@@ -165,7 +165,7 @@
     if (b.f && !st.photo) return say(msg('photo'), true);
     if (!b.f && !a && !l) { say(msg('words'), true); return $('[name="words"]').focus(); }
     busy = true; btn.disabled = true; say(msg('wait'));
-    var id = 'p' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), type = st.k === 'sticker' && st.big ? 'sticker-big' : st.k, out = {};
+    var id = 'p' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), type = st.k === 'sticker' ? st.sz : st.k, out = {};
     function up(blob, n) { return S.ensureUser().then(function (u) { var path = 'uploads/' + u.uid + '/' + id + '/' + n + '.png'; return S.upload(path, blob, { contentType: 'image/png', customMetadata: { paper: type } }, function () {}).then(function () { return path; }); }); }
     document.fonts.ready.then(function () { return S.ready(); }).then(function () { return file('front'); }).then(png).then(function (x) { return up(x, 1); }).then(function (p) { out.file = p; return ins ? file('inside').then(png).then(function (x) { return up(x, 2); }) : null; })
       .then(function (p) { if (p) out.inside = p; return file('front', 120); }).then(function (c) {

@@ -85,9 +85,9 @@ function suggestOz(order, s, pkg = "envelope") {
   return Math.ceil((Number(st.packageBaseOz) + n * Number(st.magnetOz) + paperOz(order) + (pkg === "box" ? Number(st.boxExtraOz) : 0)) * 10) / 10;
 }
 /* a laminated bookmark, a sticker, a folded card with its envelope: ounces each, a bit over what they weigh */
-const PAPER_OZ = { bookmark: 0.25, sticker: 0.1, "sticker-big": 0.15, card: 0.9 };
+const PAPER_OZ = { bookmark: 0.25, sticker: 0.1, "sticker-big": 0.15, "sticker-xl": 0.2, card: 0.9 };
 function paperOz(order) {
-  return (order.items || []).reduce((t, it) => (it && it.kind === "paper" ? t + (PAPER_OZ[it.type] || 0.9) * (it.set ? it.set.length : it.count || 1) * (Number(it.qty) || 1) : t), 0);
+  return (order.items || []).reduce((t, it) => (it && it.kind === "paper" ? t + (Array.isArray(it.sizes) ? it.sizes.reduce((a, s) => a + (PAPER_OZ[require("./pricing").STICKER_SIZE[s]] || 0.2), 0) : (PAPER_OZ[it.type] || 0.9) * (it.set ? it.set.length : it.count || 1)) * (Number(it.qty) || 1) : t), 0);
 }
 /** Magnets in the order, counted like the admin's reports (admin/reports.js itemMagnets). */
 function countMagnets(order) {

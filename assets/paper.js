@@ -105,36 +105,59 @@
     if ((b = t.closest('[data-paper-view]'))) return view(b.getAttribute('data-paper-view').split(' '));
     if (t === dlg || t.closest('[data-paper-close]')) dlg.close();
   });
-  /* stickers.html: a pack of 6 or 12 they pick themselves, in the tray at the bottom of the screen; full, it goes to the cart */
+  /* stickers.html: a pack of 6, 12 or 20 they pick themselves, each sticker in its size (2, 3 or 4 inches), in the tray at the
+     bottom of the screen; full, it goes to the cart. Each one costs what it costs in a pack of that many (functions/pricing.js mixedPack). */
   var tray = document.querySelector('[data-tray]');
   if (tray) (function () {
-    var KEY = 'lhh-pack', T = JSON.parse(tray.getAttribute('data-tray')), row = tray.querySelector('.tray-row'), go = tray.querySelector('[data-tray-go]'), left = tray.querySelector('[data-tray-left]'), size = 6, got = [];
-    try { var o = JSON.parse(localStorage.getItem(KEY)); if (o && T[o.n] && Array.isArray(o.s)) { size = o.n; got = o.s.slice(0, size); } } catch (e) {}
+    var KEY = 'lhh-pack', T = JSON.parse(tray.getAttribute('data-tray')), $ = function (q) { return tray.querySelector(q); }, row = $('.tray-row'), go = $('[data-tray-go]'), left = $('[data-tray-left]');
+    var size = 6, got = [], sizes = [], next = 3, open = -1, TYPE = { 2: 'sticker', 3: 'sticker-big', 4: 'sticker-xl' }, NAME = { 2: 'Sticker', 3: 'Large sticker', 4: 'Extra large sticker' };
+    try {
+      var o = JSON.parse(localStorage.getItem(KEY));
+      if (o && T[2][o.n] && Array.isArray(o.s)) { size = o.n; got = o.s.slice(0, size); sizes = got.map(function (x, i) { return T[o.z && o.z[i]] ? o.z[i] : 2; }); if (T[o.x]) next = o.x; }
+    } catch (e) {}
+    function each(z) { return Math.round(T[z][size] * 100 / size); }   /* in cents */
+    function usd(c) { return '$' + (c / 100).toFixed(2).replace(/\.00$/, ''); }
+    function press(at, v) { document.querySelectorAll('[' + at + ']').forEach(function (b) { b.setAttribute('aria-pressed', String(Number(b.getAttribute(at)) === v)); }); }
     function show() {
+      if (open >= got.length) open = -1;
       row.textContent = '';
       for (var n = 0; n < size; n++) {
         var x = document.createElement(got[n] ? 'button' : 'span'); x.className = 'slot';
-        if (got[n]) { x.type = 'button'; x.setAttribute('data-unpick', n); x.setAttribute('aria-label', 'Take it out'); var i = document.createElement('img'); i.src = art(got[n]); i.alt = ''; x.appendChild(i); }
+        if (got[n]) {
+          x.type = 'button'; x.setAttribute('data-slot', n); x.setAttribute('aria-label', 'Change this sticker'); x.setAttribute('aria-expanded', String(open === n)); x.className += ' s' + sizes[n];
+          var i = document.createElement('img'), t = document.createElement('small'); i.src = art(got[n]); i.alt = ''; t.textContent = $('[data-slot-size="' + sizes[n] + '"]').textContent.replace(/[^\d.,]/g, ''); t.setAttribute('aria-hidden', 'true'); x.appendChild(i); x.appendChild(t);
+        }
         row.appendChild(x);
       }
-      var miss = size - got.length;
+      var miss = size - got.length, sum = sizes.reduce(function (a, z) { return a + each(z); }, 0) + miss * each(next);
       go.disabled = miss > 0; left.textContent = miss ? (miss === 1 ? '1 to go' : miss + ' to go') : 'Your pack is ready';
-      tray.querySelector('[data-tray-price]').textContent = '$' + T[size]; tray.classList.toggle('n12', size > 6); tray.classList.toggle('n20', size === 20); tray.hidden = !got.length;
+      $('[data-tray-price]').textContent = usd(sum); tray.classList.toggle('n12', size > 6); tray.classList.toggle('n20', size === 20); tray.hidden = !got.length;
+      $('.tray-edit').hidden = open < 0; $('.tray-buy').hidden = open >= 0; if (open >= 0) press('data-slot-size', sizes[open]);
       document.body.classList.toggle('has-tray', got.length > 0);
-      document.querySelectorAll('[data-pack-size]').forEach(function (b) { b.setAttribute('aria-pressed', String(Number(b.getAttribute('data-pack-size')) === size)); });
-      try { localStorage.setItem(KEY, JSON.stringify({ n: size, s: got })); } catch (e) {}
+      press('data-pack-size', size); press('data-size', next);
+      document.querySelectorAll('[data-pack-price]').forEach(function (b) { b.textContent = '$' + T[next][b.getAttribute('data-pack-price')]; });
+      document.querySelectorAll('[data-size-each]').forEach(function (b) { b.textContent = usd(each(b.getAttribute('data-size-each'))); });
+      try { localStorage.setItem(KEY, JSON.stringify({ n: size, s: got, z: sizes, x: next })); } catch (e) {}
     }
     document.addEventListener('click', function (e) {
-      var t = e.target.closest && e.target.closest('[data-pick],[data-unpick],[data-pack-size],[data-tray-go]'); if (!t) return;
-      if (t.hasAttribute('data-pack-size')) { size = Number(t.getAttribute('data-pack-size')); got = got.slice(0, size); }
-      else if (t.hasAttribute('data-unpick')) got.splice(Number(t.getAttribute('data-unpick')), 1);
+      var t = e.target.closest && e.target.closest('[data-pick],[data-slot],[data-slot-size],[data-slot-ok],[data-unpick],[data-pack-size],[data-size],[data-tray-go]'); if (!t || t.hasAttribute('data-paper-add')) return;
+      if (t.hasAttribute('data-pack-size')) { size = Number(t.getAttribute('data-pack-size')); got = got.slice(0, size); sizes = sizes.slice(0, size); }
+      else if (t.hasAttribute('data-size')) next = Number(t.getAttribute('data-size'));
+      else if (t.hasAttribute('data-slot')) { var k = Number(t.getAttribute('data-slot')); open = open === k ? -1 : k; }
+      else if (t.hasAttribute('data-slot-size')) { sizes[open] = Number(t.getAttribute('data-slot-size')); }
+      else if (t.hasAttribute('data-slot-ok')) open = -1;
+      else if (t.hasAttribute('data-unpick')) { got.splice(open, 1); sizes.splice(open, 1); open = -1; }
       else if (t.hasAttribute('data-pick')) {
-        if (got.length >= size) { tray.classList.remove('nudge'); void tray.offsetWidth; tray.classList.add('nudge'); return; }
-        got.push(t.getAttribute('data-pick'));
+        open = -1;
+        if (got.length >= size) { show(); tray.classList.remove('nudge'); void tray.offsetWidth; tray.classList.add('nudge'); return; }
+        got.push(t.getAttribute('data-pick')); sizes.push(next);
       } else {
         if (got.length !== size) return;
-        L.addLine({ id: 'sticker-pack/' + size + '~' + Date.now().toString(36), kind: 'paper', type: 'sticker', typeName: 'Sticker', name: 'Your own pack, ' + size + ' stickers', detail: 'Sticker · 2 × 2 in', price: T[size], qty: 1, set: size, ids: got.slice(), thumb: art(got[0]) }, true);
-        got = []; show(); L.openCart(); return;
+        var mix = sizes.some(function (z) { return z !== sizes[0]; }), z0 = mix ? 2 : sizes[0];
+        var what = mix ? [2, 3, 4].map(function (z) { var n = sizes.filter(function (y) { return y === z; }).length; return n ? z + ' in (' + n + ')' : ''; }).filter(Boolean).join(' · ') : z0 + ' × ' + z0 + ' in';
+        L.addLine({ id: 'sticker-pack/' + size + '~' + Date.now().toString(36), kind: 'paper', type: TYPE[z0], typeName: NAME[z0], name: 'Your own pack, ' + size + ' stickers', detail: NAME[z0] + ' · ' + what,
+          price: sizes.reduce(function (a, z) { return a + each(z); }, 0) / 100, qty: 1, set: size, ids: got.slice(), allSizes: sizes.slice(), sizes: mix ? sizes.slice() : undefined, thumb: art(got[0]) }, true);
+        got = []; sizes = []; open = -1; show(); L.openCart(); return;
       }
       show();
     });

@@ -73,6 +73,18 @@ function packOf(type, n) {
   return p ? p[1] : null;
 }
 
+/* The sizes of a sticker, in inches, and its type in the catalog. A pack can mix them (31 Dec 2026): each sticker costs what
+   it costs in a pack of that many of its own size. Same math as assets/paper.js. */
+const STICKER_SIZE = { 2: "sticker", 3: "sticker-big", 4: "sticker-xl" };
+function mixedPack(types, sizes) {
+  const n = sizes.length;
+  let c = 0;
+  for (const s of sizes) { const p = packOf(types[STICKER_SIZE[s]], n); if (p == null) return null; c += Math.round(p * 100 / n); }
+  return c / 100;
+}
+/* "2 in (4) · 3 in (2)": how many of each size are in a mixed pack */
+const sizesText = (sizes) => [2, 3, 4].map((s) => [s, sizes.filter((x) => x === s).length]).filter((x) => x[1]).map(([s, n]) => `${s} in (${n})`).join(" · ");
+
 /* n pieces at the best mix of the steps (3 for $12, 6 for $22...) and the price of one, in cents. Same as site.js bestOf(). */
 function bestOf(n, one, deals) {
   const c = [0];
@@ -95,7 +107,8 @@ function paperBundles(lines, paper) {
 /** Does it fit in an envelope with stamps? Only cards, bookmarks and stickers, up to rules.letter.max (30 Dec 2026). */
 function letterFits(lines, letter) {
   if (!letter || !lines.length || !lines.every((l) => l.kind === "paper" && letter.size[l.type])) return false;
-  return lines.reduce((a, l) => a + Math.round(letter.size[l.type] * 100) * (l.pieces || 1) * l.qty, 0) <= letter.max * 100;
+  const of = (l) => (l.sizes ? l.sizes.reduce((t, s) => t + Math.round(letter.size[STICKER_SIZE[s]] * 100), 0) : Math.round(letter.size[l.type] * 100) * (l.pieces || 1));
+  return lines.reduce((a, l) => a + of(l) * l.qty, 0) <= letter.max * 100;
 }
 
 /** The same steps as site.js totals(), in cents. lines: [{kind, unit (cents), qty, count}] */
@@ -275,7 +288,10 @@ function priceCart(cart, catalog = loadCatalog(), now = Date.now()) {
       } else if (mine) {   // the customer picked each one
         const n = Number(mine[1]), set = (Array.isArray(raw.set) ? raw.set : []).map((x) => str(x, 120));
         if (set.length !== n || !set.every((x) => { const d = paperItem(x, catalog); return d && d.type === "sticker" && !d.set; })) throw bad("Something in your sticker pack isn't available anymore. Please pick the stickers again.");
-        it = { type: "sticker", price: packOf(paper.types.sticker, n), set, title: `Your own pack, ${n} stickers` };
+        const sizes = raw.sizes === undefined ? set.map(() => 2) : Array.isArray(raw.sizes) ? raw.sizes.map(Number) : [];   // carts from before the sizes: all 2 × 2
+        if (sizes.length !== n || !sizes.every((s) => STICKER_SIZE[s])) throw bad("Please choose the size of each sticker again.");
+        const mix = new Set(sizes).size > 1;
+        it = { type: mix ? "sticker" : STICKER_SIZE[sizes[0]], price: mixedPack(paper.types, sizes), set, title: `Your own pack, ${n} stickers`, ...(mix ? { sizes, size: sizesText(sizes) } : {}) };
       } else if (!own) it = paperItem(id, catalog);
       if (it && !own && !it.set && paper.types[it.type].packs) throw bad("Stickers come in packs of 6, 12 or 20. Please choose a pack.");
       if (!it) throw bad(`We couldn't find "${id || "that item"}". Please remove it from your cart and add it again.`);
@@ -285,6 +301,7 @@ function priceCart(cart, catalog = loadCatalog(), now = Date.now()) {
       if (it.design) item.design = it.design;
       if (it.lang) item.lang = it.lang;
       if (it.set) item.set = it.set.slice();
+      if (it.sizes) item.sizes = it.sizes.slice();
       if (own) {
         // the piece drawn at print size by the customer's browser, and what they wrote (to read it back and to remake it)
         if (!UPLOAD.test(String(raw.file || "")) || !/\.png$/i.test(raw.file)) throw bad("Your design didn't upload. Please try again.");
@@ -301,7 +318,7 @@ function priceCart(cart, catalog = loadCatalog(), now = Date.now()) {
         return;
       } else if (!mine) paperIndex.set(id, items.length);
       items.push(item);
-      lines.push({ kind: "paper", type: it.type, typeName: type.name, size: it.size || type.size, unit, qty, count: 0, name: it.set ? it.title : `${it.title} ${own ? "" : type.name.toLowerCase()}`.trim(), id, ...(it.design ? { design: it.design } : {}), ...(it.set ? { set: it.set.length } : {}), ...(own ? { custom: true } : {}), pieces: it.set ? it.set.length : it.count || 1 });
+      lines.push({ kind: "paper", type: it.type, typeName: type.name, size: it.size || type.size, unit, qty, count: 0, name: it.set ? it.title : `${it.title} ${own ? "" : type.name.toLowerCase()}`.trim(), id, ...(it.design ? { design: it.design } : {}), ...(it.set ? { set: it.set.length } : {}), ...(it.sizes ? { sizes: it.sizes } : {}), ...(own ? { custom: true } : {}), pieces: it.set ? it.set.length : it.count || 1 });
     } else {
       throw bad(`Cart line ${i + 1} has an unknown kind "${String(raw.kind)}".`);
     }
@@ -383,4 +400,4 @@ function allocate(lines, totals) {
 }
 
 module.exports = {
-  paperItem, packOf, photoPrice, priceCart, computeTotals, allocate, rulesOf, loadCatalog, cents, dollars, MAX_LINES, cleanDesign, cleanPhoto, UPLOAD, saleNow, freeOf };
+  paperItem, packOf, mixedPack, STICKER_SIZE, photoPrice, priceCart, computeTotals, allocate, rulesOf, loadCatalog, cents, dollars, MAX_LINES, cleanDesign, cleanPhoto, UPLOAD, saleNow, freeOf };

@@ -83765,6 +83765,25 @@
      ]
     ]
    },
+   "sticker-xl": {
+    "name": "Extra large sticker",
+    "size": "4 × 4 in",
+    "price": 30,
+    "packs": [
+     [
+      6,
+      30
+     ],
+     [
+      12,
+      54
+     ],
+     [
+      20,
+      84
+     ]
+    ]
+   },
    "card": {
     "name": "Card",
     "size": "5 × 7 in",
@@ -111558,7 +111577,8 @@
     "card": 1,
     "bookmark": 0.5,
     "sticker": 0.1,
-    "sticker-big": 0.15
+    "sticker-big": 0.15,
+    "sticker-xl": 0.2
    }
   },
   "currency": "usd",

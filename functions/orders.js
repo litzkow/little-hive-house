@@ -175,7 +175,7 @@ function publicItem(it) {
     case "package": return { kind: "package", id: it.id, title: it.title, size: it.size, price: it.price, qty: it.qty || 1,
       ...(it.style ? { style: it.style } : {}), ...(it.addresses ? { addresses: it.addresses } : {}), ...(it.qr ? { qr: it.qr } : {}), ...(it.design ? { design: it.design } : {}) };
     case "paper": return { kind: "paper", id: it.id, type: it.type, typeName: it.typeName, size: it.size, title: it.title, qty: it.qty, unit: it.unit,
-      ...(it.lang ? { lang: it.lang } : {}), ...(it.set ? { set: it.set } : {}), ...(it.count ? { count: it.count } : {}), ...(it.custom ? { custom: true, words: it.words || "" } : {}) };
+      ...(it.lang ? { lang: it.lang } : {}), ...(it.set ? { set: it.set } : {}), ...(it.sizes ? { sizes: it.sizes } : {}), ...(it.count ? { count: it.count } : {}), ...(it.custom ? { custom: true, words: it.words || "" } : {}) };
     case "custom": return { kind: "custom", title: it.title, amount: it.amount };
     default: return null;
   }

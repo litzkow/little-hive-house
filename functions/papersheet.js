@@ -1,7 +1,8 @@
 "use strict";
 /* The print sheets of the paper line (30 Dec 2026), US Letter, one PDF per kind of paper:
      bookmark  2 x 7 in, four a page, both sides: page 1 is the fronts, page 2 their backs (turned like a book page: his printer has no automatic 2-Sided)
-     sticker   2 x 2 in, twelve a page on sticker paper; the rectangles (3 x 2 in) eight a page
+     sticker   on sticker paper, in rows, the biggest first and the small ones in what is left: 12 of 2 x 2 in a page, 6 of
+             3 x 3 in, 2 of 4 x 4 in (two side by side would leave no margin on Letter)
      card      5 x 7 in folded, one a page (Landscape): cut 10 x 7, fold in the middle. Page 1 is the outside (back and front), page 2 the
              inside (white: a small drawing, a few words and room to write) (turned like the bookmarks)
    Every picture goes a little past the cut, so a small shift leaves no white line, and there is white paper between the
@@ -22,7 +23,7 @@ const backOf = (base) => {   // our own bookmarks bring their back; the photo an
   return BACKS[b] || (isCard(`bookmark/${b}`) ? b : "page-by-page");
 };
 const isCard = (id) => Object.prototype.hasOwnProperty.call(require("./pricing").loadCatalog().paper.items || {}, id);
-const kindOf = (type) => (type === "sticker-big" ? "sticker" : type);
+const kindOf = (type) => (/^sticker-/.test(type) ? "sticker" : type);
 const inches = (size) => { const m = /([\d.]+)\s*×\s*([\d.]+)/.exec(String(size || "")); return m ? [Number(m[1]), Number(m[2])] : null; };
 
 /** Pure: the pieces of one kind to print, one entry per copy: [{front, back?, w, h, title}]. */
@@ -33,8 +34,9 @@ function plan(order, kind = "bookmark") {
     const [w, h] = kind === "bookmark" ? [2, 7] : kind === "card" ? [5, 7] : inches(it.size) || [2, 2];
     const ids = it.custom ? [""] : it.set || [it.id];
     const one = ids.map((id, i) => {
+      const [pw, ph] = kind === "sticker" && Array.isArray(it.sizes) && it.sizes[i] ? [it.sizes[i], it.sizes[i]] : [w, h];
       const shop = OF_SHOP.exec(id), url = shop ? `assets/print/${shop[1]}.jpg` : `assets/print/_paper/${id}.jpg`;
-      const p = { front: it.custom ? { path: it.file } : { url, ...(shop ? { or: `assets/art/${shop[1]}.webp` } : {}) }, w, h, title: it.words || it.title };
+      const p = { front: it.custom ? { path: it.file } : { url, ...(shop ? { or: `assets/art/${shop[1]}.webp` } : {}) }, w: pw, h: ph, title: it.words || it.title };
       if (kind === "bookmark") p.back = { url: it.custom ? `assets/print/_paper/bookmark/${backOf(it.base)}${lang}_v.jpg` : `assets/print/_paper/${id}_v.jpg` };
       if (kind === "card" && it.custom) {   // made by the customer: our small drawing on the left, their message (or white) on the right
         const base = String(it.base || "").replace(/^(photo|full)-/, "");
@@ -63,15 +65,29 @@ function pages(pieces, kind) {
     const any = pieces.some((p) => p.inside || p.left);   // then every card has its second page, so the two sides never get out of step
     pieces.forEach((p, n) => { const at = [{ n, x: 0.5, y: 0.75, w: 10, h: 7 }]; out.push({ land: true, at }); if (any) out.push({ land: true, at, back: true }); });
   } else {
-    const by = {};
-    pieces.forEach((p, n) => { (by[`${p.w}x${p.h}`] = by[`${p.w}x${p.h}`] || []).push(n); });
-    Object.values(by).forEach((ns) => {
-      const { w, h } = pieces[ns[0]], cols = Math.floor((7.7 + GAP) / (w + GAP)), rows = Math.floor((10.2 + GAP) / (h + GAP));
-      const x0 = (8.5 - cols * w - (cols - 1) * GAP) / 2, y0 = (11 - rows * h - (rows - 1) * GAP) / 2;
-      for (let s = 0; s < ns.length; s += cols * rows) {
-        out.push({ at: ns.slice(s, s + cols * rows).map((n, i) => ({ n, x: x0 + (i % cols) * (w + GAP), y: y0 + Math.floor(i / cols) * (h + GAP), w, h })) });
+    const left = pieces.map((p, n) => n).sort((a, b) => pieces[b].h - pieces[a].h || pieces[b].w - pieces[a].w || a - b), open = [], r2 = (v) => Math.round(v * 1000) / 1000;
+    while (left.length) {   // a row as tall as the biggest one left; whatever fits beside it goes in, the biggest first
+      const row = [], H = pieces[left[0]].h;
+      let used = -GAP;
+      for (let i = 0; i < left.length;) {
+        const p = pieces[left[i]];
+        if (used + GAP + p.w <= 7.7 + 1e-6) { used += GAP + p.w; row.push(left[i]); left.splice(i, 1); } else i++;
       }
-    });
+      let pg = open.find((o) => o.tall + GAP + H <= 10.2 + 1e-6);
+      if (!pg) { pg = { tall: -GAP, rows: [] }; open.push(pg); }
+      pg.rows.push({ row, H, used, y: pg.tall + GAP });
+      pg.tall += GAP + H;
+    }
+    for (const pg of open) {
+      const at = [], h0 = pg.rows[0].H, even = pg.rows.every((r) => r.row.every((n) => pieces[n].h === h0 && pieces[n].w === pieces[r.row[0]].w));
+      const rows = Math.floor((10.2 + GAP) / (h0 + GAP)), y0 = (11 - (even ? rows * h0 + (rows - 1) * GAP : pg.tall)) / 2;   // a last page with few of them keeps their usual place
+      for (const r of pg.rows) {
+        const w0 = pieces[r.row[0]].w, cols = Math.floor((7.7 + GAP) / (w0 + GAP));
+        let x = (8.5 - (even ? cols * w0 + (cols - 1) * GAP : r.used)) / 2;
+        for (const n of r.row) { at.push({ n, x: r2(x), y: r2(y0 + r.y), w: pieces[n].w, h: pieces[n].h }); x += pieces[n].w + GAP; }
+      }
+      out.push({ at });
+    }
   }
   return out;
 }

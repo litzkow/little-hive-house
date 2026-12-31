@@ -709,7 +709,7 @@
           '<div class="p"><b>' + qty + ' × ' + money(it.unit) + '</b><span>' + money(R.itemPrice(it)) + '</span></div></li>';
       }
       if (it.kind === 'paper') {
-        var pt = { bookmark: 'Marca-página', card: 'Cartão', sticker: 'Adesivo', 'sticker-big': 'Adesivo' }[it.type] || it.typeName;
+        var pt = { bookmark: 'Marca-página', card: 'Cartão', sticker: 'Adesivo', 'sticker-big': 'Adesivo grande', 'sticker-xl': 'Adesivo extra grande' }[it.type] || it.typeName;
         return '<li>' + thumb(it) + '<div><h3>' + esc(it.title || it.id) + '</h3><p class="d">' + esc(T(it.typeName, pt)) + ' · ' + esc(it.size || '') + (it.set ? ' · ' + T('set of ', 'jogo de ') + it.set.length : '') +
           (it.words ? ' · “' + esc(it.words) + '”' : '') + '</p></div><div class="p"><b>' + qty + ' × ' + money(it.unit) + '</b><span>' + money(R.itemPrice(it)) + '</span></div></li>';
       }
@@ -823,7 +823,7 @@
     var mags = R.magnetsOf(o), tiles = printableMagnets(o), sheets = Math.ceil(tiles / R.perSheet(S.settings && S.settings.printCutIn)), hasPhotos = photoItems(o).length > 0;
     var designs = designArgs(o).length, special = (o.items || []).filter(function (it) { return it.kind === 'package' || it.kind === 'custom'; });
     var pc = function (kinds) { return (o.items || []).reduce(function (n, it) { return n + (it && it.kind === 'paper' && kinds.indexOf(it.type) >= 0 ? Math.max(1, R.num(it.qty) || 1) * (it.set ? it.set.length : it.count || 1) : 0); }, 0); };
-    var marks = pc(['bookmark']), sticks = pc(['sticker', 'sticker-big']), cards = pc(['card']), paper = marks + sticks + cards;
+    var marks = pc(['bookmark']), sticks = pc(['sticker', 'sticker-big', 'sticker-xl']), cards = pc(['card']), paper = marks + sticks + cards;
     var cmd = printCommand(o);
     var steps = [];
     if (marks) steps.push(T('<b>Bookmarks PDF</b> (' + marks + ') on card stock: paper type <b>Matte Photo Paper</b>, <b>100%</b>. Both sides by hand: <b>Pages From 1 to 1</b>, wait 5 minutes, turn the sheet like a book page (blank side facing you, the same top edge going in first), then <b>From 2 to 2</b>; the next sheet is 3 and 4. Let the ink dry a day, cut on the marks, laminate (matte side on the back) and trim with a 3 mm border.',

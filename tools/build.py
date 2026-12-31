@@ -2326,7 +2326,7 @@ STORE_SHIPPING, STORE_FREE_SHIP_AT = 5.49, 35
 # letter mail (Thiago, 30 Dec 2026): an order of only cards, bookmarks or stickers, small and under the free shipping,
 # goes in an envelope with stamps, no tracking. size: how much of the envelope each piece takes; up to `max` in all.
 # Same numbers in assets/site.js (LETTER).
-STORE_LETTER = {"price": 1.5, "max": 3, "size": {"card": 1, "bookmark": 0.5, "sticker": 0.1, "sticker-big": 0.15}}
+STORE_LETTER = {"price": 1.5, "max": 3, "size": {"card": 1, "bookmark": 0.5, "sticker": 0.1, "sticker-big": 0.15, "sticker-xl": 0.2}}
 
 
 def photo_pricing_json():

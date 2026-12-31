@@ -66,9 +66,9 @@ PAGES = {
                      desc="Laminated 2 x 7 inch bookmarks for readers: flowers, places, faith and kind words, in 10 languages. $4.99 each, 3 for $12, 6 for $22."),
     "sticker": dict(file="stickers.html", key="sticker", h1="Stickers", all="Pick your own pack", what="sticker", sets="Sticker packs", own="Make your own sticker",
                     lede="Our paintings, ready to stick on a laptop, a notebook or a water bottle. Printed on vinyl and cut by hand.",
-                    facts=("2 × 2 inches", "Vinyl", "Square, straight edges"), hero=("cute-love-06", "furry-friends/walk-time-painted", "great-masters/the-great-wave-painted", "night-sky/to-the-moon-and-back"),
+                    facts=("2, 3 or 4 inches", "Vinyl", "Square, straight edges"), hero=("cute-love-06", "furry-friends/walk-time-painted", "great-masters/the-great-wave-painted", "night-sky/to-the-moon-and-back"),
                     title="Vinyl stickers from our own paintings",
-                    desc="2 x 2 inch vinyl stickers and sticker packs: places, pets, food, seasons, great paintings and kind words, in 10 languages. Pick each one yourself: packs of 6 for $12, 12 for $18 or 20 for $28."),
+                    desc="Vinyl stickers in three sizes, 2, 3 and 4 inches: places, pets, food, seasons, great paintings and kind words, in 10 languages. Pick each one and its size: packs of 6, 12 or 20, from $12."),
     "card": dict(file="cards.html", key="card", h1="Cards", all="All cards", what="card", own="Make your own card",
                  lede="For birthdays, thank-yous and just because. A few words inside, room for yours, and a white envelope.",
                  facts=("5 × 7 inches folded", "Room to write inside", "White envelope included"), hero=("cozy-cat", "birthday-night", "communion-chalice"),
@@ -169,15 +169,26 @@ def strip(kind, t):
 <div class="tray steps-bar" data-strip="{kind}" data-steps="{B.E(json.dumps(t["deals"]))}" hidden><div class="wrap"><p role="status"><span data-strip-n></span> <strong data-strip-next></strong></p><button type="button" class="btn btn-honey" data-open-cart>See cart</button></div></div>'''
 
 
+SIZES = [(2, "sticker", "Small"), (3, "sticker-big", "Large"), (4, "sticker-xl", "Extra large")]   # a sticker's side in inches (31 Dec 2026); 3 in is the one that comes picked
+
+
 def pack_size(t):
-    b = "".join(f'<button type="button" class="mk-b" data-pack-size="{n}" aria-pressed="{str(n == 6).lower()}"><span>{n} stickers</span> <b>{money(p)}</b></button>' for n, p in t["packs"])
-    return f'''      <div class="pack-size"><p>Choose the size, then tap the ones you love. You can repeat.</p><div class="mk-row" role="group" aria-label="Size of the pack">{b}</div></div>'''
+    big = CAT["types"]["sticker-big"]
+    b = "".join(f'<button type="button" class="mk-b" data-pack-size="{n}" aria-pressed="{str(n == 6).lower()}"><span>{n} stickers</span> <b data-pack-price="{n}">{money(p)}</b></button>' for n, p in big["packs"])
+    z = "".join(f'<button type="button" class="mk-b size-b" data-size="{i}" aria-pressed="{str(i == 3).lower()}"><i class="sq sq{i}" aria-hidden="true"></i><b>{n}</b> <span>{CAT["types"][k]["size"]}</span> <small><span data-size-each="{i}">{money(CAT["types"][k]["packs"][0][1] / 6)}</span> <span>each</span></small></button>' for i, k, n in SIZES)
+    return f'''      <div class="pack-size"><p>Choose how many and the size, then tap the ones you love. You can repeat, and mix sizes in the same pack.</p>
+        <div class="mk-row" role="group" aria-label="Size of the pack">{b}</div>
+        <div class="mk-row" role="group" aria-label="Size of the stickers">{z}</div>
+        <p class="pack-tip">Want one in another size? Tap it in your pack to change it.</p></div>'''
 
 
 def tray(t):
     """The pack they are filling, at the bottom of the screen (assets/paper.js)."""
+    rates = {i: dict(CAT["types"][k]["packs"]) for i, k, _ in SIZES}
+    z = "".join(f'<button type="button" class="mk-b" data-slot-size="{i}" aria-pressed="false">{i} in</button>' for i, _, _ in SIZES)
     return f'''
-<div class="tray" data-tray="{B.E(json.dumps(dict(t["packs"])))}" hidden><div class="wrap"><div class="tray-row"></div><div class="tray-buy"><p role="status"><strong data-tray-price></strong> <span data-tray-left></span></p><button type="button" class="btn btn-honey" data-tray-go disabled>Add to cart</button></div></div></div>'''
+<div class="tray" data-tray="{B.E(json.dumps(rates))}" hidden><div class="wrap"><div class="tray-row"></div><div class="tray-buy"><p role="status"><strong data-tray-price></strong> <span data-tray-left></span></p><button type="button" class="btn btn-honey" data-tray-go disabled>Add to cart</button></div>
+  <div class="tray-edit" hidden><div class="tray-sizes" role="group" aria-label="Size of this sticker">{z}</div><button type="button" class="mk-b" data-unpick>Take it out</button><button type="button" class="mk-b tray-ok" data-slot-ok>OK</button></div></div></div>'''
 
 
 def button(pid, kind, title, price, n=0, label="Add to cart"):
@@ -279,7 +290,7 @@ def page(kind, designs, printable):
       <ol class="crumbs"><li><a href="index.html">Home</a></li><li aria-current="page">{P["h1"]}</li></ol>
       <h1>{P["h1"]}</h1>
       <p class="lede">{P["lede"]}</p>
-      <p class="paper-price">{"<span>Packs:</span>" if t.get("packs") else f'<strong>{money(t["price"])}</strong> <span>each</span>'} {deals(t)}</p>{steps_block(t)}
+      <p class="paper-price">{"<span>Packs:</span>" if t.get("packs") else f'<strong>{money(t["price"])}</strong> <span>each</span>'} {deals(t) if kind != "sticker" else "".join(f'<b class="deal"><span>{t2["size"]}</span> · <span>6 for {money(t2["packs"][0][1])}</span></b> ' for t2 in (CAT["types"][k] for _, k, _ in SIZES))}</p>{steps_block(t)}
       <p class="paper-facts">{"".join(f"<span>{x}</span>" for x in (*P["facts"], "Small orders ship for $1.50"))}</p>
       <p class="paper-own"><a class="btn btn-ghost" href="make.html?type={kind}">{P["own"]}</a></p>
       {B.mlang_picker(P["what"]).replace('<option value="all">All</option>', "")}
@@ -304,7 +315,7 @@ def page(kind, designs, printable):
     print(f"{P['file']}: {len(rows)} pieces, {sum(1 for v in sets.values() if v['lang'] == 'en')} sets")
 
 
-OWN = {"bookmark": "Personalized bookmark", "sticker": "personalized stickers", "sticker-big": "personalized large stickers", "card": "Personalized card"}
+OWN = {"bookmark": "Personalized bookmark", "sticker": "personalized stickers", "sticker-big": "personalized large stickers", "sticker-xl": "personalized extra large stickers", "card": "Personalized card"}
 MAKE_TABS = [("bookmark", "Bookmarks"), ("sticker", "Stickers"), ("card", "Cards")]
 
 
@@ -313,7 +324,7 @@ OWN_PICKS = {   # personalize.html: examples already with a name, a phrase or a 
     "sticker": ["adl-honeybees", "photo-mom-coral", "adl-school", "adl-wedding", "adl-dinos", "adl-spices", "adl-baby", "adl-bookplate"],
     "card": ["birthday-daisies", "photo-wedding-eucalyptus", "cozy-cat", "birthday-fox", "thank-you-sage", "photo-baby-stars", "love-burgundy", "new-home-olive"]}
 OWN_ROWS = [("bookmark", "Bookmarks with your words", "A name, a phrase or a photo, laminated and printed on both sides."),
-            ("sticker", "Stickers with your name", "For jars, gifts, school things and packages."),
+            ("sticker", "Stickers with your name", "In three sizes, for jars, laptops, school things and packages."),
             ("card", "Cards with your words or your photo", "You write the front, and the inside too if you like. White envelope included.")]
 
 
@@ -321,6 +332,7 @@ def own_pic(pg, k, d):
     return f'<img src="{pg.p}assets/occasions/paper-own-{k}-{d}.webp" alt="" width="{DIM[k][0]}" height="{DIM[k][1]}" loading="lazy" decoding="async">'
 
 
+HUB_SIZE = {"magnet": "2 × 2 in", "bookmark": "2 × 7 in", "sticker": "2, 3 or 4 in", "card": "5 × 7 in"}
 DIM = {"bookmark": (300, 1050), "sticker": (420, 420), "card": (460, 644)}
 
 
@@ -334,7 +346,7 @@ def own_hub(b, pg, magnet_price):
     for k, name in MAKE_TABS:
         top.append((k, f"make.html?type={k}", "".join(own_pic(pg, k, d).replace(' loading="lazy"', "") for d in OWN_PICKS[k][:2]), name,
                     f'<b class="deal">{pack[0]} for {money(pack[1])}</b>' if k == "sticker" else each(CAT["types"][k]["price"])))
-    lis = "\n".join(f'      <li><a class="own own-{k}" href="{h}"><span class="own-art" aria-hidden="true">{art}</span><strong>{n}</strong>{pr}</a></li>' for k, h, art, n, pr in top)
+    lis = "\n".join(f'      <li><a class="own own-{k}" href="{h}"><span class="own-art" aria-hidden="true">{art}</span><strong>{n}</strong><span class="own-size">{HUB_SIZE[k]}</span>{pr}</a></li>' for k, h, art, n, pr in top)
     rows = "\n".join(f"""      <section class="own-row" id="own-{k}"><div class="cat-head"><div><h2>{h}</h2><p>{line}</p></div><a class="cat-all" href="make.html?type={k}">See all</a></div>
       <ul class="own-strip strip-{k}">{"".join(f'<li><a href="make.html?type={k}&amp;design={d}"><span class="own-piece">{own_pic(pg, k, d)}</span><span class="own-go">Make it yours →</span></a></li>' for d in OWN_PICKS[k])}</ul></section>""" for k, h, line in OWN_ROWS)
     return (f"""    <ul class="own-grid" aria-label="What to personalize">
@@ -411,7 +423,7 @@ def make():
         </fieldset>
         <fieldset data-for="inside" hidden><legend>4. Inside the card</legend>
           <label>Your message<textarea name="inside" rows="4" maxlength="300" dir="auto"></textarea></label><small>Leave it empty to write it by hand.</small></fieldset>
-        <fieldset data-for="size" hidden><legend>4. Size</legend><div class="mk-row"><button type="button" class="mk-b" data-big="0" aria-pressed="true"><span>{T["sticker"]["size"]}</span></button><button type="button" class="mk-b" data-big="1" aria-pressed="false"><span>{T["sticker-big"]["size"]}</span></button></div></fieldset>
+        <fieldset data-for="size" hidden><legend>4. Size</legend><div class="mk-row mk-sizes">{"".join(f'<button type="button" class="mk-b size-b" data-sz="{k}" aria-pressed="{str(i == 3).lower()}"><i class="sq sq{i}" aria-hidden="true"></i><b>{n}</b> <span>{T[k]["size"]}</span></button>' for i, k, n in SIZES)}</div></fieldset>
         <fieldset><legend>How many</legend><div class="mk-many" role="group" aria-label="How many"></div><small>All the same: party favors, weddings, gifts for the whole class, your little business.</small></fieldset>
         <div class="mk-buy">
           <p class="mk-price"><strong data-mk-price></strong> <span class="mk-each" data-mk-each></span></p>

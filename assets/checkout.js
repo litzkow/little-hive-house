@@ -149,7 +149,7 @@
   function payloadCart() {
     return L.cart().map(function (l) {
       if (l.kind === 'design') return { kind: 'design', id: l.id, qty: l.qty };
-      if (l.kind === 'paper') return l.file ? { kind: 'paper', id: l.id.replace(/~.*$/, ''), qty: l.qty, file: l.file, words: l.words || '', base: l.base || '', inside: l.inside || '', count: l.count || 0 } : { kind: 'paper', id: l.id.replace(/~.*$/, ''), qty: l.qty, set: l.ids };
+      if (l.kind === 'paper') return l.file ? { kind: 'paper', id: l.id.replace(/~.*$/, ''), qty: l.qty, file: l.file, words: l.words || '', base: l.base || '', inside: l.inside || '', count: l.count || 0 } : { kind: 'paper', id: l.id.replace(/~.*$/, ''), qty: l.qty, set: l.ids, sizes: l.allSizes };
       if (l.kind === 'package') {
         var pk = { kind: 'package', id: l.id, qty: l.qty };
         if (l.style) pk.style = l.style;

@@ -158,6 +158,8 @@ function tx(s) {
   const v = String(s);
   if (!/[A-Za-z]{2}/.test(v)) return s;
   const lead = /^\s*/.exec(v)[0], trail = /\s*$/.exec(v)[0], k = v.replace(/\s+/g, " ").trim();
+  const mix = /^Sticker, ((?:[234] in \(\d+\)(?: · )?){2,3})$/.exec(k);   // a pack with stickers of several sizes
+  if (mix) return `${lead}${look("Sticker") || "Sticker"}, ${mix[1].replace(/\b([234] in) \(/g, (_, z) => `${look(z) || z} (`)}${trail}`;
   const r = look(k);
   if (r === null) { missed.add(k); return s; }
   return lead + r.trim() + trail;

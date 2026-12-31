@@ -3,9 +3,9 @@ window.LHH_LOCALE = { en: 'en-US', es: 'es-US', pt: 'pt-BR', zh: 'zh-CN', fil: '
 (function () {
   var PRICE = 5, BUNDLE_N = 3, BUNDLE_PRICE = 12;
   var SHIPPING = 5.49, FREE_SHIP_AT = 35;
-  var LETTER = {price: 1.5, max: 3, size: {'card': 1, 'bookmark': 0.5, 'sticker': 0.1, 'sticker-big': 0.15}};   /* small paper orders go with stamps, no tracking: same as functions/pricing.js */
+  var LETTER = {price: 1.5, max: 3, size: {'card': 1, 'bookmark': 0.5, 'sticker': 0.1, 'sticker-big': 0.15, 'sticker-xl': 0.2}};   /* small paper orders go with stamps, no tracking: same as functions/pricing.js */
   var VOLUME = [[100, 25], [50, 20], [20, 10]];
-  var PAPER = {"bookmark":[4.99,[[3,12],[6,22],[12,40],[24,72]]],"sticker":[12],"sticker-big":[21],"card":[4.99,[[3,12],[5,20],[10,36],[20,64],[50,140]]]};   /* price, [N, $X] steps; the stickers: the smallest pack, they are never sold one by one (tools/papel/catalogo.py) */
+  var PAPER = {"bookmark":[4.99,[[3,12],[6,22],[12,40],[24,72]]],"sticker":[12],"sticker-big":[21],"sticker-xl":[30],"card":[4.99,[[3,12],[5,20],[10,36],[20,64],[50,140]]]};   /* price, [N, $X] steps; the stickers: the smallest pack, they are never sold one by one (tools/papel/catalogo.py) */
   var SALE = {"name":"Black Friday","start":"2026-11-20T05:00:00Z","end":"2026-12-01T05:00:00Z","pct":20,"free":[[10,6],[6,3],[3,1]],"days":[{"name":"Black Friday","start":"2026-11-27T05:00:00Z","end":"2026-11-28T05:00:00Z","pct":30,"freeShipping":true}]};   /* the store-wide sale (tools/catalog.py SALE = catalog.json rules.sale): the server prices it the same way */
   /* when an order placed today arrives (assets/delivery.js), shown in the quick view, the cart and the shipping page */
   var ETA = '';
@@ -220,7 +220,7 @@ window.LHH_LOCALE = { en: 'en-US', es: 'es-US', pt: 'pt-BR', zh: 'zh-CN', fil: '
     }
     var promo = promoC / 100;
     var fits = cart.length > 0 && cart.every(function (l) { return l.kind === 'paper' && LETTER.size[l.type]; }) &&
-      cart.reduce(function (a, l) { return a + Math.round(LETTER.size[l.type] * 100) * (l.set || l.count || 1) * l.qty; }, 0) <= LETTER.max * 100;
+      cart.reduce(function (a, l) { return a + (l.sizes ? l.sizes.reduce(function (t, z) { return t + Math.round(LETTER.size[{ 2: 'sticker', 3: 'sticker-big', 4: 'sticker-xl' }[z]] * 100); }, 0) : Math.round(LETTER.size[l.type] * 100) * (l.set || l.count || 1)) * l.qty; }, 0) <= LETTER.max * 100;
     var ship = cart.length && cart.every(function (l) { return l.digital; }) ? 0 : sale && sale.freeShipping ? 0 : goods >= FREE_SHIP_AT ? 0 : fits ? LETTER.price : SHIPPING;   /* design files only: nothing to ship */
     var next = VOLUME.slice().reverse().find(function (v) { return magnets < v[0]; });
     var paid = (goodsC - promoC) / 100;
@@ -780,7 +780,7 @@ window.LHH_LOCALE = { en: 'en-US', es: 'es-US', pt: 'pt-BR', zh: 'zh-CN', fil: '
         var say = function (t, bad) { msg.textContent = t; msg.hidden = false; msg.classList.toggle('bad', !!bad); };
         if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) { say('Please enter your email.', true); return; }
         btn.disabled = true;
-        var lines = cart.map(function (l) { return { kind: l.kind, id: l.id, qty: l.qty, style: l.style, design: l.design ? 1 : 0, qr: l.qr ? 1 : 0, file: l.file ? 1 : 0, photos: l.photos ? 1 : 0 }; });
+        var lines = cart.map(function (l) { return { kind: l.kind, id: l.kind === 'paper' ? l.id.replace(/~.*$/, '') : l.id, set: l.ids, sizes: l.ids ? l.allSizes : undefined, qty: l.qty, style: l.style, design: l.design ? 1 : 0, qr: l.qr ? 1 : 0, file: l.file ? 1 : 0, photos: l.photos ? 1 : 0 }; });
         window.LHHStore.call('saveCart', { email: em, lines: lines, news: !!($('co-mkt') && $('co-mkt').checked) })
           .then(function () { say('Sent! Check your inbox for a link to this cart.'); track('save_cart'); })
           .catch(function (err) { say(window.LHHStore.message ? window.LHHStore.message(err) : 'That didn’t work. Please try again.', true); })
@@ -801,7 +801,7 @@ window.LHH_LOCALE = { en: 'en-US', es: 'es-US', pt: 'pt-BR', zh: 'zh-CN', fil: '
       (r && r.lines || []).forEach(function (l) {
         if (cart.some(function (c) { return c.kind === l.kind && c.id === l.id; })) return;   /* already in this cart */
         if (l.kind === 'design') addLine({ id: l.id, kind: 'design', name: l.title + ' magnet', detail: '2 × 2 in · ' + l.collection, price: l.price, qty: l.qty }, true);
-        else if (l.kind === 'paper') addLine({ id: l.id + (l.ids ? '~' + l.ids.join('.').length + l.ids[0].slice(-6) : ''), ids: l.ids || undefined, kind: 'paper', type: l.type, typeName: l.typeName, name: l.title, detail: l.typeName + ' · ' + l.size, price: l.price, qty: l.qty, set: l.set || undefined, thumb: l.art }, true);
+        else if (l.kind === 'paper') addLine({ id: l.id + (l.ids ? '~' + l.ids.join('.').length + l.ids[0].slice(-6) : ''), ids: l.ids || undefined, allSizes: l.sizes || undefined, sizes: l.sizes && l.sizes.some(function (z) { return z !== l.sizes[0]; }) ? l.sizes : undefined, kind: 'paper', type: l.type, typeName: l.typeName, name: l.title, detail: l.typeName + ' · ' + l.size, price: l.price, qty: l.qty, set: l.set || undefined, thumb: l.art }, true);
         else addLine({ id: l.id, kind: 'package', name: l.title, count: l.size, price: l.price, qty: l.qty, style: l.style || undefined, detail: l.size + ' magnets · we plan the design with you by email after checkout' }, true);
       });
       clean(); openCart();

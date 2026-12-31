@@ -6,7 +6,7 @@
           "sheet"    for each printed sheet of 9 (photo paper, ink as % of a refill)
           "order"    for each order made (thank-you card, business card, sticker, kraft envelope, filler)
           "shipment" for each order shipped (bubble mailer, label sheet: 0.5, two labels per sheet)
-          "sticker_sheet"   for each sheet of stickers (12 of 2 x 2 in, 6 of 3 x 3 in), "bookmark_sheet" for each sheet of 4, "card" for each card
+          "sticker_sheet"   for each sheet of stickers as they print (12 of 2 x 2 in, 6 of 3 x 3 in, 2 of 4 x 4 in, or a mix), "bookmark_sheet" for each sheet of 4, "card" for each card
           "manual"   not tied to orders (tape, spare parts): only what the owners mark
    "Comprei" adds what was bought (and logs the purchase: the money put into the shop), "Acabou" sets it to 0,
    "Contei" sets the real count, "Usei" takes some away (magnets made for themselves, tests).
@@ -60,7 +60,8 @@ function magnetsOf(o) {
 function paperOf(o) {
   const n = {};
   (o.items || []).forEach((it) => { if (it && it.kind === "paper") n[it.type] = (n[it.type] || 0) + (num(it.qty) || 1) * (Array.isArray(it.set) ? it.set.length : num(it.count) || 1); });
-  return { sticker_sheet: Math.ceil((n.sticker || 0) / 12) + Math.ceil((n["sticker-big"] || 0) / 6), bookmark_sheet: Math.ceil((n.bookmark || 0) / 4), card: n.card || 0 };
+  const S = require("./papersheet");
+  return { sticker_sheet: S.pages(S.plan(o, "sticker"), "sticker").length, bookmark_sheet: Math.ceil((n.bookmark || 0) / 4), card: n.card || 0 };
 }
 /** Was this order really made (paid, not a card hold that was let go)? */
 function made(o) {
