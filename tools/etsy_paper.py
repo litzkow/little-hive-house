@@ -60,7 +60,7 @@ west = [b for b in places if slug(b) in WEST]
 CARD_TAGS = ["greeting card", "handmade card", "blank inside card", "card with envelope", "5x7 card", "folded card"]
 C = {
  "card-birthday": ("Birthday cards", "gift", like("card", "birthday wish friend", FAMILY),
-   "Birthday Card, Painted Floral Happy Birthday Card, 5x7 Folded with Envelope, Card for Her, Card for Friend, English Spanish Portuguese",
+   "Birthday Card, Floral Happy Birthday Card, 5x7 Folded with Envelope, Card for Her, Card for Friend, English Spanish Portuguese",
    "Cakes, tulips, balloons and quiet starry skies: birthday cards for the people you would call at midnight.",
    ["birthday card", "happy birthday card", "floral birthday card", "card for her", "card for friend", "spanish birthday", "birthday gift"], "birthday-tulips birthday-blush birthday-chocolate-cake"),
  "card-birthday-kids": ("Kids birthday cards", "americana", like("card", "kid birthday-fox birthday-kitten birthday-train birthday-son son birthday-daughter daughter grandchild"),
@@ -68,7 +68,7 @@ C = {
    "A fox with balloons, a wooden train, a bunny with a bouquet. Birthday cards for sons, daughters, grandchildren and every kid at the party.",
    ["kids birthday card", "son birthday card", "daughter birthday", "grandson birthday", "granddaughter card", "cute birthday card", "animal birthday"], "kid-fox-gift daughter-bunny-bouquet son-wooden-plane"),
  "card-birthday-family": ("Birthday cards for family", "puerto-rico", like("card", "birthday-mom mom-birthday birthday-dad dad-birthday birthday-grandma grandma birthday-grandpa grandpa birthday-sibling sibling"),
-   "Birthday Card for Mom, Dad, Grandma, Grandpa, Brother or Sister, Painted Family Birthday Card, 5x7 Folded with Envelope",
+   "Birthday Card for Mom, Dad, Grandma, Grandpa, Brother or Sister, Family Birthday Card, 5x7 Folded with Envelope",
    "One for each of them: Mom, Dad, Grandma, Grandpa, and the brother or sister who was your first best friend.",
    ["mom birthday card", "dad birthday card", "grandma birthday", "grandpa birthday", "sister birthday card", "brother birthday", "family birthday card"], "grandma-reading-cake birthday-mom grandpa-fishing"),
  "card-birthday-funny": ("Funny birthday cards", "retro", f_bday,
@@ -84,7 +84,7 @@ C = {
    "Sage leaves, wildflowers, a letter on the table. For the neighbor, the host, the nurse and the teacher who helped you bloom.",
    ["thank you card", "teacher card", "teacher appreciation", "botanical card", "appreciation card", "wildflower card", "gratitude card"], "thank-you-sage thank-you-wildflowers teacher-pear"),
  "card-love": ("Love and Valentine cards", "faith-bahai", pick("card", "love"),
-   "Valentines Day Card, Anniversary Card, I Love You Card for Husband, Wife, Boyfriend, Girlfriend, Painted, 5x7 with Envelope",
+   "Valentines Day Card, Anniversary Card, I Love You Card for Husband, Wife, Boyfriend, Girlfriend, 5x7 with Envelope",
    "Roses, two mugs, two hedgehogs, two swallows coming home. For Valentine's Day, an anniversary or an ordinary Tuesday.",
    ["valentines day card", "anniversary card", "love card", "card for husband", "card for wife", "i love you card", "romantic card"], "love-hedgehogs valentine-roses love-climbing-roses"),
  "card-wedding": ("Wedding and engagement cards", "holidays", pick("card", "wedding"),
@@ -96,11 +96,11 @@ C = {
    "Tiny socks, a bunny, a moon with balloons. Soft colors that suit any baby, for the shower or the first visit.",
    ["new baby card", "baby shower card", "welcome baby card", "gender neutral baby", "baby congratulations", "new parents card", "bunny baby card"], "baby-bunny baby-moon-balloons baby-booties"),
  "card-mom": ("Cards for Mom", "flowers", pick("card", "mom"),
-   "Mothers Day Card, I Love You Mom Card, Painted Peonies and Camellias, Card for Mom, 5x7 Folded with Envelope, 10 Languages",
+   "Mothers Day Card, I Love You Mom Card, Peonies and Camellias, Card for Mom, 5x7 Folded with Envelope, 10 Languages",
    "Peonies, camellias, a rose tea and a little nest. For Mother's Day, or for the day you just want to say it.",
    ["mothers day card", "card for mom", "i love you mom", "mom card", "floral mom card", "feliz dia mama", "best mom card"], "mom-peonies mom-coral mom-little-nest"),
  "card-dad": ("Cards for Dad", "family", pick("card", "dad"),
-   "Fathers Day Card, Thank You Dad Card, Best Dad in the World, Painted Card for Dad, 5x7 Folded with Envelope, 10 Languages",
+   "Fathers Day Card, Thank You Dad Card, Best Dad in the World, Card for Dad, 5x7 Folded with Envelope, 10 Languages",
    "Morning coffee, a quiet night sky, a warm landscape. For Father's Day and for the dad who says he does not need a card.",
    ["fathers day card", "card for dad", "thank you dad", "best dad card", "dad card", "feliz dia papa", "dad appreciation"], "dad-morning-coffee dad-kraft dad-midnight"),
  "card-graduation": ("Graduation cards", "library", pick("card", "graduation"),
@@ -120,7 +120,7 @@ C = {
    "A cat asleep on the porch, violets, irises and a few kind words. For when someone crosses your mind.",
    ["thinking of you card", "just because card", "sorry card", "apology card", "friendship card", "cat card", "sending a hug"], "cozy-cat thinking-of-you just-because-irises"),
  "card-get-well": ("Get well cards", "ireland", pick("card", "getwell"),
-   "Get Well Soon Card, Feel Better Card, Tea and Flowers Painted Card, Recovery Card for Friend, 5x7 Folded with Envelope",
+   "Get Well Soon Card, Feel Better Card, Tea and Flowers Card, Recovery Card for Friend, 5x7 Folded with Envelope",
    "A cup of tea and good company on paper. For the flu, the surgery and the long week.",
    ["get well card", "get well soon card", "feel better card", "recovery card", "surgery card", "tea card", "care package card"], "get-well-tea get-well-meadow get-well-lilac"),
  "card-sympathy": ("Sympathy cards", "faith-taoist", pick("card", "sympathy"),
@@ -133,11 +133,11 @@ C = {
    ["easter card", "happy easter card", "spring card", "he is risen card", "christian easter", "religious easter", "easter greeting"], "easter-nest risen-lilies easter-meadow"),
  "card-saints": ("Catholic saints and sacrament cards", "faith-spiritist", [b for b in SAINTS if b != "card/risen-lilies"],
    "Catholic Card, Saint Card, First Communion Card, Baptism Card, Confirmation Card, Our Lady of Guadalupe, 5x7 with Envelope",
-   "Painted saints, and cards for a baptism, a First Communion and a confirmation. For feast days, for prayer and for the family Bible.",
+   "Saints, and cards for a baptism, a First Communion and a confirmation. For feast days, for prayer and for the family Bible.",
    ["first communion card", "baptism card", "confirmation card", "catholic card", "patron saint card", "guadalupe card", "religious card"], "saint-guadalupe communion-chalice saint-michael"),
  "card-holy-days": ("Holiday cards of many faiths", "wise", like("card", "ramadan eid hanukkah rosh bar bat diwali holi vaisakhi vesak naw iemanja"),
    "Eid Card, Ramadan Kareem Card, Hanukkah Card, Diwali Card, Bar Mitzvah Card, Vaisakhi, Religious Holiday Card, 5x7 with Envelope",
-   "Ramadan and Eid, Hanukkah and Rosh Hashanah, a bar or bat mitzvah, Diwali and Holi, Vaisakhi, Vesak and Naw-Ruz: holy days painted with care.",
+   "Ramadan and Eid, Hanukkah and Rosh Hashanah, a bar or bat mitzvah, Diwali and Holi, Vaisakhi, Vesak and Naw-Ruz: holy days, each in its own colors.",
    ["eid card", "ramadan card", "hanukkah card", "diwali card", "bar mitzvah card", "bat mitzvah card", "vaisakhi card"], "eid-crescent hanukkah-menorah diwali-diyas"),
 }
 BOOK_TAGS = ["laminated bookmark", "book lover gift", "reader gift", "double sided", "bookworm gift", "book club gift"]
@@ -148,15 +148,15 @@ B = {
    ["one more chapter", "cat bookmark", "floral bookmark", "cute bookmark", "teacher gift", "bookmark for women", "bookish gift"], "one-more-chapter bloom breathe good-night-stories"),
  "bookmark-parks": ("National parks and the West", "places", west[:40],
    "National Park Bookmark, Yellowstone, Yosemite, Grand Canyon, Travel Poster Style, Laminated Double Sided 2x7, Hiker Gift",
-   "Yellowstone, Yosemite, the Grand Canyon and the cities of the West, painted like old travel posters.",
+   "Yellowstone, Yosemite, the Grand Canyon and the cities of the West, in the style of old travel posters.",
    ["national park gift", "yellowstone gift", "yosemite gift", "grand canyon gift", "travel bookmark", "hiker gift", "california bookmark"], "yellowstone yosemite grand-canyon san-francisco"),
  "bookmark-cities": ("Cities and coasts", "europe", [b for b in places if b not in west[:40]][:40],
    "City Bookmark, New York, Chicago, Boston, Savannah, New Orleans, Florida Keys, Travel Poster Style, Laminated 2x7, Traveler Gift",
-   "New York, Chicago, Savannah, New Orleans, the Florida Keys and more, painted like old travel posters. Pick home, or the trip you still talk about.",
+   "New York, Chicago, Savannah, New Orleans, the Florida Keys and more, in the style of old travel posters. Pick home, or the trip you still talk about.",
    ["new york bookmark", "chicago gift", "boston gift", "savannah gift", "new orleans gift", "travel bookmark", "city souvenir"], "new-york chicago savannah new-orleans"),
  "bookmark-faith": ("Saints and Bible verses", "faith-christian", [b for b in pick("bookmark", "faith") if b != "bookmark/waheguru"],
    "Catholic Saint Bookmark, Bible Verse Bookmark, Saint Michael, Our Lady of Guadalupe, Be Still, Laminated 2x7, Bible Marker",
-   "Eighteen painted saints and the verses people go back to: be still, faith hope and love, the Lord is my shepherd.",
+   "Eighteen saints and the verses people go back to: be still, faith hope and love, the Lord is my shepherd.",
    ["saint bookmark", "bible bookmark", "bible verse gift", "catholic gift", "confirmation gift", "first communion gift", "prayer bookmark"], "saint-guadalupe saint-michael be-still saint-francis"),
  "bookmark-words": ("Words of the world", "latin", pick("bookmark", "words"),
    "Bookmark with a Foreign Word, Saudade, Wanderlust, Amore, Gracias, Slainte, Laminated Double Sided 2x7, Language Lover Gift",
@@ -172,7 +172,7 @@ S = {
    ["cute stickers", "kawaii stickers", "cat stickers", "dinosaur stickers", "frog stickers", "kids stickers", "journal stickers"], "cute-cat-01 cute-dino-01 cute-frog-01 cute-sea-01 cute-cafe-01 cute-forest-01"),
  "sticker-places": ("Places stickers", "world", ok(pick("sticker", "places")),
    "Travel Sticker Pack, Pick Your Own City Stickers, New York, Paris, London, Santorini, Vinyl Suitcase and Laptop Stickers",
-   "New York, Paris, London, Santorini and dozens more, painted, inked and in watercolor.",
+   "New York, Paris, London, Santorini and dozens more, in poster, ink and watercolor styles.",
    ["travel stickers", "city stickers", "suitcase stickers", "new york sticker", "paris sticker", "luggage stickers", "travel journal"], "places/new-york-poster world/paris-poster world/santorini-poster watercolor-cities/london places/grand-canyon-poster world/japan-poster"),
  "sticker-kitchen": ("Food and home stickers", "italia", ok(pick("sticker", "home")),
    "Food Sticker Pack, Pick Your Own Kitchen Stickers, Apple Pie, Lobster Roll, Coffee, Retro Diner Food Vinyl Stickers",
@@ -180,7 +180,7 @@ S = {
    ["food stickers", "kitchen stickers", "apple pie sticker", "coffee stickers", "foodie gift", "recipe book sticker", "retro food"], "american-flavors/apple-pie-painted american-flavors/lobster-roll-painted kitchen-words/just-a-pinch-painted american-flavors/fried-chicken-painted home-notes/home-sweet-home-painted american-flavors/mac-and-cheese-painted"),
  "sticker-sky": ("Zodiac and birth flower stickers", "horror", ok(pick("sticker", "sky")),
    "Zodiac Sticker, Birth Flower Sticker Pack, Pick Your Own Vinyl Stickers, Star Sign, Birth Month Flower, Astrology Gift",
-   "The twelve star signs in gold and starlight, and the painted flowers of the first months of the year.",
+   "The twelve star signs in gold and starlight, and the flowers of the first months of the year.",
    ["zodiac stickers", "birth flower sticker", "astrology gift", "star sign sticker", "celestial stickers", "flower stickers", "birthday gift"], "night-sky/taurus birth-flowers/june-rose-painted night-sky/to-the-moon-and-back birth-flowers/january-carnation-painted night-sky/leo birth-flowers/march-daffodil-painted"),
  "sticker-art": ("Art, myth and story stickers", "myth", ok(pick("sticker", "art")),
    "Art Sticker Pack, Pick Your Own Vinyl Stickers, Great Wave, Starry Night, Water Lilies, Greek Mythology, Book Stickers",
@@ -198,14 +198,14 @@ We print, cut, fold and pack every piece ourselves, in our small studio in the U
 {more}
 
 GOOD TO KNOW
-Our designs are made by us with the help of digital tools, and the listing photos are digital mockups of the real product.
+The art was created with the help of AI tools, from our own ideas. We then print, cut and pack every piece by hand. Some of the listing photos are digital mockups of the real product.
 Colors can look slightly different on paper than on your screen.
 
 Questions? Send us a message. A real person reads every one and replies within one business day."""
 ONE = "Your order ships in 1 to 2 business days. Orders under $10 go by USPS letter mail, without tracking; bigger ones go with tracking. US orders of $35 or more ship free."
 BIG = "Your pack ships in 1 to 2 business days by USPS, with tracking. US orders of $35 or more ship free."
 WHAT = {
- "card": "WHAT YOU GET\nOne 5 x 7 inch folded card, exactly the design you pick, with a white envelope. Inside there is a small drawing, a short phrase and plenty of room for your own words.\n\nHOW TO ORDER\nPick the design number (they match the photos) and the language. Want several? Add each one to your cart.",
+ "card": "WHAT YOU GET\nOne 5 x 7 inch folded card, exactly the design you pick, with a white envelope. Inside there is a small picture, a short phrase and plenty of room for your own words.\n\nHOW TO ORDER\nPick the design number (they match the photos) and the language. Want several? Add each one to your cart.",
  "bookmark": "WHAT YOU GET\nOne 2 x 7 inch bookmark, printed on both sides, laminated and cut by hand. The back has room to note the books you loved.\n\nHOW TO ORDER\nPick the design number (they match the photos){lang}. Want several? Add each one to your cart.",
  "sticker": "WHAT YOU GET\nA pack of 6, 12 or 20 square vinyl stickers with straight edges and a clear protective film, printed and cut by hand. All the stickers in a pack are the same size: 2 x 2, 3 x 3 or 4 x 4 inches.\n\nHOW TO ORDER\n1. Pick how many and the size.\n2. In the box, write the numbers of the designs you want (they match the photos). You can repeat a number.\nExample for a pack of 6: 1, 4, 4, 17, 23, 30",
 }
@@ -282,7 +282,7 @@ def build():
          ["bookmark set", "bulk bookmarks", "book club favors", "classroom gifts", "student gifts", "party favors", "bookmark pack"], BOOK_TAGS, "one-more-chapter yellowstone bloom saint-francis new-york")):
         ids = mix(g, n, each)
         one = kind
-        d = (f"Your own set, {ids and len(ids)} designs to choose from and a better price for each {one}.\n\nWHAT YOU GET\n" + ("5 x 7 inch folded cards, each with its white envelope. Inside there is a small drawing, a short phrase and room for your own words." if kind == "card" else
+        d = (f"Your own set, {ids and len(ids)} designs to choose from and a better price for each {one}.\n\nWHAT YOU GET\n" + ("5 x 7 inch folded cards, each with its white envelope. Inside there is a small picture, a short phrase and room for your own words." if kind == "card" else
              "2 x 7 inch bookmarks, printed on both sides, laminated and cut by hand.") + f"\n\nHOW TO ORDER\n1. Pick how many.\n2. In the box, write the numbers of the {one}s you want (they match the photos). You can repeat a number.\nExample for 3: 2, 15, 41\nThe {one}s come in English. Need another language? Write it next to the number, like \"15 Spanish\".")
         L.append({"id": lid, "kind": "paper-pack", "type": kind, "name": f"Pick your own {one} set", "section": sec, "title": title, "tags": tags(tg, base), "ship": "pack",
                   "variations": [{"name": "How many", "options": [f"{c} {one}s" for c in counts], "prices": prices}], "counts": counts, "questions": NUMS(one), "designs": ids, "scene": scene, "hero": hero.split(),
@@ -295,7 +295,7 @@ def build():
     how = "HOW IT WORKS\n1. Pick how many. They are all the same design.\n2. Write the design number (they match the photos) and your words{photo}.\n3. We send you a picture of it within one business day. Want a change? Just tell us.\n4. We print and cut it by hand, and it ships 1 to 2 business days after you say yes."
     for lid, kind, sec, name, n, photo, counts, prices, scene, title, lead, what, tg, base in (
         ("own-card", "card", "Greeting Cards", "Card with your words", 42, False, [1, 5, 10, 20, 50], [6.5, 22.99, 41.99, 73.99, 159.99], "korea", "Personalized Card, Custom Name Card with Your Words, Birthday, Wedding, Baby, Thank You Card, 5x7 Folded with Envelope",
-         "Their name on the front, your words inside. Painted art for birthdays, weddings, babies, thank-yous and more.", "5 x 7 inch folded cards with a white envelope for each one.", ["personalized card", "custom card", "name birthday card", "custom wedding card", "custom thank you", "custom baby card", "your words card"], CARD_TAGS),
+         "Their name on the front, your words inside. Art for birthdays, weddings, babies, thank-yous and more.", "5 x 7 inch folded cards with a white envelope for each one.", ["personalized card", "custom card", "name birthday card", "custom wedding card", "custom thank you", "custom baby card", "your words card"], CARD_TAGS),
         ("own-photo-card", "card", "Greeting Cards", "Card with your photo", 20, True, [1, 5, 10, 20, 50], [6.5, 22.99, 41.99, 73.99, 159.99], "france", "Custom Photo Card, Personalized Greeting Card with Your Picture, Birthday, Anniversary, Pet, Baby, 5x7 Folded with Envelope",
          "Your photo on the front of a real folded card, with a frame of flowers, stars or gold, and your words under it.", "5 x 7 inch folded cards with a white envelope for each one.", ["photo card", "custom photo card", "picture card", "pet photo card", "anniversary photo", "personalized card", "family photo card"], CARD_TAGS),
         ("own-bookmark", "bookmark", "Bookmarks", "Bookmark with your name", 40, False, [1, 3, 6, 12, 24], [5.99, 12.99, 22.99, 39.99, 71.99], "japan", "Personalized Bookmark with Name, Custom Laminated Bookmark, Cat and Books, Floral, Double Sided 2x7, Teacher or Reader Gift",
@@ -329,7 +329,7 @@ def art(i, k="en"):
 
 CSS = """*{box-sizing:border-box;margin:0}@font-face{font-family:J;src:url(%s);font-weight:100 700}@font-face{font-family:T;src:url(%s);font-weight:100 900}@font-face{font-family:PF;src:url(%s)}
 body{width:3000px;height:2250px;background:#FFF6E5;color:#2B2118;font-family:T;position:relative;overflow:hidden}
-body.s{width:2560px;height:1440px;background-size:cover;background-position:center}
+body.s{width:2560px;height:1920px}
 h1{font:600 104px J;text-align:center;letter-spacing:.01em}h1+p{font:400 54px T;color:#6A5845;text-align:center;margin-top:14px}
 .top{padding:74px 60px 0}.g{position:absolute;left:60px;right:60px;bottom:60px;top:300px;display:grid;place-items:center}
 .g figure{position:relative}.g img{display:block;box-shadow:0 6px 18px rgba(60,40,20,.24)}.g b{display:block;text-align:center;font:600 44px T;line-height:1;margin-top:14px}
@@ -370,27 +370,49 @@ def piece(l, i, k="en", n=0):
     return f'<img src="{art(i, k)}">'
 
 
+# Fundo da primeira foto (Thiago, 31/dez/2026: "o fundo tem que ser mais liso, focar mais no produto e esquecer o que está em volta"):
+# uma cor só, com uma luz suave, sem objeto nenhum. A cor é escolhida pelas peças da foto, para elas saltarem.
+LISO = {"creme": "#EFE5D6", "areia": "#DFD0BC", "salvia": "#CDD6C3", "rosa": "#F0D9D2", "ceu": "#CFDDE4", "lilas": "#DDD6E6", "manteiga": "#F4E5BC", "terra": "#DDB49B", "cinza": "#DCDAD6"}
+COR = {"bookmark-words": "ceu", "sticker-kitchen": "salvia", "card-birthday": "creme", "card-sympathy": "creme", "card-easter": "rosa", "own-card": "ceu"}   # id do produto: nome da cor; sem nada aqui, a cor sai de cor_de()
+
+
+def cor_de(l, hero):
+    """a cor lisa mais diferente das peças da foto (nenhuma peça pode sumir no fundo)."""
+    if l["id"] in COR:
+        return LISO[COR[l["id"]]]
+    from PIL import Image
+    import urllib.parse, urllib.request
+    cs = []
+    for i in hero:
+        p = (ART / "_paper/base" / (l["type"] + "-" + i + ".webp")).as_uri() if l["kind"] == "paper-own" else art(i)
+        im = Image.open(urllib.request.url2pathname(urllib.parse.urlparse(p).path)).convert("RGB").resize((40, 40))
+        px = [im.getpixel(q) for q in [(1, y) for y in range(2, 38, 4)] + [(38, y) for y in range(2, 38, 4)] + [(x, 1) for x in range(2, 38, 4)] + [(x, 38) for x in range(2, 38, 4)]]
+        cs.append([sum(c[k] for c in px) / len(px) for k in range(3)])
+    rgb = lambda h: [int(h[k:k + 2], 16) for k in (1, 3, 5)]
+    dist = lambda h: min(sum((u - v) ** 2 for u, v in zip(rgb(h), c)) ** .5 for c in cs)
+    best = sorted(LISO.values(), key=dist, reverse=True)[:3]
+    return best[sum(map(ord, l["id"])) % len(best)]
+
+
 def scene(l):
     kind = l["type"]
-    hero = [f"{kind}/{h}" for h in l["hero"]] or l["designs"][:5 if kind != "sticker" else 6][:{"card": 3, "bookmark": 4, "sticker": 6}[kind]]
+    hero = [f"{kind}/{h}" for h in l["hero"]] or l["designs"][:{"card": 3, "bookmark": 4, "sticker": 6}[kind]]
+    n = len(hero)
+    env = ""
     if kind == "card":
-        n = len(hero)
-        w, step = (640, 610) if n <= 3 else (500, 400)
-        spots = [(1280 + (i - (n - 1) / 2) * step, 740 + (36 if i % 2 == 0 else -26), [-5, 2, 5, -3, 4][i], w) for i in range(n)]
-        env = '<div class="env" style="width:900px;height:640px;left:830px;top:560px;transform:rotate(-9deg)"></div>'
+        w, step = (700, 765) if n <= 3 else (600, 440)
+        spots = [(1280 + (i - (n - 1) / 2) * step, 960 + (26 if i % 2 == 0 else -26), [-3, 0, 3][i] if n <= 3 else [-4, 2, -1, 3, 4][i], w) for i in range(n)]
     elif kind == "bookmark":
-        n = len(hero); w = 300
-        spots = [(1280 + (i - (n - 1) / 2) * 352, 720 + (22 if i % 2 else -22), [-4, 2, -2, 4, 3][i], w) for i in range(n)]
-        env = ""
+        w, step = (415, 505) if n <= 4 else (380, 450)
+        spots = [(1280 + (i - (n - 1) / 2) * step, 960 + (24 if i % 2 else -24), [-2, 1, -1, 2, 1][i], w) for i in range(n)]
     else:
-        w = 420
-        spots = [(1280 + (i % 3 - 1) * 470, 480 + (i // 3) * 480, [-5, 3, -3, 4, -2, 5][i], w) for i in range(6)]
-        env = ""
+        w = 640
+        spots = [(1280 + (i % 3 - 1) * 725, 960 + (i // 3 - .5) * 725, [-2, 1, -1, 2, -1, 2][i], w) for i in range(6)]
     out = env
-    for n, (i, (x, y, a, w)) in enumerate(zip(hero, spots)):
+    for k, (i, (x, y, a, w)) in enumerate(zip(hero, spots)):
         h = w * R[kind]
-        out += f'<div class="pc" style="width:{w}px;height:{h}px;left:{x - w / 2}px;top:{y - h / 2}px;transform:rotate({a}deg)">{piece(l, i, n=n)}</div>'
-    return f'<body class="s" style="background-image:url({(ROOT / "tools/etsy_scenes" / ("bg-" + l["scene"] + ".jpg")).as_uri()})">{out}'
+        out += f'<div class="pc" style="width:{w}px;height:{h}px;left:{x - w / 2}px;top:{y - h / 2}px;transform:rotate({a}deg)">{piece(l, i, n=k)}</div>'
+    return f'<body class="s" style="background:radial-gradient(120% 110% at 28% 12%,rgba(255,255,255,.42),rgba(255,255,255,0) 55%),radial-gradient(130% 130% at 40% 35%,rgba(60,40,20,0) 55%,rgba(60,40,20,.13)),{cor_de(l, hero)}">{out}'
 
 
 def guides(l):
@@ -458,7 +480,7 @@ def rest(l):
         pos = [(60 + gap + n % 5 * (w + gap), 340 + n // 5 * (h + 130)) for n in range(10)] if kind == "card" else [(60 + gap + n * (w + gap), 700) for n in range(10)]
         out.append(head("10 languages", "Every design, written the way people really say it") + "".join(box(x, y, w, h, f'<img src="{art(i, k)}">') + f'<div class="dim" style="left:{x - 20}px;width:{w + 40}px;top:{y + h + 22}px;font-size:{52 if kind == "card" else 42}px">{n}</div>' for (x, y), (k, n) in zip(pos, LANGS)))
     ship = ("Ships in 1 to 2 business days.", "Under $10 it goes by letter mail, without tracking. Bigger orders have tracking.") if l["ship"] == "letter" and not own_ else ("You see it before we print.", "We send a picture within one business day. It ships 1 to 2 business days after you say yes.") if own_ else ("Ships in 1 to 2 business days.", "By USPS, with tracking.")
-    rows = [("Made by hand.", "We print, cut and pack every piece in our small studio in the USA."), ship, ("Free US shipping", "on orders of $35 or more."), ("Designed by us,", "with the help of digital tools. The photos are digital mockups."), ("Questions?", "Send us a message. A real person answers.")]
+    rows = [("Made by hand.", "We print, cut and pack every piece in our small studio in the USA."), ship, ("Free US shipping", "on orders of $35 or more."), ("Our ideas,", "made into art with the help of AI. Some photos are digital mockups."), ("Questions?", "Send us a message. A real person answers.")]
     out.append(head("Good to know", "Little Hive House") + '<div style="position:absolute;left:330px;right:330px;top:430px">' + "".join(f'<div style="padding:46px 0;border-top:4px solid #E8D6B3;font:400 62px/1.35 T"><b style="font:600 74px J;display:block;margin-bottom:8px">{a}</b>{b}</div>' for a, b in rows) + "</div>")
     return out
 
@@ -484,7 +506,7 @@ def main(argv):
         for n, b in enumerate(ph, 1):
             f = tmp / f"{l['id']}-{n}.html"
             f.write_text(f'<!doctype html><meta charset="utf-8"><style>{CSS}</style>{b}')
-            jobs.append([f.as_uri(), str(OUT / l["id"] / f"{n}.jpg"), *((2560, 1440) if n == 1 else (3000, 2250))])
+            jobs.append([f.as_uri(), str(OUT / l["id"] / f"{n}.jpg"), *((2560, 1920) if n == 1 else (3000, 2250))])
     (ROOT / "functions/etsy-paper.json").write_text(json.dumps({"listings": [{k: v for k, v in l.items() if k not in ("scene", "hero")} for l in L]}, ensure_ascii=False, indent=1) + "\n")
     if jobs:
         (tmp / "jobs.json").write_text(json.dumps(jobs))
