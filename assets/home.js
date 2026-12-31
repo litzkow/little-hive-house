@@ -3,7 +3,7 @@
    plain links, the line stays in the middle, and nothing is hidden. */
 (function () {
   "use strict";
-  if (/^(pt|es|fr|fil|vi|zh|ko|ru|ar)$/.test(window.LHH_LANG || "")) document.querySelectorAll("[data-hero]").forEach(function (i) { i.src = i.getAttribute("data-hero") + "-" + window.LHH_LANG + ".webp"; });
+  if (/^(pt|es|fr|fil|vi|zh|ko|ru|ar)$/.test(window.LHH_LANG || "")) document.querySelectorAll("[data-hero]").forEach(function (i) { var h = i.getAttribute("data-hero"); if (/^assets\/[a-z0-9_\/-]+$/.test(h)) i.src = encodeURI(h + "-" + window.LHH_LANG + ".webp"); });
   var calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
   var html = document.documentElement;
 

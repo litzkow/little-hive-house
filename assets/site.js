@@ -180,16 +180,15 @@ window.LHH_LOCALE = { en: 'en-US', es: 'es-US', pt: 'pt-BR', zh: 'zh-CN', fil: '
   }
 
   function totals(now) {
-    var sub = 0, designs = 0, own = 0, paperN = {}, paperDisc = 0;
+    var sub = 0, designs = 0, own = 0, paperDisc = 0;
     /* own: lines with their own quantity price (packages, paper), left out of the volume discount */
     cart.forEach(function (l) {
       sub += l.price * l.qty; if (l.kind === 'design') designs += l.qty;
       if (l.kind !== 'package' && l.kind !== 'paper') own += l.price * l.qty;
-      if (l.kind === 'paper' && !l.set) paperN[l.type] = (paperN[l.type] || 0) + l.qty;
     });
-    Object.keys(paperN).forEach(function (k) {   /* bookmarks 3 for $11, cards 5 for $20... each type on its own */
-      var p = PAPER[k];
-      if (p) paperDisc += paperN[k] * Math.round(p[0] * 100) - bestOf(paperN[k], Math.round(p[0] * 100), p[1]);
+    Object.keys(PAPER).forEach(function (k) {   /* bookmarks 3 for $11, cards 5 for $20... each type on its own */
+      var p = PAPER[k], n = cart.reduce(function (a, l) { return a + (l.kind === 'paper' && !l.set && l.type === k ? l.qty : 0); }, 0);
+      if (n) paperDisc += n * Math.round(p[0] * 100) - bestOf(n, Math.round(p[0] * 100), p[1]);
     });
     paperDisc = Math.round(paperDisc) / 100;
     var bundleOf = function (n) { return Math.floor(n / BUNDLE_N) * (BUNDLE_N * PRICE - BUNDLE_PRICE); };
@@ -233,13 +232,13 @@ window.LHH_LOCALE = { en: 'en-US', es: 'es-US', pt: 'pt-BR', zh: 'zh-CN', fil: '
   function lineThumb(l) {
     var src = '';
     if (l.kind === 'design' && /^[a-z0-9-]+\/[a-z0-9-]+$/.test(l.id || '')) src = ROOT + 'assets/art/' + l.id + '.webp';
-    else if (l.kind === 'paper' && l.thumb && /^(assets\/art\/|data:image\/)/.test(l.thumb)) src = /^data:/.test(l.thumb) ? l.thumb : ROOT + l.thumb;
+    else if (l.kind === 'paper' && l.thumb && /^(assets\/art\/[a-z0-9_\/-]+\.webp|data:image\/(png|jpeg|webp);base64,[a-z0-9+\/=]+)$/i.test(l.thumb)) src = /^data:/.test(l.thumb) ? l.thumb : ROOT + l.thumb;
     else if (l.photos && l.photos.length && /^[a-z0-9-]+$/.test(l.photos[0].frame || '')) src = ROOT + 'assets/email/thumbs/frames/' + l.photos[0].frame + '.jpg';
     else if (l.kind === 'package' && /^[a-z0-9-]{2,40}$/.test(l.style || '') && l.style !== 'own' && l.style !== 'qr') src = ROOT + 'assets/occasions/' + l.style + '.webp';
     else src = ROOT + 'assets/favicon.svg';
     var img = document.createElement('img');
     img.className = 'line-thumb' + (l.kind === 'paper' ? ' line-thumb-paper' : l.kind === 'design' || /occasions/.test(src) ? '' : ' line-thumb-icon');
-    img.src = src; img.alt = ''; img.width = 56; img.height = 56; img.loading = 'lazy'; img.decoding = 'async';
+    img.src = encodeURI(src); img.alt = ''; img.width = 56; img.height = 56; img.loading = 'lazy'; img.decoding = 'async';
     img.onerror = function () { img.remove(); };
     return img;
   }

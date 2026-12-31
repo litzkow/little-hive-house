@@ -2,7 +2,7 @@
    language of the pieces, a bigger look, and Add to cart. Prices and sets: functions/catalog.json "paper". */
 (function () {
   var L = window.LHH, main = document.querySelector('[data-paper]'), kind = main && main.getAttribute('data-paper'), LG = /^(pt|es|fr|fil|vi|zh|ko|ru|ar)$/;
-  function art(id) { var m = /^(?:sticker|card)\/([a-z0-9-]+\/[a-z0-9-]+)$/.exec(id); return 'assets/art/' + (m ? m[1] : '_paper/' + id) + '.webp'; }
+  function art(id) { var m = /^(?:sticker|card)\/([a-z0-9-]+\/[a-z0-9-]+)$/.exec(id); return encodeURI('assets/art/' + (m ? m[1] : '_paper/' + id) + '.webp'); }
   /* a folded card: the front, the two pages inside, the back */
   L.cardSides = function (id) { var s = id.slice(5), b = s.replace(/-(pt|es|fr|fil|vi|zh|ko|ru|ar)$/, ''); return [id, 'card-left/' + b, 'card-in/' + s, 'card-back/' + b]; };
   document.addEventListener('click', function (e) {
@@ -113,7 +113,7 @@
     var size = 6, got = [], sizes = [], next = 3, open = -1, TYPE = { 2: 'sticker', 3: 'sticker-big', 4: 'sticker-xl' }, NAME = { 2: 'Sticker', 3: 'Large sticker', 4: 'Extra large sticker' };
     try {
       var o = JSON.parse(localStorage.getItem(KEY));
-      if (o && T[2][o.n] && Array.isArray(o.s)) { size = o.n; got = o.s.slice(0, size); sizes = got.map(function (x, i) { return T[o.z && o.z[i]] ? o.z[i] : 2; }); if (T[o.x]) next = o.x; }
+      if (o && T[2][o.n] && Array.isArray(o.s) && o.s.every(function (x) { return /^sticker\/[a-z0-9\/-]+$/.test(x); })) { size = o.n; got = o.s.slice(0, size); sizes = got.map(function (x, i) { return T[o.z && o.z[i]] ? o.z[i] : 2; }); if (T[o.x]) next = o.x; }
     } catch (e) {}
     function each(z) { return Math.round(T[z][size] * 100 / size); }   /* in cents */
     function usd(c) { return '$' + (c / 100).toFixed(2).replace(/\.00$/, ''); }
