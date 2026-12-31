@@ -20,7 +20,8 @@ const say = (s) => console.log(`::warning title=etsy::${String(s).replace(/\n/g,
   for (const l of require("../../functions/etsy-paper.json").listings) {
     const d = done[l.id]; if (!d || !d.listingId) { say(`${l.id}: ainda não está no Etsy ${d && d.error ? d.error : ""}`); continue; }
     try {
-      const x = await E.call("GET", `/listings/${d.listingId}?includes=Images,Inventory,Shipping,Personalization`);
+      const x = await E.call("GET", `/listings/${d.listingId}?includes=images,personalization`);
+      x.inventory = await E.call("GET", `/listings/${d.listingId}/inventory`);
       const p = ((x.inventory || {}).products || []), pr = p.map((q) => q.offerings[0].price.amount / q.offerings[0].price.divisor);
       say(`${l.id}: ${x.state} · ${x.url} · fotos ${(x.images || []).length}/${l.images} (${((x.images || [])[0] || {}).full_width}x${((x.images || [])[0] || {}).full_height}) · opções ${p.length} · $${Math.min(...pr)} a $${Math.max(...pr)} · frete ${((x.shipping_profile || {}).title) || x.shipping_profile_id} · categoria ${x.taxonomy_id} · perguntas ${l.questions ? JSON.stringify(x.personalization || x.is_personalizable).slice(0, 160) : "-"} · foto1 ${((x.images || [])[0] || {}).url_570xN}`);
     } catch (e) { say(`${l.id}: erro ao ler ${e.message}`); }
