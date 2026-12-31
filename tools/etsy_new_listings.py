@@ -104,7 +104,7 @@ NEW = {
                 "spooky magnet", "fridge magnets", "gothic decor", "halloween magnet", "book lover gift", "monster magnet", "dark academia"]),
     "mythology": ("Mythology", "Art & Stories",
                   "Mythology Fridge Magnets, Greek Myth Magnet, Norse Mythology Gift, Medusa Magnet, Ancient Legends Art, Handmade 2x2",
-                  "The world's great myths, from Medusa's shield and Odin's ravens to the Boat of Ra and Maui's fishhook, painted like the plates of an old illustrated book of legends.",
+                  "The world's great myths, from Medusa's shield and Odin's ravens to the Boat of Ra and Maui's fishhook, in the style of the plates of an old illustrated book of legends.",
                   ["mythology magnet", "greek mythology", "norse mythology", "medusa magnet", "myth lover gift", "ancient legends",
                    "history teacher", "fridge magnets", "egyptian myth", "book lover gift", "dark academia", "classics gift", "legend magnet"]),
     "home-notes": ("Home Notes", "Sayings",

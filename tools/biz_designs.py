@@ -381,7 +381,7 @@ ART_WORDS = {"BABY": ("Baby Olivia", "Born June 3, 2026"), "FAITH": ("The Garcia
              "TRIPS": ("Garcia Family Trip", "Orlando 2026"), "FAMILY": ("The Garcia Family", "Est. 2015"),
              "NEWHOME": ("The Garcia Family", "Home sweet home"), "PETS": ("Max", "Good boy since 2021")}
 ART_PHOTO = {"PHOTO": "family-2"}
-ART_ROW = ("art", "Hand-painted")
+ART_ROW = ("art", "Illustrated")
 _PB = ROOT / "tools" / "painted_biz.json"
 PAINTED = json.loads(_PB.read_text(encoding="utf-8")) if _PB.exists() else []
 

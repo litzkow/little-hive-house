@@ -65,9 +65,9 @@ PAGES = {
                      title="Bookmarks, laminated and printed on both sides",
                      desc="Laminated 2 x 7 inch bookmarks for readers: flowers, places, faith and kind words, in 10 languages. $4.50 each, 3 for $11, 6 for $20."),
     "sticker": dict(file="stickers.html", key="sticker", h1="Stickers", all="Pick your own pack", what="sticker", sets="Sticker packs", own="Make your own sticker",
-                    lede="Our paintings, ready to stick on a laptop, a notebook or a water bottle. Printed on vinyl and cut by hand.",
+                    lede="Our designs, ready to stick on a laptop, a notebook or a water bottle. Printed on vinyl and cut by hand.",
                     facts=("2, 3 or 4 inches", "Vinyl", "Square, straight edges"), hero=("cute-love-06", "furry-friends/walk-time-painted", "great-masters/the-great-wave-painted", "night-sky/to-the-moon-and-back"),
-                    title="Vinyl stickers from our own paintings",
+                    title="Vinyl stickers in our own designs",
                     desc="Vinyl stickers in three sizes, 2, 3 and 4 inches: places, pets, food, seasons, great paintings and kind words, in 10 languages. Pick each one and its size: packs of 6, 12 or 20, from $9."),
     "card": dict(file="cards.html", key="card", h1="Cards", all="All cards", what="card", own="Make your own card",
                  lede="For birthdays, thank-yous and just because. A few words inside, room for yours, and a white envelope.",
@@ -552,7 +552,7 @@ def faith(designs):
 </main>
 <dialog class="paper-dlg" id="paper-dlg" aria-label="See it larger"><button type="button" class="paper-x" data-paper-close aria-label="Close">×</button><div class="paper-sides" id="paper-sides"></div></dialog>
 {B.footer(pg)}"""
-    B.write("faith.html", B.head(pg, "Faith gifts: magnets, stickers, cards and bookmarks", "Blessings, sacred words and holy days from ten traditions, painted by us, in 10 languages. Magnets, stickers, cards and bookmarks.", "faith.html") + body + B.chrome_end(pg, ("paper.js", "faith.js")))
+    B.write("faith.html", B.head(pg, "Faith gifts: magnets, stickers, cards and bookmarks", "Blessings, sacred words and holy days from ten traditions, in 10 languages. Magnets, stickers, cards and bookmarks.", "faith.html") + body + B.chrome_end(pg, ("paper.js", "faith.js")))
     print(f"faith.html: {len(rows)} paintings, {len(DAYS)} holy days")
 
 

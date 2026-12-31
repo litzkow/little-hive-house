@@ -7,7 +7,7 @@ import json, sys
 from PIL import Image
 import etsy_photos as P
 
-FROM = "2027-01-01"
+FROM = "2027-01-08"   # era 1/jan: segurado até o Thiago decidir sobre a foto real (regra do Etsy de out/2026)
 PRICE = 5.75      # o mesmo dos ímãs das coleções
 COL = {
  "faith-sikh": ("Sikh", "Faith", ["sikh gift", "sikh magnet", "punjabi gift", "sikh home decor", "gurmukhi", "gurpurab gift", "vaisakhi gift"]),
@@ -28,7 +28,7 @@ S = {
   "Chardi Kala, always in high spirits, in Gurmukhi and English over a rising saffron sun. For hard mornings and good ones.",
   ["chardi kala", "chardikala", "high spirits", "sunrise magnet", "sikh quote", "encouragement gift"]),
  "faith-sikh/sat-sri-akal": ("Sat Sri Akal", "Sat Sri Akal Magnet, Sikh Greeting Fridge Magnet, Stained Glass Style Ik Onkar, Punjabi Gift, 2x2 Inch",
-  "The Sikh greeting Sat Sri Akal, God is the eternal truth, under an Ik Onkar drawn like a stained-glass window in blue and gold.",
+  "The Sikh greeting Sat Sri Akal, God is the eternal truth, under an Ik Onkar in the style of a stained-glass window in blue and gold.",
   ["sat sri akal", "ik onkar", "sikh greeting", "stained glass look", "punjabi decor", "sikh welcome"]),
  "faith-sikh/sarbat-da-bhala": ("Sarbat da Bhala", "Sarbat da Bhala Magnet, Wellbeing for All, Sikh Fridge Magnet, Gurmukhi Heart, Ardas, Punjabi Gift, 2x2 Inch",
   "Sarbat da Bhala, wellbeing for all, the closing words of the Ardas, written in Gurmukhi and English on a soft saffron heart.",
@@ -89,7 +89,7 @@ MADE BY HAND, TO ORDER
 We print, press and pack every magnet ourselves, in our small studio in the USA. Your order ships in 1 to 2 business days with USPS tracking.
 
 GOOD TO KNOW
-Our magnets are designed by us with the help of digital tools, and the listing photos are digital mockups of the real magnet.
+The art on this magnet was created with the help of AI tools, from our own ideas. We then print, press and pack each magnet by hand. The listing photos are digital mockups of the real magnet.
 Colors can look slightly different on paper than on your screen.
 Each magnet arrives in a protective sleeve, ready to give as a gift.
 

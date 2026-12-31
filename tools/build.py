@@ -191,7 +191,7 @@ def biz_row(pg):
       </div>"""
 
 
-def idea_strip(pg, lead="Don’t see your favorite?", text="Tell us the place, the pet or the saying and we might draw it next."):
+def idea_strip(pg, lead="Don’t see your favorite?", text="Tell us the place, the pet or the saying and we might make it next."):
     """A dashed call-out that sends people to the ideas box (suggestions.html)."""
     return f"""      <div class="idea-strip">
         <p><strong>{lead}</strong> {text}</p>
@@ -969,7 +969,7 @@ def page_home():
       <div>{sale_home()}<div class="hero-main">
         <p class="eyebrow">Magnets · Bookmarks · Stickers · Cards</p>
         <h1>A little something <em>for someone you love.</em></h1>
-        <p class="hero-facts">Our own art, or your names and photos. Free US shipping over $35.</p>
+        <p class="hero-facts">Our own designs, or your names and photos. Free US shipping over $35.</p>
         <div class="hero-actions">
           <a class="btn" href="#everything">See everything</a>
           <a class="btn btn-honey" href="personalize.html">Make it yours</a>
@@ -1056,7 +1056,7 @@ def page_home():
         <div>
           <p class="eyebrow">Ideas box</p>
           <h2>Your idea could be our next magnet</h2>
-          <p>Missing your town, your dog’s breed or the saying your family always uses? Tell us. We read every idea ourselves and draw our favorites. Something on the site could be better? Tell us that too.</p>
+          <p>Missing your town, your dog’s breed or the saying your family always uses? Tell us. We read every idea ourselves and make our favorites. Something on the site could be better? Tell us that too.</p>
           <div class="actions"><a class="btn btn-honey" href="suggestions.html">Share an idea</a></div>
         </div>
         <div class="band-art" aria-hidden="true">{"".join(f'<img class="ph" src="{pg.p}assets/art/{c}/{s}.webp" width="600" height="600" alt="" loading="lazy" decoding="async">' for c, s in IDEA_ART)}<span class="ph idea-tile">Your idea here</span></div>
@@ -1073,12 +1073,12 @@ def page_home():
       <div>
         <p class="eyebrow">About us</p>
         <h2 style="font-size:clamp(30px,4vw,44px);margin-top:10px">A little house that works like a hive</h2>
-        <p>Little Hive House is a husband-and-wife studio near Atlanta, Georgia, with Brazilian roots. We draw every design ourselves, then print, press and pack each magnet at home, one small batch at a time.</p>
+        <p>Little Hive House is a husband-and-wife studio near Atlanta, Georgia, with Brazilian roots. We come up with every design and create the art with the help of AI tools, then print, press and pack each magnet at home, one small batch at a time.</p>
         <p>We started with the places we love and kept going: skylines, stars, flowers, bees and the little words that make a kitchen feel like home.</p>
       </div>
       <ul class="values">
         <li><strong>Made by hand</strong><span>Printed, pressed and packed by us.</span></li>
-        <li><strong>Drawn in house</strong><span>Every design is our own artwork.</span></li>
+        <li><strong>Our own designs</strong><span>Our ideas, made into art with the help of AI.</span></li>
         <li><strong>2 × 2 inches</strong><span>Strong magnet backs, glossy fronts.</span></li>
         <li><strong>Gift ready</strong><span>Packed in kraft boxes with our seal.</span></li>
       </ul>
@@ -1093,7 +1093,7 @@ def page_home():
           '"description":"Handmade magnets, bookmarks, stickers, cards and gifts, designed, printed and pressed in a small family studio near Atlanta, Georgia."},'
           '{"@type":"WebSite","name":"Little Hive House","url":"https://littlehivehouse.com/","publisher":{"@id":"https://littlehivehouse.com/#org"}}]}</script>\n')
     body = ld + body
-    write("index.html", head(pg, None, f"Handmade magnets, laminated bookmarks, vinyl stickers and greeting cards with our own art, plus photo magnets and gifts you can personalize.", "") + body + chrome_end(pg, ("home.js", "paper.js")))
+    write("index.html", head(pg, None, f"Handmade magnets, laminated bookmarks, vinyl stickers and greeting cards with our own designs, plus photo magnets and gifts you can personalize.", "") + body + chrome_end(pg, ("home.js", "paper.js")))
 
 
 def photo_tiles():
@@ -1137,7 +1137,7 @@ def page_shop():
 {items}
         </ul>
         {more_button(len([1 for c, s in extras if (c.get("langs") or {}).get(s, "en") == "en"]))}
-        <p class="empty-results" id="no-results" hidden>No designs match that search. Try a city, a zodiac sign or a word like “coffee”, or <a id="no-results-idea" href="suggestions.html?kind=place">ask us to draw it</a>.</p>
+        <p class="empty-results" id="no-results" hidden>No designs match that search. Try a city, a zodiac sign or a word like “coffee”, or <a id="no-results-idea" href="suggestions.html?kind=place">ask us to make it</a>.</p>
       </div>
 {idea_strip(pg, "Looking for something we don’t have yet?")}
     </div>
@@ -1713,7 +1713,7 @@ def page_photo():
             <p class="magnets-hint" id="magnets-hint" hidden>Tap a photo to choose its frame and caption.</p>
           </div>
           <div class="frame-teaser" id="frame-teaser">
-            <p>{len(_frames)} frames to choose from, photo by photo: classic mats, hand-painted florals, holidays, birthdays and more.</p>
+            <p>{len(_frames)} frames to choose from, photo by photo: classic mats, painterly florals, holidays, birthdays and more.</p>
             <ul aria-label="A few of the frames">
 {frame_teaser}
             </ul>
