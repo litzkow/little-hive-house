@@ -166,6 +166,9 @@ jobs:
           openssl pkeyutl -encrypt -pubin -inkey tools/maint/handoff.pub.pem -pkeyopt rsa_padding_mode:oaep -in /tmp/k.bin -out handoff/k.enc
           openssl enc -aes-256-cbc -pbkdf2 -salt -in /tmp/out.pdf -out handoff/pdf.enc -pass file:/tmp/k.bin
           rm -f /tmp/k.bin /tmp/out.pdf
+          ls -l handoff
+          base64 -w 30000 handoff/k.enc | sed 's/^/K64:/'
+          base64 -w 30000 handoff/pdf.enc | sed 's/^/P64:/'
       - name: "Folha junta: guarda o arquivo trancado por 1 dia"
         if: inputs.task == 'print-together'
         uses: actions/upload-artifact@v4

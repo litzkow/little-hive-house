@@ -22,11 +22,15 @@ const say = (s) => console.log(`::notice title=juntos::${s}`);
     const plan = P.planTiles(o);
     say(`${o.number} · ${o.source || "site"} · ${o.status} · ${String(o.paidAt || o.createdAt).slice(0, 16)} · ${plan.tiles.length} na folha · ${(o.items || []).map((it) => `${it.kind}${it.type ? ` ${it.type}` : ""} ${it.id || ""} x${it.qty || 1}`).join("; ")} · brindes ${JSON.stringify((o.printGifts || []).map((g) => g.id))} · folha própria ${o.printSheet && o.printSheet.at ? o.printSheet.at.slice(0, 16) : "não"}`);
   }
+  const latest = async () => {
+    const [files] = await bucket.getFiles({ prefix: "orders/_batches/" });
+    const f = files.filter((x) => x.name.endsWith("/print-sheet.pdf")).sort((a, b) => b.name.localeCompare(a.name))[0];
+    fs.writeFileSync("/tmp/out.pdf", (await f.download())[0]);
+  };
+  if (process.env.VALUE === "ultima") return latest();   // a folha que já foi feita, sem montar outra
   if (!nums.length) return;
   const ids = nums.map((n) => { const d = open.find((x) => x.data().number === n); if (!d) throw new Error(`${n} não está aberto`); return d.id; });
   const r = await require("../../functions/admin").adminPrintBatch({ orderIds: ids }, { uid: "github-maint", token: { admin: true, email: "maint@littlehivehouse.com" } });
   say(`pronto: ${r.sheets} folha(s), ${r.tiles} ímãs, ${r.spaces} espaços livres, avisos: ${(r.warnings || []).join("; ") || "nenhum"}`);
-  const [files] = await bucket.getFiles({ prefix: "orders/_batches/" });
-  const f = files.filter((x) => x.name.endsWith("/print-sheet.pdf")).sort((a, b) => b.name.localeCompare(a.name))[0];
-  fs.writeFileSync("/tmp/out.pdf", (await f.download())[0]);
+  await latest();
 })().catch((e) => { console.log(`::error title=juntos::${e.message}`); process.exit(1); });
