@@ -382,6 +382,9 @@ def bases_mixed():
     return out
 
 
+MAKE_V = "84"   # make.js and make.css change on their own: the other pages stay as they are
+
+
 def make():
     """make.html: the customer's own bookmark, sticker or card, on our art (assets/make.js, tools/papel/bases.py)."""
     pg, T = B.Page(""), CAT["types"]
@@ -439,7 +442,7 @@ def make():
 <script type="application/json" id="mk-data">{json.dumps(bases_mixed(), separators=(",", ":"))}</script>
 {B.footer(pg)}"""
     head = B.head(pg, "Personalized bookmarks, stickers and cards", "Put a name, a phrase or your photo on a bookmark, a sticker or a folded card. Pick the art, see it right away. Same price as the ready-made ones.", "make.html")
-    B.write("make.html", head.replace("</head>", f'<link rel="stylesheet" href="assets/make.css?v={B.VERSION}">\n</head>', 1) + body + B.chrome_end(pg, ("make.js",)))
+    B.write("make.html", head.replace("</head>", f'<link rel="stylesheet" href="assets/make.css?v={MAKE_V}">\n</head>', 1) + body + B.chrome_end(pg, ("make.js",)).replace(f"make.js?v={B.VERSION}", f"make.js?v={MAKE_V}"))
 
 
 def build(b):

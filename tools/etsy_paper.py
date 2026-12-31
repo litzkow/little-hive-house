@@ -160,7 +160,7 @@ B = {
    ["saint bookmark", "bible bookmark", "bible verse gift", "catholic gift", "confirmation gift", "first communion gift", "prayer bookmark"], "saint-guadalupe saint-michael be-still saint-francis"),
  "bookmark-words": ("Words of the world", "latin", pick("bookmark", "words"),
    "Bookmark with a Foreign Word, Saudade, Wanderlust, Amore, Gracias, Slainte, Laminated Double Sided 2x7, Language Lover Gift",
-   "Saudade, cafuné, dolce vita, mahal kita. Words that do not quite fit in English, each one painted in its own world.",
+   "Saudade, cafuné, dolce vita, mahal kita. Words that do not quite fit in English, on a bookmark that looks like an old airmail letter.",
    ["saudade", "wanderlust gift", "language lover gift", "brazilian gift", "italian gift", "filipino gift", "irish gift"], "saudade amore wanderlust mahal-kita"),
 }
 STICK_TAGS = ["vinyl sticker", "sticker pack", "laptop sticker", "pick your stickers", "custom sticker pack", "square sticker"]

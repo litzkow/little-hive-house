@@ -38,4 +38,5 @@
 
 /* opened inside Hive Admin (an Etsy order's piece): only the maker */
 .mk-embed > :not(main), .mk-embed .page-head, .mk-embed .mk-tabs, .mk-embed fieldset:has(.mk-many), .mk-embed .mk-price { display: none !important; }
-.mk-embed [data-make] { padding-top: 12px; }
+.mk-embed [data-make] { padding-top: 4px; }
+.mk-embed .mk-view { top: 6px; }
