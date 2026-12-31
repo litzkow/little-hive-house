@@ -12,8 +12,9 @@ const P = require("../../functions/printsheet");
 const say = (s) => console.log(`::notice title=juntos::${s}`);
 (async () => {
   const db = deps.db(), bucket = deps.bucket();
-  // "LHH-1,LHH-2|auto|LHH-1:0:thank-you-serif": a cor da borda de todos (auto = a cor do ímã) e trocas de brinde
-  const [who, border, swaps] = String(process.env.VALUE || "").split("|");
+  // "LHH-1,LHH-2|auto|LHH-1:0:thank-you-serif": a cor da borda de todos (auto = a cor do ímã), trocas de
+  // brinde e, no fim, a cor da borda de um item só ("LHH-1:3:#14204a")
+  const [who, border, swaps, own] = String(process.env.VALUE || "").split("|");
   const nums = who.split(",").map((s) => s.trim()).filter((s) => /^LHH-\d+$/.test(s));
   const open = [];
   for (const st of ["paid", "in_production", "partially_refunded"]) (await db.collection("orders").where("status", "==", st).get()).docs.forEach((d) => open.push(d));
@@ -34,14 +35,16 @@ const say = (s) => console.log(`::notice title=juntos::${s}`);
   const ids = nums.map((n) => { const d = open.find((x) => x.data().number === n); if (!d) throw new Error(`${n} não está aberto`); return d.id; });
   const auth = { uid: "github-maint", token: { admin: true, email: "maint@littlehivehouse.com" } }, A = require("../../functions/admin");
   for (const x of String(swaps || "").split(",").filter(Boolean)) {
-    const [n, i, slug] = x.split(":");
+    const [n, i, some] = x.split(":");   // vários brindes separados por "/": vai o primeiro que ainda não saiu
     const look = await A.adminGiftSwap({ orderId: ids[nums.indexOf(n)], look: true }, auth);
-    say(`brinde ${slug}: já saiu ${(look.used || {})[`_gift/${slug}`] || 0} vez(es)`);
+    const times = (g) => { const u = look.used || {}; return Number(u instanceof Map ? u.get(`_gift/${g}`) : u[`_gift/${g}`]) || 0; };
+    const slug = some.split("/").find((g) => !times(g)) || some.split("/")[0];
+    say(`brinde: ${some.split("/").map((g) => `${g} já saiu ${times(g)}`).join(", ")} -> ${slug}`);
     await A.adminGiftSwap({ orderId: ids[nums.indexOf(n)], index: Number(i), slug }, auth);
   }
   if (P.borderColour(border, null)) for (const id of ids) {
     const d = await db.collection("orders").doc(id).get(), o = d.data();
-    await d.ref.update({ printBorders: { all: P.borderColour(border, null), items: {}, photos: {} }, ...(o.printSheet ? { printSheet: { ...o.printSheet, v: 0, stale: "framing" } } : {}) });
+    await d.ref.update({ printBorders: { all: P.borderColour(border, null), items: Object.fromEntries(String(own || "").split(",").map((x) => x.split(":")).filter((x) => x[0] === o.number && P.borderColour(x[2], null)).map((x) => [Number(x[1]), P.borderColour(x[2], null)])), photos: {} }, ...(o.printSheet ? { printSheet: { ...o.printSheet, v: 0, stale: "framing" } } : {}) });
   }
   const r = await A.adminPrintBatch({ orderIds: ids }, { uid: "github-maint", token: { admin: true, email: "maint@littlehivehouse.com" } });
   say(`pronto: ${r.sheets} folha(s), ${r.tiles} ímãs, ${r.spaces} espaços livres, avisos: ${(r.warnings || []).join("; ") || "nenhum"}`);
