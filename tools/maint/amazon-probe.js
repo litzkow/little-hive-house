@@ -12,6 +12,17 @@ const get = (url) => new Promise((ok, no) => https.get(url, (r) => { let b = "";
   const st = await M.status();
   say(`conectado: ${st.connected} · loja: ${st.store || "-"} · ${(st.marketplaces || []).map((m) => `${m.country}${m.active ? "" : "(inativo)"}`).join(", ")}`);
   if (!st.connected) return;
+  // 31 dez 2026: os três tipos de papelaria (só leitura). TIPOS: o esquema de cada um vai no log, comprimido
+  if (/papel/.test(process.env.VALUE || "papel")) {
+    for (const t of ["GREETING_CARD", "BOOKMARK", "STICKER_DECAL"]) {
+      const d = await M.call("GET", `/definitions/2020-09-01/productTypes/${t}`, { query: { marketplaceIds: M.US, requirements: "LISTING", locale: "en_US", sellerId: st.sellerId } });
+      const sc = JSON.parse(await get(d.schema.link.resource));
+      say(`${t}: obrigatórios ${(sc.required || []).join(", ")}`);
+      const packed = require("zlib").gzipSync(JSON.stringify(sc)).toString("base64");
+      for (let i = 0, n = 0; i < packed.length; i += 4000, n++) console.log(`SCHEMA_${t}|${n}|${packed.slice(i, i + 4000)}`);
+    }
+    return;
+  }
   const d = await M.call("GET", "/definitions/2020-09-01/productTypes/DECORATIVE_MAGNET", { query: { marketplaceIds: M.US, requirements: "LISTING", locale: "en_US", sellerId: st.sellerId } });
   say(`tipo: ${d.productType} versão ${d.productTypeVersion && d.productTypeVersion.version} · propriedades: ${Object.keys(d.propertyGroups || {}).join(", ")}`);
   const schema = JSON.parse(await get(d.schema.link.resource));
