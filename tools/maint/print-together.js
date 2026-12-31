@@ -12,7 +12,7 @@ const P = require("../../functions/printsheet");
 const say = (s) => console.log(`::notice title=juntos::${s}`);
 (async () => {
   const db = deps.db(), bucket = deps.bucket();
-  const nums = String(process.env.VALUE || "").split(",").map((s) => s.trim()).filter(Boolean);
+  const nums = String(process.env.VALUE || "").split(",").map((s) => s.trim()).filter((s) => /^LHH-\d+$/.test(s));
   const open = [];
   for (const st of ["paid", "in_production", "partially_refunded"]) (await db.collection("orders").where("status", "==", st).get()).docs.forEach((d) => open.push(d));
   open.sort((a, b) => String(a.data().paidAt || a.data().createdAt).localeCompare(String(b.data().paidAt || b.data().createdAt)));
