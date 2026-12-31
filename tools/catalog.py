@@ -465,7 +465,7 @@ COLLECTIONS.extend(_cp.deepcopy(FAITH_COLLECTIONS))
 
 # When a seasonal collection is in season (MMDD, inclusive) the site moves it up, right after the place collections;
 # out of season it moves to the end.
-SEASONAL = {"fall": (820, 1130), "halloween": (901, 1031), "horror": (901, 1031), "christmas": (1101, 1231), "summer": (501, 831)}
+SEASONAL = {"fall": (820, 1130), "halloween": (901, 1031), "horror": (901, 1031), "christmas": (1101, 1225), "summer": (501, 831)}
 
 # Parent collections: one page that gathers several collections (shown as sub-collections).
 GROUPS = [
@@ -590,7 +590,7 @@ GROUPS[0]["all"] = HERITAGE_ALL
 GROUPS.append(_copy.deepcopy(FAITH_GROUP))
 GROUPS[0]["children"] = list(HERITAGE)
 FEATURED = list(VITRINE)
-SEASONAL = {k: v for k, v in SEASONAL.items() if k in SHOWN}
+SEASONAL = dict(SEASONAL)   # Horror Classics goes with Halloween, picked or not
 
 
 # ---- "See more" (owners, 3 Nov 2026): every archived design is back, behind a "See more" button. The owners' selection

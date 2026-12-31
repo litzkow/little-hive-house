@@ -145,6 +145,6 @@
   document.addEventListener('lhh-mlang', language);
   var first = document.querySelector('[data-paper-theme="' + (new URLSearchParams(location.search).get('theme') || '').replace(/[^a-z-]/g, '') + '"]');
   if (first && first.getAttribute('data-paper-theme')) { first.click(); setTimeout(function () { first.parentNode.scrollLeft = first.offsetLeft - first.parentNode.offsetLeft - 60; document.getElementById('all').scrollIntoView(); }, 350); } else apply();
-  if (cats.length && !theme) apply();
+  if (!theme && (cats.length || document.querySelector('[data-when]'))) apply();   /* site.js may have changed the order */
   language();
 })();

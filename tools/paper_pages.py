@@ -2,8 +2,11 @@
 What is sold: tools/papel/catalogo.json (tools/papel/catalogo.py). The pages are written in English; assets/paper.js puts
 the pieces in the language the visitor picks, from assets/paper-<type>.json."""
 import json
+import datetime
 import pathlib
 import re
+
+import when
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 CAT = json.loads((ROOT / "tools" / "papel" / "catalogo.json").read_text(encoding="utf-8"))
@@ -183,11 +186,39 @@ def button(pid, kind, title, price, n=0, label="Add to cart"):
             f'{f" data-set={chr(34)}{n}{chr(34)}" if n else ""} data-name="{B.E(title)}">{label}</button>')
 
 
+def paper_date(kind, base, theme):
+    """The date of a seasonal piece: only in the seasonal groups (a birthday card for mom has none)."""
+    return when.date_of(base) if theme in ("season", "christmas") else None
+
+
+def in_time(kind, rows):
+    """The seasonal pieces, in the places they have, with the next date first (site.js does the same)."""
+    rows = list(rows)
+    today = datetime.date.today()
+    for th in {r[1] for r in rows}:
+        at = [i for i, r in enumerate(rows) if r[1] == th and paper_date(kind, r[0], th)]
+        for i, r in zip(at, sorted((rows[i] for i in at), key=lambda r: when.rank(paper_date(kind, r[0], r[1]), today))):
+            rows[i] = r
+    return rows
+
+
+# groups of cards that come up to the front in their season (site.js: right after Birthday); Christmas sits last out of it
+CAT_SEASON = {"love": "0104-0214", "mom": "0415-0512", "graduation": "0501-0615", "dad": "0520-0621", "christmas": "1101-1225"}
+
+
+def cat_attr(kind, k):
+    if kind != "card":
+        return ""
+    if k == "birthday":
+        return " data-cat-anchor"
+    return f' data-cat-season="{CAT_SEASON[k]}"{" data-cat-last" if k == "christmas" else ""}' if k in CAT_SEASON else ""
+
+
 def card(pg, kind, base, theme, title, langs, hide=False):
     pid = f"{kind}/{base}"
     price = CAT["types"][kind]["price"]
     search = " ".join([title, *langs.values(), base.replace("-", " ").replace("/", " ")]).lower()
-    return f"""<li class="product paper paper-{kind}" data-theme="{theme}" data-base="{pid}" data-search="{B.E(search)}"{" hidden" if hide else ""}>
+    return f"""<li class="product paper paper-{kind}" data-theme="{theme}" data-base="{pid}" data-search="{B.E(search)}"{when.attr(paper_date(kind, base, theme))}{" hidden" if hide else ""}>
   <button type="button" class="paper-art" data-paper-view="{pid}" aria-label="{"See both sides" if kind == "bookmark" else "See the inside" if kind == "card" else "See it larger"}">{pic(pg, pid)}</button>
   <div class="product-info"><h3{"" if theme == "cute" else ' translate="no"'}>{B.E(title)}</h3>{"" if kind == "sticker" else f'<p class="price">{money(price)}</p>'}</div>
   {f'<button type="button" class="btn btn-small" data-pick="{pid}">Add to pack</button>' if kind == "sticker" else button(pid, kind, title, price)}{f'''
@@ -223,7 +254,7 @@ ROW = 8   # how many of each occasion show before "See all"
 
 def cat_row(pg, kind, k, name, rows):
     lis = "\n".join(card(pg, kind, *r, hide=i >= ROW) for i, r in enumerate(rows))
-    return f"""      <section class="cat-row" data-cat="{k}"><div class="cat-head"><h3>{B.E(name)} <small>{len(rows)}</small></h3><button type="button" class="cat-all" data-paper-theme="{k}" data-to="all">See all</button></div>
+    return f"""      <section class="cat-row" data-cat="{k}"{cat_attr(kind, k)}><div class="cat-head"><h3>{B.E(name)} <small>{len(rows)}</small></h3><button type="button" class="cat-all" data-paper-theme="{k}" data-to="all">See all</button></div>
       <ul class="products paper-grid grid-{kind} side">
 {lis}
       </ul></section>"""
@@ -231,11 +262,11 @@ def cat_row(pg, kind, k, name, rows):
 
 def page(kind, designs, printable):
     P, t, pg = PAGES[kind], CAT["types"][kind], B.Page("")
-    rows = pieces(kind, designs, printable)
+    rows = in_time(kind, pieces(kind, designs, printable))
     sets = {k: v for k, v in CAT["items"].items() if v["type"] == kind and v.get("set")}
     data = {"t": {b: ls for b, _, _, ls in rows if ls}, "s": {k: v["set"] for k, v in sets.items() if v["lang"] != "en"}}
     B.write(f"assets/paper-{kind}.json", json.dumps(data, ensure_ascii=False, separators=(",", ":")))
-    chips = "".join(f'<button type="button" class="chip" data-paper-theme="{k}" aria-pressed="false">{B.E(n)}</button>' for k, n in THEMES[kind])
+    chips = "".join(f'<button type="button" class="chip"{cat_attr(kind, k)} data-paper-theme="{k}" aria-pressed="false">{B.E(n)}</button>' for k, n in THEMES[kind])
     hero = "".join(f'<span class="ph-{kind}">{pic(pg, f"{kind}/{h}").replace(chr(32) + "loading=" + chr(34) + "lazy" + chr(34), "")}</span>' for h in P["hero"])
     if kind == "card":
         grid = "\n".join(cat_row(pg, kind, k, n, [r for r in rows if r[1] == k]) for k, n in THEMES[kind])

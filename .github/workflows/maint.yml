@@ -19,7 +19,7 @@ on:
 
 jobs:
   maint:
-    if: inputs.task != 'import-content' && inputs.task != 'stock-photos' && inputs.task != 'showcase' && inputs.task != 'fetch-files' && inputs.task != 'content-owner'
+    if: inputs.task != 'import-content' && inputs.task != 'stock-photos' && inputs.task != 'showcase' && inputs.task != 'fetch-files' && inputs.task != 'content-owner' && inputs.task != 'previa-imagens'
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -695,3 +695,27 @@ jobs:
           cd /tmp/content-out && git init -q && git checkout -q -b content-out && git add -A
           git -c user.name=hive-robo -c user.email=noreply@littlehivehouse.com commit -q -m "Arquivos dos Compartilhados"
           git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" content-out
+
+  # Prévia da loja: traz as pinturas dos personalizáveis do R2 num anexo temporário (value = apagar, depois de usar)
+  previa-imagens:
+    if: inputs.task == 'previa-imagens'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+      AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+      AWS_DEFAULT_REGION: auto
+      R2: ${{ secrets.R2_ENDPOINT }}
+      VALUE: ${{ inputs.value }}
+    steps:
+      - name: Busca (ou apaga o anexo)
+        run: |
+          set -e
+          if [ "$VALUE" = apagar ]; then gh release delete entrega-previa --yes --cleanup-tag --repo "$GITHUB_REPOSITORY"; exit 0; fi
+          for v in AWS_ACCESS_KEY_ID AWS_SECRET_ACCESS_KEY R2; do val="$(printf '%s' "${!v}" | tr -d '[:space:]')"; echo "::add-mask::$val"; export "$v=$val"; done
+          aws s3 sync s3://lhh-assets/assets/occasions b/assets/occasions --endpoint-url "$R2" --only-show-errors --exclude "*" --include "painted/*.webp" --include "*-art-*.webp"
+          find b -type f | wc -l; tar -cf previa.tar -C b .
+          gh release create entrega-previa --repo "$GITHUB_REPOSITORY" --prerelease --title "Prévia (temporário)" --notes "Apagar depois de baixar."
+          gh release upload entrega-previa previa.tar --clobber --repo "$GITHUB_REPOSITORY"

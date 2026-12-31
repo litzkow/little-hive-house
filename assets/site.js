@@ -424,7 +424,61 @@ window.LHH_LOCALE = { en: 'en-US', es: 'es-US', pt: 'pt-BR', zh: 'zh-CN', fil: '
       var later = items.filter(function (c) { return !inSeason(c.getAttribute('data-col-season')); });
       var ref = anchor ? anchor.nextSibling : box.firstChild;
       now.forEach(function (c) { box.insertBefore(c, ref); });
-      later.forEach(function (c) { box.appendChild(c); });
+      /* the far ones at the end, the next one first (30 Dec 2026) */
+      var wait = function (c) { return (+c.getAttribute('data-col-season').split('-')[0] - md + 1300) % 1300; };
+      later.map(function (c, i) { return [wait(c), i, c]; }).sort(function (x, y) { return x[0] - y[0] || x[1] - y[1]; }).forEach(function (x) { box.appendChild(x[2]); });
+    });
+
+    /* the shop's list follows its buttons: places, what is in season, the timeless ones, the far seasons */
+    var all = $('all-products'), bar = document.querySelector('.tabs-bar .tabs');
+    if (all && bar) {
+      var pos = {}, rest = 0;
+      Array.prototype.forEach.call(bar.children, function (t, i) { pos[t.getAttribute('data-filter')] = i; if (!t.hasAttribute('data-col-season') || inSeason(t.getAttribute('data-col-season'))) rest = i; });
+      var key = function (li) { var c = li.getAttribute('data-collection') || ''; if (/^faith-/.test(c)) c = 'faith'; return (li.hasAttribute('data-more') ? 1000 : 0) + (pos[c] === undefined ? rest + 0.5 : pos[c]); };
+      var lis = Array.prototype.map.call(all.children, function (li, i) { return [key(li), i, li]; });
+      if (lis.some(function (x, i) { return i && x[0] < lis[i - 1][0]; })) {
+        var f = document.createDocumentFragment();
+        lis.sort(function (x, y) { return x[0] - y[0] || x[1] - y[1]; }).forEach(function (x) { f.appendChild(x[2]); });
+        all.appendChild(f);
+      }
+    }
+
+    /* cards by occasion: Valentine's, Mother's Day, graduation, Father's Day and Christmas come up in their season */
+    seen = [];
+    document.querySelectorAll('[data-cat-season]').forEach(function (el) {
+      var box = el.parentNode; if (seen.indexOf(box) >= 0) return; seen.push(box);
+      var own = Array.prototype.slice.call(box.children), first = own.filter(function (c) { return c.hasAttribute('data-cat-anchor'); })[0], kids = own.filter(function (c) { return c.hasAttribute('data-cat-season'); }), end = null;
+      Array.prototype.forEach.call(box.children, function (c) { if (c.hasAttribute('data-cat') || c.hasAttribute('data-paper-theme')) end = c; });
+      var on = kids.filter(function (c) { return inSeason(c.getAttribute('data-cat-season')); });
+      kids.forEach(function (c) { if (c.hasAttribute('data-cat-last') && on.indexOf(c) < 0 && c !== end) box.insertBefore(c, end.nextSibling); });
+      if (first) on.reverse().forEach(function (c) { box.insertBefore(c, first.nextSibling); });
+    });
+
+    /* pieces of a date (New Year, Easter...): the next date first, inside the places they have (same rules as tools/when.py) */
+    var day = new Date(d.getFullYear(), d.getMonth(), d.getDate());
+    var easter = function (y) {
+      var a = y % 19, b = Math.floor(y / 100), c = y % 100, h = (19 * a + b - Math.floor(b / 4) - Math.floor((b - Math.floor((b + 8) / 25) + 1) / 3) + 15) % 30;
+      var k = (32 + 2 * (b % 4) + 2 * Math.floor(c / 4) - h - c % 4) % 7, m = Math.floor((a + 11 * h + 22 * k) / 451), n = h + k - 7 * m + 114;
+      return new Date(y, Math.floor(n / 31) - 1, n % 31 + 1);
+    };
+    var rank = function (w) {
+      if (!w) return 100;
+      var at = function (y) { return w === 'easter' ? easter(y) : new Date(y, Math.floor(+w / 100) - 1, +w % 100); };
+      var n = Math.round((at(day.getFullYear()) - day) / 864e5); if (n < 0) n = Math.round((at(day.getFullYear() + 1) - day) / 864e5);
+      return n <= 75 ? n : 200 + n;
+    };
+    seen = [];
+    document.querySelectorAll('[data-when]').forEach(function (el) {
+      var box = el.parentNode; if (seen.indexOf(box) >= 0) return; seen.push(box);
+      [false, true].forEach(function (more) {
+        var own = Array.prototype.filter.call(box.children, function (c) {
+          return c.hasAttribute('data-more') === more && (c.hasAttribute('data-when') || c.getAttribute('data-collection') === 'holidays');
+        });
+        var to = own.map(function (c, i) { return [rank(c.getAttribute('data-when')), i, c]; }).sort(function (x, y) { return x[0] - y[0] || x[1] - y[1]; });
+        if (!to.some(function (x, i) { return x[2] !== own[i]; })) return;
+        var marks = own.map(function (c) { var m = document.createComment(''); box.replaceChild(m, c); return m; });
+        marks.forEach(function (m, i) { box.replaceChild(to[i][2], m); });
+      });
     });
   })();
 

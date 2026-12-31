@@ -12,6 +12,15 @@ import datetime
 import sys
 
 from catalog import SEASON_PAPER, ALL_COLLECTIONS, BUNDLE, COLLECTIONS, SECTIONS, SECTION_OF, FEATURED, GIFTS, GROUPS, HERITAGE_ALL, MORE_COLLECTIONS, PRICE, SALE, SEASONAL, SEASONS, VOLUME, title_for
+import when
+# what makes sense today comes first (tools/when.py); site.js redoes it with the visitor's date
+_today = datetime.date.today()
+_ord = when.col_order([c["slug"] for c in COLLECTIONS], SEASONAL, "city-sketches", _today)
+COLLECTIONS = sorted(COLLECTIONS, key=lambda c: _ord.index(c["slug"]))
+for _c in COLLECTIONS:
+    if _c["slug"] == "holidays":
+        for _k in ("order", "more"):
+            _c[_k] = sorted(_c.get(_k, []), key=lambda s: when.rank(when.date_of(s), _today))
 BY_SLUG = {c["slug"]: c for c in COLLECTIONS}
 PARENT = {ch: g for g in GROUPS for ch in g["children"]}
 
@@ -394,7 +403,7 @@ def tabs_filters():
                 n = sum(shown_count(k) for k in COLLECTIONS if k["slug"].startswith("faith-"))
                 items.append(f'<button type="button" class="tab" data-filter="faith" aria-pressed="false">Faith <small>{n}</small></button>')
             continue
-        items.append(f'<button type="button" class="tab" data-filter="{c["slug"]}" aria-pressed="false">{E(c["name"])} <small>{count(c)}</small></button>')
+        items.append(f'<button type="button" class="tab"{season_attr(c)} data-filter="{c["slug"]}" aria-pressed="false">{E(c["name"])} <small>{count(c)}</small></button>')
     return f"""<div class="tabs-bar">
   <div class="wrap tabs" role="group" aria-label="Filter by collection">
     {chr(10).join("    " + i for i in items).strip()}
@@ -410,6 +419,8 @@ def product(pg, col, slug, show_col=True, more=False):
             else '<p class="spec">2 × 2 in magnet</p>')
     search = E(f'{t} {col["name"]} {col["tag"]}'.lower())
     extra = " data-more hidden" if more else ""
+    if col["slug"] == "holidays":
+        extra += when.attr(when.date_of(slug))
     if col.get("langs"):
         if slug in col["langs"]:   # designs without words are the same in every language: always shown
             extra += f' data-mlang="{col["langs"][slug]}"'
