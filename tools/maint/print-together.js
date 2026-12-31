@@ -1,7 +1,7 @@
 "use strict";
 /* Pedidos abertos numa folha só (31 dez 2026), pelo GitHub (tarefa print-together). VALUE vazio = só lista os pedidos a
    fazer (número, loja, dia, quantos ímãs; nunca nome nem endereço). VALUE = "LHH-1020,LHH-1021" = monta a folha junta,
-   igual ao "Imprimir juntos" do Hive Admin, em /tmp/out.pdf; o workflow tranca o arquivo antes de guardar. */
+   igual ao "Imprimir juntos" do Hive Admin, em OUT (uma pasta só da tarefa); o workflow tranca o arquivo antes de guardar. */
 const fs = require("fs");
 const { Firestore } = require("@google-cloud/firestore");
 const { Storage } = require("@google-cloud/storage");
@@ -28,7 +28,7 @@ const say = (s) => console.log(`::notice title=juntos::${s}`);
   const latest = async () => {
     const [files] = await bucket.getFiles({ prefix: "orders/_batches/" });
     const f = files.filter((x) => x.name.endsWith("/print-sheet.pdf")).sort((a, b) => b.name.localeCompare(a.name))[0];
-    fs.writeFileSync("/tmp/out.pdf", (await f.download())[0]);
+    fs.writeFileSync(process.env.OUT, (await f.download())[0], { mode: 0o600, flag: "wx" });
   };
   if (process.env.VALUE === "ultima") return latest();   // a folha que já foi feita, sem montar outra
   if (!nums.length) return;

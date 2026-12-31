@@ -160,12 +160,13 @@ jobs:
         env: { VALUE: "${{ inputs.value }}", GCLOUD_PROJECT: "${{ vars.FIREBASE_PROJECT || 'little-hive-house' }}" }
         run: |
           (cd functions && npm install --no-audit --no-fund --omit=dev >/dev/null)
+          D="$(mktemp -d)"; export OUT="$D/out.pdf"
           node tools/maint/print-together.js
-          [ -f /tmp/out.pdf ] || exit 0
-          mkdir -p handoff && openssl rand -out /tmp/k.bin 32
-          openssl pkeyutl -encrypt -pubin -inkey tools/maint/handoff.pub.pem -pkeyopt rsa_padding_mode:oaep -in /tmp/k.bin -out handoff/k.enc
-          openssl enc -aes-256-cbc -pbkdf2 -salt -in /tmp/out.pdf -out handoff/pdf.enc -pass file:/tmp/k.bin
-          rm -f /tmp/k.bin /tmp/out.pdf
+          [ -f "$OUT" ] || exit 0
+          mkdir -p handoff && openssl rand -out "$D/k.bin" 32
+          openssl pkeyutl -encrypt -pubin -inkey tools/maint/handoff.pub.pem -pkeyopt rsa_padding_mode:oaep -in "$D/k.bin" -out handoff/k.enc
+          openssl enc -aes-256-cbc -pbkdf2 -salt -in "$OUT" -out handoff/pdf.enc -pass "file:$D/k.bin"
+          rm -rf "$D"
           ls -l handoff
           base64 -w 30000 handoff/k.enc | sed 's/^/K64:/'
           base64 -w 30000 handoff/pdf.enc | sed 's/^/P64:/'
