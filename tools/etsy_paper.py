@@ -313,7 +313,7 @@ def build():
         assert not re.search("—", l["title"] + l["description"])
         for h in l["hero"]:
             assert f"{l['type']}/{h}" in l["designs"], (l["id"], h)
-    sc = [l["scene"] for l in L]
+    sc = [FUNDO[l["id"]] for l in L]
     assert len(set(sc)) == len(sc), sorted(x for x in sc if sc.count(x) > 1)
     return L
 
@@ -370,36 +370,29 @@ def piece(l, i, k="en", n=0):
     return f'<img src="{art(i, k)}">'
 
 
-# Fundo da primeira foto (Thiago, 31/dez/2026): nem cheio de coisa, nem vazio. Uma mesa de verdade e calma, e UM canto com
-# um ou dois objetos, um pouco desfocados, para o olho ir no produto. "cenário canto" (te/td em cima, be/bd embaixo).
-FUNDO = {k: v.split() for k, v in {
-    "card-birthday": "gift td", "card-birthday-kids": "korea td", "card-birthday-family": "europe td", "card-birthday-funny": "sketch td", "card-funny": "kitchen td",
-    "card-thank-you": "linen te", "card-love": "faith-bahai te", "card-wedding": "holidays te", "card-baby": "holidays td", "card-mom": "flowers td", "card-dad": "wise te",
-    "card-graduation": "ink bd", "card-new-home": "kitchen te", "card-congrats": "gift te", "card-thinking": "linen td", "card-get-well": "greece te", "card-sympathy": "faith-spiritist te",
-    "card-easter": "europe te", "card-saints": "faith-christian te", "card-holy-days": "ink te", "bookmark-readers": "france bd", "bookmark-parks": "world td", "bookmark-cities": "places td",
-    "bookmark-faith": "faith-christian td", "bookmark-words": "greece bd", "sticker-cute": "sketch te", "sticker-places": "world te", "sticker-kitchen": "france te", "sticker-sky": "night td",
-    "sticker-art": "faith-spiritist td", "sticker-words": "linen bd", "card-mix": "france td", "bookmark-mix": "europe bd", "own-card": "gift bd", "own-photo-card": "holidays bd",
-    "own-bookmark": "faith-spiritist bd", "own-sticker": "korea te"}.items()}
+# Fundo da primeira foto (Thiago, 31/dez/2026): nem cheio de coisa, nem vazio. Os 12 fundos calmos do ChatGPT
+# (tools/etsy_scenes/calmo-NN.jpg): uma mesa de verdade e um objeto só, num canto. "h" espelha, "r" gira 180 graus (a foto é
+# de cima, então vale) para o objeto mudar de canto quando o fundo se repete.
+FUNDO = {
+    "card-birthday": "01", "card-birthday-kids": "05", "card-birthday-family": "02", "card-birthday-funny": "12", "card-funny": "12h",
+    "card-thank-you": "07", "card-love": "03", "card-wedding": "04", "card-baby": "05h", "card-mom": "03h", "card-dad": "07h",
+    "card-graduation": "06", "card-new-home": "11", "card-congrats": "06h", "card-thinking": "02h", "card-get-well": "02r", "card-sympathy": "04h",
+    "card-easter": "11h", "card-saints": "10", "card-holy-days": "06r", "bookmark-readers": "08", "bookmark-parks": "09", "bookmark-cities": "09h",
+    "bookmark-faith": "10h", "bookmark-words": "12r", "sticker-cute": "05r", "sticker-places": "09r", "sticker-kitchen": "11r", "sticker-sky": "04r",
+    "sticker-art": "08h", "sticker-words": "07r", "card-mix": "01h", "bookmark-mix": "08r", "own-card": "07hr", "own-photo-card": "01r",
+    "own-bookmark": "08hr", "own-sticker": "12hr"}
 
 
 def fundo(l):
-    from PIL import Image, ImageFilter, ImageEnhance, ImageDraw
-    cen, c = FUNDO[l["id"]]
-    im = Image.open(ROOT / f"tools/etsy_scenes/bg-{cen}.jpg").convert("RGB")
-    k = im.width / 1280
-    w, h = int(860 * k), int(645 * k)
-    x, y = (0 if c[1] == "e" else im.width - w), (0 if c[0] == "t" else im.height - h)
-    im = im.crop((x, y, x + w, y + h)).resize((2560, 1920), Image.LANCZOS)
-    im = ImageEnhance.Color(im).enhance(.86)
-    px, py = (0 if c[1] == "e" else 2560), (0 if c[0] == "t" else 1920)   # o canto dos objetos
-    m = Image.new("L", (256, 192), 0); d = ImageDraw.Draw(m); d.ellipse((px / 10 - 125, py / 10 - 110, px / 10 + 125, py / 10 + 110), fill=255)
-    m = m.filter(ImageFilter.GaussianBlur(14)).resize(im.size)
-    im = Image.composite(im.filter(ImageFilter.GaussianBlur(11)), im.filter(ImageFilter.GaussianBlur(2)), m)
-    # os outros cantos: o que sobrar de objeto lá some na própria mesa
-    grao = Image.effect_noise(im.size, 9).convert("L")
-    im = Image.blend(im, Image.merge("RGB", [grao] * 3), .03)
+    from PIL import Image, ImageOps
+    c = FUNDO[l["id"]]
+    im = Image.open(ROOT / f"tools/etsy_scenes/calmo-{c[:2]}.jpg").convert("RGB")
+    if "h" in c:
+        im = ImageOps.mirror(im)
+    if "r" in c:
+        im = im.rotate(180)
     out = pathlib.Path(tempfile.gettempdir()) / f"fundo-{l['id']}.jpg"
-    im.save(out, quality=92)
+    im.save(out, quality=94)
     return out.as_uri()
 
 
