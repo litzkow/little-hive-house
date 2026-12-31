@@ -94,6 +94,7 @@ function pages(pieces, kind) {
 
 async function build(order, { kind = "bookmark", fetchImpl, readFile } = {}) {
   const pieces = plan(order, kind);
+  if (pieces.some((p) => p.front && "path" in p.front && !p.front.path)) throw new AppError("failed-precondition", "There is a personalized piece to make first: open it in this order (“Make this piece”), then print.");
   if (!pieces.length) throw new AppError("failed-precondition", `There are no ${KINDS[kind] || "paper pieces"} in this order.`);
   const sharp = require("sharp"), PDFDocument = require("pdfkit"), done = new Map();
   const get = async (url) => {

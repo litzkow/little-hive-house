@@ -568,6 +568,28 @@
     var o = current; if (!o) return;
     run(el, 'adminShip', { orderId: o.id, carrier: 'usps', tracking: '', labelCost: 1.11 }, T('Marked as mailed. The customer got the email.', 'Marcado como enviado. O cliente recebeu o e-mail.')).catch(function () {});
   };
+  /* a personalized paper piece of an Etsy order: make.html opens here, with the buyer's words already in; what it draws goes up and into the order */
+  ACT.paperMake = function (el) {
+    var o = current, i = R.num(el.getAttribute('data-i')), it = o && (o.items || [])[i]; if (!it) return;
+    var kind = /^sticker/.test(it.type) ? 'sticker' : it.type, box = document.createElement('div'), fr = document.createElement('iframe'), x = document.createElement('button'), busy = false;
+    var p = new URLSearchParams({ order: '1', type: kind, design: it.base || '', size: it.type, words: it.words || '', inside: it.insideWords || '', ok: T('en', 'pt') });
+    box.className = 'paper-make'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true'); box.setAttribute('aria-label', T('Make this piece', 'Fazer esta peça'));
+    fr.src = '/make.html?' + p.toString(); fr.title = T('Make this piece', 'Fazer esta peça');
+    x.type = 'button'; x.className = 'btn btn-ghost btn-sm'; x.textContent = T('Close', 'Fechar');
+    box.appendChild(x); box.appendChild(fr); document.body.appendChild(box); x.focus();
+    function close() { window.removeEventListener('message', got); document.removeEventListener('keydown', esc1); box.remove(); if (el.isConnected) el.focus(); }
+    function esc1(e) { if (e.key === 'Escape') close(); }
+    function got(e) {
+      if (e.origin !== location.origin || e.source !== fr.contentWindow || !e.data || e.data.lhhMade !== true || busy || !(e.data.front instanceof Blob)) return;
+      busy = true; h.toast(T('Saving the piece…', 'Salvando a peça…'));
+      var d = e.data, id = 'e' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), uid = firebase.auth().currentUser.uid;
+      storage().then(function (s) {
+        var up = function (b, n) { var path = 'uploads/' + uid + '/' + id + '/' + n + '.png'; return s.ref(path).put(b, { contentType: 'image/png' }).then(function () { return path; }); };
+        return up(d.front, 1).then(function (f) { return (d.inside instanceof Blob ? up(d.inside, 2) : Promise.resolve('')).then(function (n) { return h.call('adminPaperMade', { orderId: o.id, index: i, file: f, inside: n, base: String(d.base || ''), words: String(d.words || '') }); }); });
+      }).then(function () { return h.refreshOrder(o.id); }).then(function () { close(); h.toast(T('The piece is in the order.', 'A peça está no pedido.')); rerender(); }).catch(function (err) { busy = false; h.toast(h.friendlyError(err), true); });
+    }
+    window.addEventListener('message', got); document.addEventListener('keydown', esc1);
+  };
   /* USPS label bought right here (functions/labels.js, Shippo): price first, then buy; tracking, charge and email follow */
   function labelBox(o) {
     var L = (o.fulfillment || {}).label;
@@ -711,7 +733,10 @@
       if (it.kind === 'paper') {
         var pt = { bookmark: 'Marca-página', card: 'Cartão', sticker: 'Adesivo', 'sticker-big': 'Adesivo grande', 'sticker-xl': 'Adesivo extra grande' }[it.type] || it.typeName;
         return '<li>' + thumb(it) + '<div><h3>' + esc(it.title || it.id) + '</h3><p class="d">' + esc(T(it.typeName, pt)) + ' · ' + esc(it.size || '') + (it.set ? ' · ' + T('set of ', 'jogo de ') + it.set.length : '') +
-          (it.words ? ' · “' + esc(it.words) + '”' : '') + '</p></div><div class="p"><b>' + qty + ' × ' + money(it.unit) + '</b><span>' + money(R.itemPrice(it)) + '</span></div></li>';
+          (it.words ? ' · “' + esc(it.words) + '”' : '') + '</p>' + (it.set && o.source === 'etsy' ? '<p class="d small">' + it.set.map(function (x) { return esc(String(x).split('/').pop().replace(/-/g, ' ')); }).join(', ') + '</p>' : '') +
+          (it.insideWords ? '<p class="d small">' + T('Inside: ', 'Dentro: ') + '“' + esc(it.insideWords) + '”</p>' : '') + (it.custom && o.source === 'etsy' ? (it.notes ? '<p class="quote small">' + esc(it.notes) + '</p>' : '') +
+            '<p><button class="btn ' + (it.file ? 'btn-ghost' : 'btn-honey') + ' btn-sm" type="button" data-act="paperMake" data-i="' + idx + '">' + icon(it.file ? 'check' : 'image') + (it.file ? T('Made. Change it', 'Peça pronta. Mudar') : T('Make this piece', 'Fazer esta peça')) + '</button></p>' : '') +
+          '</div><div class="p"><b>' + qty + ' × ' + money(it.unit) + '</b><span>' + money(R.itemPrice(it)) + '</span></div></li>';
       }
       if (it.kind === 'photos') {
         pi++;

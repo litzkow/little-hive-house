@@ -23,7 +23,7 @@ async function listingMap() {
   const done = ((await deps.db().collection("etsy").doc("listings").get()).data()) || {};
   const byEtsy = {};
   for (const [id, row] of Object.entries(done)) if (row && row.listingId) byEtsy[String(row.listingId)] = id;
-  const L = E().LISTINGS.listings.concat(E().SOLO);
+  const L = E().LISTINGS.listings.concat(E().SOLO, E().PAPER);
   return (etsyId) => L.find((l) => l.id === byEtsy[String(etsyId)]) || null;
 }
 
@@ -47,6 +47,57 @@ function readPersonalization(text) {
   return { n, words, rest, raw };
 }
 
+/* ---------- the paper line (etsy-paper.json, 31 Dec 2026) ---------- */
+const LANG_OF = { portuguese: "pt", spanish: "es", french: "fr", tagalog: "fil", vietnamese: "vi", chinese: "zh", korean: "ko", russian: "ru", arabic: "ar" };
+const plainText = (t) => String(t || "").replace(/&quot;/g, "\"").replace(/&#39;/g, "'").replace(/&amp;/g, "&").trim();
+/** What the buyer wrote in each question; Etsy gives each one as a variation named after the question. */
+function answers(t) {
+  const out = { numbers: "", words: "", inside: "", all: [] };
+  for (const v of t.variations || []) {
+    const name = String(v.formatted_name || ""), text = plainText(v.formatted_value);
+    if (!text || /^(design|language|pack|size|how many)$/i.test(name.trim())) continue;
+    out.all.push(`${name}: ${text}`);
+    if (/number|personali/i.test(name)) out.numbers = out.numbers || text;
+    else if (/inside/i.test(name)) out.inside = text;
+    else if (/words/i.test(name)) out.words = text;
+  }
+  return out;
+}
+/** "1, 4 x2, 17 Spanish and 23" -> [{n: 1}, {n: 4}, {n: 4}, {n: 17, lang: "es"}, {n: 23}] */
+function readNumbers(text) {
+  const out = [];
+  const re = /(\d{1,3})(?:\s*(?:x|×|\*)\s*(\d{1,2})\b)?(?:\s*(?:in\s+)?\(?\s*(portuguese|spanish|french|tagalog|vietnamese|chinese|korean|russian|arabic)\b)?/gi;
+  for (const m of String(text || "").matchAll(re)) for (let i = 0; i < Math.min(24, Number(m[2]) || 1); i++) out.push({ n: Number(m[1]), ...(m[3] ? { lang: LANG_OF[m[3].toLowerCase()] } : {}) });
+  return out;
+}
+function paperFor(t, l, qty, unit) {
+  const P = require("./pricing"), types = P.loadCatalog().paper.types, a = answers(t), etsy = { listingId: t.listing_id };
+  const inLang = (id, lang) => (lang && lang !== "en" && P.paperItem(`${id}-${lang}`) ? `${id}-${lang}` : id);
+  const said = a.all.join(" · "), menu = l.variations.map((v) => vari(t, new RegExp(`^\\s*${v.name}\\s*$`, "i")));
+  const lost = (why) => ({ kind: "custom", title: `${l.name}: ${menu.filter(Boolean).join(" · ") || t.title}`.slice(0, 120), magnets: 0, price: unit, qty, notes: `${why} ${said}`.trim(), etsy });
+  if (l.kind === "paper") {
+    const n = Number((/^(\d{1,3})/.exec(menu[0]) || [])[1]), lang = LANG_OF[String(menu[1] || "").toLowerCase()] || "", base = l.designs[n - 1], id = base && inLang(base, lang), it = id && P.paperItem(id);
+    if (!it) return lost("Couldn't tell which design from the Etsy menu.");
+    return { kind: "paper", id, type: it.type, typeName: types[it.type].name, size: types[it.type].size, title: it.title, ...(lang ? { lang } : {}), qty, unit, etsy: { ...etsy, option: menu.filter(Boolean).join(" · ") } };
+  }
+  const count = l.counts[l.variations[0].options.indexOf(menu[0])], size = l.sizes ? l.sizes[l.variations[1].options.indexOf(menu[1])] : 0;
+  const type = l.type === "sticker" ? P.STICKER_SIZE[size] : l.type;
+  if (!count || !type) return lost("Couldn't read the pack from the Etsy menu.");
+  const one = types[type], base = { kind: "paper", type, typeName: one.name, size: one.size, qty, unit };
+  if (l.kind === "paper-pack") {
+    const wrote = readNumbers(a.numbers), good = wrote.filter((x) => l.designs[x.n - 1]), set = good.map((x) => inLang(l.designs[x.n - 1], x.lang)).slice(0, count);
+    const off = set.length !== count || good.length !== wrote.length || wrote.length !== count;
+    if (!set.length) return lost("No design numbers I could read. Ask the buyer.");
+    return { ...base, id: `${l.type}-pack/${count}`, set, title: `Pick your own, ${count} ${l.type}s`, etsy: { ...etsy, option: menu.filter(Boolean).join(" · ") },
+      notes: off ? `CHECK THE NUMBERS: the pack has ${count}, and I read ${set.length}${wrote.length > good.length ? ` (${wrote.length - good.length} not in the photos)` : ""}. ${said}` : said };
+  }
+  const p = readNumbers(a.numbers)[0], art = p && l.designs[p.n - 1];   // personalized: made by the owners on make.html (Hive Admin opens it)
+  const packs = l.type === "sticker";
+  return { ...base, ...(packs ? { count, qty } : { qty: count * qty, unit: Math.round((unit / count) * 100) / 100 }), id: `custom/${type}`, custom: true, title: packs ? `${count} stickers with your words` : `${one.name} with your words`,
+    base: art || "", words: a.words.slice(0, 400), insideWords: a.inside.slice(0, 600), toMake: true, etsy: { ...etsy, option: menu.filter(Boolean).join(" · "), designNumber: p ? p.n : null },
+    notes: `${art ? "" : "No design number I could read. "}${said}${l.photo ? " · Photo: in the Etsy order." : ""}` };
+}
+
 /** One Etsy line -> an order item. */
 function itemFor(t, l) {
   const qty = Math.max(1, Number(t.quantity) || 1);
@@ -54,6 +105,7 @@ function itemFor(t, l) {
   const perso = vari(t, /personali/i);
   const note = perso ? `Etsy personalization: ${perso}` : "";
   if (!l) return { kind: "custom", title: String(t.title || "Etsy item").slice(0, 120), magnets: qty, price: unit, qty: 1, notes: note, etsy: { listingId: t.listing_id, transactionId: t.transaction_id } };
+  if (/^paper/.test(l.kind)) return paperFor(t, l, qty, unit);
   if (l.kind === "solo") {   // one design per listing (etsy-solo.json)
     const c = require("./catalog.json").designs[l.design] || {};
     return { kind: "design", id: l.design, title: c.title || l.name, collection: c.collection || l.design.split("/")[0], qty, unit, etsy: { listingId: t.listing_id, option: "" } };
@@ -123,7 +175,10 @@ async function importOrders({ days = 30 } = {}) {
       const at = nowIso();
       const created = r.create_timestamp ? new Date(Number(r.create_timestamp) * 1000).toISOString() : at;
       const magnets = items.reduce((n, it) => n + (it.kind === "design" ? it.qty : it.kind === "package" ? it.size * it.qty : Number(it.magnets) || 0), 0);
-      const pricing = { subtotal: money(r.subtotal), shipping: money(r.total_shipping_cost), tax: money(r.total_tax_cost), discount: money(r.discount_amt),
+      // a small paper order goes as a letter (pricing.js), but Etsy wants tracking from $10 on
+      const P = require("./pricing");
+      const letter = money(r.grandtotal) < 10 && P.letterFits(items.map((it) => ({ ...it, pieces: Array.isArray(it.set) ? it.set.length : it.count || 1 })), P.rulesOf(P.loadCatalog()).letter);
+      const pricing = { ...(letter ? { letter: true } : {}), subtotal: money(r.subtotal), shipping: money(r.total_shipping_cost), tax: money(r.total_tax_cost), discount: money(r.discount_amt),
         total: money(r.grandtotal), currency: "usd", magnets, bundleDiscount: 0, volumeDiscount: 0, volumePct: 0, promo: null };
       const shipping = { name: r.name || "", address: { line1: r.first_line || "", line2: r.second_line || "", city: r.city || "", state: r.state || "",
         postal_code: r.zip || "", country: r.country_iso || "US" } };
@@ -176,8 +231,8 @@ async function shipToEtsy(order, carrier, tracking) {
   const e = order.etsy || {};
   if (!e.receiptId) return { sent: false };
   const names = { usps: "usps", ups: "ups", fedex: "fedex", dhl: "dhl" };
-  await E().call("POST", `/shops/${e.shopId}/receipts/${e.receiptId}/tracking`, { form: { tracking_code: tracking, carrier_name: names[carrier] || "other", send_bcc: "false" } });
+  await E().call("POST", `/shops/${e.shopId}/receipts/${e.receiptId}/tracking`, { form: tracking ? { tracking_code: tracking, carrier_name: names[carrier] || "other", send_bcc: "false" } : { send_bcc: "false" } });
   return { sent: true };
 }
 
-module.exports = { importOrders, shipToEtsy, readPersonalization, itemFor };
+module.exports = { importOrders, shipToEtsy, readPersonalization, readNumbers, itemFor };

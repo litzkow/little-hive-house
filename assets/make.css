@@ -35,3 +35,7 @@
 @media (max-height: 480px) and (min-width: 560px) { .mk { grid-template-columns: minmax(0, 42%) minmax(0, 1fr); gap: 20px; } .mk-view { height: calc(100dvh - 76px); top: 66px; min-height: 0; padding: 10px; } }
 @media (max-width: 559px) and (max-height: 620px) { .mk-view { height: 40dvh; } }
 .mk-form .mk-mode small, .mk-form .mk-many small { color: inherit; opacity: .85; }
+
+/* opened inside Hive Admin (an Etsy order's piece): only the maker */
+.mk-embed > :not(main), .mk-embed .page-head, .mk-embed .mk-tabs, .mk-embed fieldset:has(.mk-many), .mk-embed .mk-price { display: none !important; }
+.mk-embed [data-make] { padding-top: 12px; }

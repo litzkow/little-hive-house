@@ -27,6 +27,12 @@ const RETURN_DAYS = 30;
 const LISTINGS = require("./etsy-listings.json");
 // one design per listing (tools/etsy_solo.py, 29 Dec 2026), kept apart: etsy-listings.json also feeds Amazon and TikTok
 const SOLO = require("./etsy-solo.json").listings;
+/* The paper line (tools/etsy_paper.py, 31 Dec 2026): cards, bookmarks, stickers and the personalized ones, apart too. Etsy wants
+   tracking on US orders of $10 or more, so one piece goes as a letter and the packs with tracking: two shipping profiles. */
+const PAPER = require("./etsy-paper.json").listings;
+const ALL = LISTINGS.listings.concat(PAPER);
+const PAPER_SHIP = { letter: { title: "Letter mail", cost: 1.5, more: 1.5, minDays: 3, maxDays: 7 }, pack: { title: "Paper packs, tracked", cost: 4.49, more: 0.5, minDays: 2, maxDays: 5 } };
+const PAPER_CATEGORY = { card: /^greeting cards$/i, bookmark: /^bookmarks$/i, sticker: /^stickers$/i };
 const SOLO_PER_RUN = 3, SOLO_TRIES = 6;
 let PAUSE_MS = 3000;
 const col = () => deps.db().collection("etsy");
@@ -102,6 +108,13 @@ function findTaxonomy(nodes) {
     || flat.find((n) => /^magnets?$/i.test(n.name) && /home/i.test(n.path))
     || flat.find((n) => /magnet/i.test(n.name)) || null;
 }
+/** Etsy's categories for the paper line: the exact name, the one nearest the top of the tree. */
+function paperTaxonomy(nodes) {
+  const flat = [], out = {};
+  (function walk(list, path) { (list || []).forEach((n) => { const p = path.concat(n.name); flat.push({ id: n.id, name: n.name, path: p.join(" > "), deep: p.length }); walk(n.children, p); }); })(nodes, []);
+  for (const [k, re] of Object.entries(PAPER_CATEGORY)) out[k] = flat.filter((n) => re.test(n.name) && !/digital|craft supplies/i.test(n.path)).sort((a, b) => a.deep - b.deep)[0] || null;
+  return out;
+}
 async function setup(shopId) {
   const have = (await readDoc("setup")) || {};
   const out = { ...have };
@@ -135,8 +148,34 @@ async function setup(shopId) {
     if (!t) fail("unavailable", "Couldn't find Etsy's fridge magnet category.");
     out.taxonomyId = t.id; out.taxonomyPath = t.path;
   }
+  await sectionsFor(shopId, out, LISTINGS.listings);
+  await col().doc("setup").set({ ...out, at: nowIso() }, { merge: true });
+  return out;
+}
+/** What only the paper listings need, apart, so nothing here can stop a magnet listing. */
+async function setupPaper(shopId) {
+  const out = { ...(await setup(shopId)) };
+  out.paperShip = { ...(out.paperShip || {}) };
+  for (const [k, p] of Object.entries(PAPER_SHIP)) {
+    if (out.paperShip[k]) continue;
+    const found = ((await call("GET", `/shops/${shopId}/shipping-profiles`)).results || []).find((x) => x.title === p.title);
+    const zip = (((await deps.db().collection("settings").doc("store").get()).data() || {}).shipFrom || {}).zip;
+    out.paperShip[k] = (found || await call("POST", `/shops/${shopId}/shipping-profiles`, { form: { title: p.title, origin_country_iso: "US", ...(zip ? { origin_postal_code: String(zip) } : {}),
+      primary_cost: String(p.cost), secondary_cost: String(p.more), destination_country_iso: "US", min_delivery_days: String(p.minDays), max_delivery_days: String(p.maxDays) } })).shipping_profile_id;
+  }
+  if (!out.paperTaxonomy) {
+    const t = paperTaxonomy((await call("GET", "/seller-taxonomy/nodes")).results);
+    for (const k of Object.keys(PAPER_CATEGORY)) if (!t[k]) fail("unavailable", `Couldn't find Etsy's category for a ${k}.`);
+    out.paperTaxonomy = Object.fromEntries(Object.entries(t).map(([k, n]) => [k, n.id]));
+  }
+  await sectionsFor(shopId, out, PAPER);
+  await col().doc("setup").set({ ...out, at: nowIso() }, { merge: true });
+  return out;
+}
+const setupFor = (l, shopId) => (l.ship ? setupPaper(shopId) : setup(shopId));
+async function sectionsFor(shopId, out, list) {
   out.sections = out.sections || {};
-  const want = [...new Set(LISTINGS.listings.map((l) => l.section))].filter((s) => !out.sections[s]);
+  const want = [...new Set(list.map((l) => l.section))].filter((s) => !out.sections[s]);
   if (want.length) {
     const existing = (await call("GET", `/shops/${shopId}/sections`)).results || [];
     for (const title of want) {
@@ -144,8 +183,6 @@ async function setup(shopId) {
       out.sections[title] = e ? e.shop_section_id : (await call("POST", `/shops/${shopId}/sections`, { form: { title } })).shop_section_id;
     }
   }
-  await col().doc("setup").set({ ...out, at: nowIso() }, { merge: true });
-  return out;
 }
 
 /* ---------- one listing ---------- */
@@ -155,16 +192,16 @@ function inventory(l, readinessStateId) {
       price_on_property: [], quantity_on_property: [], sku_on_property: [], readiness_state_on_property: [] };
   }
   const v = l.variations[0], w = l.variations[1];
-  const offer = (i) => [{ price: r2(v.prices ? v.prices[i] : l.price), quantity: QUANTITY, is_enabled: true, readiness_state_id: readinessStateId }];
+  const offer = (i, j) => [{ price: r2(l.grid ? l.grid[i][j] : v.prices ? v.prices[i] : l.price), quantity: QUANTITY, is_enabled: true, readiness_state_id: readinessStateId }];
   if (w) {   // two menus (Faith: "Phrase" and "Language"): one product per pair, sku n = phrase * languages + language + 1
     const products = [];
     v.options.forEach((o, i) => w.options.forEach((lang, j) => products.push({
       sku: `${l.id}-${i * w.options.length + j + 1}`.slice(0, 32),
       property_values: [{ property_id: CUSTOM_PROPERTY, property_name: v.name, value_ids: [], values: [o] },
                         { property_id: CUSTOM_PROPERTY_2, property_name: w.name, value_ids: [], values: [lang] }],
-      offerings: offer(i),
+      offerings: offer(i, j),
     })));
-    return { products, price_on_property: [], quantity_on_property: [], sku_on_property: [CUSTOM_PROPERTY, CUSTOM_PROPERTY_2], readiness_state_on_property: [] };
+    return { products, price_on_property: l.grid ? [CUSTOM_PROPERTY, CUSTOM_PROPERTY_2] : [], quantity_on_property: [], sku_on_property: [CUSTOM_PROPERTY, CUSTOM_PROPERTY_2], readiness_state_on_property: [] };
   }
   // "retired": design numbers taken off the store (8 Dec 2026: Winnie-the-Pooh); the others keep their numbers
   const gone = new Set(l.retired || []);
@@ -255,7 +292,8 @@ function listingTexts(l, s) {
     to rename it, so the section slots (in Etsy's order) get the wanted titles and each listing goes to its section. */
 async function arrange(shopId) {
   const s = await setup(shopId);
-  const want = [...new Set(LISTINGS.listings.map((l) => l.section))];
+  const there = (await readDoc("listings")) || {};
+  const want = [...new Set(LISTINGS.listings.concat(PAPER.filter((l) => (there[l.id] || {}).listingId)).map((l) => l.section))];
   const all = ((await call("GET", `/shops/${shopId}/sections`)).results || []).sort((x, y) => (x.rank || 0) - (y.rank || 0));
   const mine = all.filter((x) => want.includes(x.title) || /^lhh-tmp-/.test(x.title));
   if (mine.length < want.length) fail("failed-precondition", "Some Etsy sections are missing. Publish once, then arrange.");
@@ -269,7 +307,7 @@ async function arrange(shopId) {
   const done = (await readDoc("listings")) || {};
   let rank = 0;
   const moved = [];
-  for (const l of LISTINGS.listings) {
+  for (const l of ALL) {
     const d = done[l.id];
     if (!d || !d.listingId) continue;
     rank += 1;
@@ -281,11 +319,13 @@ async function arrange(shopId) {
 }
 
 async function publishOne(l, shopId, s, fetchImage, resumeId) {
-  const minPrice = r2(Math.min(...((l.variations && l.variations[0].prices) || [l.price])));
+  const minPrice = r2(Math.min(...(l.grid ? l.grid.flat() : (l.variations && l.variations[0].prices) || [l.price])));
+  const paper = l.ship ? { tax: (s.paperTaxonomy || {})[l.type], ship: (s.paperShip || {})[l.ship] } : null;
+  if (paper && !(paper.tax && paper.ship)) fail("failed-precondition", "Etsy's category or shipping for this paper listing isn't ready.");
   const form = {
     quantity: String(QUANTITY), title: l.title, description: l.description, price: String(minPrice),
-    who_made: "i_did", when_made: "made_to_order", taxonomy_id: String(s.taxonomyId), type: "physical",
-    shipping_profile_id: String(s.shippingProfileId), readiness_state_id: String(s.readinessStateId),
+    who_made: "i_did", when_made: "made_to_order", taxonomy_id: String(paper ? paper.tax : s.taxonomyId), type: "physical",
+    shipping_profile_id: String(paper ? paper.ship : s.shippingProfileId), readiness_state_id: String(s.readinessStateId),
     tags: l.tags.join(","), should_auto_renew: "true", is_supply: "false",
     ...(s.sections[l.section] ? { shop_section_id: String(s.sections[l.section]) } : {}),
     ...(l.personalization ? { is_personalizable: "true", personalization_is_required: "true", personalization_char_count_max: "500",
@@ -304,6 +344,7 @@ async function publishOne(l, shopId, s, fetchImage, resumeId) {
   }
   await uploadImages(l, shopId, id, have);
   await call("PUT", `/listings/${id}/inventory`, { json: inventory(l, s.readinessStateId) });
+  if (l.questions) await call("POST", `/shops/${shopId}/listings/${id}/personalization?supports_multiple_personalization_questions=true`, { json: { personalization_questions: l.questions } });
   const live = await call("PATCH", `/shops/${shopId}/listings/${id}`, { form: { state: "active" } });
   const row = { listingId: id, state: live.state || "active", imagesV: imgV(l), url: live.url || `https://www.etsy.com/listing/${id}`, at: nowIso(), error: "" };
   await col().doc("listings").set({ [l.id]: row }, { merge: true });
@@ -324,7 +365,7 @@ async function status() {
   return {
     keystring: !!k.keystring, secret: !!k.secret, connected: !!(a && a.refresh), shop: a && a.shopId ? { id: a.shopId, name: a.shopName || "", url: a.shopUrl || "" } : null,
     category: s.taxonomyPath || "",
-    listings: LISTINGS.listings.filter((l) => !require("./store-off").isOff(l)).map((l) => {   // 9 Dec 2026: store-off.js
+    listings: ALL.filter((l) => !require("./store-off").isOff(l)).map((l) => {   // 9 Dec 2026: store-off.js
       const d = done[l.id] || { state: "" };
       return { id: l.id, name: l.name, section: l.section, images: l.images, ...d,
         newPhotos: d.state === "active" && Number(d.imagesV || 1) < imgV(l) };
@@ -363,7 +404,7 @@ async function adminEtsy(data, auth) {
       return status();
     }
     case "publish": {
-      const l = LISTINGS.listings.find((x) => x.id === data.id && !require("./store-off").isOff(x));
+      const l = ALL.find((x) => x.id === data.id && !require("./store-off").isOff(x));
       if (!l) fail("invalid-argument", "Unknown listing.");
       const a = await readDoc("auth");
       if (!a || !a.shopId) fail("failed-precondition", "Etsy isn't connected yet. Tap “Connect Etsy” first.");
@@ -372,7 +413,7 @@ async function adminEtsy(data, auth) {
         if (Number(done.imagesV || 1) >= imgV(l)) return { listing: { id: l.id, ...done }, skipped: true };
         try {
           // a new version of the listing: texts, section and design menu (the site's order) first, then the photos
-          const s = await setup(a.shopId);
+          const s = await setupFor(l, a.shopId);
           await call("PATCH", `/shops/${a.shopId}/listings/${done.listingId}`, { form: listingTexts(l, s) });
           await call("PUT", `/listings/${done.listingId}/inventory`, { json: inventory(l, s.readinessStateId) });
           await replaceImages(l, a.shopId, done.listingId);
@@ -386,7 +427,7 @@ async function adminEtsy(data, auth) {
         return { listing: { id: l.id, ...row, newPhotos: false } };
       }
       try {
-        const s = await setup(a.shopId);
+        const s = await setupFor(l, a.shopId);
         return { listing: { id: l.id, ...(await publishOne(l, a.shopId, s, fetchImage, done && done.listingId)) } };
       } catch (err) {
         console.error("etsy publish", l.id, String(err.message || err));
@@ -446,8 +487,8 @@ async function publishDue(today) {
 /** Maintenance: send only a listing's texts (title, description, tags, section) to Etsy. */
 async function patchTexts(l, listingId) {
   const a = await readDoc("auth");
-  const s = await setup(a.shopId);
+  const s = await setupFor(l, a.shopId);
   await call("PATCH", `/shops/${a.shopId}/listings/${listingId}`, { form: listingTexts(l, s) });
 }
 
-module.exports = { adminEtsy, setImageFetcher, publishDue, _internal: { SOLO, inventory, findTaxonomy, SCOPES, redirectUri, LISTINGS, patchTexts, call, readAuth: () => readDoc("auth") } };
+module.exports = { adminEtsy, setImageFetcher, publishDue, _internal: { SOLO, PAPER, paperTaxonomy, inventory, findTaxonomy, SCOPES, redirectUri, LISTINGS, patchTexts, call, readAuth: () => readDoc("auth") } };

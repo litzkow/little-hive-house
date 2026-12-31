@@ -400,4 +400,4 @@ function allocate(lines, totals) {
 }
 
 module.exports = {
-  paperItem, packOf, mixedPack, STICKER_SIZE, photoPrice, priceCart, computeTotals, allocate, rulesOf, loadCatalog, cents, dollars, MAX_LINES, cleanDesign, cleanPhoto, UPLOAD, saleNow, freeOf };
+  paperItem, packOf, mixedPack, STICKER_SIZE, photoPrice, priceCart, computeTotals, allocate, rulesOf, loadCatalog, cents, dollars, MAX_LINES, cleanDesign, cleanPhoto, UPLOAD, saleNow, freeOf, letterFits };

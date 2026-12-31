@@ -1062,3 +1062,8 @@ html[data-lado] .tabbar .count[hidden] { display: none; }
 html[data-lado] [data-lado-toque] { opacity: .55; }
 /* windows stay out of the column: a tap there only reaches the menu */
 html[data-lado] dialog { max-width: calc(100vw - var(--col) - 20px); left: var(--se); right: var(--sd); }
+
+/* a personalized paper piece of an Etsy order: the site's maker, opened over the order (admin-order.js paperMake) */
+.paper-make { position: fixed; inset: 0; z-index: 400; display: flex; flex-direction: column; background: var(--bg); padding: calc(6px + env(safe-area-inset-top)) max(env(safe-area-inset-right), var(--sd, 0px)) 0 max(env(safe-area-inset-left), var(--se, 0px)); }
+.paper-make > button { align-self: flex-end; margin: 0 12px 6px; }
+.paper-make iframe { flex: 1; width: 100%; border: 0; background: var(--bg); }

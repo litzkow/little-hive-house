@@ -138,6 +138,7 @@ exports.adminAmazon = callable("adminAmazon", () => require("./amazon"), null, {
 exports.adminPrintBatch = callable("adminPrintBatch", admin, null, { timeoutSeconds: 540, memory: "2GiB" });
 exports.adminPrintExtras = callable("adminPrintExtras", admin);
 exports.adminGiftSwap = callable("adminGiftSwap", admin);
+exports.adminPaperMade = callable("adminPaperMade", admin);
 // a test PDF of designs / photos without an order, and deleting test orders
 exports.adminTestSheet = callable("adminTestSheet", admin, null, { timeoutSeconds: 300, memory: "1GiB" });
 exports.adminLastTestSheet = callable("adminLastTestSheet", admin);

@@ -11,6 +11,10 @@
   function first() { Object.keys(J).forEach(function (k) { if (!st.d.get(k) || !!st.d.get(k).f !== (st.mode === 'photo')) st.d.set(k, list(k)[0]); }); }
   var want = (J[st.k] || []).filter(function (b) { return b.s === q.get('design'); })[0]; if ((want && want.f) || q.get('start') === 'photo') st.mode = 'photo';
   first(); if (want) st.d.set(st.k, want);
+  /* opened inside Hive Admin, to make a personalized piece of an Etsy order: the picture goes back to the order, not to the cart */
+  var OWN = q.get('order') === '1' && window.parent !== window;
+  if (OWN) { document.body.classList.add('mk-embed'); if (J_SIZE(q.get('size'))) st.sz = q.get('size'); $('[name="words"]').value = (q.get('words') || '').slice(0, 90); $('[name="inside"]').value = (q.get('inside') || '').slice(0, 300); $('[data-mk-buy]').textContent = q.get('ok') === 'pt' ? 'Pôr no pedido' : 'Put it in the order'; }
+  function J_SIZE(k) { return ['sticker', 'sticker-big', 'sticker-xl'].indexOf(k) >= 0; }
   function msg(id) { return $('[data-msg="' + id + '"]').textContent; }
   function load(src) { return imgs[src] || (imgs[src] = new Promise(function (ok, no) { var i = new Image(); i.onload = function () { ok(i); }; i.onerror = function () { delete imgs[src]; no(new Error('no image')); }; i.src = src; })); }
   function base() { return st.d.get(st.k); }
@@ -165,6 +169,12 @@
     if (b.f && !st.photo) return say(msg('photo'), true);
     if (!b.f && !a && !l) { say(msg('words'), true); return $('[name="words"]').focus(); }
     busy = true; btn.disabled = true; say(msg('wait'));
+    if (OWN) {
+      var made = { lhhMade: true, base: b.s, words: [a, l].filter(Boolean).join(' · ').replace(/\n/g, ' ') };
+      document.fonts.ready.then(function () { return file('front'); }).then(png).then(function (x) { made.front = x; return ins ? file('inside').then(png) : null; })
+        .then(function (x) { made.inside = x; window.parent.postMessage(made, location.origin); }, function () { say(msg('failed'), true); }).then(function () { busy = false; btn.disabled = false; });
+      return;
+    }
     var id = 'p' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), type = st.k === 'sticker' ? st.sz : st.k, out = {};
     function up(blob, n) { return S.ensureUser().then(function (u) { var path = 'uploads/' + u.uid + '/' + id + '/' + n + '.png'; return S.upload(path, blob, { contentType: 'image/png', customMetadata: { paper: type } }, function () {}).then(function () { return path; }); }); }
     document.fonts.ready.then(function () { return S.ready(); }).then(function () { return file('front'); }).then(png).then(function (x) { return up(x, 1); }).then(function (p) { out.file = p; return ins ? file('inside').then(png).then(function (x) { return up(x, 2); }) : null; })

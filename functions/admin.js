@@ -175,7 +175,7 @@ async function adminShip(data, auth) {
   });
   // an Etsy order: the tracking number goes to Etsy, which marks it shipped and tells the buyer
   let etsySent = null;
-  if (after.source === "etsy" && tracking) {
+  if (after.source === "etsy" && (tracking || (after.pricing && after.pricing.letter))) {
     try { etsySent = (await require("./etsy-orders").shipToEtsy(after, carrier, tracking)).sent; }
     catch (e) {
       etsySent = false;
@@ -730,6 +730,25 @@ async function adminPrintBatch(data, auth) {
   }
 }
 
+/** A personalized paper piece of an Etsy order (31 Dec 2026): the owners made it on make.html, opened inside Hive Admin; its
+    picture (and a card's inside page) went up as uploads/<uid>/<id>/1.png and 2.png. */
+async function adminPaperMade(data, auth) {
+  U.requireAdmin(auth);
+  const { UPLOAD } = require("./pricing"), d = data || {}, i = Number(d.index), file = String(d.file || ""), inside = String(d.inside || "");
+  const good = (p) => UPLOAD.test(p) && /\.png$/i.test(p) && p.split("/")[1] === auth.uid;
+  if (!good(file) || (inside && !good(inside))) fail("invalid-argument", "The picture didn't upload. Please try again.");
+  const { ref, id } = await loadOrder(d.orderId);
+  await mutate(ref, (o) => {
+    const it = Number.isInteger(i) && (o.items || [])[i];
+    if (!it || it.kind !== "paper" || !it.custom || o.source === "site" || !o.source) fail("failed-precondition", "This piece isn't one to make here.");
+    if (["shipped", "delivered", "canceled", "refunded"].includes(o.status)) fail("failed-precondition", "This order is already closed.");
+    const next = { ...it, file, base: U.text(d.base, 80).replace(/[^a-z0-9-]/g, ""), words: U.text(d.words, 400), toMake: false };
+    if (inside) next.inside = inside; else delete next.inside;
+    return { items: o.items.map((x, n) => (n === i ? next : x)), updatedAt: nowIso() };
+  });
+  return { ok: true, id };
+}
+
 async function adminPrintSheet(data, auth) {
   U.requireAdmin(auth);
   const printsheet = require("./printsheet");
@@ -954,6 +973,6 @@ module.exports = {
   refundOrder, _internal: { photoUrl, thumbUrl },
   adminDeleteOrder, adminTestSheet, adminLastTestSheet, deletable, adminPhotoFraming,
   adminPreviewEmail, claimAdmin, adminSetStatus, adminShip, adminCapture, adminMarkDelivered, adminRefund, adminAddNote, adminResendEmail,
-  adminCreatePaymentLink, adminCreatePromo, adminListPromos, adminSaveSettings, adminPhotoUrls, adminModerateReview, adminPrintSheet, adminPrintBatch, adminPrintExtras, adminGiftSwap,
+  adminCreatePaymentLink, adminCreatePromo, adminListPromos, adminSaveSettings, adminPhotoUrls, adminModerateReview, adminPrintSheet, adminPrintBatch, adminPrintExtras, adminGiftSwap, adminPaperMade,
   DEFAULT_SETTINGS, promoView, deliverOrder,
 };
