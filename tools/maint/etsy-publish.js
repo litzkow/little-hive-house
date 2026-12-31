@@ -39,7 +39,8 @@ const AUTH = { uid: "maintenance", token: { admin: true, email: "maintenance" } 
   }
   const st = await E.adminEtsy({ action: "status" }, AUTH);
   const one = process.env.VALUE && process.env.VALUE !== "all" && st.listings.some((l) => l.id === process.env.VALUE) ? process.env.VALUE : "";   // VALUE = a listing key, or "all"
-  const todo = st.listings.filter((l) => (one ? l.id === one : (l.state !== "active" || l.newPhotos)));
+  const paper = new Set(process.env.VALUE === "paper" ? require("../../functions/etsy-paper.json").listings.map((l) => l.id) : []);   // VALUE = "paper": only the cards, bookmarks and stickers still missing
+  const todo = st.listings.filter((l) => (one ? l.id === one : paper.size ? paper.has(l.id) && l.state !== "active" : (l.state !== "active" || l.newPhotos)));
   say(`to do: ${todo.map((l) => l.id).join(", ") || "nothing"}`);
   let failed = 0;
   for (const l of todo) {
