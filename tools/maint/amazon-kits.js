@@ -8,6 +8,19 @@ const say = (s) => console.log(`::warning title=amazon-kits::${String(s).replace
 (async () => {
   // 8 Dec 2026: "publish-hidden" creates them for real with no stock (the Amazon Custom boxes are set up next in
   // Seller Central), "open" sends them again with stock. ids "all" = every kit and every photo/Personalize/business set.
+  // 31 Dec 2026, the paper line (amazon-paper.js): "paper-check|paper-hidden|paper-open:<families|all>"
+  const pm = /^paper-(check|hidden|open):?(.*)$/.exec(String(process.env.VALUE || "").trim());
+  if (pm) {
+    const M = require("../../functions/amazon-paper"), all = require("../../functions/amazon-paper.json").families.map((f) => f.id);
+    let bad = 0;
+    for (const id of !pm[2] || pm[2] === "all" ? all : pm[2].split(",")) {
+      const r = await M.send(id, pm[1]);
+      if (r.issues.some((x) => x.severity === "ERROR")) bad++;
+      say(`${id}: ${r.issues.length ? r.issues.map((x) => `${x.severity} ${x.count}× [${x.fields}] ${x.message}`).join(" | ") : "sem problemas"}`);
+    }
+    say(`${pm[0]}: ${bad} com erro`);
+    return;
+  }
   const [mode, ids] = String(process.env.VALUE || "check").trim().split(":");
   if (!["check", "publish-hidden", "open", "stock", "off"].includes(mode)) throw new Error("check, publish-hidden, open, stock or off");
   const K = require("../../functions/amazon-kits");

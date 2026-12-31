@@ -590,6 +590,18 @@
     }
     window.addEventListener('message', got); document.addEventListener('keydown', esc1);
   };
+  /* a pack from Amazon: the buyer wrote the numbers in Amazon's personalization box, which the app can't read; typed here once, they become the pieces to print */
+  function pickBox(it, idx) {
+    var id = 'pick-' + idx, n = R.num(it.amazon.count);
+    return '<div class="pickbox"><label class="small" for="' + id + '">' + (it.toPick ? '<b>' + T('Open the order in Amazon and copy the ' + n + ' design numbers here:', 'Abra o pedido na Amazon e copie aqui os ' + n + ' números dos desenhos:') + '</b>' : T('Design numbers:', 'Números dos desenhos:')) + '</label>' +
+      '<div class="row wrap" style="gap:8px"><input class="input" id="' + id + '" type="text" autocomplete="off" placeholder="1, 4, 4, 12" value="' + esc(it.numbers || '') + '" style="flex:1 1 150px;min-width:0">' +
+      '<button class="btn ' + (it.toPick ? 'btn-honey' : 'btn-ghost') + ' btn-sm" type="button" data-act="paperPick" data-i="' + idx + '">' + icon('check') + T('Save the numbers', 'Salvar os números') + '</button></div></div>';
+  }
+  ACT.paperPick = function (el) {
+    var o = current, i = R.num(el.getAttribute('data-i')), inp = document.getElementById('pick-' + i); if (!o || !inp) return;
+    if (!inp.value.trim()) { inp.focus(); return h.toast(T('Write the numbers first.', 'Escreva os números primeiro.'), true); }
+    run(el, 'adminPaperMade', { orderId: o.id, index: i, numbers: inp.value }, T('Saved. The sheet is ready to print.', 'Salvo. A folha está pronta para imprimir.')).catch(function () {});
+  };
   /* USPS label bought right here (functions/labels.js, Shippo): price first, then buy; tracking, charge and email follow */
   function labelBox(o) {
     var L = (o.fulfillment || {}).label;
@@ -719,7 +731,7 @@
   }
   function thumb(it) {
     if (it.kind === 'design' && it.id) return '<img class="thumb" src="' + h.ART_URL + esc(it.id) + '.webp" alt="" loading="lazy" width="64" height="64" data-fallback>';
-    if (it.kind === 'paper' && !it.custom) return '<img class="thumb thumb-paper" src="/assets/art/' + esc(String(it.set ? it.set[0] : it.id).replace(/^(?:(?:sticker|card)\/(?=[a-z0-9-]+\/)|)/, function (m) { return m ? '' : '_paper/'; })) + '.webp" alt="" loading="lazy" width="64" height="64" style="object-fit:contain" data-fallback>';
+    if (it.kind === 'paper' && !it.custom && !(it.set && !it.set.length)) return '<img class="thumb thumb-paper" src="/assets/art/' + esc(String(it.set ? it.set[0] : it.id).replace(/^(?:(?:sticker|card)\/(?=[a-z0-9-]+\/)|)/, function (m) { return m ? '' : '_paper/'; })) + '.webp" alt="" loading="lazy" width="64" height="64" style="object-fit:contain" data-fallback>';
     return '<span class="thumb">' + icon(it.kind === 'photos' ? 'image' : it.kind === 'package' ? 'orders' : 'hex') + '</span>';
   }
   function itemsCard(o) {
@@ -732,9 +744,9 @@
       }
       if (it.kind === 'paper') {
         var pt = { bookmark: 'Marca-página', card: 'Cartão', sticker: 'Adesivo', 'sticker-big': 'Adesivo grande', 'sticker-xl': 'Adesivo extra grande' }[it.type] || it.typeName;
-        return '<li>' + thumb(it) + '<div><h3>' + esc(it.title || it.id) + '</h3><p class="d">' + esc(T(it.typeName, pt)) + ' · ' + esc(it.size || '') + (it.set ? ' · ' + T('set of ', 'jogo de ') + it.set.length : '') +
-          (it.words ? ' · “' + esc(it.words) + '”' : '') + '</p>' + (it.set && o.source === 'etsy' ? '<p class="d small">' + it.set.map(function (x) { return esc(String(x).split('/').pop().replace(/-/g, ' ')); }).join(', ') + '</p>' : '') +
-          (it.insideWords ? '<p class="d small">' + T('Inside: ', 'Dentro: ') + '“' + esc(it.insideWords) + '”</p>' : '') + (it.custom && o.source === 'etsy' ? (it.notes ? '<p class="quote small">' + esc(it.notes) + '</p>' : '') +
+        return '<li>' + thumb(it) + '<div><h3>' + esc(it.title || it.id) + '</h3><p class="d">' + esc(T(it.typeName, pt)) + ' · ' + esc(it.size || '') + (it.set && it.set.length ? ' · ' + T('set of ', 'jogo de ') + it.set.length : '') +
+          (it.words ? ' · “' + esc(it.words) + '”' : '') + '</p>' + (it.set && it.set.length && (o.source === 'etsy' || o.source === 'amazon') ? '<p class="d small">' + it.set.map(function (x) { return esc(String(x).split('/').pop().replace(/-/g, ' ')); }).join(', ') + '</p>' : '') +
+          (it.insideWords ? '<p class="d small">' + T('Inside: ', 'Dentro: ') + '“' + esc(it.insideWords) + '”</p>' : '') + (it.amazon && it.amazon.family && !it.custom ? pickBox(it, idx) : '') + (it.custom && (o.source === 'etsy' || o.source === 'amazon') ? (it.notes ? '<p class="quote small">' + esc(it.notes) + '</p>' : '') +
             '<p><button class="btn ' + (it.file ? 'btn-ghost' : 'btn-honey') + ' btn-sm" type="button" data-act="paperMake" data-i="' + idx + '">' + icon(it.file ? 'check' : 'image') + (it.file ? T('Made. Change it', 'Peça pronta. Mudar') : T('Make this piece', 'Fazer esta peça')) + '</button></p>' : '') +
           '</div><div class="p"><b>' + qty + ' × ' + money(it.unit) + '</b><span>' + money(R.itemPrice(it)) + '</span></div></li>';
       }

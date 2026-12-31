@@ -33,6 +33,7 @@ function itemFor(li) {
   const base = l && (l.designs || [])[Number(m[2]) - 1];
   const id = base && (m[3] ? `${base}-${m[3]}` : base);
   const amazon = { asin: String(li.ASIN || ""), sku, itemId: String(li.OrderItemId || "") };
+  if (/^paper-/.test(sku)) { const p = require("./amazon-paper").itemFor(sku, qty, line, amazon); if (p) return p; }   // cards, bookmarks, stickers (31 Dec 2026)
   if (id) {
     const c = require("./catalog.json").designs[id] || {};
     return { kind: "design", id, title: c.title || String(li.Title || "").slice(0, 120), collection: c.collection || l.id, qty, unit, amazon };

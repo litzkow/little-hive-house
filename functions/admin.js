@@ -734,6 +734,18 @@ async function adminPrintBatch(data, auth) {
     picture (and a card's inside page) went up as uploads/<uid>/<id>/1.png and 2.png. */
 async function adminPaperMade(data, auth) {
   U.requireAdmin(auth);
+  if (data && data.numbers !== undefined) {   // an Amazon pack: the numbers the buyer wrote, typed by the owners (amazon-paper.js)
+    const { ref, id } = await loadOrder(data.orderId), n = Number(data.index);
+    await mutate(ref, (o) => {
+      const it = Number.isInteger(n) && (o.items || [])[n];
+      if (!it || it.kind !== "paper" || !(it.amazon && it.amazon.family) || it.custom) fail("failed-precondition", "This pack isn't one to fill in here.");
+      if (["shipped", "delivered", "canceled", "refunded"].includes(o.status)) fail("failed-precondition", "This order is already closed.");
+      const r = require("./amazon-paper").pick(it, U.text(data.numbers, 600));
+      if (r.error) fail("invalid-argument", r.error);
+      return { items: o.items.map((x, k) => (k === n ? { ...x, set: r.set, numbers: U.text(data.numbers, 600), toPick: false } : x)), updatedAt: nowIso() };
+    });
+    return { ok: true, id };
+  }
   const { UPLOAD } = require("./pricing"), d = data || {}, i = Number(d.index), file = String(d.file || ""), inside = String(d.inside || "");
   const good = (p) => UPLOAD.test(p) && /\.png$/i.test(p) && p.split("/")[1] === auth.uid;
   if (!good(file) || (inside && !good(inside))) fail("invalid-argument", "The picture didn't upload. Please try again.");

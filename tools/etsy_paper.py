@@ -494,6 +494,14 @@ def photos(l):
     return [scene(l)] + how + g + r
 
 
+def shoot(jobs, tmp):
+    """fotografa as páginas: [endereço, arquivo, largura, altura]."""
+    (tmp / "jobs.json").write_text(json.dumps(jobs))
+    (tmp / "r.js").write_text("""const {chromium}=require('/opt/npm-tools/node_modules/playwright'),J=require('./jobs.json');(async()=>{const b=await chromium.launch({executablePath:'/usr/bin/google-chrome',args:['--allow-file-access-from-files']});
+await Promise.all([0,1,2,3].map(async()=>{const g=await b.newPage();for(let j;j=J.shift();){await g.setViewportSize({width:j[2],height:j[3]});await g.goto(j[0]);await g.evaluate(async()=>{await document.fonts.ready;await Promise.all([...document.images].map(i=>i.decode()))});await g.screenshot({path:j[1],type:'jpeg',quality:88})}}));await b.close()})().catch(e=>{console.error(e);process.exit(1)})""")
+    subprocess.run(["node", str(tmp / "r.js")], check=True)
+
+
 def main(argv):
     L = build()
     only = {a for a in argv if not a.startswith("--")}
@@ -511,10 +519,7 @@ def main(argv):
             jobs.append([f.as_uri(), str(OUT / l["id"] / f"{n}.jpg"), *((2560, 1920) if n == 1 else (3000, 2250))])
     (ROOT / "functions/etsy-paper.json").write_text(json.dumps({"listings": [{k: v for k, v in l.items() if k not in ("scene", "hero")} for l in L]}, ensure_ascii=False, indent=1) + "\n")
     if jobs:
-        (tmp / "jobs.json").write_text(json.dumps(jobs))
-        (tmp / "r.js").write_text("""const {chromium}=require('/opt/npm-tools/node_modules/playwright'),J=require('./jobs.json');(async()=>{const b=await chromium.launch({executablePath:'/usr/bin/google-chrome',args:['--allow-file-access-from-files']});
-await Promise.all([0,1,2,3].map(async()=>{const g=await b.newPage();for(let j;j=J.shift();){await g.setViewportSize({width:j[2],height:j[3]});await g.goto(j[0]);await g.evaluate(async()=>{await document.fonts.ready;await Promise.all([...document.images].map(i=>i.decode()))});await g.screenshot({path:j[1],type:'jpeg',quality:88})}}));await b.close()})().catch(e=>{console.error(e);process.exit(1)})""")
-        subprocess.run(["node", str(tmp / "r.js")], check=True)
+        shoot(jobs, tmp)
     print(len(L), "anúncios,", len(jobs), "fotos")
 
 
