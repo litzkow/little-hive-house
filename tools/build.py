@@ -2237,35 +2237,31 @@ def page_personalize():
         ("Is it a good gift?", "It is one of our favorites: grandma’s kitchen, a new home, a baby’s birth date, a pet. Ship it straight to them with a gift note."),
         ("How fast will it ship?", "We press and ship in 3 to 5 business days after you approve the proof. Free US shipping on orders over $35."),
     ])
+    own_top, own_rows = paper_pages.own_hub(sys.modules[__name__], pg, tiers[0][1])
     body = f"""{header(pg, "personalize")}
 <main id="main" class="occ" data-occasion="personalize">
   <div class="wrap page-head">
     <ol class="crumbs"><li><a href="index.html">Home</a></li><li aria-current="page">Personalize</li></ol>
-    {paper_pages.make_tabs()}
-    <div class="occ-hero">
-      <div>
-        <p class="eyebrow">Personalize · just for you</p>
-        <h1>Your family on the fridge</h1>
-        <p class="lede">Your family name, your dog, your baby’s birth date, grandma’s kitchen, your last trip. Pick a design, change the words and the colors, add your photo and see it right away.</p>
-        <div class="actions"><a class="btn btn-honey" href="#designs">Make yours now</a><a class="btn btn-ghost" href="#prices">See prices</a></div>
-        <ul class="occ-points"><li>From ${tiers[0][1]} a magnet</li><li>Free proof before we print</li><li>A lovely gift, ready to mail</li></ul>
-      </div>
-      <div class="occ-hero-pic"><img class="occ-hero-img" src="assets/occasions/hero-personalize.webp" alt="Personalized magnets on a fridge: a dog, a family name, a baby, grandma's kitchen" width="1400" height="963" fetchpriority="high"><span class="occ-tag">Magnets · 2 × 2 in</span></div>
-    </div>
+    <p class="eyebrow">Personalize · just for you</p>
+    <h1>Make it yours</h1>
+    <p class="lede">Your name, your words or your photo on a magnet, a bookmark, a sticker or a card. Pick one and see it right away.</p>
+{own_top}
   </div>
+
+{own_rows}
 
 {studio_html(pg, "personalize", PERSONAL, "your home")}
 
   <section class="tight" id="prices">
     <div class="wrap">
-      <div class="section-head"><div><p class="eyebrow">Prices</p><h2>One or a few, your choice</h2></div><p>Every magnet is made just for you. Want only the design? ${DIGITAL_PRICE} for the file, free with any magnet.</p></div>
+      <div class="section-head"><div><p class="eyebrow">Magnet prices</p><h2>One or a few, your choice</h2></div><p>Every magnet is made just for you. Want only the design? ${DIGITAL_PRICE} for the file, free with any magnet.</p></div>
       <ul class="occ-year pz-prices">{prices}<li><strong>Design file only</strong><span>${DIGITAL_PRICE} · sent to your email</span></li></ul>
     </div>
   </section>
 
   <section class="tight">
     <div class="wrap">
-      <div class="section-head"><div><p class="eyebrow">How it works</p><h2>Three easy steps</h2></div></div>
+      <div class="section-head"><div><p class="eyebrow">Your magnet, step by step</p><h2>Three easy steps</h2></div></div>
       <ol class="included occ-steps">
         <li><strong>1. Pick a design</strong><span>Change the words and the colors, add your photo.</span></li>
         <li><strong>2. Approve the proof</strong><span>We email it within one business day. Change anything you want.</span></li>
@@ -2276,14 +2272,14 @@ def page_personalize():
 
   <section class="tight" id="faq">
     <div class="wrap">
-      <div class="section-head"><div><p class="eyebrow">Questions</p><h2>Good to know</h2></div></div>
+      <div class="section-head"><div><p class="eyebrow">Personalized magnets</p><h2>Good to know</h2></div></div>
       <div class="faq">{faq}</div>
       <p class="occ-others">Also: <a href="photo-magnets.html">Photo magnets</a> · <a href="shop.html">Our designs</a> · <a href="business.html">For business</a></p>
     </div>
   </section>
 </main>
 {footer(pg)}"""
-    write("personalize.html", head(pg, "Personalized magnets: your family, pet or baby", "Personalized fridge magnets: your family name, your pet, your baby, grandma's kitchen. Make it yours in our design studio and see it right away.", "personalize.html")
+    write("personalize.html", head(pg, "Personalized magnets, bookmarks, stickers and cards", "Put your name, your words or your photo on a magnet, a bookmark, a sticker or a card. Pick the art and see it right away.", "personalize.html")
           + body + chrome_end(pg, ("qr.js", "designs.js", "designer.js", "designer-more.js", "studio.js")))
 
 

@@ -308,6 +308,44 @@ OWN = {"bookmark": "Personalized bookmark", "sticker": "personalized stickers", 
 MAKE_TABS = [("bookmark", "Bookmarks"), ("sticker", "Stickers"), ("card", "Cards")]
 
 
+OWN_PICKS = {   # personalize.html: examples already with a name, a phrase or a photo (assets/occasions/paper-own-<kind>-<design>.webp); a tap opens that art in make.html
+    "bookmark": ["mpl-sleepy-cats", "photo-birthday-blush", "mpl-peonies", "one-more-chapter", "mpl-dino-reader", "mpl-lavender", "mpl-sunset-sail", "mpl-teacup"],
+    "sticker": ["adl-honeybees", "photo-mom-coral", "adl-school", "adl-wedding", "adl-dinos", "adl-spices", "adl-baby", "adl-bookplate"],
+    "card": ["birthday-daisies", "photo-wedding-eucalyptus", "cozy-cat", "birthday-fox", "thank-you-sage", "photo-baby-stars", "love-burgundy", "new-home-olive"]}
+OWN_ROWS = [("bookmark", "Bookmarks with your words", "A name, a phrase or a photo, laminated and printed on both sides."),
+            ("sticker", "Stickers with your name", "For jars, gifts, school things and packages."),
+            ("card", "Cards with your words or your photo", "You write the front, and the inside too if you like. White envelope included.")]
+
+
+def own_pic(pg, k, d):
+    return f'<img src="{pg.p}assets/occasions/paper-own-{k}-{d}.webp" alt="" width="{DIM[k][0]}" height="{DIM[k][1]}" loading="lazy" decoding="async">'
+
+
+DIM = {"bookmark": (300, 1050), "sticker": (420, 420), "card": (460, 644)}
+
+
+def own_hub(b, pg, magnet_price):
+    """personalize.html opens with the four things they can make theirs (Thiago, 31 Dec 2026), then a row of examples of each."""
+    global B
+    B = b
+    each = lambda p: f'<b class="deal"><span>{money(p)}</span> <span>each</span></b>'
+    pack = CAT["types"]["sticker"]["packs"][0]
+    top = [("magnet", "#designs", f'<img src="{pg.p}assets/occasions/p-family-2.webp" alt="" width="360" height="360" decoding="async"><img src="{pg.p}assets/occasions/p-pets-1.webp" alt="" width="360" height="360" decoding="async">', "Magnets", each(magnet_price))]
+    for k, name in MAKE_TABS:
+        top.append((k, f"make.html?type={k}", "".join(own_pic(pg, k, d).replace(' loading="lazy"', "") for d in OWN_PICKS[k][:2]), name,
+                    f'<b class="deal">{pack[0]} for {money(pack[1])}</b>' if k == "sticker" else each(CAT["types"][k]["price"])))
+    lis = "\n".join(f'      <li><a class="own own-{k}" href="{h}"><span class="own-art" aria-hidden="true">{art}</span><strong>{n}</strong>{pr}</a></li>' for k, h, art, n, pr in top)
+    rows = "\n".join(f"""      <section class="own-row" id="own-{k}"><div class="cat-head"><div><h2>{h}</h2><p>{line}</p></div><a class="cat-all" href="make.html?type={k}">See all</a></div>
+      <ul class="own-strip strip-{k}">{"".join(f'<li><a href="make.html?type={k}&amp;design={d}"><span class="own-piece">{own_pic(pg, k, d)}</span><span class="own-go">Make it yours →</span></a></li>' for d in OWN_PICKS[k])}</ul></section>""" for k, h, line in OWN_ROWS)
+    return (f"""    <ul class="own-grid" aria-label="What to personalize">
+{lis}
+    </ul>""", f"""  <section class="tight" id="own">
+    <div class="wrap">
+{rows}
+    </div>
+  </section>""")
+
+
 def make_tabs(kind=None):
     """Which product to make yours: links on personalize.html (the magnets), buttons on make.html."""
     if kind is None:
