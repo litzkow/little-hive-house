@@ -311,7 +311,7 @@ def page_tiktok():
                 <p class="magnets-hint" id="magnets-hint" hidden>Tap a photo to choose its frame and caption.</p>
               </div>
               <div class="frame-teaser" id="frame-teaser">
-                <p>{shown} frames to choose from, photo by photo: classic mats, hand-painted florals, holidays, birthdays and more.</p>
+                <p>{shown} frames to choose from, photo by photo: classic mats, painterly florals, holidays, birthdays and more.</p>
                 <ul aria-label="A few of the frames">
 {teaser}
                 </ul>
@@ -533,7 +533,7 @@ def page_suggestions():
     <div class="wrap contact-grid">
       <div class="contact-info">
         <ul class="perks">
-          <li><strong>A place you love</strong><span>If your town, beach or favorite city isn’t in our collections yet, we’d love to draw it.</span></li>
+          <li><strong>A place you love</strong><span>If your town, beach or favorite city isn’t in our collections yet, we’d love to make it.</span></li>
           <li><strong>A design or a saying</strong><span>Inside jokes, heritage, a pet breed, a hobby, a holiday.</span></li>
           <li><strong>Something about the site</strong><span>Anything confusing, missing or not working.</span></li>
           <li><strong>We’ll let you know</strong><span>Leave your email and we’ll write when your idea becomes a magnet.</span></li>
@@ -568,7 +568,7 @@ def page_suggestions():
   </section>
 </main>
 """
-    page("suggestions.html", "Share an idea", "Suggest a new magnet design, a place for us to draw, or something about our site. We read every idea.", "ideas", body, ("forms.js",))
+    page("suggestions.html", "Share an idea", "Suggest a new magnet design, a place for us to add, or something about our site. We read every idea.", "ideas", body, ("forms.js",))
 
 
 def page_unsubscribe():
@@ -743,7 +743,7 @@ def page_policies():
         ("custom", "Your photos and custom content", """<p>When you upload photos or send names, logos or artwork, you confirm that you took them or have permission to print them. You keep all rights to your content; you give us permission only to use it to make your order.</p>
 <p>We may decline content that is hateful, explicit, violent, infringes someone else’s rights (like professional photos, logos or characters you don’t own) or is otherwise unlawful. If we decline an order, we refund it in full.</p>"""),
         ("proofs", "Big orders and proofs", """<p>For big-order packages we send a digital proof before printing. Please check names, dates and spelling carefully: we print exactly what you approve. Changes after approval may be charged as a new order.</p>"""),
-        ("art", "Our designs", """<p>All designs in our shop are original artwork by Little Hive House. Buying a magnet lets you enjoy and give it; it doesn’t give you the right to copy, resell or reproduce the design.</p>"""),
+        ("art", "Our designs", """<p>The designs in our shop are created by Little Hive House with the help of AI tools. Buying a magnet lets you enjoy and give it; it doesn’t give you the right to copy, resell or reproduce the design.</p>"""),
         ("shipping", "Shipping, returns and refunds", """<p>Making times, delivery and shipping costs are explained in our <a href="shipping.html">shipping policy</a>. Damaged, defective and wrong items are covered by our <a href="returns.html">returns &amp; refunds policy</a>.</p>"""),
         ("accounts", "Accounts", """<p>Keep your password private and use an email address you check. You’re responsible for orders placed from your account. We may close accounts that are used for fraud or abuse.</p>"""),
         ("care", "Using your magnets", """<p>Our magnets are decorations for fridges and other metal surfaces. Keep them away from small children who might swallow them, and away from pacemakers, credit cards and electronics. Wipe with a dry or slightly damp cloth.</p>"""),

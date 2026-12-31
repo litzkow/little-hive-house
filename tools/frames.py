@@ -507,7 +507,7 @@ def f_lace():
 
 
 def f_floral():
-    f = Frame("floral", "Watercolour peonies", "Elegant", (104, 104, 392, 392), blurb="Hand-painted peonies and garden roses")
+    f = Frame("floral", "Watercolour peonies", "Elegant", (104, 104, 392, 392), blurb="Painterly peonies and garden roses")
     u = f.u
     x, y, w, h = f.win
     f.mat('<rect width="600" height="600" fill="#FBF6EF"/>', A.mottle(9, ["#F6D9DC", "#E8EEDF", "#FFFFFF"], 14, (0.04, 0.1)), A.paper_tex(u("pp"), "#A08A7A", 9, 1.0))
@@ -764,7 +764,7 @@ def f_holly():
 
 
 def f_snow():
-    f = Frame("snowflakes", "Snowflakes", "Seasonal & Holidays", (106, 106, 388, 388), r=14, blurb="Winter blue with hand-drawn snowflakes")
+    f = Frame("snowflakes", "Snowflakes", "Seasonal & Holidays", (106, 106, 388, 388), r=14, blurb="Winter blue with little snowflakes")
     u = f.u
     x, y, w, h = f.win
     g = u("sg")

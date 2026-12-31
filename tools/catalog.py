@@ -27,8 +27,8 @@ COLLECTIONS = [
                  "brooklyn", "annapolis", "badlands"],
     },
     {
-        "slug": "ink-cities", "name": "Ink Cities", "tag": "Detailed pen-and-ink engravings",
-        "blurb": "Richly drawn pen-and-ink scenes of the world's great cities, shaded like old engravings on warm paper.",
+        "slug": "ink-cities", "name": "Ink Cities", "tag": "Detailed pen-and-ink style",
+        "blurb": "Detailed pen-and-ink style scenes of the world's great cities, shaded like old engravings on warm paper.",
         "titles": {"rio": "Rio de Janeiro", "washington-dc": "Washington, DC"},
         "order": ["paris", "amsterdam", "barcelona", "kyoto", "edinburgh", "charleston", "venice", "rio", "savannah",
                  "chicago", "sydney", "istanbul", "new-york", "philadelphia", "havana", "prague", "austin",
@@ -36,8 +36,8 @@ COLLECTIONS = [
                  "boston", "lisbon", "seattle", "nashville", "atlanta"],
     },
     {
-        "slug": "city-sketches", "name": "City Sketches", "tag": "Clean line drawings of favorite cities",
-        "blurb": "Crisp black line drawings of the cities we love, framed like pages from a travel sketchbook. Simple, graphic and easy to mix.",
+        "slug": "city-sketches", "name": "City Sketches", "tag": "Clean line art of favorite cities",
+        "blurb": "Crisp black line art of the cities we love, framed like pages from a travel sketchbook. Simple, graphic and easy to mix.",
         "titles": {"rio": "Rio de Janeiro", "washington-dc": "Washington, DC"},
         "order": ["london", "new-york", "lisbon", "kyoto", "prague", "chicago", "rome", "washington-dc", "new-orleans",
                  "san-francisco", "austin", "savannah", "istanbul", "nashville", "miami", "philadelphia",
@@ -46,7 +46,7 @@ COLLECTIONS = [
     },
     {
         "slug": "kitchen-words", "name": "Kitchen Words", "tag": "Little sayings for the fridge",
-        "blurb": "Pen-and-ink drawings and hand lettering for the room where everyone ends up. Coffee, cake, tacos and a little chaos.",
+        "blurb": "Pen-and-ink style art and playful lettering for the room where everyone ends up. Coffee, cake, tacos and a little chaos.",
         "titles": {"wine-oclock": "Wine O'Clock", "life-happens-coffee-helps": "Life Happens, Coffee Helps",
                   "pizza-love-language": "Pizza Is My Love Language", "but-first-coffee": "But First, Coffee",
                   "good-food-good-mood": "Good Food, Good Mood", "rise-and-shine": "Rise & Shine",
@@ -66,7 +66,7 @@ COLLECTIONS = [
     },
     {
         "slug": "night-sky", "name": "Night Sky", "tag": "Zodiac constellations",
-        "blurb": "Every sign of the zodiac drawn as its real constellation, in gold and starlight on a deep night sky.",
+        "blurb": "Every sign of the zodiac shown as its real constellation, in gold and starlight on a deep night sky.",
         "titles": {"to-the-moon-and-back": "Love You to the Moon and Back", "sun-and-moon": "Sun & Moon",
                   "phases-of-the-moon": "Phases of the Moon", "over-the-moon": "Over the Moon",
                   "shoot-for-the-moon": "Shoot for the Moon", "make-a-wish": "Make a Wish"},
@@ -78,7 +78,7 @@ COLLECTIONS = [
     },
     {
         "slug": "birth-flowers", "name": "Birth Flowers", "tag": "A flower for every month",
-        "blurb": "Delicate line drawings of the flower for each birth month. A sweet birthday gift that fits in a card.",
+        "blurb": "Delicate line art of the flower for each birth month. A sweet birthday gift that fits in a card.",
         "titles": {"may-lily-of-the-valley": "May · Lily of the Valley"},
         "order": ["january-carnation", "february-violet", "march-daffodil", "april-daisy", "may-lily-of-the-valley",
                   "june-rose", "july-larkspur", "august-poppy", "september-aster", "october-cosmos",
@@ -137,64 +137,64 @@ COLLECTIONS = [
     {
         # 12 Dec 2026 (Thiago): ChatGPT's 30 painted Brazilian dishes, shown inside the Brasil page (SECTIONS below)
         "slug": "sabores-do-brasil", "name": "Sabores do Brasil", "tag": "Brazil, one plate at a time",
-        "blurb": "Hand-painted Brazilian favorites, from coxinha and pão de queijo to feijoada, moqueca and brigadeiro, "
+        "blurb": "Brazilian favorites, from coxinha and pão de queijo to feijoada, moqueca and brigadeiro, "
                  "each with its name in Portuguese and a little note in English about what it is.",
         "titles": {}, "order": [],
     },
     # 12 Dec 2026 (Thiago): every Heritage country's dishes, each shown inside its country's page (SECTIONS below)
     {
         "slug": "american-flavors", "name": "American Flavors", "tag": "America, one plate at a time",
-        "blurb": "Hand-painted American favorites, from apple pie and mac and cheese to clam chowder, gumbo and s'mores, each with a little note about what it is.",
+        "blurb": "American favorites, from apple pie and mac and cheese to clam chowder, gumbo and s'mores, each with a little note about what it is.",
         "titles": {}, "order": [],
     },
     {
         "slug": "sabores-de-mexico", "name": "Sabores de México", "tag": "México, one plate at a time",
-        "blurb": "Hand-painted Mexican favorites, from mole poblano, pozole and tamales to churros and pan de muerto, each with its name in Spanish and a little note in English about what it is.",
+        "blurb": "Mexican favorites, from mole poblano, pozole and tamales to churros and pan de muerto, each with its name in Spanish and a little note in English about what it is.",
         "titles": {}, "order": [],
     },
     {
         "slug": "blas-na-heireann", "name": "Blas na hÉireann", "tag": "Ireland, one plate at a time",
-        "blurb": "Hand-painted Irish favorites, from Irish stew, colcannon and boxty to soda bread and barmbrack, each with a little note about what it is.",
+        "blurb": "Irish favorites, from Irish stew, colcannon and boxty to soda bread and barmbrack, each with a little note about what it is.",
         "titles": {}, "order": [],
     },
     {
         "slug": "sapori-d-italia", "name": "Sapori d'Italia", "tag": "Italy, one plate at a time",
-        "blurb": "Hand-painted Italian favorites, from lasagne, carbonara and risotto alla milanese to panna cotta and sfogliatella, each with its name in Italian and a little note in English about what it is.",
+        "blurb": "Italian favorites, from lasagne, carbonara and risotto alla milanese to panna cotta and sfogliatella, each with its name in Italian and a little note in English about what it is.",
         "titles": {}, "order": [],
     },
     {
         "slug": "sabores-de-puerto-rico", "name": "Sabores de Puerto Rico", "tag": "Puerto Rico, one plate at a time",
-        "blurb": "Hand-painted Puerto Rican favorites, from lechón asado and pernil to alcapurrias, pastelón and flan de queso, each with its name in Spanish and a little note in English about what it is.",
+        "blurb": "Puerto Rican favorites, from lechón asado and pernil to alcapurrias, pastelón and flan de queso, each with its name in Spanish and a little note in English about what it is.",
         "titles": {}, "order": [],
     },
     {
         "slug": "lasang-pinoy", "name": "Lasang Pinoy", "tag": "The Philippines, one plate at a time",
-        "blurb": "Hand-painted Filipino favorites, from kare-kare and sisig to bibingka, leche flan and pandesal, each with its Filipino name and a little note in English about what it is.",
+        "blurb": "Filipino favorites, from kare-kare and sisig to bibingka, leche flan and pandesal, each with its Filipino name and a little note in English about what it is.",
         "titles": {}, "order": [],
     },
     {
         "slug": "desi-swaad", "name": "Desi Swaad", "tag": "India, one plate at a time",
-        "blurb": "Hand-painted Indian favorites, from butter chicken and pani puri to dal makhani, gulab jamun and lassi, each with its Indian name and a little note in English about what it is.",
+        "blurb": "Indian favorites, from butter chicken and pani puri to dal makhani, gulab jamun and lassi, each with its Indian name and a little note in English about what it is.",
         "titles": {}, "order": [],
     },
     {
         "slug": "hanguk-ui-mat", "name": "Hanguk-ui Mat", "tag": "Korea, one plate at a time",
-        "blurb": "Hand-painted Korean favorites, from bulgogi, japchae and galbi to mandu and patbingsu, each with its Korean name and a little note in English about what it is.",
+        "blurb": "Korean favorites, from bulgogi, japchae and galbi to mandu and patbingsu, each with its Korean name and a little note in English about what it is.",
         "titles": {}, "order": [],
     },
     {
         "slug": "nihon-no-aji", "name": "Nihon no Aji", "tag": "Japan, one plate at a time",
-        "blurb": "Hand-painted Japanese favorites, from sushi, tempura and tonkatsu to dorayaki and melon pan, each with its Japanese name and a little note in English about what it is.",
+        "blurb": "Japanese favorites, from sushi, tempura and tonkatsu to dorayaki and melon pan, each with its Japanese name and a little note in English about what it is.",
         "titles": {}, "order": [],
     },
     {
         "slug": "gefseis-tis-elladas", "name": "Gefseis tis Elladas", "tag": "Greece, one plate at a time",
-        "blurb": "Hand-painted Greek favorites, from moussaka, gyros and dolmades to galaktoboureko and baklavas, each with its Greek name and a little note in English about what it is.",
+        "blurb": "Greek favorites, from moussaka, gyros and dolmades to galaktoboureko and baklavas, each with its Greek name and a little note in English about what it is.",
         "titles": {}, "order": [],
     },
     {
         "slug": "saveurs-de-france", "name": "Saveurs de France", "tag": "France, one plate at a time",
-        "blurb": "Hand-painted French favorites, from croissant and boeuf bourguignon to crème brûlée and tarte tatin, each with its name in French and a little note in English about what it is.",
+        "blurb": "French favorites, from croissant and boeuf bourguignon to crème brûlée and tarte tatin, each with its name in French and a little note in English about what it is.",
         "titles": {}, "order": [],
     },
     {
@@ -339,49 +339,49 @@ COLLECTIONS = [
     },
     {
         "slug": "mexico", "name": "México", "tag": "Con cariño, from home",
-        "blurb": "Hand-painted love letters to México: pan dulce and café de olla, papel picado and talavera, monarchs and marigolds, and the little phrases that sound like home.",
+        "blurb": "Love letters to México: pan dulce and café de olla, papel picado and talavera, monarchs and marigolds, and the little phrases that sound like home.",
         "titles": {"viva-mexico": "¡Viva México!", "dia-de-muertos": "Día de Muertos", "tacos-al-pastor": "Tacos al Pastor", "que-padre": "¡Qué Padre!", "calavera-de-azucar": "Calavera de Azúcar", "cafe-de-olla": "Café de Olla", "salsa-de-molcajete": "Salsa de Molcajete", "echale-ganas": "¡Échale Ganas!", "dale-dale-dale": "¡Dale, Dale, Dale!", "con-carino": "Con Cariño", "noche-de-tamales": "Noche de Tamales", "elote-con-todo": "Elote con Todo", "colibri": "Colibrí", "la-cocina-de-mi-abuela": "La Cocina de Mi Abuela", "tortillas-hechas-a-mano": "Tortillas Hechas a Mano", "mi-casa-es-su-casa": "Mi Casa Es Su Casa", "la-familia-es-primero": "La Familia Es Primero", "el-aguacate": "El Aguacate", "el-mercado": "El Mercado", "la-chancla": "La Chancla", "mi-familia": "Mi Familia", "pan-dulce": "Pan Dulce", "mariposa-monarca": "Mariposa Monarca"},
         "order": ["viva-mexico", "dia-de-muertos", "talavera", "tacos-al-pastor", "que-padre", "la-chancla", "calavera-de-azucar", "mi-casa-es-su-casa", "pan-dulce", "cafe-de-olla", "salsa-de-molcajete", "jacarandas", "mariposa-monarca", "el-aguacate", "el-mercado", "echale-ganas", "mi-familia", "dale-dale-dale", "guanajuato", "con-carino", "ahorita", "la-familia-es-primero", "noche-de-tamales", "jalisco", "elote-con-todo", "xochimilco", "colibri", "la-cocina-de-mi-abuela", "serenata", "tortillas-hechas-a-mano"],
     },
     {
         "slug": "italia", "name": "Italia", "tag": "Mangia, the fridge is set",
-        "blurb": "Hand-painted love letters to Italy, from Nonna's Sunday sauce and the moka on the stove to lemons over the Amalfi sea and gondolas at dusk.",
+        "blurb": "Love letters to Italy, from Nonna's Sunday sauce and the moka on the stove to lemons over the Amalfi sea and gondolas at dusk.",
         "titles": {"il-sugo-della-domenica": "Il Sugo della Domenica", "la-cucina-della-nonna": "La Cucina della Nonna", "pasta-fatta-in-casa": "Pasta Fatta in Casa", "a-tavola": "A Tavola!", "che-bello": "Che Bello!", "mangia": "Mangia!", "cin-cin": "Cin Cin!", "un-caffe": "Un Caffè", "tiramisu": "Tiramisù", "la-moka": "La Moka", "ti-voglio-bene": "Ti Voglio Bene", "la-dolce-vita": "La Dolce Vita", "piano-piano": "Piano Piano", "erbe-aromatiche": "Erbe Aromatiche", "buon-natale": "Buon Natale", "pizza-margherita": "Pizza Margherita", "al-mercato": "Al Mercato", "la-vendemmia": "La Vendemmia"},
         "order": ["limoncello", "la-moka", "venezia", "ti-voglio-bene", "burano", "il-sugo-della-domenica", "cannoli", "che-bello", "la-dolce-vita", "caprese", "roma", "pizza-margherita", "toscana", "mangia", "piano-piano", "tiramisu", "erbe-aromatiche", "gelato", "buon-natale", "a-tavola", "cin-cin", "la-cucina-della-nonna", "sicilia", "basilico", "pasta-fatta-in-casa", "famiglia", "napoli", "un-caffe", "al-mercato", "la-vendemmia"],
     },
     {
         "slug": "japan", "name": "Japan", "tag": "Itadakimasu, fridge",
-        "blurb": "Hand-painted everyday Japan, from onigiri and steaming ramen to lantern-lit Kyoto alleys, snow monkeys in the onsen and a beckoning lucky cat.",
+        "blurb": "Everyday Japan, from onigiri and steaming ramen to lantern-lit Kyoto alleys, snow monkeys in the onsen and a beckoning lucky cat.",
         "titles": {"fuji-san": "Fuji-san", "maneki-neko": "Maneki-neko", "wabi-sabi": "Wabi-sabi", "wan-wan": "Wan Wan!", "ganbatte": "Ganbatte!", "irasshaimase": "Irasshaimase!"},
         "order": ["kyoto", "miyajima", "konbanwa", "ramen", "maneki-neko", "onsen", "wan-wan", "kazoku", "fuji-san", "tsuru", "itadakimasu", "osechi", "koi", "ganbatte", "sento", "mejiro", "kotatsu", "tadaima", "sakura", "onigiri", "matcha", "daruma", "wabi-sabi", "irasshaimase", "kawaii", "furin", "arigatou", "nami", "mochi", "omiyage"],
     },
     {
         "slug": "great-masters", "name": "Great Masters", "tag": "A tiny museum on your fridge",
-        "blurb": "The world's most beloved paintings, from Van Gogh's starry skies to Hokusai's Great Wave and Klimt's gold, hand-painted in each master's own brushwork.",
+        "blurb": "The world's most beloved paintings, from Van Gogh's starry skies to Hokusai's Great Wave and Klimt's gold, reimagined as little magnets.",
         "titles": {"cafe-terrace-at-night": "Café Terrace at Night", "impression-sunrise": "Impression, Sunrise", "sunday-on-la-grande-jatte": "A Sunday on La Grande Jatte", "wanderer-above-the-sea-of-fog": "Wanderer above the Sea of Fog", "still-life-with-apples": "Still Life with Apples", "hunters-in-the-snow": "Hunters in the Snow", "tiger-in-a-tropical-storm": "Tiger in a Tropical Storm", "walk-on-the-beach": "Walk on the Beach", "view-of-delft": "View of Delft", "wheatfield-with-cypresses": "Wheat Field with Cypresses", "plum-garden": "Plum Garden in Kameido", "tree-of-life": "The Tree of Life", "spring-mucha": "Spring (Mucha)", "the-fighting-temeraire": "The Fighting Temeraire"},
         "order": ["the-starry-night", "cafe-terrace-at-night", "the-great-wave", "almond-blossoms", "the-kiss", "plum-garden", "red-fuji", "water-lilies", "sunflowers", "wheatfield-with-cypresses", "irises", "the-scream", "tree-of-life", "impression-sunrise", "sunday-on-la-grande-jatte", "the-japanese-footbridge", "the-bedroom", "the-little-street", "view-of-delft", "birch-forest", "several-circles", "the-fighting-temeraire", "wanderer-above-the-sea-of-fog", "hunters-in-the-snow", "still-life-with-apples", "poppy-field", "sudden-shower", "tiger-in-a-tropical-storm", "walk-on-the-beach", "spring-mucha"],
     },
     {
         "slug": "storybook-classics", "name": "Storybook Classics", "tag": "For the bookworms",
-        "blurb": "Hand-painted book-plate magnets for bookworms: beloved classics from Alice and Peter Pan to Dracula and Gatsby, each with its own painted scene and a favorite line.",
+        "blurb": "Book-plate magnets for bookworms: beloved classics from Alice and Peter Pan to Dracula and Gatsby, each with its own scene and a favorite line.",
         "titles": {"alice-in-wonderland": "Alice's Adventures in Wonderland", "the-wonderful-wizard-of-oz": "The Wonderful Wizard of Oz", "pride-and-prejudice": "Pride and Prejudice", "anne-of-green-gables": "Anne of Green Gables", "moby-dick": "Moby-Dick", "romeo-and-juliet": "Romeo and Juliet", "the-wind-in-the-willows": "The Wind in the Willows", "winnie-the-pooh": "Winnie-the-Pooh", "around-the-world-in-eighty-days": "Around the World in Eighty Days", "twenty-thousand-leagues-under-the-sea": "Twenty Thousand Leagues Under the Sea", "through-the-looking-glass": "Through the Looking-Glass", "hope-is-the-thing-with-feathers": "\"Hope\" Is the Thing with Feathers"},
         "order": ["the-raven", "peter-pan", "the-secret-garden", "sherlock-holmes", "the-velveteen-rabbit", "dracula", "hamlet", "alice-in-wonderland", "don-quixote", "the-great-gatsby", "the-wind-in-the-willows", "the-odyssey", "jane-eyre", "romeo-and-juliet", "the-wonderful-wizard-of-oz", "around-the-world-in-eighty-days", "treasure-island", "little-women", "twenty-thousand-leagues-under-the-sea", "frankenstein", "moby-dick", "walden", "anne-of-green-gables", "through-the-looking-glass", "pride-and-prejudice", "winnie-the-pooh", "the-jungle-book", "robinson-crusoe", "hope-is-the-thing-with-feathers", "heidi"],
     },
     {
         "slug": "korea", "name": "Korea", "tag": "Jeong on the fridge",
-        "blurb": "Hand-painted love letters to Korea: halmeoni's kitchen, bubbling tteokbokki, Jeju's sea women and the warm feeling of jeong.",
+        "blurb": "Love letters to Korea: halmeoni's kitchen, bubbling tteokbokki, Jeju's sea women and the warm feeling of jeong.",
         "titles": {"eommas-gimbap": "Eomma's Gimbap", "hwaiting": "Hwaiting!", "kimchi-jjigae": "Kimchi Jjigae", "kkachi-horangi": "Kkachi Horangi", "dol-hareubang": "Dol Hareubang", "jal-meokgesseumnida": "Jal Meokgesseumnida", "uri-jip": "Uri Jip", "yut-nori": "Yut Nori"},
         "order": ["saranghae", "bibimbap", "halmeoni", "eommas-gimbap", "jeong", "tteokbokki", "kkachi-horangi", "hanbok", "gyeongbokgung", "chuseok", "haenyeo", "kimchi-jjigae", "hwaiting", "hotteok", "jangdokdae", "mugunghwa", "tteokguk", "uri-jip", "namsan", "bungeoppang", "pojangmacha", "samgyeopsal", "ramyeon", "kimchi", "gyul", "dol-hareubang", "boseong", "jal-meokgesseumnida", "jjimjilbang", "yut-nori"],
     },
     {
         "slug": "ireland", "name": "Ireland", "tag": "A hundred thousand welcomes",
-        "blurb": "Ireland in gouache: the kettle on, brown bread and a sup of tea, céad míle fáilte, the Claddagh and the wild Atlantic coast.",
+        "blurb": "Ireland in a gouache style: the kettle on, brown bread and a sup of tea, céad míle fáilte, the Claddagh and the wild Atlantic coast.",
         "titles": {"brown-bread-and-tea": "Brown Bread & Tea", "cead-mile-failte": "Céad Míle Fáilte", "ceol-agus-craic": "Ceol agus Craic", "claddagh": "The Claddagh", "eire": "Éire", "giants-causeway": "Giant's Causeway", "go-raibh-maith-agat": "Go Raibh Maith Agat", "grand-drying-day": "A Grand Drying Day", "grannys-kitchen": "Granny's Kitchen", "irish-harp": "Cláirseach", "itll-be-grand": "It'll Be Grand", "its-baltic": "It's Baltic!", "la-fheile-padraig": "Lá Fhéile Pádraig", "may-the-road-rise": "May the Road Rise to Meet You", "nollaig-shona": "Nollaig Shona", "puffin": "Puifín", "seamrog": "Seamróg", "slainte": "Sláinte", "spideog": "Spideog", "the-bog-road": "The Bog Road", "the-full-irish": "The Full Irish", "the-kettles-on": "The Kettle's On", "cliffs-of-moher": "Cliffs of Moher", "irish-traffic-jam": "Irish Traffic Jam", "aran-islands": "Aran Islands"},
         "order": ["cead-mile-failte", "slainte", "may-the-road-rise", "the-kettles-on", "claddagh", "mammy", "itll-be-grand", "cliffs-of-moher", "brown-bread-and-tea", "grannys-kitchen", "irish-traffic-jam", "its-baltic", "eire", "galway", "la-fheile-padraig", "spideog", "seamrog", "the-full-irish", "ceol-agus-craic", "irish-harp", "go-raibh-maith-agat", "nollaig-shona", "samhain", "connemara", "giants-causeway", "glendalough", "puffin", "aran-islands", "grand-drying-day", "the-bog-road"],
     },
     {
         "slug": "americana", "name": "Americana", "tag": "Grew up American, painted",
-        "blurb": "Everyday America in gouache: chrome diners and pie on the windowsill, county fairs, Friday-night lights, the drive-in and the porch where y'all come back now.",
+        "blurb": "Everyday America in a gouache style: chrome diners and pie on the windowsill, county fairs, Friday-night lights, the drive-in and the porch where y'all come back now.",
         "titles": {"pie-and-coffee": "Pie & Coffee", "american-as-apple-pie": "American as Apple Pie", "the-mother-road": "The Mother Road", "small-town-big-heart": "Small Town, Big Heart", "home-for-the-holidays": "Home for the Holidays", "low-and-slow": "Low & Slow", "hot-dog": "Hot Dog!", "drive-in-tonight": "Drive-In Tonight", "smores": "S'mores", "yall-come-back-now": "Y'all Come Back Now", "howdy-partner": "Howdy, Partner", "take-me-out-to-the-ball-game": "Take Me Out to the Ball Game", "letters-from-home": "Letters from Home", "land-of-the-free": "Land of the Free", "down-on-the-farm": "Down on the Farm", "pass-the-gravy": "Pass the Gravy", "home-sweet-home": "Home Sweet Home"},
         "order": ["county-fair", "small-town-big-heart", "drive-in-tonight", "land-of-the-free", "down-on-the-farm", "root-beer-float", "pie-and-coffee", "american-as-apple-pie", "home-sweet-home", "school-days", "take-me-out-to-the-ball-game", "the-mother-road", "fourth-of-july", "deep-dish", "short-stack", "home-for-the-holidays", "yall-come-back-now", "smores", "lemonade-stand", "heartland", "bald-eagle", "friday-night-football", "pass-the-gravy", "wicked-good", "sweet-tea", "hot-dog", "letters-from-home", "bless-your-heart", "low-and-slow", "howdy-partner"],
     },
@@ -399,7 +399,7 @@ COLLECTIONS = [
     },
     {
         "slug": "philippines", "name": "Pilipinas", "tag": "Kain na, on the fridge",
-        "blurb": "Hand-painted love letters to the Philippines, from adobo in the palayok and the parol in the window to Lola's tumba-tumba, the tsinelas at the door and the balikbayan box on its way home.",
+        "blurb": "Love letters to the Philippines, from adobo in the palayok and the parol in the window to Lola's tumba-tumba, the tsinelas at the door and the balikbayan box on its way home.",
         "titles": {"kain-na": "Kain Na!", "halo-halo": "Halo-Halo", "ingat": "Ingat!", "hay-naku": "Hay Naku!", "gigil": "Gigil!", "isa-pang-kanta": "Isa Pang Kanta!", "taho": "Tahooo!", "sari-sari-store": "Sari-Sari Store", "mabuhay": "Mabuhay!"},
         "order": ["kain-na", "adobo", "halo-halo", "lola", "balikbayan-box", "maligayang-pasko", "ingat", "sinigang", "lumpia", "pancit", "lechon", "mahal-kita", "salamat-po", "kilig", "hay-naku", "bahala-na", "nanay", "tatay", "tuloy-po-kayo", "magandang-umaga", "taho", "ube", "simbang-gabi", "sari-sari-store", "isa-pang-kanta", "gigil", "banaue", "el-nido", "tarsier", "mabuhay"],
     },
@@ -411,7 +411,7 @@ COLLECTIONS = [
     },
     {
         "slug": "puerto-rico", "name": "Puerto Rico", "tag": "Boricua on the fridge",
-        "blurb": "Hand-painted love letters to la Isla del Encanto, from the coquí's song and mofongo in the pilón to Abuela's rocking chair and kites over El Morro, for boricuas everywhere.",
+        "blurb": "Love letters to la Isla del Encanto, from the coquí's song and mofongo in the pilón to Abuela's rocking chair and kites over El Morro, for boricuas everywhere.",
         "titles": {"coqui": "Coquí", "bendicion": "Bendición, Abuela", "wepa": "¡Wepa!", "flamboyan": "Flamboyán", "arroz-con-gandules": "Arroz con Gandules", "ay-bendito": "¡Ay, Bendito!", "cafe-colao": "Café Colao", "pa-lante": "Pa’lante", "capicu": "¡Capicú!", "bahia-bioluminiscente": "Bahía Bioluminiscente", "dia-de-reyes": "Día de Reyes", "llegamos": "¡Llegamos!", "a-comer": "¡Nene, a Comer!", "pinones": "Piñones"},
         "order": ["coqui", "viejo-san-juan", "bendicion", "wepa", "el-morro", "boricua", "flamboyan", "arroz-con-gandules", "pasteles", "coquito", "ay-bendito", "mofongo", "vejigante", "cafe-colao", "mi-isla", "pa-lante", "parranda", "capicu", "el-yunque", "bahia-bioluminiscente", "dia-de-reyes", "llegamos", "mami", "piraguas", "tostones", "a-comer", "pinones", "chinas", "quesitos", "tembleque"],
     },
@@ -423,13 +423,13 @@ COLLECTIONS = [
     },
     {
         "slug": "france", "name": "France", "tag": "Joie de vivre on the fridge",
-        "blurb": "Everyday French life in hand-painted gouache: the morning baguette, a café crème au comptoir, Mamie's cocotte and l'heure de l'apéro, for every family that signs off with bisous.",
+        "blurb": "Everyday French life in a gouache style: the morning baguette, a café crème au comptoir, Mamie's cocotte and l'heure de l'apéro, for every family that signs off with bisous.",
         "titles": {"cafe-creme": "Café Crème", "cocorico": "Cocorico!", "mont-saint-michel": "Mont-Saint-Michel", "bon-appetit": "Bon Appétit!", "le-marche": "Le Marché", "crepes": "Crêpes", "la-mariniere": "La Marinière", "galette-des-rois": "Galette des Rois", "le-gouter": "Le Goûter", "l-heure-de-l-apero": "L'Heure de l'Apéro", "oh-la-la": "Oh Là Là!", "bonjour": "Bonjour!", "c-est-la-vie": "C'est la Vie", "joie-de-vivre": "Joie de Vivre", "on-tire-ou-on-pointe": "On Tire ou On Pointe?", "petit-a-petit": "Petit à Petit", "val-de-loire": "Val de Loire", "le-14-juillet": "Le 14 Juillet", "porte-bonheur": "Porte-Bonheur", "bonne-fete": "Bonne Fête"},
         "order": ["la-baguette", "cafe-creme", "bisous", "mamie", "l-heure-de-l-apero", "oh-la-la", "bonjour", "le-fromage", "cocorico", "c-est-la-vie", "mont-saint-michel", "petit-a-petit", "la-mariniere", "galette-des-rois", "le-marche", "mon-petit-chou", "ma-petite-maison", "macarons", "on-tire-ou-on-pointe", "le-14-juillet", "la-madeleine", "porte-bonheur", "bonne-fete", "val-de-loire", "crepes", "le-gouter", "les-bouquinistes", "bon-appetit", "joie-de-vivre", "papi"],
     },
     {
-        "slug": "mythology", "name": "Mythology", "tag": "The great myths, hand-painted",
-        "blurb": "The world's great myths, from Medusa's shield and Odin's ravens to the Boat of Ra and Maui's fishhook, painted like the plates of an old illustrated book of legends.",
+        "slug": "mythology", "name": "Mythology", "tag": "The great myths, on your fridge",
+        "blurb": "The world's great myths, from Medusa's shield and Odin's ravens to the Boat of Ra and Maui's fishhook, in the style of the plates of an old illustrated book of legends.",
         "titles": {"athenas-owl": "Athena's Owl", "baba-yagas-hut": "Baba Yaga's Hut", "bifrost": "Bifröst", "huginn-and-muninn": "Huginn & Muninn", "mauis-fishhook": "Maui's Fishhook", "romulus-and-remus": "Romulus & Remus", "the-boat-of-ra": "The Boat of Ra", "the-churning-of-the-ocean": "The Churning of the Ocean", "the-dragons-pearl": "The Dragon's Pearl", "the-weighing-of-the-heart": "The Weighing of the Heart", "thors-goats": "Thor's Goats"},
         "order": ["medusa", "quetzalcoatl", "the-simurgh", "mauis-fishhook", "orpheus", "the-labyrinth", "gilgamesh", "fenrir", "the-phoenix", "baba-yagas-hut", "the-boat-of-ra", "kitsune", "the-golden-fleece", "poseidon", "the-selkie", "bifrost", "athenas-owl", "huginn-and-muninn", "the-dragons-pearl", "prometheus", "sleipnir", "the-sirens", "amaterasu", "bastet", "the-sphinx", "the-weighing-of-the-heart", "the-moon-rabbit", "romulus-and-remus", "thors-goats", "the-churning-of-the-ocean"],
     },
@@ -470,7 +470,7 @@ SEASONAL = {"fall": (820, 1130), "halloween": (901, 1031), "horror": (901, 1031)
 # Parent collections: one page that gathers several collections (shown as sub-collections).
 GROUPS = [
     {"slug": "heritage", "name": "Heritage", "tag": "A little piece of home",
-     "blurb": "Hand-painted magnets from the cultures we carry with us: the foods, words, places and little rituals of home, "
+     "blurb": "Magnets from the cultures we carry with us: the foods, words, places and little rituals of home, "
               "for everyone who misses a country, grew up between two, or simply fell in love with one.",
      "children": ["americana", "mexico", "ireland", "italia", "puerto-rico", "philippines", "india", "korea", "japan", "brasil", "greece", "france"]},
 ]

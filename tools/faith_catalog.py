@@ -7,7 +7,7 @@ Every phrase is drawn three times (English, Portuguese, Spanish): "langs" says w
 FAITH_COLLECTIONS = [{'slug': 'faith-christian',
   'name': 'Christian',
   'tag': 'Bible verses in ten languages',
-  'blurb': 'Beloved Bible verses as hand-painted magnets: stained glass, watercolor wreaths, gold on deep green and sweet, simple lettering. Every '
+  'blurb': 'Beloved Bible verses as magnets: stained glass, watercolor wreaths, gold on deep green and sweet, simple lettering. Every '
            'verse comes in 10 languages.',
   'titles': {'the-lord-is-my-shepherd': 'The Lord is my shepherd',
              'the-lord-is-my-shepherd-pt': 'O Senhor é o meu pastor · Português',
@@ -20070,7 +20070,7 @@ FAITH_COLLECTIONS = [{'slug': 'faith-christian',
                            'ar': 'blessings-ar'}}}]
 
 FAITH_GROUP = {"slug": "faith", "name": "Faith", "tag": "Verses and blessings from many faiths", "unit": "faiths",
-               "blurb": "Bible verses, prayers and blessings from the world's faiths, hand-painted as magnets. Every design comes in "
+               "blurb": "Bible verses, prayers and blessings from the world's faiths, made into magnets. Every design comes in "
                         "10 languages, with the original script alongside where the faith has one: Hebrew, Arabic, "
                         "Sanskrit, Gurmukhi, Chinese.",
                "children": ['faith-christian', 'faith-jewish', 'faith-islamic', 'faith-hindu', 'faith-buddhist', 'faith-spiritist', 'faith-sikh', 'faith-umbanda-candomble', 'faith-bahai', 'faith-taoist']}
