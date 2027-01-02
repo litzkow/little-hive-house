@@ -80,10 +80,12 @@ const STICKER_SIZE = { 2: "sticker", 2.5: "sticker-round", 3: "sticker-big", 3.2
 const SIZE_NAME = { 2: "2 in", 2.5: "2.5 in round", 3: "3 in", 3.2: "3 × 2 in", 4: "4 in" };
 /* The sizes one sticker comes in: the art made round or wide only in its shape; the cute ones (a plain background up to the
    edge) square or round; the rest of the shop, square. Same rule as tools/paper_pages.py sizes_of(). */
-function sizesFor(it) {
-  if (it.shape === "round") return [2.5];
+const ROUND_FROM = Date.parse("2027-01-11T00:00:00-05:00");   // the round ones go on sale by themselves that day (assets/paper.js has the same date)
+function sizesFor(it, now = Date.now()) {
+  const round = now >= ROUND_FROM;
+  if (it.shape === "round") return round ? [2.5] : [];
   if (it.shape === "wide") return [3.2];
-  return it.cute ? [2, 2.5, 3, 4] : [2, 3, 4];
+  return it.cute && round ? [2, 2.5, 3, 4] : [2, 3, 4];
 }
 function mixedPack(types, sizes) {
   const n = sizes.length;
@@ -299,7 +301,7 @@ function priceCart(cart, catalog = loadCatalog(), now = Date.now()) {
         if (set.length !== n || !set.every((x) => { const d = paperItem(x, catalog); return d && d.type === "sticker" && !d.set; })) throw bad("Something in your sticker pack isn't available anymore. Please pick the stickers again.");
         const sizes = raw.sizes === undefined ? set.map(() => 2) : Array.isArray(raw.sizes) ? raw.sizes.map(Number) : [];   // carts from before the sizes: all 2 × 2
         if (sizes.length !== n || !sizes.every((s) => STICKER_SIZE[s])) throw bad("Please choose the size of each sticker again.");
-        if (!set.every((x, i) => sizesFor(paperItem(x, catalog)).includes(sizes[i]))) throw bad("Please choose the size of each sticker again.");
+        if (!set.every((x, i) => sizesFor(paperItem(x, catalog), now).includes(sizes[i]))) throw bad("Please choose the size of each sticker again.");
         const mix = new Set(sizes).size > 1;
         it = { type: mix ? "sticker" : STICKER_SIZE[sizes[0]], price: mixedPack(paper.types, sizes), set, title: `Your own pack, ${n} stickers`, ...(mix ? { sizes, size: sizesText(sizes) } : {}) };
       } else if (!own) it = paperItem(id, catalog);
@@ -410,4 +412,4 @@ function allocate(lines, totals) {
 }
 
 module.exports = {
-  paperItem, packOf, mixedPack, STICKER_SIZE, sizesFor, photoPrice, priceCart, computeTotals, allocate, rulesOf, loadCatalog, cents, dollars, MAX_LINES, cleanDesign, cleanPhoto, UPLOAD, saleNow, freeOf, letterFits };
+  paperItem, packOf, mixedPack, STICKER_SIZE, ROUND_FROM, sizesFor, photoPrice, priceCart, computeTotals, allocate, rulesOf, loadCatalog, cents, dollars, MAX_LINES, cleanDesign, cleanPhoto, UPLOAD, saleNow, freeOf, letterFits };

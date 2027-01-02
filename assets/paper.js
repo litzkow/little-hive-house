@@ -2,6 +2,9 @@
    language of the pieces, a bigger look, and Add to cart. Prices and sets: functions/catalog.json "paper". */
 (function () {
   var L = window.LHH, main = document.querySelector('[data-paper]'), kind = main && main.getAttribute('data-paper'), LG = /^(pt|es|fr|fil|vi|zh|ko|ru|ar)$/;
+  /* the round stickers go on sale by themselves on 11 Jan 2027, midnight in Georgia (functions/pricing.js has the same date) */
+  var ROUND_FROM = 1799643600000, ROUND = Date.now() >= ROUND_FROM;
+  if (ROUND) { document.querySelectorAll('[data-round]').forEach(function (x) { x.hidden = false; }); document.querySelectorAll('[data-no-round]').forEach(function (x) { x.hidden = true; }); }
   function art(id) { var m = /^(?:sticker|card)\/([a-z0-9-]+\/[a-z0-9-]+)$/.exec(id); return encodeURI('assets/art/' + (m ? m[1] : '_paper/' + id) + '.webp'); }
   /* a folded card: the front, the two pages inside, the back */
   L.cardSides = function (id) { var s = id.slice(5), b = s.replace(/-(pt|es|fr|fil|vi|zh|ko|ru|ar)$/, ''); return [id, 'card-left/' + b, 'card-in/' + s, 'card-back/' + b]; };
@@ -122,7 +125,7 @@
     var size = 6, got = [], sizes = [], next = 3, open = -1, SZ = [2, 2.5, 3, 3.2, 4], TYPE = { 2: 'sticker', 2.5: 'sticker-round', 3: 'sticker-big', 3.2: 'sticker-wide', 4: 'sticker-xl' }, NAME = { 2: 'Sticker', 2.5: 'Round sticker', 3: 'Large sticker', 3.2: 'Rectangle sticker', 4: 'Extra large sticker' };
     var FULL = { 2: '2 × 2 in', 2.5: '2.5 in round', 3: '3 × 3 in', 3.2: '3 × 2 in', 4: '4 × 4 in' }, MIX = { 2: '2 in', 2.5: '2.5 in round', 3: '3 in', 3.2: '3 × 2 in', 4: '4 in' }, last = 3;
     /* the sizes one sticker comes in: same as functions/pricing.js sizesFor() */
-    function may(id) { return /^sticker\/round-/.test(id) ? [2.5] : /^sticker\/wide-/.test(id) ? [3.2] : /^sticker\/cute-/.test(id) ? [2, 3, 4, 2.5] : [2, 3, 4]; }
+    function may(id) { return /^sticker\/round-/.test(id) ? (ROUND ? [2.5] : []) : /^sticker\/wide-/.test(id) ? [3.2] : /^sticker\/cute-/.test(id) && ROUND ? [2, 3, 4, 2.5] : [2, 3, 4]; }
     function shapeOf(z) { return z === 2.5 ? 'round' : z === 3.2 ? 'wide' : 'square'; }
     try {
       var o = JSON.parse(localStorage.getItem(KEY));
@@ -175,7 +178,7 @@
       }
       show();
     });
-    var ask = new URLSearchParams(location.search).get('shape'); next = ask === 'round' ? 2.5 : ask === 'wide' ? 3.2 : SZ.indexOf(next) % 2 ? 3 : next; last = shapeOf(next) === 'square' ? next : 3;
+    var ask = new URLSearchParams(location.search).get('shape'); next = ask === 'round' && ROUND ? 2.5 : ask === 'wide' ? 3.2 : SZ.indexOf(next) % 2 ? 3 : next; last = shapeOf(next) === 'square' ? next : 3;
     show(); if (next !== last) form(shapeOf(next));
   })();
   more.addEventListener('click', function () { shown += STEP; apply(); });
