@@ -8,7 +8,8 @@ import linguas as G, lugares as U, arte as A, dentro as N, cartas as K
 R=pathlib.Path('/home/claude/little-hive-house')
 TIPOS={'bookmark':{'name':'Bookmark','size':'2 × 7 in','price':4.5,'bundle':{'size':3,'price':11},'deals':[[3,11],[6,20],[12,36],[24,66]]},'sticker':{'name':'Sticker','size':'2 × 2 in','price':9,'packs':[[6,9],[12,15],[20,20]]},
  'sticker-big':{'name':'Large sticker','size':'3 × 3 in','price':13.5,'packs':[[6,13.5],[12,21],[20,30]]},
- 'sticker-xl':{'name':'Extra large sticker','size':'4 × 4 in','price':21,'packs':[[6,21],[12,36],[20,50]]},'card':{'name':'Card','size':'5 × 7 in','price':4.99,'bundle':{'size':3,'price':12},'deals':[[3,12],[5,20],[10,36],[20,64],[50,140]]}}
+ 'sticker-xl':{'name':'Extra large sticker','size':'4 × 4 in','price':21,'packs':[[6,21],[12,36],[20,50]]},'sticker-round':{'name':'Round sticker','size':'2.5 in round','price':13.5,'packs':[[6,13.5],[12,21],[20,30]],'readyOnly':True},
+ 'sticker-wide':{'name':'Rectangle sticker','size':'3 × 2 in','price':13.5,'packs':[[6,13.5],[12,21],[20,30]],'readyOnly':True},'card':{'name':'Card','size':'5 × 7 in','price':4.99,'bundle':{'size':3,'price':12},'deals':[[3,12],[5,20],[10,36],[20,64],[50,140]]}}
 EN={'one-more-chapter':'Just one more chapter','dream-a-little':'Dream a little longer','good-night-stories':'Good night stories','one-page-at-a-time':'One page at a time','stay-up-late':'Stay up, read late','bloom':'Bloom at your own pace','grow-slowly':'Grow slowly and strong','wild-and-free':'Wild and free, always','this-too-shall-pass':'This too shall pass','for-you-mom':'To the best mom','thank-you-teacher':'Thank you for helping me grow','grandma-garden':'Grandma’s garden of stories','lost-in-a-book':'Lost in a good book','into-the-woods':'Into the quiet woods','find-the-quiet':'Find your own quiet','the-mountains':'Hello from the trees','winter-reading':'Winter reading days','be-still':'Be still and know','love-never-fails':'Love never fails','the-lord-is-my-shepherd':'The Lord is my shepherd','faith-hope-love':'Faith, hope and love','be-strong':'Be strong and of good courage','tudo-posso':'I can do all things','page-by-page':'Slowly, page by page','breathe':'Breathe and read','one-day':'One day at a time'}
 for _k in G.CAO: EN[_k+'-dog']=EN[_k]
 SLUG={'tudo-posso':'i-can-do-all-things','the-mountains':'hello-from-the-trees'}
@@ -48,7 +49,8 @@ def catalogo():
     for k in K.ordem:   # cartões dobrados: capa card/, dentro card-left/ e card-in/, contracapa card-back/
         for l in ['en']+G.LG: it['card/'+k+('' if l=='en' else '-'+l)]={'type':'card','title':K.titulo(k,l),'theme':K.tema(k),'lang':l,'base':k}
     for k,ts in sorted(FO.T.items(),key=lambda x:x[0][-2:]):   # desenhinhos sem palavras (ChatGPT, gpt/ad): sem versão por língua
-        it['sticker/'+k]={'type':'sticker','title':ts[0],'theme':'cute','lang':'*','base':k}
+        it['sticker/'+k]={'type':'sticker','title':ts[0],'theme':'cute','lang':'*','base':k,'cute':1}
+    import formatos; it.update(formatos.itens())   # redondos e retangulares
     for k,(_,t,_) in ST.H.S.items():
         for l in ['en']+G.LG: it['sticker/'+k+('' if l=='en' else '-'+l)]={'type':'sticker','title':t.split('|')[ST.LG.index(l)],'theme':'faith','lang':l,'base':k}
     return {'types':TIPOS,'items':it,'off':FORA_ADESIVO}

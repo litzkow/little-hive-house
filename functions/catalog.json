@@ -83784,6 +83784,46 @@
      ]
     ]
    },
+   "sticker-round": {
+    "name": "Round sticker",
+    "size": "2.5 in round",
+    "price": 13.5,
+    "packs": [
+     [
+      6,
+      13.5
+     ],
+     [
+      12,
+      21
+     ],
+     [
+      20,
+      30
+     ]
+    ],
+    "readyOnly": true
+   },
+   "sticker-wide": {
+    "name": "Rectangle sticker",
+    "size": "3 × 2 in",
+    "price": 13.5,
+    "packs": [
+     [
+      6,
+      13.5
+     ],
+     [
+      12,
+      21
+     ],
+     [
+      20,
+      30
+     ]
+    ],
+    "readyOnly": true
+   },
    "card": {
     "name": "Card",
     "size": "5 × 7 in",
@@ -109759,842 +109799,1010 @@
    "sticker/cute-love-01": {
     "type": "sticker",
     "title": "Lovebirds",
-    "lang": "*"
+    "lang": "*",
+    "cute": 1
    },
    "sticker/cute-dino-01": {
     "type": "sticker",
     "title": "T-Rex with coffee",
-    "lang": "*"
+    "lang": "*",
+    "cute": 1
    },
    "sticker/cute-cat-01": {
     "type": "sticker",
     "title": "Cat in a box",
-    "lang": "*"
+    "lang": "*",
+    "cute": 1
    },
    "sticker/cute-dog-01": {
     "type": "sticker",
     "title": "Golden retriever",
-    "lang": "*"
+    "lang": "*",
+    "cute": 1
    },
    "sticker/cute-book-01": {
     "type": "sticker",
     "title": "Cat on a book pile",
-    "lang": "*"
+    "lang": "*",
+    "cute": 1
    },
    "sticker/cute-cafe-01": {
     "type": "sticker",
     "title": "Happy cappuccino",
-    "lang": "*"
+    "lang": "*",
+    "cute": 1
    },
    "sticker/cute-forest-01": {
     "type": "sticker",
     "title": "Happy fox",
-    "lang": "*"
+    "lang": "*",
+    "cute": 1
    },
    "sticker/cute-sea-01": {
     "type": "sticker",
     "title": "Happy octopus",
-    "lang": "*"
+    "lang": "*",
+    "cute": 1
    },
    "sticker/cute-space-01": {
     "type": "sticker",
     "title": "Astronaut cat",
-    "lang": "*"
+    "lang": "*",
+    "cute": 1
    },
    "sticker/cute-farm-01": {
     "type": "sticker",
     "title": "Little cow",
-    "lang": "*"
+    "lang": "*",
+    "cute": 1
    },
    "sticker/cute-plant-01": {
     "type": "sticker",
     "title": "Blooming cactus",
-    "lang": "*"
+    "lang": "*",
+    "cute": 1
    },
    "sticker/cute-frog-01": {
     "type": "sticker",
     "title": "Happy frog",
-    "lang": "*"
+    "lang": "*",
+    "cute": 1
    },
    "sticker/cute-magic-01": {
     "type": "sticker",
     "title": "Wizard bunny",
-    "lang": "*"
+    "lang": "*",
+    "cute": 1
    },
    "sticker/cute-faith-01": {
     "type": "sticker",
     "title": "Sleeping angel",
-    "lang": "*"
+    "lang": "*",
+    "cute": 1
    },
    "sticker/cute-love-02": {
     "type": "sticker",
     "title": "Love letter",
-    "lang": "*"
+    "lang": "*",
+    "cute": 1
    },
    "sticker/cute-dino-02": {
     "type": "sticker",
     "title": "Reading stegosaurus",
-    "lang": "*"
+    "lang": "*",
+    "cute": 1
    },
    "sticker/cute-cat-02": {
     "type": "sticker",
     "title": "Reading cat",
-    "lang": "*"
+    "lang": "*",
+    "cute": 1
    },
    "sticker/cute-dog-02": {
     "type": "sticker",
     "title": "Beagle",
-    "lang": "*"
+    "lang": "*",
+    "cute": 1
    },
    "sticker/cute-book-02": {
     "type": "sticker",
     "title": "Book with wings",
-    "lang": "*"
+    "lang": "*",
+    "cute": 1
    },
    "sticker/cute-cafe-02": {
     "type": "sticker",
     "title": "Happy croissant",
-    "lang": "*"
+    "lang": "*",
+    "cute": 1
    },
    "sticker/cute-forest-02": {
     "type": "sticker",
     "title": "Little bear",
-    "lang": "*"
+    "lang": "*",
+    "cute": 1
    },
    "sticker/cute-sea-02": {
     "type": "sticker",
     "title": "Happy whale",
-    "lang": "*"
+    "lang": "*",
+    "cute": 1
    },
    "sticker/cute-space-02": {
     "type": "sticker",
     "title": "Happy planet",
-    "lang": "*"
+    "lang": "*",
+    "cute": 1
    },
    "sticker/cute-farm-02": {
     "type": "sticker",
     "title": "Happy pig",
-    "lang": "*"
+    "lang": "*",
+    "cute": 1
    },
    "sticker/cute-plant-02": {
     "type": "sticker",
     "title": "Monstera",
-    "lang": "*"
+    "lang": "*",
+    "cute": 1
    },
    "sticker/cute-frog-02": {
     "type": "sticker",
     "title": "Frog with an umbrella",
-    "lang": "*"
+    "lang": "*",
+    "cute": 1
    },
    "sticker/cute-magic-02": {
     "type": "sticker",
     "title": "Magic wand",
-    "lang": "*"
+    "lang": "*",
+    "cute": 1
    },
    "sticker/cute-faith-02": {
     "type": "sticker",
     "title": "Noah’s ark",
-    "lang": "*"
+    "lang": "*",
+    "cute": 1
    },
    "sticker/cute-love-03": {
     "type": "sticker",
     "title": "Bear hug",
-    "lang": "*"
+    "lang": "*",
+    "cute": 1
    },
    "sticker/cute-dino-03": {
     "type": "sticker",
     "title": "Long neck with a scarf",
-    "lang": "*"
+    "lang": "*",
+    "cute": 1
    },
    "sticker/cute-cat-03": {
     "type": "sticker",
     "title": "Cat in a teacup",
-    "lang": "*"
+    "lang": "*",
+    "cute": 1
    },
    "sticker/cute-dog-03": {
     "type": "sticker",
     "title": "Dachshund",
-    "lang": "*"
+    "lang": "*",
+    "cute": 1
    },
    "sticker/cute-book-03": {
     "type": "sticker",
     "title": "Reading owl",
-    "lang": "*"
+    "lang": "*",
+    "cute": 1
    },
    "sticker/cute-cafe-03": {
     "type": "sticker",
     "title": "Happy donut",
-    "lang": "*"
+    "lang": "*",
+    "cute": 1
    },
    "sticker/cute-forest-03": {
     "type": "sticker",
     "title": "Hedgehog with a leaf",
-    "lang": "*"
+    "lang": "*",
+    "cute": 1
    },
    "sticker/cute-sea-03": {
     "type": "sticker",
     "title": "Sea turtle",
-    "lang": "*"
+    "lang": "*",
+    "cute": 1
    },
    "sticker/cute-space-03": {
     "type": "sticker",
     "title": "Little rocket",
-    "lang": "*"
+    "lang": "*",
+    "cute": 1
    },
    "sticker/cute-farm-03": {
     "type": "sticker",
     "title": "Speckled hen",
-    "lang": "*"
+    "lang": "*",
+    "cute": 1
    },
    "sticker/cute-plant-03": {
     "type": "sticker",
     "title": "Succulent",
-    "lang": "*"
+    "lang": "*",
+    "cute": 1
    },
    "sticker/cute-frog-03": {
     "type": "sticker",
     "title": "Frog in rain boots",
-    "lang": "*"
+    "lang": "*",
+    "cute": 1
    },
    "sticker/cute-magic-03": {
     "type": "sticker",
     "title": "Magic cauldron",
-    "lang": "*"
+    "lang": "*",
+    "cute": 1
    },
    "sticker/cute-faith-03": {
     "type": "sticker",
     "title": "Dove of peace",
-    "lang": "*"
+    "lang": "*",
+    "cute": 1
    },
    "sticker/cute-love-04": {
     "type": "sticker",
     "title": "Otters holding hands",
-    "lang": "*"
+    "lang": "*",
+    "cute": 1
    },
    "sticker/cute-dino-04": {
     "type": "sticker",
     "title": "Triceratops with a flower",
-    "lang": "*"
+    "lang": "*",
+    "cute": 1
    },
    "sticker/cute-cat-04": {
     "type": "sticker",
     "title": "Potted cat",
-    "lang": "*"
+    "lang": "*",
+    "cute": 1
    },
    "sticker/cute-dog-04": {
     "type": "sticker",
     "title": "White poodle",
-    "lang": "*"
+    "lang": "*",
+    "cute": 1
    },
    "sticker/cute-book-04": {
     "type": "sticker",
     "title": "Tea and a book",
-    "lang": "*"
+    "lang": "*",
+    "cute": 1
    },
    "sticker/cute-cafe-04": {
     "type": "sticker",
     "title": "Happy avocado",
-    "lang": "*"
+    "lang": "*",
+    "cute": 1
    },
    "sticker/cute-forest-04": {
     "type": "sticker",
     "title": "Bunny with berries",
-    "lang": "*"
+    "lang": "*",
+    "cute": 1
    },
    "sticker/cute-sea-04": {
     "type": "sticker",
     "title": "Jellyfish",
-    "lang": "*"
+    "lang": "*",
+    "cute": 1
    },
    "sticker/cute-space-04": {
     "type": "sticker",
     "title": "Sleepy moon",
-    "lang": "*"
+    "lang": "*",
+    "cute": 1
    },
    "sticker/cute-farm-04": {
     "type": "sticker",
     "title": "Fluffy sheep",
-    "lang": "*"
+    "lang": "*",
+    "cute": 1
    },
    "sticker/cute-plant-04": {
     "type": "sticker",
     "title": "Bonsai in bloom",
-    "lang": "*"
+    "lang": "*",
+    "cute": 1
    },
    "sticker/cute-frog-04": {
     "type": "sticker",
     "title": "Flute frog",
-    "lang": "*"
+    "lang": "*",
+    "cute": 1
    },
    "sticker/cute-magic-04": {
     "type": "sticker",
     "title": "Little dragon",
-    "lang": "*"
+    "lang": "*",
+    "cute": 1
    },
    "sticker/cute-faith-04": {
     "type": "sticker",
     "title": "Lamb with lilies",
-    "lang": "*"
+    "lang": "*",
+    "cute": 1
    },
    "sticker/cute-love-05": {
     "type": "sticker",
     "title": "Two strawberries",
-    "lang": "*"
+    "lang": "*",
+    "cute": 1
    },
    "sticker/cute-dino-05": {
     "type": "sticker",
     "title": "Roller skating raptor",
-    "lang": "*"
+    "lang": "*",
+    "cute": 1
    },
    "sticker/cute-cat-05": {
     "type": "sticker",
     "title": "Bread basket cat",
-    "lang": "*"
+    "lang": "*",
+    "cute": 1
    },
    "sticker/cute-dog-05": {
     "type": "sticker",
     "title": "French bulldog",
-    "lang": "*"
+    "lang": "*",
+    "cute": 1
    },
    "sticker/cute-book-05": {
     "type": "sticker",
     "title": "Bedtime book",
-    "lang": "*"
+    "lang": "*",
+    "cute": 1
    },
    "sticker/cute-cafe-05": {
     "type": "sticker",
     "title": "Happy strawberry",
-    "lang": "*"
+    "lang": "*",
+    "cute": 1
    },
    "sticker/cute-forest-05": {
     "type": "sticker",
     "title": "Little fawn",
-    "lang": "*"
+    "lang": "*",
+    "cute": 1
    },
    "sticker/cute-sea-05": {
     "type": "sticker",
     "title": "Seahorse",
-    "lang": "*"
+    "lang": "*",
+    "cute": 1
    },
    "sticker/cute-space-05": {
     "type": "sticker",
     "title": "Shooting star",
-    "lang": "*"
+    "lang": "*",
+    "cute": 1
    },
    "sticker/cute-farm-05": {
     "type": "sticker",
     "title": "Little horse",
-    "lang": "*"
+    "lang": "*",
+    "cute": 1
    },
    "sticker/cute-plant-05": {
     "type": "sticker",
     "title": "Potted lavender",
-    "lang": "*"
+    "lang": "*",
+    "cute": 1
    },
    "sticker/cute-frog-05": {
     "type": "sticker",
     "title": "Frog with a flower crown",
-    "lang": "*"
+    "lang": "*",
+    "cute": 1
    },
    "sticker/cute-magic-05": {
     "type": "sticker",
     "title": "Unicorn",
-    "lang": "*"
+    "lang": "*",
+    "cute": 1
    },
    "sticker/cute-faith-05": {
     "type": "sticker",
     "title": "Candlelight",
-    "lang": "*"
+    "lang": "*",
+    "cute": 1
    },
    "sticker/cute-love-06": {
     "type": "sticker",
     "title": "Cats in love",
-    "lang": "*"
+    "lang": "*",
+    "cute": 1
    },
    "sticker/cute-dino-06": {
     "type": "sticker",
     "title": "Backpack ankylosaurus",
-    "lang": "*"
+    "lang": "*",
+    "cute": 1
    },
    "sticker/cute-cat-06": {
     "type": "sticker",
     "title": "Yarn cat",
-    "lang": "*"
+    "lang": "*",
+    "cute": 1
    },
    "sticker/cute-dog-06": {
     "type": "sticker",
     "title": "German shepherd",
-    "lang": "*"
+    "lang": "*",
+    "cute": 1
    },
    "sticker/cute-book-06": {
     "type": "sticker",
     "title": "Reading mouse",
-    "lang": "*"
+    "lang": "*",
+    "cute": 1
    },
    "sticker/cute-cafe-06": {
     "type": "sticker",
     "title": "Happy cookie",
-    "lang": "*"
+    "lang": "*",
+    "cute": 1
    },
    "sticker/cute-forest-06": {
     "type": "sticker",
     "title": "Little raccoon",
-    "lang": "*"
+    "lang": "*",
+    "cute": 1
    },
    "sticker/cute-sea-06": {
     "type": "sticker",
     "title": "Otter with a shell",
-    "lang": "*"
+    "lang": "*",
+    "cute": 1
    },
    "sticker/cute-space-06": {
     "type": "sticker",
     "title": "Frog in a flying saucer",
-    "lang": "*"
+    "lang": "*",
+    "cute": 1
    },
    "sticker/cute-farm-06": {
     "type": "sticker",
     "title": "White duck",
-    "lang": "*"
+    "lang": "*",
+    "cute": 1
    },
    "sticker/cute-plant-06": {
     "type": "sticker",
     "title": "Potted sunflower",
-    "lang": "*"
+    "lang": "*",
+    "cute": 1
    },
    "sticker/cute-frog-06": {
     "type": "sticker",
     "title": "Little tadpoles",
-    "lang": "*"
+    "lang": "*",
+    "cute": 1
    },
    "sticker/cute-magic-06": {
     "type": "sticker",
     "title": "Spell book",
-    "lang": "*"
+    "lang": "*",
+    "cute": 1
    },
    "sticker/cute-faith-06": {
     "type": "sticker",
     "title": "Little church",
-    "lang": "*"
+    "lang": "*",
+    "cute": 1
    },
    "sticker/cute-love-07": {
     "type": "sticker",
     "title": "Heart full of chocolates",
-    "lang": "*"
+    "lang": "*",
+    "cute": 1
    },
    "sticker/cute-dino-07": {
     "type": "sticker",
     "title": "Sleepy dino",
-    "lang": "*"
+    "lang": "*",
+    "cute": 1
    },
    "sticker/cute-cat-07": {
     "type": "sticker",
     "title": "Donut cat",
-    "lang": "*"
+    "lang": "*",
+    "cute": 1
    },
    "sticker/cute-dog-07": {
     "type": "sticker",
     "title": "Corgi",
-    "lang": "*"
+    "lang": "*",
+    "cute": 1
    },
    "sticker/cute-book-07": {
     "type": "sticker",
     "title": "Book with a bow",
-    "lang": "*"
+    "lang": "*",
+    "cute": 1
    },
    "sticker/cute-cafe-07": {
     "type": "sticker",
     "title": "Happy cheese bread",
-    "lang": "*"
+    "lang": "*",
+    "cute": 1
    },
    "sticker/cute-forest-07": {
     "type": "sticker",
     "title": "Happy mushroom",
-    "lang": "*"
+    "lang": "*",
+    "cute": 1
    },
    "sticker/cute-sea-07": {
     "type": "sticker",
     "title": "Happy crab",
-    "lang": "*"
+    "lang": "*",
+    "cute": 1
    },
    "sticker/cute-space-07": {
     "type": "sticker",
     "title": "Little robot",
-    "lang": "*"
+    "lang": "*",
+    "cute": 1
    },
    "sticker/cute-farm-07": {
     "type": "sticker",
     "title": "Baby goat",
-    "lang": "*"
+    "lang": "*",
+    "cute": 1
    },
    "sticker/cute-plant-07": {
     "type": "sticker",
     "title": "Hanging pothos",
-    "lang": "*"
+    "lang": "*",
+    "cute": 1
    },
    "sticker/cute-frog-07": {
     "type": "sticker",
     "title": "Reading frog",
-    "lang": "*"
+    "lang": "*",
+    "cute": 1
    },
    "sticker/cute-magic-07": {
     "type": "sticker",
     "title": "Mermaid",
-    "lang": "*"
+    "lang": "*",
+    "cute": 1
    },
    "sticker/cute-faith-07": {
     "type": "sticker",
     "title": "Cross with a flower",
-    "lang": "*"
+    "lang": "*",
+    "cute": 1
    },
    "sticker/cute-love-08": {
     "type": "sticker",
     "title": "Happy tulips",
-    "lang": "*"
+    "lang": "*",
+    "cute": 1
    },
    "sticker/cute-dino-08": {
     "type": "sticker",
     "title": "Ukulele dino",
-    "lang": "*"
+    "lang": "*",
+    "cute": 1
    },
    "sticker/cute-cat-08": {
     "type": "sticker",
     "title": "Music cat",
-    "lang": "*"
+    "lang": "*",
+    "cute": 1
    },
    "sticker/cute-dog-08": {
     "type": "sticker",
     "title": "Dalmatian",
-    "lang": "*"
+    "lang": "*",
+    "cute": 1
    },
    "sticker/cute-book-08": {
     "type": "sticker",
     "title": "Reading fox",
-    "lang": "*"
+    "lang": "*",
+    "cute": 1
    },
    "sticker/cute-cafe-08": {
     "type": "sticker",
     "title": "Happy cupcake",
-    "lang": "*"
+    "lang": "*",
+    "cute": 1
    },
    "sticker/cute-forest-08": {
     "type": "sticker",
     "title": "Squirrel with an acorn",
-    "lang": "*"
+    "lang": "*",
+    "cute": 1
    },
    "sticker/cute-sea-08": {
     "type": "sticker",
     "title": "Starfish",
-    "lang": "*"
+    "lang": "*",
+    "cute": 1
    },
    "sticker/cute-space-08": {
     "type": "sticker",
     "title": "Happy Earth",
-    "lang": "*"
+    "lang": "*",
+    "cute": 1
    },
    "sticker/cute-farm-08": {
     "type": "sticker",
     "title": "Little chick",
-    "lang": "*"
+    "lang": "*",
+    "cute": 1
    },
    "sticker/cute-plant-08": {
     "type": "sticker",
     "title": "Peace lily",
-    "lang": "*"
+    "lang": "*",
+    "cute": 1
    },
    "sticker/cute-frog-08": {
     "type": "sticker",
     "title": "Frog in a teacup",
-    "lang": "*"
+    "lang": "*",
+    "cute": 1
    },
    "sticker/cute-magic-08": {
     "type": "sticker",
     "title": "Crystal tower",
-    "lang": "*"
+    "lang": "*",
+    "cute": 1
    },
    "sticker/cute-faith-08": {
     "type": "sticker",
     "title": "Praying hands",
-    "lang": "*"
+    "lang": "*",
+    "cute": 1
    },
    "sticker/cute-love-09": {
     "type": "sticker",
     "title": "Mushrooms in love",
-    "lang": "*"
+    "lang": "*",
+    "cute": 1
    },
    "sticker/cute-dino-09": {
     "type": "sticker",
     "title": "Photographer T-Rex",
-    "lang": "*"
+    "lang": "*",
+    "cute": 1
    },
    "sticker/cute-cat-09": {
     "type": "sticker",
     "title": "Chef cat",
-    "lang": "*"
+    "lang": "*",
+    "cute": 1
    },
    "sticker/cute-dog-09": {
     "type": "sticker",
     "title": "Husky",
-    "lang": "*"
+    "lang": "*",
+    "cute": 1
    },
    "sticker/cute-book-09": {
     "type": "sticker",
     "title": "Reading lamp",
-    "lang": "*"
+    "lang": "*",
+    "cute": 1
    },
    "sticker/cute-cafe-09": {
     "type": "sticker",
     "title": "Happy macaron",
-    "lang": "*"
+    "lang": "*",
+    "cute": 1
    },
    "sticker/cute-forest-09": {
     "type": "sticker",
     "title": "Little owl",
-    "lang": "*"
+    "lang": "*",
+    "cute": 1
    },
    "sticker/cute-sea-09": {
     "type": "sticker",
     "title": "Clownfish",
-    "lang": "*"
+    "lang": "*",
+    "cute": 1
    },
    "sticker/cute-space-09": {
     "type": "sticker",
     "title": "Astronaut dog",
-    "lang": "*"
+    "lang": "*",
+    "cute": 1
    },
    "sticker/cute-farm-09": {
     "type": "sticker",
     "title": "Little donkey",
-    "lang": "*"
+    "lang": "*",
+    "cute": 1
    },
    "sticker/cute-plant-09": {
     "type": "sticker",
     "title": "Begonia",
-    "lang": "*"
+    "lang": "*",
+    "cute": 1
    },
    "sticker/cute-frog-09": {
     "type": "sticker",
     "title": "Frog with a water lily",
-    "lang": "*"
+    "lang": "*",
+    "cute": 1
    },
    "sticker/cute-magic-09": {
     "type": "sticker",
     "title": "Potion bottle",
-    "lang": "*"
+    "lang": "*",
+    "cute": 1
    },
    "sticker/cute-faith-09": {
     "type": "sticker",
     "title": "Heart with a star",
-    "lang": "*"
+    "lang": "*",
+    "cute": 1
    },
    "sticker/cute-love-10": {
     "type": "sticker",
     "title": "Tea for two",
-    "lang": "*"
+    "lang": "*",
+    "cute": 1
    },
    "sticker/cute-dino-10": {
     "type": "sticker",
     "title": "Ramen dino",
-    "lang": "*"
+    "lang": "*",
+    "cute": 1
    },
    "sticker/cute-cat-10": {
     "type": "sticker",
     "title": "Cat with a flower",
-    "lang": "*"
+    "lang": "*",
+    "cute": 1
    },
    "sticker/cute-dog-10": {
     "type": "sticker",
     "title": "Cavalier spaniel",
-    "lang": "*"
+    "lang": "*",
+    "cute": 1
    },
    "sticker/cute-book-10": {
     "type": "sticker",
     "title": "Bookish ghost",
-    "lang": "*"
+    "lang": "*",
+    "cute": 1
    },
    "sticker/cute-cafe-10": {
     "type": "sticker",
     "title": "Happy pretzel",
-    "lang": "*"
+    "lang": "*",
+    "cute": 1
    },
    "sticker/cute-forest-10": {
     "type": "sticker",
     "title": "Little badger",
-    "lang": "*"
+    "lang": "*",
+    "cute": 1
    },
    "sticker/cute-sea-10": {
     "type": "sticker",
     "title": "Baby seal",
-    "lang": "*"
+    "lang": "*",
+    "cute": 1
    },
    "sticker/cute-space-10": {
     "type": "sticker",
     "title": "Happy meteor",
-    "lang": "*"
+    "lang": "*",
+    "cute": 1
    },
    "sticker/cute-farm-10": {
     "type": "sticker",
     "title": "Red tractor",
-    "lang": "*"
+    "lang": "*",
+    "cute": 1
    },
    "sticker/cute-plant-10": {
     "type": "sticker",
     "title": "Fern",
-    "lang": "*"
+    "lang": "*",
+    "cute": 1
    },
    "sticker/cute-frog-10": {
     "type": "sticker",
     "title": "Backpack frog",
-    "lang": "*"
+    "lang": "*",
+    "cute": 1
    },
    "sticker/cute-magic-10": {
     "type": "sticker",
     "title": "Phoenix",
-    "lang": "*"
+    "lang": "*",
+    "cute": 1
    },
    "sticker/cute-faith-10": {
     "type": "sticker",
     "title": "Rainbow of hope",
-    "lang": "*"
+    "lang": "*",
+    "cute": 1
    },
    "sticker/cute-love-11": {
     "type": "sticker",
     "title": "Bunny with a heart",
-    "lang": "*"
+    "lang": "*",
+    "cute": 1
    },
    "sticker/cute-dino-11": {
     "type": "sticker",
     "title": "Rainy day triceratops",
-    "lang": "*"
+    "lang": "*",
+    "cute": 1
    },
    "sticker/cute-cat-11": {
     "type": "sticker",
     "title": "Cat hugging a fish",
-    "lang": "*"
+    "lang": "*",
+    "cute": 1
    },
    "sticker/cute-dog-11": {
     "type": "sticker",
     "title": "Chihuahua",
-    "lang": "*"
+    "lang": "*",
+    "cute": 1
    },
    "sticker/cute-book-11": {
     "type": "sticker",
     "title": "Bookworm turtle",
-    "lang": "*"
+    "lang": "*",
+    "cute": 1
    },
    "sticker/cute-cafe-11": {
     "type": "sticker",
     "title": "Hot cocoa friends",
-    "lang": "*"
+    "lang": "*",
+    "cute": 1
    },
    "sticker/cute-forest-11": {
     "type": "sticker",
     "title": "Little wolf",
-    "lang": "*"
+    "lang": "*",
+    "cute": 1
    },
    "sticker/cute-sea-11": {
     "type": "sticker",
     "title": "Manta ray",
-    "lang": "*"
+    "lang": "*",
+    "cute": 1
    },
    "sticker/cute-space-11": {
     "type": "sticker",
     "title": "Flying saucer",
-    "lang": "*"
+    "lang": "*",
+    "cute": 1
    },
    "sticker/cute-farm-11": {
     "type": "sticker",
     "title": "Bunny with a carrot",
-    "lang": "*"
+    "lang": "*",
+    "cute": 1
    },
    "sticker/cute-plant-11": {
     "type": "sticker",
     "title": "Pilea",
-    "lang": "*"
+    "lang": "*",
+    "cute": 1
    },
    "sticker/cute-frog-11": {
     "type": "sticker",
     "title": "Frog on the moon",
-    "lang": "*"
+    "lang": "*",
+    "cute": 1
    },
    "sticker/cute-magic-11": {
     "type": "sticker",
     "title": "Forest fairy",
-    "lang": "*"
+    "lang": "*",
+    "cute": 1
    },
    "sticker/cute-faith-11": {
     "type": "sticker",
     "title": "Olive branch",
-    "lang": "*"
+    "lang": "*",
+    "cute": 1
    },
    "sticker/cute-love-12": {
     "type": "sticker",
     "title": "A pair of cherries",
-    "lang": "*"
+    "lang": "*",
+    "cute": 1
    },
    "sticker/cute-dino-12": {
     "type": "sticker",
     "title": "Star-blowing dino",
-    "lang": "*"
+    "lang": "*",
+    "cute": 1
    },
    "sticker/cute-cat-12": {
     "type": "sticker",
     "title": "Goodnight cat",
-    "lang": "*"
+    "lang": "*",
+    "cute": 1
    },
    "sticker/cute-dog-12": {
     "type": "sticker",
     "title": "Schnauzer",
-    "lang": "*"
+    "lang": "*",
+    "cute": 1
    },
    "sticker/cute-book-12": {
     "type": "sticker",
     "title": "Glasses and lavender",
-    "lang": "*"
+    "lang": "*",
+    "cute": 1
    },
    "sticker/cute-cafe-12": {
     "type": "sticker",
     "title": "Happy moka pot",
-    "lang": "*"
+    "lang": "*",
+    "cute": 1
    },
    "sticker/cute-forest-12": {
     "type": "sticker",
     "title": "Kingfisher",
-    "lang": "*"
+    "lang": "*",
+    "cute": 1
    },
    "sticker/cute-sea-12": {
     "type": "sticker",
     "title": "Happy dolphin",
-    "lang": "*"
+    "lang": "*",
+    "cute": 1
    },
    "sticker/cute-space-12": {
     "type": "sticker",
     "title": "Happy telescope",
-    "lang": "*"
+    "lang": "*",
+    "cute": 1
    },
    "sticker/cute-farm-12": {
     "type": "sticker",
     "title": "Red barn",
-    "lang": "*"
+    "lang": "*",
+    "cute": 1
    },
    "sticker/cute-plant-12": {
     "type": "sticker",
     "title": "Potted mint",
-    "lang": "*"
+    "lang": "*",
+    "cute": 1
    },
    "sticker/cute-frog-12": {
     "type": "sticker",
     "title": "Frog on a bike",
-    "lang": "*"
+    "lang": "*",
+    "cute": 1
    },
    "sticker/cute-magic-12": {
     "type": "sticker",
     "title": "Wizard cat",
-    "lang": "*"
+    "lang": "*",
+    "cute": 1
    },
    "sticker/cute-faith-12": {
     "type": "sticker",
     "title": "Holy book",
-    "lang": "*"
+    "lang": "*",
+    "cute": 1
    },
    "sticker/saint-agnes": {
     "type": "sticker",
@@ -111545,6 +111753,822 @@
     "type": "sticker",
     "title": "قلب يسوع الأقدس",
     "lang": "ar"
+   },
+   "sticker/round-mountain-lake": {
+    "type": "sticker",
+    "title": "Mountain lake",
+    "lang": "*",
+    "shape": "round"
+   },
+   "sticker/round-red-roses": {
+    "type": "sticker",
+    "title": "Red roses",
+    "lang": "*",
+    "shape": "round"
+   },
+   "sticker/round-desert-sunset": {
+    "type": "sticker",
+    "title": "Desert sunset",
+    "lang": "*",
+    "shape": "round"
+   },
+   "sticker/round-one-more-chapter": {
+    "type": "sticker",
+    "title": "Just one more chapter",
+    "lang": "*",
+    "shape": "round"
+   },
+   "sticker/round-two-birds": {
+    "type": "sticker",
+    "title": "Two birds in bloom",
+    "lang": "*",
+    "shape": "round"
+   },
+   "sticker/round-road-trip": {
+    "type": "sticker",
+    "title": "Motorhome road trip",
+    "lang": "*",
+    "shape": "round"
+   },
+   "sticker/round-flower-heart": {
+    "type": "sticker",
+    "title": "Flower heart",
+    "lang": "*",
+    "shape": "round"
+   },
+   "sticker/round-first-coffee": {
+    "type": "sticker",
+    "title": "But first, coffee",
+    "lang": "*",
+    "shape": "round"
+   },
+   "sticker/round-great-wave": {
+    "type": "sticker",
+    "title": "Wave at sunset",
+    "lang": "*",
+    "shape": "round"
+   },
+   "sticker/round-peonies": {
+    "type": "sticker",
+    "title": "Peonies",
+    "lang": "*",
+    "shape": "round"
+   },
+   "sticker/round-starry-camp": {
+    "type": "sticker",
+    "title": "Camping under the stars",
+    "lang": "*",
+    "shape": "round"
+   },
+   "sticker/round-dog-person": {
+    "type": "sticker",
+    "title": "Certified dog person",
+    "lang": "*",
+    "shape": "round"
+   },
+   "sticker/round-flower-bike": {
+    "type": "sticker",
+    "title": "Bicycle with flowers",
+    "lang": "*",
+    "shape": "round"
+   },
+   "sticker/round-autumn-fox": {
+    "type": "sticker",
+    "title": "Autumn fox",
+    "lang": "*",
+    "shape": "round"
+   },
+   "sticker/round-lighthouse": {
+    "type": "sticker",
+    "title": "Lighthouse by the sea",
+    "lang": "*",
+    "shape": "round"
+   },
+   "sticker/round-plant-parent": {
+    "type": "sticker",
+    "title": "Proud plant parent",
+    "lang": "*",
+    "shape": "round"
+   },
+   "sticker/round-books-and-candle": {
+    "type": "sticker",
+    "title": "Books and candlelight",
+    "lang": "*",
+    "shape": "round"
+   },
+   "sticker/round-sunflowers": {
+    "type": "sticker",
+    "title": "Sunflowers",
+    "lang": "*",
+    "shape": "round"
+   },
+   "sticker/round-redwoods": {
+    "type": "sticker",
+    "title": "Misty redwoods",
+    "lang": "*",
+    "shape": "round"
+   },
+   "sticker/round-good-night": {
+    "type": "sticker",
+    "title": "Good night world",
+    "lang": "*",
+    "shape": "round"
+   },
+   "sticker/round-sea-turtle": {
+    "type": "sticker",
+    "title": "Sea turtle",
+    "lang": "*",
+    "shape": "round"
+   },
+   "sticker/round-snowy-cabin": {
+    "type": "sticker",
+    "title": "Snowy cabin",
+    "lang": "*",
+    "shape": "round"
+   },
+   "sticker/round-morning-coffee": {
+    "type": "sticker",
+    "title": "Morning coffee",
+    "lang": "*",
+    "shape": "round"
+   },
+   "sticker/round-if-i-fit": {
+    "type": "sticker",
+    "title": "If I fit, I sit",
+    "lang": "*",
+    "shape": "round"
+   },
+   "sticker/round-palm-beach": {
+    "type": "sticker",
+    "title": "Palm tree beach",
+    "lang": "*",
+    "shape": "round"
+   },
+   "sticker/round-vintage-roses": {
+    "type": "sticker",
+    "title": "Vintage roses",
+    "lang": "*",
+    "shape": "round"
+   },
+   "sticker/round-river-bear": {
+    "type": "sticker",
+    "title": "Bear by the river",
+    "lang": "*",
+    "shape": "round"
+   },
+   "sticker/round-fueled-by-coffee": {
+    "type": "sticker",
+    "title": "Fueled by coffee",
+    "lang": "*",
+    "shape": "round"
+   },
+   "sticker/round-waterfall": {
+    "type": "sticker",
+    "title": "Forest waterfall",
+    "lang": "*",
+    "shape": "round"
+   },
+   "sticker/round-crescent-moon": {
+    "type": "sticker",
+    "title": "Crescent moon",
+    "lang": "*",
+    "shape": "round"
+   },
+   "sticker/round-lavender-field": {
+    "type": "sticker",
+    "title": "Lavender field",
+    "lang": "*",
+    "shape": "round"
+   },
+   "sticker/round-rainy-days": {
+    "type": "sticker",
+    "title": "Rainy days welcome",
+    "lang": "*",
+    "shape": "round"
+   },
+   "sticker/round-cat-and-rain": {
+    "type": "sticker",
+    "title": "Cat on a rainy day",
+    "lang": "*",
+    "shape": "round"
+   },
+   "sticker/round-hot-air-balloons": {
+    "type": "sticker",
+    "title": "Hot air balloons",
+    "lang": "*",
+    "shape": "round"
+   },
+   "sticker/round-guitar-corner": {
+    "type": "sticker",
+    "title": "Guitar corner",
+    "lang": "*",
+    "shape": "round"
+   },
+   "sticker/round-own-magic": {
+    "type": "sticker",
+    "title": "Make your own magic",
+    "lang": "*",
+    "shape": "round"
+   },
+   "sticker/round-wildflowers": {
+    "type": "sticker",
+    "title": "Wildflowers",
+    "lang": "*",
+    "shape": "round"
+   },
+   "sticker/round-snow-wolf": {
+    "type": "sticker",
+    "title": "Wolf in the snow",
+    "lang": "*",
+    "shape": "round"
+   },
+   "sticker/round-lemons": {
+    "type": "sticker",
+    "title": "Lemons",
+    "lang": "*",
+    "shape": "round"
+   },
+   "sticker/round-currently-reading": {
+    "type": "sticker",
+    "title": "Currently reading",
+    "lang": "*",
+    "shape": "round"
+   },
+   "sticker/round-sailboat": {
+    "type": "sticker",
+    "title": "Sailboat at sunset",
+    "lang": "*",
+    "shape": "round"
+   },
+   "sticker/round-yarn-basket": {
+    "type": "sticker",
+    "title": "Yarn basket",
+    "lang": "*",
+    "shape": "round"
+   },
+   "sticker/round-northern-lights": {
+    "type": "sticker",
+    "title": "Northern lights",
+    "lang": "*",
+    "shape": "round"
+   },
+   "sticker/round-hibernation": {
+    "type": "sticker",
+    "title": "Hibernation mode: on",
+    "lang": "*",
+    "shape": "round"
+   },
+   "sticker/round-mossy-mushrooms": {
+    "type": "sticker",
+    "title": "Mushrooms in the moss",
+    "lang": "*",
+    "shape": "round"
+   },
+   "sticker/round-sunset-horse": {
+    "type": "sticker",
+    "title": "Horse at sunset",
+    "lang": "*",
+    "shape": "round"
+   },
+   "sticker/round-surfboard": {
+    "type": "sticker",
+    "title": "Surfboard on the sand",
+    "lang": "*",
+    "shape": "round"
+   },
+   "sticker/round-more-space": {
+    "type": "sticker",
+    "title": "I need more space",
+    "lang": "*",
+    "shape": "round"
+   },
+   "sticker/round-butterflies": {
+    "type": "sticker",
+    "title": "Butterflies and flowers",
+    "lang": "*",
+    "shape": "round"
+   },
+   "sticker/round-gone-fishing": {
+    "type": "sticker",
+    "title": "Fishing at dawn",
+    "lang": "*",
+    "shape": "round"
+   },
+   "sticker/round-spring-tulips": {
+    "type": "sticker",
+    "title": "Spring tulips",
+    "lang": "*",
+    "shape": "round"
+   },
+   "sticker/round-take-it-slow": {
+    "type": "sticker",
+    "title": "Take it slow",
+    "lang": "*",
+    "shape": "round"
+   },
+   "sticker/round-owl-moon": {
+    "type": "sticker",
+    "title": "Owl and full moon",
+    "lang": "*",
+    "shape": "round"
+   },
+   "sticker/round-hiking-boot": {
+    "type": "sticker",
+    "title": "Hiking boot with flowers",
+    "lang": "*",
+    "shape": "round"
+   },
+   "sticker/round-hummingbird": {
+    "type": "sticker",
+    "title": "Hummingbird",
+    "lang": "*",
+    "shape": "round"
+   },
+   "sticker/round-out-of-office": {
+    "type": "sticker",
+    "title": "Out of office",
+    "lang": "*",
+    "shape": "round"
+   },
+   "sticker/round-old-camera": {
+    "type": "sticker",
+    "title": "Old camera",
+    "lang": "*",
+    "shape": "round"
+   },
+   "sticker/round-bees-and-blooms": {
+    "type": "sticker",
+    "title": "Bees and wildflowers",
+    "lang": "*",
+    "shape": "round"
+   },
+   "sticker/round-solar-system": {
+    "type": "sticker",
+    "title": "Sun and planets",
+    "lang": "*",
+    "shape": "round"
+   },
+   "sticker/round-free-hugs": {
+    "type": "sticker",
+    "title": "Free hugs",
+    "lang": "*",
+    "shape": "round"
+   },
+   "sticker/round-paint-and-flowers": {
+    "type": "sticker",
+    "title": "Paints and flowers",
+    "lang": "*",
+    "shape": "round"
+   },
+   "sticker/round-humpback": {
+    "type": "sticker",
+    "title": "Humpback whale",
+    "lang": "*",
+    "shape": "round"
+   },
+   "sticker/round-garden-pots": {
+    "type": "sticker",
+    "title": "Garden tools and pots",
+    "lang": "*",
+    "shape": "round"
+   },
+   "sticker/round-long-dog": {
+    "type": "sticker",
+    "title": "Long dog, short legs",
+    "lang": "*",
+    "shape": "round"
+   },
+   "sticker/round-misty-deer": {
+    "type": "sticker",
+    "title": "Deer in the mist",
+    "lang": "*",
+    "shape": "round"
+   },
+   "sticker/round-bread-dough": {
+    "type": "sticker",
+    "title": "Bread dough",
+    "lang": "*",
+    "shape": "round"
+   },
+   "sticker/round-octopus": {
+    "type": "sticker",
+    "title": "Octopus",
+    "lang": "*",
+    "shape": "round"
+   },
+   "sticker/round-eucalyptus": {
+    "type": "sticker",
+    "title": "Eucalyptus and white flowers",
+    "lang": "*",
+    "shape": "round"
+   },
+   "sticker/round-morning-clover": {
+    "type": "sticker",
+    "title": "Lucky clovers",
+    "lang": "*",
+    "shape": "round"
+   },
+   "sticker/round-easter-nest": {
+    "type": "sticker",
+    "title": "Painted eggs in a nest",
+    "lang": "*",
+    "shape": "round"
+   },
+   "sticker/round-pumpkins": {
+    "type": "sticker",
+    "title": "Autumn pumpkins",
+    "lang": "*",
+    "shape": "round"
+   },
+   "sticker/round-pine-and-berries": {
+    "type": "sticker",
+    "title": "Pine and berries",
+    "lang": "*",
+    "shape": "round"
+   },
+   "sticker/round-spring-tree": {
+    "type": "sticker",
+    "title": "Spring tree",
+    "lang": "*",
+    "shape": "round"
+   },
+   "sticker/round-summer-tree": {
+    "type": "sticker",
+    "title": "Summer tree",
+    "lang": "*",
+    "shape": "round"
+   },
+   "sticker/round-autumn-tree": {
+    "type": "sticker",
+    "title": "Autumn tree",
+    "lang": "*",
+    "shape": "round"
+   },
+   "sticker/round-winter-tree": {
+    "type": "sticker",
+    "title": "Winter tree",
+    "lang": "*",
+    "shape": "round"
+   },
+   "sticker/wide-grand-canyon": {
+    "type": "sticker",
+    "title": "Grand Canyon",
+    "lang": "*",
+    "shape": "wide"
+   },
+   "sticker/wide-golden-gate": {
+    "type": "sticker",
+    "title": "Golden Gate in the fog",
+    "lang": "*",
+    "shape": "wide"
+   },
+   "sticker/wide-library-of": {
+    "type": "sticker",
+    "title": "From the library of",
+    "lang": "*",
+    "shape": "wide"
+   },
+   "sticker/wide-this-book": {
+    "type": "sticker",
+    "title": "This book belongs to",
+    "lang": "*",
+    "shape": "wide"
+   },
+   "sticker/wide-yosemite": {
+    "type": "sticker",
+    "title": "Yosemite",
+    "lang": "*",
+    "shape": "wide"
+   },
+   "sticker/wide-homemade-jam": {
+    "type": "sticker",
+    "title": "Homemade jam",
+    "lang": "*",
+    "shape": "wide"
+   },
+   "sticker/wide-savannah": {
+    "type": "sticker",
+    "title": "Savannah",
+    "lang": "*",
+    "shape": "wide"
+   },
+   "sticker/wide-made-with-love": {
+    "type": "sticker",
+    "title": "Homemade with love",
+    "lang": "*",
+    "shape": "wide"
+   },
+   "sticker/wide-just-married": {
+    "type": "sticker",
+    "title": "Just married",
+    "lang": "*",
+    "shape": "wide"
+   },
+   "sticker/wide-smoky-mountains": {
+    "type": "sticker",
+    "title": "Smoky Mountains",
+    "lang": "*",
+    "shape": "wide"
+   },
+   "sticker/wide-adventure-awaits": {
+    "type": "sticker",
+    "title": "Adventure awaits",
+    "lang": "*",
+    "shape": "wide"
+   },
+   "sticker/wide-do-not-disturb": {
+    "type": "sticker",
+    "title": "Do not disturb, dinosaur sleeping",
+    "lang": "*",
+    "shape": "wide"
+   },
+   "sticker/wide-florida-keys": {
+    "type": "sticker",
+    "title": "Florida Keys",
+    "lang": "*",
+    "shape": "wide"
+   },
+   "sticker/wide-tea-time": {
+    "type": "sticker",
+    "title": "Time for tea",
+    "lang": "*",
+    "shape": "wide"
+   },
+   "sticker/wide-mount-rainier": {
+    "type": "sticker",
+    "title": "Mount Rainier",
+    "lang": "*",
+    "shape": "wide"
+   },
+   "sticker/wide-from-the-garden": {
+    "type": "sticker",
+    "title": "From the garden of",
+    "lang": "*",
+    "shape": "wide"
+   },
+   "sticker/wide-little-gift": {
+    "type": "sticker",
+    "title": "A little gift for you",
+    "lang": "*",
+    "shape": "wide"
+   },
+   "sticker/wide-monument-valley": {
+    "type": "sticker",
+    "title": "Monument Valley",
+    "lang": "*",
+    "shape": "wide"
+   },
+   "sticker/wide-handmade-soap": {
+    "type": "sticker",
+    "title": "Handmade soap",
+    "lang": "*",
+    "shape": "wide"
+   },
+   "sticker/wide-happy-birthday": {
+    "type": "sticker",
+    "title": "Happy birthday",
+    "lang": "*",
+    "shape": "wide"
+   },
+   "sticker/wide-maine-coast": {
+    "type": "sticker",
+    "title": "Coast of Maine",
+    "lang": "*",
+    "shape": "wide"
+   },
+   "sticker/wide-lets-celebrate": {
+    "type": "sticker",
+    "title": "Let’s celebrate",
+    "lang": "*",
+    "shape": "wide"
+   },
+   "sticker/wide-french-quarter": {
+    "type": "sticker",
+    "title": "French Quarter, New Orleans",
+    "lang": "*",
+    "shape": "wide"
+   },
+   "sticker/wide-thank-you": {
+    "type": "sticker",
+    "title": "Thank you so much",
+    "lang": "*",
+    "shape": "wide"
+   },
+   "sticker/wide-garden-herbs": {
+    "type": "sticker",
+    "title": "Garden herbs",
+    "lang": "*",
+    "shape": "wide"
+   },
+   "sticker/wide-vermont-fall": {
+    "type": "sticker",
+    "title": "Vermont in the fall",
+    "lang": "*",
+    "shape": "wide"
+   },
+   "sticker/wide-sweet-as-honey": {
+    "type": "sticker",
+    "title": "Sweet as honey",
+    "lang": "*",
+    "shape": "wide"
+   },
+   "sticker/wide-kitchen-boss": {
+    "type": "sticker",
+    "title": "Kitchen boss",
+    "lang": "*",
+    "shape": "wide"
+   },
+   "sticker/wide-hawaii-coast": {
+    "type": "sticker",
+    "title": "Hawaii, green coast",
+    "lang": "*",
+    "shape": "wide"
+   },
+   "sticker/wide-fresh-bread": {
+    "type": "sticker",
+    "title": "Fresh baked bread",
+    "lang": "*",
+    "shape": "wide"
+   },
+   "sticker/wide-yellowstone": {
+    "type": "sticker",
+    "title": "Yellowstone",
+    "lang": "*",
+    "shape": "wide"
+   },
+   "sticker/wide-whale-hello": {
+    "type": "sticker",
+    "title": "Whale, hello",
+    "lang": "*",
+    "shape": "wide"
+   },
+   "sticker/wide-school-things": {
+    "type": "sticker",
+    "title": "This belongs to",
+    "lang": "*",
+    "shape": "wide"
+   },
+   "sticker/wide-zion": {
+    "type": "sticker",
+    "title": "Zion",
+    "lang": "*",
+    "shape": "wide"
+   },
+   "sticker/wide-hand-poured": {
+    "type": "sticker",
+    "title": "Hand-poured candle",
+    "lang": "*",
+    "shape": "wide"
+   },
+   "sticker/wide-fresh-eggs": {
+    "type": "sticker",
+    "title": "Farm fresh eggs",
+    "lang": "*",
+    "shape": "wide"
+   },
+   "sticker/wide-glacier-park": {
+    "type": "sticker",
+    "title": "Glacier National Park",
+    "lang": "*",
+    "shape": "wide"
+   },
+   "sticker/wide-home-sweet-home": {
+    "type": "sticker",
+    "title": "Home sweet home",
+    "lang": "*",
+    "shape": "wide"
+   },
+   "sticker/wide-brooklyn-bridge": {
+    "type": "sticker",
+    "title": "Brooklyn Bridge",
+    "lang": "*",
+    "shape": "wide"
+   },
+   "sticker/wide-grown-with-love": {
+    "type": "sticker",
+    "title": "Grown with love",
+    "lang": "*",
+    "shape": "wide"
+   },
+   "sticker/wide-happy-gardening": {
+    "type": "sticker",
+    "title": "Happy gardening",
+    "lang": "*",
+    "shape": "wide"
+   },
+   "sticker/wide-chicago": {
+    "type": "sticker",
+    "title": "Chicago skyline",
+    "lang": "*",
+    "shape": "wide"
+   },
+   "sticker/wide-from-our-hens": {
+    "type": "sticker",
+    "title": "Fresh eggs from our hens",
+    "lang": "*",
+    "shape": "wide"
+   },
+   "sticker/wide-good-dog-club": {
+    "type": "sticker",
+    "title": "Good dog club",
+    "lang": "*",
+    "shape": "wide"
+   },
+   "sticker/wide-charleston": {
+    "type": "sticker",
+    "title": "Charleston",
+    "lang": "*",
+    "shape": "wide"
+   },
+   "sticker/wide-christmas-cookies": {
+    "type": "sticker",
+    "title": "Christmas cookies",
+    "lang": "*",
+    "shape": "wide"
+   },
+   "sticker/wide-santa-fe": {
+    "type": "sticker",
+    "title": "Santa Fe",
+    "lang": "*",
+    "shape": "wide"
+   },
+   "sticker/wide-stay-wild": {
+    "type": "sticker",
+    "title": "Stay wild",
+    "lang": "*",
+    "shape": "wide"
+   },
+   "sticker/wide-plant-me": {
+    "type": "sticker",
+    "title": "Seeds to grow",
+    "lang": "*",
+    "shape": "wide"
+   },
+   "sticker/wide-alaska-glacier": {
+    "type": "sticker",
+    "title": "Alaska glacier",
+    "lang": "*",
+    "shape": "wide"
+   },
+   "sticker/wide-hot-and-spicy": {
+    "type": "sticker",
+    "title": "Hot and spicy",
+    "lang": "*",
+    "shape": "wide"
+   },
+   "sticker/wide-big-sur": {
+    "type": "sticker",
+    "title": "Big Sur",
+    "lang": "*",
+    "shape": "wide"
+   },
+   "sticker/wide-from-my-kitchen": {
+    "type": "sticker",
+    "title": "From the kitchen of",
+    "lang": "*",
+    "shape": "wide"
+   },
+   "sticker/wide-blue-ridge": {
+    "type": "sticker",
+    "title": "Blue Ridge Parkway",
+    "lang": "*",
+    "shape": "wide"
+   },
+   "sticker/wide-grateful": {
+    "type": "sticker",
+    "title": "Thankful and grateful",
+    "lang": "*",
+    "shape": "wide"
+   },
+   "sticker/wide-st-augustine": {
+    "type": "sticker",
+    "title": "St. Augustine",
+    "lang": "*",
+    "shape": "wide"
+   },
+   "sticker/wide-to-and-from": {
+    "type": "sticker",
+    "title": "To and from, with love",
+    "lang": "*",
+    "shape": "wide"
+   },
+   "sticker/wide-everglades": {
+    "type": "sticker",
+    "title": "Everglades",
+    "lang": "*",
+    "shape": "wide"
+   },
+   "sticker/wide-beach-days": {
+    "type": "sticker",
+    "title": "Beach days",
+    "lang": "*",
+    "shape": "wide"
+   },
+   "sticker/wide-made-of-music": {
+    "type": "sticker",
+    "title": "Made of music",
+    "lang": "*",
+    "shape": "wide"
    }
   }
  },
@@ -111578,7 +112602,9 @@
     "bookmark": 0.5,
     "sticker": 0.1,
     "sticker-big": 0.15,
-    "sticker-xl": 0.2
+    "sticker-xl": 0.2,
+    "sticker-round": 0.15,
+    "sticker-wide": 0.15
    }
   },
   "currency": "usd",

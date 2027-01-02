@@ -47,8 +47,8 @@
     return n ? out : (C[k] = out);
   }
   function pat(k) {
-    var mix = /^Sticker · ((?:[234] in \(\d+\)(?: · )?){2,3})$/.exec(k);   // a pack with stickers of several sizes
-    if (mix) return (D.Sticker || "Sticker") + " · " + mix[1].replace(/\b([234] in) \(/g, function (_, z) { return (D[z] || z) + " ("; });
+    var mix = /^Sticker · ((?:(?:[234] in|2\.5 in round|3 × 2 in) \(\d+\)(?: · )?){2,5})$/.exec(k);   // a pack with stickers of several sizes
+    if (mix) return (D.Sticker || "Sticker") + " · " + mix[1].replace(/(2\.5 in round|3 × 2 in|[234] in) \(/g, function (_, z) { return (D[z] || z) + " ("; });
     for (var i = 0; i < P.length; i++) {
       var m = P[i][0].exec(k);
       if (m) {

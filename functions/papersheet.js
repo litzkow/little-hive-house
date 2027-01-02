@@ -3,6 +3,8 @@
      bookmark  2 x 7 in, four a page, both sides: page 1 is the fronts, page 2 their backs (turned like a book page: his printer has no automatic 2-Sided)
      sticker   on sticker paper, in rows, the biggest first and the small ones in what is left: 12 of 2 x 2 in a page, 6 of
              3 x 3 in, 2 of 4 x 4 in (two side by side would leave no margin on Letter)
+             The rectangles (3 x 2 in) go on these sheets too
+     round     2.5 in circles already cut (1 Jan 2027): 9 a page, on Premium Label Supply's sheet (their template PLS448, 3 x 3)
      card      5 x 7 in folded, one a page (Landscape): cut 10 x 7, fold in the middle. Page 1 is the outside (back and front), page 2 the
              inside (white: a small drawing, a few words and room to write) (turned like the bookmarks)
    Every picture goes a little past the cut, so a small shift leaves no white line, and there is white paper between the
@@ -12,7 +14,8 @@ const deps = require("./deps");
 
 const IN = 72, DPI = 450, PER = 4, GAP = 0.3;
 const LANGS = ["pt", "es", "fr", "fil", "vi", "zh", "ko", "ru", "ar"];
-const KINDS = { bookmark: "bookmarks", sticker: "stickers", card: "cards" };
+const KINDS = { bookmark: "bookmarks", sticker: "stickers", round: "round-stickers", card: "cards" };
+const ROUND = { d: 2.5, x: 0.375, y: 1, px: 2.625, py: 3.25, cols: 3, per: 9 };   // PLS448, in inches
 const OF_SHOP = /^(?:sticker|card)\/([a-z0-9-]+\/[a-z0-9-]+)$/;
 const LANG = new RegExp(`-(${LANGS.join("|")})$`);
 /* a bookmark the customer made (make.html): the back in the colors of its front */
@@ -23,19 +26,22 @@ const backOf = (base) => {   // our own bookmarks bring their back; the photo an
   return BACKS[b] || (isCard(`bookmark/${b}`) ? b : "page-by-page");
 };
 const isCard = (id) => Object.prototype.hasOwnProperty.call(require("./pricing").loadCatalog().paper.items || {}, id);
-const kindOf = (type) => (/^sticker-/.test(type) ? "sticker" : type);
+const kindOf = (type) => (type === "sticker-round" ? "round" : /^sticker-/.test(type) ? "sticker" : type);
+const SIDES = { 2.5: [2.5, 2.5], 3.2: [3, 2] };   // the sizes that aren't a square's side (pricing.js STICKER_SIZE)
 const inches = (size) => { const m = /([\d.]+)\s*×\s*([\d.]+)/.exec(String(size || "")); return m ? [Number(m[1]), Number(m[2])] : null; };
 
 /** Pure: the pieces of one kind to print, one entry per copy: [{front, back?, w, h, title}]. */
 function plan(order, kind = "bookmark") {
   const out = [];
   (order && Array.isArray(order.items) ? order.items : []).forEach((it) => {
-    if (!it || it.kind !== "paper" || kindOf(it.type) !== kind) return;
+    if (!it || it.kind !== "paper" || kindOf(it.type) !== kind && !(kind === "round" && Array.isArray(it.sizes) && it.sizes.includes(2.5))) return;
     const its = it._lang === undefined ? order.lang : it._lang, lang = LANGS.includes(its) ? `-${its}` : "";   // several orders together: each in its own language
-    const [w, h] = kind === "bookmark" ? [2, 7] : kind === "card" ? [5, 7] : inches(it.size) || [2, 2];
+    const [w, h] = kind === "bookmark" ? [2, 7] : kind === "round" ? [2.5, 2.5] : kind === "card" ? [5, 7] : inches(it.size) || [2, 2];
     const ids = it.custom ? [""] : it.set || [it.id];
     const one = ids.map((id, i) => {
-      const [pw, ph] = kind === "sticker" && Array.isArray(it.sizes) && it.sizes[i] ? [it.sizes[i], it.sizes[i]] : [w, h];
+      const z = Array.isArray(it.sizes) ? it.sizes[i] : 0;
+      if (z && (kind === "round") !== (z === 2.5)) return null;   // a pack with both: the round ones have their own sheet
+      const [pw, ph] = kind === "sticker" && z ? SIDES[z] || [z, z] : [w, h];
       const shop = OF_SHOP.exec(id), url = shop ? `assets/print/${shop[1]}.jpg` : `assets/print/_paper/${id}.jpg`;
       const p = { front: it.custom ? { path: it.file } : { url, ...(shop ? { or: `assets/art/${shop[1]}.webp` } : {}) }, w: pw, h: ph, title: it.words || it.title, ...(it._order ? { order: it._order } : {}) };
       if (kind === "bookmark") p.back = { url: it.custom ? `assets/print/_paper/bookmark/${backOf(it.base)}${lang}_v.jpg` : `assets/print/_paper/${id}_v.jpg` };
@@ -48,7 +54,7 @@ function plan(order, kind = "bookmark") {
         p.inside = { url: `assets/print/_paper/${id.replace(/^card\//, "card-in/")}.jpg` };
       }
       return p;
-    });
+    }).filter(Boolean);
     for (let q = 0; q < Math.max(1, Number(it.qty) || 1) * (it.count || 1); q++) out.push(...one);
   });
   return out;
@@ -65,6 +71,8 @@ function pages(pieces, kind) {
   } else if (kind === "card") {
     const any = pieces.some((p) => p.inside || p.left);   // then every card has its second page, so the two sides never get out of step
     pieces.forEach((p, n) => { const at = [{ n, x: 0.5, y: 0.75, w: 10, h: 7 }]; out.push({ land: true, at }); if (any) out.push({ land: true, at, back: true }); });
+  } else if (kind === "round") {
+    for (let s = 0; s < pieces.length; s += ROUND.per) out.push({ at: pieces.slice(s, s + ROUND.per).map((p, i) => ({ n: s + i, x: ROUND.x + (i % ROUND.cols) * ROUND.px, y: ROUND.y + Math.floor(i / ROUND.cols) * ROUND.py, w: ROUND.d, h: ROUND.d })) });
   } else {
     const left = pieces.map((p, n) => n).sort((a, b) => pieces[b].h - pieces[a].h || pieces[b].w - pieces[a].w || a - b), open = [], r2 = (v) => Math.round(v * 1000) / 1000;
     while (left.length) {   // a row as tall as the biggest one left; whatever fits beside it goes in, the biggest first
@@ -145,6 +153,11 @@ async function build(order, { kind = "bookmark", fetchImpl, readFile } = {}) {
           doc.font("Helvetica").fontSize(7).fillColor("#6a5845").text("LITTLE HIVE HOUSE", x * IN, (y + 6.28) * IN, { width: 5 * IN, align: "center", characterSpacing: 1.6, lineBreak: false });
           doc.fontSize(6.5).text("littlehivehouse.com", x * IN, (y + 6.45) * IN, { width: 5 * IN, align: "center", lineBreak: false });
         }
+      } else if (kind === "round") {   // past the circle all around, up to half the space between two of them
+        const b = 0.14, cx = s.x + s.w / 2, cy = s.y + s.h / 2, half = ROUND.px / 2;
+        doc.save().rect((cx - half) * IN, (cy - ROUND.py / 2) * IN, 2 * half * IN, ROUND.py * IN).clip().circle(cx * IN, cy * IN, (s.w / 2 + b) * IN).clip();
+        put(await picture(p.front, p.w, p.h, b), s.x - b, s.y - b, s.w + 2 * b, s.h + 2 * b);
+        doc.restore();
       } else put(await picture(p.front, p.w, p.h, B), s.x - B, s.y - B, s.w + 2 * B, s.h + 2 * B);
     }
     if (pg.back) continue;
@@ -155,9 +168,14 @@ async function build(order, { kind = "bookmark", fetchImpl, readFile } = {}) {
       doc.font("Helvetica").fontSize(5).fillColor("#6a5845");
       if (kind === "bookmark") doc.text(num, (s.x + s.w + 0.42) * IN, (s.y + s.h / 2 - 0.03) * IN, { width: 0.6 * IN, lineBreak: false });
       else if (kind === "card") doc.fontSize(7).text(num, (s.x + 0.5) * IN, (s.y - 0.3) * IN, { width: 1.5 * IN, lineBreak: false });
-      else doc.text(num, s.x * IN, (s.y + s.h + 0.115) * IN, { width: s.w * IN, align: "center", lineBreak: false });
+      else doc.text(num, s.x * IN, (s.y + s.h + (kind === "round" ? 0.2 : 0.115)) * IN, { width: s.w * IN, align: "center", lineBreak: false });
     }
     doc.lineWidth(0.5).strokeColor("#777777");
+    if (kind === "round") {   // no cut marks: the circles come cut. Only where to part the sheet to send a few, at its edges
+      for (const c of [1, 2]) for (const [a, b] of [[0.35, 0.6], [10.4, 10.65]]) tick(ROUND.x + c * ROUND.px - (ROUND.px - ROUND.d) / 2, a, ROUND.x + c * ROUND.px - (ROUND.px - ROUND.d) / 2, b);
+      for (const r of [1, 2]) for (const [a, b] of [[0.2, 0.34], [8.16, 8.3]]) { const y = ROUND.y + r * ROUND.py - (ROUND.py - ROUND.d) / 2; tick(a, y, b, y); }
+      continue;
+    }
     for (const s of pg.at) {
       const [a, c] = kind === "bookmark" ? [0.19, 0.36] : kind === "card" ? [0.14, 0.32] : [0.11, 0.15], v = kind === "bookmark" ? [0.17, 0.24] : [a, c];
       for (const [x, sx] of [[s.x, -1], [s.x + s.w, 1]]) for (const [y, sy] of [[s.y, -1], [s.y + s.h, 1]]) {

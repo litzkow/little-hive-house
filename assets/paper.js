@@ -38,11 +38,20 @@
     return;
   }
   var dlg = document.getElementById('paper-dlg'), sides = document.getElementById('paper-sides'), all = [].slice.call(document.querySelectorAll('.paper-grid > .paper'));
-  var q = document.getElementById('paper-q'), more = document.getElementById('paper-more'), none = document.getElementById('paper-none'), cats = [].slice.call(document.querySelectorAll('[data-cat]')), theme = '', STEP = 36, shown = STEP, data = null, cur = 'en';
+  var q = document.getElementById('paper-q'), more = document.getElementById('paper-more'), none = document.getElementById('paper-none'), cats = [].slice.call(document.querySelectorAll('[data-cat]')), theme = '', shape = kind === 'sticker' ? 'square' : '', STEP = 36, shown = STEP, data = null, cur = 'en';
+  /* the round and the rectangle ones first, then the cute drawings, which come round too */
+  function form(s) {
+    shape = s; theme = ''; shown = STEP; main.setAttribute('data-shape', s);
+    document.querySelectorAll('[data-paper-theme]').forEach(function (x) { x.setAttribute('aria-pressed', String(!x.getAttribute('data-paper-theme'))); });
+    document.querySelector('.paper-chips').hidden = s !== 'square'; document.querySelector('[data-sizes]').hidden = s !== 'square';
+    var own = all.filter(function (li) { return li.getAttribute('data-shapes') === s; }), rest = all.filter(function (li) { return own.indexOf(li) < 0; }), g = all[0].parentNode;
+    all = s === 'square' ? order.slice() : own.concat(rest); all.forEach(function (li) { g.appendChild(li); }); apply();
+  }
+  var order = all.slice();
   function apply() {
     var term = q.value.trim().toLowerCase(), n = 0;
     all.forEach(function (li) {
-      var ok = (!theme || li.getAttribute('data-theme') === theme) && (!term || li.getAttribute('data-search').indexOf(term) >= 0);
+      var ok = (!shape || (' ' + li.getAttribute('data-shapes') + ' ').indexOf(' ' + shape + ' ') >= 0) && (!theme || li.getAttribute('data-theme') === theme) && (!term || li.getAttribute('data-search').indexOf(term) >= 0);
       if (ok) n++;
       li.hidden = !ok || n > shown;
     });
@@ -85,7 +94,7 @@
   }
   function view(ids) {
     if (kind === 'card' && ids.length === 1) ids = L.cardSides(ids[0]);
-    sides.textContent = ''; sides.className = 'paper-sides ps-' + kind + (ids[1] && /^card-left/.test(ids[1]) ? ' ps-open' : ids.length > 1 ? ' ps-many' : '');
+    sides.textContent = ''; sides.className = 'paper-sides ps-' + kind + (shape === 'round' ? ' ps-round' : '') + (ids[1] && /^card-left/.test(ids[1]) ? ' ps-open' : ids.length > 1 ? ' ps-many' : '');
     ids.forEach(function (id) {
       (kind === 'bookmark' && ids.length === 1 ? ['', '_v'] : ['']).forEach(function (v) {
         var s = document.createElement('span'), i = document.createElement('img'); i.src = art(id).replace('.webp', v + '.webp'); i.alt = ''; if (/^card/.test(id)) i.className = 'full'; s.appendChild(i); sides.appendChild(s);
@@ -110,10 +119,14 @@
   var tray = document.querySelector('[data-tray]');
   if (tray) (function () {
     var KEY = 'lhh-pack', T = JSON.parse(tray.getAttribute('data-tray')), $ = function (q) { return tray.querySelector(q); }, row = $('.tray-row'), go = $('[data-tray-go]'), left = $('[data-tray-left]');
-    var size = 6, got = [], sizes = [], next = 3, open = -1, TYPE = { 2: 'sticker', 3: 'sticker-big', 4: 'sticker-xl' }, NAME = { 2: 'Sticker', 3: 'Large sticker', 4: 'Extra large sticker' };
+    var size = 6, got = [], sizes = [], next = 3, open = -1, SZ = [2, 2.5, 3, 3.2, 4], TYPE = { 2: 'sticker', 2.5: 'sticker-round', 3: 'sticker-big', 3.2: 'sticker-wide', 4: 'sticker-xl' }, NAME = { 2: 'Sticker', 2.5: 'Round sticker', 3: 'Large sticker', 3.2: 'Rectangle sticker', 4: 'Extra large sticker' };
+    var FULL = { 2: '2 × 2 in', 2.5: '2.5 in round', 3: '3 × 3 in', 3.2: '3 × 2 in', 4: '4 × 4 in' }, MIX = { 2: '2 in', 2.5: '2.5 in round', 3: '3 in', 3.2: '3 × 2 in', 4: '4 in' }, last = 3;
+    /* the sizes one sticker comes in: same as functions/pricing.js sizesFor() */
+    function may(id) { return /^sticker\/round-/.test(id) ? [2.5] : /^sticker\/wide-/.test(id) ? [3.2] : /^sticker\/cute-/.test(id) ? [2, 3, 4, 2.5] : [2, 3, 4]; }
+    function shapeOf(z) { return z === 2.5 ? 'round' : z === 3.2 ? 'wide' : 'square'; }
     try {
       var o = JSON.parse(localStorage.getItem(KEY));
-      if (o && T[2][o.n] && Array.isArray(o.s) && o.s.every(function (x) { return /^sticker\/[a-z0-9\/-]+$/.test(x); })) { size = o.n; got = o.s.slice(0, size); sizes = got.map(function (x, i) { return T[o.z && o.z[i]] ? o.z[i] : 2; }); if (T[o.x]) next = o.x; }
+      if (o && T[2][o.n] && Array.isArray(o.s) && o.s.every(function (x) { return /^sticker\/[a-z0-9\/-]+$/.test(x); })) { size = o.n; got = o.s.slice(0, size); sizes = got.map(function (x, i) { var z = o.z && o.z[i], m = may(x); return m.indexOf(z) >= 0 ? z : m[0]; }); if (T[o.x]) next = o.x; }
     } catch (e) {}
     function each(z) { return Math.round(T[z][size] * 100 / size); }   /* in cents */
     function usd(c) { return '$' + (c / 100).toFixed(2).replace(/\.00$/, ''); }
@@ -124,25 +137,26 @@
       for (var n = 0; n < size; n++) {
         var x = document.createElement(got[n] ? 'button' : 'span'); x.className = 'slot';
         if (got[n]) {
-          x.type = 'button'; x.setAttribute('data-slot', n); x.setAttribute('aria-label', 'Change this sticker'); x.setAttribute('aria-expanded', String(open === n)); x.className += ' s' + sizes[n];
-          var i = document.createElement('img'), t = document.createElement('small'); i.src = art(got[n]); i.alt = ''; t.textContent = $('[data-slot-size="' + sizes[n] + '"]').textContent.replace(/[^\d.,]/g, ''); t.setAttribute('aria-hidden', 'true'); x.appendChild(i); x.appendChild(t);
+          x.type = 'button'; x.setAttribute('data-slot', n); x.setAttribute('aria-label', 'Change this sticker'); x.setAttribute('aria-expanded', String(open === n)); x.className += ' s' + String(sizes[n]).replace('.', '-');
+          var i = document.createElement('img'), t = document.createElement('small'); i.src = art(got[n]); i.alt = ''; t.textContent = shapeOf(sizes[n]) === 'square' ? $('[data-slot-size="' + sizes[n] + '"]').textContent.replace(/[^\d.,]/g, '') : ''; t.hidden = !t.textContent; t.setAttribute('aria-hidden', 'true'); x.appendChild(i); x.appendChild(t);
         }
         row.appendChild(x);
       }
       var miss = size - got.length, sum = sizes.reduce(function (a, z) { return a + each(z); }, 0) + miss * each(next);
       go.disabled = miss > 0; left.textContent = miss ? (miss === 1 ? '1 to go' : miss + ' to go') : 'Your pack is ready';
       $('[data-tray-price]').textContent = usd(sum); tray.classList.toggle('n12', size > 6); tray.classList.toggle('n20', size === 20); tray.hidden = !got.length;
-      $('.tray-edit').hidden = open < 0; $('.tray-buy').hidden = open >= 0; if (open >= 0) press('data-slot-size', sizes[open]);
+      $('.tray-edit').hidden = open < 0; $('.tray-buy').hidden = open >= 0; if (open >= 0) { var ok = may(got[open]); press('data-slot-size', sizes[open]); tray.querySelectorAll('[data-slot-size]').forEach(function (b) { b.hidden = ok.length < 2 || ok.indexOf(Number(b.getAttribute('data-slot-size'))) < 0; }); }
       document.body.classList.toggle('has-tray', got.length > 0);
-      press('data-pack-size', size); press('data-size', next);
+      press('data-pack-size', size); press('data-size', next); document.querySelectorAll('[data-shape-b]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-shape-b') === shapeOf(next))); });
       document.querySelectorAll('[data-pack-price]').forEach(function (b) { b.textContent = usd(T[next][b.getAttribute('data-pack-price')] * 100); });
       document.querySelectorAll('[data-size-each]').forEach(function (b) { b.textContent = usd(each(b.getAttribute('data-size-each'))); });
       try { localStorage.setItem(KEY, JSON.stringify({ n: size, s: got, z: sizes, x: next })); } catch (e) {}
     }
     document.addEventListener('click', function (e) {
-      var t = e.target.closest && e.target.closest('[data-pick],[data-slot],[data-slot-size],[data-slot-ok],[data-unpick],[data-pack-size],[data-size],[data-tray-go]'); if (!t || t.hasAttribute('data-paper-add')) return;
+      var t = e.target.closest && e.target.closest('[data-pick],[data-slot],[data-slot-size],[data-slot-ok],[data-unpick],[data-pack-size],[data-size],[data-shape-b],[data-tray-go]'); if (!t || t.hasAttribute('data-paper-add')) return;
       if (t.hasAttribute('data-pack-size')) { size = Number(t.getAttribute('data-pack-size')); got = got.slice(0, size); sizes = sizes.slice(0, size); }
-      else if (t.hasAttribute('data-size')) next = Number(t.getAttribute('data-size'));
+      else if (t.hasAttribute('data-size')) next = last = Number(t.getAttribute('data-size'));
+      else if (t.hasAttribute('data-shape-b')) { var s = t.getAttribute('data-shape-b'); next = s === 'round' ? 2.5 : s === 'wide' ? 3.2 : last; form(s); }
       else if (t.hasAttribute('data-slot')) { var k = Number(t.getAttribute('data-slot')); open = open === k ? -1 : k; }
       else if (t.hasAttribute('data-slot-size')) { sizes[open] = Number(t.getAttribute('data-slot-size')); }
       else if (t.hasAttribute('data-slot-ok')) open = -1;
@@ -154,14 +168,15 @@
       } else {
         if (got.length !== size) return;
         var mix = sizes.some(function (z) { return z !== sizes[0]; }), z0 = mix ? 2 : sizes[0];
-        var what = mix ? [2, 3, 4].map(function (z) { var n = sizes.filter(function (y) { return y === z; }).length; return n ? z + ' in (' + n + ')' : ''; }).filter(Boolean).join(' · ') : z0 + ' × ' + z0 + ' in';
+        var what = mix ? SZ.map(function (z) { var n = sizes.filter(function (y) { return y === z; }).length; return n ? MIX[z] + ' (' + n + ')' : ''; }).filter(Boolean).join(' · ') : FULL[z0];
         L.addLine({ id: 'sticker-pack/' + size + '~' + Date.now().toString(36), kind: 'paper', type: TYPE[z0], typeName: NAME[z0], name: 'Your own pack, ' + size + ' stickers', detail: NAME[z0] + ' · ' + what,
           price: sizes.reduce(function (a, z) { return a + each(z); }, 0) / 100, qty: 1, set: size, ids: got.slice(), allSizes: sizes.slice(), sizes: mix ? sizes.slice() : undefined, thumb: art(got[0]) }, true);
         got = []; sizes = []; open = -1; show(); L.openCart(); return;
       }
       show();
     });
-    show();
+    var ask = new URLSearchParams(location.search).get('shape'); next = ask === 'round' ? 2.5 : ask === 'wide' ? 3.2 : SZ.indexOf(next) % 2 ? 3 : next; last = shapeOf(next) === 'square' ? next : 3;
+    show(); if (next !== last) form(shapeOf(next));
   })();
   more.addEventListener('click', function () { shown += STEP; apply(); });
   q.addEventListener('input', function () { shown = STEP; apply(); });

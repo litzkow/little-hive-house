@@ -75,7 +75,16 @@ function packOf(type, n) {
 
 /* The sizes of a sticker, in inches, and its type in the catalog. A pack can mix them (31 Dec 2026): each sticker costs what
    it costs in a pack of that many of its own size. Same math as assets/paper.js. */
-const STICKER_SIZE = { 2: "sticker", 3: "sticker-big", 4: "sticker-xl" };
+/* ...and the other shapes (1 Jan 2027): 2.5 is the round one, 2.5 inches across; 3.2 is the rectangle, 3 x 2 inches. */
+const STICKER_SIZE = { 2: "sticker", 2.5: "sticker-round", 3: "sticker-big", 3.2: "sticker-wide", 4: "sticker-xl" };
+const SIZE_NAME = { 2: "2 in", 2.5: "2.5 in round", 3: "3 in", 3.2: "3 × 2 in", 4: "4 in" };
+/* The sizes one sticker comes in: the art made round or wide only in its shape; the cute ones (a plain background up to the
+   edge) square or round; the rest of the shop, square. Same rule as tools/paper_pages.py sizes_of(). */
+function sizesFor(it) {
+  if (it.shape === "round") return [2.5];
+  if (it.shape === "wide") return [3.2];
+  return it.cute ? [2, 2.5, 3, 4] : [2, 3, 4];
+}
 function mixedPack(types, sizes) {
   const n = sizes.length;
   let c = 0;
@@ -83,7 +92,7 @@ function mixedPack(types, sizes) {
   return c / 100;
 }
 /* "2 in (4) · 3 in (2)": how many of each size are in a mixed pack */
-const sizesText = (sizes) => [2, 3, 4].map((s) => [s, sizes.filter((x) => x === s).length]).filter((x) => x[1]).map(([s, n]) => `${s} in (${n})`).join(" · ");
+const sizesText = (sizes) => [2, 2.5, 3, 3.2, 4].map((s) => [s, sizes.filter((x) => x === s).length]).filter((x) => x[1]).map(([s, n]) => `${SIZE_NAME[s]} (${n})`).join(" · ");
 
 /* n pieces at the best mix of the steps (3 for $12, 6 for $22...) and the price of one, in cents. Same as site.js bestOf(). */
 function bestOf(n, one, deals) {
@@ -281,7 +290,7 @@ function priceCart(cart, catalog = loadCatalog(), now = Date.now()) {
       const id = str(raw.id, 120), paper = catalog.paper || { types: {}, items: {} };
       const own = /^custom\/([a-z0-9-]{2,30})$/.exec(id), mine = /^sticker-pack\/(6|12|20)$/.exec(id);
       let it = null;
-      if (own && paper.types[own[1]]) {
+      if (own && paper.types[own[1]] && !paper.types[own[1]].readyOnly) {
         const t = paper.types[own[1]], n = t.packs ? Number(raw.count) : 0, price = t.packs ? packOf(t, n) : t.price;
         if (price == null) throw bad("Please choose how many stickers you want in the pack.");
         it = { type: own[1], price, count: n, title: n ? `${n} personalized ${t.name.toLowerCase()}s` : `Personalized ${t.name.toLowerCase()}` };
@@ -290,6 +299,7 @@ function priceCart(cart, catalog = loadCatalog(), now = Date.now()) {
         if (set.length !== n || !set.every((x) => { const d = paperItem(x, catalog); return d && d.type === "sticker" && !d.set; })) throw bad("Something in your sticker pack isn't available anymore. Please pick the stickers again.");
         const sizes = raw.sizes === undefined ? set.map(() => 2) : Array.isArray(raw.sizes) ? raw.sizes.map(Number) : [];   // carts from before the sizes: all 2 × 2
         if (sizes.length !== n || !sizes.every((s) => STICKER_SIZE[s])) throw bad("Please choose the size of each sticker again.");
+        if (!set.every((x, i) => sizesFor(paperItem(x, catalog)).includes(sizes[i]))) throw bad("Please choose the size of each sticker again.");
         const mix = new Set(sizes).size > 1;
         it = { type: mix ? "sticker" : STICKER_SIZE[sizes[0]], price: mixedPack(paper.types, sizes), set, title: `Your own pack, ${n} stickers`, ...(mix ? { sizes, size: sizesText(sizes) } : {}) };
       } else if (!own) it = paperItem(id, catalog);
@@ -400,4 +410,4 @@ function allocate(lines, totals) {
 }
 
 module.exports = {
-  paperItem, packOf, mixedPack, STICKER_SIZE, photoPrice, priceCart, computeTotals, allocate, rulesOf, loadCatalog, cents, dollars, MAX_LINES, cleanDesign, cleanPhoto, UPLOAD, saleNow, freeOf, letterFits };
+  paperItem, packOf, mixedPack, STICKER_SIZE, sizesFor, photoPrice, priceCart, computeTotals, allocate, rulesOf, loadCatalog, cents, dollars, MAX_LINES, cleanDesign, cleanPhoto, UPLOAD, saleNow, freeOf, letterFits };

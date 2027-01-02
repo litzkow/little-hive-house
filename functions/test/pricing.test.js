@@ -435,3 +435,15 @@ test("letter mail: small orders of only cards, bookmarks or stickers ship for $1
   assert.equal(priceCart([L(card, 1)], catalog, NO_SALE).pricing.total, 6.49);
   assert.equal(priceCart([L(card, 3)], catalog, NO_SALE).pricing.total, 13.5);
 });
+
+test("sticker shapes: round and rectangle cost like the 3 in square, and each art only comes in its own shapes", () => {
+  const P = require("../pricing"), c = require("../catalog.json");
+  const buy = (set, sizes) => P.priceCart([{ kind: "paper", id: `sticker-pack/${set.length}`, set, sizes, qty: 1 }], c).items[0];
+  const six = (x) => Array(6).fill(x);
+  assert.deepEqual([buy(six("sticker/round-peonies"), six(2.5))].map((i) => [i.type, i.unit, i.size]), [["sticker-round", 13.5, "2.5 in round"]]);
+  assert.deepEqual([buy(six("sticker/wide-yosemite"), six(3.2))].map((i) => [i.type, i.unit, i.size]), [["sticker-wide", 13.5, "3 × 2 in"]]);
+  assert.equal(buy(six("sticker/cute-cat-01"), six(2.5)).unit, 13.5);
+  assert.equal(buy([...six("sticker/round-peonies"), ...six("sticker/wide-yosemite")], [...six(2.5), ...six(3.2)]).unit, 21);
+  for (const [id, z] of [["sticker/round-peonies", 3], ["sticker/wide-yosemite", 2.5], ["sticker/places/new-york-poster", 2.5], ["sticker/cute-cat-01", 3.2], ["sticker/cute-cat-01", 5]]) assert.throws(() => buy(six(id), six(z)), /size of each sticker/);
+  assert.throws(() => P.priceCart([{ kind: "paper", id: "custom/sticker-round", count: 6, qty: 1, file: "uploads/a/b/1.png" }], c));
+});

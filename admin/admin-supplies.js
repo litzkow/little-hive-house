@@ -16,7 +16,7 @@
       .then(function () { st.busy = false; st.loading = false; if (A.parseHash().view === 'supplies') { var y = scrollY; h.route(); scrollTo(0, y); } });
   }
   var STATUS = { ok: ['Plenty', 'Tem bastante'], low: ['Running low', 'Acabando'], out: ['Buy now', 'Comprar'], unset: ['How many?', 'Quanto tem?'] };
-  var PER = { sticker_sheet: ['per sticker sheet', 'por folha de adesivos'], bookmark_sheet: ['per bookmark sheet', 'por folha de marca-páginas'], card: ['per card', 'por cartão'], magnet: ['per magnet', 'por ímã'], sheet: ['per printed sheet', 'por folha impressa'], order: ['per order', 'por pedido'], small_order: ['per small order', 'por pedido pequeno'],
+  var PER = { sticker_sheet: ['per sticker sheet', 'por folha de adesivos'], round_sheet: ['per round sticker sheet (9)', 'por folha de adesivos redondos (9)'], bookmark_sheet: ['per bookmark sheet', 'por folha de marca-páginas'], card: ['per card', 'por cartão'], magnet: ['per magnet', 'por ímã'], sheet: ['per printed sheet', 'por folha impressa'], order: ['per order', 'por pedido'], small_order: ['per small order', 'por pedido pequeno'],
     big_order: ['per big order', 'por pedido grande'], shipment: ['per shipment', 'por envio'], manual: ['', ''] };
 
   function rule(s) {
@@ -145,7 +145,7 @@
   function editForm(s) {
     s = s || { per: 'order', rate: 1, unit: 'unidades', group: 'Embalagem', low: 5 };
     var opts = [['magnet', T('Each magnet made', 'Cada ímã feito')], ['sheet', T('Each printed sheet (9 magnets)', 'Cada folha impressa (9 ímãs)')], ['order', T('Each order', 'Cada pedido')],
-      ['small_order', T('Each small order', 'Cada pedido pequeno')], ['big_order', T('Each big order', 'Cada pedido grande')], ['shipment', T('Each shipment', 'Cada envio')], ['sticker_sheet', T('Each sticker sheet', 'Cada folha de adesivos')], ['bookmark_sheet', T('Each bookmark sheet', 'Cada folha de marca-páginas')], ['card', T('Each card', 'Cada cartão')], ['manual', T('Not tied to orders', 'Não depende dos pedidos')]];
+      ['small_order', T('Each small order', 'Cada pedido pequeno')], ['big_order', T('Each big order', 'Cada pedido grande')], ['shipment', T('Each shipment', 'Cada envio')], ['sticker_sheet', T('Each sticker sheet', 'Cada folha de adesivos')], ['round_sheet', T('Each round sticker sheet (9)', 'Cada folha de adesivos redondos (9)')], ['bookmark_sheet', T('Each bookmark sheet', 'Cada folha de marca-páginas')], ['card', T('Each card', 'Cada cartão')], ['manual', T('Not tied to orders', 'Não depende dos pedidos')]];
     return field('name', T('Name', 'Nome'), s.name) + field('unit', T('Counted in (boxes, sheets, units…)', 'Contado em (caixas, folhas, unidades…)'), s.unit) +
       '<label class="field"><span>' + T('Used by', 'Gasta com') + '</span><select class="input" name="per">' + opts.map(function (o) { return '<option value="' + o[0] + '"' + (s.per === o[0] ? ' selected' : '') + '>' + esc(o[1]) + '</option>'; }).join('') + '</select></label>' +
       field('rate', T('How much each time', 'Quanto gasta cada vez'), s.rate, 'number') + field('low', T('Warn me when there are this many left', 'Avisar quando sobrar'), s.low, 'number') +

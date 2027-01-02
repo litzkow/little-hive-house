@@ -2326,7 +2326,7 @@ STORE_SHIPPING, STORE_FREE_SHIP_AT = 5.49, 35
 # letter mail (Thiago, 30 Dec 2026): an order of only cards, bookmarks or stickers, small and under the free shipping,
 # goes in an envelope with stamps, no tracking. size: how much of the envelope each piece takes; up to `max` in all.
 # Same numbers in assets/site.js (LETTER).
-STORE_LETTER = {"price": 1.5, "max": 3, "size": {"card": 1, "bookmark": 0.5, "sticker": 0.1, "sticker-big": 0.15, "sticker-xl": 0.2}}
+STORE_LETTER = {"price": 1.5, "max": 3, "size": {"card": 1, "bookmark": 0.5, "sticker": 0.1, "sticker-big": 0.15, "sticker-xl": 0.2, "sticker-round": 0.15, "sticker-wide": 0.15}}
 
 
 def photo_pricing_json():
@@ -2351,7 +2351,7 @@ def export_store_catalog():
                     | {f"mailing-{n}": {"title": f"Mailed to your list, {n} addresses", "group": "mailing", "size": 0, "addresses": n, "price": p}
                        for n, p in MAILING[3]}
                     | {"digital-file": {"title": DIGITAL_TITLE, "group": "digital", "size": 0, "price": DIGITAL_PRICE, "digital": True}},
-        "paper": {"types": PAPER["types"], "off": PAPER["off"], "items": {k: {x: v[x] for x in ("type", "title", "lang", "price", "set", "size", "paper", "ink") if x in v} for k, v in PAPER["items"].items()}},
+        "paper": {"types": PAPER["types"], "off": PAPER["off"], "items": {k: {x: v[x] for x in ("type", "title", "lang", "price", "set", "size", "paper", "ink", "shape", "cute") if x in v} for k, v in PAPER["items"].items()}},
         "rules": {"designPrice": PRICE, "bundle": {"size": BUNDLE[0], "price": BUNDLE[1]},
                   "volume": [{"min": n, "pct": pct} for n, pct in VOLUME], "shipping": STORE_SHIPPING,
                   "freeShippingAt": STORE_FREE_SHIP_AT, "letter": STORE_LETTER, "currency": "usd", "sale": SALE},

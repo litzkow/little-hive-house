@@ -2063,3 +2063,9 @@ main[data-occasion="personalize"] #designs { scroll-margin-top: 60px; }
 .tray-buy[hidden], .tray-edit[hidden] { display: none; } .tray-edit { display: flex; align-items: center; gap: 8px; } .tray-sizes { display: flex; gap: 6px; margin-inline-end: auto; } .tray-edit .mk-b { padding: 6px 11px; font-size: 15px; white-space: nowrap; }
 @media (max-width: 370px) { .tray-edit { gap: 5px; } .tray-sizes { gap: 4px; } .tray-edit .mk-b { padding: 6px 8px; font-size: 14px; } }
 .own-size { font-size: 14px; color: var(--muted); margin-top: -4px; } @media (max-width: 720px) { .own { gap: 7px; } }
+
+/* stickers in three shapes (1 Jan 2027): square, round and rectangle */
+.size-b .sq-round { width: 30px; border-radius: 50%; } .size-b .sq-wide { width: 36px; aspect-ratio: 3 / 2; } .mk-row[hidden], .chips[hidden], .tray-sizes .mk-b[hidden], .slot small[hidden] { display: none; }
+main[data-shape="round"] .paper-sticker .paper-art img, .ps-round span, .ps-round img, .slot.s2-5 img { border-radius: 50%; } main:not([data-shape="square"])[data-shape] .paper-sticker .mk-link { display: none; }
+@media (max-width: 480px) { .tray-edit { flex-wrap: wrap; row-gap: 6px; } .tray-edit .tray-sizes { flex: 1 1 100%; } .tray-edit .tray-ok { margin-inline-start: auto; min-width: 84px; } }
+.slot.s2-5 img { width: 72%; height: 72%; margin: 14%; } .slot.s3-2 img { height: 62%; margin: 19% 0; }

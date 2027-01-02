@@ -1208,7 +1208,7 @@
         busy(el, false);
         Promise.all(orders.map(function (o) { return refreshOrder(o.id).catch(function () {}); })).then(function () { var y = window.scrollY; route(); window.scrollTo(0, y); });
         var xs = Array.isArray(res.extraSheets) ? res.extraSheets : [], papers = Array.isArray(res.paper) ? res.paper : [];
-        var names = { sticker: pt('Stickers', 'Adesivos'), bookmark: pt('Bookmarks', 'Marca-páginas'), card: pt('Cards', 'Cartões') };
+        var names = { sticker: pt('Stickers', 'Adesivos'), round: pt('Round stickers', 'Adesivos redondos'), bookmark: pt('Bookmarks', 'Marca-páginas'), card: pt('Cards', 'Cartões') };
         var a = function (url, label) { return url ? '<a class="btn btn-honey" href="' + esc(url) + '" target="_blank" rel="noopener">' + icon('external') + label + '</a>' : ''; };
         dialog({ title: 'Sheets ready', ok: false, cancel: 'Close', html:
           (!res.url ? '' : '<p class="small muted">' + plural(R.num(res.sheets), 'sheet') + ' of ' + (R.num(res.perPage) || 9) + ' magnets: ' + plural(R.num(res.tiles), 'magnet') + ' and ' + plural(R.num(res.spaces), 'empty space') + '. Print the magnets on glossy photo paper at 100%, and the packing slips on plain paper. The links work for about an hour.</p>') +

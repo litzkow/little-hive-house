@@ -3,9 +3,9 @@ window.LHH_LOCALE = { en: 'en-US', es: 'es-US', pt: 'pt-BR', zh: 'zh-CN', fil: '
 (function () {
   var PRICE = 5, BUNDLE_N = 3, BUNDLE_PRICE = 12;
   var SHIPPING = 5.49, FREE_SHIP_AT = 35;
-  var LETTER = {price: 1.5, max: 3, size: {'card': 1, 'bookmark': 0.5, 'sticker': 0.1, 'sticker-big': 0.15, 'sticker-xl': 0.2}};   /* small paper orders go with stamps, no tracking: same as functions/pricing.js */
+  var LETTER = {price: 1.5, max: 3, size: {'card': 1, 'bookmark': 0.5, 'sticker': 0.1, 'sticker-big': 0.15, 'sticker-xl': 0.2, 'sticker-round': 0.15, 'sticker-wide': 0.15}};   /* small paper orders go with stamps, no tracking: same as functions/pricing.js */
   var VOLUME = [[100, 25], [50, 20], [20, 10]];
-  var PAPER = {"bookmark":[4.5,[[3,11],[6,20],[12,36],[24,66]]],"sticker":[9],"sticker-big":[13.5],"sticker-xl":[21],"card":[4.99,[[3,12],[5,20],[10,36],[20,64],[50,140]]]};   /* price, [N, $X] steps; the stickers: the smallest pack, they are never sold one by one (tools/papel/catalogo.py) */
+  var PAPER = {"bookmark":[4.5,[[3,11],[6,20],[12,36],[24,66]]],"sticker":[9],"sticker-big":[13.5],"sticker-xl":[21],"sticker-round":[13.5],"sticker-wide":[13.5],"card":[4.99,[[3,12],[5,20],[10,36],[20,64],[50,140]]]};   /* price, [N, $X] steps; the stickers: the smallest pack, they are never sold one by one (tools/papel/catalogo.py) */
   var SALE = {"name":"Black Friday","start":"2026-11-20T05:00:00Z","end":"2026-12-01T05:00:00Z","pct":20,"free":[[10,6],[6,3],[3,1]],"days":[{"name":"Black Friday","start":"2026-11-27T05:00:00Z","end":"2026-11-28T05:00:00Z","pct":30,"freeShipping":true}]};   /* the store-wide sale (tools/catalog.py SALE = catalog.json rules.sale): the server prices it the same way */
   /* when an order placed today arrives (assets/delivery.js), shown in the quick view, the cart and the shipping page */
   var ETA = '';
@@ -219,7 +219,7 @@ window.LHH_LOCALE = { en: 'en-US', es: 'es-US', pt: 'pt-BR', zh: 'zh-CN', fil: '
     }
     var promo = promoC / 100;
     var fits = cart.length > 0 && cart.every(function (l) { return l.kind === 'paper' && LETTER.size[l.type]; }) &&
-      cart.reduce(function (a, l) { return a + (l.sizes ? l.sizes.reduce(function (t, z) { return t + Math.round(LETTER.size[{ 2: 'sticker', 3: 'sticker-big', 4: 'sticker-xl' }[z]] * 100); }, 0) : Math.round(LETTER.size[l.type] * 100) * (l.set || l.count || 1)) * l.qty; }, 0) <= LETTER.max * 100;
+      cart.reduce(function (a, l) { return a + (l.sizes ? l.sizes.reduce(function (t, z) { return t + Math.round(LETTER.size[{ 2: 'sticker', 2.5: 'sticker-round', 3: 'sticker-big', 3.2: 'sticker-wide', 4: 'sticker-xl' }[z]] * 100); }, 0) : Math.round(LETTER.size[l.type] * 100) * (l.set || l.count || 1)) * l.qty; }, 0) <= LETTER.max * 100;
     var ship = cart.length && cart.every(function (l) { return l.digital; }) ? 0 : sale && sale.freeShipping ? 0 : goods >= FREE_SHIP_AT ? 0 : fits ? LETTER.price : SHIPPING;   /* design files only: nothing to ship */
     var next = VOLUME.slice().reverse().find(function (v) { return magnets < v[0]; });
     var paid = (goodsC - promoC) / 100;

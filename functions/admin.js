@@ -757,7 +757,11 @@ async function adminPaperMade(data, auth) {
 /** Everything of the order comes out in one PDF, so opening it means it was printed (order.printedAt, 31 Dec 2026). With
     magnets and paper together, or two kinds of paper, only "print together" (all of them at once) marks it. */
 function oneSheetOnly(order) {
-  const kinds = new Set((order.items || []).filter(Boolean).map((it) => (it.kind !== "paper" ? "magnets" : /^sticker/.test(it.type) ? "sticker" : it.type)));
+  const kinds = new Set((order.items || []).filter(Boolean).flatMap((it) => {
+    if (it.kind !== "paper") return ["magnets"];
+    if (!/^sticker/.test(it.type)) return [it.type];   // the round stickers have their own sheet (papersheet.js)
+    return Array.isArray(it.sizes) ? it.sizes.map((z) => (z === 2.5 ? "round" : "sticker")) : [it.type === "sticker-round" ? "round" : "sticker"];
+  }));
   return kinds.size === 1;
 }
 

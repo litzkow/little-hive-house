@@ -6,7 +6,7 @@
           "sheet"    for each printed sheet of 9 (photo paper, ink as % of a refill)
           "order"    for each order made (thank-you card, business card, sticker, kraft envelope, filler)
           "shipment" for each order shipped (bubble mailer, label sheet: 0.5, two labels per sheet)
-          "sticker_sheet"   for each sheet of stickers as they print (12 of 2 x 2 in, 6 of 3 x 3 in, 2 of 4 x 4 in, or a mix), "bookmark_sheet" for each sheet of 4, "card" for each card
+          "sticker_sheet"   for each sheet of stickers as they print (12 of 2 x 2 in, 6 of 3 x 3 in, 2 of 4 x 4 in, or a mix), "round_sheet" for each sheet of 9 round ones, "bookmark_sheet" for each sheet of 4, "card" for each card
           "manual"   not tied to orders (tape, spare parts): only what the owners mark
    "Comprei" adds what was bought (and logs the purchase: the money put into the shop), "Acabou" sets it to 0,
    "Contei" sets the real count, "Usei" takes some away (magnets made for themselves, tests).
@@ -16,7 +16,7 @@ const { fail, nowIso } = require("./config");
 const deps = require("./deps");
 const U = require("./util");
 
-const PER = ["magnet", "sheet", "order", "small_order", "big_order", "shipment", "sticker_sheet", "bookmark_sheet", "card", "manual"];
+const PER = ["magnet", "sheet", "order", "small_order", "big_order", "shipment", "sticker_sheet", "round_sheet", "bookmark_sheet", "card", "manual"];
 const SHEET = 9;   // magnets on one printed sheet (printsheet.js 3 x 3)
 const SALE = new Set(["paid", "in_production", "shipped", "delivered", "refunded", "partially_refunded"]);
 
@@ -61,7 +61,7 @@ function paperOf(o) {
   const n = {};
   (o.items || []).forEach((it) => { if (it && it.kind === "paper") n[it.type] = (n[it.type] || 0) + (num(it.qty) || 1) * (Array.isArray(it.set) ? it.set.length : num(it.count) || 1); });
   const S = require("./papersheet");
-  return { sticker_sheet: S.pages(S.plan(o, "sticker"), "sticker").length, bookmark_sheet: Math.ceil((n.bookmark || 0) / 4), card: n.card || 0 };
+  return { sticker_sheet: S.pages(S.plan(o, "sticker"), "sticker").length, round_sheet: S.pages(S.plan(o, "round"), "round").length, bookmark_sheet: Math.ceil((n.bookmark || 0) / 4), card: n.card || 0 };
 }
 /** Was this order really made (paid, not a card hold that was let go)? */
 function made(o) {
@@ -89,7 +89,7 @@ function useOf(s, u) {
     case "magnet": return rate * u.magnets;
     case "sheet": return rate * u.sheets;
     case "order": return rate;
-    case "sticker_sheet": case "bookmark_sheet": case "card": return rate * num(u[s.per]);
+    case "sticker_sheet": case "round_sheet": case "bookmark_sheet": case "card": return rate * num(u[s.per]);
     case "small_order": return u.big ? 0 : rate;
     case "big_order": return u.big ? rate : 0;
     default: return 0;

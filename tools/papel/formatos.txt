@@ -1,0 +1,108 @@
+RD-01 mountain-lake|Mountain lake|Lago na montanha|Lago de montaña|Lac de montagne|Lawa sa bundok|Hồ trên núi|高山湖泊|산속 호수|Горное озеро|بحيرة جبلية
+RD-29 red-roses|Red roses|Rosas vermelhas|Rosas rojas|Roses rouges|Mga pulang rosas|Hoa hồng đỏ|红玫瑰|빨간 장미|Красные розы|ورود حمراء
+RD-02 desert-sunset|Desert sunset|Pôr do sol no deserto|Atardecer en el desierto|Coucher de soleil au désert|Takipsilim sa disyerto|Hoàng hôn sa mạc|沙漠日落|사막의 노을|Закат в пустыне|غروب الصحراء
+RD-30 two-birds|Two birds in bloom|Passarinhos na flor|Pajaritos en flor|Deux oiseaux en fleurs|Dalawang ibon sa mga bulaklak|Đôi chim bên hoa|花枝双鸟|꽃가지의 두 새|Две птички в цвету|عصفوران بين الزهور
+RD-11 road-trip|Motorhome road trip|Viagem de motorhome|Viaje en casa rodante|Road trip en camping-car|Biyaheng motorhome|Chuyến đi xe nhà di động|房车旅行|캠핑카 여행|Путешествие в автодоме|رحلة بالكرفان
+RD-31 flower-heart|Flower heart|Coração de flores|Corazón de flores|Cœur de fleurs|Pusong bulaklak|Trái tim hoa|花之心|꽃 하트|Сердце из цветов|قلب من الزهور
+RD-03 great-wave|Wave at sunset|Onda ao pôr do sol|Ola al atardecer|Vague au couchant|Alon sa takipsilim|Sóng lúc hoàng hôn|夕阳海浪|노을 속 파도|Волна на закате|موجة عند الغروب
+RD-13 peonies|Peonies|Peônias|Peonías|Pivoines|Mga peony|Hoa mẫu đơn|牡丹|작약|Пионы|زهور الفاوانيا
+RD-06 starry-camp|Camping under the stars|Acampamento sob as estrelas|Acampar bajo las estrellas|Camping sous les étoiles|Camping sa ilalim ng mga bituin|Cắm trại dưới sao|星空露营|별빛 캠핑|Палатка под звёздами|تخييم تحت النجوم
+RD-43 flower-bike|Bicycle with flowers|Bicicleta com flores|Bicicleta con flores|Vélo fleuri|Bisikletang may bulaklak|Xe đạp chở hoa|鲜花自行车|꽃 자전거|Велосипед с цветами|دراجة بالزهور
+RD-22 autumn-fox|Autumn fox|Raposa no outono|Zorro en otoño|Renard d’automne|Soro sa taglagas|Cáo mùa thu|秋日狐狸|가을 여우|Осенняя лиса|ثعلب الخريف
+RD-04 lighthouse|Lighthouse by the sea|Farol no mar|Faro junto al mar|Phare en mer|Parola sa dagat|Ngọn hải đăng|海边灯塔|바닷가 등대|Маяк у моря|منارة على البحر
+RD-37 books-and-candle|Books and candlelight|Livros e luz de vela|Libros y luz de vela|Livres et bougie|Mga libro at kandila|Sách và ánh nến|书与烛光|책과 촛불|Книги и свеча|كتب وضوء شمعة
+RD-16 sunflowers|Sunflowers|Girassóis|Girasoles|Tournesols|Mga sunflower|Hoa hướng dương|向日葵|해바라기|Подсолнухи|دوار الشمس
+RD-05 redwoods|Misty redwoods|Sequoias na névoa|Secuoyas en la niebla|Séquoias dans la brume|Mga redwood sa ulap|Rừng gỗ đỏ trong sương|雾中红杉|안개 속 레드우드|Секвойи в тумане|أشجار السكويا في الضباب
+RD-24 sea-turtle|Sea turtle|Tartaruga marinha|Tortuga marina|Tortue de mer|Pawikan|Rùa biển|海龟|바다거북|Морская черепаха|سلحفاة بحرية
+RD-07 snowy-cabin|Snowy cabin|Cabana na neve|Cabaña en la nieve|Chalet sous la neige|Kubo sa niyebe|Căn nhà trong tuyết|雪中小屋|눈 덮인 오두막|Домик в снегу|كوخ في الثلج
+RD-38 morning-coffee|Morning coffee|Café da manhã de sol|Café de la mañana|Café du matin|Kape sa umaga|Cà phê sáng|晨光咖啡|아침 커피|Утренний кофе|قهوة الصباح
+RD-08 palm-beach|Palm tree beach|Praia com palmeira|Playa con palmera|Plage au palmier|Dalampasigang may niyog|Bãi biển hàng dừa|椰树海滩|야자수 해변|Пляж с пальмой|شاطئ النخيل
+RD-17 vintage-roses|Vintage roses|Rosas antigas|Rosas antiguas|Roses anciennes|Mga lumang rosas|Hoa hồng cổ điển|复古玫瑰|빈티지 장미|Старинные розы|ورود عتيقة
+RD-57 river-bear|Bear by the river|Urso na beira do rio|Oso junto al río|Ours au bord de la rivière|Oso sa tabi ng ilog|Gấu bên sông|河边的熊|강가의 곰|Медведь у реки|دب عند النهر
+RD-09 waterfall|Forest waterfall|Cachoeira na mata|Cascada en el bosque|Cascade en forêt|Talon sa gubat|Thác nước trong rừng|林间瀑布|숲속 폭포|Лесной водопад|شلال الغابة
+RD-49 crescent-moon|Crescent moon|Lua crescente|Luna creciente|Croissant de lune|Gasuklay na buwan|Trăng khuyết|一弯新月|초승달|Полумесяц|هلال
+RD-10 lavender-field|Lavender field|Campo de lavanda|Campo de lavanda|Champ de lavande|Taniman ng lavender|Cánh đồng oải hương|薰衣草田|라벤더 밭|Лавандовое поле|حقل الخزامى
+RD-26 cat-and-rain|Cat on a rainy day|Gato em dia de chuva|Gato en día de lluvia|Chat un jour de pluie|Pusa sa tag-ulan|Mèo ngày mưa|雨天的猫|비 오는 날의 고양이|Кот в дождливый день|قط في يوم ماطر
+RD-12 hot-air-balloons|Hot air balloons|Balões de ar quente|Globos aerostáticos|Montgolfières|Mga hot air balloon|Khinh khí cầu|热气球|열기구|Воздушные шары|مناطيد
+RD-39 guitar-corner|Guitar corner|Cantinho do violão|Rincón de la guitarra|Le coin guitare|Sulok ng gitara|Góc ghi-ta|吉他角落|기타가 있는 자리|Уголок с гитарой|ركن الغيتار
+RD-14 wildflowers|Wildflowers|Flores do campo|Flores silvestres|Fleurs des champs|Mga ligaw na bulaklak|Hoa dại|野花|들꽃|Полевые цветы|زهور برية
+RD-58 snow-wolf|Wolf in the snow|Lobo na neve|Lobo en la nieve|Loup dans la neige|Lobo sa niyebe|Sói trong tuyết|雪中狼|눈 속의 늑대|Волк в снегу|ذئب في الثلج
+RD-19 lemons|Lemons|Limões|Limones|Citrons|Mga lemon|Chanh vàng|柠檬|레몬|Лимоны|ليمون
+RD-51 sailboat|Sailboat at sunset|Veleiro ao pôr do sol|Velero al atardecer|Voilier au couchant|Bangkang layag sa takipsilim|Thuyền buồm hoàng hôn|夕阳帆船|노을 속 돛단배|Парусник на закате|مركب شراعي عند الغروب
+RD-40 yarn-basket|Yarn basket|Cesta de novelos|Cesta de ovillos|Panier de laine|Basket ng sinulid|Giỏ len|毛线篮|털실 바구니|Корзина с пряжей|سلة خيوط الصوف
+RD-50 northern-lights|Northern lights|Aurora boreal|Aurora boreal|Aurore boréale|Northern lights|Cực quang|北极光|오로라|Северное сияние|الشفق القطبي
+RD-18 mossy-mushrooms|Mushrooms in the moss|Cogumelos no musgo|Setas en el musgo|Champignons sur la mousse|Kabute sa lumot|Nấm trên rêu|苔藓蘑菇|이끼 위 버섯|Грибы во мху|فطر بين الطحالب
+RD-27 sunset-horse|Horse at sunset|Cavalo ao entardecer|Caballo al atardecer|Cheval au couchant|Kabayo sa takipsilim|Ngựa lúc hoàng hôn|夕阳下的马|노을 속의 말|Лошадь на закате|حصان عند الغروب
+RD-44 surfboard|Surfboard on the sand|Prancha de surfe na areia|Tabla de surf en la arena|Planche de surf sur le sable|Surfboard sa buhangin|Ván lướt sóng trên cát|沙滩冲浪板|모래 위 서프보드|Доска для сёрфинга|لوح تزلج على الرمال
+RD-20 butterflies|Butterflies and flowers|Borboletas e flores|Mariposas y flores|Papillons et fleurs|Mga paru-paro at bulaklak|Bướm và hoa|蝴蝶与花|나비와 꽃|Бабочки и цветы|فراشات وزهور
+RD-42 gone-fishing|Fishing at dawn|Pescaria ao amanhecer|Pesca al amanecer|Pêche à l’aube|Pangingisda sa madaling-araw|Câu cá lúc bình minh|清晨垂钓|새벽 낚시|Рыбалка на рассвете|صيد عند الفجر
+RD-34 spring-tulips|Spring tulips|Tulipas de primavera|Tulipanes de primavera|Tulipes de printemps|Mga tulip sa tagsibol|Tulip mùa xuân|春日郁金香|봄 튤립|Весенние тюльпаны|توليب الربيع
+RD-28 owl-moon|Owl and full moon|Coruja e lua cheia|Búho y luna llena|Hibou et pleine lune|Kuwago at kabilugan ng buwan|Cú và trăng tròn|猫头鹰与满月|부엉이와 보름달|Сова и полная луна|بومة وبدر
+RD-45 hiking-boot|Hiking boot with flowers|Bota de trilha com flores|Bota de senderismo con flores|Chaussure de rando fleurie|Hiking boot na may bulaklak|Giày leo núi và hoa|鲜花登山靴|꽃이 핀 등산화|Походный ботинок с цветами|حذاء المشي والزهور
+RD-21 hummingbird|Hummingbird|Beija-flor|Colibrí|Colibri|Hummingbird|Chim ruồi|蜂鸟|벌새|Колибри|طائر الطنان
+RD-46 old-camera|Old camera|Câmera antiga|Cámara antigua|Vieil appareil photo|Lumang kamera|Máy ảnh cũ|老相机|오래된 카메라|Старый фотоаппарат|كاميرا قديمة
+RD-60 bees-and-blooms|Bees and wildflowers|Abelhas e flores silvestres|Abejas y flores silvestres|Abeilles et fleurs sauvages|Mga bubuyog at bulaklak|Ong và hoa dại|蜜蜂与野花|꿀벌과 들꽃|Пчёлы и полевые цветы|نحل وزهور برية
+RD-56 solar-system|Sun and planets|Sol e planetas|El Sol y los planetas|Soleil et planètes|Araw at mga planeta|Mặt trời và các hành tinh|太阳与行星|태양과 행성|Солнце и планеты|الشمس والكواكب
+RD-41 paint-and-flowers|Paints and flowers|Tintas e flores|Pinturas y flores|Peintures et fleurs|Pintura at bulaklak|Màu vẽ và hoa|颜料与花|물감과 꽃|Краски и цветы|ألوان وزهور
+RD-23 humpback|Humpback whale|Baleia-jubarte|Ballena jorobada|Baleine à bosse|Humpback whale|Cá voi lưng gù|座头鲸|혹등고래|Горбатый кит|حوت أحدب
+RD-47 garden-pots|Garden tools and pots|Vasos e ferramentas de jardim|Macetas y herramientas|Pots et outils de jardin|Mga paso at gamit sa hardin|Chậu cây và dụng cụ|花盆与园艺工具|화분과 정원 도구|Горшки и садовый инструмент|أصص وأدوات حديقة
+RD-25 misty-deer|Deer in the mist|Cervo na neblina|Ciervo en la niebla|Cerf dans la brume|Usa sa ulap|Hươu trong sương|雾中鹿|안개 속 사슴|Олень в тумане|غزال في الضباب
+RD-48 bread-dough|Bread dough|Massa de pão|Masa de pan|Pâte à pain|Masa ng tinapay|Bột bánh mì|面包面团|빵 반죽|Тесто для хлеба|عجين الخبز
+RD-59 octopus|Octopus|Polvo|Pulpo|Pieuvre|Pugita|Bạch tuộc|章鱼|문어|Осьминог|أخطبوط
+RD-15 eucalyptus|Eucalyptus and white flowers|Eucalipto e flores brancas|Eucalipto y flores blancas|Eucalyptus et fleurs blanches|Eucalyptus at puting bulaklak|Bạch đàn và hoa trắng|尤加利与白花|유칼립투스와 흰 꽃|Эвкалипт и белые цветы|أوكالبتوس وزهور بيضاء
+RD-32 morning-clover|Lucky clovers|Trevos da sorte|Tréboles de la suerte|Trèfles porte-bonheur|Mga clover ng suwerte|Cỏ may mắn|幸运三叶草|행운의 클로버|Клевер на удачу|برسيم الحظ
+RD-33 easter-nest|Painted eggs in a nest|Ovos pintados no ninho|Huevos pintados en un nido|Œufs peints au nid|Mga pinintahang itlog sa pugad|Trứng vẽ trong tổ|巢中彩蛋|둥지 속 색칠 달걀|Расписные яйца в гнезде|بيض ملون في عش
+RD-35 pumpkins|Autumn pumpkins|Abóboras de outono|Calabazas de otoño|Citrouilles d’automne|Mga kalabasa sa taglagas|Bí ngô mùa thu|秋日南瓜|가을 호박|Осенние тыквы|قرع الخريف
+RD-36 pine-and-berries|Pine and berries|Pinheiro e frutinhas|Pino y bayas|Pin et baies|Pino at mga berry|Thông và quả mọng|松枝与红果|소나무와 열매|Сосна и ягоды|صنوبر وتوت
+RD-52 spring-tree|Spring tree|Árvore na primavera|Árbol en primavera|Arbre au printemps|Puno sa tagsibol|Cây mùa xuân|春天的树|봄 나무|Дерево весной|شجرة الربيع
+RD-53 summer-tree|Summer tree|Árvore no verão|Árbol en verano|Arbre en été|Puno sa tag-init|Cây mùa hè|夏天的树|여름 나무|Дерево летом|شجرة الصيف
+RD-54 autumn-tree|Autumn tree|Árvore no outono|Árbol en otoño|Arbre en automne|Puno sa taglagas|Cây mùa thu|秋天的树|가을 나무|Дерево осенью|شجرة الخريف
+RD-55 winter-tree|Winter tree|Árvore no inverno|Árbol en invierno|Arbre en hiver|Puno sa taglamig|Cây mùa đông|冬天的树|겨울 나무|Дерево зимой|شجرة الشتاء
+RT-01 grand-canyon|Grand Canyon|Grand Canyon|Gran Cañón|Grand Canyon|Grand Canyon|Grand Canyon|大峡谷|그랜드 캐니언|Гранд-Каньон|غراند كانيون
+RT-02 golden-gate|Golden Gate in the fog|Golden Gate na névoa|Golden Gate entre la niebla|Golden Gate dans la brume|Golden Gate sa ulap|Cầu Cổng Vàng trong sương|雾中金门大桥|안개 속 금문교|Золотые Ворота в тумане|غولدن غيت في الضباب
+RT-13 library-of|From the library of|Da biblioteca de|De la biblioteca de|De la bibliothèque de|Mula sa aklatan ni|Từ tủ sách của|藏书|이 책의 서재|Из библиотеки|من مكتبة
+RT-03 yosemite|Yosemite|Yosemite|Yosemite|Yosemite|Yosemite|Yosemite|优胜美地|요세미티|Йосемити|يوسمايت
+RT-14 homemade-jam|Homemade jam|Geleia caseira|Mermelada casera|Confiture maison|Gawang-bahay na jam|Mứt nhà làm|自制果酱|수제 잼|Домашнее варенье|مربى منزلي
+RT-04 savannah|Savannah|Savannah|Savannah|Savannah|Savannah|Savannah|萨凡纳|서배너|Саванна|سافانا
+RT-43 just-married|Just married|Recém-casados|Recién casados|Jeunes mariés|Bagong kasal|Vừa kết hôn|新婚快乐|막 결혼했어요|Молодожёны|تزوجنا للتو
+RT-05 smoky-mountains|Smoky Mountains|Montanhas Smoky|Montañas Smoky|Smoky Mountains|Smoky Mountains|Dãy núi Smoky|大烟山|스모키 마운틴|Грейт-Смоки-Маунтинс|جبال سموكي
+RT-18 adventure-awaits|Adventure awaits|A aventura espera|La aventura espera|L’aventure attend|Naghihintay ang adventure|Phiêu lưu đang chờ|冒险在等你|모험이 기다려요|Приключения ждут|المغامرة تنتظر
+RT-06 florida-keys|Florida Keys|Florida Keys|Cayos de Florida|Keys de Floride|Florida Keys|Florida Keys|佛罗里达礁岛群|플로리다 키스|Флорида-Кис|فلوريدا كيز
+RT-22 tea-time|Time for tea|Hora do chá|Hora del té|L’heure du thé|Oras ng tsaa|Giờ uống trà|喝茶时光|티타임|Время пить чай|وقت الشاي
+RT-07 mount-rainier|Mount Rainier|Monte Rainier|Monte Rainier|Mont Rainier|Mount Rainier|Núi Rainier|雷尼尔山|레이니어산|Гора Рейнир|جبل رينييه
+RT-19 little-gift|A little gift for you|Um presentinho para você|Un regalito para ti|Un petit cadeau pour vous|Munting regalo para sa iyo|Món quà nhỏ cho bạn|送您的小礼物|당신을 위한 작은 선물|Маленький подарок для вас|هدية صغيرة لك
+RT-08 monument-valley|Monument Valley|Monument Valley|Monument Valley|Monument Valley|Monument Valley|Monument Valley|纪念碑谷|모뉴먼트 밸리|Долина монументов|وادي النصب
+RT-38 handmade-soap|Handmade soap|Sabonete artesanal|Jabón artesanal|Savon fait main|Sabong gawa sa kamay|Xà phòng thủ công|手工皂|수제 비누|Мыло ручной работы|صابون مصنوع يدويًا
+RT-09 maine-coast|Coast of Maine|Litoral do Maine|Costa de Maine|Côte du Maine|Baybayin ng Maine|Bờ biển Maine|缅因海岸|메인주 해안|Побережье Мэна|ساحل مين
+RT-44 lets-celebrate|Let’s celebrate|Vamos comemorar|Vamos a celebrar|C’est la fête|Magdiwang tayo|Cùng ăn mừng nào|一起庆祝|함께 축하해요|Давайте праздновать|هيا نحتفل
+RT-10 french-quarter|French Quarter, New Orleans|French Quarter, Nova Orleans|Barrio Francés, Nueva Orleans|French Quarter, La Nouvelle-Orléans|French Quarter, New Orleans|Khu phố Pháp, New Orleans|新奥尔良法国区|뉴올리언스 프렌치 쿼터|Французский квартал, Новый Орлеан|الحي الفرنسي، نيو أورلينز
+RT-16 garden-herbs|Garden herbs|Ervas da horta|Hierbas del huerto|Herbes du jardin|Mga damong-gamot sa hardin|Rau thơm vườn nhà|花园香草|정원 허브|Травы с грядки|أعشاب الحديقة
+RT-11 vermont-fall|Vermont in the fall|Vermont no outono|Vermont en otoño|Le Vermont en automne|Vermont sa taglagas|Vermont mùa thu|佛蒙特之秋|가을의 버몬트|Вермонт осенью|فيرمونت في الخريف
+RT-17 sweet-as-honey|Sweet as honey|Doce como mel|Dulce como la miel|Doux comme le miel|Kasintamis ng pulot|Ngọt như mật ong|甜如蜂蜜|꿀처럼 달콤해|Сладко, как мёд|حلو كالعسل
+RT-12 hawaii-coast|Hawaii, green coast|Havaí, costa verde|Hawái, costa verde|Hawaï, côte verte|Hawaii, luntiang baybayin|Hawaii, bờ biển xanh|夏威夷绿色海岸|하와이 초록 해안|Гавайи, зелёный берег|هاواي، الساحل الأخضر
+RT-15 fresh-bread|Fresh baked bread|Pão fresquinho|Pan recién horneado|Pain tout frais|Bagong lutong tinapay|Bánh mì mới nướng|新鲜出炉的面包|갓 구운 빵|Свежий хлеб|خبز طازج
+RT-25 yellowstone|Yellowstone|Yellowstone|Yellowstone|Yellowstone|Yellowstone|Yellowstone|黄石公园|옐로스톤|Йеллоустон|يلوستون
+RT-20 school-things|This belongs to|Isto é de|Esto es de|Ceci appartient à|Pag-aari ito ni|Đồ này của|本物属于|주인은|Это принадлежит|هذا يخص
+RT-26 zion|Zion|Zion|Zion|Zion|Zion|Zion|锡安国家公园|자이언|Зайон|زايون
+RT-39 hand-poured|Hand-poured candle|Vela feita à mão|Vela hecha a mano|Bougie coulée à la main|Kandilang gawa sa kamay|Nến đổ thủ công|手工蜡烛|핸드메이드 캔들|Свеча ручной работы|شمعة مصبوبة يدويًا
+RT-27 glacier-park|Glacier National Park|Parque Nacional Glacier|Parque Nacional de los Glaciares, Montana|Parc national de Glacier|Glacier National Park|Vườn quốc gia Glacier|冰川国家公园|글레이셔 국립공원|Национальный парк Глейшер|متنزه غلاسير الوطني
+RT-21 home-sweet-home|Home sweet home|Lar doce lar|Hogar dulce hogar|Home sweet home|Home sweet home|Nhà ngọt ngào|甜蜜的家|즐거운 나의 집|Дом, милый дом|بيتي الجميل
+RT-28 brooklyn-bridge|Brooklyn Bridge|Ponte do Brooklyn|Puente de Brooklyn|Pont de Brooklyn|Brooklyn Bridge|Cầu Brooklyn|布鲁克林大桥|브루클린 브리지|Бруклинский мост|جسر بروكلين
+RT-23 happy-gardening|Happy gardening|Feliz jardinagem|Feliz jardinería|Bon jardinage|Maligayang paghahardin|Làm vườn vui vẻ|快乐园艺|즐거운 정원 가꾸기|Счастливого садоводства|بستنة سعيدة
+RT-29 chicago|Chicago skyline|Chicago vista do lago|Chicago desde el lago|Chicago vue du lac|Chicago mula sa lawa|Chicago nhìn từ hồ|芝加哥天际线|시카고 스카이라인|Чикаго с озера|أفق شيكاغو
+RT-37 from-our-hens|Fresh eggs from our hens|Ovos frescos das nossas galinhas|Huevos frescos de nuestras gallinas|Œufs frais de nos poules|Sariwang itlog mula sa aming manok|Trứng tươi từ đàn gà nhà|自家母鸡的鲜蛋|우리 닭이 낳은 달걀|Свежие яйца от наших кур|بيض طازج من دجاجنا
+RT-30 charleston|Charleston|Charleston|Charleston|Charleston|Charleston|Charleston|查尔斯顿|찰스턴|Чарльстон|تشارلستون
+RT-24 christmas-cookies|Christmas cookies|Biscoitos de Natal|Galletas de Navidad|Biscuits de Noël|Christmas cookies|Bánh quy Giáng sinh|圣诞饼干|크리스마스 쿠키|Рождественское печенье|بسكويت الميلاد
+RT-31 santa-fe|Santa Fe|Santa Fe|Santa Fe|Santa Fe|Santa Fe|Santa Fe|圣塔菲|산타페|Санта-Фе|سانتا في
+RT-42 plant-me|Seeds to grow|Sementes para plantar|Semillas para sembrar|Graines à semer|Mga binhing itatanim|Hạt giống để gieo|播下种子|심을 씨앗|Семена для посадки|بذور للزراعة
+RT-32 alaska-glacier|Alaska glacier|Geleira no Alasca|Glaciar de Alaska|Glacier d’Alaska|Glacier sa Alaska|Sông băng Alaska|阿拉斯加冰川|알래스카 빙하|Ледник на Аляске|نهر جليدي في ألاسكا
+RT-41 hot-and-spicy|Hot and spicy|Bem apimentado|Bien picante|Bien épicé|Maanghang|Cay nồng|香辣|매콤해요|Остро и пряно|حار ولاذع
+RT-33 big-sur|Big Sur|Big Sur|Big Sur|Big Sur|Big Sur|Big Sur|大苏尔|빅서|Биг-Сур|بيغ سور
+RT-40 from-my-kitchen|From the kitchen of|Da cozinha de|De la cocina de|De la cuisine de|Mula sa kusina ni|Từ căn bếp của|来自厨房|이 부엌에서|С кухни|من مطبخ
+RT-34 blue-ridge|Blue Ridge Parkway|Blue Ridge Parkway|Blue Ridge Parkway|Blue Ridge Parkway|Blue Ridge Parkway|Blue Ridge Parkway|蓝岭公路|블루리지 파크웨이|Блю-Ридж-Паркуэй|بلو ريدج باركواي
+RT-45 grateful|Thankful and grateful|Gratidão|Agradecidos|Reconnaissants|Nagpapasalamat|Biết ơn|心怀感恩|감사하는 마음|С благодарностью|شاكرون وممتنون
+RT-35 st-augustine|St. Augustine|St. Augustine|San Agustín, Florida|St. Augustine|St. Augustine|St. Augustine|圣奥古斯丁|세인트 오거스틴|Сент-Огастин|سانت أوغسطين
+RT-46 to-and-from|To and from, with love|De e para, com amor|De y para, con amor|De et pour, avec amour|Para kay, mula kay, nang may pagmamahal|Gửi và từ, với yêu thương|赠与，满怀爱意|사랑을 담아, 받는 이와 보내는 이|Кому и от кого, с любовью|إلى ومن، مع الحب
+RT-36 everglades|Everglades|Everglades|Everglades|Everglades|Everglades|Everglades|大沼泽地|에버글레이즈|Эверглейдс|إيفرغليدز
+RT-47 beach-days|Beach days|Dias de praia|Días de playa|Jours de plage|Mga araw sa beach|Ngày ở biển|海滩时光|바닷가의 날들|Дни на пляже|أيام الشاطئ
+RT-48 made-of-music|Made of music|Feito de música|Hecho de música|Fait de musique|Gawa sa musika|Được tạo từ âm nhạc|由音乐构成|음악으로 가득해|Сделано из музыки|مصنوع من الموسيقى

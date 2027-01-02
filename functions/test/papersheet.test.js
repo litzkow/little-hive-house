@@ -49,6 +49,22 @@ test("stickers: every mix of sizes fits with its margins, each one once, and the
   }
 });
 
+test("round stickers: on their own pre-cut sheet of nine, where the circles are; the rest of the pack on the other one", () => {
+  const order = { items: [
+    { kind: "paper", type: "sticker", id: "sticker-pack/6", qty: 2, set: ["sticker/round-peonies", "sticker/cute-cat-01", "sticker/wide-yosemite", "sticker/cute-dog-01", "sticker/round-lemons", "sticker/cute-love-01"], sizes: [2.5, 2.5, 3.2, 3, 2.5, 4] },
+    { kind: "paper", type: "sticker-round", id: "sticker-pack/6", qty: 1, set: Array(6).fill("sticker/round-peonies"), size: "2.5 in round" },
+    { kind: "paper", type: "sticker-wide", id: "sticker-pack/6", qty: 1, set: Array(6).fill("sticker/wide-yosemite"), size: "3 × 2 in" },
+  ] };
+  const r = S.plan(order, "round"), s = S.plan(order, "sticker");
+  assert.equal(r.length, 12); assert.ok(r.every((p) => p.w === 2.5 && p.h === 2.5));
+  assert.equal(s.length, 12); assert.equal(s.filter((p) => p.w === 3 && p.h === 2).length, 8);
+  const pg = S.pages(r, "round");
+  assert.deepEqual(pg.map((p) => p.at.length), [9, 3]);
+  assert.deepEqual([pg[0].at[0], pg[0].at[8]].map((a) => [a.x, a.y]), [[0.375, 1], [5.625, 7.5]]);   // the maker's template, PLS448
+  const all = S.pages(s, "sticker").flatMap((p) => p.at.map((a) => a.n)).sort((a, b) => a - b);
+  assert.deepEqual(all, s.map((_, i) => i));
+});
+
 test("cards: outside and inside on two pages, in the card's language", () => {
   const P = require("../pricing"), c = require("../catalog.json");
   const { items } = P.priceCart([{ kind: "paper", id: "card/cozy-cat-pt", qty: 2 }, { kind: "paper", id: "card/love-burgundy-fr", qty: 5 }, { kind: "paper", id: "sticker-pack/6", set: ["sticker/cute-love-06", "sticker/cute-dino-01", "sticker/places/new-york-poster", "sticker/furry-friends/walk-time-painted", "sticker/night-sky/to-the-moon-and-back", "sticker/cute-love-06"], qty: 1 }], c);
